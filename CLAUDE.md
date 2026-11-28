@@ -23,6 +23,7 @@ Jack owns the site. He is not a developer: explain in plain words, show pictures
 ## Pip, the mascot (on branch claude/pip-brand-campaign until it is merged)
 
 - Pip is a small round propeller plane, drawn by `mascot/mascot.js`. PIP stands for **Plan. Inform. Prepare.**
+- Pip is a **she** (Jack, 28 Nov 2026): "Meet Pip... showing who she is".
 - Line Jack likes: "See Pip? It must be airshow season."
 - Pip lives mostly on social media, in videos and on posters, and in only a few spots on the website
   (including the calm airshow visit guide). Nothing goes on a live page without Jack's clear yes.
