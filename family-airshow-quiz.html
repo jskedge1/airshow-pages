@@ -52,9 +52,16 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .open h1 { font: 800 clamp(46px, 9vw, 96px)/.86 var(--display); color: var(--navy); text-transform: uppercase; max-width: 11ch; }
 .open h1 span { color: var(--teal); }
 .open p { margin: 0; max-width: 50ch; font-size: 17px; }
-.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; list-style: none; }
-.facts li { display: flex; align-items: center; gap: 7px; background: var(--mist); border-left: 3px solid var(--teal); padding: 7px 11px; font: 600 14px/1.2 var(--body); color: var(--navy); }
-.facts svg { width: 16px; height: 16px; flex: none; stroke: var(--teal-dark); }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; max-width: 560px; }
+.facts li { --c: var(--teal-dark); background: var(--c); color: #fff; padding: 14px 14px 13px; display: grid; gap: 4px; align-content: start; box-shadow: 0 8px 18px rgba(14,33,49,.14); transition: transform .15s, box-shadow .15s; }
+.facts li:hover { transform: translateY(-2px); box-shadow: 0 12px 22px rgba(14,33,49,.2); }
+.facts li:nth-child(2) { --c: var(--purple); }
+.facts li:nth-child(3) { --c: var(--navy); }
+.facts svg { width: 24px; height: 24px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.facts b { font: 700 19px/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.facts small { font: 500 13px/1.3 var(--body); color: rgba(255,255,255,.82); }
+@media (max-width: 520px) { .facts { grid-template-columns: 1fr; } .facts li { grid-template-columns: 26px 1fr; column-gap: 12px; align-items: center; } .facts li svg { grid-row: span 2; } }
+@media (prefers-reduced-motion: reduce) { .facts li { transition: none; } }
 .start { justify-self: start; display: inline-flex; align-items: center; gap: 10px; background: var(--red); color: #fff; text-decoration: none; font: 700 18px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; padding: 15px 22px; border: 0; box-shadow: 0 8px 18px rgba(215,73,73,.25); transition: transform .15s, box-shadow .15s; }
 .start:hover { transform: translateY(-2px); box-shadow: 0 12px 22px rgba(215,73,73,.32); }
 .start span { transition: transform .15s; }
@@ -218,13 +225,12 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 
 <header class="open">
   <div class="open-text">
-    <span class="tag">Seven quick questions</span>
     <h1>Which airshow suits <span>your family?</span></h1>
     <p>There are so many shows now that it can be hard to know where to start. Answer a few honest questions about your family and I'll point you at the shows I think will work best for you.</p>
     <ul class="facts" aria-label="About this quiz">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>About a minute</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Noise, age and budget covered</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Nothing saved or sent</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg><b>About a minute</b><small>Quick taps, no typing</small></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M13.5 20c.2-2.6 1.7-4.5 3.5-4.5s3.3 1.9 3.5 4.5"/></svg><b>Made for families</b><small>Noise, ages and budget</small></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Nothing saved</b><small>Your answers stay with you</small></li>
     </ul>
     <a class="start" href="#qCard">Start the questions <span aria-hidden="true">&darr;</span></a>
   </div>
