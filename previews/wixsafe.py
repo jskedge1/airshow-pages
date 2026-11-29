@@ -87,4 +87,11 @@ def wix_safe(html: str) -> str:
         out.append(m.group(0))
         last = m.end()
     out.append(_fix(html[last:]))
-    return ''.join(out)
+    # Last step (28 Nov 2026): gather every <style> at the top of the page. The page is a few MB, so on a slower
+    # connection it is drawn while still arriving, and styles sitting low in the file left the icons huge and
+    # black for several seconds. See tools-styles-first.py. The finished page looks exactly the same.
+    from importlib.util import module_from_spec, spec_from_file_location
+    from pathlib import Path
+    spec = spec_from_file_location('tools_styles_first', Path(__file__).resolve().parent.parent / 'tools-styles-first.py')
+    mod = module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod.styles_first(''.join(out))[0]
