@@ -167,6 +167,7 @@ def main():
 
     html = re.sub(r"@@BLOB(\d+)@@", lambda mm: blobs[int(mm.group(1))], html)
     import importlib.util as _iu; _sp = _iu.spec_from_file_location("tools_styles_first", ROOT / "tools-styles-first.py"); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m); html = _m.styles_first(html)[0]   # styles at the top so the page draws right while loading (tools-styles-first.py)
+    _sp2 = _iu.spec_from_file_location("tools_extract_photos", ROOT / "tools-extract-photos.py"); _m2 = _iu.module_from_spec(_sp2); _sp2.loader.exec_module(_m2); html = _m2.extract(html, ROOT / "camping-layout" / "img")[0]   # photos as their own files so the page stays small (tools-extract-photos.py)
     OUT.write_text(html, encoding="utf8")
     print("wrote", OUT.relative_to(ROOT), "%.1f MB" % (len(html.encode("utf8")) / 1e6), "with", len(blobs), "embedded images")
 

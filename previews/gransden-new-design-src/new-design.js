@@ -240,7 +240,7 @@
   var PICS={photoMap:'crowdline',phCreative:'biplanes2',phCalc:'invader',phKit:'spartan',phPack:'hurricanes',phCheck:'biplanes',phDl:'cars_row'};
   var ORDER=['crowdline','biplanes2','invader','spartan','hurricanes','biplanes','cars_row'];
   function src(k){
-    var i=document.querySelector('img[data-pic="'+k+'"][src^="data:"],img[data-k="'+k+'"][src^="data:"]');
+    var i=document.querySelector('img[data-pic="'+k+'"][src],img[data-k="'+k+'"][src]');
     return i?i.getAttribute('src'):'';
   }
   function setup(){
@@ -269,7 +269,7 @@
    with a photo and that spot's details under the map. Photos are Jack's own; spots without one show text only. */
 (function(){
   var PIC={1:'crowdline',4:'biplanes',5:'cars_row'};
-  function src(k){var i=document.querySelector('img[data-nzpic="'+k+'"],img[data-pic="'+k+'"][src^="data:"],img[data-k="'+k+'"][src^="data:"]');return i?i.getAttribute('src'):'';}
+  function src(k){var i=document.querySelector('img[data-nzpic="'+k+'"],img[data-pic="'+k+'"][src],img[data-k="'+k+'"][src]');return i?i.getAttribute('src'):'';}
   function setup(){
     var map=document.getElementById('photoMap');if(!map){return true;}
     var svg=map.querySelector('.pmap-fig svg');if(!svg){return true;}
@@ -399,7 +399,7 @@
 
 /* Plan your day: Jack's photo behind the plan's title band (Jack, 22 Nov 2026) */
 (function(){
-  function go(){var p=document.getElementById('planner');var i=document.querySelector('img[data-pic="biplanes2"][src^="data:"]');
+  function go(){var p=document.getElementById('planner');var i=document.querySelector('img[data-pic="biplanes2"][src]');
     if(!p||!i){return false;}p.style.setProperty('--nz-plimg','url("'+i.getAttribute('src')+'")');return true;}
   var n=0;(function t(){if(go()||++n>40){return;}setTimeout(t,250);})();
 })();

@@ -244,7 +244,7 @@
   var PICS={phSun:'spitfire_us',phShows:'queue_grass',phMap:'crowdline',phCreative:'dogfight_smoke',phCalc:'buchon_pan',phKit:'swordfish',phPack:'traders',phCheck:'buchon_front',phDl:'p47'};
   var ORDER=['spitfire_us','queue_grass','crowdline','dogfight_smoke','buchon_pan','swordfish','traders','buchon_front','p47'];
   function src(k){
-    var i=document.querySelector('img[data-pic="'+k+'"][src^="data:"],img[data-pic="'+k+'"][src^="https:"],img[data-k="'+k+'"][src^="data:"],img[data-k="'+k+'"][src^="https:"]');
+    var i=document.querySelector('img[data-pic="'+k+'"][src],img[data-pic="'+k+'"][src^="https:"],img[data-k="'+k+'"][src],img[data-k="'+k+'"][src^="https:"]');
     return i?i.getAttribute('src'):'';
   }
   function setup(){
@@ -273,7 +273,7 @@
    with a photo and that spot's details under the map. Photos are Jack's own; spots without one show text only. */
 (function(){
   var PIC={}; /* Headcorn: no photos tied to the spots yet, so each card shows the spot's text only */
-  function src(k){var i=document.querySelector('img[data-nzpic="'+k+'"],img[data-pic="'+k+'"][src^="data:"],img[data-pic="'+k+'"][src^="https:"],img[data-k="'+k+'"][src^="data:"],img[data-k="'+k+'"][src^="https:"]');return i?i.getAttribute('src'):'';}
+  function src(k){var i=document.querySelector('img[data-nzpic="'+k+'"],img[data-pic="'+k+'"][src],img[data-pic="'+k+'"][src^="https:"],img[data-k="'+k+'"][src],img[data-k="'+k+'"][src^="https:"]');return i?i.getAttribute('src'):'';}
   function setup(){
     var map=document.getElementById('photoMap');if(!map){return true;}
     var svg=map.querySelector('.pmap-fig svg');if(!svg){return true;}
@@ -404,7 +404,7 @@
 
 /* Plan your day: Jack's photo behind the plan's title band (Jack, 22 Nov 2026) */
 (function(){
-  function go(){var p=document.getElementById('planner');var i=document.querySelector('img[data-pic="formation"][src^="data:"]');
+  function go(){var p=document.getElementById('planner');var i=document.querySelector('img[data-pic="formation"][src]');
     if(!p||!i){return false;}p.style.setProperty('--nz-plimg','url("'+i.getAttribute('src')+'")');return true;}
   var n=0;(function t(){if(go()||++n>40){return;}setTimeout(t,250);})();
 })();

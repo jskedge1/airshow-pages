@@ -714,3 +714,9 @@ using the Duxford page as the template (brief: `previews/NEW-DESIGN-ROLLOUT.md`)
 
 ## Cosford 2027 date and tickets (27 Nov 2026)
 The official site confirmed Sunday 13 June 2027, tickets on sale from Friday 27 November 2026, adult £50, under 16s free. Changed in `previews/cosford-new-design-src/old-page.html` and `make_source.py` (the content sources; `live-source.html` is rewritten by every build), then rebuilt. The `dates-tbc` block was removed so the header countdown shows. Gate times, flying times, parking prices and the line-up are still the 2026 ones. The tickets, getting here, accessibility and FAQ pages of the official site were not read in this update, so check them at the next visitor facts check.
+
+## Show page loading speed (29 Nov 2026)
+- Show pages used to draw giant black shapes for a few seconds because their styles sat near the end of a 4 to 6 MB file. `tools-styles-first.py` gathers every real `<style>` at the top, and `previews/wixsafe.py` (and the Ayr build) run it as the last build step.
+- Photos are no longer built into the pages as base64. `tools-extract-photos.py` saves each photo once as `camping-layout/img/p-<hash>.<ext>` and the page points at the full GitHub Pages address (relative addresses would break inside the Wix embed). The pages are now about 1.4 to 1.6 MB. It runs after the styles step in `wix_safe()` and the Ayr build, so rebuilds do not put the photos back. Run `python3 tools-extract-photos.py camping-layout/<page>.html` on a page that was patched by hand.
+- Scripts that look for photos use `img[src]`, not `img[src^="data:"]`, because the photos are now web addresses.
+- Pip's loading screen (`pip/pip-loader.js`) waits for the show page to be ready on the 13 show page addresses (up to 9 seconds) instead of hiding at 3 seconds.
