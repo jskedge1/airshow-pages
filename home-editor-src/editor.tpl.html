@@ -34,6 +34,7 @@ dialog{background:var(--navy);color:var(--ink);border:1px solid var(--line);bord
 </style></head><body>
 <div class="top">
  <div class="brand">__TITLE__ <span>Editor</span></div>
+ <select class="btn" id="viewSel" aria-label="Page to edit" hidden></select>
  <button class="btn on" id="editBtn" title="Turn editing on or off">✏️ Editing on</button>
  <div class="seg" role="group" aria-label="Preview size"><button class="on" data-w="100%">Desktop</button><button data-w="820px">Tablet</button><button data-w="390px">Phone</button></div>
  <button class="btn" id="undoBtn">↶ Undo</button>
@@ -58,9 +59,10 @@ dialog{background:var(--navy);color:var(--ink);border:1px solid var(--line);bord
 <dialog id="dlg"><h3 id="dT" style="margin:0 0 8px"></h3><div id="dB" class="hint" style="font-size:14px;color:var(--ink)"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn" id="dNo">Cancel</button><button class="btn pri" id="dYes">OK</button></div></dialog>
 <div class="toast" id="toast"></div>
 <script>
-const SOURCE=__SOURCE__;
-const SOURCE_ID=__SOURCE_ID__;
-const PAGE_FILE=__PAGE_FILE__;
+const PAGES=__PAGES__;   // key -> {file,title,src,sid,demoHead,demoBar}
+const VIEWS=__VIEWS__;   // [{label,page,demo}]
+let VIEW=0,KEY=VIEWS[0].page,SOURCE=PAGES[KEY].src,SOURCE_ID=PAGES[KEY].sid,PAGE_FILE=PAGES[KEY].file;
+const ALL={},IMGS={};    // per page: edits and the images already saved
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)}
@@ -82,11 +84,11 @@ function setStat(t,ok){$("#stat").textContent=t;$("#dot").className="dot"+(ok?" 
 function scheduleSave(){renderChanges();clearTimeout(saveT);saveT=setTimeout(save,700)}
 let saving=Promise.resolve();
 function save(){saving=saving.then(async()=>{lset();if(!db){setStat("Saved in this browser",false);return}
- try{await db.doc("draft/main").set({src:SOURCE_ID,text:E.text,attr:E.attr,hide:E.hide,order:E.order.slice(-300),imgs:Object.keys(E.img)});
-  for(const [k,v] of Object.entries(E.img)){if(!imgSaved[k]||imgSaved[k]!==v){await db.doc("draftimg/"+k).set({src:v});imgSaved[k]=v}}
-  for(const k of Object.keys(imgSaved))if(!E.img[k]){await db.doc("draftimg/"+k).delete();delete imgSaved[k]}
+ try{await db.doc("draft/"+KEY).set({src:SOURCE_ID,text:E.text,attr:E.attr,hide:E.hide,order:E.order.slice(-300),imgs:Object.keys(E.img)});
+  for(const [k,v] of Object.entries(E.img)){if(!imgSaved[k]||imgSaved[k]!==v){await db.doc("draftimg/"+KEY+"~"+k).set({src:v});imgSaved[k]=v}}
+  for(const k of Object.keys(imgSaved))if(!E.img[k]){await db.doc("draftimg/"+KEY+"~"+k).delete();delete imgSaved[k]}
   setStat("All changes saved",true)}catch(e){setStat(e.code==="invalid_argument"?"Can't save here (view only)":"Not saved ("+e.code+")",false)}})}
-const imgSaved={};
+let imgSaved={};
 
 /* ---- preview frame ---- */
 const fr=$("#fr");let W=null,D=null,editing=true,selected=null;
@@ -100,7 +102,10 @@ const EDITOR_CSS=`#preflight{display:none!important}html.pf-on .hero-t>*{animati
 function load(){const doc=tagged();
  const st=doc.createElement("style");st.id="he-css";st.textContent=EDITOR_CSS;doc.head.appendChild(st);
  doc.documentElement.classList.add("he-on");
- fr.srcdoc="<!DOCTYPE html>\n"+doc.documentElement.outerHTML;
+ let html="<!DOCTYPE html>\n"+doc.documentElement.outerHTML;
+ const V=VIEWS[VIEW],P=PAGES[KEY];
+ if(V.demo&&P.demoHead){html=html.split('window.parent.postMessage({ source: "ukag-hub"').join('ukagDemo({ source: "ukag-hub"').replace("var ON_SITE = (function () {","var ON_SITE = true, ON_SITE_REAL = (function () {").replace("</head>",P.demoHead+"</head>").replace("</body>",(P.demoBar||"")+"</body>")}
+ fr.srcdoc=html;
  fr.onload=()=>{W=fr.contentWindow;D=fr.contentDocument;try{W.sessionStorage.setItem("pfShown","1")}catch(e){}
   setTimeout(()=>{applyAll();wire();$("#loading").style.display="none"},900)}}
 function el(eid){return D&&D.querySelector('[data-eid="'+eid+'"]')}
@@ -181,12 +186,14 @@ function build(){const doc=tagged();const q=eid=>doc.querySelector('[data-eid="'
 let downloads=null;
 function liveInfo(t){$("#liveInfo").innerHTML=t}
 $("#liveBtn").onclick=async()=>{
- if(!count()){toast("No changes to put live yet");return}
+ ALL[KEY]=E;const total=Object.values(ALL).reduce((a,e)=>a+Object.keys(e.text).length+Object.keys(e.attr).length+Object.keys(e.img).length+Object.keys(e.hide).length,0);
+ if(!total){toast("No changes to put live yet");return}
  if(!db){await ask("Saved changes needed","Going live needs this page open in claude.ai, so your changes are saved to your account where Claude can read them. You can still use Download.");return}
  clearTimeout(saveT);save();await saving;
- try{await db.doc("golive/request").set({at:new Date().toISOString(),changes:count(),src:SOURCE_ID})}catch(e){toast("Couldn't send ("+e.code+")");return}
- liveInfo("🟡 <b>Waiting to go live</b> ("+count()+(count()===1?" change":" changes")+"). Tell Claude <b>\"put my __LOWER__ live\"</b>.");
- await ask("Ready to go live","Your "+count()+(count()===1?" change is":" changes are")+" saved. Now tell Claude \"put my __LOWER__ live\" in your chat. Claude checks them, uploads "+PAGE_FILE+" to GitHub, and the website updates about a minute later.")};
+ ALL[KEY]=E;const pages={};for(const k of Object.keys(PAGES)){const e=ALL[k];if(e){const n=Object.keys(e.text).length+Object.keys(e.attr).length+Object.keys(e.img).length+Object.keys(e.hide).length;if(n)pages[k]={changes:n,src:PAGES[k].sid,file:PAGES[k].file}}}
+ try{await db.doc("golive/request").set({at:new Date().toISOString(),changes:count(),src:SOURCE_ID,pages})}catch(e){toast("Couldn't send ("+e.code+")");return}
+ liveInfo("🟡 <b>Waiting to go live</b> ("+total+(total===1?" change":" changes")+"). Tell Claude <b>\"put my __LOWER__ live\"</b>.");
+ await ask("Ready to go live","Your "+total+(total===1?" change is":" changes are")+" saved. Now tell Claude \"put my __LOWER__ live\" in your chat. Claude checks them, uploads "+PAGE_FILE+" to GitHub, and the website updates about a minute later.")};
 async function loadLive(){if(!db)return;try{const r=await db.doc("golive/request").get(),d=await db.doc("golive/done").get();
  const rq=r.exists?r.data():null,dn=d.exists?d.data():null;
  if(rq&&(!dn||dn.at<rq.at))liveInfo("🟡 <b>Waiting to go live</b> since "+new Date(rq.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+". Tell Claude <b>\"put my __LOWER__ live\"</b>.");
@@ -202,10 +209,20 @@ $("#dlBtn").onclick=async()=>{const html=build();
  try{db=window.claude?await window.claude.use("db"):null}catch(e){db=null}
  if(!db){setStat(count()?"Saved in this browser only":"Saving in this browser only",false);return}
  loadLive();
- try{const d=await db.doc("draft/main").get();
-  if(d.exists){const v=d.data();if(v.src===SOURCE_ID){E={text:v.text||{},attr:v.attr||{},hide:v.hide||{},img:{},order:v.order||[]};
-    for(const k of v.imgs||[]){const im=await db.doc("draftimg/"+k).get();if(im.exists){E.img[k]=im.data().src;imgSaved[k]=E.img[k]}}
-    renderChanges();reload();setStat("Your saved changes are loaded",true)}
-   else setStat("Saved changes were for an older version of the page, so they weren't loaded",false)}
-  else setStat("Saving to your account",true)}catch(e){setStat("Saved changes unavailable ("+e.code+")",false)}})();
+ try{let any=false,stale=false;
+  for(const k of Object.keys(PAGES)){const d=await db.doc("draft/"+k).get();if(!d.exists)continue;const v=d.data();
+   if(v.src!==PAGES[k].sid){stale=true;continue}
+   const e={text:v.text||{},attr:v.attr||{},hide:v.hide||{},img:{},order:v.order||[]},sv={};
+   for(const i of v.imgs||[]){const im=await db.doc("draftimg/"+k+"~"+i).get();if(im.exists){e.img[i]=im.data().src;sv[i]=e.img[i]}}
+   ALL[k]=e;IMGS[k]=sv;any=true}
+  if(ALL[KEY]){E=ALL[KEY];imgSaved=IMGS[KEY]||{}}
+  renderChanges();reload();
+  setStat(any?"Your saved changes are loaded":stale?"Some saved changes were for an older version of a page, so they weren't loaded":"Saving to your account",any||!stale)}catch(e){setStat("Saved changes unavailable ("+e.code+")",false)}})();
+
+/* ---- switch page / view ---- */
+(function(){const sel=$("#viewSel");if(VIEWS.length<2)return;sel.hidden=false;
+ sel.innerHTML=VIEWS.map((v,i)=>`<option value="${i}">${esc(v.label)}</option>`).join("");
+ sel.onchange=async()=>{sel.disabled=true;clearTimeout(saveT);save();await saving;sel.disabled=false;ALL[KEY]=E;IMGS[KEY]=imgSaved;VIEW=+sel.value;KEY=VIEWS[VIEW].page;SOURCE=PAGES[KEY].src;SOURCE_ID=PAGES[KEY].sid;PAGE_FILE=PAGES[KEY].file;
+  E=ALL[KEY]||(()=>{const l=lget();return l&&l.src===SOURCE_ID&&l.E?{img:{},...l.E}:{text:{},attr:{},img:{},hide:{},order:[]}})();imgSaved=IMGS[KEY]||{};
+  renderChanges();reload();toast("Now editing: "+VIEWS[VIEW].label)}})();
 </script></body></html>

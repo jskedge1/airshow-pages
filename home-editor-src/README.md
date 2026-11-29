@@ -3,21 +3,22 @@
 Each editor is a claude.ai artifact that shows one page and lets Jack edit its text, photos and links,
 or remove parts. Edits are saved in that artifact's database, not in this repo.
 
-| Page | Editor artifact | Slug | Build |
+| Editor | Pages (key: file) | Editor artifact | Slug |
 |---|---|---|---|
-| `home.html` | https://claude.ai/artifact/JMNsK8mKurpsDFGccxXXZS | `8c83b57b-d18e-4ceb-9431-57b2a8a693d1` | `python3 build.py ../home.html "Home Page"` |
-| `my-airshow-hub.html` | https://claude.ai/artifact/A2RY3U8ivomCBR8s3Bt6AY | `49151cb0-e559-4b51-b42b-4de06c97f1b5` | `python3 build.py ../my-airshow-hub.html "Airshow Hub"` |
+| `home` | `home`: home.html | https://claude.ai/artifact/JMNsK8mKurpsDFGccxXXZS | `8c83b57b-d18e-4ceb-9431-57b2a8a693d1` |
+| `hub` | `my-airshow-hub`: my-airshow-hub.html (visitor view, and a member view with the example data from tools-hub-demo.py), `join-my-airshow-hub`: join-my-airshow-hub.html, `show-day`: show-day.html | https://claude.ai/artifact/A2RY3U8ivomCBR8s3Bt6AY | `49151cb0-e559-4b51-b42b-4de06c97f1b5` |
 
-To add an editor for another page: build it with `build.py <page> "<Title>" <out.html>`, publish the output as a
-new artifact, declare `{"db":{"rules":[{"path":"","read":"admin","write":"admin"}]},"downloads":true}`, and add a row here.
+Build an editor with `python3 build.py <home|hub> <out.html>` and republish its `index.html`. To add pages or a new editor,
+add them to `CONFIGS` in build.py (a new editor is a new artifact: declare
+`{"db":{"rules":[{"path":"","read":"admin","write":"admin"}]},"downloads":true}` and add a row here).
 
 ## Going live ("put my home page live", "put my Airshow Hub live")
 
-1. Read the artifact's database: `draft/main` (text, attr, hide, order, imgs, src) and, for each
-   id in `imgs`, `draftimg/<id>` (`src` is a data URL). Check `golive/request` exists.
-2. Write them as `{"main": <draft/main>, "imgs": {"<id>": "<src>"}}` to a file.
-3. Build that page's editor from the current page file (the Build column above, output `index.html`), then
-   `node golive.js draft.json ../<page file>`. It refuses a draft whose `src` does not match the
+1. Read the editor artifact's `golive/request` (its `pages` lists each page key with changes). For each key read
+   `draft/<key>` (text, attr, hide, order, imgs, src) and, for each id in `imgs`, `draftimg/<key>~<id>` (`src` is a data URL).
+2. Write each as `{"key": "<key>", "main": <draft/<key>>, "imgs": {"<id>": "<src>"}}` to a file.
+3. Build the editor from the current page files (`python3 build.py <editor> editor.html`), then
+   `node golive.js editor.html draft.json ../<page file>` for each page. It refuses a draft whose `src` does not match the
    page version inside the editor (someone changed home.html since the draft was made): then tell
    Jack and do not guess.
 4. Look at the diff, commit the page file, push to `main`. GitHub Pages serves it about a minute later.
