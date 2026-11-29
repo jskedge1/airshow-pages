@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Home Page Editor | The Big Guide to UK Airshows</title>
+<title>__TITLE__ Editor | The Big Guide to UK Airshows</title>
 <style>
 :root{--navy:#13293C;--deep:#0E2131;--teal:#32B4AF;--teal-d:#0E7C78;--red:#D74949;--purple:#6950A1;--line:#2A4258;--mut:#9FB3C4;--ink:#EEF3F7}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -33,7 +33,7 @@ dialog{background:var(--navy);color:var(--ink);border:1px solid var(--line);bord
 @media (max-width:900px){.main{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line);max-height:42vh}body{overflow:auto;height:auto}.main{min-height:calc(100vh - 60px)}}
 </style></head><body>
 <div class="top">
- <div class="brand">Home Page <span>Editor</span></div>
+ <div class="brand">__TITLE__ <span>Editor</span></div>
  <button class="btn on" id="editBtn" title="Turn editing on or off">✏️ Editing on</button>
  <div class="seg" role="group" aria-label="Preview size"><button class="on" data-w="100%">Desktop</button><button data-w="820px">Tablet</button><button data-w="390px">Phone</button></div>
  <button class="btn" id="undoBtn">↶ Undo</button>
@@ -42,16 +42,16 @@ dialog{background:var(--navy);color:var(--ink);border:1px solid var(--line);bord
  <div class="status"><span class="dot" id="dot"></span><span id="stat">Loading…</span></div>
 </div>
 <div class="main">
- <div class="stage" style="position:relative"><iframe class="frame" id="fr" title="Home page preview"></iframe><div class="loading" id="loading">Loading your home page…</div></div>
+ <div class="stage" style="position:relative"><iframe class="frame" id="fr" title="__TITLE__ preview"></iframe><div class="loading" id="loading">Loading __LOWER__…</div></div>
  <aside class="side">
   <div class="card"><h3>How it works</h3>
    <p class="hint">Click any words on the page and type to change them. Click a photo to swap it. Click a link or button to change where it goes. Your changes save as you go.</p>
-   <p class="hint">When you're happy, press <b>Go live</b>, then tell Claude <b>"put my home page live"</b>. Claude uploads it to GitHub and it shows on ukairshowguide.co.uk about a minute later.</p>
+   <p class="hint">When you're happy, press <b>Go live</b>, then tell Claude <b>"put my __LOWER__ live"</b>. Claude uploads it to GitHub and it shows on ukairshowguide.co.uk about a minute later.</p>
    <p class="hint" id="liveInfo"></p></div>
   <div class="card" id="sel"><h3>Selected</h3><p class="hint">Nothing selected. Click something on the page.</p></div>
   <div class="card"><h3>Your changes <span class="tag" id="nchg">0</span></h3><div class="list" id="chgList"></div>
    <button class="btn danger" id="resetBtn">Undo all changes</button></div>
-  <p class="hint">Some parts, such as the 2027 calendar, the show finder and the four show-type tabs, are built by the page's code, so they can't be typed into here. Ask Claude to change those.</p>
+  <p class="hint">Some parts are built by the page's code (for example lists, calendars, tabs and anything that changes for a logged-in member), so they can't be typed into here. Ask Claude to change those.</p>
  </aside>
 </div>
 <input type="file" id="imgIn" accept="image/*" hidden>
@@ -60,6 +60,7 @@ dialog{background:var(--navy);color:var(--ink);border:1px solid var(--line);bord
 <script>
 const SOURCE=__SOURCE__;
 const SOURCE_ID=__SOURCE_ID__;
+const PAGE_FILE=__PAGE_FILE__;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)}
@@ -75,8 +76,8 @@ function tagged(){const doc=new DOMParser().parseFromString(SOURCE,"text/html");
 let E={text:{},attr:{},img:{},hide:{},order:[]};
 let db=null,saveT=null;
 function count(){return Object.keys(E.text).length+Object.keys(E.attr).length+Object.keys(E.img).length+Object.keys(E.hide).length}
-function lget(){try{return JSON.parse(localStorage.getItem("homeEditor")||"null")}catch(e){return null}}
-function lset(){try{localStorage.setItem("homeEditor",JSON.stringify({src:SOURCE_ID,E:{...E,img:{}}}))}catch(e){}}
+function lget(){try{return JSON.parse(localStorage.getItem("ed_"+PAGE_FILE)||"null")}catch(e){return null}}
+function lset(){try{localStorage.setItem("ed_"+PAGE_FILE,JSON.stringify({src:SOURCE_ID,E:{...E,img:{}}}))}catch(e){}}
 function setStat(t,ok){$("#stat").textContent=t;$("#dot").className="dot"+(ok?" ok":"")}
 function scheduleSave(){renderChanges();clearTimeout(saveT);saveT=setTimeout(save,700)}
 let saving=Promise.resolve();
@@ -184,15 +185,15 @@ $("#liveBtn").onclick=async()=>{
  if(!db){await ask("Saved changes needed","Going live needs this page open in claude.ai, so your changes are saved to your account where Claude can read them. You can still use Download.");return}
  clearTimeout(saveT);save();await saving;
  try{await db.doc("golive/request").set({at:new Date().toISOString(),changes:count(),src:SOURCE_ID})}catch(e){toast("Couldn't send ("+e.code+")");return}
- liveInfo("🟡 <b>Waiting to go live</b> ("+count()+(count()===1?" change":" changes")+"). Tell Claude <b>\"put my home page live\"</b>.");
- await ask("Ready to go live","Your "+count()+(count()===1?" change is":" changes are")+" saved. Now tell Claude \"put my home page live\" in your chat. Claude checks them, uploads home.html to GitHub, and the website updates about a minute later.")};
+ liveInfo("🟡 <b>Waiting to go live</b> ("+count()+(count()===1?" change":" changes")+"). Tell Claude <b>\"put my __LOWER__ live\"</b>.");
+ await ask("Ready to go live","Your "+count()+(count()===1?" change is":" changes are")+" saved. Now tell Claude \"put my __LOWER__ live\" in your chat. Claude checks them, uploads "+PAGE_FILE+" to GitHub, and the website updates about a minute later.")};
 async function loadLive(){if(!db)return;try{const r=await db.doc("golive/request").get(),d=await db.doc("golive/done").get();
  const rq=r.exists?r.data():null,dn=d.exists?d.data():null;
- if(rq&&(!dn||dn.at<rq.at))liveInfo("🟡 <b>Waiting to go live</b> since "+new Date(rq.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+". Tell Claude <b>\"put my home page live\"</b>.");
+ if(rq&&(!dn||dn.at<rq.at))liveInfo("🟡 <b>Waiting to go live</b> since "+new Date(rq.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+". Tell Claude <b>\"put my __LOWER__ live\"</b>.");
  else if(dn)liveInfo("🟢 Last put live "+new Date(dn.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+(dn.commit?" (GitHub "+esc(String(dn.commit).slice(0,7))+")":""))}catch(e){}}
 $("#dlBtn").onclick=async()=>{const html=build();
  if(!downloads){toast("Downloads work when this page is open in claude.ai");return}
- try{await downloads.save({filename:"home.html",data:html});toast("home.html saved to your device")}catch(e){toast(e.code==="declined"?"Download cancelled":"Couldn't download ("+e.code+")")}};
+ try{await downloads.save({filename:PAGE_FILE,data:html});toast(PAGE_FILE+" saved to your device")}catch(e){toast(e.code==="declined"?"Download cancelled":"Couldn't download ("+e.code+")")}};
 
 
 /* ---- start ---- */
