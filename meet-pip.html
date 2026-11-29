@@ -63,6 +63,7 @@ h2{font-weight:800;font-size:clamp(34px,4.6vw,52px);line-height:1.02;letter-spac
 .hero .ppp span{color:#fff}
 .hero .ppp .p1{color:#8FE3DF}.hero .ppp .p2{color:#FFB3B3}
 .hero-t p.lead{color:#E3ECF7;margin:0}
+.hero-title{margin:0;color:#fff;font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.01em}
 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .jump a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;background:#fff;color:var(--navy);font-weight:700;font-size:17px;text-decoration:none;border:3px solid var(--ink);transition:transform .2s,background .2s}
 .jump a:hover{transform:translateY(-2px);background:var(--sun)}
@@ -143,15 +144,21 @@ h2{font-weight:800;font-size:clamp(34px,4.6vw,52px);line-height:1.02;letter-spac
 .trust{margin-top:22px;background:var(--sun);color:var(--navy);padding:14px 26px;font-weight:700;font-size:18px;line-height:1.3}
 .trust b{font-weight:800}
 
+/* ---------- episodes ---------- */
+.eps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.eps .vid{box-shadow:0 6px 0 #D8D2C4;border:3px solid var(--ink)}
+.eps .vid .meta{font-size:15px;color:#4A5B70}
+@media (max-width:900px){.eps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.eps{grid-template-columns:1fr}}
 /* ---------- videos ---------- */
 .vids-sec{background:var(--blue);color:#fff;position:relative;overflow:hidden}
 .vids-sec h2{color:#fff}
 .vids-sec .lead{color:#E3ECF7}
 .vids-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:34px}
 .vids-head .pip{width:180px}
-.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.62fr);grid-template-rows:auto auto;gap:20px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .vid{background:#fff;color:var(--navy);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 0 #173E70}
-.vid.big{grid-column:1/3}
+.vid.big{grid-column:1/-1}
 .vid.tall{grid-column:3;grid-row:1/3}
 .screen{position:relative;aspect-ratio:16/9;background:var(--ink);overflow:hidden}
 .vid.tall .screen{aspect-ratio:auto;flex:1;min-height:0}
@@ -309,7 +316,7 @@ html .rv.in{opacity:1;transform:none}
     <div class="board">
       <svg class="swoosh" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 290q300 20 560 -120t300 -150" fill="none" stroke="#D74949" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M-20 322q320 10 590 -130t270 -130" fill="none" stroke="#32B4AF" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
       <div class="hero-t">
-        <span class="pill">The new face of the UK Airshow Guide</span>
+        <p class="hero-title">The new face of the UK Airshow Guide</p>
         <h1 id="top-h">Meet <span class="name">P<span class="dot">&#305;</span>p</span><span class="vh"> (Pip)</span></h1>
         <p class="ppp"><span class="p1">Plan.</span> <span class="i">Inform.</span> <span class="p2">Prepare.</span></p>
         <p class="lead">Pip is the little propeller plane who helps families and first timers get ready for a big, loud, brilliant day at a UK airshow.</p>
@@ -318,7 +325,8 @@ html .rv.in{opacity:1;transform:none}
           <a href="#for">Who she's for</a>
           <a href="#where">Where you'll see her</a>
           <a href="#help">How she helps</a>
-          <a class="alt" href="#videos">Videos for kids</a>
+          <a class="alt" href="#videos">Videos for families</a>
+          <a href="#episodes">Episodes</a>
         </nav>
       </div>
       <div class="hero-art">
@@ -490,13 +498,24 @@ html .rv.in{opacity:1;transform:none}
   <div class="wrap">
     <div class="vids-head">
       <div>
-        <h2 id="vids-h">Watch Pip: short videos for kids</h2>
-        <p class="lead">We've made short animated videos with Pip for children. They show how an airshow day works, from planning the trip to packing the bag, so little ones know what to expect. They're fun to watch, too.</p>
+        <h2 id="vids-h">Watch Pip: short videos for families new to airshows</h2>
+        <p class="lead">Never been to an airshow, or only been once or twice? These short animated videos with Pip show how the day works, from planning the trip to packing the bag, so the whole family knows what to expect. Children enjoy them too.</p>
+        <p class="lead">We made Pip for families with young children who are new to airshows or don't go very often. Pip is here to help you plan your day out in an easy, relaxed way.</p>
       </div>
       <span class="pip pip-anim" data-pip="cheer" data-pip-title="Pip cheering"></span>
     </div>
 
     <div class="vids" id="vids"></div>
+  </div>
+</section>
+
+<!-- 6b. episodes -->
+<section class="sec white" id="episodes" aria-labelledby="eps-h">
+  <div class="wrap">
+    <h2 id="eps-h">Pip's cartoon episodes</h2>
+    <p class="lead">Longer stories with Pip and her friends at Sunnyfield. Each one is about seven minutes and teaches one part of planning an airshow day. Watch them in order.</p>
+    <p class="lead">We wanted to make educational videos for children about airshows and about everyday life too, like taking turns, working as a team, saying sorry and making new friends.</p>
+    <div class="eps" id="eps"></div>
 
     <div class="parents">
       <div>
@@ -550,43 +569,65 @@ html .rv.in{opacity:1;transform:none}
   </div>
 </footer>
 
-<script src="pip/mascot.js"></script>
+<script src="https://jskedge1.github.io/airshow-pages/pip/mascot.js"></script>
 <script>
 (function(){
   /* The kids' videos. Each mp4 goes in pip/videos/ next to its cover picture.
      Until a file is there, its card shows the cover with a "coming soon" note. */
   var VIDEOS=[
-    {file:'meet-pip-who-i-am-wide', size:'big', tag:'Meet Pip', c:'var(--teal-dk)',
+    {file:'meet-pip-who-i-am-wide', size:'', tag:'Meet Pip', c:'var(--teal-dk)',
      title:'Hello, I\'m Pip!',
      text:'Pip tells you all about herself: who she is, who she\'s for, how she can help and where you\'ll see her.'},
-    {file:'meet-pip-cartoon-tall', size:'tall', tag:'For phones', c:'var(--red)',
-     title:'See Pip? It must be airshow season',
-     text:'A quick cartoon hello from Pip, made tall to watch on a phone.'},
-    {file:'meet-pip-family-wide', size:'', tag:'Show day', c:'var(--blue)',
-     title:'A family airshow day with Pip',
-     text:'Follow one family as Pip helps them plan the show, pack the bag (ear defenders too!), get there and enjoy the Red Arrows.'},
     {file:'plan-it-with-pip-wide', size:'', tag:'Plan it with Pip', c:'var(--plan)',
      title:'Six steps to a brilliant airshow day',
      text:'From picking your show to show day itself, Pip walks you through it one step at a time.'}
+  ];
+  var EPISODES=[
+    {n:1, title:'The Big Sky Day', mins:5, text:'Meet Pip and her friends at Sunnyfield on airshow day, and Mia at her very first show.'},
+    {n:2, title:'Pip\'s Big New Job', mins:7, text:'After a bumpy landing, Pip is patched up and becomes the Airshow Planner, helping families plan their day.'},
+    {n:3, title:'Gilly\'s First Show', mins:7, text:'Sunnyfield holds its own airshow, and Pip helps Gilly, a shy glider with no engine, plan her first display.'},
+    {n:4, title:'Pip\'s Trip to Cosford', mins:8, text:'Hugo carries everyone to Cosford Air Show. Pip plans the trip: tickets, trains and fuel. Then they meet Blaze.'},
+    {n:5, title:'Better Together', mins:7, text:'Blaze learns to fly in a team with the Rainbow Jets, and Mia and Sam learn the buddy system.'},
+    {n:6, title:'One Big Team', mins:7, text:'Every plane at Sunnyfield finds its job for the summer show, and a timetable sorts out a muddled rehearsal.'},
+    {n:7, title:'The Surprise Guest', mins:7, text:'The team flies to Duxford and meets Harry the Harrier from America. Pip explains the crowd line and show centre.'}
   ];
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
   var box=document.getElementById('vids');
   box.innerHTML=VIDEOS.map(function(v,i){
     return '<article class="vid'+(v.size?' '+v.size:'')+'" style="--c:'+v.c+'">'+
-      '<div class="screen"><img src="pip/videos/'+v.file+'-cover.jpg" alt="">'+
+      '<div class="screen"><img src="https://jskedge1.github.io/airshow-pages/pip/videos/'+v.file+'-cover.jpg" alt="">'+
       '<button class="play" type="button" data-v="'+i+'" aria-label="Play: '+esc(v.title)+'"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></button></div>'+
       '<div class="info"><span class="tag">'+esc(v.tag)+'</span><h3>'+esc(v.title)+'</h3><p>'+esc(v.text)+'</p></div></article>';
   }).join('');
+  var eps=document.getElementById('eps');
+  eps.innerHTML=EPISODES.map(function(v){
+    var f='https://jskedge1.github.io/airshow-pages/pip/episodes/episode-'+v.n;
+    return '<article class="vid" style="--c:var(--blue)">'+
+      '<div class="screen"><img src="'+f+'-cover.jpg" alt="" loading="lazy">'+
+      '<button class="play" type="button" data-f="'+f+'" data-t="'+esc(v.title)+'" aria-label="Play episode '+v.n+': '+esc(v.title)+'"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></button></div>'+
+      '<div class="info"><span class="tag">Episode '+v.n+'</span><h3>'+esc(v.title)+'</h3><p>'+esc(v.text)+'</p><p class="meta">About '+v.mins+' minutes</p></div></article>';
+  }).join('');
+  eps.addEventListener('click',function(e){
+    var b=e.target.closest('.play'); if(!b) return;
+    var f=b.getAttribute('data-f'), scr=b.parentNode;
+    var vid=document.createElement('video');
+    vid.src=f+'.mp4'; vid.poster=f+'-cover.jpg';
+    vid.controls=true; vid.playsInline=true; vid.setAttribute('playsinline','');
+    vid.setAttribute('aria-label',b.getAttribute('data-t'));
+    b.remove(); scr.appendChild(vid);
+    var p=vid.play(); if(p&&p.catch) p.catch(function(){});
+    vid.focus();
+  });
   box.addEventListener('click',function(e){
     var b=e.target.closest('.play'); if(!b) return;
     var v=VIDEOS[+b.getAttribute('data-v')], scr=b.parentNode;
     var vid=document.createElement('video');
-    vid.src='pip/videos/'+v.file+'.mp4';
-    vid.poster='pip/videos/'+v.file+'-cover.jpg';
+    vid.src='https://jskedge1.github.io/airshow-pages/pip/videos/'+v.file+'.mp4';
+    vid.poster='https://jskedge1.github.io/airshow-pages/pip/videos/'+v.file+'-cover.jpg';
     vid.controls=true; vid.playsInline=true; vid.setAttribute('playsinline','');
     vid.setAttribute('aria-label',v.title);
     vid.addEventListener('error',function(){
-      scr.innerHTML='<img src="pip/videos/'+v.file+'-cover.jpg" alt=""><p class="soon" role="status">This video is coming soon. It will be on our YouTube channel too.</p>';
+      scr.innerHTML='<img src="https://jskedge1.github.io/airshow-pages/pip/videos/'+v.file+'-cover.jpg" alt=""><p class="soon" role="status">This video is coming soon. It will be on our YouTube channel too.</p>';
     });
     b.remove(); scr.appendChild(vid);
     var p=vid.play(); if(p&&p.catch) p.catch(function(){});
