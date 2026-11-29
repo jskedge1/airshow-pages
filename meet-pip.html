@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Pip | The Big Guide to UK Airshows</title>
+<meta name="description" content="Meet Pip, the little propeller plane who helps families and first timers get ready for a UK airshow. Who she is, who she's for, where you'll see her, how she helps, and short videos for kids.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Meet Pip (29 Nov 2026). Built from the Pip brand look (28 Nov 2026):
+   cream page, Pip blue, wing teal, nose red and sunshine; Barlow in sentence case;
+   round corners belong to Pip, thick ink outlines on speech bubbles.
+   Words come from the Meet Pip poster and Jack's Meet Pip page.
+   Videos: put the mp4 files in pip/videos/ next to their cover pictures (see VIDEOS at the end). */
+:root{
+  --blue:#1F4E8C;--blue-lt:#2C63AB;--teal:#32B4AF;--teal-dk:#23908C;--red:#D74949;--sun:#FFC23A;
+  --cream:#F8F4EA;--ink:#10202F;--navy:#13293C;--body:#2F4354;--edge:#E6DFCC;
+  --plan:#23908C;--inform:#1F4E8C;--prepare:#D74949;
+  --f:Barlow,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--navy);font:500 18px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{list-style:none;padding:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(18px,4vw)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h2{font-weight:800;font-size:clamp(34px,4.6vw,52px);line-height:1.02;letter-spacing:-.015em;color:var(--navy);text-wrap:balance}
+.lead{font-size:clamp(19px,2vw,22px);line-height:1.45;color:var(--body);max-width:60ch;margin-top:14px}
+.sec{padding:clamp(56px,8vw,96px) 0}
+.pill{display:inline-block;background:var(--cream);color:var(--navy);font-weight:700;font-size:17px;line-height:1;padding:11px 18px;border-radius:999px}
+.ppp{font-weight:800;letter-spacing:-.01em}
+.ppp .p1{color:var(--plan)}.ppp .i{color:var(--inform)}.ppp .p2{color:var(--prepare)}
+.pip svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* Pip's name: round letters, the dot on the i is Pip's red nose */
+.name{font-weight:800;letter-spacing:-.02em;line-height:.9;white-space:nowrap}
+.name .dot{position:relative;display:inline-block}
+.name .dot:after{content:"";position:absolute;left:50%;top:.02em;width:.24em;height:.24em;margin-left:-.12em;border-radius:50%;background:var(--red);box-shadow:0 0 0 .035em var(--ink)}
+
+/* speech bubble: white, thick ink outline, one small corner points at Pip */
+.bubble{position:relative;background:#fff;color:var(--navy);border:4px solid var(--ink);border-radius:26px;padding:14px 22px;font-weight:800;font-size:clamp(20px,2.2vw,26px);line-height:1.15}
+.bubble:before,.bubble:after{content:"";position:absolute;left:34px;bottom:-22px;border:12px solid transparent;border-top:14px solid var(--ink);border-left-width:0}
+.bubble:after{left:38px;bottom:-14px;border-top-color:#fff;border-width:8px 9px 10px 0;border-style:solid;border-color:#fff transparent transparent transparent}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(16px,3vw,40px) 0 0}
+.board{position:relative;overflow:hidden;background:var(--blue);color:#fff;border-radius:40px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center}
+.swoosh{position:absolute;left:0;bottom:0;width:100%;height:46%;pointer-events:none}
+.board>:not(.swoosh){position:relative}
+.hero-t{display:grid;gap:18px;justify-items:start}
+.hero h1{font-weight:800;font-size:clamp(60px,10vw,128px);line-height:.9;letter-spacing:-.02em;color:#fff}
+.hero h1 .name .dot:after{box-shadow:0 0 0 .035em #fff}
+.hero .ppp{font-size:clamp(26px,3.4vw,40px);line-height:1.05}
+.hero .ppp span{color:#fff}
+.hero .ppp .p1{color:#8FE3DF}.hero .ppp .p2{color:#FFB3B3}
+.hero-t p.lead{color:#E3ECF7;margin:0}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.jump a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;background:#fff;color:var(--navy);font-weight:700;font-size:17px;text-decoration:none;border:3px solid var(--ink);transition:transform .2s,background .2s}
+.jump a:hover{transform:translateY(-2px);background:var(--sun)}
+.jump a.alt{background:transparent;color:#fff;border-color:#fff}
+.jump a.alt:hover{background:#fff;color:var(--navy)}
+.hero-art{display:grid;justify-items:center;gap:6px}
+.hero-art .bubble{justify-self:start;margin-left:6%}
+.hero-art .pip{width:min(100%,420px)}
+
+/* ---------- PIP strip ---------- */
+.letters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.letters li{border-radius:28px;padding:20px 22px;color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center}
+.letters b{grid-row:span 2;font-weight:800;font-size:64px;line-height:.85}
+.letters strong{font-weight:800;font-size:26px;line-height:1.05}
+.letters span{font-size:16px;line-height:1.35;color:rgba(255,255,255,.9)}
+
+/* ---------- who she is ---------- */
+.who-is{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:center}
+.card{background:#fff;border-radius:28px;box-shadow:0 6px 0 var(--edge)}
+.file{padding:28px 28px 22px}
+.file .pip{max-width:260px;margin:0 auto 10px}
+.file h3{font-weight:800;font-size:24px;line-height:1.1;margin-bottom:8px}
+.file dl{margin:0}
+.file dl div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;padding:10px 0;border-top:2px dashed var(--edge);font-size:17px;line-height:1.35}
+.file dt{font-weight:700;color:var(--teal-dk)}
+.file dd{margin:0;font-weight:600}
+.who-is p{max-width:62ch;margin-top:14px;color:var(--body)}
+.who-is p.lead{margin-top:14px}
+.traits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.traits li{background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 5px 0 var(--edge);font-size:16px;line-height:1.4;color:var(--body)}
+.traits b{display:block;font-weight:800;font-size:20px;color:var(--c)}
+
+/* ---------- who she's for ---------- */
+.white{background:#fff}
+.for{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.for-art{position:relative;background:var(--cream);border-radius:32px;padding:28px 28px 20px;display:grid;justify-items:center}
+.for-art .pip{max-width:300px}
+.for-art .bubble{justify-self:start;font-size:20px}
+.forlist{display:grid;gap:14px;margin-top:26px}
+.forlist li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;background:var(--cream);border-radius:24px;padding:18px 22px}
+.forlist i{font-style:normal;width:64px;height:64px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;border:4px solid var(--ink)}
+.forlist h3{font-weight:800;font-size:24px;line-height:1.1}
+.forlist p{font-size:17px;line-height:1.45;color:var(--body);margin-top:4px}
+
+/* ---------- where you'll see her ---------- */
+.where-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:34px}
+.where-h .pip{width:170px}
+.spots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.spot{padding:22px 20px 24px;display:grid;align-content:start;gap:10px}
+.spot .ic{width:62px;height:62px;border-radius:50%;background:var(--c);border:4px solid var(--ink);display:grid;place-items:center}
+.spot .ic svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.spot h3{font-weight:800;font-size:21px;line-height:1.1}
+.spot p{font-size:16px;line-height:1.45;color:var(--body)}
+.aside{margin-top:22px;background:var(--navy);color:#fff;border-radius:28px;padding:22px 26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.aside .pip{width:96px}
+.aside h3{font-weight:800;font-size:22px}
+.aside p{color:#D8E4EE;font-size:17px;margin-top:4px}
+
+/* ---------- how she helps ---------- */
+.help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px}
+.helpcard{border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 6px 0 var(--edge);display:flex;flex-direction:column}
+.helpcard .top{background:var(--c);color:#fff;padding:22px 24px 0;display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:end;gap:6px}
+.helpcard .top b{font-weight:800;font-size:76px;line-height:.85;align-self:start}
+.helpcard .top .pip{margin-bottom:-6px}
+.helpcard .bot{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.helpcard h3{font-weight:800;font-size:27px;line-height:1.05;color:var(--c)}
+.helpcard .word{font-weight:700;font-size:16px;color:var(--body)}
+.helpcard p{font-size:17px;line-height:1.45;color:var(--body)}
+.helpcard ul{display:grid;gap:8px;margin-top:4px}
+.helpcard li{display:flex;gap:10px;font-weight:600;font-size:17px;line-height:1.3}
+.helpcard li:before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.links{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--cream);font-weight:700;font-size:15.5px;text-decoration:none;transition:background .2s,color .2s}
+.links a:after{content:"\2192";margin-left:8px}
+.links a:hover{background:var(--c);color:#fff}
+.links a.go{background:var(--c);color:#fff}
+.links a.go:hover{background:var(--navy)}
+.trust{margin-top:22px;background:var(--sun);color:var(--navy);border-radius:999px;padding:14px 26px;font-weight:700;font-size:18px;line-height:1.3}
+.trust b{font-weight:800}
+
+/* ---------- videos ---------- */
+.vids-sec{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.vids-sec h2{color:#fff}
+.vids-sec .lead{color:#E3ECF7}
+.vids-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:34px}
+.vids-head .pip{width:180px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.62fr);grid-template-rows:auto auto;gap:20px}
+.vid{background:#fff;color:var(--navy);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 0 #173E70}
+.vid.big{grid-column:1/3}
+.vid.tall{grid-column:3;grid-row:1/3}
+.screen{position:relative;aspect-ratio:16/9;background:var(--ink);overflow:hidden}
+.vid.tall .screen{aspect-ratio:auto;flex:1;min-height:0}
+.screen img,.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--ink)}
+.vid.tall .screen{background:var(--cream)}.vid.tall .screen img{object-fit:contain;background:var(--cream)}
+.screen video{object-fit:contain}
+.play{position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.play span{width:84px;height:84px;border-radius:50%;background:var(--red);border:5px solid var(--ink);box-shadow:0 0 0 4px #fff;display:grid;place-items:center;transition:transform .2s}
+.play svg{width:34px;height:34px;fill:#fff;margin-left:5px}
+.play:hover span,.play:focus-visible span{transform:scale(1.08)}
+.play:focus-visible{outline-offset:-6px}
+.soon{position:absolute;left:14px;right:14px;bottom:14px;background:#fff;color:var(--navy);border:3px solid var(--ink);border-radius:18px;padding:10px 14px;font-weight:700;font-size:16px;line-height:1.35}
+.vid .info{padding:18px 22px 22px;display:grid;gap:6px}
+.vid .tag{justify-self:start;font-weight:700;font-size:14px;line-height:1;padding:7px 12px;border-radius:999px;background:var(--c);color:#fff}
+.vid h3{font-weight:800;font-size:24px;line-height:1.1}
+.vid.big h3{font-size:28px}
+.vid p{font-size:16.5px;line-height:1.45;color:var(--body)}
+.parents{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.parents>div{background:var(--navy);border-radius:28px;padding:22px 26px}
+.parents h3{font-weight:800;font-size:22px;color:#fff}
+.parents ul{display:grid;gap:8px;margin-top:10px}
+.parents li{display:flex;gap:10px;color:#D8E4EE;font-size:17px;line-height:1.4}
+.parents li:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--sun);margin-top:9px}
+.parents a.yt{display:inline-flex;align-items:center;min-height:46px;margin-top:14px;padding:10px 20px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:3px solid #fff}
+.parents a.yt:hover{background:#fff;color:var(--navy)}
+
+/* ---------- promise and close ---------- */
+.promise{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(26px,4vw,44px)}
+.promise .pip{width:clamp(150px,20vw,230px)}
+.promise blockquote{margin:0;font-weight:800;font-size:clamp(28px,3.6vw,42px);line-height:1.08;color:var(--prepare);letter-spacing:-.01em}
+.promise p{margin-top:12px;color:var(--body);max-width:56ch}
+.close{text-align:center;padding:0 0 clamp(40px,6vw,64px)}
+.close .pip{width:200px;margin:0 auto 6px}
+.close h2{font-size:clamp(40px,6vw,72px)}
+.close h2 span{display:block;color:var(--teal-dk);font-size:.6em;margin-top:8px}
+.close .ppp{font-size:clamp(24px,3vw,32px);margin-top:18px}
+.close .find{margin-top:14px;color:var(--body)}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.socials a{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:999px;background:#fff;border:3px solid var(--ink);font-weight:700;text-decoration:none;transition:background .2s}
+.socials a:hover{background:var(--sun)}
+.note{margin:30px auto 0;max-width:68ch;font-size:16px;color:var(--body)}
+.note b{color:var(--navy)}
+
+/* Pip's small movements, from pip/pip-anim.css */
+.pip-anim .pip-body{animation:pipBob 2.4s ease-in-out infinite alternate}.pip-anim .pip-prop{animation:pipTurn .5s linear infinite}.pip-anim .pip-disc{animation:pipTurn .45s linear infinite}.pip-anim .pip-eyes{transform-box:fill-box;transform-origin:center;animation:pipBlink 5s ease-in-out infinite}.pip-anim .pip-wing-l{animation:pipTilt 2.4s ease-in-out infinite alternate}.pip-anim:not(.pip-wave) .pip-wing-r{animation:pipTilt 2.4s ease-in-out infinite alternate}.pip-wave .pip-wing-r{animation:pipWave .7s ease-in-out infinite alternate}
+@keyframes pipBob{from{translate:0 4px}to{translate:0 -8px}}@keyframes pipTurn{from{rotate:0deg}to{rotate:360deg}}@keyframes pipBlink{0%,90%,100%{scale:1 1}94%{scale:1 .08}}@keyframes pipTilt{from{rotate:-4deg}to{rotate:5deg}}@keyframes pipWave{from{rotate:4deg}to{rotate:-22deg}}
+
+@media (max-width:1080px){
+  .spots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .help{grid-template-columns:1fr;max-width:640px;margin-left:auto;margin-right:auto}
+  .helpcard .top{grid-template-columns:minmax(0,1fr) 140px}
+}
+@media (max-width:900px){
+  .board,.who-is,.for{grid-template-columns:1fr}
+  .hero-art{order:-1}
+  .hero-art .pip{width:min(70%,300px)}
+  .letters{grid-template-columns:1fr}
+  .for-art{max-width:460px;width:100%;margin:0 auto}
+  .file{max-width:520px;width:100%;margin:0 auto}
+  .vids{grid-template-columns:1fr 1fr}
+  .vid.big{grid-column:1/-1}
+  .vid.tall{grid-column:auto;grid-row:auto}
+  .vid.tall .screen{flex:none;aspect-ratio:9/16;max-height:560px}
+  .parents{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .board{border-radius:28px}
+  .spots{grid-template-columns:1fr 1fr}
+  .traits{grid-template-columns:1fr}
+  .vids{grid-template-columns:1fr}
+  .where-h,.vids-head{grid-template-columns:1fr}
+  .where-h .pip,.vids-head .pip{display:none}
+  .promise{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .aside{grid-template-columns:1fr}
+  .aside .pip{display:none}
+  .trust{border-radius:24px}
+  .file dl div{grid-template-columns:112px minmax(0,1fr)}
+}
+@media (max-width:420px){.spots{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pip-anim .pip-body,.pip-anim .pip-prop,.pip-anim .pip-disc,.pip-anim .pip-eyes,.pip-anim .pip-wing-l,.pip-anim .pip-wing-r{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. hero -->
+<header class="hero" aria-labelledby="top-h">
+  <div class="wrap">
+    <div class="board">
+      <svg class="swoosh" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 290q300 20 560 -120t300 -150" fill="none" stroke="#D74949" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M-20 322q320 10 590 -130t270 -130" fill="none" stroke="#32B4AF" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <div class="hero-t">
+        <span class="pill">The new face of the UK Airshow Guide</span>
+        <h1 id="top-h">Meet <span class="name">P<span class="dot">&#305;</span>p</span><span class="vh"> (Pip)</span></h1>
+        <p class="ppp"><span class="p1">Plan.</span> <span class="i">Inform.</span> <span class="p2">Prepare.</span></p>
+        <p class="lead">Pip is the little propeller plane who helps families and first timers get ready for a big, loud, brilliant day at a UK airshow.</p>
+        <nav class="jump" aria-label="On this page">
+          <a href="#who">Who she is</a>
+          <a href="#for">Who she's for</a>
+          <a href="#where">Where you'll see her</a>
+          <a href="#help">How she helps</a>
+          <a class="alt" href="#videos">Videos for kids</a>
+        </nav>
+      </div>
+      <div class="hero-art">
+        <p class="bubble">Hello! I'm Pip.</p>
+        <span class="pip pip-anim pip-wave" data-pip="hello" data-pip-title="Pip, a small round blue propeller plane with teal wings and a red nose, waving hello"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 2. who she is -->
+<section class="sec" id="who" aria-labelledby="who-h">
+  <div class="wrap">
+    <div class="who-is">
+      <div class="card file">
+        <span class="pip pip-anim" data-pip="photo" data-pip-title="Pip with a camera round her neck"></span>
+        <h3>Pip's fact file</h3>
+        <dl>
+          <div><dt>Name</dt><dd>Pip</dd></div>
+          <div><dt>What I am</dt><dd>A small, round propeller plane</dd></div>
+          <div><dt>Favourite place</dt><dd>The crowd line, with a good view</dd></div>
+          <div><dt>Always packs</dt><dd>Ear defenders, a map and a sun hat</dd></div>
+          <div><dt>Best at</dt><dd>Spotting aircraft and finding the way</dd></div>
+          <div><dt>My motto</dt><dd>Plan. Inform. Prepare.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2 id="who-h">Who Pip is</h2>
+        <p class="lead">Pip is the mascot of The Big Guide to UK Airshows. She's a small, round propeller plane with a blue body, teal wings and a bright red nose.</p>
+        <p>Pip isn't any real aircraft and she never flies in the display. She watches from the crowd line, just like you. When your child spots Pip, they know it must be airshow season.</p>
+        <p>Her name stands for <b class="ppp"><span class="p1">Plan</span>, <span class="i">Inform</span>, <span class="p2">Prepare</span></b>, the three things this guide is all about. And when it gets loud, Pip's ear defenders go on, which is exactly the habit we'd love children to copy.</p>
+        <ul class="traits">
+          <li style="--c:var(--plan)"><b>Curious</b>Pip loves finding things out and wants to know what every aircraft is.</li>
+          <li style="--c:var(--inform)"><b>Helpful</b>She points the way, holds the map and waves the marshal's paddles.</li>
+          <li style="--c:var(--teal-dk)"><b>Calm</b>Queues, rain and crowds don't bother Pip, so they needn't bother you.</li>
+          <li style="--c:var(--prepare)"><b>Cheerful</b>Pip is pleased to see you and happy when your day goes well.</li>
+        </ul>
+      </div>
+    </div>
+
+    <ul class="letters" aria-label="What PIP stands for">
+      <li style="background:var(--plan)"><b aria-hidden="true">P</b><strong>Plan</strong><span>Plan it with Pip</span></li>
+      <li style="background:var(--inform)"><b aria-hidden="true">I</b><strong>Inform</strong><span>Pip explains</span></li>
+      <li style="background:var(--prepare)"><b aria-hidden="true">P</b><strong>Prepare</strong><span>Pack it, Pip!</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. who she's for -->
+<section class="sec white" id="for" aria-labelledby="for-h">
+  <div class="wrap for">
+    <div class="for-art">
+      <p class="bubble">Let's plan your day. Which show are we going to?</p>
+      <span class="pip pip-anim" data-pip="map" data-pip-title="Pip holding a map"></span>
+    </div>
+    <div>
+      <h2 id="for-h">Who Pip is for</h2>
+      <p class="lead">Pip is for anyone who'd like a friendly face while they sort the day out. Mostly, that's three groups of people.</p>
+      <ol class="forlist">
+        <li style="--c:var(--teal-dk)"><i aria-hidden="true">01</i><div><h3>Families with young children</h3><p>She makes a long, loud day feel friendly, and gives kids something to look out for.</p></div></li>
+        <li style="--c:var(--blue)"><i aria-hidden="true">02</i><div><h3>First timers</h3><p>She walks you through your first show, one step at a time.</p></div></li>
+        <li style="--c:var(--red)"><i aria-hidden="true">03</i><div><h3>Regulars and enthusiasts</h3><p>You come for the detail, so Pip stays in the corner and the facts stay up front.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 4. where you'll see her -->
+<section class="sec" id="where" aria-labelledby="where-h">
+  <div class="wrap">
+    <div class="where-h">
+      <div>
+        <h2 id="where-h">Where you'll see Pip</h2>
+        <p class="lead">Pip turns up where a smile helps. She isn't on everything, so she stays special and you notice when she appears.</p>
+      </div>
+      <span class="pip pip-anim" data-pip="point" data-pip-title="Pip pointing the way"></span>
+    </div>
+    <ul class="spots">
+      <li class="card spot" style="--c:var(--red)">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span>
+        <h3>Videos and trailers</h3>
+        <p>Waving at the end of every show trailer, and starring in her own short cartoons.</p>
+      </li>
+      <li class="card spot" style="--c:var(--blue)">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4v.01"/></svg></span>
+        <h3>Social posts</h3>
+        <p>In the Plan it with Pip and Pack it, Pip! posts on Instagram, Facebook and YouTube.</p>
+      </li>
+      <li class="card spot" style="--c:var(--teal-dk)">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="14" r="3.6"/><circle cx="17" cy="14" r="3.6"/><path d="M10.6 14h2.8M7 10.4l2-5M17 10.4l-2-5"/></svg></span>
+        <h3>Kids' Corner</h3>
+        <p>Spotter missions to print for the 2027 season, made from the spotting list on each show page.</p>
+      </li>
+      <li class="card spot" style="--c:#C9961A">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M10 12l2 2 3.5-4M10 17h5"/></svg></span>
+        <h3>Printables and checklists</h3>
+        <p>At the top of packing checklists and colouring sheets you print the night before.</p>
+      </li>
+      <li class="card spot" style="--c:var(--navy)">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+        <h3>While a page loads</h3>
+        <p>Keeping you company with her propeller turning, and when a search comes up empty.</p>
+      </li>
+    </ul>
+    <div class="aside">
+      <span class="pip" data-pip="rest" data-pip-title="Pip waiting quietly"></span>
+      <div>
+        <h3>Where Pip steps aside</h3>
+        <p>You won't see Pip on serious news, remembrance, security rules, or medical and accessibility information. Plain words matter most there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. how she helps -->
+<section class="sec white" id="help" aria-labelledby="help-h">
+  <div class="wrap">
+    <h2 id="help-h">How Pip helps</h2>
+    <p class="lead">Pip has three jobs, one for each letter of her name. Each has its own colour, so when you spot the colour you know what kind of help is coming.</p>
+    <div class="help">
+      <article class="helpcard" style="--c:var(--plan)">
+        <div class="top"><b aria-hidden="true">P</b><span class="pip pip-anim" data-pip="map" data-pip-title="Pip holding a map"></span></div>
+        <div class="bot">
+          <h3>Plan it with Pip</h3>
+          <span class="word">P is for Plan</span>
+          <p>Picking your show, booking tickets and parking, and working out your day.</p>
+          <ul><li>Pick the right show for you</li><li>Sort your tickets and parking</li><li>Work out your day</li></ul>
+          <div class="links">
+            <a class="go" href="https://www.ukairshowguide.co.uk/first-airshow-which-show" target="_top">Which show suits you?</a>
+            <a href="https://www.ukairshowguide.co.uk/uk-airshow-calendar" target="_top">Airshow calendar</a>
+          </div>
+        </div>
+      </article>
+      <article class="helpcard" style="--c:var(--inform)">
+        <div class="top"><b aria-hidden="true">I</b><span class="pip pip-anim" data-pip="tip" data-pip-title="Pip giving a tip with a wink"></span></div>
+        <div class="bot">
+          <h3>Pip explains</h3>
+          <span class="word">I is for Inform</span>
+          <p>The facts you need, plus short cartoons that each explain one airshow thing in under a minute.</p>
+          <ul><li>The dates and the line up</li><li>How to get there</li><li>The rules on site</li></ul>
+          <div class="links">
+            <a class="go" href="https://www.ukairshowguide.co.uk/planning-your-first-airshow" target="_top">Your first airshow</a>
+            <a href="https://www.ukairshowguide.co.uk/airshow-questions" target="_top">Questions and answers</a>
+          </div>
+        </div>
+      </article>
+      <article class="helpcard" style="--c:var(--prepare)">
+        <div class="top"><b aria-hidden="true">P</b><span class="pip pip-anim" data-pip="loud" data-pip-title="Pip wearing yellow ear defenders"></span></div>
+        <div class="bot">
+          <h3>Pack it, Pip!</h3>
+          <span class="word">P is for Prepare</span>
+          <p>What to pack, protecting little ears, the weather and getting home.</p>
+          <ul><li>What to pack</li><li>Little ears protected</li><li>The weather and getting home</li></ul>
+          <div class="links">
+            <a class="go" href="https://www.ukairshowguide.co.uk/build-your-kit-calculator" target="_top">Build your kit list</a>
+            <a href="https://www.ukairshowguide.co.uk/night-before-an-airshow" target="_top">The night before</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="trust"><b>Every tip Pip shares is written and checked by Jack,</b> who writes this guide. Pip is the friendly face; the facts stay the same.</p>
+  </div>
+</section>
+
+<!-- 6. videos for kids -->
+<section class="sec vids-sec" id="videos" aria-labelledby="vids-h">
+  <div class="wrap">
+    <div class="vids-head">
+      <div>
+        <h2 id="vids-h">Watch Pip: short videos for kids</h2>
+        <p class="lead">We've made short animated videos with Pip for children. They show how an airshow day works, from planning the trip to packing the bag, so little ones know what to expect. They're fun to watch, too.</p>
+      </div>
+      <span class="pip pip-anim" data-pip="cheer" data-pip-title="Pip cheering"></span>
+    </div>
+
+    <div class="vids" id="vids"></div>
+
+    <div class="parents">
+      <div>
+        <h3>A note for parents</h3>
+        <ul>
+          <li>The videos are short, so they fit in before bedtime or on the journey.</li>
+          <li>Watch together the week before a show. It helps children know what the day will be like.</li>
+          <li>Pip never asks children to message, sign up or share.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>More Pip on YouTube</h3>
+        <ul>
+          <li>New Pip videos go on our YouTube channel, next to the airshow videos.</li>
+          <li>Subscribe so you don't miss the next one.</li>
+        </ul>
+        <a class="yt" href="https://www.youtube.com/@TheBigGuidetoUKAirShows?sub_confirmation=1" target="_blank" rel="noopener">Our YouTube channel</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. promise -->
+<section class="sec" aria-labelledby="promise-h">
+  <div class="wrap">
+    <div class="card promise">
+      <span class="pip pip-anim" data-pip="loud" data-pip-title="Pip wearing ear defenders"></span>
+      <div>
+        <h2 id="promise-h" class="vh">Pip's ear defender promise</h2>
+        <blockquote>"When it gets loud, my ear defenders go on."</blockquote>
+        <p>That's Pip's promise. Fast jets are very loud, so pack ear defenders for little ears and put them on before the flying starts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="close">
+  <div class="wrap">
+    <span class="pip pip-anim pip-wave" data-pip="hello" data-pip-title="Pip waving goodbye"></span>
+    <h2>See Pip? <span>It must be airshow season.</span></h2>
+    <p class="ppp"><span class="p1">Plan.</span> <span class="i">Inform.</span> <span class="p2">Prepare.</span></p>
+    <p class="find">Find Pip on Instagram, Facebook and YouTube.</p>
+    <div class="socials">
+      <a href="https://www.instagram.com/ukairshowguide/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/share/19Ywfe4EcE/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.youtube.com/@TheBigGuidetoUKAirShows" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <p class="note"><b>A note for parents.</b> Pip never asks children to message, sign up or share, and nothing with Pip on it needs an email address to print. Pip is an original character made for The Big Guide to UK Airshows.</p>
+  </div>
+</footer>
+
+<script src="pip/mascot.js"></script>
+<script>
+(function(){
+  /* The kids' videos. Each mp4 goes in pip/videos/ next to its cover picture.
+     Until a file is there, its card shows the cover with a "coming soon" note. */
+  var VIDEOS=[
+    {file:'meet-pip-who-i-am-wide', size:'big', tag:'Meet Pip', c:'var(--teal-dk)',
+     title:'Hello, I\'m Pip!',
+     text:'Pip tells you all about herself: who she is, who she\'s for, how she can help and where you\'ll see her.'},
+    {file:'meet-pip-cartoon-tall', size:'tall', tag:'For phones', c:'var(--red)',
+     title:'See Pip? It must be airshow season',
+     text:'A quick cartoon hello from Pip, made tall to watch on a phone.'},
+    {file:'meet-pip-family-wide', size:'', tag:'Show day', c:'var(--blue)',
+     title:'A family airshow day with Pip',
+     text:'Follow one family as Pip helps them plan the show, pack the bag (ear defenders too!), get there and enjoy the Red Arrows.'},
+    {file:'plan-it-with-pip-wide', size:'', tag:'Plan it with Pip', c:'var(--plan)',
+     title:'Six steps to a brilliant airshow day',
+     text:'From picking your show to show day itself, Pip walks you through it one step at a time.'}
+  ];
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var box=document.getElementById('vids');
+  box.innerHTML=VIDEOS.map(function(v,i){
+    return '<article class="vid'+(v.size?' '+v.size:'')+'" style="--c:'+v.c+'">'+
+      '<div class="screen"><img src="pip/videos/'+v.file+'-cover.jpg" alt="">'+
+      '<button class="play" type="button" data-v="'+i+'" aria-label="Play: '+esc(v.title)+'"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></button></div>'+
+      '<div class="info"><span class="tag">'+esc(v.tag)+'</span><h3>'+esc(v.title)+'</h3><p>'+esc(v.text)+'</p></div></article>';
+  }).join('');
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('.play'); if(!b) return;
+    var v=VIDEOS[+b.getAttribute('data-v')], scr=b.parentNode;
+    var vid=document.createElement('video');
+    vid.src='pip/videos/'+v.file+'.mp4';
+    vid.poster='pip/videos/'+v.file+'-cover.jpg';
+    vid.controls=true; vid.playsInline=true; vid.setAttribute('playsinline','');
+    vid.setAttribute('aria-label',v.title);
+    vid.addEventListener('error',function(){
+      scr.innerHTML='<img src="pip/videos/'+v.file+'-cover.jpg" alt=""><p class="soon" role="status">This video is coming soon. It will be on our YouTube channel too.</p>';
+    });
+    b.remove(); scr.appendChild(vid);
+    var p=vid.play(); if(p&&p.catch) p.catch(function(){});
+    vid.focus();
+  });
+})();
+</script>
+<script src="https://jskedge1.github.io/airshow-pages/links.js"></script>
+<script src="https://jskedge1.github.io/airshow-pages/back-tab.js" defer></script>
+</body>
+</html>
