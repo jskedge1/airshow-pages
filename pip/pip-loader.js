@@ -193,7 +193,7 @@
    Load it as early as possible, in the Wix head, so it covers the page before anything shows:
      <script src="https://jskedge1.github.io/airshow-pages/pip/pip-loader.js"></script>
    It fades away once the page (and any GitHub page inside it) is ready: at least 0.7 s so it never
-   flashes, at most 4 s so nobody waits on a slow advert or widget.
+   flashes, at most 4 s so nobody waits on a slow advert or widget (9 s on a show page, while its big GitHub page is still coming).
    Pip steps aside on serious pages (news, remembrance, security, medical and accessibility, policies):
    add more to STEP_ASIDE below. Pip is drawn by pip/mascot.js, copied in at the top of this file so it needs one download. Add ?pipstay to a page address to keep the screen up until you tap it. */
 (function () {
@@ -203,7 +203,7 @@
   if (STEP_ASIDE.test(location.pathname)) return;
   if (!window.UKAGMascot) return;
 
-  var MIN = 700, MAX = 4000, FADE = 500, start = Date.now(), done = false;
+  var MIN = 700, MAX = 4000, WAIT_MAX = 9000, FADE = 500, start = Date.now(), done = false;
   var css = ''
     + '#pip-load{position:fixed;inset:0;z-index:2147483000;background:#13293C;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity ' + FADE + 'ms ease-out}'
     + '#pip-load.out{opacity:0;pointer-events:none}'
@@ -245,12 +245,24 @@
   if (/[?&]pipstay\b/.test(location.search)) return;
 
   // Ready when the page has loaded, or a GitHub page inside it says it is ready, whichever comes first.
-  // If the page is built from a GitHub page that is still on its way, wait for that instead.
-  window.addEventListener('load', function () {
+  // Show pages are built from a big GitHub page that Wix only asks for after the site has loaded, so at the
+  // load event it may not exist yet. wait for it (fixed 29 Nov 2026,
+  // Pip used to leave before the download had even started).
+  var cap;
+  function waitLonger() { clearTimeout(cap); cap = setTimeout(hide, Math.max(0, WAIT_MAX - (Date.now() - start))); }
+  // The big show pages (slugs as in links.js). Wix only asks for the GitHub page after the site itself has loaded,
+  // so at the load event it does not exist yet: go by the address instead. Other pages leave at load as before.
+  var SHOW = /^\/(riat|cosfordairshow|duxfordairshows|shuttleworthairshows|little-gransden-air-and-car-show|eastbourneairshow|clactonairshow|walesairshow|midlandsairfestival|blackpool-air-show|southport-air-show|international-ayr-show|headcorn-air-show)\/?$/i;
+  var isShowPage = SHOW.test(location.pathname);
+  function showPageComing() {
     var ap = document.querySelector('airshow-page[src]');
-    if (!ap || ap._ready_) hide();
+    return ap ? !ap._ready_ : isShowPage;
+  }
+  if (isShowPage) waitLonger();
+  window.addEventListener('load', function () {
+    if (!showPageComing()) hide();
   });
   document.addEventListener('airshow-page-ready', hide, true);
   document.addEventListener('airshow-page-failed', hide, true);
-  setTimeout(hide, MAX);
+  if (!isShowPage) cap = setTimeout(hide, MAX);
 })();
