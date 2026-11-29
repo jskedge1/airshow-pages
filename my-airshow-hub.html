@@ -5432,9 +5432,13 @@ html[data-look="clean"] .hh-scan,html[data-look="clean"] .hh-sweep,html[data-loo
   }
 
   /* ---------- phones: bring an opened tool into view ---------- */
+  var popHome = null;
   document.addEventListener("click", function (e) {
-    if (!e.target.closest || !e.target.closest(".lg-tool") || window.innerWidth > 700) return;
-    setTimeout(function () { var p = $("lgPop"); if (p && !p.hidden) p.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80);
+    var tool = e.target.closest && e.target.closest(".lg-tool"), pop = $("lgPop"); if (!tool || !pop) return;
+    if (!popHome) popHome = { parent: pop.parentNode, next: pop.nextSibling };
+    if (window.innerWidth > 700) { if (pop.parentNode !== popHome.parent) popHome.parent.insertBefore(pop, popHome.next); return; }
+    tool.insertAdjacentElement("afterend", pop); /* phones: open right under the tool you tapped */
+    setTimeout(function () { if (!pop.hidden) pop.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 80);
   });
 
   window.ukagPlan = {
