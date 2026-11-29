@@ -2736,7 +2736,7 @@ var SHOWPIC={"riat":"https://jskedge1.github.io/airshow-pages/hub-img/c4992b614e
   /* ---------- load ---------- */
   function load() {
     return call("getHub").then(function (hub) {
-      S.hub = hub;
+      S.hub = hub; if (window.ukagPlan) window.ukagPlan.loaded(hub);
       $("loading").hidden = true;
       if (!hub.member) { hubSummary(); load.helloDone = false; document.body.classList.remove("is-member"); $("guest").hidden = false; $("app").hidden = true; return; }
       $("guest").hidden = true; $("app").hidden = false; $("lgOut").hidden = true;
@@ -2929,6 +2929,7 @@ var SHOWPIC={"riat":"https://jskedge1.github.io/airshow-pages/hub-img/c4992b614e
     renderHead(); renderTrips(); renderTripDetail(); renderUpdates(); renderKit(); renderGroup(); renderHistory(); renderPosts();
     renderComposer(); renderGoing(); renderCrew(); renderPotw(); renderSaved(); if (S.page === "community") loadFeed();
     renderHudx();
+    if (window.ukagPlan) window.ukagPlan.refresh();
   }
 
   /* ---------- header ---------- */
@@ -3001,6 +3002,7 @@ var SHOWPIC={"riat":"https://jskedge1.github.io/airshow-pages/hub-img/c4992b614e
     }
     if (p === "group") startChat(); else stopChat();
     dockSync(p);
+    if (window.ukagPlan) window.ukagPlan.page(p);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -3063,6 +3065,7 @@ var SHOWPIC={"riat":"https://jskedge1.github.io/airshow-pages/hub-img/c4992b614e
   function saveTrip(changes, now) {
     var t = trip(); if (!t) return;
     Object.assign(t, changes);
+    if (changes.todo && t._cfg && t._cfg.length) changes = Object.assign({}, changes, { todo: changes.todo.concat(t._cfg) }); /* plan settings ride along in the to-do list (plan kit) */
     saveQueue[t.id] = Object.assign(saveQueue[t.id] || {}, changes);
     clearTimeout(saveTimer);
     saveTimer = setTimeout(flush, now ? 0 : 700);
@@ -3082,11 +3085,12 @@ var SHOWPIC={"riat":"https://jskedge1.github.io/airshow-pages/hub-img/c4992b614e
     $("tStart").value = dateInput(t.start); $("tEnd").value = dateInput(t.end);
     var show = S.hub.shows.find(function (s) { return s.slug === t.showSlug; });
     $("tLink").href = show && show.link ? show.link : "#"; $("tLink").hidden = !(show && show.link);
+    if (window.ukagPlan) window.ukagPlan.trip(t);
   }
 
   function renderTodo(t) {
     var ul = clear($("todoList"));
-    (t.todo || []).forEach(function (x) {
+    (t.todo || []).filter(function (x) { return !/^cd:/.test(x.tag || ""); }).forEach(function (x) {
       var li = el("li", x.done ? "done" : "");
       var cb = el("input"); cb.type = "checkbox"; cb.id = "td-" + x.id; cb.checked = x.done;
       cb.onchange = function () { x.done = cb.checked; li.classList.toggle("done", cb.checked); saveTrip({ todo: t.todo }); countTodo(t); renderGlass(); renderTrips(); };
@@ -4916,6 +4920,7 @@ var SHOWPIC={"riat":"https://jskedge1.github.io/airshow-pages/hub-img/c4992b614e
       setTimeout(function () { if (!done) { delete pending[id]; resolve(tries > 0 ? hello(tries - 1) : {}); } }, 700);
     });
   }
+  window.ukagHub = { S: S, trip: trip, saveTrip: saveTrip, showPage: showPage, say: say, uid: uid, renderTripDetail: renderTripDetail };
   hello(40).then(function (r) { S.join = r.join || ""; S.pageUrl = r.pageUrl || ""; if (r.loggedOut) $("lgOut").hidden = false; S.startPage = r.page || ""; if (S.startPage === "forum") window.ukagNext = "forum"; }).then(load);
 })();
 </script>
@@ -5088,5 +5093,368 @@ html[data-look="clean"] .hh-scan,html[data-look="clean"] .hh-sweep,html[data-loo
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
 })();
 </script>
+<!-- plan-kit -->
+<!-- Plan kit (29 Nov 2026, Jack): more planning help in My Airshow Hub. Lives at the end of my-airshow-hub.html and
+     talks to the hub through window.ukagHub (set in the main script) and the ukagPlan hooks.
+     - Trip plan tools: getting there links and a "leave by" time, add to calendar, print the plan
+     - Countdown checklist: timed to-dos (6 weeks, 1 week, night before, show morning), saved as to-do items tagged cd:*
+     - Compare my shows, a next steps card on the Overview, grouped tab menu, friendlier empty screens, phone fixes
+     Saved settings (journey time, arrive early) are to-do items tagged cfg:*, kept out of sight by ukagPlan.loaded().
+     Source: hub-parts/plan-kit.html (copied into my-airshow-hub.html between the plan-kit comments). -->
+<style id="plan-kit">
+/* grouped tab menu */
+.head .tabs .tg{display:flex;align-items:stretch;gap:2px;padding-right:10px;margin-right:6px;border-right:1px solid rgba(95,227,220,.18)}
+.head .tabs .tg:last-of-type{border-right:0}
+.head .tabs .tg>i{align-self:center;font:400 11px/1 "Share Tech Mono",ui-monospace,monospace;letter-spacing:.08em;color:#7FA3B6;text-transform:uppercase;font-style:normal;padding:0 6px 0 2px;white-space:nowrap}
+@media (max-width:700px){
+  .head .tabs{display:block}
+  .head .tabs .tg{flex-wrap:wrap;border-right:0;border-bottom:1px solid rgba(95,227,220,.14);padding:4px 0;margin:0}
+  .head .tabs .tg>i{width:100%;padding:6px 4px 2px}
+  .head .tabs .tg button{padding:10px 12px;font-size:14px}
+}
+/* friendlier empty screens */
+.empty{display:grid;justify-items:center;gap:10px;padding:26px 16px!important;border:1px dashed rgba(95,227,220,.35)!important;background:rgba(5,12,17,.55);color:#C9D6E0!important;text-align:center;font-size:15px;line-height:1.5}
+.empty::before{content:"";width:34px;height:34px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235FE3DC' stroke-width='1.6'%3E%3Cpath d='M2 16l20-5-3-3-6 2-6-7H5l3 8-4 1-2-2H1z'/%3E%3C/svg%3E")}
+.empty .pk-cta{margin-top:2px}
+/* plan kit panels */
+.pk{display:grid;gap:14px}
+.pk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pk-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;background:#0B1A24;border:1px solid rgba(95,227,220,.45);color:#fff;font:600 14px/1.2 inherit;text-decoration:none;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.pk-btn:hover,.pk-btn:focus-visible{background:rgba(95,227,220,.14);border-color:#5FE3DC;transform:translateY(-1px)}
+.pk-btn.go{background:#32B4AF;border-color:#32B4AF;color:#062221}
+.pk-btn.go:hover{background:#5FE3DC}
+.pk-btn svg{width:17px;height:17px;flex:none}
+.pk-leave{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.pk-leave label{display:grid;gap:4px;font-size:13px;color:#9FB4C4}
+.pk-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 14px;background:#050C11;border-left:4px solid #5FE3DC}
+.pk-big b{font:700 30px/1 "Share Tech Mono",ui-monospace,monospace;color:#5FE3DC}
+.pk-big span{color:#C9D6E0;font-size:14px}
+.pk-note{margin:0;font-size:13px;color:#9FB4C4}
+.pk-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:8px}
+.pk-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;background:#0B1A24;border:1px solid rgba(95,227,220,.22);border-left:3px solid var(--pk-c,#32B4AF);color:#fff;text-decoration:none;font-weight:600;font-size:14px;transition:background .25s,transform .25s}
+.pk-links a:hover{background:rgba(95,227,220,.1);transform:translateX(3px)}
+.pk-links a small{display:block;font-weight:400;color:#9FB4C4;font-size:12.5px}
+/* countdown */
+.pk-cd{display:grid;gap:12px}
+.pk-ph{border:1px solid rgba(95,227,220,.2);background:rgba(5,12,17,.5)}
+.pk-ph>header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid rgba(95,227,220,.14)}
+.pk-ph>header b{font-size:15px}
+.pk-ph>header small{font:400 12px/1.2 "Share Tech Mono",ui-monospace,monospace;color:#9FB4C4;text-align:right}
+.pk-ph.now{border-color:#F5B942}.pk-ph.now>header small{color:#F5B942}
+.pk-ph.late{border-color:#D74949}.pk-ph.late>header small{color:#F3A0A0}
+.pk-ph ul{list-style:none;margin:0;padding:6px 12px 10px;display:grid;gap:2px}
+.pk-ph li label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:14.5px;line-height:1.35}
+.pk-ph li input{width:18px;height:18px;margin-top:1px;accent-color:#32B4AF;flex:none}
+.pk-ph li.done label{color:#7FA3B6;text-decoration:line-through}
+.pk-bar{height:6px;background:#0D2418;margin-top:6px}.pk-bar i{display:block;height:100%;background:#32B4AF;transition:width .4s}
+/* compare */
+.pk-cmp{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pk-cmp table{width:100%;border-collapse:collapse;min-width:640px;font-size:14px}
+.pk-cmp th,.pk-cmp td{padding:10px 10px;border-bottom:1px solid rgba(95,227,220,.14);text-align:left;vertical-align:top}
+.pk-cmp thead th{font:400 12px/1.2 "Share Tech Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#9FB4C4}
+.pk-cmp tbody th{font-weight:700;color:#fff}
+.pk-cmp td small{display:block;color:#9FB4C4;font-size:12.5px}
+.pk-tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;color:#fff}
+.pk-tag.free{background:#0E5F5B}.pk-tag.paid{background:#6950A1}
+.pk-cmp a{color:#5FE3DC}
+/* overview next steps */
+.pk-next{margin-top:14px;display:grid;gap:10px;padding:14px 16px;background:rgba(5,12,17,.78);border:1px solid rgba(95,227,220,.35);border-left:4px solid #5FE3DC;max-width:620px}
+.pk-next h3{margin:0;font:700 18px/1.15 inherit;color:#fff}
+.pk-next h3 small{display:block;font:400 12px/1.4 "Share Tech Mono",ui-monospace,monospace;color:#5FE3DC;letter-spacing:.06em;text-transform:uppercase}
+.pk-next ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.pk-next li{display:flex;gap:8px;font-size:14.5px;color:#C9D6E0}
+.pk-next li::before{content:"›";color:#5FE3DC;font-weight:700}
+/* print sheet: only shown while printing */
+#pkPrint{display:none}
+@media print{
+  html.pk-printing body>*:not(#pkPrint){display:none!important}
+  html.pk-printing #pkPrint{display:block!important;color:#000;background:#fff;font:12pt/1.45 Arial,sans-serif;padding:0}
+  #pkPrint h1{font-size:22pt;margin:0 0 4pt}#pkPrint h2{font-size:13pt;margin:14pt 0 4pt;border-bottom:1px solid #999}
+  #pkPrint table{border-collapse:collapse;width:100%}#pkPrint td{padding:3pt 6pt;border-bottom:1px solid #ddd;vertical-align:top}
+  #pkPrint .box{display:inline-block;width:10pt;height:10pt;border:1px solid #000;margin-right:6pt;vertical-align:-1pt}
+}
+/* phones: the tool pop-out sits in the page flow under the tools, so nothing hides behind the site menu */
+@media (max-width:700px){
+  #guest .lg-pop{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:auto!important;margin:14px 0 4px}
+  #guest .lg-pop.open{animation:none}
+}
+</style>
+<div id="pkPrint" aria-hidden="true"></div>
+<script id="plan-kit-js">
+(function () {
+  var SITE = "https://www.ukairshowguide.co.uk";
+  /* facts for the featured shows (from home.html SHOWS and FREE), matched by slug or name */
+  var FACTS = [
+    ["riat", "Military airbase", 0, "/train-to-riat", "/riat"], ["cosford", "Military airbase", 0, "/train-to-cosford", "/cosfordairshow"],
+    ["eastbourne", "Seaside", 1, "/train-to-eastbourne", "/eastbourneairshow"], ["airbourne", "Seaside", 1, "/train-to-eastbourne", "/eastbourneairshow"],
+    ["clacton", "Seaside", 1, "/train-to-clacton", "/clactonairshow"], ["southport", "Seaside", 1, "/train-to-southport", "/southport-air-show"],
+    ["blackpool", "Seaside", 1, "/train-to-blackpool", "/blackpool-air-show"], ["ayr", "Seaside", 1, "/train-to-ayr", "/international-ayr-show"],
+    ["wales", "Seaside", 1, "/train-to-swansea", "/walesairshow"], ["swansea", "Seaside", 1, "/train-to-swansea", "/walesairshow"],
+    ["duxford", "Historic and vintage", 0, "/train-to-duxford", "/duxfordairshows"], ["shuttleworth", "Historic and vintage", 0, "/train-to-shuttleworth", "/shuttleworthairshows"],
+    ["midlands", "Family and grass roots", 0, "/train-to-midlands", "/midlandsairfestival"], ["gransden", "Family and grass roots", 0, "/train-to-little-gransden", "/little-gransden-air-and-car-show"],
+    ["headcorn", "Family and grass roots", 0, "/train-to-headcorn", "/headcorn-air-show"]
+  ];
+  function facts(t) {
+    var key = ((t.showSlug || "") + " " + (t.showName || "")).toLowerCase();
+    for (var i = 0; i < FACTS.length; i++) if (key.indexOf(FACTS[i][0]) > -1) return { type: FACTS[i][1], free: !!FACTS[i][2], train: FACTS[i][3], page: FACTS[i][4] };
+    return null;
+  }
+  /* the countdown checklist: [phase key, label, days before the show, items] */
+  var PHASES = [
+    ["6w", "6 weeks before", 42, ["Book tickets (and parking if the show sells it)", "Book somewhere to stay or a campsite", "Check the show's travel page and book trains or coaches", "Set a budget for the trip"]],
+    ["1w", "1 week before", 7, ["Check the weather forecast", "Check train times and any engineering works", "Check the line-up for changes", "Plan where to meet if you are going as a group"]],
+    ["nb", "The night before", 1, ["Charge your phone, camera batteries and a power bank", "Pack ear defenders, sun cream and a waterproof", "Print or download your tickets", "Set your alarm for your leave by time"]],
+    ["md", "Show morning", 0, ["Check the show's social media for gate or parking news", "Take snacks and water", "Leave by your leave by time"]]
+  ];
+  var H = null, svg = {
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+    print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></svg>',
+    g: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>'
+  };
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function days(d) { return d ? Math.ceil((new Date(d).getTime() - Date.now()) / 864e5) : null; }
+  function fmtDate(d) { return new Date(d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }); }
+  function short(t) { return (t.showName || "").replace(/^The /, "").split(/[,:(]/)[0]; }
+  function hm(s) { var m = /(\d{1,2})[:.](\d{2})/.exec(s || ""); return m ? (+m[1]) * 60 + (+m[2]) : null; }
+  function clock(min) { min = ((min % 1440) + 1440) % 1440; return String(Math.floor(min / 60)).padStart(2, "0") + ":" + String(min % 60).padStart(2, "0"); }
+
+  /* hidden settings kept with the trip */
+  function cfg(t, k) { var x = (t._cfg || []).find(function (c) { return c.tag === "cfg:" + k; }); return x ? x.t : ""; }
+  function setCfg(t, k, v) {
+    t._cfg = (t._cfg || []).filter(function (c) { return c.tag !== "cfg:" + k; });
+    if (v !== "" && v != null) t._cfg.push({ id: H.uid(), t: String(v).slice(0, 80), d: "", tag: "cfg:" + k, done: false });
+    H.saveTrip({ todo: t.todo || [] });
+  }
+  function leave(t) {
+    var gates = hm(t.gatesOpen), j = +cfg(t, "journey") || 0, early = cfg(t, "early") === "" ? 30 : +cfg(t, "early");
+    if (gates === null || !j) return null;
+    return { at: clock(gates - early - j), gates: clock(gates), j: j, early: early };
+  }
+
+  /* ---------- add to calendar ---------- */
+  function icsDate(d) { return new Date(d).toISOString().slice(0, 10).replace(/-/g, ""); }
+  function calFile(t) {
+    var f = facts(t), lv = leave(t), end = new Date(t.end || t.start); end.setDate(end.getDate() + 1);
+    var desc = [t.showName, t.gatesOpen ? "Gates open " + t.gatesOpen : "", lv ? "Leave by " + lv.at : "", f ? "Guide: " + SITE + f.page : ""].filter(Boolean).join("\\n");
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//UK Airshow Guide//My Airshow Hub//EN", "BEGIN:VEVENT",
+      "UID:" + t.id + "@ukairshowguide.co.uk", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
+      "DTSTART;VALUE=DATE:" + icsDate(t.start), "DTEND;VALUE=DATE:" + icsDate(end), "SUMMARY:" + t.showName,
+      "DESCRIPTION:" + desc, f ? "URL:" + SITE + f.page : "",
+      "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + t.showName + " is tomorrow", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"].filter(Boolean);
+    return lines.join("\r\n");
+  }
+  function gcal(t) {
+    var f = facts(t), lv = leave(t), end = new Date(t.end || t.start); end.setDate(end.getDate() + 1);
+    var details = [t.gatesOpen ? "Gates open " + t.gatesOpen : "", lv ? "Leave by " + lv.at : "", f ? SITE + f.page : ""].filter(Boolean).join("\n");
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(t.showName) + "&dates=" + icsDate(t.start) + "/" + icsDate(end) + "&details=" + encodeURIComponent(details);
+  }
+
+  /* ---------- print the plan ---------- */
+  function printPlan(t) {
+    var f = facts(t), lv = leave(t), bud = (t.budget || []), tot = bud.reduce(function (s, x) { return s + (+x.amount || 0); }, 0);
+    var todo = (t.todo || []), tl = (t.timeline || []).slice().sort(function (a, b) { return (a.time || "").localeCompare(b.time || ""); });
+    var h = "<h1>" + esc(t.showName) + "</h1><p>" + esc(t.start ? fmtDate(t.start) + (t.end && t.end !== t.start ? " to " + fmtDate(t.end) : "") : "Date to be confirmed") +
+      (t.gatesOpen ? " · Gates open " + esc(t.gatesOpen) : "") + (lv ? " · <b>Leave by " + lv.at + "</b>" : "") + "</p>";
+    h += "<h2>Getting there</h2><p>" + esc(t.travel || "Not set yet") + (lv ? " · journey " + lv.j + " min, arriving " + lv.early + " min before the gates open" : "") + "</p>";
+    if (tl.length) h += "<h2>My day</h2><table>" + tl.map(function (x) { return "<tr><td>" + esc(x.time) + "</td><td>" + esc(x.text) + "</td></tr>"; }).join("") + "</table>";
+    if (todo.length) h += "<h2>Still to do</h2>" + todo.filter(function (x) { return !x.done; }).map(function (x) { return "<div><span class='box'></span>" + esc(x.t) + "</div>"; }).join("");
+    if (bud.length) h += "<h2>Budget</h2><table>" + bud.map(function (x) { return "<tr><td>" + esc(x.label) + "</td><td>£" + (+x.amount || 0) + "</td></tr>"; }).join("") + "<tr><td><b>Total</b></td><td><b>£" + tot + "</b>" + (t.budgetLimit ? " of £" + t.budgetLimit : "") + "</td></tr></table>";
+    h += "<h2>Packing</h2>" + ["Tickets", "Ear defenders", "Sun cream and hat", "Waterproof", "Water and snacks", "Phone and power bank", "Chair or blanket"].map(function (x) { return "<div><span class='box'></span>" + x + "</div>"; }).join("");
+    h += "<p style='margin-top:16pt;font-size:9pt'>Printed from My Airshow Hub, The Big Guide to UK Airshows. Check the official show website before you travel." + (f ? " Guide: " + SITE + f.page : "") + "</p>";
+    $("pkPrint").innerHTML = h;
+    document.documentElement.classList.add("pk-printing");
+    setTimeout(function () { try { window.print(); } catch (e) {} setTimeout(function () { document.documentElement.classList.remove("pk-printing"); }, 500); }, 50);
+  }
+
+  /* ---------- trip plan tools (in My Trips) ---------- */
+  function ensureTripPanels() {
+    if ($("pkTools")) return;
+    var detail = $("tripDetail"); if (!detail) return;
+    var col = detail.querySelector(".col"); if (!col) return;
+    var a = document.createElement("section"); a.className = "panel"; a.id = "pkTools";
+    a.innerHTML = '<header class="p"><h3>Getting There And Your Plan</h3><small id="pkToolsShow"></small></header><div class="pbody pk">' +
+      '<div class="pk-leave"><label>Journey time (minutes)<input class="input" id="pkJourney" type="number" min="5" max="600" step="5" placeholder="90"></label>' +
+      '<label>Arrive before gates open (minutes)<input class="input" id="pkEarly" type="number" min="0" max="240" step="5" placeholder="30"></label></div>' +
+      '<div class="pk-big" id="pkLeave"></div><div class="pk-links" id="pkLinks"></div>' +
+      '<div class="pk-row"><a class="pk-btn" id="pkGcal" target="_blank" rel="noopener">' + svg.g + 'Add to Google Calendar</a>' +
+      '<a class="pk-btn" id="pkIcs" download="airshow.ics">' + svg.cal + 'Calendar file (iPhone, Outlook)</a>' +
+      '<button class="pk-btn" id="pkPrintBtn" type="button">' + svg.print + 'Print my plan</button></div></div>';
+    col.insertBefore(a, col.firstChild);
+    var b = document.createElement("section"); b.className = "panel"; b.id = "pkCount";
+    b.innerHTML = '<header class="p"><h3>Countdown Checklist</h3><small id="pkCountLeft"></small></header><div class="pbody pk-cd" id="pkCd"></div>';
+    a.parentNode.insertBefore(b, a.nextSibling);
+    $("pkJourney").addEventListener("change", function () { var t = H.trip(); if (t) { setCfg(t, "journey", this.value ? Math.max(0, Math.round(+this.value)) : ""); tripTools(t); } });
+    $("pkEarly").addEventListener("change", function () { var t = H.trip(); if (t) { setCfg(t, "early", this.value === "" ? "" : Math.max(0, Math.round(+this.value))); tripTools(t); } });
+    $("pkPrintBtn").addEventListener("click", function () { var t = H.trip(); if (t) printPlan(t); });
+    var tg = $("tGates"); if (tg) tg.addEventListener("input", function () { var t = H.trip(); if (t) { t.gatesOpen = tg.value; tripTools(t); } });
+  }
+  function tripTools(t) {
+    ensureTripPanels(); if (!$("pkTools")) return;
+    var f = facts(t), lv = leave(t);
+    $("pkToolsShow").textContent = short(t);
+    $("pkJourney").value = cfg(t, "journey"); $("pkEarly").value = cfg(t, "early");
+    $("pkLeave").innerHTML = lv ? "<b>" + lv.at + "</b><span>Leave by this time to arrive " + lv.early + " minutes before the gates open at " + lv.gates + ".</span>"
+      : "<span>" + (hm(t.gatesOpen) === null ? "Add the gates open time in Trip Details below, and your journey time here, to get a leave by time." : "Add your journey time to get a leave by time.") + "</span>";
+    var links = [];
+    if (f) {
+      links.push(["Show guide", "Parking, where to watch, line-up", SITE + f.page, "#32B4AF"]);
+      links.push(["By train", "Stations, trains and the last way home", SITE + f.train, "#6950A1"]);
+    } else if (t.showSlug) {
+      var sh = (H.S.hub.shows || []).find(function (s) { return s.slug === t.showSlug; });
+      if (sh && sh.link) links.push(["Show guide", "Parking, where to watch, line-up", sh.link, "#32B4AF"]);
+    }
+    links.push(["Public transport", "Buses, coaches and park and ride", SITE + "/airshow-public-transport", "#00A6E2"]);
+    links.push(["Getting there tips", "Driving, parking and arriving early", SITE + "/first-airshow-getting-there", "#D74949"]);
+    $("pkLinks").innerHTML = links.map(function (l) { return '<a href="' + esc(l[2]) + '" target="_top" style="--pk-c:' + l[3] + '"><span>' + esc(l[0]) + "<small>" + esc(l[1]) + "</small></span><span aria-hidden='true'>→</span></a>"; }).join("");
+    var ok = !!t.start;
+    $("pkGcal").hidden = !ok; $("pkIcs").hidden = !ok;
+    if (ok) {
+      $("pkGcal").href = gcal(t);
+      $("pkIcs").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(calFile(t));
+      $("pkIcs").setAttribute("download", short(t).replace(/[^\w]+/g, "-").toLowerCase() + ".ics");
+    }
+    countdown(t);
+  }
+
+  /* ---------- countdown checklist ---------- */
+  function countdown(t) {
+    var box = $("pkCd"); if (!box) return;
+    var items = (t.todo || []).filter(function (x) { return /^cd:/.test(x.tag || ""); });
+    if (!items.length) {
+      box.innerHTML = '<div class="empty">A timed checklist for this show: what to sort 6 weeks before, the week before, the night before and on the morning.' +
+        '<button class="pk-btn go pk-cta" type="button" id="pkAddCd">Add the countdown checklist</button></div>';
+      $("pkCountLeft").textContent = "";
+      $("pkAddCd").onclick = function () {
+        var add = [];
+        PHASES.forEach(function (p) { p[3].forEach(function (txt) { add.push({ id: H.uid(), t: txt.slice(0, 80), d: p[1], tag: "cd:" + p[0], done: false }); }); });
+        t.todo = (t.todo || []).concat(add);
+        H.saveTrip({ todo: t.todo }); countdown(t); H.say && H.say("Countdown checklist added");
+      };
+      return;
+    }
+    var left = items.filter(function (x) { return !x.done; }).length, dd = days(t.start);
+    $("pkCountLeft").textContent = left ? left + " left" : "All done";
+    box.innerHTML = "";
+    PHASES.forEach(function (p) {
+      var mine = items.filter(function (x) { return x.tag === "cd:" + p[0]; }); if (!mine.length) return;
+      var due = t.start ? new Date(new Date(t.start).getTime() - p[2] * 864e5) : null, open = mine.filter(function (x) { return !x.done; }).length;
+      var state = "", when = due ? "By " + fmtDate(due) : "Date to be confirmed";
+      if (due && open) { var dl = Math.ceil((due.getTime() - Date.now()) / 864e5); if (dl < 0) { state = "late"; when = "Due " + fmtDate(due) + " · overdue"; } else if (dl <= 7) { state = "now"; when = dl === 0 ? "Due today" : "Due in " + dl + (dl === 1 ? " day" : " days"); } }
+      if (!open) when = "Done";
+      var ph = document.createElement("div"); ph.className = "pk-ph " + state;
+      ph.innerHTML = "<header><b>" + esc(p[1]) + "</b><small>" + esc(when) + "</small></header>";
+      var ul = document.createElement("ul");
+      mine.forEach(function (x) {
+        var li = document.createElement("li"); if (x.done) li.className = "done";
+        var lab = document.createElement("label"), cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!x.done;
+        cb.onchange = function () { x.done = cb.checked; li.classList.toggle("done", cb.checked); H.saveTrip({ todo: t.todo }); countdown(t); };
+        lab.appendChild(cb); lab.appendChild(document.createTextNode(x.t)); li.appendChild(lab); ul.appendChild(li);
+      });
+      ph.appendChild(ul);
+      var bar = document.createElement("div"); bar.className = "pk-bar"; bar.innerHTML = "<i style='width:" + Math.round(100 * (mine.length - open) / mine.length) + "%'></i>"; ph.appendChild(bar);
+      box.appendChild(ph);
+    });
+    if (dd !== null && dd < -1) box.insertAdjacentHTML("afterbegin", '<p class="pk-note">This show has been and gone. Tick anything left or remove the trip.</p>');
+  }
+
+  /* ---------- compare my shows (in My Trips, under the trip cards) ---------- */
+  function compare() {
+    var hub = H.S.hub, trips = (hub && hub.trips) || [], cards = $("tripCards"); if (!cards) return;
+    var sec = $("pkCompare");
+    if (trips.length < 2) { if (sec) sec.hidden = true; return; }
+    if (!sec) {
+      sec = document.createElement("section"); sec.id = "pkCompare";
+      sec.innerHTML = '<details class="panel"><summary class="pk-btn" style="margin:10px 0">Compare my shows</summary><div class="pk-cmp" id="pkCmp"></div></details>';
+      cards.parentNode.appendChild(sec);
+    }
+    sec.hidden = false;
+    var rows = trips.slice().sort(function (a, b) { return (a.start || "9").localeCompare(b.start || "9"); }).map(function (t) {
+      var f = facts(t), d = days(t.start), lv = leave(t), todo = (t.todo || []), open = todo.filter(function (x) { return !x.done; }).length;
+      var tot = (t.budget || []).reduce(function (s, x) { return s + (+x.amount || 0); }, 0);
+      return "<tr><th>" + esc(short(t)) + (f ? "<small>" + esc(f.type) + "</small>" : "") + "</th>" +
+        "<td>" + (t.start ? esc(fmtDate(t.start)) + "<small>" + (d === null ? "" : d > 0 ? d + " days to go" : d === 0 ? "Today" : "Been and gone") + "</small>" : "To be confirmed") + "</td>" +
+        "<td>" + (f ? '<span class="pk-tag ' + (f.free ? "free" : "paid") + '">' + (f.free ? "Free to watch" : "Ticketed") + "</span>" : "") + "</td>" +
+        "<td>" + (tot ? "£" + tot : "Not set") + (t.budgetLimit ? "<small>of £" + t.budgetLimit + "</small>" : "") + "</td>" +
+        "<td>" + (open ? open + " to do" : todo.length ? "All done" : "Nothing yet") + "</td>" +
+        "<td>" + (lv ? "Leave " + lv.at + "<small>gates " + lv.gates + "</small>" : (t.gatesOpen ? "Gates " + esc(t.gatesOpen) : "Not set")) + "</td>" +
+        "<td>" + (f ? '<a href="' + SITE + f.page + '" target="_top">Guide</a> · <a href="' + SITE + f.train + '" target="_top">Train</a>' : "") + "</td></tr>";
+    }).join("");
+    $("pkCmp").innerHTML = "<table><thead><tr><th>Show</th><th>When</th><th>Entry</th><th>My budget</th><th>To do</th><th>Leave by</th><th>Guides</th></tr></thead><tbody>" + rows + "</tbody></table>";
+  }
+
+  /* ---------- overview: next steps for the next show ---------- */
+  function overview() {
+    var hub = H.S.hub; if (!hub || !hub.member) return;
+    var brief = $("o2Brief"); if (!brief) return;
+    var card = $("pkNext");
+    var next = (hub.trips || []).filter(function (t) { var d = days(t.start); return d !== null && d >= 0; }).sort(function (a, b) { return a.start.localeCompare(b.start); })[0];
+    if (!next) { if (card) card.hidden = true; return; }
+    if (!card) { card = document.createElement("div"); card.id = "pkNext"; card.className = "pk-next"; brief.parentNode.insertBefore(card, brief.nextSibling); }
+    card.hidden = false;
+    var d = days(next.start), lv = leave(next), open = (next.todo || []).filter(function (x) { return !x.done; });
+    var dueNow = open.filter(function (x) { var p = PHASES.find(function (q) { return x.tag === "cd:" + q[0]; }); return p && d - p[2] <= 7; });
+    var list = (dueNow.length ? dueNow : open).slice(0, 3).map(function (x) { return "<li>" + esc(x.t) + "</li>"; }).join("");
+    var f = facts(next);
+    card.innerHTML = "<h3><small>Next up · " + (d === 0 ? "today" : d === 1 ? "tomorrow" : "in " + d + " days") + "</small>" + esc(next.showName) + "</h3>" +
+      (list ? "<ul>" + list + "</ul>" : "<p class='pk-note'>Nothing left to sort. Nice work.</p>") +
+      (lv ? "<p class='pk-note'>Leave by <b style='color:#5FE3DC'>" + lv.at + "</b> to arrive before the gates open at " + lv.gates + ".</p>" : "") +
+      "<div class='pk-row'><button class='pk-btn go' type='button' data-pkopen='" + esc(next.id) + "'>Open my plan</button>" +
+      (f ? "<a class='pk-btn' href='" + SITE + f.train + "' target='_top'>Getting there</a><a class='pk-btn' href='" + SITE + f.page + "' target='_top'>Show guide</a>" : "") + "</div>";
+    card.querySelector("[data-pkopen]").onclick = function () { H.showPage("trips"); var c = document.querySelector('#tripCards .days[data-id="' + next.id + '"]'); c = c && c.closest("button"); if (c) c.click(); else { H.S.tripId = next.id; H.renderTripDetail(); } };
+  }
+
+  /* ---------- grouped tab menu ---------- */
+  function groupTabs() {
+    var nav = document.querySelector(".head .tabs"); if (!nav || nav.dataset.pk) return;
+    var G = [["Plan", ["overview", "briefing", "trips", "kit", "saved"]], ["On the day", ["showday", "updates"]], ["Community", ["community", "group", "posts"]], ["My airshows", ["hangar", "history", "year"]]];
+    var first = nav.querySelector("button[data-p]"); if (!first) return;
+    var anchor = document.createElement("span"); anchor.hidden = true; nav.insertBefore(anchor, first);
+    G.forEach(function (g) {
+      var wrap = document.createElement("div"); wrap.className = "tg"; wrap.setAttribute("role", "group"); wrap.setAttribute("aria-label", g[0]);
+      var lab = document.createElement("i"); lab.textContent = g[0]; wrap.appendChild(lab);
+      nav.insertBefore(wrap, anchor);
+      g[1].forEach(function (k) { var b = nav.querySelector('button[data-p="' + k + '"]'); if (b) wrap.appendChild(b); });
+    });
+    anchor.remove(); nav.dataset.pk = "1";
+  }
+
+  /* ---------- friendlier empty screens ---------- */
+  function empties() {
+    var tn = $("tripNone");
+    if (tn && !tn.dataset.pk) { tn.dataset.pk = "1"; tn.innerHTML = "No shows saved yet. Pick the shows you are going to and your countdowns, checklist and plan build up here." +
+      '<a class="pk-btn go pk-cta" href="' + SITE + '/air-shows-guides" target="_top">Find your airshow</a>'; }
+    var bf = $("bfNone");
+    if (bf && !bf.dataset.pk) { bf.dataset.pk = "1"; bf.innerHTML = "Your flight briefing builds up once you save a show." +
+      '<button class="pk-btn go pk-cta" type="button" data-pkgo="trips">Go to My Trips</button>'; }
+    document.querySelectorAll("[data-pkgo]").forEach(function (b) { if (!b.dataset.pkw) { b.dataset.pkw = 1; b.onclick = function () { H.showPage(b.dataset.pkgo); }; } });
+  }
+
+  /* ---------- phones: bring an opened tool into view ---------- */
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".lg-tool") || window.innerWidth > 700) return;
+    setTimeout(function () { var p = $("lgPop"); if (p && !p.hidden) p.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80);
+  });
+
+  window.ukagPlan = {
+    loaded: function (hub) {
+      (hub.trips || []).forEach(function (t) {
+        var all = t.todo || [];
+        t._cfg = all.filter(function (x) { return /^cfg:/.test(x.tag || ""); });
+        t.todo = all.filter(function (x) { return !/^cfg:/.test(x.tag || ""); });
+      });
+    },
+    trip: function (t) { if (!H) H = window.ukagHub; if (H) { tripTools(t); compare(); } },
+    refresh: function () { if (!H) H = window.ukagHub; if (!H) return; groupTabs(); empties(); compare(); overview(); },
+    page: function (p) { if (!H) H = window.ukagHub; if (!H) return; if (p === "overview") overview(); if (p === "trips") compare(); }
+  };
+  /* the menu and empty screens exist before anyone logs in */
+  function early() { H = window.ukagHub || H; if (H) { groupTabs(); empties(); } }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", early); else early();
+})();
+</script>
+<!-- /plan-kit -->
+
 </body>
 </html>
