@@ -1,5 +1,6 @@
 // Lets Dark Cam open with no signal once it has been installed.
-const CACHE = 'darkcam-v1';
+// Online: always fetch the latest version (and keep a copy). Offline: use the copy.
+const CACHE = 'darkcam-v2';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -14,14 +15,14 @@ self.addEventListener('activate', e => {
   );
 });
 
-// Serve from the cache straight away, and refresh the cache in the background when online.
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    caches.open(CACHE).then(async c => {
-      const hit = await c.match(e.request, { ignoreSearch: true });
-      const net = fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => hit);
-      return hit || net;
-    })
+    fetch(e.request, { cache: 'no-cache' })
+      .then(r => {
+        if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+        return r;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });
