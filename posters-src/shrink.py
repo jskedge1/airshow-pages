@@ -1,7 +1,7 @@
 """Makes the poster pictures smaller. Run by build.js after it writes the PNGs.
 
 Each PNG is saved again with a 256 colour palette (the posters are flat colour, so nothing visible is lost and
-the file is about a quarter of the size). Each show and photo poster also gets a small picture for the gallery page, in
+the file is about a quarter of the size). Each show poster, photo poster and planning sheet also gets a small picture for the gallery page, in
 a thumb folder beside it. Needs: pip install pillow
 """
 import os, sys
@@ -29,7 +29,7 @@ if __name__ == '__main__':
         for f in sorted(os.listdir(folder)):
             if f.endswith('.png'):
                 n += shrink(os.path.join(folder, f))
-    for name in ('shows', 'photo'):
+    for name in ('shows', 'photo', 'planning'):
         folder = os.path.join(ROOT, name)
         if not os.path.isdir(folder):
             continue
