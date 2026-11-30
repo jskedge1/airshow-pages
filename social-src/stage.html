@@ -1,0 +1,260 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@700;800&display=swap">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0E2131;font-family:Barlow,Arial,sans-serif}
+#band{position:absolute;left:0;top:0;width:1080px;height:1080px;overflow:hidden}
+#band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform}
+#fade{position:absolute;left:0;top:760px;width:1080px;height:322px;background:linear-gradient(rgba(14,33,49,0),#0E2131)}
+#title{position:absolute;left:70px;top:1010px;width:940px}
+#title .n{font-family:'Barlow Condensed';font-weight:800;color:#F8F4EA;line-height:.92;white-space:nowrap;text-transform:uppercase}
+#title .s{font-weight:700;color:#FFC23A;font-size:42px;line-height:1.25;margin-top:20px}
+#badge{position:absolute;left:70px;top:900px;background:#D74949;color:#fff;font-family:'Barlow Condensed';font-weight:800;font-size:64px;padding:6px 26px 4px;border-radius:14px;letter-spacing:.01em}
+.tip{position:absolute;left:70px;width:900px;top:1390px;display:flex;gap:28px;align-items:flex-start;background:#1C3850;border-radius:24px;padding:34px 36px;color:#F8F4EA;font-weight:600;font-size:52px;line-height:1.22}
+.tip svg{flex:none;width:56px;height:56px;margin-top:6px}
+#end{position:absolute;inset:0;background:#0E2131;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:26px}
+#end .pip{width:420px;height:400px}
+#end .pip svg{width:100%;height:100%}
+#end .l1{font-family:'Barlow Condensed';font-weight:800;font-size:86px;color:#F8F4EA;line-height:1;text-transform:uppercase;max-width:940px}
+#end .l2{font-weight:700;font-size:46px;color:#FFC23A}
+#end .l3{font-weight:600;font-size:50px;color:#A9E3E0}
+#bar{position:absolute;left:0;bottom:0;height:10px;background:#32B4AF}
+</style></head><body>
+<div id="band"><img id="ph" alt=""></div><div id="fade"></div>
+<div id="badge" hidden>10 DAYS TO GO</div>
+<div id="title"></div>
+<div id="tips"></div>
+<div id="end"></div>
+<div id="bar"></div>
+<script>/* UK Airshow Guide mascot ("Pip", working name).
+   One function draws every pose as inline SVG, so the same character can sit in a tip box,
+   a loading state, a section header or an animation without a folder of separate drawings.
+
+     UKAGMascot.svg('hello')                      a ready-made pose
+     UKAGMascot.svg({ eyes:'wink', right:-40 })   or your own mix
+     <span data-pip="tip"></span>                 filled in automatically on page load
+
+   Options: left / right (wing angle in degrees, minus is raised), eyes (open, happy, wink, wide,
+   worried), look [x, y], mouth (smile, grin, o, flat, frown), spin (propeller turning),
+   prop (blade angle), hat, ears (ear defenders), camera, holdL / holdR (paddle, map, umbrella),
+   fly (wheels up, trails), ground (shadow), size (px), title (text for screen readers). */
+(function (root) {
+  var C = {
+    ink: '#10202F', blue: '#1F4E8C', blueLt: '#2C63AB', teal: '#32B4AF', tealDk: '#23908C',
+    red: '#D74949', redDk: '#B23535', cream: '#F8F4EA', yellow: '#FFC23A', amber: '#E39A1F',
+    glass: '#BFE6F2', grey: '#3A4450', tyre: '#2C2C2C', mouth: '#7A1F2B', white: '#FFFFFF'
+  };
+  var SW = 'stroke="' + C.ink + '" stroke-linejoin="round" stroke-linecap="round"';
+
+  var POSES = {
+    rest:    {},
+    hello:   { right: -52, eyes: 'happy', mouth: 'grin' },
+    tip:     { right: -28, left: 20, eyes: 'wink', look: [5, -2] },
+    point:   { right: -8, left: 22, look: [7, 0], mouth: 'grin' },
+    headsup: { left: -30, right: -30, eyes: 'worried', mouth: 'o', holdL: 'paddle', holdR: 'paddle' },
+    marshal: { left: -62, right: -62, mouth: 'grin', holdL: 'paddle', holdR: 'paddle', look: [0, -4] },
+    loud:    { ears: true, eyes: 'happy', mouth: 'grin', left: -12, right: -12, spin: true },
+    sun:     { hat: true, eyes: 'happy', left: 16, right: -34 },
+    rain:    { right: -56, left: 24, holdR: 'umbrella', look: [3, -6], mouth: 'flat', box: '0 -80 430 430' },
+    photo:   { camera: true, eyes: 'wink', left: 22, right: 22 },
+    map:     { left: -24, right: 20, holdL: 'map', look: [-7, -3], box: '-45 5 445 390' },
+    cheer:   { left: -58, right: -58, eyes: 'happy', mouth: 'grin' },
+    loading: { spin: true, look: [0, -6], left: 6, right: 6 },
+    oops:    { eyes: 'wide', mouth: 'o', left: 34, right: 34 },
+    fly:     { fly: true, spin: true, eyes: 'happy', mouth: 'grin', left: -6, right: -6, ground: false, box: '-40 0 480 400' }
+  };
+
+  function item(kind) {
+    if (kind === 'paddle') {
+      return '<path d="M0 8V-26" ' + SW + ' stroke-width="9" fill="none"/>' +
+        '<circle cx="0" cy="-48" r="25" fill="' + C.amber + '" ' + SW + ' stroke-width="5"/>' +
+        '<circle cx="0" cy="-48" r="12" fill="' + C.yellow + '"/>';
+    }
+    if (kind === 'map') {
+      return '<g transform="rotate(-8)"><path d="M-34 -58l22 6 24-6 22 6v48l-22-6-24 6-22-6z" fill="' + C.cream + '" ' + SW + ' stroke-width="5"/>' +
+        '<path d="M-12 -52v48M12 -58v48" stroke="' + C.ink + '" stroke-opacity=".25" stroke-width="3" fill="none"/>' +
+        '<path d="M-26 -22q10 -14 20 -4t22 -10" stroke="' + C.teal + '" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="1 7"/>' +
+        '<circle cx="20" cy="-38" r="6" fill="' + C.red + '"/></g>';
+    }
+    if (kind === 'umbrella') {
+      return '<g transform="rotate(-40)"><path d="M0 12V-120" ' + SW + ' stroke-width="7" fill="none"/>' +
+        '<path d="M-100 -118q4 -84 100 -88q96 4 100 88q-17 -20 -34 0q-16 -20 -33 0q-17 -20 -33 0q-17 -20 -33 0q-16 -20 -33 0q-17 -20 -34 0z" fill="' + C.red + '" ' + SW + ' stroke-width="5"/>' +
+        '<path d="M-33 -118q2 -60 33 -88q31 28 33 88" fill="' + C.cream + '" ' + SW + ' stroke-width="4"/>' +
+        '<path d="M0 -206v-12" ' + SW + ' stroke-width="6" fill="none"/></g>';
+    }
+    return '';
+  }
+
+  function wing(side, angle, hold) {
+    var right = side === 'r';
+    var s = '<g transform="translate(' + (right ? 265 : 135) + ' 215)' + (right ? '' : ' scale(-1 1)') + '">' +
+      '<g class="pip-wing pip-wing-' + side + '" transform="rotate(' + angle + ')">' +
+      '<path d="M0 -27L104 -19q20 2 20 19t-20 19L0 27z" fill="' + C.teal + '" ' + SW + ' stroke-width="6"/>' +
+      '<path d="M76 -21l16 1v40l-16 1z" fill="' + C.cream + '"/>' +
+      '<path d="M0 -27L104 -19q20 2 20 19t-20 19L0 27" fill="none" ' + SW + ' stroke-width="6"/>';
+    if (hold) s += '<g transform="translate(108 0) rotate(' + (-angle) + ')' + (right ? '' : ' scale(-1 1)') + '">' + item(hold) + '</g>';
+    return s + '</g></g>';
+  }
+
+  function eye(cx, kind, look) {
+    var cy = 184;
+    if (kind === 'happy') return '<path d="M' + (cx - 17) + ' ' + (cy + 6) + 'q17 -26 34 0" fill="none" ' + SW + ' stroke-width="7"/>';
+    var wide = kind === 'wide';
+    return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + (wide ? 22 : 20) + '" ry="' + (wide ? 28 : 25) + '" fill="' + C.white + '" ' + SW + ' stroke-width="4.5"/>' +
+      '<circle cx="' + (cx + look[0]) + '" cy="' + (cy + 2 + look[1]) + '" r="' + (wide ? 8 : 11.5) + '" fill="' + C.ink + '"/>' +
+      '<circle cx="' + (cx + look[0] - 4) + '" cy="' + (cy - 3 + look[1]) + '" r="' + (wide ? 2.5 : 4) + '" fill="' + C.white + '"/>';
+  }
+
+  function mouth(kind) {
+    if (kind === 'grin') return '<path d="M176 254q24 40 48 0z" fill="' + C.mouth + '" ' + SW + ' stroke-width="4.5"/><ellipse cx="200" cy="268" rx="9" ry="4" fill="' + C.red + '"/>';
+    if (kind === 'o') return '<ellipse cx="200" cy="266" rx="9" ry="11" fill="' + C.mouth + '" ' + SW + ' stroke-width="4.5"/>';
+    if (kind === 'flat') return '<path d="M184 264h32" fill="none" ' + SW + ' stroke-width="5.5"/>';
+    if (kind === 'frown') return '<path d="M182 270q18 -14 36 0" fill="none" ' + SW + ' stroke-width="5.5"/>';
+    return '<path d="M178 257q22 22 44 0" fill="none" ' + SW + ' stroke-width="5.5"/>';
+  }
+
+  function svg(opts) {
+    var o = {}, k, p = typeof opts === 'string' ? { pose: opts } : (opts || {});
+    var base = POSES[p.pose] || {};
+    for (k in base) o[k] = base[k];
+    for (k in p) o[k] = p[k];
+    var left = o.left == null ? 12 : o.left, right = o.right == null ? 12 : o.right;
+    var look = o.look || [0, 0], eyes = o.eyes || 'open';
+    var ground = o.ground == null ? true : o.ground;
+    var box = o.box || '0 20 400 350';
+    var size = o.size ? ' width="' + o.size + '" height="' + o.size + '"' : '';
+    var title = o.title == null ? 'Pip, the UK Airshow Guide mascot' : o.title;
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" class="pip" viewBox="' + box + '"' + size +
+      (title ? ' role="img" aria-label="' + title + '"' : ' aria-hidden="true"') + '>';
+
+    if (o.fly) {
+      s += '<path d="M-30 372q150 10 300 -62" fill="none" stroke="' + C.red + '" stroke-width="9" stroke-linecap="round"/>' +
+        '<path d="M-20 392q170 4 330 -70" fill="none" stroke="' + C.teal + '" stroke-width="9" stroke-linecap="round"/>';
+    } else if (ground) {
+      s += '<ellipse cx="200" cy="352" rx="92" ry="9" fill="' + C.ink + '" fill-opacity=".13"/>';
+    }
+    s += '<g class="pip-body"' + (o.fly ? ' transform="rotate(-9 200 210)"' : '') + '>';
+
+    // tail
+    s += '<rect x="122" y="98" width="156" height="24" rx="12" fill="' + C.teal + '" ' + SW + ' stroke-width="6"/>';
+    if (!o.hat) {
+      s += '<path d="M184 126l5 -62q11 -14 22 0l5 62z" fill="' + C.blue + '" ' + SW + ' stroke-width="6"/>' +
+        '<path d="M188.300 74q11.700 -14 23.400 0l1.300 16h-26z" fill="' + C.red + '"/>' +
+        '<path d="M184 126l5 -62q11 -14 22 0l5 62" fill="none" ' + SW + ' stroke-width="6"/>';
+    }
+    // wings
+    s += wing('l', left, o.holdL) + wing('r', right, o.holdR);
+    // wheels
+    if (!o.fly) {
+      s += '<path d="M168 292l-6 30M232 292l6 30" fill="none" ' + SW + ' stroke-width="9"/>' +
+        '<ellipse cx="160" cy="330" rx="12" ry="18" fill="' + C.tyre + '" ' + SW + ' stroke-width="5"/><ellipse cx="160" cy="330" rx="4" ry="7" fill="' + C.red + '"/>' +
+        '<ellipse cx="240" cy="330" rx="12" ry="18" fill="' + C.tyre + '" ' + SW + ' stroke-width="5"/><ellipse cx="240" cy="330" rx="4" ry="7" fill="' + C.red + '"/>';
+    }
+    // canopy, body, muzzle
+    s += '<path d="M158 132q42 -84 84 0z" fill="' + C.glass + '" ' + SW + ' stroke-width="6"/>' +
+      '<path d="M180 112q8 -14 20 -18" fill="none" stroke="' + C.white + '" stroke-width="5" stroke-linecap="round"/>' +
+      '<circle cx="200" cy="210" r="95" fill="' + C.blue + '" ' + SW + ' stroke-width="6"/>' +
+      '<path d="M122 190a80 80 0 0 1 52 -58" fill="none" stroke="' + C.blueLt + '" stroke-width="9" stroke-linecap="round"/>' +
+      '<ellipse cx="200" cy="256" rx="60" ry="40" fill="' + C.cream + '"/>';
+    // propeller disc, behind the face so the eyes stay clear
+    if (o.spin) {
+      s += '<g transform="translate(200 228)">';
+      s += '<g class="pip-disc"><circle r="64" fill="' + C.white + '" fill-opacity=".3" stroke="' + C.ink + '" stroke-opacity=".3" stroke-width="3"/>' +
+        '<circle r="56" fill="none" stroke="' + C.yellow + '" stroke-opacity=".75" stroke-width="5"/>' +
+        '<path d="M-44 -22a50 50 0 0 1 30 -26M44 22a50 50 0 0 1 -30 26" fill="none" stroke="' + C.white + '" stroke-opacity=".8" stroke-width="5" stroke-linecap="round"/></g>';
+      s += '</g>';
+    }
+    // face
+    s += '<g class="pip-eyes">' + eye(168, eyes === 'wink' ? 'open' : eyes, look) + eye(232, eyes === 'wink' ? 'happy' : eyes, look) + '</g>';
+    if (eyes === 'worried') s += '<path d="M148 152l32 -10M252 152l-32 -10" fill="none" ' + SW + ' stroke-width="6"/>';
+    s += mouth(o.mouth);
+    // ear defenders
+    if (o.ears) {
+      s += '<path d="M104 176a96 96 0 0 1 192 0" fill="none" ' + SW + ' stroke-width="17"/>' +
+        '<path d="M104 176a96 96 0 0 1 192 0" fill="none" stroke="' + C.grey + '" stroke-width="8" stroke-linecap="round"/>' +
+        '<rect x="84" y="158" width="36" height="62" rx="16" fill="' + C.yellow + '" ' + SW + ' stroke-width="6"/>' +
+        '<rect x="280" y="158" width="36" height="62" rx="16" fill="' + C.yellow + '" ' + SW + ' stroke-width="6"/>';
+    }
+    // sun hat
+    if (o.hat) {
+      s += '<path d="M146 126q4 -62 54 -62t54 62z" fill="' + C.cream + '" ' + SW + ' stroke-width="6"/>' +
+        '<path d="M147.500 108h105l1.500 18h-108z" fill="' + C.red + '"/>' +
+        '<ellipse cx="200" cy="128" rx="112" ry="20" fill="' + C.cream + '" ' + SW + ' stroke-width="6"/>' +
+        '<path d="M150 124q50 12 100 0" fill="none" stroke="' + C.ink + '" stroke-opacity=".2" stroke-width="5" stroke-linecap="round"/>';
+    }
+    // propeller and spinner
+    s += '<g transform="translate(200 228)">';
+    if (!o.spin) {
+      var blade = '<ellipse cx="36" cy="0" rx="30" ry="9.500" fill="' + C.grey + '"/><ellipse cx="57" cy="0" rx="7" ry="5.500" fill="' + C.yellow + '"/>' +
+        '<ellipse cx="36" cy="0" rx="30" ry="9.500" fill="none" ' + SW + ' stroke-width="4"/>';
+      s += '<g class="pip-prop" transform="rotate(' + (o.prop == null ? -10 : o.prop) + ')">' + blade + '<g transform="rotate(180)">' + blade + '</g></g>';
+    }
+    s += '<circle r="22" fill="' + C.red + '" ' + SW + ' stroke-width="5.500"/><circle cx="-7" cy="-8" r="6" fill="' + C.white + '" fill-opacity=".55"/></g>';
+    // camera on a strap
+    if (o.camera) {
+      s += '<path d="M118 232q30 50 56 62M282 232q-30 50 -56 62" fill="none" stroke="' + C.ink + '" stroke-width="6" stroke-linecap="round"/>' +
+        '<rect x="180" y="278" width="26" height="14" rx="4" fill="' + C.tyre + '" ' + SW + ' stroke-width="5"/>' +
+        '<rect x="160" y="286" width="80" height="50" rx="10" fill="' + C.grey + '" ' + SW + ' stroke-width="6"/>' +
+        '<circle cx="204" cy="311" r="18" fill="' + C.tyre + '" ' + SW + ' stroke-width="5"/><circle cx="204" cy="311" r="10" fill="' + C.teal + '"/>' +
+        '<circle cx="200" cy="307" r="3.500" fill="' + C.white + '"/><rect x="168" y="294" width="12" height="7" rx="2" fill="' + C.yellow + '"/>';
+    }
+    return s + '</g></svg>';
+  }
+
+  var api = { svg: svg, poses: Object.keys(POSES), colours: C };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.UKAGMascot = api;
+  if (typeof document !== 'undefined') {
+    var fill = function () {
+      var els = document.querySelectorAll('[data-pip]');
+      for (var i = 0; i < els.length; i++) {
+        if (els[i].firstChild) continue;
+        var t = els[i].getAttribute('data-pip-title');
+        els[i].innerHTML = svg({ pose: els[i].getAttribute('data-pip') || 'rest', title: t == null ? undefined : t });
+      }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill();
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+var SHOWS = [{"slug":"duxford","group":"feature","title":"Duxford","name":["DUXFORD"],"sub":"IWM Duxford, Cambridgeshire. May to October 2027","tips":["The two big air shows need a parking permit. Book early.","Big shows run a free shuttle from Cambridge station.","Every ticket also gets you into the museum hangars.","At the big shows, walk the flightline in the morning."],"photo":"camping-layout/img/p-5cb447674bcb25.webp","align":"xMidYMid","web":"","running":true},{"slug":"shuttleworth","group":"feature","title":"Shuttleworth","name":["SHUTTLEWORTH"],"sub":"Old Warden, Bedfordshire. Seven air shows in 2027","tips":["Walk the hangars first. Most of what you see flies later.","Stay late. The Edwardian aircraft fly on calm evenings.","No car? A shuttle bus runs from Biggleswade station.","Parking is free, and under 18s go free at most shows."],"photo":"camping-layout/img/ee7fdc69f7cce9d7.webp","align":"xMidYMid","web":"","running":true},{"slug":"midlands-air-festival","group":"feature","title":"Midlands Air Festival","name":["MIDLANDS","AIR FESTIVAL"],"sub":"Ragley Hall, Warwickshire. 4 to 6 June 2027","tips":["Balloons at dawn and dusk, aircraft in the afternoon.","Standard parking is free and included with your ticket.","Tickets are advance only. None are sold on the gate.","Staying for Friday Nightfire? Bring a torch."],"photo":"camping-layout/img/3baeea0db7b2312e.webp","align":"xMidYMid","web":"","running":true},{"slug":"raf-cosford","group":"feature","title":"The RAF Air Show","name":["THE RAF","AIR SHOW"],"sub":"RAF Cosford, Shropshire. 13 June 2027","tips":["The station is under 300 metres from the entrance.","Parking on the airfield is included in your ticket.","Nothing is sold at the gate, so book tickets early.","Under 16s go free with a paying adult."],"photo":"home-img/v2/hero-arrows-cosford23.jpg","align":"xMidYMid","web":"","running":true},{"slug":"headcorn","group":"feature","title":"Headcorn","name":["HEADCORN"],"sub":"Headcorn Aerodrome, Kent. 26 to 27 June 2027","tips":["Parking is free on grass, with no booking needed.","No sales on the gate. Every ticket is booked ahead.","Headcorn station is about 1.5 miles away.","Walk away from the hangars for a quieter spot."],"photo":"camping-layout/img/p-258ffc8d6e9ce6.webp","align":"xMidYMid","web":"","running":true},{"slug":"riat","group":"feature","title":"Royal International Air Tattoo","name":["ROYAL INTERNATIONAL","AIR TATTOO"],"sub":"MOD Boscombe Down, Wiltshire. 16 to 18 July 2027","tips":["The show is moving from Fairford to Boscombe Down.","Under 18s go free with a ticket holding adult.","Wait for the transport plan before you book travel."],"photo":"home-img/v2/hero-arrows-riat23.jpg","align":"xMidYMid","web":"","running":true},{"slug":"eastbourne","group":"feature","title":"Eastbourne","name":["EASTBOURNE"],"sub":"Airbourne, East Sussex. 12 to 15 August 2027","tips":["Free to watch from the beach, the prom or the lawns.","The station is a 10 to 15 minute walk away.","The seafront road is closed, so come by train or bus.","Thursday and Friday are usually the quieter days."],"photo":"camping-layout/img/19d94005ffd0de48.webp","align":"xMidYMid","web":"","running":true},{"slug":"clacton","group":"feature","title":"Clacton","name":["CLACTON"],"sub":"Clacton Airshow, Essex. 26 to 27 August 2027","tips":["Free to watch from anywhere along the seafront.","Use the Park and Ride from Clacton Shopping Village.","The station is about a 15 minute walk from the seafront.","Quieter by the Martello Tower, with room for chairs."],"photo":"camping-layout/img/p-76ec3c0913b40c.webp","align":"xMidYMid","web":"","running":true},{"slug":"little-gransden","group":"feature","title":"Little Gransden","name":["LITTLE GRANSDEN"],"sub":"Air & Car Show, Cambridgeshire. 29 August 2027","tips":["Walk the car lines first. Over 300 cars and bikes.","Every ticket helps children’s charities.","Nearest stations are St Neots and Sandy, by taxi.","Dogs are welcome on a lead."],"photo":"camping-layout/img/29db0b2a05f4c004.webp","align":"xMidYMid","web":"","running":true},{"slug":"ayr","group":"feature","title":"International Ayr Show","name":["INTERNATIONAL","AYR SHOW"],"sub":"Ayr seafront, South Ayrshire. 3 to 4 September 2027","tips":["Free to watch, with no gates and no tickets.","Ayr station is under a mile from the Low Green.","The beach is closed on show days. Use the Esplanade.","Driving? Official car parks must be booked ahead."],"photo":"camping-layout/img/7278ff14045911d1.webp","align":"xMidYMid","web":"","running":true},{"slug":"wales-national-airshow","group":"feature","title":"Wales National Airshow","name":["WALES NATIONAL","AIRSHOW"],"sub":"Swansea Bay. July 2027, dates to be confirmed","tips":["Free to watch from the promenade and the beach.","Seafront roads close. Use the Fabian Way Park and Ride.","Check the tide times. High tide leaves far less beach.","More room west of the Cenotaph, towards Brynmill Lane."],"photo":"camping-layout/img/p-cea698ddd55553.webp","align":"xMidYMid","web":"","running":true},{"slug":"blackpool","group":"feature","title":"Blackpool","name":["BLACKPOOL"],"sub":"Blackpool seafront, Lancashire. August 2027, date to come","tips":["Free to watch, with no tickets and no gates.","Blackpool North station is about 15 minutes on foot.","The beach by the Tower closes. Go south of Central Pier.","Much quieter at North Shore, towards Gynn Square."],"photo":"home-img/v2/band-arrows.jpg","align":"xMidYMid","web":"","running":true},{"slug":"southport","group":"feature","title":"Southport","name":["SOUTHPORT"],"sub":"Southport Air Show, Merseyside. August 2027, date to come","tips":["Southport station is about a ten minute walk away.","This is a ticketed show, not a free seafront one.","Marine Drive closes on show days. Come by train.","The sea comes in quickly. Check the tide times."],"photo":"youtube-img/a400m-bank.jpg","align":"xMidYMid","web":"","running":true},{"slug":"english-riviera","group":"sea","title":"English Riviera Airshow","name":["ENGLISH RIVIERA","AIRSHOW"],"sub":"Paignton Green, Devon. 4 to 6 June 2027. Free to watch","tips":["Paignton station is about six minutes away on foot.","Trains home are busiest from five until eight.","For a quieter view, try Roundham Head or the pier end."],"photo":"home-img/v2/hero-arrows-riat18.jpg","align":"xMidYMid","web":"englishrivieraairshow.co.uk","running":true},{"slug":"east-kirkby","group":"air","title":"East Kirkby","name":["EAST KIRKBY"],"sub":"Lincolnshire Aviation Heritage Centre. Summer 2027, date to come","tips":["Lancaster Just Jane taxis but does not fly. Stay for it.","Book ahead. Tickets are capped and it has sold out.","Bring a chair. The site only has about 700 seats."],"photo":"camping-layout/img/p-89a4f39e67929e.webp","align":"xMidYMid","web":"lincsaviation.co.uk","running":true},{"slug":"rochester-airport","group":"air","title":"Rochester Airport Airshow","name":["ROCHESTER","AIRPORT AIRSHOW"],"sub":"Rochester Airport, Kent. 14 to 15 August 2027","tips":["Book parking ahead. Last time spaces were limited.","No car? Arriva bus 101 from Chatham passes the airport.","By road it is close to M2 junction 3 and the A229."],"photo":"camping-layout/img/c845a159c4eba4e4.webp","align":"xMidYMid","web":"rochesterairport.co.uk","running":true},{"slug":"aero-legends-battle-of-britain","group":"air","title":"Battle of Britain Airshow","name":["BATTLE OF BRITAIN","AIRSHOW"],"sub":"Aero Legends, Kent. Date and venue for 2027 to come","tips":["It has left Headcorn. Check the venue before you travel.","Buy ahead. No tickets were sold on the gate last time.","Expect a 1940s feel, with military vehicles and music."],"photo":"camping-layout/img/p-e8ee5d29918bd6.webp","align":"xMidYMid","web":"aerolegends.co.uk","running":true},{"slug":"elvington-large-model-airshow","group":"air","title":"Elvington","name":["ELVINGTON"],"sub":"Large Model Association Airshow, York. 7 to 8 August 2027","tips":["These are giant radio controlled models, not full size.","The gate is card only, and booking early costs less.","You can camp on site and watch the night flying.","Show tickets get money off the air museum next door."],"photo":"camping-layout/img/riat-hornet-finnish.webp","align":"xMidYMid","web":"largemodelassociation.com","running":true},{"slug":"henstridge","group":"air","title":"Henstridge","name":["HENSTRIDGE"],"sub":"Wings & Wheels, Somerset. 28 August 2027","tips":["A fly in, not a display. Visiting aircraft are the show.","The air park opens after lunch. Go and meet the pilots.","Parking is free, and you can pay on the gate.","Dogs are welcome on a lead. Register them on arrival."],"photo":"camping-layout/img/p-9905db0f6a063a.webp","align":"xMidYMid","web":"wingsandwheelshenstridge.com","running":true},{"slug":"laa-rally","group":"air","title":"LAA Rally","name":["LAA RALLY"],"sub":"Usually Leicester Airport. Date for 2027 to come","tips":["A fly in, not a display. Hundreds of light aircraft.","Pay extra for airside access to walk the aircraft park.","Parking is free. Follow the Rally car park signs.","Dogs on leads are welcome, but not in the aircraft park."],"photo":"camping-layout/img/d413809d8164c11f.webp","align":"xMidYMid","web":"laa.uk.com","running":true},{"slug":"icons-of-the-sky","group":"estate","title":"Icons of the Sky","name":["ICONS OF","THE SKY"],"sub":"Longleat, Wiltshire. September 2027","tips":["Hot air balloons share the sky with the aircraft here.","It is part of a Longleat day ticket. Book ahead.","Balloons go up morning and evening, so stay late.","No car? Frome, Warminster or Westbury, then a taxi."],"photo":"camping-layout/img/p-e8e5ec33a6cf02.webp","align":"xMidYMid","web":"longleat.co.uk","running":true},{"slug":"sywell-classic","group":"air","title":"Sywell Classic","name":["SYWELL CLASSIC"],"sub":"Pistons & Props, Northamptonshire. September 2027","tips":["Racing cars and bikes run on the runway all weekend.","Own a classic? Book Pole Position Parking in the show.","Parking is free. Bring cash if you pay on the gate.","Dogs on leads are fine, but not in the paddock."],"photo":"camping-layout/img/p-762c8d88d9fb9c.webp","align":"xMidYMid","web":"sywellclassic.co.uk","running":true},{"slug":"morecambe","group":"sea","title":"Morecambe","name":["MORECAMBE"],"sub":"Armed Forces Weekend, Lancashire. 18 to 20 June 2027","tips":["Morecambe station is about five minutes from the prom.","Displays are flown over the bay. Watch from the prom.","Saturday is the main day, with the parade and flying."],"photo":"youtube-img/raf-c17.jpg","align":"xMidYMid","web":"facebook.com/MorecambeArmedForcesDay","running":true},{"slug":"scarborough","group":"sea","title":"Scarborough","name":["SCARBOROUGH"],"sub":"Armed Forces Day, North Yorkshire. 26 June 2027","tips":["Park and ride runs on the day, with a South Bay stop.","Foreshore Road and the harbour car parks close all day.","South Cliff, above the Spa, has wide views of the bay."],"photo":"home-img/v2/guide-photo-typhoon.jpg","align":"xMidYMid","web":"scarborougharmedforcesday.co.uk","running":true},{"slug":"withernsea","group":"sea","title":"Withernsea","name":["WITHERNSEA"],"sub":"Blue Light Weekend, East Yorkshire. 31 July to 1 August 2027","tips":["No trains here. Buses 75 and X7 run from Hull.","Park at Station Road and avoid residential streets.","Most of the action is along South Promenade."],"photo":"camping-layout/img/217e79a0fa7f6267.webp","align":"xMidYMid","web":"bluelightweekend.com","running":true},{"slug":"swanage","group":"sea","title":"Swanage Carnival","name":["SWANAGE","CARNIVAL"],"sub":"Swanage Bay, Dorset. 31 July to 7 August 2027","tips":["No mainline station. Use Wareham, then the 40 bus.","Or park at Norden and take the steam train in.","Air displays are one part of an eight day carnival.","Peveril Point and Ballard Down give wide bay views."],"photo":"camping-layout/img/35b53c4d74dbe68c.webp","align":"xMidYMid","web":"swanagecarnival.com","running":true},{"slug":"falmouth-week","group":"sea","title":"Falmouth Week","name":["FALMOUTH WEEK"],"sub":"Falmouth, Cornwall. Air display on 11 August 2027","tips":["On the day, use Falmouth Docks. Falmouth Town is shut.","Cliff Road and the seafront close from mid afternoon.","Try Pendennis Point, Castle Beach or Gyllyngvase."],"photo":"home-img/day-15.webp","align":"xMidYMid","web":"falmouthweek.co.uk","running":true},{"slug":"whitby-regatta","group":"sea","title":"Whitby Regatta","name":["WHITBY REGATTA"],"sub":"Whitby harbour, North Yorkshire. 14 to 16 August 2027","tips":["Park and ride on the A171 runs to the bus station.","Watch from the West Cliff or the harbour piers.","Air displays are on one or two of the three days."],"photo":"camping-layout/img/17ad1039db6346c1.webp","align":"xMidYMid","web":"whitbyregatta.co.uk","running":true},{"slug":"cromer-carnival","group":"sea","title":"Cromer Carnival","name":["CROMER","CARNIVAL"],"sub":"Cromer seafront, Norfolk. 18 August 2027","tips":["Cromer station is near the town centre and beach.","Flying is over the sea by the pier.","Park and ride has run from the A148 Holt Road."],"photo":"home-img/v2/type-military-riat25.jpg","align":"xMidYMid","web":"cromercarnival.co.uk","running":true},{"slug":"jersey","group":"sea","title":"Jersey Air Display","name":["JERSEY","AIR DISPLAY"],"sub":"St Aubin’s Bay, St Helier. 9 September 2027","tips":["The bay is a natural amphitheatre with wide views.","The display runs from one until five over the bay.","Lower Park has the food fair and ground events."],"photo":"camping-layout/img/d294837ff443f13e.webp","align":"xMidYMid","web":"jerseyairdisplay.org.uk","running":true},{"slug":"guernsey","group":"sea","title":"Guernsey Air Display","name":["GUERNSEY","AIR DISPLAY"],"sub":"St Peter Port, Guernsey. Date for 2027 to come","tips":["Recent displays have been in the early evening.","Flying is over St Peter Port harbour and seafront.","Crown Pier has had the food and drink village."],"photo":"camping-layout/img/2e25b1fa66371c04.webp","align":"xMidYMid","web":"guernseyairdisplay.com","running":true},{"slug":"lyme-regis","group":"sea","title":"Lyme Regis Lifeboat Week","name":["LYME REGIS","LIFEBOAT WEEK"],"sub":"Lyme Regis, Dorset. August 2027","tips":["No station here. Buses run from Axminster station.","Park and ride runs from Charmouth Road in summer.","Flying is a small part of a nine day lifeboat week."],"photo":"youtube-img/a400m-topside.jpg","align":"xMidYMid","web":"rnli.org, Lyme Regis lifeboat station","running":true},{"slug":"sidmouth-regatta","group":"sea","title":"Sidmouth Regatta","name":["SIDMOUTH","REGATTA"],"sub":"Sidmouth seafront, Devon. 27 to 29 August 2027","tips":["No station in Sidmouth. Buses run from Exeter.","The Esplanade closes to traffic from midday to nine.","Connaught Gardens gives a higher view of the bay.","Flying has been on the Friday afternoon."],"photo":"camping-layout/img/9a24cdcaaabbb8c7.webp","align":"xMidYMid","web":"sidmouth.gov.uk","running":true},{"slug":"weymouth","group":"sea","title":"Weymouth Air Festival","name":["WEYMOUTH","AIR FESTIVAL"],"sub":"Weymouth seafront, Dorset. Proposed for August 2027","tips":["This is still a proposal. Check before you travel.","Weymouth station is about five minutes from the beach.","Park and ride runs from Mount Pleasant to the seafront."],"photo":"home-img/v2/hero.jpg","align":"xMidYMid","web":"radioair.uk","running":true},{"slug":"weston-park","group":"estate","title":"Weston Park","name":["WESTON PARK"],"sub":"International Model Air Show. 18 to 20 June 2027","tips":["Flying starts at ten, so arrive early for a front spot.","Bring a camping chair or picnic rug to sit on.","The park is on the A5, three miles from M54 junction 3.","Saturday has a dusk show with fireworks from 8.30pm."],"photo":"youtube-img/bronco.jpg","align":"xMidYMid","web":"airshowinternational.co.uk","running":true},{"slug":"heveningham-hall","group":"estate","title":"Heveningham Hall","name":["HEVENINGHAM","HALL"],"sub":"Country Fair & Concours, Suffolk. 26 to 27 June 2027","tips":["Concours entry is not included in the fair ticket.","Parking is free and dogs on leads are welcome.","The flying display has been at 3.30pm on both days.","Gates are open from ten until five."],"photo":"camping-layout/img/86464637e73fcfd7.webp","align":"xMidYMid","web":"countryfair.co.uk","running":true},{"slug":"capel-military-show","group":"estate","title":"Capel Military Show","name":["CAPEL","MILITARY SHOW"],"sub":"Aldhurst Farm, Surrey. 2 to 4 July 2027","tips":["The flying is flypasts, so check the timetable first.","Parking is free, on grass, and opens at seven.","Follow the event signs from the A24, not your sat nav."],"photo":"youtube-img/wildcat.jpg","align":"xMidYMid","web":"capelmilitaryshow.com","running":true},{"slug":"battle-proms","group":"estate","title":"Battle Proms","name":["BATTLE PROMS"],"sub":"Burghley, Hatfield and Highclere. July 2027","tips":["The Spitfire flies as the orchestra starts playing.","Come early for the cavalry and parachute displays.","Bring your own chairs, picnic and drinks.","Parking is free and the car parks open at 2pm."],"photo":"camping-layout/img/efcf15b014547919.webp","align":"xMidYMid","web":"battleproms.com","running":true},{"slug":"goodwood-festival-of-speed","group":"estate","title":"Goodwood Festival of Speed","name":["GOODWOOD","FESTIVAL OF SPEED"],"sub":"Goodwood Estate, West Sussex. 15 to 18 July 2027","tips":["Air displays are few here. Check the timetable first.","Chichester station has a paid shuttle bus to the gate.","Parking is free. Follow event signs, not your sat nav."],"photo":"home-img/v2/riat-hornet.jpg","align":"xMidYMid","web":"goodwood.com","running":true},{"slug":"goodwood-revival","group":"estate","title":"Goodwood Revival","name":["GOODWOOD","REVIVAL"],"sub":"Goodwood Motor Circuit. 17 to 19 September 2027","tips":["Tickets are advance only. None are sold on the day.","Period dress is optional, but most visitors wear it.","Wartime fighters have flown early each morning.","Chichester station has a paid shuttle. Parking is free."],"photo":"camping-layout/img/e0c95ed4bee341b0.webp","align":"xMidYMid","web":"goodwood.com","running":true},{"slug":"bristol-balloon-fiesta","group":"estate","title":"Bristol Balloon Fiesta","name":["BRISTOL","BALLOON FIESTA"],"sub":"Ashton Court Estate, Bristol. 13 to 15 August 2027","tips":["Mass ascents are at about 6am and 6pm, weather allowing.","Night glows are on Friday and Saturday evenings.","Entry is free, but parking must be booked in advance.","Walk in over Clifton Suspension Bridge or Festival Way."],"photo":"social/img/bristol-balloon-fiesta.jpg","align":"xMidYMid","web":"bristolballoonfiesta.co.uk","running":true},{"slug":"military-odyssey","group":"estate","title":"Military Odyssey","name":["MILITARY","ODYSSEY"],"sub":"Kent Showground, Detling. 28 to 30 August 2027","tips":["Flying is not confirmed for 2027. Check before you go.","Arena displays run from 10.30am to about 3.30pm.","Parking is free. Leave the M20 at junction 7.","No bus serves the showground, so plan to drive."],"photo":"youtube-img/tornado.jpg","align":"xMidYMid","web":"militaryodyssey.com","running":true},{"slug":"chatsworth-country-fair","group":"estate","title":"Chatsworth Country Fair","name":["CHATSWORTH","COUNTRY FAIR"],"sub":"Chatsworth House, Derbyshire. 3 to 5 September 2027","tips":["Parking is free. Your ticket also covers the house.","Balloons fly at 6am and early evening, weather allowing.","Flying here is modest. Expect flypasts and parachutes."],"photo":"camping-layout/img/p-72bfafb2467a74.webp","align":"xMidYMid","web":"chatsworth.org","running":true},{"slug":"abingdon","group":"air","title":"Abingdon","name":["ABINGDON"],"sub":"Air & Country Show, Oxfordshire. 12 June 2027","tips":["It is a country show now. Expect flypasts, not displays.","Take the A415 off the A34. Follow Dalton Barracks signs.","On foot, use the Faringdon Road gate. Allow 15 minutes.","Dogs are welcome but must stay on a lead at all times."],"photo":"youtube-img/c27j.jpg","align":"xMidYMid","web":"abingdonairandcountry.co.uk","running":true},{"slug":"wallop-wheels-and-wings","group":"air","title":"Wallop Wheels & Wings","name":["WALLOP","WHEELS & WINGS"],"sub":"Army Flying Museum, Hampshire. 10 July 2027","tips":["No dogs. It is a live airfield, so assistance dogs only.","Book ahead. It has sold out before the day.","The museum is shut on the day. Entry is a booked extra.","No car? Buses from Andover stop outside the museum."],"photo":"youtube-img/apache.jpg","align":"xMidYMid","web":"armyflying.com","running":true},{"slug":"breighton","group":"air","title":"Breighton","name":["BREIGHTON"],"sub":"G-George 1940s event, East Yorkshire. 14 August 2027","tips":["Named after a Lancaster that flew from here in the war.","Spot the original T2 hangar north of the grass runway.","Expect reenactors and military vehicles on the ground."],"photo":"find-img/bbmf.jpg","align":"xMidYMid","web":"realaero.com","running":true},{"slug":"sleap-1940s-weekender","group":"air","title":"Sleap 1940s Weekender","name":["SLEAP 1940s","WEEKENDER"],"sub":"Sleap Airfield, Shropshire. 14 to 15 August 2027","tips":["More than flying. Expect a battle skirmish and vehicles.","Nearest stations are Wem and Yorton. You need a taxi.","The Saturday big band dance needs a separate ticket."],"photo":"camping-layout/img/p-78922e1491d595.webp","align":"xMidYMid","web":"dangeroussheep.com","running":true},{"slug":"the-victory-show","group":"air","title":"The Victory Show","name":["THE VICTORY","SHOW"],"sub":"Foxlands Farm, Cosby, Leicestershire. 3 to 5 September 2027","tips":["The air display follows the afternoon battle. Stay on.","Cars in some car parks are off limits during the flying.","Dogs on leads are fine. Expect bangs with no warning.","It is a family farm. Expect uneven fields underfoot."],"photo":"camping-layout/img/9665ac7c0b4a983d.webp","align":"xMidYMid","web":"thevictoryshow.co.uk","running":true},{"slug":"popham-model-show","group":"air","title":"Popham Model Show","name":["POPHAM","MODEL SHOW"],"sub":"Popham Airfield, Hampshire. 8 to 9 May 2027","tips":["No car? Micheldever station is a 15 minute walk away.","Put Popham Airfield in the sat nav, not the postcode.","One ticket covers both days. Booking early costs less.","Full size aircraft are grounded. Models have the runway."],"photo":"camping-layout/img/p-084dfe895e5f2a.webp","align":"xMidYMid","web":"popham-airfield.co.uk","running":true},{"slug":"stow-maries","group":"air","title":"Stow Maries","name":["STOW MARIES"],"sub":"Great War Aerodrome, Essex. 23 May and 15 August 2027","tips":["Book ahead. Air events here usually sell out.","By train, go to South Woodham Ferrers and book a taxi.","Do not use the postcode. Sat navs find the wrong gate.","Leave time for the original Great War buildings."],"photo":"camping-layout/img/p-eaae76d50c93f8.webp","align":"xMidYMid","web":"stowmaries.org.uk","running":true},{"slug":"old-buckenham","group":"air","title":"Old Buckenham","name":["OLD BUCKENHAM"],"sub":"Norfolk. No airshow in 2027. Back in 2028","tips":["Two museums on site tell the airfield’s wartime story.","Ignore the sat nav. Follow the yellow signs off the A11.","Do not drive through Attleborough. It jams on show days."],"photo":"camping-layout/img/a341fa4307a24d7b.webp","align":"xMidYMid","web":"oldbuckenhamairshow.com","running":false},{"slug":"north-coates","group":"air","title":"North Coates","name":["NORTH COATES"],"sub":"Wings & Wheels, Lincolnshire. 17 to 18 July 2027","tips":["It is a fly in, not an air display. Watch the arrivals.","Look for the Bloodhound missile in the viewing area.","Find the memorial board to the 521 who never returned."],"photo":"camping-layout/img/p-f7424cb50e28fb.webp","align":"xMidYMid","web":"northcoatesflyingclub.com","running":true}];
+var JET = '<svg viewBox="-50 -55 100 110"><path transform="rotate(90)" d="M0-50L6-30 8-10 40 20 40 28 8 22 6 36 18 46 18 50 0 46-18 50-18 46-6 36-8 22-40 28-40 20-8-10-6-30Z" fill="#32B4AF"/></svg>';
+var S, T, count;
+var ease = function (x) { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+async function setup(slug, countdown) {
+  S = SHOWS.find(function (s) { return s.slug === slug; }); count = !!countdown;
+  var ph = document.getElementById('ph'); ph.src = '/' + S.photo; ph.style.objectPosition = /xMin/.test(S.align) ? 'left center' : /xMax/.test(S.align) ? 'right center' : /YMax/.test(S.align) ? 'center bottom' : 'center';
+  await new Promise(function (r) { if (ph.complete && ph.naturalWidth) r(); else { ph.onload = r; ph.onerror = r; } });
+  document.getElementById('badge').hidden = !count;
+  var t = document.getElementById('title');
+  t.innerHTML = S.name.map(function (l) { return '<div class="n">' + l + '</div>'; }).join('') + '<div class="s">' + S.sub + '</div>';
+  await document.fonts.ready;
+  [].forEach.call(t.querySelectorAll('.n'), function (n) { n.style.fontSize = '100px'; var w = n.scrollWidth; n.style.fontSize = Math.min(S.name.length > 1 ? 150 : 176, 100 * 940 / w) + 'px'; });
+  document.getElementById('tips').innerHTML = S.tips.map(function (x) { return '<div class="tip">' + JET + '<div>' + x + '</div></div>'; }).join('');
+  /* tips sit under the title, which may be one or two lines */
+  var bottom = t.offsetTop + t.offsetHeight + 60;
+  [].forEach.call(document.querySelectorAll('.tip'), function (d) { d.style.top = Math.max(1330, bottom) + 'px'; });
+  document.getElementById('end').innerHTML = '<div class="pip">' + UKAGMascot.svg({ pose: 'hello', title: '' }) + '</div><div class="l1">' + (count ? '10 days to go' : 'Plan your day') + '</div><div class="l2">' + S.title + '</div><div class="l3">ukairshowguide.co.uk</div>';
+  T = { intro: 3.6, tip: 2.9, end: 3.2 };
+  T.total = T.intro + S.tips.length * T.tip + T.end;
+  return T.total;
+}
+function frame(t) {
+  var p = t / T.total;
+  document.getElementById('ph').style.transform = 'scale(' + (1.04 + 0.1 * p) + ') translate(' + (-1.2 * p) + '%,' + (-0.8 * p) + '%)';
+  var ti = document.getElementById('title'), a = ease((t - 0.2) / 0.9);
+  ti.style.opacity = a; ti.style.transform = 'translateY(' + (60 * (1 - a)) + 'px)';
+  var b = document.getElementById('badge'), bb = ease((t - 0.6) / 0.6); b.style.opacity = bb; b.style.transform = 'scale(' + (0.7 + 0.3 * bb) + ')';
+  [].forEach.call(document.querySelectorAll('.tip'), function (d, i) {
+    var s0 = T.intro + i * T.tip, inn = ease((t - s0) / 0.55), out = ease((t - (s0 + T.tip - 0.45)) / 0.45);
+    var last = i === S.tips.length - 1;
+    if (last) out = 0;
+    d.style.opacity = t < s0 ? 0 : (1 - out);
+    d.style.transform = 'translateX(' + ((1 - inn) * 1000 - out * 1000) + 'px)';
+  });
+  var e = document.getElementById('end'), es = T.total - T.end, ea = ease((t - es) / 0.6);
+  e.style.opacity = ea; e.style.visibility = ea > 0 ? 'visible' : 'hidden';
+  var pip = e.querySelector('.pip'); if (pip) pip.style.transform = 'translateY(' + (80 * (1 - ea)) + 'px) rotate(' + (Math.sin(t * 3) * 3) + 'deg)';
+  document.getElementById('bar').style.width = (100 * p) + '%';
+}
+</script></body></html>

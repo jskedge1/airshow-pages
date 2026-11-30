@@ -768,6 +768,22 @@ function page(svgs) {
   const GROUPS = [['feature', 'Shows with a full guide on this site'], ['sea', 'Seaside shows'], ['air', 'Airfields and museums'], ['estate', 'Country houses, fairs and festivals']];
   const showSections = GROUPS.map(g => '<h3 class="grp">' + g[1] + '</h3>\n<div class="grid pics">\n' + SHOWS.filter(s => s.group === g[0]).map(s => pic('shows', s.slug, s.ext, s.title, s.text, 'Poster for ' + s.title + '. ' + s.text)).join('\n') + '\n</div>').join('\n');
   const guideSections = GROUPS.filter(g => g[0] !== 'feature').map(g => '<h3 class="grp">' + g[1] + '</h3>\n<div class="grid pics">\n' + GUIDES.filter(s => s.group === g[0]).map(s => pic('guides', s.file, 'jpg', s.title + ' guide', s.text, 'Show guide for ' + s.title + '. ' + s.text)).join('\n') + '\n</div>').join('\n');
+  const SOCIAL = path.join(ROOT, 'social'), has = f => fs.existsSync(path.join(SOCIAL, f));
+  const phoneCard = (s, img, media, href, dl, title, text) => '<article class="card">\n<div class="sheet phone">' + media + '</div>\n<div class="meta"><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p>' +
+    '<a class="dl" href="https://jskedge1.github.io/airshow-pages/' + href + '" download="' + dl + '">Download</a></div>\n</article>';
+  const cardSections = GROUPS.map(g => {
+    const list = SHOWS.filter(s => s.group === g[0] && has('cards/' + s.slug + '.jpg'));
+    return list.length ? '<h3 class="grp">' + g[1] + '</h3>\n<div class="grid phones">\n' + list.map(s => phoneCard(s, '', '<img src="social/cards/thumb/' + s.slug + '.jpg" width="360" height="640" loading="lazy" alt="' + esc('Lock screen card for ' + s.title).replace(/"/g, '&quot;') + '">', 'social/cards/' + s.slug + '.jpg', 'airshow-lock-screen-' + s.slug + '.jpg', s.title, s.show.sub)).join('\n') + '\n</div>' : '';
+  }).join('\n');
+  const vid = (name, title, label) => '<video controls preload="none" playsinline width="1080" height="1920" poster="social/videos/' + name + '.jpg" aria-label="' + esc(title + ' video').replace(/"/g, '&quot;') + '"><source src="social/videos/' + name + '.mp4" type="video/mp4"></video>';
+  const videoSections = GROUPS.map(g => {
+    const list = [];
+    SHOWS.filter(s => s.group === g[0]).forEach(s => {
+      if (has('videos/' + s.slug + '.mp4')) list.push([s.slug, s.title, s.show.sub]);
+      if (has('videos/' + s.slug + '-10-days-to-go.mp4')) list.push([s.slug + '-10-days-to-go', s.title + ': 10 days to go', 'The countdown version, to post ten days before the show.']);
+    });
+    return list.length ? '<h3 class="grp">' + g[1] + '</h3>\n<div class="grid phones">\n' + list.map(v => phoneCard(null, '', vid(v[0], v[1]), 'social/videos/' + v[0] + '.mp4', 'airshow-video-' + v[0] + '.mp4', v[1], v[2])).join('\n') + '\n</div>' : '';
+  }).join('\n');
   const planCards = PLANNING.map(p => pic('planning', p.file, 'jpg', p.title, p.text, 'Planning sheet. ' + p.title + '. ' + p.text)).join('\n');
   const photoCards = PHOTOS.map(p => pic('photo', p.file, 'jpg', p.title, p.text, 'Photo poster. ' + p.title + '. ' + p.text)).join('\n');
   return `<!DOCTYPE html>
@@ -800,6 +816,9 @@ a{color:inherit}
 .how strong{display:block;color:#fff;font-size:18px;font-weight:700;margin-bottom:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:34px 28px;padding:24px 0 56px}
 .grid.pics{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.grid.phones{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:30px 22px}
+.sheet.phone{border-radius:22px;background:#0E2131}
+.sheet video{display:block;width:100%;height:auto;background:#0E2131}
 .sheet img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
 .sec{font-family:var(--hf);font-weight:800;text-transform:uppercase;font-size:clamp(32px,5vw,54px);line-height:1;color:var(--navy);padding-top:44px;scroll-margin-top:12px}
 .secp{max-width:52em;margin-top:10px;color:var(--ink)}
@@ -836,8 +855,8 @@ a{color:inherit}
 <body>
 <header class="top"><div class="wrap">
 <h1>Airshow tip <span>posters</span></h1>
-<p class="lead">Twenty tip posters, nine planning sheets to fill in, a one page guide and a poster for every show in the 2027 calendar, and three on my own photographs. <b>Print them, pin them up or share them before show day.</b></p>
-<nav class="jump" aria-label="Poster sets"><a href="#tips">Tip posters</a><a href="#planning">Planning sheets</a><a href="#guides">Show guides</a><a href="#shows">Show posters</a><a href="#photos">Photo posters</a></nav>
+<p class="lead">Twenty tip posters, nine planning sheets to fill in, a one page guide, a poster, a lock screen card and a short video for every show in the 2027 calendar, and three posters on my own photographs. <b>Print them, pin them up or share them before show day.</b></p>
+<nav class="jump" aria-label="Poster sets"><a href="#tips">Tip posters</a><a href="#planning">Planning sheets</a><a href="#guides">Show guides</a><a href="#lockscreens">Lock screen cards</a><a href="#videos">Show videos</a><a href="#shows">Show posters</a><a href="#photos">Photo posters</a></nav>
 <div class="how">
 <div><strong>Print the tips</strong>Use Print in your browser. Each tip poster fills one A4 page.</div>
 <div><strong>Save one</strong>Every poster has its own download button for a full size picture.</div>
@@ -859,6 +878,13 @@ ${planCards}
 <h2 class="sec" id="guides">Show guides</h2>
 <p class="secp">A one page guide for every show without a full guide on this site: where and when, how to get in, the show’s own tips, and space to plan your day. Checked November 2026, so look at the official website before you travel.</p>
 ${guideSections}
+<h2 class="sec" id="lockscreens">Lock screen cards</h2>
+<p class="secp">Phone sized cards to save as a lock screen, so the show’s details are there even with no signal. Make your own with where you parked, your meeting point, gate and flying times and the last train home.</p>
+<p class="secp"><a class="dl" href="https://jskedge1.github.io/airshow-pages/lock-screen-maker.html">Make my lock screen</a></p>
+${cardSections}
+<h2 class="sec" id="videos">Show videos</h2>
+<p class="secp">Short vertical videos for Instagram, TikTok and YouTube Shorts, one for each show, plus a ten days to go version for each show with a full guide on this site. They are silent, so you can add music in the app.</p>
+${videoSections}
 <h2 class="sec" id="shows">Show posters</h2>
 <p class="secp">One for every show in the 2027 calendar, each on one of my own photographs with that show’s own advice. Show details were checked in November 2026 and can change, so look at the official show website before you travel. The photo is not always from that show, and it does not mean that aircraft is booked to appear.</p>
 ${showSections}
