@@ -294,5 +294,35 @@ module.exports = function (k) {
     scene: () => S.sky('day') + S.clouds(119, 4) + `<rect y="596" width="1000" height="60" fill="${C.teal}"/>` + S.land(650, '#3F8F6B', 6) + S.hangar(60, 260, 130, 692, '#3A4450') + S.windsock(400, 690, 120) + `<g transform="translate(600 690)"><path d="M-40 0L0-50 40 0Z" fill="${X.OLIVE}"${st(6)}/><g transform="rotate(-38 0 -50)"><rect x="-110" y="-66" width="220" height="30" rx="15" fill="${C.white}"${st(6)}/><path d="M110-51l34-0-34 15Z" fill="${C.red}"${st(5)}/><path d="M-110-66l-26-22v66l26-14Z" fill="${C.white}"${st(5)}/></g></g>` + S.land(686, C.tealDk, 4) + S.stripes(690) + S.car(220, 764, 0.9, C.red) + S.car(800, 764, 0.9, C.cream),
     ac: { name: 'biplane', x: 520, y: 280, w: 340, rot: 6 } });
 
+  /* ---------- the photograph on each poster ----------
+     One of Jack's own photos fills the top of the poster. Where he has a photo from the show itself it is used
+     (Old Warden, Little Gransden, Duxford, Midlands, RIAT, Cosford and others). A show with no entry here falls
+     back to the drawn scene above. None of the Blackpool page photos are used: those are Chris Murgatroyd's,
+     and nor is any photo whose source could not be traced to one of Jack's pages. No photo is used twice.
+     Each entry is the file and, if the subject is off centre, where to hold the crop (an SVG align word). */
+  const A = 'camping-layout/img/', H2 = 'home-img/v2/', Y = 'youtube-img/';
+  const PHOTO = {
+    'duxford': [A + 'p-5cb447674bcb25.webp'], 'shuttleworth': [A + 'ee7fdc69f7cce9d7.webp'], 'midlands-air-festival': [A + '3baeea0db7b2312e.webp'],
+    'raf-cosford': [H2 + 'hero-arrows-cosford23.jpg'], 'headcorn': [A + 'p-258ffc8d6e9ce6.webp'], 'riat': [H2 + 'hero-arrows-riat23.jpg'],
+    'eastbourne': [A + '19d94005ffd0de48.webp'], 'clacton': [A + 'p-76ec3c0913b40c.webp'], 'little-gransden': [A + '29db0b2a05f4c004.webp'],
+    'ayr': [A + '7278ff14045911d1.webp'], 'wales-national-airshow': [A + 'p-cea698ddd55553.webp'], 'blackpool': [H2 + 'band-arrows.jpg'],
+    'southport': [Y + 'a400m-bank.jpg'],
+    'english-riviera': [H2 + 'hero-arrows-riat18.jpg'], 'morecambe': [Y + 'raf-c17.jpg'], 'scarborough': [H2 + 'guide-photo-typhoon.jpg'],
+    'withernsea': [A + '217e79a0fa7f6267.webp'], 'swanage': [A + '35b53c4d74dbe68c.webp'], 'falmouth-week': ['home-img/day-15.webp'],
+    'whitby-regatta': [A + '17ad1039db6346c1.webp'], 'cromer-carnival': [H2 + 'type-military-riat25.jpg'], 'jersey': [A + 'd294837ff443f13e.webp'],
+    'guernsey': [A + '2e25b1fa66371c04.webp'], 'lyme-regis': [Y + 'a400m-topside.jpg'], 'sidmouth-regatta': [A + '9a24cdcaaabbb8c7.webp'],
+    'weymouth': [H2 + 'hero.jpg'],
+    'east-kirkby': [A + 'p-89a4f39e67929e.webp'], 'rochester-airport': [A + 'c845a159c4eba4e4.webp'], 'aero-legends-battle-of-britain': [A + 'p-e8ee5d29918bd6.webp'],
+    'elvington-large-model-airshow': [A + 'riat-hornet-finnish.webp'], 'henstridge': [A + 'p-9905db0f6a063a.webp'], 'laa-rally': [A + 'd413809d8164c11f.webp'],
+    'sywell-classic': [A + 'p-762c8d88d9fb9c.webp'], 'abingdon': [Y + 'c27j.jpg'], 'wallop-wheels-and-wings': [Y + 'apache.jpg'],
+    'breighton': ['find-img/bbmf.jpg'], 'sleap-1940s-weekender': [A + 'p-78922e1491d595.webp'], 'the-victory-show': [A + '9665ac7c0b4a983d.webp'],
+    'popham-model-show': [A + 'p-084dfe895e5f2a.webp'], 'stow-maries': [A + 'p-eaae76d50c93f8.webp'], 'old-buckenham': [A + 'a341fa4307a24d7b.webp'],
+    'north-coates': [A + 'p-f7424cb50e28fb.webp'],
+    'icons-of-the-sky': [A + 'p-e8e5ec33a6cf02.webp'], 'weston-park': [Y + 'bronco.jpg'], 'heveningham-hall': [A + '86464637e73fcfd7.webp'],
+    'capel-military-show': [Y + 'wildcat.jpg'], 'battle-proms': [A + 'efcf15b014547919.webp'], 'goodwood-festival-of-speed': [H2 + 'riat-hornet.jpg'],
+    'goodwood-revival': [A + 'e0c95ed4bee341b0.webp'], 'military-odyssey': [Y + 'tornado.jpg'], 'chatsworth-country-fair': [A + 'p-72bfafb2467a74.webp']
+    /* bristol-balloon-fiesta: no balloon photo yet, so it keeps its drawn scene */
+  };
+  SHOWS.forEach(sh => { const ph = PHOTO[sh.slug]; if (ph) { sh.photo = ph[0]; sh.align = ph[1] || 'xMidYMid'; } });
   return SHOWS;
 };

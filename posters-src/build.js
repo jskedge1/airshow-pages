@@ -634,34 +634,37 @@ function framed(n, scene) {
 }
 const SHOWS = require('./shows.js')({ C, W, H, HF, BF, r1, rng, bands, plane, aircraft, person }).map(sh => ({
   slug: sh.slug, title: sh.name.join(' ').split(' ').map((w, n) => /^(RAF|LAA|&)$/.test(w) || /\d/.test(w) ? w : n && /^(OF|THE|AND|TO|IN|ON|A)$/.test(w) ? w.toLowerCase() : w[0] + w.slice(1).toLowerCase()).join(' '),
-  pose: sh.pose, kind: 'show', show: sh, group: sh.group, text: sh.sub + ' ' + sh.tips.join(' '),
+  pose: sh.pose, kind: 'show', show: sh, group: sh.group, text: sh.sub + ' ' + sh.tips.join(' '), ext: sh.photo ? 'jpg' : 'png',
   draw() {
+    if (sh.photo) return photoPoster('s-' + sh.slug, sh.photo, sh.align, sh.name, sh.sub, sh.tips);
     const a = Object.assign({ outline: C.ink, ow: 8 }, sh.ac || {});
     if (typeof a.before === 'function') a.before = a.before();
     return framed(sh.slug, sh.scene() + (sh.ac ? plane(a.name, a) : '')) + showCopy('s-' + sh.slug, sh.name, sh.sub, sh.tips, sh.max);
   }
 }));
 
-/* ---------- photo posters: Jack's real photographs, not traced ----------
+/* ---------- posters on Jack's real photographs ----------
    The photo fills the top of the sheet and fades into a navy panel with the words. These are saved as JPEGs
-   in posters/photo/ (a photo would be spoiled by the 256 colour step the drawn posters go through).
-   show: take the name, place and tips from that show poster. Otherwise give lines, sub and tips here. */
-const PHOTO_LIST = [
-  { slug: 'riat', show: 'riat', photo: 'home-img/v2/hero-arrows-riat18.jpg', align: 'xMidYMid', pose: 'cheer' },
-  { slug: 'raf-cosford', show: 'raf-cosford', photo: 'home-img/v2/hero-arrows-cosford23.jpg', align: 'xMidYMid', pose: 'marshal' },
-  { slug: 'loud-is-half-the-fun', photo: 'home-img/v2/ac-typhoon-pull.jpg', align: 'xMinYMid', pose: 'loud', lines: ['LOUD IS HALF', 'THE FUN.'], sub: 'Fast jets are loud enough to hurt small ears.',
-    tips: ['Ear defenders for children. Ear plugs for you.', 'Put them on before the jet arrives, not after.', 'Keep a spare pair of plugs in your camera bag.'] }
-];
-const PHOTOS = PHOTO_LIST.map(ph => {
-  const sh = ph.show ? SHOWS.find(x => x.slug === ph.show).show : null, lines = ph.lines || sh.name, sub = ph.sub || sh.sub, tips = ph.tips || sh.tips;
-  return { slug: 'photo-' + ph.slug, file: ph.slug, title: sh ? SHOWS.find(x => x.slug === ph.show).title : 'Loud is half the fun', pose: ph.pose, kind: 'photo', text: sub + ' ' + tips.join(' '),
-    draw() {
-      const data = fs.readFileSync(path.join(ROOT, ph.photo)).toString('base64'), id = 'pg-' + ph.slug;
-      return `<rect width="${W}" height="${H}" fill="${C.deep}"/><image href="data:image/jpeg;base64,${data}" x="0" y="0" width="${W}" height="900" preserveAspectRatio="${ph.align} slice"/>` +
-        `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.deep}" stop-opacity="0"/><stop offset="1" stop-color="${C.deep}"/></linearGradient><rect y="640" width="${W}" height="262" fill="url(#${id})"/>` +
-        copy('p-' + ph.slug, { bottom: 1240, lines: lines, head: { fill: C.cream, max: lines.length === 1 ? 190 : 150, gap: 18 }, gap: 28, block: { sub: [sub], tips: tips.map(t => [t]), fill: C.cream, accent: C.yellow, subFill: C.yellow, subSize: Math.floor(36 * 50 / Math.max(50, sub.length) * 10) / 10, subGap: 28, tipSize: 32, tipGap: 15 } });
-    } };
-});
+   (a photo would be spoiled by the 256 colour step the drawn posters go through). */
+const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.png': 'image/png' };
+function photoPoster(id, photo, align, lines, sub, tips) {
+  /* the whole photo is shown, full width, at its own shape; the words take the space underneath.
+     The browser step (fitInPage) reads the photo's size, then sets its height, the fade and the text sizes. */
+  const data = fs.readFileSync(path.join(ROOT, photo)).toString('base64'), one = lines.length === 1;
+  const b = block({ sub: [sub], tips: tips.map(t => [t]), fill: C.cream, accent: C.yellow, subFill: C.yellow, subSize: Math.floor(37 * 50 / Math.max(50, sub.length) * 10) / 10, subGap: 28, tipSize: 33, tipGap: 16 });
+  return `<rect width="${W}" height="${H}" fill="${C.deep}"/><g data-photo data-zone="1236"><image href="data:${MIME[path.extname(photo).toLowerCase()]};base64,${data}" x="0" y="0" width="${W}" height="620" preserveAspectRatio="${align || 'xMidYMid'} slice"/>` +
+    `<linearGradient id="pg-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.deep}" stop-opacity="0"/><stop offset="1" stop-color="${C.deep}"/></linearGradient><rect data-fade y="500" width="${W}" height="122" fill="url(#pg-${id})"/>` +
+    `<g data-pcopy data-h="${r1(b.h)}">` + stack('p-' + id, lines, { fill: C.cream, max: one ? 236 : 168, gap: 18 }) + `<g data-block>${b.svg}</g></g></g>`;
+}
+/* three tip posters on photographs */
+const PHOTOS = [
+  { slug: 'loud-is-half-the-fun', title: 'Loud is half the fun', photo: 'home-img/v2/ac-typhoon-pull.jpg', align: 'xMinYMid', pose: 'loud', lines: ['LOUD IS HALF', 'THE FUN.'], sub: 'Fast jets are loud enough to hurt small ears.',
+    tips: ['Ear defenders for children. Ear plugs for you.', 'Put them on before the jet arrives, not after.', 'Keep a spare pair of plugs in your camera bag.'] },
+  { slug: 'pitch-first', title: 'Pitch first. Explore second.', photo: 'camping-layout/img/29db0b2a05f4c004.webp', pose: 'point', lines: ['PITCH FIRST.', 'EXPLORE SECOND.'], sub: 'For a front row view, head to the crowd line first.',
+    tips: ['Put your chairs down and save your pitch.', 'Then see the static aircraft, the stalls and the food.', 'Be back in your seat before the flying starts.'] },
+  { slug: 'talk-to-the-crew', title: 'Talk to the crew', photo: 'youtube-img/wildcat.jpg', pose: 'point', lines: ['TALK TO', 'THE CREW.'], sub: 'Most people rush past the static display.',
+    tips: ['Pilots and crews enjoy questions. Ask away.', 'Go early, before the flying starts.', 'Children can sometimes sit in a cockpit. Ask first.'] }
+].map(ph => ({ slug: 'photo-' + ph.slug, file: ph.slug, title: ph.title, pose: ph.pose, kind: 'photo', text: ph.sub + ' ' + ph.tips.join(' '), draw: () => photoPoster(ph.slug, ph.photo, ph.align, ph.lines, ph.sub, ph.tips) }));
 
 /* ---------- build ---------- */
 function rawSvg(p, i) {
@@ -693,7 +696,39 @@ function fitInPage() {
     ['data-stack', 'data-x', 'data-y', 'data-w', 'data-max', 'data-gap', 'id'].forEach(function (a) { st.removeAttribute(a); });
     blk.removeAttribute('data-block');
   });
-  return [].map.call(document.querySelectorAll('svg.poster'), function (s) { return s.outerHTML; });
+  /* photo posters: show the whole photo, then fill the space under it with the words */
+  var jobs = [].map.call(document.querySelectorAll('g[data-photo]'), function (g) {
+    var im = g.querySelector('image'), probe = new Image();
+    return new Promise(function (done) { probe.onload = probe.onerror = done; probe.src = im.getAttribute('href'); }).then(function () {
+      /* natural: the height that shows the whole photo. It may grow by up to 15 percent (trimming the sides a
+         little) when the words leave room, so the poster has no empty band. */
+      var natural = Math.min(700, Math.max(480, 1000 * (probe.naturalHeight || 9) / (probe.naturalWidth || 16)));
+      var cp = g.querySelector('g[data-pcopy]'), st = cp.querySelector('g[data-stack]'), blk = cp.querySelector('g[data-block]');
+      var bottom = +g.dataset.zone, bh = +cp.dataset.h, bw = blk.getBBox().width, gap = 30, max = +st.dataset.max, y, f, tries = 0;
+      do {
+        y = 0;
+        [].forEach.call(st.children, function (t, i) {
+          t.setAttribute('font-size', 100);
+          var fs = Math.round(Math.min(max, 100 * 880 / t.getComputedTextLength()) * 10) / 10;
+          if (i) y += +st.dataset.gap;
+          y += fs * 0.7; t.setAttribute('font-size', fs); t.setAttribute('x', 60); t.setAttribute('y', Math.round(y * 10) / 10);
+        });
+        f = Math.min(1.3, 872 / bw, (bottom - natural - 28 - y - gap) / bh);
+        max *= 0.9;
+      } while (f < 1 && ++tries < 8);
+      f = Math.round(f * 1000) / 1000;
+      var words = y + gap + bh * f, ph = Math.round(Math.max(natural, Math.min(natural * 1.15, bottom - 28 - words - 24)));
+      im.setAttribute('height', ph);
+      var fade = g.querySelector('rect[data-fade]'); fade.setAttribute('y', ph - 120); fade.setAttribute('height', 122);
+      var top = ph + 28, spare = bottom - top - words, down = Math.max(0, Math.min(70, spare / 2));
+      blk.setAttribute('transform', 'translate(' + Math.round(60 * (1 - f) * 10) / 10 + ' ' + Math.round(y + gap) + ') scale(' + f + ')');
+      cp.setAttribute('transform', 'translate(0 ' + Math.round(top + down) + ')');
+      ['data-stack', 'data-x', 'data-y', 'data-w', 'data-max', 'data-gap', 'id'].forEach(function (a) { st.removeAttribute(a); });
+      ['data-photo', 'data-zone'].forEach(function (a) { g.removeAttribute(a); });
+      cp.removeAttribute('data-pcopy'); cp.removeAttribute('data-h'); blk.removeAttribute('data-block'); fade.removeAttribute('data-fade');
+    });
+  });
+  return Promise.all(jobs).then(function () { return [].map.call(document.querySelectorAll('svg.poster'), function (s) { return s.outerHTML; }); });
 }
 
 function page(svgs) {
@@ -708,7 +743,7 @@ function page(svgs) {
   const pic = (folder, file, ext, title, text, alt) => '<article class="card">\n<div class="sheet"><img src="posters/' + folder + '/thumb/' + file + '.jpg" width="620" height="877" loading="lazy" alt="' + esc(alt).replace(/"/g, '&quot;') + '"></div>\n<div class="meta"><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p>' +
     '<a class="dl" href="https://jskedge1.github.io/airshow-pages/posters/' + folder + '/' + file + '.' + ext + '" download="airshow-poster-' + file + '.' + ext + '">Download this poster</a></div>\n</article>';
   const GROUPS = [['feature', 'Shows with a full guide on this site'], ['sea', 'Seaside shows'], ['air', 'Airfields and museums'], ['estate', 'Country houses, fairs and festivals']];
-  const showSections = GROUPS.map(g => '<h3 class="grp">' + g[1] + '</h3>\n<div class="grid pics">\n' + SHOWS.filter(s => s.group === g[0]).map(s => pic('shows', s.slug, 'png', s.title, s.text, 'Poster for ' + s.title + '. ' + s.text)).join('\n') + '\n</div>').join('\n');
+  const showSections = GROUPS.map(g => '<h3 class="grp">' + g[1] + '</h3>\n<div class="grid pics">\n' + SHOWS.filter(s => s.group === g[0]).map(s => pic('shows', s.slug, s.ext, s.title, s.text, 'Poster for ' + s.title + '. ' + s.text)).join('\n') + '\n</div>').join('\n');
   const photoCards = PHOTOS.map(p => pic('photo', p.file, 'jpg', p.title, p.text, 'Photo poster. ' + p.title + '. ' + p.text)).join('\n');
   return `<!DOCTYPE html>
 <html lang="en-GB">
@@ -791,10 +826,10 @@ a{color:inherit}
 ${cards}
 </div>
 <h2 class="sec" id="shows">Show posters</h2>
-<p class="secp">One for every show in the 2027 calendar, each with a picture of the place and that show’s own advice. Show details were checked in November 2026 and can change, so look at the official show website before you travel. The aircraft on each poster is one of my photos. It does not mean that aircraft is booked for that show.</p>
+<p class="secp">One for every show in the 2027 calendar, each on one of my own photographs with that show’s own advice. Show details were checked in November 2026 and can change, so look at the official show website before you travel. The photo is not always from that show, and it does not mean that aircraft is booked to appear.</p>
 ${showSections}
 <h2 class="sec" id="photos">Photo posters</h2>
-<p class="secp">The same advice on my own photographs.</p>
+<p class="secp">Three of the tips on my own photographs.</p>
 <div class="grid pics">
 ${photoCards}
 </div>
@@ -837,14 +872,15 @@ ${mobileFit}
     for (const p of PHOTOS) {
       if (only && p.slug !== only) continue;
       const file = path.join(out, 'photo', p.file + '.jpg');
-      await pg.locator('#poster-' + p.slug).screenshot({ path: file, type: 'jpeg', quality: 92 });
+      await pg.locator('#poster-' + p.slug).screenshot({ path: file, type: 'jpeg', quality: 88 });
       console.log('wrote', path.relative(ROOT, file), Math.round(fs.statSync(file).size / 1024) + ' KB');
     }
     fs.mkdirSync(path.join(out, 'shows'), { recursive: true });
     for (const p of SHOWS) {
       if (only && p.slug !== only) continue;
-      const file = path.join(out, 'shows', p.slug + '.png');
-      await pg.locator('#poster-' + p.slug).screenshot({ path: file });
+      const file = path.join(out, 'shows', p.slug + '.' + p.ext), other = path.join(out, 'shows', p.slug + (p.ext === 'jpg' ? '.png' : '.jpg'));
+      if (fs.existsSync(other)) fs.unlinkSync(other);
+      await pg.locator('#poster-' + p.slug).screenshot(p.ext === 'jpg' ? { path: file, type: 'jpeg', quality: 86 } : { path: file });
       console.log('wrote', path.relative(ROOT, file), Math.round(fs.statSync(file).size / 1024) + ' KB');
     }
   }
