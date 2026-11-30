@@ -27,6 +27,16 @@ AIRCRAFT = {
     'c17':         dict(src='youtube-img/raf-c17.jpg', k=6),
     'b17':         dict(src='find-img/b17.jpg', k=5),
     'swordfish':   dict(src='find-img/swordfish.jpg', k=7),
+    'a400m':       dict(src='youtube-img/a400m-bank.jpg', k=6),
+    'blenheim':    dict(src='find-img/blenheim-smoke.jpg', k=7),
+    'pair':        dict(src='home-img/day-12.webp', k=7, keep=0.3),
+    'f35':         dict(src='home-img/v2/ac-f35.jpg', k=6),
+    'tornado':     dict(src='youtube-img/tornado.jpg', k=7),
+    'danishf16':   dict(src='home-img/v2/type-military-riat25.jpg', k=7),
+    'rafale':      dict(src='find-img/rafale.jpg', k=7),
+    'hornet':      dict(src='home-img/v2/riat-hornet.jpg', k=6),
+    'chinook':     dict(src='home-img/v2/ac-chinook.jpg', k=6),
+    'redarrow':    dict(src='home-img/v2/ac-redarrows.jpg', k=6),
 }
 LONG = 1500  # working size of the longest side, in pixels
 

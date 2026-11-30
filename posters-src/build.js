@@ -93,7 +93,7 @@ function stars(seed, n, maxY, fill) {
   return s;
 }
 
-/* ---------- the ten posters ---------- */
+/* ---------- posters 1 to 10 ---------- */
 const POSTERS = [];
 
 /* 1. Arrive early */
@@ -375,6 +375,252 @@ POSTERS.push({
   }
 });
 
+/* ---------- posters 11 to 20 ---------- */
+
+/* a simple figure, drawn from the feet at x, y. k 1 is a grown up about 250 tall. arm: 'right', 'left' or 'both' raised */
+function person(x, y, k, fill, arm) {
+  const up = s => 'M' + (s * 32) + '-166L' + (s * 96) + '-232', down = s => 'M' + (s * 34) + '-164L' + (s * 50) + '-88';
+  return `<g transform="translate(${x} ${y}) scale(${k})" fill="${fill}" stroke="${fill}" stroke-linecap="round"><circle cx="0" cy="-222" r="31" stroke="none"/><rect x="-43" y="-184" width="86" height="118" rx="26" stroke="none"/><rect x="-37" y="-96" width="33" height="96" rx="13" stroke="none"/><rect x="4" y="-96" width="33" height="96" rx="13" stroke="none"/><path d="${arm === 'right' || arm === 'both' ? up(1) : down(1)}" stroke-width="23" fill="none"/><path d="${arm === 'left' || arm === 'both' ? up(-1) : down(-1)}" stroke-width="23" fill="none"/></g>`;
+}
+function tipsAt(bottom, tips, o) {
+  const b = block(Object.assign({ tips: tips, fill: C.cream, accent: C.yellow, tipSize: 32, tipGap: 18 }, o || {}));
+  return '<g transform="translate(0 ' + r1(bottom - b.h) + ')">' + b.svg + '</g>';
+}
+
+/* 11. Pack the night before */
+POSTERS.push({
+  slug: 'pack-the-night-before', title: 'Pack the night before', pose: 'rest',
+  text: 'Show mornings start early and go fast. Charge phones, cameras and the power bank. Tickets saved, bags packed and by the door. Fuel in the car and the alarm set.',
+  draw() {
+    let s = `<rect width="${W}" height="${H}" fill="${C.deep}"/>` + stars(13, 70, 900, C.cream);
+    /* moon */
+    s += `<circle cx="150" cy="560" r="62" fill="${C.cream}"/><circle cx="176" cy="542" r="54" fill="${C.deep}"/>`;
+    /* dreaming of tomorrow */
+    s += `<g transform="translate(14 52)" fill="${C.cream}"><circle cx="596" cy="676" r="12"/><circle cx="628" cy="644" r="18"/><ellipse cx="760" cy="548" rx="196" ry="108"/><circle cx="620" cy="560" r="62"/><circle cx="900" cy="560" r="58"/><circle cx="700" cy="476" r="60"/><circle cx="820" cy="474" r="64"/></g>`;
+    s += plane('rafale', { x: 774, y: 598, w: 290, rot: -6, outline: C.ink, ow: 6 });
+    /* floor */
+    s += `<rect y="960" width="${W}" height="340" fill="${C.navy}"/><rect y="960" width="${W}" height="8" fill="${C.navy2}"/>`;
+    /* water bottle and sun cream */
+    s += `<g transform="translate(118 960)"><rect x="-30" y="-176" width="60" height="176" rx="16" fill="${C.teal}" stroke="${C.ink}" stroke-width="7"/><rect x="-18" y="-204" width="36" height="34" rx="8" fill="${C.cream}" stroke="${C.ink}" stroke-width="7"/><rect x="-30" y="-120" width="60" height="44" fill="${C.tealPale}" opacity=".6"/></g>`;
+    s += `<g transform="translate(222 960)"><path d="M-34 0V-110Q-34-140 0-140T34-110V0Z" fill="${C.yellow}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/><rect x="-16" y="-166" width="32" height="30" rx="6" fill="${C.cream}" stroke="${C.ink}" stroke-width="7"/><circle cx="0" cy="-66" r="20" fill="${C.amber}"/><path d="M0-98V-88M0-44V-34M-32-66H-22M22-66H32" stroke="${C.amber}" stroke-width="6" stroke-linecap="round"/></g>`;
+    /* the bag */
+    s += `<g transform="translate(470 960)"><path d="M-56-340Q0-420 56-340" fill="none" stroke="${C.ink}" stroke-width="20" stroke-linecap="round"/><rect x="-150" y="-346" width="300" height="346" rx="74" fill="${C.blue}" stroke="${C.ink}" stroke-width="9"/><path d="M-150-250H150" stroke="${C.ink}" stroke-width="8" opacity=".45"/><rect x="-100" y="-190" width="200" height="140" rx="26" fill="${C.blueLt}" stroke="${C.ink}" stroke-width="8"/><path d="M-70-148H70" stroke="${C.ink}" stroke-width="7" stroke-linecap="round" opacity=".5"/><rect x="-12" y="-158" width="24" height="34" rx="8" fill="${C.yellow}" stroke="${C.ink}" stroke-width="5"/><path d="M-110-346V-300M110-346V-300" stroke="${C.ink}" stroke-width="14" stroke-linecap="round" opacity=".5"/></g>`;
+    /* ear defenders, camera and tickets */
+    s += `<g transform="translate(700 960)"><path d="M-44-62A46 50 0 0 1 44-62" fill="none" stroke="${C.ink}" stroke-width="22" stroke-linecap="round"/><path d="M-44-62A46 50 0 0 1 44-62" fill="none" stroke="${C.cream}" stroke-width="10" stroke-linecap="round"/><rect x="-70" y="-78" width="40" height="78" rx="18" fill="${C.yellow}" stroke="${C.ink}" stroke-width="7"/><rect x="30" y="-78" width="40" height="78" rx="18" fill="${C.yellow}" stroke="${C.ink}" stroke-width="7"/></g>`;
+    s += `<g transform="translate(860 960)"><rect x="-34" y="-112" width="50" height="24" rx="6" fill="${C.grey}" stroke="${C.ink}" stroke-width="7"/><rect x="-78" y="-96" width="156" height="96" rx="14" fill="${C.cream}" stroke="${C.ink}" stroke-width="8"/><circle cx="6" cy="-48" r="34" fill="${C.navy2}" stroke="${C.ink}" stroke-width="8"/><circle cx="6" cy="-48" r="16" fill="${C.teal}"/><circle cx="0" cy="-54" r="5" fill="${C.white}"/><rect x="48" y="-84" width="18" height="10" rx="3" fill="${C.red}"/></g>`;
+    s += `<g transform="translate(330 1010) rotate(-12)"><rect x="-70" y="-26" width="140" height="52" rx="8" fill="${C.cream}" stroke="${C.ink}" stroke-width="6"/><path d="M26-26V26" stroke="${C.ink}" stroke-width="4" stroke-dasharray="6 6"/><path d="M-52-6H8M-52 10H-12" stroke="${C.navy}" stroke-width="6" stroke-linecap="round"/></g>`;
+    s += copy('h11', { top: 84, lines: ['PACK THE', 'NIGHT BEFORE.'], head: { fill: C.cream, max: 200, gap: 22 }, gap: 34, block: { sub: ['Show mornings start early and go fast.'], fill: C.yellow, subSize: 40 } });
+    s += tipsAt(1244, [['Charge phones, cameras and the power bank.'], ['Tickets saved, bags packed and by the door.'], ['Fuel in the car and the alarm set.']]);
+    return s;
+  }
+});
+
+/* 12. Check before you set off */
+POSTERS.push({
+  slug: 'check-before-you-set-off', title: 'Check before you set off', pose: 'rain',
+  text: 'Weather can change the flying on the day. Look at the show website and socials that morning. Check your trains, roads and car park too. Showers pass. The flying often carries on.',
+  draw() {
+    let s = `<rect width="${W}" height="${H}" fill="#B5CBD9"/>`;
+    s += `<circle cx="318" cy="150" r="78" fill="${C.yellow}"/>`;
+    const cloud = (x, y, k, f, o) => `<g transform="translate(${x} ${y}) scale(${k})" fill="${f}" opacity="${o}"><circle cx="-90" cy="10" r="62"/><circle cx="0" cy="-40" r="92"/><circle cx="104" cy="0" r="72"/><rect x="-150" y="0" width="324" height="74" rx="37"/></g>`;
+    s += cloud(240, 230, 1.15, '#EEF3F6', 1) + cloud(820, 150, 0.9, '#8FA3B0', 0.75) + cloud(640, 610, 1.3, '#8FA3B0', 0.6) + cloud(900, 520, 0.8, '#EEF3F6', 0.95);
+    for (let i = 0; i < 9; i++) s += `<path d="M${548 + i * 44} ${690 + (i % 2) * 20}l-14 34" stroke="${C.blue}" stroke-width="10" stroke-linecap="round" opacity=".55"/>`;
+    s += plane('a400m', { x: 668, y: 350, w: 400, rot: 0, outline: C.ink, ow: 8 });
+    /* windsock, well filled */
+    s += `<rect x="142" y="352" width="18" height="470" rx="6" fill="${C.cream}" stroke="${C.ink}" stroke-width="7"/>`;
+    s += `<g transform="translate(160 372) rotate(9)">` + [0, 1, 2, 3, 4].map(i => { const x0 = i * 62, x1 = x0 + 62, h0 = 46 - i * 6, h1 = 46 - (i + 1) * 6; return `<path d="M${x0} ${-h0}L${x1} ${-h1}V${h1}L${x0} ${h0}Z" fill="${i % 2 ? C.cream : C.red}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/>`; }).join('') + `</g>`;
+    s += `<path d="M0 772Q500 728 1000 772V1300H0Z" fill="${C.navy}"/>`;
+    s += copy('h12', { bottom: 1238, lines: ['CHECK BEFORE', 'YOU SET OFF.'], head: { fill: C.cream, max: 172, gap: 20 }, gap: 32, block: { sub: ['Weather can change the flying on the day.'], tips: [['Look at the show website and socials that morning.'], ['Check your trains, roads and car park too.'], ['Showers pass. The flying often carries on.']], fill: C.cream, accent: C.yellow, subFill: C.yellow, subGap: 28, tipGap: 12 } });
+    return s;
+  }
+});
+
+/* 13. Bring some cash */
+POSTERS.push({
+  slug: 'bring-some-cash', title: 'Bring some cash', pose: 'tip',
+  text: 'Card machines stop when the signal does. Most stalls take cards, until the signal goes. Small notes and coins are the most useful. Keep it somewhere separate from your cards.',
+  draw() {
+    let s = `<rect width="${W}" height="${H}" fill="${C.yellow}"/><path d="M0 930L1000 820V1300H0Z" fill="${C.amber}"/>`;
+    /* a note worth having */
+    s += `<g transform="translate(590 760) rotate(-7)"><rect x="-330" y="-176" width="660" height="352" rx="16" fill="${C.ink}" opacity=".25" transform="translate(12 16)"/><rect x="-330" y="-176" width="660" height="352" rx="16" fill="${C.cream}" stroke="${C.ink}" stroke-width="9"/><rect x="-306" y="-152" width="612" height="304" rx="8" fill="none" stroke="${C.tealDk}" stroke-width="5"/><circle cx="212" cy="76" r="62" fill="${C.teal}" stroke="${C.ink}" stroke-width="7"/><text x="212" y="100" text-anchor="middle" font-family="${HF}" font-weight="800" font-size="70" fill="${C.cream}">10</text><text x="-60" y="-96" font-family="${HF}" font-weight="800" font-size="50" fill="${C.navy}">Ice cream money</text><path d="M-60-72H290" stroke="${C.tealDk}" stroke-width="5"/>`;
+    s += plane('blenheim', { x: 30, y: 44, w: 250, rot: 0, outline: C.ink, ow: 5 }) + `</g>`;
+    /* the card machine, sulking */
+    s += `<g transform="translate(232 792) rotate(8)"><rect x="-74" y="176" width="148" height="124" rx="12" fill="${C.red}" stroke="${C.ink}" stroke-width="8"/><rect x="-74" y="246" width="148" height="20" fill="${C.ink}" opacity=".5"/><rect x="-140" y="-240" width="280" height="470" rx="34" fill="${C.navy}" stroke="${C.ink}" stroke-width="9"/><rect x="-108" y="-206" width="216" height="136" rx="12" fill="${C.tealPale}" stroke="${C.ink}" stroke-width="7"/>`;
+    [0, 1, 2, 3].forEach(i => { s += `<rect x="${-84 + i * 15}" y="${-168 - i * 7}" width="10" height="${10 + i * 7}" rx="2" fill="none" stroke="${C.navy}" stroke-width="3"/>`; });
+    s += `<path d="M-30-196l22 22m0-22l-22 22" stroke="${C.red}" stroke-width="5" stroke-linecap="round"/><text x="0" y="-104" text-anchor="middle" font-family="${BF}" font-weight="700" font-size="32" fill="${C.navy}">No signal</text>`;
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) s += `<rect x="${-100 + c * 72}" y="${-36 + r * 58}" width="56" height="42" rx="10" fill="${r === 3 ? [C.red, C.yellow, C.teal][c] : C.cream}" stroke="${C.ink}" stroke-width="5"/>`;
+    s += `</g>`;
+    /* coins */
+    const coin = (x, y) => `<ellipse cx="${x}" cy="${y + 12}" rx="58" ry="20" fill="${C.redDk}" stroke="${C.ink}" stroke-width="7"/><ellipse cx="${x}" cy="${y}" rx="58" ry="20" fill="${C.cream}" stroke="${C.ink}" stroke-width="7"/><ellipse cx="${x}" cy="${y}" rx="36" ry="11" fill="none" stroke="${C.amber}" stroke-width="5"/>`;
+    s += coin(820, 1010) + coin(828, 984) + coin(816, 958) + coin(930, 1016);
+    s += copy('h13', { top: 84, lines: ['BRING SOME', 'CASH.'], head: { fill: C.navy, max: 205, gap: 22 }, gap: 34, block: { sub: ['Card machines stop when the signal does.'], fill: C.redDk, subSize: 40 } });
+    s += tipsAt(1244, [['Most stalls take cards, until the signal goes.'], ['Small notes and coins are the most useful.'], ['Keep it somewhere separate from your cards.']], { fill: C.navy, accent: C.redDk });
+    return s;
+  }
+});
+
+/* 14. Eat early or eat late */
+POSTERS.push({
+  slug: 'eat-early-or-eat-late', title: 'Eat early or eat late', pose: 'hello',
+  text: 'The food queues are longest at lunchtime. Eat before midday or after two. A packed lunch saves money and queueing. Check the rules on bringing your own food and drink.',
+  draw() {
+    let s = `<rect width="${W}" height="${H}" fill="${C.cream}"/><rect width="${W}" height="300" fill="${C.glass}" opacity=".6"/>`;
+    s += plane('pair', { x: 520, y: 152, w: 560, rot: -3, outline: C.ink, ow: 7 });
+    const cx = 500, cy = 528, R = 226, pt = (a, r) => r1(cx + Math.cos(a * Math.PI / 180) * r) + ' ' + r1(cy + Math.sin(a * Math.PI / 180) * r);
+    /* knife and fork */
+    s += `<g fill="${C.navy}"><rect x="120" y="470" width="26" height="290" rx="13"/><path d="M92 320V430Q92 476 133 476T174 430V320H156V420H142V320H124V420H110V320Z"/><rect x="852" y="500" width="26" height="260" rx="13"/><path d="M852 520V320Q902 350 902 440T878 520Z"/></g>`;
+    /* the clock, with the busy two hours marked */
+    s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${C.white}" stroke="${C.ink}" stroke-width="16"/>`;
+    s += `<path d="M${cx} ${cy}L${pt(-90, R - 16)}A${R - 16} ${R - 16} 0 0 1 ${pt(-30, R - 16)}Z" fill="${C.red}"/>`;
+    for (let i = 0; i < 12; i++) s += `<path d="M${pt(i * 30, R - 34)}L${pt(i * 30, R - 14)}" stroke="${i === 9 || i === 10 ? C.cream : C.ink}" stroke-width="${i % 3 ? 6 : 11}" stroke-linecap="round"/>`;
+    s += `<text x="${cx + 62}" y="${cy - 96}" font-family="${BF}" font-weight="700" font-size="30" fill="${C.cream}" transform="rotate(30 ${cx + 62} ${cy - 96})">Busy</text>`;
+    [[12, -90], [3, 0], [6, 90], [9, 180]].forEach(n => { const a = n[1] * Math.PI / 180, x = cx + Math.cos(a) * (R - 74) + (n[0] === 12 ? -34 : 0), y = cy + Math.sin(a) * (R - 74) + 20; s += `<text x="${r1(x)}" y="${r1(y)}" text-anchor="middle" font-family="${HF}" font-weight="800" font-size="60" fill="${C.navy}">${n[0]}</text>`; });
+    s += `<path d="M${cx} ${cy}L${pt(250, 112)}" stroke="${C.navy}" stroke-width="18" stroke-linecap="round"/><path d="M${cx} ${cy}L${pt(30, 150)}" stroke="${C.navy}" stroke-width="11" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="17" fill="${C.teal}" stroke="${C.ink}" stroke-width="7"/>`;
+    s += copy('h14', { bottom: 1238, lines: ['EAT <tspan fill="' + C.tealDk + '">EARLY</tspan>', 'OR EAT <tspan fill="' + C.tealDk + '">LATE.</tspan>'], head: { fill: C.navy, max: 172, gap: 20 }, gap: 30, block: { sub: ['The food queues are longest at lunchtime.'], tips: [['Eat before midday or after two.'], ['A packed lunch saves money and queueing.'], ['Check the rules on bringing your own food and drink.']], fill: C.navy, accent: C.red, subFill: C.redDk, subSize: 36, subGap: 26, tipGap: 12 } });
+    return s;
+  }
+});
+
+/* 15. Pick a meeting point */
+POSTERS.push({
+  slug: 'pick-a-meeting-point', title: 'Pick a meeting point', pose: 'map',
+  text: 'Phones fail in a crowd. A landmark does not. Choose something tall that you can see from anywhere. Say it out loud and point at it when you arrive. Show children where the lost children point is.',
+  draw() {
+    let s = `<rect width="${W}" height="${H}" fill="${C.tealPale}"/>`;
+    s += `<g fill="${C.white}" opacity=".65"><rect x="560" y="120" width="250" height="50" rx="25"/><rect x="620" y="90" width="140" height="56" rx="28"/><rect x="40" y="470" width="240" height="46" rx="23"/><rect x="96" y="444" width="120" height="50" rx="25"/></g>`;
+    s += plane('chinook', { x: 262, y: 236, w: 380, rot: -3, outline: C.ink, ow: 7 });
+    /* the tower, with a flag nobody can miss */
+    s += `<rect x="694" y="96" width="12" height="190" fill="${C.ink}"/><path d="M706 100Q760 82 810 104T914 100V178Q864 198 810 178T706 174Z" fill="${C.red}" stroke="${C.ink}" stroke-width="8" stroke-linejoin="round"/><circle cx="810" cy="140" r="24" fill="${C.cream}"/>`;
+    s += `<rect x="636" y="372" width="128" height="352" fill="${C.cream}" stroke="${C.ink}" stroke-width="9"/><path d="M636 470H764M636 570H764" stroke="${C.ink}" stroke-width="6" opacity=".25"/><rect x="676" y="640" width="48" height="84" rx="6" fill="${C.navy}"/>`;
+    s += `<path d="M584 286H816L776 376H624Z" fill="${C.navy}" stroke="${C.ink}" stroke-width="9" stroke-linejoin="round"/><path d="M606 300H794L770 360H630Z" fill="${C.glass}"/><path d="M660 300L668 360M700 300V360M740 300L732 360" stroke="${C.navy}" stroke-width="7"/><rect x="568" y="268" width="264" height="24" rx="8" fill="${C.cream}" stroke="${C.ink}" stroke-width="8"/>`;
+    s += `<path d="M0 716Q500 690 1000 716V1300H0Z" fill="${C.navy}"/>`;
+    /* everyone finding their way back to it */
+    s += `<g fill="none" stroke="${C.yellow}" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18"><path d="M150 742Q380 790 660 736"/><path d="M930 744Q840 780 742 738"/><path d="M430 760Q560 780 664 742"/></g>`;
+    s += person(110, 760, 0.5, C.cream, 'right') + person(912, 762, 0.5, C.cream, 'left') + person(404, 772, 0.5, C.cream) + person(458, 774, 0.32, C.yellow, 'right');
+    s += copy('h15', { bottom: 1238, lines: ['PICK A', 'MEETING POINT.'], head: { fill: C.cream, max: 150, gap: 18 }, gap: 30, block: { sub: ['Phones fail in a crowd. A landmark does not.'], tips: [['Choose something tall that you can see from anywhere.'], ['Say it out loud and point at it when you arrive.'], ['Show children where the lost children point is.']], fill: C.cream, accent: C.yellow, subFill: C.yellow, subGap: 26, tipGap: 12 } });
+    return s;
+  }
+});
+
+/* 16. It's behind you */
+POSTERS.push({
+  slug: 'its-behind-you', title: 'It’s behind you', pose: 'headsup',
+  text: 'Fast jets like to arrive from behind the crowd. Listen to the commentary. It tells you where to look. Pitch within earshot of a speaker. Use the first pass to learn the route.',
+  draw() {
+    let s = bands([[0, '#2A2350'], [640, '#4A3D7A'], [800, C.purple], [900, '#8C7DB8']]) + stars(9, 24, 420, C.cream);
+    /* the one they are all watching, already leaving */
+    s += `<path d="M560 800Q760 640 900 500" fill="none" stroke="${C.cream}" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 20" opacity=".8"/>`;
+    s += plane('danishf16', { x: 912, y: 480, w: 130, rot: -42, outline: C.ink, ow: 4 });
+    /* the one arriving behind them */
+    for (let i = 0; i < 4; i++) s += `<path d="M${-20} ${626 + i * 26}H${70 - i * 16}" stroke="${C.cream}" stroke-width="8" stroke-linecap="round" opacity="${0.75 - i * 0.12}"/>`;
+    s += plane('f35', { x: 322, y: 640, w: 470, rot: -5, outline: C.ink, ow: 8 });
+    /* speakers, doing their best */
+    s += `<rect x="930" y="600" width="14" height="420" fill="#141029"/><g transform="translate(928 640)"><path d="M0-22L-70-48V48L0 22Z" fill="${C.cream}" stroke="#141029" stroke-width="7" stroke-linejoin="round"/><rect x="-6" y="-26" width="26" height="52" rx="6" fill="#141029"/></g>`;
+    [0, 1, 2].forEach(i => { s += `<path d="M${838 - i * 30} ${640 - 34 - i * 16}Q${816 - i * 30} 640 ${838 - i * 30} ${640 + 34 + i * 16}" fill="none" stroke="${C.yellow}" stroke-width="8" stroke-linecap="round" opacity="${1 - i * 0.25}"/>`; });
+    /* the crowd, pointing the wrong way */
+    s += `<rect y="1010" width="${W}" height="300" fill="#141029"/>`;
+    [[430, 0.62, 'right'], [520, 0.72, 'right'], [608, 0.5, 'right'], [690, 0.76, 'right'], [778, 0.6, 'right'], [856, 0.7, 'right'], [360, 0.4, 'right']].forEach(p => { s += person(p[0], 1024, p[1], '#141029', p[2]); });
+    s += copy('h16', { top: 84, lines: ['IT’S', 'BEHIND YOU.'], head: { fill: C.cream, max: 190, gap: 22 }, gap: 34, block: { sub: ['Fast jets like to arrive from behind the crowd.'], fill: C.yellow, subSize: 39 } });
+    s += tipsAt(1244, [['Listen to the commentary. It tells you where to look.'], ['Pitch within earshot of a speaker.'], ['Use the first pass to learn the route.']]);
+    return s;
+  }
+});
+
+/* 17. Talk to the crew */
+POSTERS.push({
+  slug: 'talk-to-the-crew', title: 'Talk to the crew', pose: 'point',
+  text: 'Most people rush past the static display. Pilots and crews enjoy questions. Ask away. Go early, before the flying starts. Children can sometimes sit in a cockpit. Ask first.',
+  draw() {
+    let s = `<rect width="${W}" height="${H}" fill="${C.glass}"/>`;
+    s += `<g fill="${C.teal}" opacity=".45"><path d="M-20 790V690Q160 610 340 690V790Z"/><rect x="800" y="716" width="220" height="74"/></g>`;
+    s += `<rect y="786" width="${W}" height="520" fill="#33404D"/>`;
+    for (let i = 0; i < 6; i++) s += `<rect x="${40 + i * 180}" y="1000" width="96" height="12" fill="${C.yellow}" opacity=".8"/>`;
+    s += `<ellipse cx="580" cy="852" rx="290" ry="22" fill="${C.ink}" opacity=".35"/>`;
+    s += plane('tornado', { x: 580, y: 664, w: 560, rot: 0, outline: C.ink, ow: 8 });
+    /* rope line */
+    [330, 560, 790, 990].forEach(x => { s += `<rect x="${x - 8}" y="872" width="16" height="92" rx="5" fill="${C.amber}" stroke="${C.ink}" stroke-width="6"/><circle cx="${x}" cy="868" r="13" fill="${C.yellow}" stroke="${C.ink}" stroke-width="6"/>`; });
+    s += `<path d="M330 886Q445 926 560 886Q675 926 790 886Q890 926 990 886" fill="none" stroke="${C.red}" stroke-width="10" stroke-linecap="round"/>`;
+    /* the question, and the answer */
+    s += person(128, 968, 0.86, C.tealDk, 'right') + person(238, 968, 0.5, C.navy, 'right');
+    s += `<g><path d="M240 700L262 742 300 700Z" fill="${C.cream}"/><rect x="150" y="618" width="250" height="88" rx="30" fill="${C.cream}"/><text x="275" y="676" text-anchor="middle" font-family="${BF}" font-weight="700" font-size="36" fill="${C.navy}">How fast?</text></g>`;
+    s += `<g><path d="M96 590L112 634 150 590Z" fill="${C.yellow}"/><rect x="40" y="510" width="170" height="86" rx="30" fill="${C.yellow}"/><text x="125" y="568" text-anchor="middle" font-family="${BF}" font-weight="700" font-size="38" fill="${C.navy}">Very.</text></g>`;
+    s += copy('h17', { top: 84, lines: ['TALK TO', 'THE CREW.'], head: { fill: C.navy, max: 190, gap: 22 }, gap: 34, block: { sub: ['Most people rush past the static display.'], fill: C.redDk, subSize: 40 } });
+    s += tipsAt(1244, [['Pilots and crews enjoy questions. Ask away.'], ['Go early, before the flying starts.'], ['Children can sometimes sit in a cockpit. Ask first.']]);
+    return s;
+  }
+});
+
+/* 18. Skip the car park */
+POSTERS.push({
+  slug: 'skip-the-car-park', title: 'Skip the car park', pose: 'fly',
+  text: 'Many shows have a station close by. Look for a shuttle bus from the station to the gate. Book train tickets early. They are often cheaper. Screenshot your last train home before you travel.',
+  draw() {
+    let s = `<rect width="${W}" height="${H}" fill="${C.tealDk}"/><circle cx="760" cy="640" r="250" fill="${C.teal}" opacity=".3"/>`;
+    s += plane('redarrow', { x: 800, y: 600, w: 250, rot: 14, outline: C.ink, ow: 6, before: `<path d="M40 470L-1700 440V520Z" fill="${C.cream}" opacity=".9"/>` });
+    /* station sign */
+    s += `<rect x="150" y="640" width="14" height="150" fill="${C.cream}"/><rect x="60" y="560" width="330" height="96" rx="12" fill="${C.cream}" stroke="${C.ink}" stroke-width="8"/><text x="84" y="604" font-family="${BF}" font-weight="700" font-size="30" fill="${C.navy}">Airshow shuttle bus</text><path d="M84 630H190M172 618l18 12-18 12" fill="none" stroke="${C.red}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+    /* the train */
+    s += `<rect x="-40" y="1004" width="1080" height="14" fill="${C.cream}"/>` + Array.from({ length: 13 }, (_, i) => `<rect x="${i * 84 - 10}" y="1018" width="40" height="12" fill="${C.ink}" opacity=".5"/>`).join('');
+    s += `<path d="M-40 760H700Q790 760 850 850L890 920Q900 960 860 972H-40Z" fill="${C.blue}" stroke="${C.ink}" stroke-width="9" stroke-linejoin="round"/>`;
+    s += `<path d="M720 764Q790 768 846 852L886 922Q896 958 858 968H720Z" fill="${C.yellow}"/><path d="M-40 900H890" stroke="${C.cream}" stroke-width="12"/><path d="M-40 760H700Q790 760 850 850L890 920Q900 960 860 972H-40Z" fill="none" stroke="${C.ink}" stroke-width="9" stroke-linejoin="round"/>`;
+    s += `<path d="M744 796Q784 806 822 860H744Z" fill="${C.glass}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/>`;
+    [0, 1, 2, 3].forEach(i => { s += `<rect x="${20 + i * 170}" y="796" width="${i === 3 ? 110 : 130}" height="70" rx="10" fill="${C.glass}" stroke="${C.ink}" stroke-width="7"/>`; });
+    s += `<rect x="556" y="790" width="6" height="170" fill="${C.ink}" opacity=".4"/><circle cx="862" cy="936" r="12" fill="${C.cream}" stroke="${C.ink}" stroke-width="5"/>`;
+    [90, 200, 560, 670].forEach(x => { s += `<circle cx="${x}" cy="978" r="28" fill="${C.ink}"/><circle cx="${x}" cy="978" r="11" fill="${C.grey}"/>`; });
+    s += copy('h18', { top: 84, lines: ['SKIP THE', 'CAR PARK.'], head: { fill: C.cream, max: 190, gap: 22 }, gap: 34, block: { sub: ['Many shows have a station close by.'], fill: C.yellow, subSize: 40 } });
+    s += tipsAt(1244, [['Look for a shuttle bus from the station to the gate.'], ['Book train tickets early. They are often cheaper.'], ['Screenshot your last train home before you travel.']]);
+    return s;
+  }
+});
+
+/* 19. Litter */
+POSTERS.push({
+  slug: 'litter-grounds-aircraft', title: 'Litter grounds aircraft', pose: 'oops',
+  text: 'Loose rubbish can blow onto the runway and into an engine. Bag your rubbish as you go. Hold on to wrappers and hats when it is windy. Take it home if the bins are full.',
+  draw() {
+    let s = `<rect width="${W}" height="${H}" fill="#9AD4EC"/>`;
+    s += `<g fill="${C.white}" opacity=".6"><rect x="640" y="470" width="300" height="50" rx="25"/><rect x="720" y="440" width="150" height="56" rx="28"/></g>`;
+    /* the wind */
+    s += `<g fill="none" stroke="${C.white}" stroke-width="9" stroke-linecap="round" opacity=".9"><path d="M30 560Q160 520 250 560T430 540"/><path d="M60 660Q200 630 300 664T470 650"/><path d="M40 770Q150 740 240 770"/></g>`;
+    s += plane('hornet', { x: 690, y: 690, w: 430, rot: 4, outline: C.ink, ow: 8 });
+    /* what got away */
+    s += `<g transform="translate(250 600) rotate(-24)"><path d="M-44-58L44-58 38 58-38 58Z" fill="${C.red}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/><path d="M-44-58l10-12 12 12 11-12 11 12 12-12 12 12 10-12 10 12" fill="${C.red}" stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"/><circle cx="0" cy="4" r="22" fill="${C.yellow}" stroke="${C.ink}" stroke-width="5"/></g>`;
+    s += `<g transform="translate(396 716) rotate(38)"><path d="M-30-44H30L22 44H-22Z" fill="${C.cream}" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round"/><path d="M-27-14H27L25 10H-25Z" fill="${C.teal}"/><ellipse cx="0" cy="-44" rx="30" ry="8" fill="${C.white}" stroke="${C.ink}" stroke-width="6"/></g>`;
+    s += `<g transform="translate(150 730) rotate(12)"><path d="M-28-20Q0-44 28-20Q34 20 0 30T-28-20Z" fill="${C.white}" stroke="${C.ink}" stroke-width="6" stroke-linejoin="round" opacity=".92"/></g>`;
+    /* grass, runway and a bin that is trying */
+    s += `<rect y="900" width="${W}" height="60" fill="${C.tealDk}"/><rect y="952" width="${W}" height="360" fill="${C.navy}"/>`;
+    for (let i = 0; i < 6; i++) s += `<rect x="${250 + i * 150}" y="1004" width="84" height="12" fill="${C.cream}" opacity=".8"/>`;
+    s += `<g transform="translate(120 952)"><path d="M-66-150L-110-196" stroke="${C.ink}" stroke-width="16" stroke-linecap="round"/><path d="M-70-150L-108-190" stroke="${C.teal}" stroke-width="8" stroke-linecap="round"/><path d="M-62-150H62L50 0H-50Z" fill="${C.teal}" stroke="${C.ink}" stroke-width="8" stroke-linejoin="round"/><path d="M-24-112V-30M0-112V-30M24-112V-30" stroke="${C.ink}" stroke-width="6" stroke-linecap="round" opacity=".4"/><circle cx="-44" cy="6" r="14" fill="${C.ink}"/><circle cx="44" cy="6" r="14" fill="${C.ink}"/></g>`;
+    s += copy('h19', { top: 84, lines: ['LITTER GROUNDS', 'AIRCRAFT.'], head: { fill: C.navy, max: 200, gap: 22 }, gap: 32, block: { sub: ['Loose rubbish can blow onto the runway', 'and into an engine.'], fill: C.redDk, subSize: 38 } });
+    s += tipsAt(1244, [['Bag your rubbish as you go.'], ['Hold on to wrappers and hats when it is windy.'], ['Take it home if the bins are full.']]);
+    return s;
+  }
+});
+
+/* 20. Sun behind you */
+POSTERS.push({
+  slug: 'keep-the-sun-behind-you', title: 'Keep the sun behind you', pose: 'photo',
+  text: 'Lit from the front, aircraft show their colours. Lit from behind, they turn to shadow. Check the sun guide on each show page before you go. Pick your spot on the crowd line to suit the time of day. Under grey cloud, add two thirds of a stop.',
+  draw() {
+    let s = `<rect width="${W}" height="${H}" fill="${C.navy}"/>`;
+    const frame = (x, fill, label, lf, lt, ok) => {
+      let g = `<clipPath id="fr${x}"><rect x="${x}" y="84" width="430" height="540" rx="26"/></clipPath><g clip-path="url(#fr${x})"><rect x="${x}" y="84" width="430" height="540" fill="${fill}"/>`;
+      if (!ok) g += `<circle cx="${x + 215}" cy="330" r="238" fill="${C.yellow}" opacity=".7"/><circle cx="${x + 215}" cy="330" r="150" fill="${C.cream}"/>`;
+      else g += `<g fill="${C.white}" opacity=".35"><rect x="${x + 30}" y="150" width="200" height="40" rx="20"/><rect x="${x + 230}" y="470" width="220" height="40" rx="20"/></g>`;
+      g += plane('danishf16', ok ? { x: x + 215, y: 336, w: 380, rot: -8, outline: C.ink, ow: 7 } : { x: x + 215, y: 336, w: 380, rot: -8, ramp: [C.ink, '#1B2B3D', '#2B3E55'] });
+      g += `<rect x="${x}" y="548" width="430" height="76" fill="${lf}"/></g>`;
+      /* viewfinder corners */
+      [[x + 26, 110, 1, 1], [x + 404, 110, -1, 1], [x + 26, 522, 1, -1], [x + 404, 522, -1, -1]].forEach(c => { g += `<path d="M${c[0]} ${c[1] + c[3] * 44}V${c[1]}H${c[0] + c[2] * 44}" fill="none" stroke="${C.cream}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`; });
+      g += `<circle cx="${x + 48}" cy="586" r="20" fill="${lt}"/>` + (ok ? `<path d="M${x + 38} 586l8 8 14-16" fill="none" stroke="${lf}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>` : `<path d="M${x + 40} 578l16 16m0-16l-16 16" stroke="${lf}" stroke-width="6" stroke-linecap="round"/>`);
+      g += `<text x="${x + 82}" y="597" font-family="${BF}" font-weight="700" font-size="31" fill="${lt}">${label}</text>`;
+      return g;
+    };
+    s += frame(60, C.blueLt, 'Sun behind you', C.teal, C.deep, true) + frame(510, C.amber, 'Sun in front of you', C.red, C.cream, false);
+    s += copy('h20', { bottom: 1238, lines: ['KEEP THE SUN', 'BEHIND YOU.'], head: { fill: C.yellow, max: 172, gap: 20 }, gap: 30, block: { sub: ['Lit from the front, aircraft show their colours.', 'Lit from behind, they turn to shadow.'], tips: [['Check the sun guide on each show page before you go.'], ['Pick your spot on the crowd line to suit the time of day.'], ['Under grey cloud, add two thirds of a stop.']], fill: C.cream, accent: C.teal, subSize: 35, subGap: 26, tipGap: 12 } });
+    return s;
+  }
+});
+
 /* ---------- build ---------- */
 function rawSvg(p, i) {
   const n = i + 1;
@@ -423,7 +669,7 @@ function page(svgs) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Airshow Tip Posters | The Big Guide to UK Airshows</title>
-<meta name="description" content="Ten free airshow tip posters to print or share. Arriving early, ear defenders, sun and rain, saving your pitch, toilets, parking, tickets, photography, children and getting home.">
+<meta name="description" content="Twenty free airshow tip posters to print or share. Arriving early, ear defenders, sun and rain, saving your pitch, toilets, parking, tickets, photography, children, food, cash, trains and getting home.">
 ${FONTS}
 <style>
 :root{--navy:#13293C;--navy-deep:#0E2131;--navy-2:#1C3850;--teal:#32B4AF;--teal-dark:#0E5F5B;--teal-pale:#A9E3E0;--red:#D74949;--cream:#F8F4EA;--white:#FFFFFF;--ink:#1A2731;--muted:#5A6873;--mist:#F1F4F6;
@@ -474,7 +720,7 @@ a{color:inherit}
 <body>
 <header class="top"><div class="wrap">
 <h1>Airshow tip <span>posters</span></h1>
-<p class="lead">Ten posters, each with one piece of advice I would give anyone heading to an airshow. <b>Print them, pin them up or share them before show day.</b></p>
+<p class="lead">Twenty posters, each with one piece of advice I would give anyone heading to an airshow. <b>Print them, pin them up or share them before show day.</b></p>
 <div class="how">
 <div><strong>Print the set</strong>Use Print in your browser. Each poster fills one A4 page.</div>
 <div><strong>Save one</strong>Every poster has its own download button for a full size picture.</div>
