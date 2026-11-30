@@ -236,7 +236,7 @@
   /* ---------- the shows: arrival stations and the last leg ---------- */
   var SITE = 'https://www.ukairshowguide.co.uk/';
   var SHOWS = {
-    cosford: { name: 'RAF Cosford Air Show', page: 'cosfordairshow', train: 'train-to-cosford', dest: [52.6402, -2.3076], pc: 'TF11 8UP', time: '09:00',
+    cosford: { name: 'The RAF Air Show', page: 'cosfordairshow', train: 'train-to-cosford', dest: [52.6402, -2.3076], pc: 'TF11 8UP', time: '09:00',
       arr: [{ c: 'COS', m: 5, how: 'walk', t: 'Cosford station is under 300 metres from the entrance. It really is a few minutes on foot, so this is the easy one.' }] },
     midlands: { name: 'Midlands Air Festival', page: 'midlandsairfestival', train: 'train-to-midlands', dest: [52.1990, -1.8980], pc: 'B49 5NJ', time: '10:00',
       arr: [{ c: 'RDC', m: 30, how: 'bus', t: 'From Redditch station take the Diamond 247 bus, which stops right by the Ragley Hall main entrance. There is no Sunday service, so on a Sunday I would book a taxi from the station.' }] },

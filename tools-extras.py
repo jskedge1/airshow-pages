@@ -42,7 +42,7 @@ MULTI_SHOW = {'duxford', 'shuttleworth'}
 
 PLACE = {
     'ayr': ('Ayr', 'International Ayr Show 2027'), 'blackpool': ('Blackpool', 'Blackpool Air Show 2027'),
-    'clacton': ('Clacton', 'Clacton Airshow 2027'), 'cosford': ('Cosford', 'RAF Cosford Air Show 2027'),
+    'clacton': ('Clacton', 'Clacton Airshow 2027'), 'cosford': ('Cosford', 'The RAF Air Show 2027'),
     'duxford': ('Duxford', 'Duxford Air Shows 2027'), 'eastbourne': ('Eastbourne', 'Airbourne 2027'),
     'gransden': ('Little Gransden', 'Little Gransden Air and Car Show 2027'),
     'headcorn': ('Headcorn', 'Headcorn Airshow 2027'), 'midlands': ('Ragley', 'Midlands Air Festival 2027'),

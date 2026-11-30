@@ -43,7 +43,7 @@
       also: [GETTING, FIND]
     },
     "train-routes/clacton": train("Clacton Air Show", "clactonairshow"),
-    "train-routes/cosford": train("RAF Cosford Air Show", "cosfordairshow"),
+    "train-routes/cosford": train("The RAF Air Show", "cosfordairshow"),
     "train-routes/eastbourne": train("Eastbourne Air Show", "eastbourneairshow"),
     "train-routes/wales": train("Wales National Airshow", "walesairshow"),
     "train-routes/riat": train("Royal International Air Tattoo", "riat"),

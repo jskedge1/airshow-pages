@@ -16,7 +16,7 @@ os.chdir(ROOT)
 SHOWS = [
     ('riat', 'RIAT', 'Royal International Air Tattoo', 'MOD Boscombe Down, Wiltshire', 'riat',
      'RIAT moves from RAF Fairford to MOD Boscombe Down, near Amesbury in Wiltshire, from 2027. The organisers haven’t released the travel plan for the new airfield yet, so I have taken the old Fairford trains, buses and shuttles off this page. I will add the new ones in due course.'),
-    ('cosford', 'Cosford', 'RAF Cosford Air Show', 'RAF Cosford, Shropshire', 'cosfordairshow',
+    ('cosford', 'Cosford', 'The RAF Air Show', 'RAF Cosford, Shropshire', 'cosfordairshow',
      'Cosford is the easy one for the train. The station is under 300 metres from the entrance, with a train an hour each way on the Birmingham to Shrewsbury line. There are no Sunday buses, so the train really is the way in.'),
     ('midlands', 'Midlands', 'Midlands Air Festival', 'Ragley Hall, Alcester', 'midlandsairfestival',
      'Redditch is the station I would use, then the Diamond 247 bus, which stops right by the Ragley Hall main entrance. Please check the bus times first, as there is no Sunday service.'),

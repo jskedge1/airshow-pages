@@ -6,8 +6,8 @@
   var SITE='https://www.ukairshowguide.co.uk/';
   var SHOWS={
     'riat':['riat','Royal International Air Tattoo'],
-    'cosford':['cosford','RAF Cosford Air Show'],
-    'raf-cosford':['cosford','RAF Cosford Air Show'],
+    'cosford':['cosford','The RAF Air Show'],
+    'raf-cosford':['cosford','The RAF Air Show'],
     'duxford':['duxford','Duxford Air Shows'],
     'shuttleworth':['shuttleworth','Shuttleworth Air Shows'],
     'gransden':['little-gransden','Little Gransden Air and Car Show'],

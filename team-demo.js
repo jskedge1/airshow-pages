@@ -5,7 +5,7 @@
   var src=(document.currentScript&&document.currentScript.src)||'';
   var IMG=src.replace(/team-demo\.js.*$/,'')+'join-img/';
   var KEY='ukagTeamPreview1';
-  var SHOWS=['Royal International Air Tattoo','RAF Cosford Air Show','IWM Duxford Air Shows','Shuttleworth Air Shows','Little Gransden Air and Car Show','Eastbourne Airshow','Clacton Air Show','Wales National Airshow','Midlands Air Festival','Blackpool Air Show','Southport Air Show','International Ayr Show','Headcorn Airshow'];
+  var SHOWS=['Royal International Air Tattoo','The RAF Air Show','IWM Duxford Air Shows','Shuttleworth Air Shows','Little Gransden Air and Car Show','Eastbourne Airshow','Clacton Air Show','Wales National Airshow','Midlands Air Festival','Blackpool Air Show','Southport Air Show','International Ayr Show','Headcorn Airshow'];
   var ROLES=['Airshow expert','Photographer','Videographer','Blogger or reviewer','Social media helper','YouTuber, vlogger or TikToker','Plane spotting lead','Organiser liaison'];
   var ST={sent:['Sent','#6950A1'],checking:['Checking','#1D63B7'],live:['Live','#0E5F5B'],change:['Change asked','#D74949'],removal:['Removal asked','#41586B'],no:['Not this time','#41586B'],gone:['Taken down','#41586B']};
   var KIND={photo:'Photos',video:'Video',review:'Review',tips:'Show tips',arrivals:'Arrivals report',social:'Post idea'};
@@ -23,7 +23,7 @@
       v:1,
       vols:{
         sam:{id:'sam',name:'Sam Carter',first:'Sam',link:'instagram.com/samshootsjets',bio:'Eastbourne regular since I was a kid. Nikon Z6 and a lot of patience.',roles:['Photographer','Blogger or reviewer'],shows:['Eastbourne Airshow','IWM Duxford Air Shows','Royal International Air Tattoo'],status:'active',joined:'2026-08-02',team:true},
-        priya:{id:'priya',name:'Priya Shah',first:'Priya',link:'',bio:'Scanner, notebook and a flask. RIAT every year.',roles:['Plane spotting lead'],shows:['Royal International Air Tattoo','RAF Cosford Air Show'],status:'active',joined:'2026-07-10',team:true},
+        priya:{id:'priya',name:'Priya Shah',first:'Priya',link:'',bio:'Scanner, notebook and a flask. RIAT every year.',roles:['Plane spotting lead'],shows:['Royal International Air Tattoo','The RAF Air Show'],status:'active',joined:'2026-07-10',team:true},
         dan:{id:'dan',name:'Dan Hughes',first:'Dan',link:'youtube.com/@danfilmsflight',bio:'Films walk rounds and arrivals.',roles:['Videographer','YouTuber, vlogger or TikToker'],shows:['IWM Duxford Air Shows','Shuttleworth Air Shows'],status:'active',joined:'2026-09-01',team:true},
         megan:{id:'megan',name:'Megan Lloyd',first:'Megan',link:'',bio:'Swansea local, knows the seafront inside out.',roles:['Airshow expert'],shows:['Wales National Airshow','Blackpool Air Show','Southport Air Show'],status:'paused',joined:'2026-06-20',team:true},
         tom:{id:'tom',name:'Tom Reid',first:'Tom',link:'flickr.com/tomreidaviation',bio:'',roles:['Photographer'],shows:['Clacton Air Show','Eastbourne Airshow'],status:'waiting',joined:'2026-11-02',team:false,applied:'I have been shooting Clacton for six years and would love to help with the seafront pages.'}

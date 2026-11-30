@@ -30,7 +30,7 @@
   /* show key, as used by the show pages and the Public transport page: [name, address] */
   var SHOWS = {
     riat: ['Royal International Air Tattoo', SITE + 'riat'],
-    cosford: ['RAF Cosford Air Show', SITE + 'cosfordairshow'],
+    cosford: ['The RAF Air Show', SITE + 'cosfordairshow'],
     midlands: ['Midlands Air Festival', SITE + 'midlandsairfestival'],
     eastbourne: ['Eastbourne Airshow', SITE + 'eastbourneairshow'],
     clacton: ['Clacton Air Show', SITE + 'clactonairshow'],

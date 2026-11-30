@@ -16,7 +16,7 @@ const ADMIN_ROLE_ID = "00000000-0000-0000-0000-000000000001";
 const MAX_PHOTO_BYTES = 6 * 1024 * 1024;
 const MAX_SENDS_PER_DAY = 40;
 
-const SHOWS = ["Royal International Air Tattoo", "RAF Cosford Air Show", "IWM Duxford Air Shows", "Shuttleworth Air Shows", "Little Gransden Air and Car Show", "Eastbourne Airshow", "Clacton Air Show", "Wales Air Show", "Midlands Air Festival", "Blackpool Air Show", "Southport Air Show", "International Ayr Show", "Headcorn Airshow"];
+const SHOWS = ["Royal International Air Tattoo", "The RAF Air Show", "IWM Duxford Air Shows", "Shuttleworth Air Shows", "Little Gransden Air and Car Show", "Eastbourne Airshow", "Clacton Air Show", "Wales Air Show", "Midlands Air Festival", "Blackpool Air Show", "Southport Air Show", "International Ayr Show", "Headcorn Airshow"];
 const ROLES = ["Airshow expert", "Photographer", "Videographer", "Blogger or reviewer", "Social media helper", "YouTuber, vlogger or TikToker", "Plane spotting lead", "Organiser liaison"];
 const KINDS = { photo: "photos", video: "a video", review: "a review", tips: "show tips", arrivals: "an arrivals report", social: "a post idea" };
 const VOL_STATUS = ["waiting", "active", "paused"];
