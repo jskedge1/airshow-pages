@@ -28,7 +28,7 @@
   /* ---------- where a visitor can come from ---------- */
   var SHOWS = {
     riat: ["Royal International Air Tattoo", "riat"],
-    cosford: ["RAF Cosford Air Show", "cosfordairshow"],
+    cosford: ["The RAF Air Show", "cosfordairshow"],
     duxford: ["IWM Duxford Air Shows", "duxfordairshows"],
     shuttleworth: ["Shuttleworth Air Shows", "shuttleworthairshows"],
     gransden: ["Little Gransden Air and Car Show", "little-gransden-air-and-car-show"],

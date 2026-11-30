@@ -9,7 +9,7 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 |---|---|
 | Royal International Air Tattoo, now The Big Guide to RIAT home page (Wix page /riat shows camping-layout/riat.html; riat.html is kept the same). Since 22 Nov 2026 both are built by `previews/big-guide-to-riat-src/golive.py`, so edit the build scripts, not these files. The old holding page is in backups/riat-holding-page-2026-11-22/ | https://jskedge1.github.io/airshow-pages/camping-layout/riat.html |
 | The Big Guide to RIAT pages (What we know, Still to come, Already booked?, Camping, Aircraft line-up), live since 22 Nov 2026, no Wix pages of their own yet so their tabs open these addresses | https://jskedge1.github.io/airshow-pages/big-guide-to-riat/ |
-| RAF Cosford Air Show | https://jskedge1.github.io/airshow-pages/raf-cosford.html |
+| The RAF Air Show | https://jskedge1.github.io/airshow-pages/raf-cosford.html |
 | Eastbourne Airshow | https://jskedge1.github.io/airshow-pages/eastbourne.html |
 | Duxford Air Shows | https://jskedge1.github.io/airshow-pages/duxford.html |
 | Shuttleworth Air Shows | https://jskedge1.github.io/airshow-pages/shuttleworth.html |
@@ -44,7 +44,7 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 | Clacton by Road, road map and car park page (Wix page /clacton-by-road, hidden from the menu; opened by the "Road map and car parks" button in the Clacton page's Driving to Clacton topic; built in a Claude session from the Clacton by-road preview) | https://jskedge1.github.io/airshow-pages/road-routes/clacton.html |
 | Train to Eastbourne, Southern train route page for Airbourne (Wix page /train-to-eastbourne, hidden from the menu; opened by the "Train route details" button in the Eastbourne page's Train to Eastbourne topic; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/eastbourne.html |
 | Train to Ayr, ScotRail train route page for the International Ayr Show (Wix page /train-to-ayr still to be made, then add its path to AE_GH_PAGES and a button on the Ayr page; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/ayr.html |
-| Train to Cosford, West Midlands Railway train route page with connections for the RAF Cosford Air Show (Wix page /train-to-cosford, hidden from the menu; opened by the "Train route details" button in the Cosford page's Train to Cosford topic; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/cosford.html |
+| Train to Cosford, West Midlands Railway train route page with connections for the RAF Air Show (Wix page /train-to-cosford, hidden from the menu; opened by the "Train route details" button in the Cosford page's Train to Cosford topic; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/cosford.html |
 | Train to Cambridge for IWM Duxford, Greater Anglia plus every train that gets to Cambridge, with the free Air Show shuttle (no Wix page yet; planned /train-to-duxford; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/duxford.html |
 | Train to Swansea, Transport for Wales and GWR train route page for the Wales National Airshow (Wix page /train-to-swansea, hidden from the menu; opened by the "Train route details" button in the Wales page's Train to Swansea topic; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/wales.html |
 | Train to Shuttleworth, Thameslink and Great Northern train route page to Biggleswade for the Shuttleworth air shows, seventeen stations including Gatwick, East Croydon, London Bridge, Blackfriars and Farringdon, plus Greater Anglia from Ipswich, Bury St Edmunds, Norwich and Stansted Airport (in GA red), with the 2027 Shuttleworth shuttle bus times built into each journey, in Thameslink pink (no Wix page yet: opened in a new tab by the "Train route details" button in the Shuttleworth page's train and shuttle bus topics, and by the "Train route and live times" link above its train times; built in a Claude session, not from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/shuttleworth.html |
@@ -197,7 +197,7 @@ Set `live:false` on a page until its Wix page exists.
 | Show | Wix page address |
 |---|---|
 | Royal International Air Tattoo | /riat |
-| RAF Cosford Air Show | /cosfordairshow |
+| The RAF Air Show | /cosfordairshow |
 | Duxford Air Shows | /duxfordairshows |
 | Shuttleworth Air Shows | /shuttleworthairshows |
 | Little Gransden Air and Car Show | /little-gransden-air-and-car-show |
@@ -303,7 +303,7 @@ Wix editor setup for the traders pages (done 25 Oct 2026, saved, not published):
 ## Traders at this show (28 Oct 2026)
 
 Every feature show page (camping-layout/<show>.html) has a "Traders at this show" block in Food and facilities, just
-above the drop downs: `<ukag-show-traders data-show="cosford" data-name="RAF Cosford Air Show">`, drawn by `traders-block.js`
+above the drop downs: `<ukag-show-traders data-show="cosford" data-name="The RAF Air Show">`, drawn by `traders-block.js`
 (shadow DOM, so it can't clash with the page). It shows the approved Airshow Traders listings booked for that show, food and
 drink first and Headliners leading, in a sideways rail (arrows and swipe) so the page height stays the same however many
 traders join. Data comes from the public feed `https://www.ukairshowguide.co.uk/_functions/showTraders?show=<id>`

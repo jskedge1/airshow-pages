@@ -71,7 +71,7 @@ SHOWS = {
    tip='Buses are moved away from the promenade on show days, so I would get off in the town centre and walk down to the front. Allow extra time to get home, as everyone leaves at once.'),
  'clacton': dict(name='Clacton Air Show', slug='clactonairshow', target=[51.7848, 1.1480], label='West Greensward', town='Clacton',
    tip='Roads around the seafront close for the show, so I would check where your stop is on the day. Leave plenty of time for the journey home, as buses fill up straight after the flying.'),
- 'cosford': dict(name='RAF Cosford Air Show', slug='cosfordairshow', target=[52.6395, -2.31012], label='RAF Cosford', town='Cosford',
+ 'cosford': dict(name='The RAF Air Show', slug='cosfordairshow', target=[52.6395, -2.31012], label='RAF Cosford', town='Cosford',
    tip='The show is on a Sunday, so this bus won’t help on the day. I would take the train to Cosford station instead, which is right by the showground.'),
  'duxford': dict(name='Duxford Air Shows', slug='duxfordairshows', target=[52.0965, 0.1350], label='IWM Duxford', town='IWM Duxford',
    tip='Local buses are few and far between, so I would check the times before you travel and plan how you’re getting home.'),

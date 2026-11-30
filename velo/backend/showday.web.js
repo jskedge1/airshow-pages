@@ -14,7 +14,7 @@ import { mediaManager } from 'wix-media-backend';
 
 const SHOWS = {
   'riat': 'Royal International Air Tattoo',
-  'cosford': 'RAF Cosford Air Show',
+  'cosford': 'The RAF Air Show',
   'duxford': 'IWM Duxford Air Shows',
   'eastbourne': 'Airbourne, Eastbourne International Airshow',
   'clacton': 'Clacton Airshow',

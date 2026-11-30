@@ -56,7 +56,7 @@ all filled in, and almost all of the "missing ID" warnings are fine (the IDs are
 
 ## B. Needs an answer from you (answered 27 Nov 2026, all done)
 
-Answers: Wales 24 and 25 July 2027 confirmed; Cosford is now the Royal Air Force Air Show, and 13 June 2027 was confirmed on the official site later the same day (tickets £50, under 16s free);
+Answers: Wales 24 and 25 July 2027 confirmed; Cosford is now the RAF Air Show, and 13 June 2027 was confirmed on the official site later the same day (tickets £50, under 16s free);
 Duxford Americans Flying Day Fri 30 July confirmed and Flying Day tickets on sale; Southport off the free list (ticketed);
 Headcorn added to the news page and comparison table; Instagram is @ukairshowguide; Dark Cam taken off the site.
 **Still to do in Wix:** make the same Wales, Southport and Cosford (new name, Sun 13 June 2027) changes in the "Featured Air Shows" CMS collection
@@ -65,7 +65,7 @@ Headcorn added to the news page and comparison table; Instagram is @ukairshowgui
 Original questions:
 
 1. **Wales 2027:** the show page and a news story say Sat 24 and Sun 25 July 2027 is confirmed. The calendar still has it as "still to announce", the news page says "2027 date TBC" and Find your Air Show has no date. Is 24 and 25 July right?
-2. **Cosford 2027:** the Cosford page says "Sunday 13 June 2027, to be confirmed" and that tickets aren't on sale. The calendar and Find your Air Show show 13 June as confirmed (under the new name "Royal Air Force Air Show"). Which is right, and should the Cosford page use the new name?
+2. **Cosford 2027:** the Cosford page says "Sunday 13 June 2027, to be confirmed" and that tickets aren't on sale. The calendar and Find your Air Show show 13 June as confirmed (under the new name "The RAF Air Show"). Which is right, and should the Cosford page use the new name?
 3. **Duxford:** the page says The Americans Flying Day is Fri 30 July, but the calendar says it's still to announce. The calendar also says Flying Day tickets went on sale on 12 October, while the page says they "launch in 2027". Which is true?
 4. **Southport:** its own page and the budget guide say £13 (under 16s free). The which-show guide and Find your Air Show say it's free, which makes the "Free Seaside Shows: 6" count wrong. Confirm it's ticketed.
 5. **Headcorn** is missing from the news page (it says 12 shows) and from the "Featured shows compared" table. Add it?
