@@ -5,6 +5,7 @@
      node posters-src/build.js            page and PNGs
      node posters-src/build.js --no-png   page only
      node posters-src/build.js --planning only the planning sheets and their PDF
+     node posters-src/build.js --guides   only the one page show guides
      node posters-src/build.js --shows    skips the tip pictures
 
    Each poster is drawn on a 1000 x 1414 canvas (the A paper shape). The aircraft are Jack's own photos,
@@ -672,12 +673,17 @@ const PHOTOS = [
 function rawSvg(p, i) {
   const n = i + 1;
   return '<svg xmlns="http://www.w3.org/2000/svg" class="poster" id="poster-' + p.slug + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
-    esc((p.kind === 'show' ? 'Airshow guide poster. ' : p.kind === 'photo' ? 'Airshow photo poster. ' : p.kind === 'plan' ? 'Airshow planning sheet. ' : 'Airshow tip poster. ') + p.title + '. ' + p.text).replace(/"/g, '&quot;') + '">' +
+    esc((p.kind === 'show' ? 'Airshow guide poster. ' : p.kind === 'photo' ? 'Airshow photo poster. ' : p.kind === 'plan' ? 'Airshow planning sheet. ' : p.kind === 'guide' ? 'Airshow show guide. ' : 'Airshow tip poster. ') + p.title + '. ' + p.text).replace(/"/g, '&quot;') + '">' +
     '<clipPath id="cp-' + (p.kind || 't') + n + '"><rect width="' + W + '" height="' + H + '"/></clipPath><g clip-path="url(#cp-' + (p.kind || 't') + n + ')">' + p.draw() + footer(p.pose) + '</g></svg>';
 }
 /* printable planning sheets (posters-src/planning.js) */
-const PLANNING = require('./planning.js')({ C, W, H, HF, BF, r1, esc, fs, path, ROOT, MIME, copy }).map(p => ({
+const PLAN_RAW = require('./planning.js')({ C, W, H, HF, BF, r1, esc, fs, path, ROOT, MIME, copy });
+const PLANNING = PLAN_RAW.map(p => ({
   slug: 'plan-' + p.slug, file: p.slug, title: p.title, pose: p.pose, kind: 'plan', text: p.text, draw: () => p.draw.call(p)
+}));
+/* one page show guides for the shows without a feature page (posters-src/guides.js) */
+const GUIDES = require('./guides.js')({ C, W, r1, esc, copy, shows: SHOWS.map(s => s.show), kit: PLAN_RAW.kit, fs, path, ROOT, MIME }).map(g => ({
+  slug: 'guide-' + g.slug, file: g.slug, title: SHOWS.find(s => s.slug === g.slug).title, pose: g.pose, kind: 'guide', group: g.group, text: g.text, draw: () => g.draw()
 }));
 
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
@@ -758,9 +764,10 @@ function page(svgs) {
       '<a class="dl" href="https://jskedge1.github.io/airshow-pages/' + file + '" download="airshow-tip-' + n + '-' + p.slug + '.png">Download this poster</a></div>\n</article>';
   }).join('\n');
   const pic = (folder, file, ext, title, text, alt) => '<article class="card">\n<div class="sheet"><img src="posters/' + folder + '/thumb/' + file + '.jpg" width="620" height="877" loading="lazy" alt="' + esc(alt).replace(/"/g, '&quot;') + '"></div>\n<div class="meta"><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p>' +
-    '<a class="dl" href="https://jskedge1.github.io/airshow-pages/posters/' + folder + '/' + file + '.' + ext + '" download="airshow-' + (folder === 'planning' ? 'sheet-' : 'poster-') + file + '.' + ext + '">Download this ' + (folder === 'planning' ? 'sheet' : 'poster') + '</a></div>\n</article>';
+    '<a class="dl" href="https://jskedge1.github.io/airshow-pages/posters/' + folder + '/' + file + '.' + ext + '" download="airshow-' + (folder === 'planning' ? 'sheet-' : folder === 'guides' ? 'guide-' : 'poster-') + file + '.' + ext + '">Download this ' + (folder === 'planning' ? 'sheet' : folder === 'guides' ? 'guide' : 'poster') + '</a></div>\n</article>';
   const GROUPS = [['feature', 'Shows with a full guide on this site'], ['sea', 'Seaside shows'], ['air', 'Airfields and museums'], ['estate', 'Country houses, fairs and festivals']];
   const showSections = GROUPS.map(g => '<h3 class="grp">' + g[1] + '</h3>\n<div class="grid pics">\n' + SHOWS.filter(s => s.group === g[0]).map(s => pic('shows', s.slug, s.ext, s.title, s.text, 'Poster for ' + s.title + '. ' + s.text)).join('\n') + '\n</div>').join('\n');
+  const guideSections = GROUPS.filter(g => g[0] !== 'feature').map(g => '<h3 class="grp">' + g[1] + '</h3>\n<div class="grid pics">\n' + GUIDES.filter(s => s.group === g[0]).map(s => pic('guides', s.file, 'jpg', s.title + ' guide', s.text, 'Show guide for ' + s.title + '. ' + s.text)).join('\n') + '\n</div>').join('\n');
   const planCards = PLANNING.map(p => pic('planning', p.file, 'jpg', p.title, p.text, 'Planning sheet. ' + p.title + '. ' + p.text)).join('\n');
   const photoCards = PHOTOS.map(p => pic('photo', p.file, 'jpg', p.title, p.text, 'Photo poster. ' + p.title + '. ' + p.text)).join('\n');
   return `<!DOCTYPE html>
@@ -829,8 +836,8 @@ a{color:inherit}
 <body>
 <header class="top"><div class="wrap">
 <h1>Airshow tip <span>posters</span></h1>
-<p class="lead">Twenty tip posters, six planning sheets to fill in, a poster for every show in the 2027 calendar, and three on my own photographs. <b>Print them, pin them up or share them before show day.</b></p>
-<nav class="jump" aria-label="Poster sets"><a href="#tips">Tip posters</a><a href="#planning">Planning sheets</a><a href="#shows">Show posters</a><a href="#photos">Photo posters</a></nav>
+<p class="lead">Twenty tip posters, nine planning sheets to fill in, a one page guide and a poster for every show in the 2027 calendar, and three on my own photographs. <b>Print them, pin them up or share them before show day.</b></p>
+<nav class="jump" aria-label="Poster sets"><a href="#tips">Tip posters</a><a href="#planning">Planning sheets</a><a href="#guides">Show guides</a><a href="#shows">Show posters</a><a href="#photos">Photo posters</a></nav>
 <div class="how">
 <div><strong>Print the tips</strong>Use Print in your browser. Each tip poster fills one A4 page.</div>
 <div><strong>Save one</strong>Every poster has its own download button for a full size picture.</div>
@@ -844,11 +851,14 @@ a{color:inherit}
 ${cards}
 </div>
 <h2 class="sec" id="planning">Planning sheets</h2>
-<p class="secp">Six A4 sheets to print and fill in: the 2027 calendar on two pages, a pack list, your show day plan, your journey there and home, and a budget.</p>
-<p class="secp"><a class="dl" href="https://jskedge1.github.io/airshow-pages/posters/planning/airshow-planning-sheets.pdf" download="airshow-planning-sheets.pdf">Download all six as one PDF</a></p>
+<p class="secp">Nine A4 sheets to print and fill in: the 2027 calendar on two pages, a pack list, your show day plan, your journey there and home, a budget, a first airshow checklist, a photographer’s settings card and a camping weekend planner.</p>
+<p class="secp"><a class="dl" href="https://jskedge1.github.io/airshow-pages/posters/planning/airshow-planning-sheets.pdf" download="airshow-planning-sheets.pdf">Download all nine as one PDF</a></p>
 <div class="grid pics">
 ${planCards}
 </div>
+<h2 class="sec" id="guides">Show guides</h2>
+<p class="secp">A one page guide for every show without a full guide on this site: where and when, how to get in, the show’s own tips, and space to plan your day. Checked November 2026, so look at the official website before you travel.</p>
+${guideSections}
 <h2 class="sec" id="shows">Show posters</h2>
 <p class="secp">One for every show in the 2027 calendar, each on one of my own photographs with that show’s own advice. Show details were checked in November 2026 and can change, so look at the official show website before you travel. The photo is not always from that show, and it does not mean that aircraft is booked to appear.</p>
 ${showSections}
@@ -867,9 +877,9 @@ ${mobileFit}
 
 (async () => {
   const { chromium } = require('playwright');
-  const noPng = process.argv.includes('--no-png'), PLAN_ONLY = process.argv.includes('--planning');
+  const noPng = process.argv.includes('--no-png'), GUIDE_ONLY = process.argv.includes('--guides'), PLAN_ONLY = process.argv.includes('--planning') || GUIDE_ONLY;
   const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
-  const raw = POSTERS.map(rawSvg).concat(SHOWS.map(rawSvg), PHOTOS.map(rawSvg), PLANNING.map(rawSvg));
+  const raw = POSTERS.map(rawSvg).concat(SHOWS.map(rawSvg), PHOTOS.map(rawSvg), GUIDES.map(rawSvg), PLANNING.map(rawSvg));
   const stage = '<!DOCTYPE html><html><head><meta charset="utf-8">' + FONTS + '<style>body{margin:0;background:#fff}svg.poster{display:block;width:1240px;height:1754px}</style></head><body>' + raw.join('') + '</body></html>';
   const browser = await chromium.launch();
   const pg = await browser.newPage({ viewport: { width: 1240, height: 1754 }, deviceScaleFactor: 2 });
@@ -892,15 +902,23 @@ ${mobileFit}
       await pg.locator('#poster-' + POSTERS[i].slug).screenshot({ path: file });
       console.log('wrote', path.relative(ROOT, file), Math.round(fs.statSync(file).size / 1024) + ' KB');
     }
+    /* show guides: one JPEG each */
+    fs.mkdirSync(path.join(out, 'guides'), { recursive: true });
+    for (const p of GUIDES) {
+      if ((only && p.slug !== only) || (PLAN_ONLY && !GUIDE_ONLY)) continue;
+      const file = path.join(out, 'guides', p.file + '.jpg');
+      await pg.locator('#poster-' + p.slug).screenshot({ path: file, type: 'jpeg', quality: 86 });
+      console.log('wrote', path.relative(ROOT, file), Math.round(fs.statSync(file).size / 1024) + ' KB');
+    }
     /* planning sheets: one JPEG each, and all of them in one PDF for printing */
     fs.mkdirSync(path.join(out, 'planning'), { recursive: true });
     for (const p of PLANNING) {
-      if (only && p.slug !== only) continue;
+      if ((only && p.slug !== only) || GUIDE_ONLY) continue;
       const file = path.join(out, 'planning', p.file + '.jpg');
       await pg.locator('#poster-' + p.slug).screenshot({ path: file, type: 'jpeg', quality: 92 });
       console.log('wrote', path.relative(ROOT, file), Math.round(fs.statSync(file).size / 1024) + ' KB');
     }
-    if (!only) {
+    if (!only && !GUIDE_ONLY) {
       const sheets = svgs.slice(svgs.length - PLANNING.length), pdfPage = await browser.newPage();
       await pdfPage.setContent('<!DOCTYPE html><html><head><meta charset="utf-8">' + FONTS + '<style>@page{size:A4 portrait;margin:0}html,body{margin:0}svg.poster{display:block;width:210mm;height:297mm;break-after:page}</style></head><body>' + sheets.join('') + '</body></html>', { waitUntil: 'networkidle' });
       await pdfPage.evaluate(() => document.fonts.ready);

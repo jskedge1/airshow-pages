@@ -187,5 +187,76 @@ module.exports = function (k) {
       return s;
     } });
 
+  /* ---------- 6. first airshow checklist ---------- */
+  SHEETS.push({ slug: 'first-airshow-checklist', title: 'First airshow checklist', pose: 'hello', photo: 'home-img/day-08.webp', ph: 380,
+    text: 'For a family going for the first time: what to sort before you book, the week before, the night before and on the day.',
+    draw() {
+      const top = panelTop(this.ph);
+      let s = header(this.slug, this.photo, 'xMidYMid', this.ph, 'FIRST AIRSHOW CHECKLIST', 'Everything I would tell a family going for the first time.') + panel(top);
+      const groups = [
+        ['Before you book', ['Pick a show that suits your group', 'Check whether children go free', 'Book early. Some shows are advance only', 'Check whether dogs are allowed']],
+        ['The week before', ['Plan the journey and the last way home', 'Save the car park postcode, not the airfield', 'Read the show’s list of banned items', 'Check the forecast, then check it again']],
+        ['The night before', ['Tickets on your phone, plus a screenshot', 'Phones and power bank charged', 'Bag packed and by the door', 'Two alarms set']],
+        ['On the day', ['Arrive about an hour before the gates open', 'Crowd line first. Save your pitch', 'Agree a meeting point. Number on wrists', 'Ear defenders on before the jet arrives', 'Toilet before the flying starts', 'Let the queue go first on the way home']]
+      ];
+      [[0, 1], [2, 3]].forEach((gi, ci) => {
+        const x = ci ? 520 : X0; let y = top + 48;
+        gi.forEach(g => { s += heading(x, y, groups[g][0], 31); y += 44; groups[g][1].forEach(item => { s += tick(x, y) + txt(x + 38, y, item, { size: 21.5, fitw: 382 }); y += 38; }); y += 16; });
+      });
+      s += bullet(X0, FOOT - 40, 'New to it all? My planning guides take you through each step at ukairshowguide.co.uk', C.teal, 20);
+      return s;
+    } });
+
+  /* ---------- 7. photographer's settings card ---------- */
+  SHEETS.push({ slug: 'photographers-settings-card', title: 'Photographer’s settings card', pose: 'photo', photo: 'photography-hub-img/tornado-taxi.jpg', ph: 330,
+    text: 'Starting shutter speeds for jets, propellers, helicopters, panning, static aircraft and crews, the camera set up, and what to do in grey, bright or dark light.',
+    draw() {
+      const top = panelTop(this.ph), c1 = 330, c2 = 640;
+      let s = header(this.slug, this.photo, 'xMidYMid', this.ph, 'PHOTOGRAPHER’S SETTINGS CARD', 'Starting points from my photography guides. Check a frame, then adjust.') + panel(top);
+      let y = top + 46;
+      s += heading(X0, y, 'What’s flying', 30) + heading(c1, y, 'Start at', 30) + heading(c2, y, 'Then try', 30); y += 14;
+      s += `<path d="M${X0} ${y}H${X1}" stroke="${NAVY}" stroke-width="3"/>`; y += 34;
+      [['Fast jets', '1/1250, f/7.1 to f/8', '1/1000 to 1/1600'], ['Propeller aircraft', '1/320, f/8', '1/250, 1/200, then 1/160'], ['Helicopters', '1/125, f/8', '1/100, then 1/60 when steady'],
+       ['Panning on the ground', '1/320 or 1/250', '1/160 or 1/125'], ['Static aircraft', 'Aperture priority', 'f/7.1 to f/11'], ['Crews and people', 'f/4 to f/8, 1/250', '1/500 if they are moving']].forEach((r, i) => {
+        if (i % 2 === 0) s += `<rect x="${X0 - 12}" y="${y - 30}" width="${X1 - X0 + 24}" height="42" fill="${C.mist || '#F1F4F6'}"/>`;
+        s += txt(X0, y, r[0], { size: 21.5, weight: 600, fitw: c1 - X0 - 14 }) + txt(c1, y, r[1], { size: 21.5, weight: 700, fill: NAVY, fitw: c2 - c1 - 14 }) + txt(c2, y, r[2], { size: 21.5, fitw: X1 - c2 });
+        y += 42;
+      });
+      y += 4; s += bullet(X0, y, 'Shutter at least your focal length: at 500mm, 1/1000 or faster.', C.red, 20.5); y += 50;
+      s += heading(X0, y, 'Camera set up', 30) + heading(520, y, 'The light', 30); y += 44;
+      const setup = ['Continuous focus: AF-C or AI Servo', 'Small group or zone focus area', 'Continuous burst, in short bursts', 'Stabilisation on, panning mode', 'Auto ISO, top limit about 1200', 'RAW if you edit. JPEG is fine at first'];
+      const light = ['Grey sky: +0.3 to +1.0 exposure compensation.', 'Bright sun on white paint: watch the highlights.', 'Dark cloud: keep 1/1000 for jets, let ISO rise.', 'Keep the sun behind or beside you. Check the sun guide on each show page.'];
+      let ya = y; setup.forEach(t => { s += tick(X0, ya) + txt(X0 + 38, ya, t, { size: 20.5, fitw: 400 }); ya += 36; });
+      let yb = y; light.forEach((t, i) => { const lines = i === 3 ? ['Keep the sun behind or beside you.', 'Check the sun guide on each show page.'] : [t]; lines.forEach((l, j) => { s += j ? txt(554, yb, l, { size: 20.5, fitw: X1 - 554 }) : bullet(520, yb, l, C.teal, 20.5); yb += 31; }); yb += 6; });
+      return s;
+    } });
+
+  /* ---------- 8. camping weekend planner ---------- */
+  SHEETS.push({ slug: 'camping-weekend-planner', title: 'Camping weekend planner', pose: 'sun', photo: 'camping-hub-img/pitch-windbreaks.jpg', align: 'xMidYMid', ph: 330,
+    text: 'For an airshow camping weekend: the pitch booking, meals and show times for each day, and a camping kit tick list.',
+    draw() {
+      const top = panelTop(this.ph);
+      let s = header(this.slug, this.photo, this.align, this.ph, 'CAMPING WEEKEND PLANNER', 'Book the pitch early, then plan the weekend around the flying.') + panel(top);
+      let y = top + 46;
+      s += heading(X0, y, 'Our pitch', 31); y += 46;
+      s += field(X0, y, 420, 'Campsite', 140) + field(520, y, X1 - 520, 'Booking ref', 160); y += 46;
+      s += field(X0, y, 420, 'Arrive from', 140) + field(520, y, X1 - 520, 'Leave by', 160); y += 46;
+      s += field(X0, y, 420, 'Pitch number', 160) + field(520, y, X1 - 520, 'Campsite phone', 190); y += 60;
+      const cols = [[X0, 'Day'], [200, 'Breakfast'], [385, 'Lunch'], [570, 'Evening meal'], [755, 'Show times']];
+      s += cols.map(c => heading(c[0], y, c[1], 27)).join(''); y += 12; s += `<path d="M${X0} ${y}H${X1}" stroke="${NAVY}" stroke-width="3"/>`; y += 10;
+      ['Friday', 'Saturday', 'Sunday'].forEach((d, i) => {
+        if (i % 2 === 0) s += `<rect x="${X0 - 12}" y="${y}" width="${X1 - X0 + 24}" height="76" fill="${C.mist || '#F1F4F6'}"/>`;
+        s += txt(X0, y + 46, d, { size: 21.5, weight: 600 });
+        cols.slice(1).forEach((c, j) => { const x2 = j === 3 ? X1 : cols[j + 2][0] - 16; s += wline(c[0], x2, y + 32) + wline(c[0], x2, y + 64); });
+        y += 76;
+      });
+      y += 46; s += heading(X0, y, 'Camping kit', 31); y += 44;
+      const kit = ['Tent, pegs and a mallet', 'Sleeping mat and a warm bag', 'Head torch', 'Stove, fuel and a kettle', 'Cool box and ice packs', 'Windbreak, chairs and a table', 'A flag or lights to find your pitch', 'Power bank or solar charger', 'Wellies and a spare warm layer', 'Bin bags and toilet roll'];
+      kit.forEach((t, i) => { const x = i < 5 ? X0 : 520, yy = y + (i % 5) * 37; s += tick(x, yy) + txt(x + 38, yy, t, { size: 21, fitw: 382 }); });
+      return s;
+    } });
+
+  /* helpers for the one page show guides (guides.js) */
+  SHEETS.kit = { header, panel, panelTop, heading, txt, tick, wline, timebox, field, bullet, X0, X1, FOOT, NAVY, INK };
   return SHEETS;
 };

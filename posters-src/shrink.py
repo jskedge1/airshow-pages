@@ -29,7 +29,7 @@ if __name__ == '__main__':
         for f in sorted(os.listdir(folder)):
             if f.endswith('.png'):
                 n += shrink(os.path.join(folder, f))
-    for name in ('shows', 'photo', 'planning'):
+    for name in ('shows', 'photo', 'planning', 'guides'):
         folder = os.path.join(ROOT, name)
         if not os.path.isdir(folder):
             continue
