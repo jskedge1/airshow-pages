@@ -1,9 +1,10 @@
 // Aircraft fact posters: one entry per poster, using Jack's own photos from the site.
+// top = outlined first title line, big = solid second line.
 // pos = CSS object-position for cropping the landscape photo into the portrait poster.
 module.exports = [
   {
     id: 'apache', photo: 'youtube-img/apache.jpg', pos: '42% 45%',
-    name: 'AH-64 Apache', maker: 'Boeing', role: 'Attack helicopter',
+    name: 'AH-64 Apache', top: 'AH-64', big: 'Apache', maker: 'Boeing', role: 'Attack helicopter',
     stats: [['First flight', '30 Sep 1975'], ['Top speed', '182 mph'], ['Engines', '2 × T700 turboshaft'], ['Crew', '2']],
     facts: [
       'The dome on top of the rotor mast is the Longbow radar, letting the Apache peek over trees and hills while staying hidden.',
@@ -15,7 +16,7 @@ module.exports = [
   },
   {
     id: 'a400m', photo: 'youtube-img/a400m-bank.jpg', pos: '50% 50%',
-    name: 'A400M Atlas', maker: 'Airbus', role: 'Military transport',
+    name: 'A400M Atlas', top: 'A400M', big: 'Atlas', maker: 'Airbus', role: 'Military transport',
     stats: [['First flight', '11 Dec 2009'], ['Cruise speed', 'Mach 0.72'], ['Engines', '4 × TP400 turboprop'], ['Crew', '3']],
     facts: [
       'Each TP400 engine makes around 11,000 horsepower, the most powerful turboprops ever built in the West.',
@@ -27,7 +28,7 @@ module.exports = [
   },
   {
     id: 'tornado', photo: 'youtube-img/tornado.jpg', pos: '50% 55%',
-    name: 'Tornado', maker: 'Panavia', role: 'Swing wing strike jet',
+    name: 'Tornado', top: 'Panavia', big: 'Tornado', maker: 'Panavia', role: 'Swing wing strike jet',
     stats: [['First flight', '14 Aug 1974'], ['Top speed', 'Mach 2.2'], ['Engines', '2 × RB199 turbofan'], ['Crew', '2']],
     facts: [
       'It was built by Britain, West Germany and Italy working together as one company, Panavia.',
@@ -39,7 +40,7 @@ module.exports = [
   },
   {
     id: 'bronco', photo: 'youtube-img/bronco.jpg', pos: '50% 50%',
-    name: 'OV-10 Bronco', maker: 'North American Rockwell', role: 'Light attack and spotter',
+    name: 'OV-10 Bronco', top: 'OV-10', big: 'Bronco', maker: 'North American Rockwell', role: 'Light attack and spotter',
     stats: [['First flight', '16 Jul 1965'], ['Top speed', '288 mph'], ['Engines', '2 × T76 turboprop'], ['Crew', '2']],
     facts: [
       'It was built to spot targets and support troops on the ground, and flew with the US Marines, Air Force and Navy in Vietnam.',
@@ -51,7 +52,7 @@ module.exports = [
   },
   {
     id: 'jaguar', photo: 'youtube-img/jaguar.jpg', pos: '42% 55%',
-    name: 'Jaguar', maker: 'SEPECAT', role: 'Ground attack jet',
+    name: 'Jaguar', top: 'SEPECAT', big: 'Jaguar', maker: 'SEPECAT', role: 'Ground attack jet',
     stats: [['First flight', '8 Sep 1968'], ['Top speed', 'Mach 1.6'], ['Engines', '2 × Adour turbofan'], ['Crew', '1 or 2']],
     facts: [
       'It was a joint project between Britain and France, built by BAC and Breguet under the name SEPECAT.',
@@ -63,7 +64,7 @@ module.exports = [
   },
   {
     id: 'c17', photo: 'youtube-img/raf-c17.jpg', pos: '45% 50%',
-    name: 'C-17 Globemaster III', maker: 'Boeing', role: 'Heavy transport',
+    name: 'C-17 Globemaster III', top: 'C-17', big: 'Globemaster III', maker: 'Boeing', role: 'Heavy transport',
     stats: [['First flight', '15 Sep 1991'], ['Cruise speed', 'Mach 0.76'], ['Engines', '4 × F117 turbofan'], ['Crew', '3']],
     facts: [
       'It can carry 77 tonnes of cargo, enough for a main battle tank.',
@@ -75,7 +76,7 @@ module.exports = [
   },
   {
     id: 'typhoon', photo: 'photography-hub-img/typhoon-pan.jpg', pos: '62% 50%',
-    name: 'Typhoon', maker: 'Eurofighter', role: 'Multirole fighter',
+    name: 'Typhoon', top: 'Eurofighter', big: 'Typhoon', maker: 'Eurofighter', role: 'Multirole fighter',
     stats: [['First flight', '27 Mar 1994'], ['Top speed', 'Mach 2'], ['Engines', '2 × EJ200 turbofan'], ['Crew', '1']],
     facts: [
       'It was built by a team from Britain, Germany, Italy and Spain.',
@@ -87,7 +88,7 @@ module.exports = [
   },
   {
     id: 'f16', photo: 'photography-hub-img/f16-burner.jpg', pos: '30% 50%',
-    name: 'F-16 Fighting Falcon', maker: 'General Dynamics / Lockheed Martin', role: 'Multirole fighter',
+    name: 'F-16 Fighting Falcon', top: 'F-16', big: 'Fighting Falcon', maker: 'General Dynamics / Lockheed Martin', role: 'Multirole fighter',
     stats: [['First flight', '2 Feb 1974'], ['Top speed', 'Mach 2'], ['Engines', '1 × turbofan'], ['Crew', '1 or 2']],
     facts: [
       'Its real first flight was an accident: on 20 January 1974 a fast taxi test went wrong and the pilot took off to stay safe.',
@@ -99,7 +100,7 @@ module.exports = [
   },
   {
     id: 'phantom', photo: 'photography-hub-img/phantom-tiger.jpg', pos: '45% 50%',
-    name: 'F-4 Phantom II', maker: 'McDonnell Douglas', role: 'Fighter bomber',
+    name: 'F-4 Phantom II', top: 'F-4', big: 'Phantom II', maker: 'McDonnell Douglas', role: 'Fighter bomber',
     stats: [['First flight', '27 May 1958'], ['Top speed', 'Mach 2.2'], ['Engines', '2 × J79 turbojet'], ['Crew', '2']],
     facts: [
       '5,195 Phantoms were built, more than any other American supersonic jet.',
@@ -111,7 +112,7 @@ module.exports = [
   },
   {
     id: 'c27j', photo: 'youtube-img/c27j.jpg', pos: '42% 55%',
-    name: 'C-27J Spartan', maker: 'Leonardo', role: 'Tactical transport',
+    name: 'C-27J Spartan', top: 'C-27J', big: 'Spartan', maker: 'Leonardo', role: 'Tactical transport',
     stats: [['First flight', '24 Sep 1999'], ['Top speed', '375 mph'], ['Engines', '2 × AE 2100 turboprop'], ['Crew', '3']],
     facts: [
       'It grew out of the Italian G.222 and shares its engines, six blade propellers and cockpit systems with the C-130J Hercules.',
