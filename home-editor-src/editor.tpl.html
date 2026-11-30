@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__ Editor | The Big Guide to UK Airshows</title>
+<style>
+:root{--navy:#13293C;--deep:#0E2131;--teal:#32B4AF;--teal-d:#0E7C78;--red:#D74949;--purple:#6950A1;--line:#2A4258;--mut:#9FB3C4;--ink:#EEF3F7}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--deep);color:var(--ink);display:grid;grid-template-rows:auto 1fr;height:100vh;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:var(--navy);border-bottom:3px solid var(--teal)}
+.brand{font-weight:800;font-size:16px;margin-right:6px}.brand span{color:var(--teal)}
+.btn{background:#1B3A52;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--teal)}.btn.pri{background:var(--teal);border-color:var(--teal);color:#062221;font-weight:700}
+.btn.on{background:var(--teal-d);border-color:var(--teal)}.btn.danger{color:#ffb3b3;border-color:#5b2a2a}.btn.danger:hover{border-color:var(--red)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0;background:#1B3A52;padding:7px 10px;cursor:pointer}.seg button.on{background:var(--teal-d)}
+.status{margin-left:auto;font-size:12.5px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#f59e0b;display:inline-block}.dot.ok{background:#34d399}
+.main{display:grid;grid-template-columns:1fr 300px;min-height:0}
+.stage{overflow:auto;display:flex;justify-content:center;padding:14px;background:#0a1826}
+.frame{background:#fff;border:0;width:100%;height:100%;min-height:600px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:width .25s}
+.side{border-left:1px solid var(--line);background:var(--navy);padding:14px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.side h3{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+.card{background:#17324A;border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px}
+.card label{font-size:12px;color:var(--mut)}.card input[type=text]{width:100%;background:#0E2131;border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+.tag{display:inline-block;font-size:11px;font-weight:700;background:#0E2131;border:1px solid var(--line);border-radius:99px;padding:2px 8px;color:#9FDCD9}
+.hint{font-size:12.5px;color:var(--mut);margin:0}
+.list{display:grid;gap:6px;max-height:240px;overflow:auto}
+.chg{display:flex;gap:8px;align-items:center;font-size:12.5px;background:#0E2131;border-radius:6px;padding:6px 8px}
+.chg span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chg button{background:none;border:0;color:var(--mut);cursor:pointer}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--navy);border:1px solid var(--teal);padding:9px 14px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;z-index:9}.toast.show{opacity:1}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
+dialog{background:var(--navy);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-width:420px}dialog::backdrop{background:rgba(0,0,0,.55)}
+@media (max-width:900px){.main{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line);max-height:42vh}body{overflow:auto;height:auto}.main{min-height:calc(100vh - 60px)}}
+</style></head><body>
+<div class="top">
+ <div class="brand">__TITLE__ <span>Editor</span></div>
+ <select class="btn" id="viewSel" aria-label="Page to edit" hidden></select>
+ <button class="btn on" id="editBtn" title="Turn editing on or off">✏️ Editing on</button>
+ <div class="seg" role="group" aria-label="Preview size"><button class="on" data-w="100%">Desktop</button><button data-w="820px">Tablet</button><button data-w="390px">Phone</button></div>
+ <button class="btn" id="undoBtn">↶ Undo</button>
+ <button class="btn pri" id="liveBtn">🚀 Go live</button>
+ <button class="btn" id="dlBtn" title="Save a copy of the page to your device">⬇ Download</button>
+ <div class="status"><span class="dot" id="dot"></span><span id="stat">Loading…</span></div>
+</div>
+<div class="main">
+ <div class="stage" style="position:relative"><iframe class="frame" id="fr" title="__TITLE__ preview"></iframe><div class="loading" id="loading">Loading __LOWER__…</div></div>
+ <aside class="side">
+  <div class="card"><h3>How it works</h3>
+   <p class="hint">Click any words on the page and type to change them. Click a photo to swap it. Click a link or button to change where it goes. Your changes save as you go.</p>
+   <p class="hint">When you're happy, press <b>Go live</b>, then tell Claude <b>"put my __LOWER__ live"</b>. Claude uploads it to GitHub and it shows on ukairshowguide.co.uk about a minute later.</p>
+   <p class="hint" id="liveInfo"></p></div>
+  <div class="card" id="sel"><h3>Selected</h3><p class="hint">Nothing selected. Click something on the page.</p></div>
+  <div class="card"><h3>Your changes <span class="tag" id="nchg">0</span></h3><div class="list" id="chgList"></div>
+   <button class="btn danger" id="resetBtn">Undo all changes</button></div>
+  <p class="hint">Some parts are built by the page's code (for example lists, calendars, tabs and anything that changes for a logged-in member), so they can't be typed into here. Ask Claude to change those.</p>
+ </aside>
+</div>
+<input type="file" id="imgIn" accept="image/*" hidden>
+<dialog id="dlg"><h3 id="dT" style="margin:0 0 8px"></h3><div id="dB" class="hint" style="font-size:14px;color:var(--ink)"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn" id="dNo">Cancel</button><button class="btn pri" id="dYes">OK</button></div></dialog>
+<div class="toast" id="toast"></div>
+<script>
+const PAGES=__PAGES__;   // key -> {file,title,src,sid,demoHead,demoBar}
+const VIEWS=__VIEWS__;   // [{label,page,demo}]
+let VIEW=0,KEY=VIEWS[0].page,SOURCE=PAGES[KEY].src,SOURCE_ID=PAGES[KEY].sid,PAGE_FILE=PAGES[KEY].file;
+const ALL={},IMGS={};    // per page: edits and the images already saved
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)}
+function ask(title,body){return new Promise(r=>{$("#dT").textContent=title;$("#dB").textContent=body;const d=$("#dlg");const f=v=>{d.close();r(v)};$("#dYes").onclick=()=>f(true);$("#dNo").onclick=()=>f(false);d.oncancel=()=>f(false);d.showModal()})}
+
+/* ---- tag the source: every element in <body> gets a stable id, in document order ---- */
+const SKIP=new Set(["SCRIPT","STYLE","NOSCRIPT","TEMPLATE","IFRAME","CANVAS"]);
+function tagged(){const doc=new DOMParser().parseFromString(SOURCE,"text/html");let n=0;
+ (function walk(el){for(const c of el.children){if(SKIP.has(c.tagName))continue;if(c.closest("svg")&&c.tagName.toLowerCase()!=="svg")continue;c.setAttribute("data-eid",String(n++));walk(c)}})(doc.body);return doc}
+
+/* ---- edits ---- */
+// E = {text:{eid:html}, attr:{eid:{name:value}}, img:{eid:src}, hide:{eid:1}, order:[{k,eid,label}]}
+let E={text:{},attr:{},img:{},hide:{},order:[]};
+let db=null,saveT=null;
+function count(){return Object.keys(E.text).length+Object.keys(E.attr).length+Object.keys(E.img).length+Object.keys(E.hide).length}
+function lget(){try{return JSON.parse(localStorage.getItem("ed_"+PAGE_FILE)||"null")}catch(e){return null}}
+function lset(){try{localStorage.setItem("ed_"+PAGE_FILE,JSON.stringify({src:SOURCE_ID,E:{...E,img:{}}}))}catch(e){}}
+function setStat(t,ok){$("#stat").textContent=t;$("#dot").className="dot"+(ok?" ok":"")}
+function scheduleSave(){renderChanges();clearTimeout(saveT);saveT=setTimeout(save,700)}
+let saving=Promise.resolve();
+function save(){saving=saving.then(async()=>{lset();if(!db){setStat("Saved in this browser",false);return}
+ try{await db.doc("draft/"+KEY).set({src:SOURCE_ID,text:E.text,attr:E.attr,hide:E.hide,order:E.order.slice(-300),imgs:Object.keys(E.img)});
+  for(const [k,v] of Object.entries(E.img)){if(!imgSaved[k]||imgSaved[k]!==v){await db.doc("draftimg/"+KEY+"~"+k).set({src:v});imgSaved[k]=v}}
+  for(const k of Object.keys(imgSaved))if(!E.img[k]){await db.doc("draftimg/"+KEY+"~"+k).delete();delete imgSaved[k]}
+  setStat("All changes saved",true)}catch(e){setStat(e.code==="invalid_argument"?"Can't save here (view only)":"Not saved ("+e.code+")",false)}})}
+let imgSaved={};
+
+/* ---- preview frame ---- */
+const fr=$("#fr");let W=null,D=null,editing=true,selected=null;
+const EDITOR_CSS=`#preflight{display:none!important}html.pf-on .hero-t>*{animation-play-state:running!important}
+[data-eid][contenteditable="true"]{outline:1px dashed transparent;outline-offset:2px;cursor:text}
+.he-on [data-eid][contenteditable="true"]:hover{outline-color:#32B4AF}
+.he-on img[data-eid]:hover{outline:3px solid #32B4AF;outline-offset:-3px;cursor:pointer}
+.he-sel{outline:2px solid #D74949!important;outline-offset:2px}
+.he-hidden{display:none!important}
+.rv{opacity:1!important;transform:none!important}`;
+function load(){const doc=tagged();
+ const st=doc.createElement("style");st.id="he-css";st.textContent=EDITOR_CSS;doc.head.appendChild(st);
+ doc.documentElement.classList.add("he-on");
+ let html="<!DOCTYPE html>\n"+doc.documentElement.outerHTML;
+ const V=VIEWS[VIEW],P=PAGES[KEY];
+ if(V.demo&&P.demoHead){html=html.split('window.parent.postMessage({ source: "ukag-hub"').join('ukagDemo({ source: "ukag-hub"').replace("var ON_SITE = (function () {","var ON_SITE = true, ON_SITE_REAL = (function () {").replace("</head>",P.demoHead+"</head>").replace("</body>",(P.demoBar||"")+"</body>")}
+ fr.srcdoc=html;
+ fr.onload=()=>{W=fr.contentWindow;D=fr.contentDocument;try{W.sessionStorage.setItem("pfShown","1")}catch(e){}
+  setTimeout(()=>{applyAll();wire();$("#loading").style.display="none"},900)}}
+function el(eid){return D&&D.querySelector('[data-eid="'+eid+'"]')}
+function hasText(e){for(const c of e.childNodes)if(c.nodeType===3&&c.textContent.trim())return true;return false}
+function makeEditable(){if(!D)return;D.querySelectorAll("[data-eid]").forEach(e=>{if(e.closest("svg"))return;
+ if(hasText(e)){if(editing)e.setAttribute("contenteditable","true");else e.removeAttribute("contenteditable")}})
+ D.documentElement.classList.toggle("he-on",editing)}
+function applyAll(){for(const [k,v] of Object.entries(E.text)){const e=el(k);if(e)e.innerHTML=v}
+ for(const [k,a] of Object.entries(E.attr)){const e=el(k);if(e)for(const [n,v] of Object.entries(a)){e.setAttribute(n,v);if(n==="data-href")e.setAttribute("href","https://www.ukairshowguide.co.uk"+v)}}
+ for(const [k,v] of Object.entries(E.img)){const e=el(k);if(e){e.src=v;e.removeAttribute("srcset")}}
+ for(const k of Object.keys(E.hide)){const e=el(k);if(e)e.classList.add("he-hidden")}
+ makeEditable()}
+function label(e){const t=(e.textContent||e.getAttribute("alt")||"").trim().replace(/\s+/g," ");return (t||e.tagName.toLowerCase()).slice(0,60)}
+function note(k,eid,lab){E.order=E.order.filter(o=>!(o.k===k&&o.eid===eid));E.order.push({k,eid,label:lab})}
+function wire(){
+ D.addEventListener("click",ev=>{if(!editing)return;const t=ev.target;
+  const a=t.closest("a,button");if(a)ev.preventDefault();
+  const e=t.closest("[data-eid]");if(!e){return}
+  if(t.tagName==="IMG"&&t.hasAttribute("data-eid")){select(t);return}
+  select(a&&a.hasAttribute("data-eid")?a:e)},true);
+ D.addEventListener("submit",ev=>{if(editing)ev.preventDefault()},true);
+ D.addEventListener("input",ev=>{const h=ev.target.closest('[contenteditable="true"]');if(!h)return;
+  let host=h;while(host.parentElement&&host.parentElement.closest('[contenteditable="true"]'))host=host.parentElement.closest('[contenteditable="true"]');
+  const eid=host.getAttribute("data-eid");E.text[eid]=host.innerHTML;note("text",eid,label(host));scheduleSave()});
+ D.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&!ev.shiftKey&&ev.target.closest&&ev.target.closest('[contenteditable="true"]')&&!/^(P|LI|DIV)$/.test(ev.target.tagName)){ev.preventDefault();ev.target.blur()}});
+ D.addEventListener("paste",ev=>{const h=ev.target.closest&&ev.target.closest('[contenteditable="true"]');if(!h)return;ev.preventDefault();const txt=(ev.clipboardData||W.clipboardData).getData("text/plain");D.execCommand("insertText",false,txt)});
+}
+function select(e){if(selected)selected.classList.remove("he-sel");selected=e;e.classList.add("he-sel");const eid=e.getAttribute("data-eid");
+ const isImg=e.tagName==="IMG",isLink=e.matches("a,button");const card=$("#sel");
+ let h=`<h3>Selected</h3><div><span class="tag">${isImg?"Photo":isLink?(e.tagName==="A"?"Link":"Button"):"Text"}</span></div><p class="hint" style="color:var(--ink)">${esc(label(e))}</p>`;
+ if(isImg)h+=`<button class="btn pri" id="swapImg">Swap photo…</button><label>Description for screen readers</label><input type="text" id="altIn" value="${esc(e.getAttribute("alt")||"")}">`;
+ if(e.tagName==="A"){const dh=e.getAttribute("data-href"),dl=e.getAttribute("data-link");
+  if(dl&&!dh)h+=`<p class="hint">This link goes to a set page (${esc(dl)}). Ask Claude to change it.</p>`;
+  else{const cur=dh!==null?dh:(e.getAttribute("href")||"");h+=`<label>Goes to (a page on your site like <b>/riat</b>, or a full web address)</label><input type="text" id="hrefIn" value="${esc(cur)}"><button class="btn" id="hrefSave">Save link</button>`}}
+ h+=`<button class="btn danger" id="hideBtn">${E.hide[eid]?"Show this again":"Remove this from the page"}</button>`;
+ card.innerHTML=h;
+ const sw=$("#swapImg");if(sw)sw.onclick=()=>{$("#imgIn").onchange=ev=>swapImg(e,ev.target.files[0]);$("#imgIn").value="";$("#imgIn").click()};
+ const alt=$("#altIn");if(alt)alt.onchange=()=>{setAttr(e,"alt",alt.value)};
+ const hs=$("#hrefSave");if(hs)hs.onclick=()=>{const v=$("#hrefIn").value.trim();if(!v)return;
+  if(/^https?:\/\//.test(v)){setAttr(e,"href",v,"data-href")}else{const p=v.startsWith("/")||v.startsWith("#")?v:"/"+v;if(p.startsWith("#"))setAttr(e,"href",p,"data-href");else setAttr(e,"data-href",p)}toast("Link saved")};
+ $("#hideBtn").onclick=()=>{if(E.hide[eid]){delete E.hide[eid];e.classList.remove("he-hidden");E.order=E.order.filter(o=>!(o.k==="hide"&&o.eid===eid))}else{E.hide[eid]=1;e.classList.add("he-hidden");note("hide",eid,label(e))}select(e);scheduleSave()};
+}
+function setAttr(e,n,v,drop){const eid=e.getAttribute("data-eid");E.attr[eid]=E.attr[eid]||{};E.attr[eid][n]=v;if(drop){E.attr[eid]["-"+drop]="1";e.removeAttribute(drop)}
+ e.setAttribute(n,v);if(n==="data-href")e.setAttribute("href","https://www.ukairshowguide.co.uk"+v);note("attr",eid,label(e));scheduleSave()}
+function swapImg(e,file){if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=1600,s=Math.min(1,M/Math.max(im.width,im.height));
+ const c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+ let q=.82,u=c.toDataURL("image/jpeg",q);while(u.length>240000&&q>.4){q-=.1;u=c.toDataURL("image/jpeg",q)}
+ const eid=e.getAttribute("data-eid");E.img[eid]=u;e.src=u;e.removeAttribute("srcset");note("img",eid,label(e));scheduleSave();toast("Photo swapped")};im.src=r.result};r.readAsDataURL(file)}
+
+/* ---- change list / undo ---- */
+const KN={text:"Text",attr:"Link",img:"Photo",hide:"Removed"};
+function renderChanges(){$("#nchg").textContent=count();
+ $("#chgList").innerHTML=E.order.slice().reverse().map((o,i)=>`<div class="chg"><span title="${esc(o.label)}"><b>${KN[o.k]}</b> · ${esc(o.label)}</span><button data-u="${o.k}:${o.eid}" title="Undo this change">↶</button></div>`).join("")||'<p class="hint">No changes yet.</p>'}
+$("#chgList").onclick=ev=>{const b=ev.target.closest("[data-u]");if(!b)return;const [k,eid]=b.dataset.u.split(":");undo(k,eid)};
+function undo(k,eid){delete E[k][eid];E.order=E.order.filter(o=>!(o.k===k&&o.eid===eid));reload();scheduleSave();toast("Change undone")}
+$("#undoBtn").onclick=()=>{const o=E.order[E.order.length-1];if(!o){toast("Nothing to undo");return}undo(o.k,o.eid)};
+$("#resetBtn").onclick=async()=>{if(!count())return;if(!await ask("Undo all changes?","This puts the page back exactly as it is on your website now. It can't be undone."))return;E={text:{},attr:{},img:{},hide:{},order:[]};reload();scheduleSave()};
+function reload(){$("#loading").style.display="grid";selected=null;$("#sel").innerHTML='<h3>Selected</h3><p class="hint">Nothing selected. Click something on the page.</p>';load()}
+
+/* ---- toolbar ---- */
+$("#editBtn").onclick=()=>{editing=!editing;$("#editBtn").classList.toggle("on",editing);$("#editBtn").textContent=editing?"✏️ Editing on":"👁 Preview (links work)";if(selected&&!editing){selected.classList.remove("he-sel");selected=null}makeEditable()};
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));fr.style.width=b.dataset.w});
+
+/* ---- export: original source + edits, nothing from the editor ---- */
+function build(){const doc=tagged();const q=eid=>doc.querySelector('[data-eid="'+eid+'"]');
+ const ids=new Set([...Object.keys(E.text),...Object.keys(E.attr),...Object.keys(E.img),...Object.keys(E.hide)]);
+ [...ids].sort((a,b)=>a-b).forEach(eid=>{const e=q(eid);if(!e)return;
+  if(E.text[eid]!==undefined){const t=doc.createElement("template");t.innerHTML=E.text[eid];
+   t.content.querySelectorAll("[contenteditable]").forEach(x=>x.removeAttribute("contenteditable"));t.content.querySelectorAll(".he-sel").forEach(x=>x.classList.remove("he-sel"));
+   e.innerHTML=t.innerHTML}
+  if(E.attr[eid])for(const [n,v] of Object.entries(E.attr[eid])){if(n.startsWith("-"))e.removeAttribute(n.slice(1));else e.setAttribute(n,v)}
+  if(E.img[eid]){e.setAttribute("src",E.img[eid]);e.removeAttribute("srcset")}
+  if(E.hide[eid])e.remove()});
+ doc.querySelectorAll("[data-eid]").forEach(x=>x.removeAttribute("data-eid"));
+ doc.querySelectorAll("[contenteditable]").forEach(x=>x.removeAttribute("contenteditable"));
+ doc.querySelectorAll(".he-sel,.he-hidden").forEach(x=>x.classList.remove("he-sel","he-hidden"));
+ return "<!DOCTYPE html>\n"+doc.documentElement.outerHTML}
+let downloads=null;
+function liveInfo(t){$("#liveInfo").innerHTML=t}
+$("#liveBtn").onclick=async()=>{
+ ALL[KEY]=E;const total=Object.values(ALL).reduce((a,e)=>a+Object.keys(e.text).length+Object.keys(e.attr).length+Object.keys(e.img).length+Object.keys(e.hide).length,0);
+ if(!total){toast("No changes to put live yet");return}
+ if(!db){await ask("Saved changes needed","Going live needs this page open in claude.ai, so your changes are saved to your account where Claude can read them. You can still use Download.");return}
+ clearTimeout(saveT);save();await saving;
+ ALL[KEY]=E;const pages={};for(const k of Object.keys(PAGES)){const e=ALL[k];if(e){const n=Object.keys(e.text).length+Object.keys(e.attr).length+Object.keys(e.img).length+Object.keys(e.hide).length;if(n)pages[k]={changes:n,src:PAGES[k].sid,file:PAGES[k].file}}}
+ try{await db.doc("golive/request").set({at:new Date().toISOString(),changes:count(),src:SOURCE_ID,pages})}catch(e){toast("Couldn't send ("+e.code+")");return}
+ liveInfo("🟡 <b>Waiting to go live</b> ("+total+(total===1?" change":" changes")+"). Tell Claude <b>\"put my __LOWER__ live\"</b>.");
+ await ask("Ready to go live","Your "+total+(total===1?" change is":" changes are")+" saved. Now tell Claude \"put my __LOWER__ live\" in your chat. Claude checks them, uploads "+PAGE_FILE+" to GitHub, and the website updates about a minute later.")};
+async function loadLive(){if(!db)return;try{const r=await db.doc("golive/request").get(),d=await db.doc("golive/done").get();
+ const rq=r.exists?r.data():null,dn=d.exists?d.data():null;
+ if(rq&&(!dn||dn.at<rq.at))liveInfo("🟡 <b>Waiting to go live</b> since "+new Date(rq.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+". Tell Claude <b>\"put my __LOWER__ live\"</b>.");
+ else if(dn)liveInfo("🟢 Last put live "+new Date(dn.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+(dn.commit?" (GitHub "+esc(String(dn.commit).slice(0,7))+")":""))}catch(e){}}
+$("#dlBtn").onclick=async()=>{const html=build();
+ if(!downloads){toast("Downloads work when this page is open in claude.ai");return}
+ try{await downloads.save({filename:PAGE_FILE,data:html});toast(PAGE_FILE+" saved to your device")}catch(e){toast(e.code==="declined"?"Download cancelled":"Couldn't download ("+e.code+")")}};
+
+
+/* ---- start ---- */
+(async()=>{const l=lget();if(l&&l.src===SOURCE_ID&&l.E)E={img:{},...l.E};renderChanges();load();setStat(count()?"Changes saved in this browser":"No changes yet",false);
+ try{downloads=window.claude?await window.claude.use("downloads"):null}catch(e){}
+ try{db=window.claude?await window.claude.use("db"):null}catch(e){db=null}
+ if(!db){setStat(count()?"Saved in this browser only":"Saving in this browser only",false);return}
+ loadLive();
+ try{let any=false,stale=false;
+  for(const k of Object.keys(PAGES)){const d=await db.doc("draft/"+k).get();if(!d.exists)continue;const v=d.data();
+   if(v.src!==PAGES[k].sid){stale=true;continue}
+   const e={text:v.text||{},attr:v.attr||{},hide:v.hide||{},img:{},order:v.order||[]},sv={};
+   for(const i of v.imgs||[]){const im=await db.doc("draftimg/"+k+"~"+i).get();if(im.exists){e.img[i]=im.data().src;sv[i]=e.img[i]}}
+   ALL[k]=e;IMGS[k]=sv;any=true}
+  if(ALL[KEY]){E=ALL[KEY];imgSaved=IMGS[KEY]||{}}
+  renderChanges();reload();
+  setStat(any?"Your saved changes are loaded":stale?"Some saved changes were for an older version of a page, so they weren't loaded":"Saving to your account",any||!stale)}catch(e){setStat("Saved changes unavailable ("+e.code+")",false)}})();
+
+/* ---- switch page / view ---- */
+(function(){const sel=$("#viewSel");if(VIEWS.length<2)return;sel.hidden=false;
+ sel.innerHTML=VIEWS.map((v,i)=>`<option value="${i}">${esc(v.label)}</option>`).join("");
+ sel.onchange=async()=>{sel.disabled=true;clearTimeout(saveT);save();await saving;sel.disabled=false;ALL[KEY]=E;IMGS[KEY]=imgSaved;VIEW=+sel.value;KEY=VIEWS[VIEW].page;SOURCE=PAGES[KEY].src;SOURCE_ID=PAGES[KEY].sid;PAGE_FILE=PAGES[KEY].file;
+  E=ALL[KEY]||(()=>{const l=lget();return l&&l.src===SOURCE_ID&&l.E?{img:{},...l.E}:{text:{},attr:{},img:{},hide:{},order:[]}})();imgSaved=IMGS[KEY]||{};
+  renderChanges();reload();toast("Now editing: "+VIEWS[VIEW].label)}})();
+</script></body></html>

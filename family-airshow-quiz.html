@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Airshow Suits Your Family?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: a pre flight briefing. The question sits off centre on a navy board, a flight strip of your answers builds up down the right side */
+  --navy: #13293C;
+  --navy-deep: #0E2131;
+  --navy-soft: #1B3A52;
+  --teal: #32B4AF;
+  --teal-dark: #0E5F5B;
+  --red: #D74949;
+  --purple: #6950A1;
+  --paper: #FFFFFF;
+  --mist: #F2F4F5;
+  --line: #D9DEE2;
+  --ink: #111820;
+  --muted: #4C5B67;
+  --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --body: "Barlow", "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+html, body { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; cursor: pointer; border-radius: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+
+/* Opening */
+.open {
+  max-width: 1180px; margin: 0 auto;
+  padding: 40px 20px 0;
+  display: grid; gap: 28px; align-items: center;
+}
+.open-text { display: grid; gap: 18px; }
+.tag { justify-self: start; background: var(--purple); color: #fff; font: 500 15px/1 var(--body); padding: 8px 12px 9px; }
+.open h1 { font: 800 clamp(46px, 9vw, 96px)/.86 var(--display); color: var(--navy); text-transform: uppercase; max-width: 11ch; }
+.open h1 span { color: var(--teal); }
+.open p { margin: 0; max-width: 50ch; font-size: 17px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; max-width: 560px; }
+.facts li { --c: var(--teal-dark); background: var(--c); color: #fff; padding: 14px 14px 13px; display: grid; gap: 4px; align-content: start; box-shadow: 0 8px 18px rgba(14,33,49,.14); transition: transform .15s, box-shadow .15s; }
+.facts li:hover { transform: translateY(-2px); box-shadow: 0 12px 22px rgba(14,33,49,.2); }
+.facts li:nth-child(2) { --c: var(--purple); }
+.facts li:nth-child(3) { --c: var(--navy); }
+.facts svg { width: 24px; height: 24px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.facts b { font: 700 19px/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.facts small { font: 500 13px/1.3 var(--body); color: rgba(255,255,255,.82); }
+@media (max-width: 520px) { .facts { grid-template-columns: 1fr; } .facts li { grid-template-columns: 26px 1fr; column-gap: 12px; align-items: center; } .facts li svg { grid-row: span 2; } }
+@media (prefers-reduced-motion: reduce) { .facts li { transition: none; } }
+.start { justify-self: start; display: inline-flex; align-items: center; gap: 10px; background: var(--red); color: #fff; text-decoration: none; font: 700 18px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; padding: 15px 22px; border: 0; box-shadow: 0 8px 18px rgba(215,73,73,.25); transition: transform .15s, box-shadow .15s; }
+.start:hover { transform: translateY(-2px); box-shadow: 0 12px 22px rgba(215,73,73,.32); }
+.start span { transition: transform .15s; }
+.start:hover span { transform: translateY(2px); }
+.photo { margin: 0; position: relative; }
+.photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 6px solid var(--teal); box-shadow: 0 22px 44px rgba(14,33,49,.22); }
+.photo figcaption { position: absolute; left: 0; bottom: 6px; background: var(--navy); color: #fff; padding: 10px 14px 11px; max-width: 88%; }
+.photo figcaption b { display: block; font: 700 19px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.photo figcaption small { display: block; margin-top: 4px; font-size: 13.5px; color: #B9D7E3; }
+@media (min-width: 900px) {
+  .open { grid-template-columns: 1.05fr .95fr; padding-top: 52px; }
+  .photo { transform: rotate(1.2deg); }
+}
+@media (prefers-reduced-motion: reduce) { .start, .start span, .photo { transition: none; transform: none; } }
+
+/* Board */
+.board-wrap { position: relative; margin-top: 34px; }
+.board-wrap::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 70px; bottom: 0;
+  background: var(--navy);
+}
+.board {
+  position: relative;
+  max-width: 1180px; margin: 0 auto;
+  padding: 0 20px 48px;
+  display: grid; gap: 20px;
+}
+.q-card {
+  background: var(--navy-deep);
+  color: #fff;
+  border-top: 4px solid var(--teal);
+  padding: 26px 20px 24px;
+  box-shadow: 0 24px 50px rgba(14,33,49,.3);
+}
+.q-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.q-step { font: 500 15px/1 var(--body); color: #9FDCD9; }
+.q-bar { flex: 1; max-width: 220px; height: 6px; background: rgba(255,255,255,.12); }
+.q-bar i { display: block; height: 100%; background: var(--teal); width: 0; transition: width .5s cubic-bezier(.2,.7,.2,1); }
+.q-card h2 { font: 800 clamp(32px, 6vw, 48px)/.95 var(--display); text-transform: uppercase; }
+.q-help { color: #C9D6E0; margin: 10px 0 18px; max-width: 54ch; }
+.opts { display: grid; gap: 8px; }
+.opt {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
+  text-align: left;
+  background: var(--navy); color: #fff;
+  border: 0; border-left: 4px solid transparent;
+  padding: 14px 16px;
+  transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.opt b { display: block; font: 600 17px/1.25 var(--body); }
+.opt small { display: block; font: 500 14px/1.35 var(--body); color: #8FDCD8; margin-top: 2px; }
+.opt svg { transition: transform .25s ease; }
+.opt:hover { background: var(--navy-soft); }
+.opt:hover svg { transform: translateX(4px); }
+.opt[aria-pressed="true"] { background: #fff; color: var(--navy); border-left-color: var(--teal); }
+.opt[aria-pressed="true"] small { color: var(--teal-dark); }
+.opts.regions { grid-template-columns: 1fr 1fr; }
+.q-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+.back {
+  background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35);
+  padding: 10px 16px; font: 600 15px/1.2 var(--body);
+}
+.back[disabled] { opacity: .35; cursor: default; }
+.skip { background: transparent; border: 0; color: #9FDCD9; font: 500 15px/1.2 var(--body); text-decoration: underline; text-underline-offset: 3px; }
+
+.strip {
+  background: #fff;
+  border: 1px solid var(--line);
+  align-self: start;
+}
+.strip h3 { font: 800 24px/1 var(--display); color: var(--red); text-transform: uppercase; padding: 16px 18px 8px; border-left: 6px solid var(--red); margin: 14px 0 6px; }
+.strip ol { list-style: none; margin: 0; padding: 0 0 6px; counter-reset: s; }
+.strip li {
+  display: grid; grid-template-columns: 1fr auto; gap: 10px;
+  padding: 9px 18px; border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.strip li span { color: var(--muted); font-weight: 500; }
+.strip li b { color: var(--navy); text-align: right; }
+.strip li.empty b { color: #9AA6AF; font-weight: 500; }
+.strip p { margin: 0; padding: 12px 18px 16px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+
+/* Result */
+.result { background: var(--navy-deep); color: #fff; border-top: 4px solid var(--teal); padding: 26px 20px; box-shadow: 0 24px 50px rgba(14,33,49,.3); }
+.result .tag { display: inline-block; margin-bottom: 14px; }
+.result h2 { font: 800 clamp(34px, 7vw, 58px)/.92 var(--display); text-transform: uppercase; }
+.result h2 span { color: var(--teal); }
+.result > p { color: #C9D6E0; max-width: 58ch; }
+.picks { display: grid; gap: 12px; margin-top: 18px; }
+.pick {
+  background: var(--navy); border-left: 6px solid var(--teal);
+  padding: 18px 18px 16px;
+  display: grid; gap: 8px;
+  transition: transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.pick:hover { transform: translateX(4px); }
+.pick.first { background: #fff; color: var(--ink); border-left-color: var(--red); }
+.pick-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.pick h3 { font: 800 28px/1 var(--display); text-transform: uppercase; color: #fff; }
+.pick.first h3 { color: var(--navy); font-size: 36px; }
+.pick .label { font: 500 14px/1 var(--body); color: #8FDCD8; }
+.pick.first .label { color: var(--red); }
+.pick .when { font: 600 15px/1.3 var(--body); color: #fff; }
+.pick.first .when { color: var(--navy); }
+.pick p { margin: 0; font-size: 15px; color: #C9D6E0; max-width: 62ch; }
+.pick.first p { color: var(--ink); }
+.why { display: flex; flex-wrap: wrap; gap: 6px; }
+.why span { font: 500 13px/1 var(--body); padding: 6px 8px; background: rgba(50,180,175,.16); color: #CFF1EF; }
+.pick.first .why span { background: #E1F4F3; color: var(--teal-dark); }
+.pick a.go {
+  justify-self: start;
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none;
+  background: var(--teal); color: var(--navy);
+  font: 600 15px/1.2 var(--body);
+  padding: 10px 14px;
+  transition: transform .25s ease, background .25s ease;
+}
+.pick a.go:hover { transform: translateY(-2px); background: #fff; }
+.pick.first a.go:hover { background: var(--navy); color: #fff; }
+.tip { margin-top: 16px; border-left: 4px solid var(--purple); background: rgba(105,80,161,.22); padding: 12px 16px; color: #fff; max-width: 70ch; }
+.tip b { display: block; font: 700 16px/1.3 var(--body); margin-bottom: 2px; }
+.share-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.share-row button, .share-row a {
+  border: 0; text-decoration: none;
+  padding: 11px 16px; font: 600 15px/1.2 var(--body);
+  background: var(--red); color: #fff;
+  transition: transform .25s ease;
+}
+.share-row .ghost { background: transparent; border: 1px solid rgba(255,255,255,.35); }
+.share-row .fb { background: var(--purple); }
+.share-row > *:hover { transform: translateY(-2px); }
+.share-msg { margin: 10px 0 0; font-size: 14px; color: #9FDCD9; min-height: 1.4em; }
+.copybox { display: none; width: 100%; margin-top: 8px; background: #fff; color: var(--ink); padding: 10px; font: 400 14px/1.4 var(--body); border: 0; }
+.copybox.show { display: block; }
+
+.after { max-width: 1180px; margin: 0 auto; padding: 30px 20px 44px; display: grid; gap: 14px; }
+.after p { margin: 0; max-width: 64ch; color: var(--muted); font-size: 15px; }
+.after .note { border-left: 4px solid var(--purple); background: var(--mist); padding: 12px 16px; color: var(--ink); }
+
+.fade { animation: in .45s cubic-bezier(.2,.7,.2,1); }
+@keyframes in { from { transform: translateY(10px); } to { transform: none; } }
+.hide { display: none !important; }
+
+@media (min-width: 900px) {
+  .open { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 44px; padding: 56px 32px 0; }
+  .board { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); padding: 0 32px 60px; gap: 28px; }
+  .q-card, .result { padding: 32px 36px 30px; margin-left: 6%; }
+  .strip { margin-top: 110px; }
+  .after { padding: 34px 32px 56px; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+}
+@media (max-width: 520px) {
+  .opts.regions { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="open">
+  <div class="open-text">
+    <h1>Which airshow suits <span>your family?</span></h1>
+    <p>There are so many shows now that it can be hard to know where to start. Answer a few honest questions about your family and I'll point you at the shows I think will work best for you.</p>
+    <ul class="facts" aria-label="About this quiz">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg><b>About a minute</b><small>Quick taps, no typing</small></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M13.5 20c.2-2.6 1.7-4.5 3.5-4.5s3.3 1.9 3.5 4.5"/></svg><b>Made for families</b><small>Noise, ages and budget</small></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Nothing saved</b><small>Your answers stay with you</small></li>
+    </ul>
+    <a class="start" href="#qCard">Start the questions <span aria-hidden="true">&darr;</span></a>
+  </div>
+  <figure class="photo">
+    <img src="https://jskedge1.github.io/airshow-pages/family-quiz-img/cosford.jpg" alt="Visitors walking around a Jaguar jet in special 100th anniversary colours on display at the RAF Cosford Air Show" width="900" height="506">
+    <figcaption><b>RAF Cosford Air Show</b><small>A great first show for families, with plenty to see on the ground</small></figcaption>
+  </figure>
+</header>
+
+<div class="board-wrap">
+  <div class="board">
+    <section class="q-card fade" id="qCard" aria-live="polite">
+      <div class="q-top"><span class="q-step" id="qStep">Question 1 of 7</span><span class="q-bar"><i id="qBar"></i></span></div>
+      <h2 id="qTitle"></h2>
+      <p class="q-help" id="qHelp"></p>
+      <div class="opts" id="opts"></div>
+      <div class="q-nav">
+        <button class="back" type="button" id="backBtn">Back</button>
+        <button class="skip" type="button" id="skipBtn">Not sure, skip this one</button>
+      </div>
+    </section>
+
+    <section class="result hide" id="result" aria-live="polite">
+      <span class="tag">Your airshow match</span>
+      <h2 id="rTitle"></h2>
+      <p id="rIntro"></p>
+      <div class="picks" id="picks"></div>
+      <div class="tip"><b>Before you book</b><span id="rTip"></span></div>
+      <div class="share-row">
+        <button type="button" id="copyBtn">Share my result</button>
+        <a class="fb" id="fbLink" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ukairshowguide.co.uk" target="_blank" rel="noopener">Post to Facebook</a>
+        <button type="button" class="ghost" id="againBtn">Start again</button>
+      </div>
+      <p class="share-msg" id="shareMsg"></p>
+      <textarea class="copybox" id="copyBox" rows="3" aria-label="Your result to copy" readonly></textarea>
+    </section>
+
+    <aside class="strip" aria-label="Your answers so far">
+      <h3>Your answers</h3>
+      <ol id="answers"></ol>
+      <p>You can change any answer by going back. I would suggest being honest about the noise one, it matters more than people think.</p>
+    </aside>
+  </div>
+</div>
+
+<div class="after">
+  <p>The quiz only looks at the shows I have full guides for. Dates marked to be confirmed haven't been announced by the organiser yet, so take a look at my 2027 calendar for the latest.</p>
+  <div class="note">Unfortunately the weather on the day will be what it will be, so plan accordingly. If it's fresh, dress in layers to keep warm. And if you're bringing little ones, your child's ears are delicate, so try to protect them as much as possible.</div>
+</div>
+
+<script>
+(function () {
+  const SITE = "https://www.ukairshowguide.co.uk";
+  const arrow = '<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+
+  const questions = [
+    { key: "budget", short: "Budget", title: "What's your budget?", help: "Think about the whole day, as parking and food add up at every show.",
+      opts: [["free", "Free shows only", "Seafront shows where you can just turn up"], ["some", "Happy to pay for a good day", "A ticketed show if it's worth it"], ["any", "Budget isn't a worry", "Grandstands and extras are fine"]] },
+    { key: "kids", short: "Children", title: "Who's coming with you?", help: "Pick the youngest one in your group, they usually decide how the day goes.",
+      opts: [["none", "No children with us", "Just adults"], ["tiny", "Under 5s", "Buggies, naps and snacks"], ["mid", "Children aged 5 to 11", "Curious and full of questions"], ["teen", "Teenagers", "Harder to impress"]] },
+    { key: "keen", short: "How keen", title: "How into aviation are you?", help: "There's no wrong answer here. Plenty of people just love a sunny day by the sea with a Red Arrows display.",
+      opts: [["casual", "It's just a nice day out", "Ice cream and a flypast"], ["like", "I enjoy it", "I like knowing what's flying"], ["keen", "I'm a proper enthusiast", "Camera, line up list and notebook"]] },
+    { key: "home", short: "Starting from", title: "Where are you starting from?", help: "Roughly is fine, this just helps me work out travel.", regions: true,
+      opts: [["se", "London and the South East", ""], ["sw", "South West", ""], ["ee", "East of England", ""], ["mid", "The Midlands", ""], ["nw", "North West", ""], ["ne", "Yorkshire and the North East", ""], ["wal", "Wales", ""], ["sco", "Scotland", ""]] },
+    { key: "travel", short: "Travel", title: "How far would you travel?", help: "Think about the drive home too, after a long day in the sun.",
+      opts: [["near", "An hour or so", "Home in time for tea"], ["mid", "Two or three hours", "A proper day trip"], ["far", "Anywhere for the right show", "We'll make a weekend of it"]] },
+    { key: "camp", short: "Camping", title: "Would you camp?", help: "Some shows have camping on site, others have campsites close by.",
+      opts: [["yes", "Yes, we'd love to camp", "Part of the fun"], ["maybe", "Maybe, if it's easy", "Only if it saves the drive"], ["no", "No, home or a hotel", "A proper bed please"]] },
+    { key: "noise", short: "Noise", title: "How do you feel about noise?", help: "Fast jets are very loud in person. Older aircraft are much gentler on the ears.",
+      opts: [["loud", "The louder the better", "Typhoons and afterburners"], ["mix", "A mix is fine", "Some jets, some propellers"], ["quiet", "Gentle, older aircraft please", "Biplanes and warbirds"]] }
+  ];
+
+  const homes = { se: [51.5, -0.12], sw: [50.9, -3.5], ee: [52.3, 0.9], mid: [52.5, -1.9], nw: [53.6, -2.5], ne: [54.2, -1.4], wal: [52.1, -3.6], sco: [55.9, -4.0] };
+  const reach = { near: 75, mid: 170, far: 900 };
+
+  const shows = [
+    { name: "Royal International Air Tattoo", slug: "/riat", free: false, price: 3, family: 2, tiny: 1, teen: 3, keen: 3, noise: 3, camp: 1, at: [51.15, -1.75], when: "Fri 16 to Sun 18 July 2027, MOD Boscombe Down",
+      text: "The biggest military show in the world, and 2027 is the first year at Boscombe Down. It's a long, busy day, so this will work well when your group is happy walking and loves fast jets." },
+    { name: "RAF Cosford Air Show", slug: "/cosfordairshow", free: false, price: 2, family: 3, tiny: 2, teen: 3, keen: 2, noise: 3, camp: 0, at: [52.64, -2.30], when: "2027 date to be confirmed, RAF Cosford, Shropshire",
+      text: "A one day show with plenty of RAF on the ground, so children can meet crews and see how it all works. A good middle ground between a big show and a family day." },
+    { name: "Midlands Air Festival", slug: "/midlandsairfestival", free: false, price: 2, family: 3, tiny: 2, teen: 2, keen: 2, noise: 2, camp: 2, at: [52.20, -1.91], when: "Fri 4 to Sun 6 June 2027, Ragley Hall, Warwickshire",
+      text: "Hot air balloons, displays and a festival feel on a country estate. When I last checked it had camping on site, which makes it one of the easiest shows to turn into a weekend." },
+    { name: "Airbourne: Eastbourne International Airshow", slug: "/eastbourneairshow", free: true, price: 0, family: 3, tiny: 3, teen: 2, keen: 2, noise: 3, camp: 0, at: [50.76, 0.28], when: "Thu 12 to Sun 15 August 2027, Eastbourne seafront",
+      text: "One of my favourite shows. It's free, it runs over four days and there's a big RAF Village, so you can pick the day that suits you best." },
+    { name: "Clacton Airshow", slug: "/clactonairshow", free: true, price: 0, family: 3, tiny: 3, teen: 2, keen: 1, noise: 2, camp: 0, at: [51.79, 1.15], when: "Thu 26 and Fri 27 August 2027, Clacton seafront",
+      text: "A relaxed seaside show with the beach and pier right there. This might work for your family if the flying is part of the day rather than the whole day." },
+    { name: "Wales National Airshow (Wales Airshow)", slug: "/walesairshow", free: true, price: 0, family: 3, tiny: 3, teen: 2, keen: 2, noise: 3, camp: 0, at: [51.61, -3.96], when: "Sat 24 and Sun 25 July 2027, Swansea Bay",
+      text: "A big free weekend over Swansea Bay with a long beach to spread out on. Try to arrive early, the best spots along the bay go quickly." },
+    { name: "IWM Duxford Air Shows", slug: "/duxfordairshows", free: false, price: 2, family: 2, tiny: 2, teen: 2, keen: 3, noise: 2, camp: 0, at: [52.09, 0.13], when: "Seven dates from 8 May to 2 October 2027, IWM Duxford",
+      text: "Warbirds and history, with the hangars and museum on site for when the little ones need a break from the noise. A great pick if you want to learn as much as watch." },
+    { name: "Shuttleworth Air Shows", slug: "/shuttleworthairshows", free: false, price: 2, family: 2, tiny: 2, teen: 1, keen: 3, noise: 1, camp: 1, at: [52.09, -0.32], when: "Seven shows from 9 May to 25 September 2027, Old Warden",
+      text: "Old Warden is gentle and very special, with aircraft you won't see flying anywhere else. I would advise it for anyone who'd rather hear a rotary engine than an afterburner." },
+    { name: "Little Gransden Air & Car Show", slug: "/little-gransden-air-and-car-show", free: false, price: 1, family: 3, tiny: 2, teen: 2, keen: 1, noise: 2, camp: 0, at: [52.17, -0.15], when: "Sun 29 August 2027, Little Gransden Airfield",
+      text: "A friendly charity show with cars on the ground and aircraft overhead. It's smaller, so it's easier with young children, and it's lovely for a first show." },
+    { name: "Southport Air Show", slug: "/southport-air-show", free: true, price: 0, family: 3, tiny: 3, teen: 2, keen: 1, noise: 2, camp: 0, at: [53.65, -3.01], when: "2027 date to be confirmed, Southport seafront",
+      text: "A free seafront show with lots of space on the sands. It's an easy day out for families in the North West." },
+    { name: "Blackpool Air Show", slug: "/blackpool-air-show", free: true, price: 0, family: 3, tiny: 3, teen: 3, keen: 1, noise: 3, camp: 0, at: [53.82, -3.05], when: "2027 date to be confirmed, Blackpool seafront",
+      text: "Free flying along the prom with everything else Blackpool has around it. Teenagers who aren't fussed about planes usually still find plenty to do." },
+    { name: "The International Ayr Show, Festival of Flight", slug: "/international-ayr-show", free: true, price: 0, family: 3, tiny: 3, teen: 2, keen: 1, noise: 2, camp: 0, at: [55.46, -4.63], when: "Fri 3 and Sat 4 September 2027, Low Green, Ayr",
+      text: "Scotland's big free show on the Ayr shorefront, with a festival village for the children. A late season one, so it's handy if summer is already busy." }
+  ];
+
+  const answers = {};
+  let step = 0;
+
+  const el = function (id) { return document.getElementById(id); };
+
+  function miles(a, b) {
+    const R = 3959, r = Math.PI / 180;
+    const dLat = (b[0] - a[0]) * r, dLon = (b[1] - a[1]) * r;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+
+  function drawStrip() {
+    el("answers").innerHTML = questions.map(function (q) {
+      const a = answers[q.key];
+      const label = a ? q.opts.find(function (o) { return o[0] === a; })[1] : (a === null ? "Skipped" : "Not answered");
+      return '<li class="' + (a ? "" : "empty") + '"><span>' + q.short + "</span><b>" + label + "</b></li>";
+    }).join("");
+  }
+
+  function drawQuestion() {
+    const q = questions[step];
+    const card = el("qCard");
+    card.classList.remove("fade"); void card.offsetWidth; card.classList.add("fade");
+    el("qStep").textContent = "Question " + (step + 1) + " of " + questions.length;
+    el("qBar").style.width = (step / questions.length * 100) + "%";
+    el("qTitle").textContent = q.title;
+    el("qHelp").textContent = q.help;
+    const box = el("opts");
+    box.className = "opts" + (q.regions ? " regions" : "");
+    box.innerHTML = q.opts.map(function (o) {
+      return '<button type="button" class="opt" id="opt-' + q.key + "-" + o[0] + '" data-v="' + o[0] + '" aria-pressed="' + (answers[q.key] === o[0]) + '"><span><b>' + o[1] + "</b>" + (o[2] ? "<small>" + o[2] + "</small>" : "") + "</span>" + arrow + "</button>";
+    }).join("");
+    el("backBtn").disabled = step === 0;
+    drawStrip();
+  }
+
+  function next(value) {
+    answers[questions[step].key] = value;
+    drawStrip();
+    if (step < questions.length - 1) {
+      step++;
+      setTimeout(drawQuestion, value ? 180 : 0);
+    } else {
+      setTimeout(showResult, 200);
+    }
+  }
+
+  el("opts").addEventListener("click", function (e) {
+    const b = e.target.closest(".opt");
+    if (!b) return;
+    el("opts").querySelectorAll(".opt").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    next(b.dataset.v);
+  });
+  el("skipBtn").addEventListener("click", function () { next(null); });
+  el("backBtn").addEventListener("click", function () { if (step > 0) { step--; drawQuestion(); } });
+
+  function score(s) {
+    let pts = 0;
+    const why = [];
+    const a = answers;
+    if (a.budget === "free") { if (s.free) { pts += 4; } else pts -= s.price === 1 ? 3 : 6; }
+    if (a.budget === "some") { if (s.price === 3) pts -= 1; if (s.free) pts += 1; }
+    if (a.budget === "any" && !s.free) pts += s.price * 0.6;
+
+    if (a.kids === "none") pts += s.keen * 0.8;
+    if (a.kids === "tiny") { pts += s.tiny * 2; if (s.tiny === 3) why.push("Easy with little ones"); }
+    if (a.kids === "mid") { pts += s.family * 2; if (s.family === 3) why.push("Plenty for children"); }
+    if (a.kids === "teen") { pts += s.teen * 2; if (s.teen === 3) why.push("Good for teenagers"); }
+
+    if (a.keen === "casual") { pts += s.family + (s.free ? 1 : 0) - (s.keen === 3 ? 1 : 0); }
+    if (a.keen === "like") pts += s.keen;
+    if (a.keen === "keen") { pts += s.keen * 2.5; if (s.keen === 3) why.push("One for enthusiasts"); }
+
+    if (a.home) {
+      const d = miles(homes[a.home], s.at);
+      const limit = reach[a.travel || "mid"];
+      if (d <= limit) { pts += 3 - (d / limit) * 2; if (d < 80) why.push("Close to home"); else if (a.travel) why.push("Within your travel range"); }
+      else pts -= 3 + Math.min(8, (d - limit) / 40);
+    }
+
+    if (a.camp === "yes") { pts += s.camp * 3; if (s.camp === 2) why.push("Camping on site"); }
+    if (a.camp === "maybe") pts += s.camp;
+
+    if (a.noise === "loud") { pts += s.noise * 2; if (s.noise === 3) why.push("Fast jets"); }
+    if (a.noise === "mix") pts += 2 - Math.abs(s.noise - 2);
+    if (a.noise === "quiet") { pts += (4 - s.noise) * 2; if (s.noise === 1) why.push("Gentle on the ears"); }
+
+    if (s.when.indexOf("confirmed") > -1) pts -= 0.5;
+    return { show: s, pts: pts, why: why.slice(0, 4) };
+  }
+
+  let lastTop = [];
+  function showResult() {
+    el("qBar").style.width = "100%";
+    const ranked = shows.map(score).sort(function (x, y) { return y.pts - x.pts; });
+    const best = ranked[0].pts;
+    const top = ranked.filter(function (r, i) { return i === 0 || r.pts >= best - 6; }).slice(0, 3);
+    lastTop = top;
+
+    el("qCard").classList.add("hide");
+    const res = el("result");
+    res.classList.remove("hide", "fade"); void res.offsetWidth; res.classList.add("fade");
+
+    const first = top[0].show;
+    el("rTitle").innerHTML = "I would start with <span>" + first.name.replace("The International Ayr Show, Festival of Flight", "the Ayr Show").replace("Airbourne: Eastbourne International Airshow", "Airbourne") + "</span>";
+    el("rIntro").textContent = top.length > 1
+      ? "Based on your answers, this is the show I think suits you best. I've added " + (top.length === 2 ? "one more that is" : "two more that are") + " worth a look too."
+      : "Based on your answers, this one stands out clearly for you.";
+
+    el("picks").innerHTML = top.map(function (r, i) {
+      const s = r.show;
+      const why = r.why.length ? '<div class="why">' + r.why.map(function (w) { return "<span>" + w + "</span>"; }).join("") + "</div>" : "";
+      return '<article class="pick' + (i === 0 ? " first" : "") + '">' +
+        '<div class="pick-top"><span class="label">' + (i === 0 ? "Best match" : "Also worth a look") + '</span><span class="label">' + (s.free ? "Free to watch" : "Ticketed") + "</span></div>" +
+        "<h3>" + s.name + '</h3><div class="when">' + s.when + "</div>" + why +
+        "<p>" + s.text + "</p>" +
+        '<a class="go" href="' + SITE + s.slug + '" target="_top">Read my ' + (s.slug === "/riat" ? "RIAT" : "full") + " guide " + arrow + "</a></article>";
+    }).join("");
+
+    const tips = [];
+    if (answers.kids === "tiny" || answers.kids === "mid") tips.push("Pack ear defenders for every child, even for the quieter shows.");
+    if (answers.camp === "yes") tips.push("Book camping early, the closest pitches go months before the show.");
+    if (!first.free) tips.push("Look at ticket prices early, as many shows are cheaper when you book in advance.");
+    if (first.free) tips.push("Free shows still get busy, so try to arrive early and save your pitch on the seafront.");
+    el("rTip").textContent = "I would advise checking the show's own website for the latest details. " + tips.slice(0, 2).join(" ");
+    el("shareMsg").textContent = "";
+    el("copyBox").classList.remove("show");
+    res.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function shareText() {
+    const names = lastTop.map(function (r) { return r.show.name; });
+    return "My airshow match is " + names[0] + (names.length > 1 ? ", with " + names.slice(1).join(" and ") + " close behind" : "") + ". Find the one that suits your family at ukairshowguide.co.uk";
+  }
+
+  el("copyBtn").addEventListener("click", function () {
+    const text = shareText();
+    const done = function () { el("shareMsg").textContent = "Copied. Paste it into a post or a group chat."; };
+    const fail = function () {
+      el("shareMsg").textContent = "Your browser blocked copying, so here's the text to copy yourself.";
+      const box = el("copyBox"); box.value = text; box.classList.add("show"); box.select();
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+      else fail();
+    } catch (e) { fail(); }
+  });
+
+  el("againBtn").addEventListener("click", function () {
+    Object.keys(answers).forEach(function (k) { delete answers[k]; });
+    step = 0;
+    el("result").classList.add("hide");
+    el("qCard").classList.remove("hide");
+    drawQuestion();
+    el("qCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  drawQuestion();
+})();
+</script>
+<script>document.querySelector(".start").addEventListener("click",function(e){e.preventDefault();var q=document.getElementById("qCard");q.scrollIntoView({behavior:"smooth",block:"start"});var b=q.querySelector("button,[tabindex]");if(b)b.focus({preventScroll:true});});</script>
+<script src="https://jskedge1.github.io/airshow-pages/links.js"></script>
+<script src="https://jskedge1.github.io/airshow-pages/back-tab.js" defer></script>
+</body>
+</html>
