@@ -37,6 +37,12 @@ AIRCRAFT = {
     'hornet':      dict(src='home-img/v2/riat-hornet.jpg', k=6),
     'chinook':     dict(src='home-img/v2/ac-chinook.jpg', k=6),
     'redarrow':    dict(src='home-img/v2/ac-redarrows.jpg', k=6),
+    'biplane':     dict(src='home-img/v2/wall-biplane.jpg', k=7),
+    'lancaster':   dict(src='find-img/bbmf.jpg', k=6),
+    'extra':       dict(src='photography-hub-img/aero-smoke.jpg', k=7),
+    'apache':      dict(src='youtube-img/apache.jpg', k=7),
+    'stearman':    dict(src='home-img/v2/type-family.jpg', k=7),
+    'f16':         dict(src='photography-hub-img/f16-grey.jpg', k=6),
 }
 LONG = 1500  # working size of the longest side, in pixels
 
