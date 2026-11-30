@@ -5,7 +5,8 @@
      node posters-src/build.js            page and PNGs
      node posters-src/build.js --no-png   page only
 
-   Each poster is drawn on a 1000 x 1414 canvas (the A paper shape). Headline lines are fitted to
+   Each poster is drawn on a 1000 x 1414 canvas (the A paper shape). The aircraft are Jack's own photos,
+   traced to flat graphics by posters-src/trace.py (run that first when a photo changes). Headline lines are fitted to
    the poster width in a real browser (Playwright), so the saved SVG needs no script on the page.
    Edit the words in POSTERS below, then run the build again. */
 const fs = require('fs');
@@ -31,16 +32,19 @@ function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 10139
 
 /* aircraft silhouettes, drawn around 0,0 */
 const JET_TOP = 'M0-50L6-30 8-10 40 20 40 28 8 22 6 36 18 46 18 50 0 46-18 50-18 46-6 36-8 22-40 28-40 20-8-10-6-30Z';
-const JET_SIDE = 'M150 3L104-7Q86-27 54-27L18-22-66-20-108-72-136-72-126-18-150-16-150 10-108 14-22 16-84 54-50 54 42 14 104 10Z';
-function jetSide(fill, extra) {
-  return '<path d="' + JET_SIDE + '" fill="' + fill + '"' + (extra || '') + '/>' +
-    '<path d="M-118 4L-160 26-140 26-92 6Z" fill="' + fill + '"' + (extra || '') + '/>';
-}
-function propSide(fill, extra, prop) {
-  return '<path d="M118 0Q116-17 88-21L44-25Q24-46-8-42-24-33-32-23L-120-10-142-54-160-54-151-6-162 1-150 9-40 23 60 23Q110 20 118 0Z" fill="' + fill + '"' + (extra || '') + '/>' +
-    '<ellipse cx="6" cy="18" rx="64" ry="9" fill="' + fill + '"' + (extra || '') + '/>' +
-    '<path d="M-150 0L-186 10-150 8Z" fill="' + fill + '"' + (extra || '') + '/>' +
-    '<ellipse cx="122" cy="0" rx="5" ry="42" fill="' + (prop || fill) + '" opacity=".5"/>';
+/* Jack's own photos, traced to flat graphics by trace.py (posters-src/aircraft/<name>.json).
+   o: x, y (centre on the poster), w (width on the poster), rot (degrees), outline (colour) and ow (its width),
+   ramp (a list of colours, dark to light, used in place of the photo's own colours), before / after (extra drawing
+   in the aircraft's own 1000 wide units, under or over it) */
+const AC = {};
+function aircraft(name) { return AC[name] || (AC[name] = JSON.parse(fs.readFileSync(path.join(__dirname, 'aircraft', name + '.json'), 'utf8'))); }
+function mix(a, b, t) { const h = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); const A = h(a), B = h(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('').toUpperCase(); }
+function plane(name, o) {
+  const a = aircraft(name), k = o.w / 1000, lums = a.layers.map(l => l.lum), lo = Math.min.apply(null, lums), hi = Math.max.apply(null, lums);
+  const fill = l => { if (!o.ramp) return l.fill; const t = (l.lum - lo) / ((hi - lo) || 1) * (o.ramp.length - 1), i = Math.min(o.ramp.length - 2, Math.floor(t)); return mix(o.ramp[i], o.ramp[i + 1], t - i); };
+  return '<g transform="translate(' + o.x + ' ' + o.y + ') rotate(' + (o.rot || 0) + ') scale(' + r1(k * 1000) / 1000 + ') translate(-500 ' + r1(-a.h / 2) + ')">' + (o.before || '') +
+    '<path d="' + a.sil + '" fill="' + fill(a.layers[0]) + '"' + (o.outline ? ' stroke="' + o.outline + '" stroke-width="' + r1((o.ow || 7) / k) + '" stroke-linejoin="round"' : '') + '/>' +
+    a.layers.map(l => '<path d="' + l.d + '" fill="' + fill(l) + '" fill-rule="evenodd"/>').join('') + (o.after || '') + '</g>';
 }
 
 /* headline: every line is fitted to the width w in the browser, then stacked */
@@ -74,12 +78,11 @@ function copy(id, o) {
   return '<g data-copy="' + id + '"' + (o.top != null ? ' data-top="' + o.top + '"' : ' data-bottom="' + (o.bottom || 1236) + '"') + ' data-h="' + r1(b.h) + '" data-gap="' + (o.gap || 40) + '">' +
     stack(id, o.lines, o.head) + '<g data-block>' + b.svg + '</g></g>';
 }
-function footer(n, pose) {
+function footer(pose) {
   let pip = Pip.svg({ pose: pose, title: '' }).replace('<svg ', '<svg x="34" y="1262" width="168" height="150" ');
   return '<rect x="0" y="' + FOOT + '" width="' + W + '" height="' + (H - FOOT) + '" fill="' + C.cream + '"/>' + pip +
     '<text x="214" y="1346" font-family="' + HF + '" font-weight="700" font-size="40" fill="' + C.navy + '">Pip’s airshow tips</text>' +
-    '<text x="214" y="1383" font-family="' + BF + '" font-weight="600" font-size="24" fill="' + C.navy + '">ukairshowguide.co.uk</text>' +
-    '<text x="940" y="1362" text-anchor="end" font-family="' + HF + '" font-weight="700" font-size="34" fill="' + C.navy + '">Tip ' + n + ' of 10</text>';
+    '<text x="214" y="1383" font-family="' + BF + '" font-weight="600" font-size="24" fill="' + C.navy + '">ukairshowguide.co.uk</text>';
 }
 function bands(list) { /* [y, colour] flat bands down the sky */
   return list.map((b, i) => '<rect x="0" y="' + b[0] + '" width="' + W + '" height="' + ((list[i + 1] ? list[i + 1][0] : H) - b[0] + 1) + '" fill="' + b[1] + '"/>').join('');
@@ -104,7 +107,7 @@ POSTERS.push({
     s += '<circle cx="700" cy="872" r="150" fill="' + C.cream + '"/>';
     for (let i = 0; i < 9; i++) { const a = Math.PI * (1 + (i + 0.5) / 9); s += '<path d="M' + r1(700 + Math.cos(a) * 178) + ' ' + r1(872 + Math.sin(a) * 178) + 'L' + r1(700 + Math.cos(a) * 232) + ' ' + r1(872 + Math.sin(a) * 232) + '" stroke="' + C.cream + '" stroke-width="12" stroke-linecap="round" opacity=".85"/>'; }
     /* an early departure across the dawn */
-    s += '<g transform="translate(250 742) rotate(-14) scale(.95)">' + propSide(C.deep) + '</g>';
+    s += plane('b17', { x: 268, y: 722, w: 480, rot: -7, ramp: [C.deep, '#22344E', '#56678A'] });
     /* land, hills and the road in */
     s += '<path d="M0 872Q160 820 330 866T640 862 1000 850V1284H0Z" fill="' + C.navy + '"/>';
     s += '<rect x="0" y="880" width="' + W + '" height="404" fill="' + C.deep + '"/>';
@@ -136,7 +139,7 @@ POSTERS.push({
       s += '<g transform="translate(' + p[0] + ' 0) scale(' + p[1] + ' 1)"><rect x="-22" y="368" width="150" height="270" rx="62" fill="' + C.yellow + '" stroke="' + C.ink + '" stroke-width="9"/><rect x="-22" y="368" width="62" height="270" rx="31" fill="' + C.amber + '" stroke="' + C.ink + '" stroke-width="9"/><rect x="66" y="430" width="34" height="146" rx="17" fill="' + C.cream + '" opacity=".55"/></g>';
     });
     /* the jet, reheat lit */
-    s += '<g transform="translate(512 470) rotate(-8) scale(.98)"><path d="M-150-12L-268-2-150 8Z" fill="' + C.red + '"/><path d="M-150-8L-226-2-150 5Z" fill="' + C.yellow + '"/>' + jetSide(C.cream) + '<path d="M96-8Q82-22 58-22L34-19 48-8Z" fill="' + C.navy + '"/></g>';
+    s += plane('typhoon', { x: 500, y: 478, w: 520, rot: 3, outline: C.ink, ow: 9 });
     s += copy('h2', { bottom: 1236, lines: ['LOUD IS HALF', 'THE FUN.'], head: { fill: C.yellow, max: 215 }, block: { sub: ['Fast jets are loud enough to hurt small ears.'], tips: [['Ear defenders for children. Ear plugs for you.'], ['Put them on before the jet arrives, not after.'], ['Keep a spare pair of plugs in your camera bag.']], fill: C.cream, accent: C.teal } });
     return s;
   }
@@ -158,7 +161,7 @@ POSTERS.push({
     s += '<g fill="' + C.cream + '"><circle cx="610" cy="388" r="74"/><circle cx="716" cy="328" r="104"/><circle cx="832" cy="382" r="82"/><rect x="560" y="380" width="350" height="86" rx="43"/></g>';
     s += '<path d="M566 452h330" stroke="' + C.tealPale + '" stroke-width="12" stroke-linecap="round" opacity=".7"/>';
     /* one aircraft, flying through both */
-    s += '<g transform="translate(446 648) rotate(-6) scale(1.02)">' + propSide(C.cream, ' stroke="' + C.ink + '" stroke-width="7" stroke-linejoin="round"', C.ink) + '</g>';
+    s += plane('hurricane', { x: 470, y: 628, w: 390, rot: -5, outline: C.ink, ow: 8 });
     s += copy('h3', { top: 826, lines: ['PACK FOR <tspan fill="' + C.amber + '">SUN.</tspan>', 'PACK FOR <tspan fill="' + C.blue + '">RAIN.</tspan>'], head: { fill: C.navy, max: 170, gap: 20 }, gap: 32, block: { sub: ['An airfield has no shade and nowhere to shelter.'], tips: [['Sun cream and a hat, even when it looks cloudy.'], ['A waterproof layer. The flying carries on in showers.'], ['More water than you think you will need.']], fill: C.navy, accent: C.red, subSize: 36, subGap: 26, tipGap: 12 } });
     return s;
   }
@@ -174,8 +177,8 @@ POSTERS.push({
     /* far side of the airfield */
     s += '<g fill="' + C.teal + '" opacity=".55"><path d="M40 706V672Q110 640 180 672V706Z"/><rect x="214" y="684" width="60" height="22"/><path d="M700 706V680L740 660 780 680V706Z"/><rect x="820" y="676" width="130" height="30"/><rect x="872" y="640" width="14" height="40"/><rect x="858" y="628" width="42" height="16" rx="4"/></g>';
     /* the pass */
-    s += '<path d="M-20 596Q260 566 560 520" fill="none" stroke="' + C.red + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 26" opacity=".85"/>';
-    s += '<g transform="translate(700 500) rotate(-9) scale(1.12)">' + propSide(C.navy, '', C.navy) + '</g>';
+    s += '<path d="M-20 640Q210 628 424 590" fill="none" stroke="' + C.red + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 26" opacity=".85"/>';
+    s += plane('thunderbolt', { x: 690, y: 556, w: 540, rot: -6, outline: C.ink, ow: 8 });
     /* grass with mown stripes */
     s += '<rect y="706" width="' + W + '" height="600" fill="' + C.tealDk + '"/>';
     for (let i = 0; i < 6; i++) { const x0 = 500 + (i * 2 - 6) * 30, x1 = 500 + (i * 2 - 6) * 190; s += '<path d="M' + x0 + ' 706L' + (x0 + 30) + ' 706 ' + (x1 + 190) + ' 1284 ' + x1 + ' 1284Z" fill="' + C.teal + '" opacity=".13"/>'; }
@@ -205,11 +208,10 @@ POSTERS.push({
     let s = '<rect width="' + W + '" height="' + H + '" fill="#9AD4EC"/>';
     s += '<g fill="' + C.white + '" opacity=".7"><rect x="60" y="250" width="230" height="46" rx="23"/><rect x="120" y="222" width="130" height="50" rx="25"/><rect x="740" y="440" width="220" height="42" rx="21"/><rect x="800" y="414" width="110" height="46" rx="23"/></g>';
     /* nine in a diamond, smoke on */
-    const cols = [C.red, C.white, C.blue, C.white, C.red];
-    s += '<g transform="translate(662 118) rotate(36)">';
-    [-2, -1, 0, 1, 2].forEach((c, i) => { const y0 = (4 - Math.abs(c)) * 62 + 30; s += '<path d="M' + (c * 62 - 10) + ' ' + y0 + 'L' + (c * 62 + 10) + ' ' + y0 + ' ' + (c * 62 + 30) + ' 1400 ' + (c * 62 - 30) + ' 1400Z" fill="' + cols[i] + '"/>'; });
-    [[0, 0], [-1, 1], [1, 1], [-2, 2], [0, 2], [2, 2], [-1, 3], [1, 3], [0, 4]].forEach(p => { s += '<path d="' + JET_TOP + '" transform="translate(' + (p[0] * 62) + ' ' + (p[1] * 62) + ') scale(.78)" fill="' + C.red + '" stroke="' + C.ink + '" stroke-width="5" stroke-linejoin="round"/>'; });
-    s += '</g>';
+    const reds = aircraft('reds'), cols = [C.red, C.white, C.blue, C.white, C.red];
+    let smoke = '';
+    reds.parts.slice().sort((a, b) => a[1] - b[1]).forEach((b, i) => { const x = b[2] - 40, y = b[1] + (b[3] - b[1]) * 0.36; smoke += '<path d="M0-13L2600-46V46L0 13Z" transform="translate(' + r1(x) + ' ' + r1(y) + ') rotate(-17)" fill="' + cols[i % 5] + '"/>'; });
+    s += plane('reds', { x: 322, y: 200, w: 410, rot: 11, outline: C.ink, ow: 6, before: smoke });
     /* grass and the cabins */
     s += '<path d="M0 668Q500 640 1000 668V1300H0Z" fill="' + C.tealDk + '"/>';
     function loo(x, engaged) {
@@ -301,22 +303,9 @@ POSTERS.push({
   draw() {
     let s = '<rect width="' + W + '" height="' + H + '" fill="' + C.blue + '"/>';
     s += '<circle cx="500" cy="372" r="330" fill="' + C.blueLt + '" opacity=".55"/>';
-    s += '<g transform="translate(500 372)">';
-    /* tailplane and fin behind */
-    s += '<rect x="-9" y="-196" width="18" height="150" rx="9" fill="' + C.cream + '" stroke="' + C.ink + '" stroke-width="7"/><path d="M-176-34Q0-56 176-34Q0-18-176-34Z" fill="' + C.cream + '" stroke="' + C.ink + '" stroke-width="7" stroke-linejoin="round"/>';
-    /* wings, with a little dihedral */
-    s += '<path d="M-56 22Q-250 14-446-36Q-462-28-446-14Q-250 62-56 66Z" fill="' + C.cream + '" stroke="' + C.ink + '" stroke-width="8" stroke-linejoin="round"/><path d="M56 22Q250 14 446-36Q462-28 446-14Q250 62 56 66Z" fill="' + C.cream + '" stroke="' + C.ink + '" stroke-width="8" stroke-linejoin="round"/>';
-    s += '<path d="M-150 60V96M150 60V96" stroke="' + C.ink + '" stroke-width="9" stroke-linecap="round"/><ellipse cx="-150" cy="116" rx="13" ry="26" fill="' + C.ink + '"/><ellipse cx="150" cy="116" rx="13" ry="26" fill="' + C.ink + '"/>';
-    /* nose and canopy */
-    s += '<path d="M-36-70Q0-128 36-70Z" fill="' + C.glass + '" stroke="' + C.ink + '" stroke-width="7" stroke-linejoin="round"/>';
-    s += '<circle r="84" fill="' + C.cream + '" stroke="' + C.ink + '" stroke-width="8"/><circle r="58" fill="none" stroke="' + C.ink + '" stroke-width="5" opacity=".25"/>';
-    /* the propeller, turning: a soft disc, three smeared blades and the yellow tips drawn into a ring */
-    s += '<circle r="232" fill="' + C.white + '" opacity=".16"/>';
-    [20, 140, 260].forEach(a => { s += '<path d="M0 0L' + r1(Math.cos((a - 26) * Math.PI / 180) * 226) + ' ' + r1(Math.sin((a - 26) * Math.PI / 180) * 226) + 'A226 226 0 0 1 ' + r1(Math.cos((a + 26) * Math.PI / 180) * 226) + ' ' + r1(Math.sin((a + 26) * Math.PI / 180) * 226) + 'Z" fill="' + C.ink + '" opacity=".2"/><path d="M0 0L' + r1(Math.cos((a - 9) * Math.PI / 180) * 226) + ' ' + r1(Math.sin((a - 9) * Math.PI / 180) * 226) + 'A226 226 0 0 1 ' + r1(Math.cos((a + 9) * Math.PI / 180) * 226) + ' ' + r1(Math.sin((a + 9) * Math.PI / 180) * 226) + 'Z" fill="' + C.ink + '" opacity=".28"/>'; });
-    s += '<circle r="226" fill="none" stroke="' + C.yellow + '" stroke-width="15" opacity=".95"/>';
-    s += '<circle r="168" fill="none" stroke="' + C.white + '" stroke-width="3" opacity=".4" stroke-dasharray="120 60"/><circle r="110" fill="none" stroke="' + C.white + '" stroke-width="3" opacity=".4" stroke-dasharray="70 44"/>';
-    s += '<circle r="30" fill="' + C.red + '" stroke="' + C.ink + '" stroke-width="7"/><circle cx="-8" cy="-9" r="7" fill="' + C.white + '" opacity=".7"/>';
-    s += '</g>';
+    /* the propeller, turning: a soft disc over the nose with the yellow tips drawn into a ring */
+    const disc = '<g transform="translate(47 396) rotate(6)"><ellipse rx="34" ry="170" fill="' + C.white + '" opacity=".5"/><ellipse rx="34" ry="170" fill="none" stroke="' + C.yellow + '" stroke-width="13"/><ellipse rx="20" ry="112" fill="none" stroke="' + C.white + '" stroke-width="5" opacity=".7" stroke-dasharray="90 50"/></g>';
+    s += plane('spitfire', { x: 500, y: 384, w: 670, rot: -7, outline: C.ink, ow: 9, after: disc });
     /* shutter speed tag */
     s += '<g transform="translate(812 150) rotate(8)"><rect x="-120" y="-56" width="240" height="112" rx="18" fill="' + C.yellow + '" stroke="' + C.ink + '" stroke-width="8"/><text x="0" y="-12" text-anchor="middle" font-family="' + BF + '" font-weight="700" font-size="26" fill="' + C.ink + '">Shutter speed</text><text x="0" y="38" text-anchor="middle" font-family="' + HF + '" font-weight="800" font-size="56" fill="' + C.ink + '">1/200</text></g>';
     s += copy('h8', { bottom: 1238, lines: ['SLOW DOWN FOR', 'PROPELLERS.'], head: { fill: C.cream, max: 190, gap: 20 }, gap: 32, block: { sub: ['A fast shutter freezes the blades, so the', 'aircraft looks parked in the sky.'], tips: [['Propellers and rotors: 1/160 to 1/250 second.'], ['Fast jets: 1/1000 second or faster.'], ['Change your settings before each display, not during it.']], fill: C.cream, accent: C.yellow, subFill: C.yellow, subSize: 36, subGap: 26, tipGap: 12 } });
@@ -332,8 +321,8 @@ POSTERS.push({
     let s = '<rect width="' + W + '" height="' + H + '" fill="' + C.teal + '"/>';
     s += '<circle cx="250" cy="330" r="250" fill="' + C.tealPale + '" opacity=".45"/>';
     /* the aircraft everyone is watching */
-    s += '<path d="M468 322Q600 250 742 176" fill="none" stroke="' + C.cream + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 22"/>';
-    s += '<g transform="translate(826 138) rotate(-27) scale(.78)">' + propSide(C.cream, ' stroke="' + C.ink + '" stroke-width="8" stroke-linejoin="round"', C.ink) + '</g>';
+    s += '<path d="M468 322Q570 268 648 224" fill="none" stroke="' + C.cream + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 22"/>';
+    s += plane('swordfish', { x: 806, y: 150, w: 330, rot: -9, outline: C.ink, ow: 7 });
     /* ground */
     s += '<path d="M0 470Q500 440 1000 470V1300H0Z" fill="' + C.tealDk + '"/>';
     /* grown up and child, hand in hand, child pointing */
@@ -349,7 +338,7 @@ POSTERS.push({
     s += '<rect x="-452" y="-84" width="112" height="168" rx="30" fill="' + C.amber + '" stroke="' + C.ink + '" stroke-width="9"/><circle cx="-396" cy="0" r="24" fill="' + C.cream + '" stroke="' + C.ink + '" stroke-width="8"/>';
     for (let i = 0; i < 5; i++) s += '<circle cx="' + (286 + i * 30) + '" cy="-50" r="7" fill="' + C.ink + '" opacity=".75"/>';
     s += '<text x="-312" y="-36" font-family="' + BF + '" font-weight="700" font-size="27" fill="' + C.ink + '">If I am lost, please call</text>';
-    s += '<text x="-316" y="54" font-family="' + HAND + '" font-weight="700" font-size="100" fill="' + C.blue + '">Mum 07700 900123</text>';
+    s += '<text x="-316" y="54" font-family="' + HAND + '" font-weight="700" font-size="100" fill="' + C.blue + '">Mum 07123456789</text>';
     s += '</g>';
     s += copy('h9', { bottom: 1238, lines: ['YOUR NUMBER', 'ON THEIR WRIST.'], head: { fill: C.cream, max: 190, gap: 20 }, gap: 34, block: { sub: ['Children wander when everyone is looking up.'], tips: [['Write your mobile number on a wristband.'], ['Agree a meeting point as soon as you arrive.'], ['Take a photo of them that morning, outfit and all.']], fill: C.cream, accent: C.yellow, subFill: C.yellow, subGap: 28, tipGap: 12 } });
     return s;
@@ -364,7 +353,7 @@ POSTERS.push({
     let s = bands([[0, '#2A2350'], [470, '#4A3D7A'], [560, C.purple], [630, C.red], [690, C.amber], [735, C.yellow]]);
     s += stars(3, 26, 300, C.cream);
     s += '<circle cx="290" cy="760" r="118" fill="' + C.cream + '"/>';
-    s += '<g transform="translate(640 606) rotate(-13) scale(.92)">' + jetSide('#1B1638') + '</g>';
+    s += plane('c17', { x: 646, y: 604, w: 470, rot: 5, ramp: ['#141029', '#2A2350', '#4A3D7A', '#8C7DB8'] });
     /* land and the road out */
     s += '<path d="M0 772Q240 742 470 770T1000 756V1300H0Z" fill="' + C.deep + '"/>';
     const P = [[1120, 1030], [380, 1070], [900, 850], [322, 776]];
@@ -390,8 +379,8 @@ POSTERS.push({
 function rawSvg(p, i) {
   const n = i + 1;
   return '<svg xmlns="http://www.w3.org/2000/svg" class="poster" id="poster-' + p.slug + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
-    esc('Airshow tip ' + n + ' of 10. ' + p.title + '. ' + p.text).replace(/"/g, '&quot;') + '">' +
-    '<clipPath id="cp-' + n + '"><rect width="' + W + '" height="' + H + '"/></clipPath><g clip-path="url(#cp-' + n + ')">' + p.draw() + footer(n, p.pose) + '</g></svg>';
+    esc('Airshow tip poster. ' + p.title + '. ' + p.text).replace(/"/g, '&quot;') + '">' +
+    '<clipPath id="cp-' + n + '"><rect width="' + W + '" height="' + H + '"/></clipPath><g clip-path="url(#cp-' + n + ')">' + p.draw() + footer(p.pose) + '</g></svg>';
 }
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
   '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&family=Caveat:wght@700&display=swap">';
