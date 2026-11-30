@@ -621,12 +621,72 @@ POSTERS.push({
   }
 });
 
+/* ---------- show posters: one per airshow, with that show's own advice ----------
+   A framed scene of the place, the show's name, where and when, and three things worth knowing there.
+   Facts come from the show's page on this site, or for shows without one, from the organiser and the
+   train company (sources noted beside each). These are not in the gallery page yet. */
+const SHOWS = [];
+function showCopy(id, lines, sub, tips, max) {
+  const one = lines.length === 1;   /* a one line name leaves room for bigger tips */
+  return copy(id, { top: 846, lines: lines, head: { fill: C.navy, max: max || 170, gap: 18 }, gap: 26, block: { sub: [sub], tips: tips.map(t => [t]), fill: C.navy, accent: C.teal, subFill: C.redDk, subSize: one ? 35 : 33, subGap: one ? 30 : 24, tipSize: one ? 32 : 30, tipGap: one ? 17 : 11 } });
+}
+function framed(n, scene) {
+  return `<rect width="${W}" height="${H}" fill="${C.cream}"/><clipPath id="sc-${n}"><rect x="38" y="38" width="924" height="770" rx="20"/></clipPath><g clip-path="url(#sc-${n})">${scene}</g><rect x="38" y="38" width="924" height="770" rx="20" fill="none" stroke="${C.navy}" stroke-width="8"/>`;
+}
+
+/* Shuttleworth (facts: shuttleworth.html on this site) */
+SHOWS.push({
+  slug: 'shuttleworth', title: 'Shuttleworth', pose: 'hello', kind: 'show',
+  text: 'Old Warden, Bedfordshire. Seven air shows in 2027. Walk the hangars first. Most of what you see flies later. Stay late. The Edwardian aircraft fly on calm evenings. No car? A shuttle bus runs from Biggleswade station. Parking is free, and under 18s go free at most shows.',
+  draw() {
+    let s = bands([[0, C.glass], [250, '#DDEFE6'], [380, C.cream], [480, '#FFE9B0'], [560, C.yellow]]);
+    s += `<circle cx="770" cy="592" r="96" fill="${C.cream}"/>`;
+    /* trees, then the old hangars */
+    const R = rng(8); let trees = '';
+    for (let i = 0; i < 22; i++) trees += `<circle cx="${r1(i * 50 + R() * 30)}" cy="${r1(640 + R() * 16)}" r="${r1(34 + R() * 26)}"/>`;
+    s += `<g fill="${C.tealDk}">${trees}<rect y="650" width="${W}" height="60"/></g>`;
+    const shed = (x, w, h) => `<path d="M${x} 690V${690 - h}Q${x + w / 2} ${690 - h - 46} ${x + w} ${690 - h}V690Z" fill="${C.deep}"/><rect x="${x + w * 0.2}" y="${690 - h + 14}" width="${w * 0.6}" height="${h - 14}" fill="${C.navy2}"/><rect x="${x + w * 0.2}" y="${690 - h + 14}" width="${w * 0.22}" height="${h - 14}" fill="${C.cream}" opacity=".85"/>`;
+    s += shed(70, 170, 84) + shed(250, 150, 72) + shed(410, 130, 62);
+    s += `<rect x="604" y="560" width="8" height="130" fill="${C.deep}"/><path d="M612 566L680 578V596L612 590Z" fill="${C.red}" stroke="${C.deep}" stroke-width="5" stroke-linejoin="round"/>`;
+    /* the grass aerodrome and its curving crowd line */
+    s += `<rect y="686" width="${W}" height="140" fill="${C.tealDk}"/><path d="M0 720Q500 690 1000 730V830H0Z" fill="${C.teal}" opacity=".28"/>`;
+    s += `<path d="M-10 782Q500 728 1010 790" fill="none" stroke="${C.cream}" stroke-width="6"/>` + [40, 190, 340, 500, 660, 820, 960].map(x => { const t = x / 1000, y = 782 * (1 - t) * (1 - t) + 2 * 728 * t * (1 - t) + 790 * t * t; return `<rect x="${x - 5}" y="${r1(y - 24)}" width="10" height="40" rx="3" fill="${C.cream}"/>`; }).join('');
+    s += plane('hurricane', { x: 470, y: 300, w: 590, rot: -6, outline: C.ink, ow: 9 });
+    return framed('sw', s) + showCopy('s1', ['SHUTTLEWORTH'], 'Old Warden, Bedfordshire. Seven air shows in 2027.', ['Walk the hangars first. Most of what you see flies later.', 'Stay late. The Edwardian aircraft fly on calm evenings.', 'No car? A shuttle bus runs from Biggleswade station.', 'Parking is free, and under 18s go free at most shows.']);
+  }
+});
+
+/* English Riviera Airshow, not a feature page (facts: Torbay Council and English Riviera for the 2027 dates,
+   GWR for the walk from Paignton station and the busy hours, English Riviera for the quieter viewing spots) */
+SHOWS.push({
+  slug: 'english-riviera', title: 'English Riviera Airshow', pose: 'sun', kind: 'show',
+  text: 'Paignton Green, Devon. 4 to 6 June 2027. Free to watch. Paignton station is about six minutes away on foot. Trains home are busiest from five until eight. For a quieter view, try Roundham Head or the pier end.',
+  draw() {
+    let s = bands([[0, '#9AD4EC'], [300, C.glass], [452, C.teal], [520, '#2C9CA8'], [590, C.blue]]);
+    s += `<g fill="${C.white}" opacity=".7"><rect x="610" y="120" width="260" height="46" rx="23"/><rect x="670" y="92" width="140" height="52" rx="26"/><rect x="60" y="330" width="220" height="40" rx="20"/></g>`;
+    /* the far headland and a couple of sails */
+    s += `<path d="M560 452Q700 396 860 420T1000 404V452Z" fill="${C.tealDk}"/>`;
+    s += `<path d="M430 500L430 462 452 500Z" fill="${C.cream}"/><path d="M700 540L700 494 726 540Z" fill="${C.cream}"/><path d="M424 502H456M692 542H732" stroke="${C.deep}" stroke-width="5" stroke-linecap="round"/>`;
+    /* the pier */
+    s += `<rect x="-10" y="536" width="470" height="14" fill="${C.cream}"/>` + Array.from({ length: 9 }, (_, i) => `<path d="M${20 + i * 52} 550V640M${20 + i * 52} 550L${46 + i * 52} 640" stroke="${C.deep}" stroke-width="6"/>`).join('');
+    s += `<rect x="40" y="486" width="150" height="50" fill="${C.cream}" stroke="${C.deep}" stroke-width="6"/><path d="M30 488L115 452 200 488Z" fill="${C.red}" stroke="${C.deep}" stroke-width="6" stroke-linejoin="round"/><rect x="260" y="500" width="90" height="36" fill="${C.cream}" stroke="${C.deep}" stroke-width="6"/><path d="M252 502L305 476 358 502Z" fill="${C.red}" stroke="${C.deep}" stroke-width="6" stroke-linejoin="round"/><rect x="112" y="430" width="6" height="26" fill="${C.deep}"/><path d="M118 430h30l-8 8 8 8h-30Z" fill="${C.yellow}"/>`;
+    /* red sand, beach huts and the Green */
+    s += `<path d="M0 640Q500 618 1000 648V830H0Z" fill="#D9785A"/><path d="M0 668Q500 646 1000 676" fill="none" stroke="${C.cream}" stroke-width="6" opacity=".7"/>`;
+    [C.yellow, C.teal, C.red, C.cream, C.blueLt, C.yellow, C.teal].forEach((c, i) => { const x = 60 + i * 74, y = 716 - i * 1.5; s += `<rect x="${x}" y="${y}" width="56" height="52" fill="${c}" stroke="${C.deep}" stroke-width="5"/><path d="M${x - 6} ${y + 2}L${x + 28} ${y - 24} ${x + 62} ${y + 2}Z" fill="${C.cream}" stroke="${C.deep}" stroke-width="5" stroke-linejoin="round"/><rect x="${x + 20}" y="${y + 18}" width="16" height="34" fill="${C.deep}" opacity=".55"/>`; });
+    s += `<path d="M0 766Q500 744 1000 770V830H0Z" fill="${C.tealDk}"/>`;
+    /* a palm, because it is the Riviera */
+    s += `<g transform="translate(846 790)"><path d="M-10 0Q-2-120 8-250" fill="none" stroke="${C.deep}" stroke-width="22" stroke-linecap="round"/>` + [-150, -115, -78, -40, -8, 24].map(a => `<path d="M8-250Q${r1(8 + Math.cos(a * Math.PI / 180) * 90)} ${r1(-250 + Math.sin(a * Math.PI / 180) * 90 - 40)} ${r1(8 + Math.cos(a * Math.PI / 180) * 170)} ${r1(-250 + Math.sin(a * Math.PI / 180) * 150 + 30)}" fill="none" stroke="${C.tealDk}" stroke-width="20" stroke-linecap="round"/>`).join('') + `<circle cx="8" cy="-250" r="16" fill="${C.deep}"/></g>`;
+    s += plane('spitfire', { x: 430, y: 236, w: 430, rot: 12, outline: C.ink, ow: 8 });
+    return framed('er', s) + showCopy('s2', ['ENGLISH RIVIERA', 'AIRSHOW'], 'Paignton Green, Devon. 4 to 6 June 2027. Free to watch.', ['Paignton station is about six minutes away on foot.', 'Trains home are busiest from five until eight.', 'For a quieter view, try Roundham Head or the pier end.'], 132);
+  }
+});
+
 /* ---------- build ---------- */
 function rawSvg(p, i) {
   const n = i + 1;
   return '<svg xmlns="http://www.w3.org/2000/svg" class="poster" id="poster-' + p.slug + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
-    esc('Airshow tip poster. ' + p.title + '. ' + p.text).replace(/"/g, '&quot;') + '">' +
-    '<clipPath id="cp-' + n + '"><rect width="' + W + '" height="' + H + '"/></clipPath><g clip-path="url(#cp-' + n + ')">' + p.draw() + footer(p.pose) + '</g></svg>';
+    esc((p.kind === 'show' ? 'Airshow guide poster. ' : 'Airshow tip poster. ') + p.title + '. ' + p.text).replace(/"/g, '&quot;') + '">' +
+    '<clipPath id="cp-' + (p.kind || 't') + n + '"><rect width="' + W + '" height="' + H + '"/></clipPath><g clip-path="url(#cp-' + (p.kind || 't') + n + ')">' + p.draw() + footer(p.pose) + '</g></svg>';
 }
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
   '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&family=Caveat:wght@700&display=swap">';
@@ -741,7 +801,7 @@ ${mobileFit}
   const { chromium } = require('playwright');
   const noPng = process.argv.includes('--no-png');
   const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
-  const raw = POSTERS.map(rawSvg);
+  const raw = POSTERS.map(rawSvg).concat(SHOWS.map(rawSvg));
   const stage = '<!DOCTYPE html><html><head><meta charset="utf-8">' + FONTS + '<style>body{margin:0;background:#fff}svg.poster{display:block;width:1240px;height:1754px}</style></head><body>' + raw.join('') + '</body></html>';
   const browser = await chromium.launch();
   const pg = await browser.newPage({ viewport: { width: 1240, height: 1754 }, deviceScaleFactor: 2 });
@@ -753,7 +813,7 @@ ${mobileFit}
   }
   await pg.evaluate(() => document.fonts.ready);
   const svgs = await pg.evaluate(fitInPage);
-  fs.writeFileSync(path.join(ROOT, 'airshow-posters.html'), page(svgs));
+  fs.writeFileSync(path.join(ROOT, 'airshow-posters.html'), page(svgs.slice(0, POSTERS.length)));
   console.log('wrote airshow-posters.html');
   if (!noPng) {
     const out = path.join(ROOT, 'posters');
@@ -762,6 +822,13 @@ ${mobileFit}
       if (only && POSTERS[i].slug !== only) continue;
       const file = path.join(out, String(i + 1).padStart(2, '0') + '-' + POSTERS[i].slug + '.png');
       await pg.locator('#poster-' + POSTERS[i].slug).screenshot({ path: file });
+      console.log('wrote', path.relative(ROOT, file), Math.round(fs.statSync(file).size / 1024) + ' KB');
+    }
+    fs.mkdirSync(path.join(out, 'shows'), { recursive: true });
+    for (const p of SHOWS) {
+      if (only && p.slug !== only) continue;
+      const file = path.join(out, 'shows', p.slug + '.png');
+      await pg.locator('#poster-' + p.slug).screenshot({ path: file });
       console.log('wrote', path.relative(ROOT, file), Math.round(fs.statSync(file).size / 1024) + ' KB');
     }
   }
