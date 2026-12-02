@@ -25,7 +25,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           "<p>I would shoot a show or two with your current camera before you buy anything. You will quickly find out what held you back, and that is the thing worth upgrading. For most people it is the lens, not the camera body.</p>",
         kit: {
           phone: "Play to its strengths: the static park, crowds, smoke trails and wide formation shots. Keep to the main camera or the phone's built-in telephoto lens rather than heavy digital zoom.",
-          entry: "A kit lens is ideal on the static and for anything taxiing close by. For the flying, a 70 to 300mm type zoom is the most useful first upgrade.",
+          entry: "A kit lens is ideal on the static and for anything taxiing close by. For the flying, a 70 to 300mm type zoom is the most useful first upgrade. It is also a good set-up if you are on a budget, or simply want better memories of the day than a phone can give.",
           keen: "Your long lens covers the display, so the risk is going too tight. Carry a wider lens or a phone as well, because the best scenes on the ground rarely need 600mm."
         },
         tryIt: "Take your camera to a road, park or airport viewing area and photograph something moving at three focal lengths: widest, middle and longest. At home, decide which gave a usable picture, and write down the longest focal length you would trust at a show.",
