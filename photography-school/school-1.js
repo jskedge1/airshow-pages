@@ -55,6 +55,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           "<li><strong>Everything within reach:</strong> keep all your accessories in one easy-to-reach place, so a change takes seconds rather than minutes.</li></ul>" +
           "<h4>Arrivals and departures days</h4>" +
           "<p>Some larger shows have days before or after the main event when display and static aircraft fly in or out. These can be quieter, and they give you take-offs and landings you will not see during the display. Access, tickets and timings vary a lot, so check with each show rather than assuming.</p>" +
+          "<p>An arrivals day is also a great chance to try out your gear the day before the airshow and make sure your settings are dialled in. When you find settings that work for you, write them down so you remember them for the next day.</p>" +
           "<h4>A few rules worth knowing</h4>" +
           "<ul><li>Drones are never allowed. Airshows sit inside restricted airspace.</li>" +
           "<li>Many shows ban or restrict stepladders and tall stools on the crowd line. Check the show's rules before you pack one.</li>" +
