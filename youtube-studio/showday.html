@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#071420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="YT Studio">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Show Day | YouTube Studio</title>
+<!-- Show Day: pick a show and the episodes you are filming there, then get one run sheet (sent to the iPhone calendar so
+     the Apple Watch buzzes), one shot list across every camera, a kit check and a clapper with a take log.
+     Open for a show with showday.html#show=<key from data/season.js>. Everything is saved on this device per show. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studio.css">
+<style>
+.pick{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;align-items:end}
+@media(max-width:760px){.pick{grid-template-columns:1fr}}
+.eplist label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.eplist input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+.eplist small{display:block;color:var(--dim)}
+.rs-row{display:grid;grid-template-columns:96px 1fr 110px 70px 40px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.rs-row input[type=time]{padding:6px 8px}
+.rs-row .cams{display:flex;gap:3px;flex-wrap:wrap}.rs-row .cams .cam{width:24px;height:24px;font-size:14px;border-radius:6px;cursor:pointer;opacity:.25}
+.rs-row .cams .cam.on{opacity:1}
+.rs-row select{min-height:38px;padding:4px 6px}
+.rs-row button{background:none;border:0;color:var(--dim);font-size:22px;cursor:pointer}
+.rs-row.now{background:#32b4af1c;border-radius:8px}
+@media(max-width:760px){.rs-row{grid-template-columns:86px 1fr 40px}.rs-row .cams,.rs-row select{display:none}}
+.rs-head{display:grid;grid-template-columns:96px 1fr 110px 70px 40px;gap:8px;font:700 12px/1 Barlow;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:6px 0}
+@media(max-width:760px){.rs-head{display:none}}
+.camgroup{margin-bottom:16px}
+.camgroup h4{display:flex;align-items:center;gap:10px;margin:0 0 4px;font:700 17px/1.2 Barlow}
+.camgroup h4 small{color:var(--dim);font-weight:500}
+.must{font:700 11px/1 Barlow;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--amber);padding:3px 6px;border-radius:5px;margin-left:6px;vertical-align:2px}
+.shot .from{display:block;font-size:12.5px;color:var(--teal2)}
+.shot .how{display:block;font-size:13.5px;color:var(--dim)}
+.prog{height:8px;background:var(--ink);border-radius:8px;overflow:hidden;margin:8px 0 16px}.prog i{display:block;height:100%;background:var(--teal);transition:width .3s}
+/* Clapper */
+.clap{position:fixed;inset:0;z-index:95;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;user-select:none;-webkit-user-select:none}
+.clap.flash{background:#fff;color:#000}
+.clap .big{font:800 min(22vw,180px)/1 var(--hfont)}
+.clap .lab{font:700 18px/1 Barlow;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.clap .btns .btn{min-height:56px;font-size:18px}
+.log td,.log th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.log th{color:var(--dim);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head">
+    <div class="kicker">Show Day</div>
+    <h1>Plan the day, then film it</h1>
+    <p class="lead">Pick the show and the episodes you're filming there. You get one run sheet, one shot list across every camera, a kit check and a clapper. Send the run sheet to your iPhone calendar and your Apple Watch buzzes before each moment, with no signal needed.</p>
+  </div>
+
+  <section class="panel">
+    <div class="pick">
+      <div><label class="f" for="show">Show</label><select id="show"></select></div>
+      <div><label class="f" for="date">Date</label><input type="date" id="date"></div>
+      <div><label class="f" for="alarm">Watch alert</label><select id="alarm"><option value="0">At the time</option><option value="5">5 min before</option><option value="10" selected>10 min before</option><option value="15">15 min before</option></select></div>
+    </div>
+    <p class="small dim" id="showNote" style="margin-top:10px"></p>
+  </section>
+
+  <div class="tabs" style="margin-top:22px" role="tablist">
+    <button data-tab="episodes" class="on">1. Episodes</button>
+    <button data-tab="run">2. Run sheet</button>
+    <button data-tab="shots">3. Shot list</button>
+    <button data-tab="kit">4. Kit check</button>
+    <button data-tab="clap">5. Clapper and log</button>
+  </div>
+
+  <div data-pane="episodes">
+    <div class="grid g2">
+      <div class="panel"><div class="kicker">Filming today</div><h2>Episodes</h2><p class="muted">Ticked ones go into the shot list. The season plan's picks for this show are ticked for you.</p><div class="eplist" id="eps"></div></div>
+      <div class="panel"><div class="kicker">Add more</div><h2>Any other idea</h2><p class="muted">Shorts are easy wins at any show. Add a couple.</p><select id="addEp"></select><div class="btns" style="margin-top:10px"><button class="btn go" id="addEpBtn">Add to today</button></div>
+        <div class="note t" style="margin-top:18px">Tip: film two or three Shorts in the quiet hour after the gates open, before the crowds. They are the quickest videos to finish.</div></div>
+    </div>
+  </div>
+
+  <div data-pane="run" hidden>
+    <div class="panel">
+      <div class="st"><div><div class="kicker">Run sheet</div><h2>The day, hour by hour</h2><p>Times are a starting point: change them to the show's real timings once they're out. The letters show which cameras you need for each slot (tap to change).</p></div>
+        <div class="btns"><button class="btn go" id="toCal">Send alerts to iPhone and Watch</button><button class="btn" id="addRow">Add a row</button><button class="btn" id="resetRun">Start again</button></div></div>
+      <div class="rs-head"><span>Time</span><span>What</span><span>Cameras</span><span>Alert</span><span></span></div>
+      <div id="run"></div>
+      <p class="small dim" style="margin-top:12px">Sending makes a calendar file. On the iPhone, tap Add All. Alerts then show on your Apple Watch automatically. To use the Watch as a remote for the iPhone camera, open Camera Remote on the Watch.</p>
+    </div>
+  </div>
+
+  <div data-pane="shots" hidden>
+    <div class="panel"><div class="kicker">Every camera, every episode</div><h2>Today's shot list</h2><div class="small muted" id="shotSum"></div><div class="prog"><i id="shotBar"></i></div><div id="shots"></div></div>
+  </div>
+
+  <div data-pane="kit" hidden>
+    <div class="grid g2" id="kit"></div>
+    <div class="btns" style="margin-top:14px"><button class="btn" id="kitReset">Untick everything for the next show</button></div>
+  </div>
+
+  <div data-pane="clap" hidden>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="kicker">Sync your cameras</div><h2>Clapper</h2>
+        <p class="muted">Start every camera recording, point them at this screen, then tap Clap. The screen flashes white and beeps, so the editor can line up every angle by the flash or the sound spike.</p>
+        <div class="grid g3" style="gap:8px"><div><label class="f" for="scene">Scene</label><input type="text" id="scene" value="1"></div><div><label class="f" for="take">Take</label><input type="text" id="take" value="1"></div><div><label class="f" for="slate">Label</label><input type="text" id="slate" placeholder="e.g. Hook"></div></div>
+        <div class="btns" style="margin-top:14px"><button class="btn go" id="openClap">Open the clapper</button></div>
+        <p class="small dim" style="margin-top:12px">Turn the iPad's volume up and the silent switch off for the beep.</p>
+      </div>
+      <div class="panel">
+        <div class="kicker">Take log</div><h2>Good moments</h2>
+        <p class="muted">Every clap is logged with the time. Tap Mark moment when something great happens (a close pass, a good line) so you can find it in the edit.</p>
+        <div class="btns"><button class="btn go" id="mark">Mark moment</button><button class="btn" id="csv">Download log</button><button class="btn" id="clearLog">Clear</button></div>
+        <table class="log" style="width:100%;margin-top:12px" id="log"></table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="data/ideas-explainers.js"></script>
+<script src="data/ideas-more.js"></script>
+<script src="data/ideas-shows.js"></script>
+<script src="data/season.js"></script>
+<script src="studio.js"></script>
+<script>
+(function(){
+  YS.header('showday');
+  var $=YS.$,$$=YS.$$,esc=YS.esc,S=window.STUDIO_SEASON||{shows:[]};
+  var shows=S.shows.slice().sort(function(a,b){return (a.start||'9').localeCompare(b.start||'9')}).concat([{key:'other',name:'Another show or event',start:null,film:[]}]);
+  $('#show').innerHTML=shows.map(function(s){return '<option value="'+esc(s.key)+'">'+(s.start?YS.fmtDate(s.start,{day:'numeric',month:'short'})+'  ':'')+esc(s.name)+'</option>'}).join('');
+  var key=(location.hash.match(/show=([^&]+)/)||[])[1];key=key?decodeURIComponent(key):YS.store.get('sd-last',null);
+  if(!key){var t=YS.today();key=(shows.filter(function(s){return s.start&&s.start>=t})[0]||shows[0]).key}
+  $('#show').value=key;
+  function show(){return shows.filter(function(s){return s.key===$('#show').value})[0]||shows[0]}
+  function st(k,d){return YS.store.get('sd:'+show().key+':'+k,d)}
+  function sst(k,v){YS.store.set('sd:'+show().key+':'+k,v)}
+
+  /* ---------- Episodes ---------- */
+  function chosen(){var s=show();var def=(s.film||[]).slice();YS.ideas().forEach(function(x){if(s.site&&x.show===s.site&&def.indexOf(x.id)<0&&x.series==='show-guides')def.push(x.id)});return st('eps',def).filter(function(id){return YS.idea(id)})}
+  function renderEps(){var c=chosen(),s=show();
+    var pool={};c.forEach(function(id){pool[id]=1});(s.film||[]).forEach(function(id){pool[id]=1});
+    $('#eps').innerHTML=Object.keys(pool).length?Object.keys(pool).map(function(id){var x=YS.idea(id);if(!x)return '';return '<label><input type="checkbox" data-id="'+esc(id)+'"'+(c.indexOf(id)>=0?' checked':'')+'><span>'+esc(x.title)+'<small>'+(x.format==='short'?'Short':(x.minutes||'?')+' min')+' · '+(x.shots||[]).length+' shots · <a href="ideas.html#'+encodeURIComponent(id)+'">open script</a></small></span></label>'}).join('')
+      :'<div class="empty">Nothing picked for this show yet. Add ideas on the right.</div>';
+    $$('#eps input').forEach(function(i){i.onchange=function(){var c=chosen().filter(function(v){return v!==i.dataset.id});if(i.checked)c.push(i.dataset.id);sst('eps',c);renderShots()}});
+    $('#addEp').innerHTML=YS.ideas().filter(function(x){return c.indexOf(x.id)<0}).map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.title)+'</option>'}).join('');
+  }
+  $('#addEpBtn').onclick=function(){var c=chosen();c.push($('#addEp').value);sst('eps',c);renderEps();renderShots();YS.toast('Added to today')};
+
+  /* ---------- Run sheet ---------- */
+  var DEFAULT=[
+    ['06:30','Leave home. Batteries, cards, tickets, food','',0],
+    ['07:45','Arrive. Walk to the crowd line near display centre','',1],
+    ['08:00','Gates open: crowd arriving, start the C timelapse','CP',1],
+    ['08:30','Walk the static while it is quiet. Ask crews before filming them','BP',1],
+    ['10:00','Pieces to camera while it is calm (say every line twice)','A',1],
+    ['11:15','Food, stalls and queues B-roll before lunch','P',0],
+    ['12:15','Back to your spot. Frame C wide and D tight. Clap to sync','CDA',1],
+    ['12:45','Card and battery check. Swap anything under half','',1],
+    ['13:00','Flying starts: B tracks, D tight, C rolling','BCD',1],
+    ['15:00','Card and battery check again','',1],
+    ['15:15','Pieces to camera in the gaps between displays','A',0],
+    ['16:30','Best light starts: static detail and crowd faces from behind','BP',1],
+    ['17:30','Finale. C wide on the crowd as it ends','BCD',1],
+    ['18:00','Crowd leaving, the queue home, closing piece to camera','AP',0],
+    ['19:30','Back home: copy every card twice before bed','',1]
+  ];
+  function rows(){return st('run',null)||DEFAULT.map(function(r){return {t:r[0],w:r[1],c:r[2],a:r[3]}})}
+  function nowHM(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+  function renderRun(){var R=rows(),isToday=$('#date').value===YS.today(),hm=nowHM(),cur=-1;
+    if(isToday)R.forEach(function(r,i){if(r.t<=hm)cur=i});
+    $('#run').innerHTML=R.map(function(r,i){return '<div class="rs-row'+(i===cur?' now':'')+'" data-i="'+i+'"><input type="time" data-k="t" value="'+esc(r.t)+'"><input type="text" data-k="w" value="'+esc(r.w)+'">'+
+      '<div class="cams">'+'ABCDP'.split('').map(function(c){return '<span class="cam '+c+(r.c.indexOf(c)>=0?' on':'')+'" data-c="'+c+'">'+c+'</span>'}).join('')+'</div>'+
+      '<select data-k="a"><option value="1"'+(r.a?' selected':'')+'>Buzz</option><option value="0"'+(!r.a?' selected':'')+'>Quiet</option></select><button data-x="'+i+'" aria-label="Remove row">&times;</button></div>'}).join('');
+  }
+  function saveRun(){var R=$$('#run .rs-row').map(function(el){return {t:$('[data-k=t]',el).value,w:$('[data-k=w]',el).value,c:$$('.cam.on',el).map(function(c){return c.dataset.c}).join(''),a:+$('[data-k=a]',el).value}});R.sort(function(a,b){return a.t.localeCompare(b.t)});sst('run',R)}
+  $('#run').addEventListener('change',function(){saveRun()});
+  $('#run').addEventListener('click',function(e){if(e.target.dataset.c){e.target.classList.toggle('on');saveRun()}if(e.target.dataset.x!=null){var R=rows();R.splice(+e.target.dataset.x,1);sst('run',R);renderRun()}});
+  $('#addRow').onclick=function(){var R=rows();R.push({t:'12:00',w:'New moment',c:'',a:1});sst('run',R);renderRun()};
+  $('#resetRun').onclick=function(){if(confirm('Go back to the standard run sheet for this show?')){YS.store.del('sd:'+show().key+':run');renderRun()}};
+  $('#toCal').onclick=function(){saveRun();var d=$('#date').value;if(!d)return YS.toast('Pick the date first');var al=+$('#alarm').value,s=show();
+    var ev=rows().map(function(r){return {title:r.w+(r.c?' ['+r.c.split('').join(' ')+']':''),date:d,time:r.t,mins:15,alarm:r.a?al:null,desc:s.name}});
+    YS.download('run-sheet-'+s.key+'.ics',YS.ics(ev,'Run sheet: '+s.name),'text/calendar');YS.toast('Open the file on your iPhone and tap Add All')};
+
+  /* ---------- Shot list ---------- */
+  function renderShots(){var groups={},total=0,done=0;
+    chosen().forEach(function(id){var x=YS.idea(id),t=YS.store.get('shots:'+id,[]);(x.shots||[]).forEach(function(s,i){(groups[s.cam]=groups[s.cam]||[]).push({s:s,i:i,id:id,title:x.title,on:t.indexOf(i)>=0});total++;if(t.indexOf(i)>=0)done++})});
+    $('#shotSum').innerHTML=done+' of '+total+' shots done. <span class="must">Must</span> shots first.';$('#shotBar').style.width=(total?done/total*100:0)+'%';
+    $('#shots').innerHTML=total?Object.keys(groups).sort().map(function(c){var cam=YS.CAMS[c]||{name:c,job:''};var g=groups[c].sort(function(a,b){return (b.s.must?1:0)-(a.s.must?1:0)});
+      return '<div class="camgroup"><h4>'+YS.camChip(c)+esc(cam.name)+' <small>'+esc(cam.job)+' · '+g.length+' shots</small></h4>'+g.map(function(o){
+        return '<label class="tick shot'+(o.on?' done':'')+'"><input type="checkbox" data-id="'+esc(o.id)+'" data-i="'+o.i+'"'+(o.on?' checked':'')+'><span class="tx">'+esc(o.s.what)+(o.s.must?'<span class="must">Must</span>':'')+(o.s.how?'<span class="how">'+esc(o.s.how)+'</span>':'')+'<span class="from">'+esc(o.title)+'</span></span></label>'}).join('')+'</div>'}).join('')
+      :'<div class="empty">Tick some episodes in step 1 to build the shot list.</div>';
+    $$('#shots input').forEach(function(c){c.onchange=function(){var k='shots:'+c.dataset.id,t=YS.store.get(k,[]),i=+c.dataset.i;t=t.filter(function(v){return v!==i});if(c.checked)t.push(i);YS.store.set(k,t);renderShots()}});
+  }
+
+  /* ---------- Kit ---------- */
+  var KIT=[
+    ['A','Pocket 4P and vlogger kit',['Pocket charged, plus the battery handle or power bank','Wireless mic transmitters charged','Furry windshields on the mics','Mini tripod','Card formatted, spare card']],
+    ['B','Nikon Z6',['Two charged batteries, plus a spare','Card formatted, spare card','Long lens, lens cloth','ND filters for 1/50 shutter in sun','RS4 Pro charged and balanced at home']],
+    ['C','Nikon D850 on tripod',['Battery charged, plus a spare','Card formatted (big one for timelapse)','Tripod with the plate on','Wide lens','Rain cover']],
+    ['D','Nikon D500',['Two charged batteries','Card formatted','Telephoto lens','Monopod or second tripod']],
+    ['P','iPhone and iSteady 7',['iPhone storage cleared','iSteady 7 charged','Power bank and cable','Shorts list open in the Studio']],
+    ['','Everything else',['iPad charged with the scripts offline','Apple Watch charged','Tickets saved and printed','Card wallet and a pen','Low chair, waterproof, sun cream, water, lunch','Ear defenders for yourself','Run sheet sent to the calendar']]
+  ];
+  function renderKit(){var t=st('kit',{});var all=0,done=0;
+    $('#kit').innerHTML=KIT.map(function(g,gi){return '<div class="panel"><h3 style="display:flex;gap:10px;align-items:center">'+(g[0]?YS.camChip(g[0]):'')+esc(g[1])+'</h3>'+g[2].map(function(item,ii){var k=gi+':'+ii;all++;if(t[k])done++;return '<label class="tick'+(t[k]?' done':'')+'"><input type="checkbox" data-k="'+k+'"'+(t[k]?' checked':'')+'><span class="tx">'+esc(item)+'</span></label>'}).join('')+'</div>'}).join('');
+    $$('#kit input').forEach(function(c){c.onchange=function(){var t=st('kit',{});t[c.dataset.k]=c.checked;sst('kit',t);c.closest('.tick').classList.toggle('done',c.checked)}});
+  }
+  $('#kitReset').onclick=function(){sst('kit',{});renderKit()};
+
+  /* ---------- Clapper and log ---------- */
+  var ac;
+  function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=1000;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.9,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.25);o.start();o.stop(ac.currentTime+.26)}catch(e){}}
+  function logIt(type,label){var L=st('log',[]);var d=new Date();L.unshift({time:d.toTimeString().slice(0,8),type:type,label:label});sst('log',L);renderLog()}
+  function renderLog(){var L=st('log',[]);$('#log').innerHTML=L.length?'<tr><th>Time</th><th>What</th><th>Note</th></tr>'+L.map(function(r){return '<tr><td>'+esc(r.time)+'</td><td>'+esc(r.type)+'</td><td>'+esc(r.label)+'</td></tr>'}).join(''):'<tr><td class="dim">Nothing logged yet.</td></tr>'}
+  $('#openClap').onclick=function(){var el=document.createElement('div');el.className='clap';
+    function paint(){el.innerHTML='<div class="lab">'+esc(show().name)+'</div><div><div class="lab">Scene</div><div class="big">'+esc($('#scene').value)+'</div></div><div><div class="lab">Take</div><div class="big">'+esc($('#take').value)+'</div></div><div class="lab">'+esc($('#slate').value)+'</div><div class="btns"><button class="btn go" data-a="clap">Clap</button><button class="btn" data-a="next">Next take</button><button class="btn" data-a="close">Close</button></div>'}
+    paint();document.body.appendChild(el);
+    el.onclick=function(e){var a=e.target.dataset.a;if(a==='close')el.remove();
+      if(a==='next'){$('#take').value=(parseInt($('#take').value,10)||0)+1;paint()}
+      if(a==='clap'){beep();el.classList.add('flash');setTimeout(function(){el.classList.remove('flash')},160);logIt('Clap','Scene '+$('#scene').value+' take '+$('#take').value+($('#slate').value?' ('+$('#slate').value+')':''))}};
+  };
+  $('#mark').onclick=function(){var n=prompt('What happened? (optional)','');if(n===null)return;logIt('Moment',n||'Good moment');YS.toast('Marked')};
+  $('#csv').onclick=function(){var L=st('log',[]).slice().reverse();YS.download('take-log-'+show().key+'.csv','Date,Time,Type,Note\n'+L.map(function(r){return [$('#date').value,r.time,r.type,'"'+String(r.label).replace(/"/g,'""')+'"'].join(',')}).join('\n')+'\n','text/csv')};
+  $('#clearLog').onclick=function(){if(confirm('Clear the take log for this show?')){sst('log',[]);renderLog()}};
+
+  /* ---------- Wiring ---------- */
+  function loadShow(){var s=show();YS.store.set('sd-last',s.key);$('#date').value=st('date',s.start||YS.today());
+    $('#showNote').textContent=s.key==='other'?'Use this for any show not in the season plan.':(s.start?'':'Date not confirmed yet. ')+(s.venue?s.venue+'. ':'')+(s.note||'');
+    renderEps();renderRun();renderShots();renderKit();renderLog()}
+  $('#show').onchange=function(){history.replaceState(null,'','#show='+encodeURIComponent($('#show').value));loadShow()};
+  $('#date').onchange=function(){sst('date',this.value);renderRun()};
+  function showTab(t){$$('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});$$('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t})}
+  $$('.tabs button').forEach(function(b){b.onclick=function(){showTab(b.dataset.tab)}});
+  if(/shots/.test(location.hash))showTab('shots');
+  loadShow();setInterval(function(){if($('#date').value===YS.today()&&!document.activeElement.closest('#run'))renderRun()},60000);
+})();
+</script>
+</body>
+</html>
