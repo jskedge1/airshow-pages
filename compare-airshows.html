@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare UK Airshows Side by Side | UK Airshow Guide</title>
+<meta name="description" content="Pick two or three UK airshows and compare tickets, parking, camping, the nearest station and how family friendly each one is, side by side.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#13293C;--navy-deep:#0E2131;--navy-soft:#1B3A52;--teal:#32B4AF;--teal-dark:#0E5F5B;
+  --red:#D74949;--amber:#B7791F;--paper:#FFFFFF;--mist:#F2F4F5;--grey:#E7EBEE;--line:#D9DEE2;
+  --ink:#111820;--muted:#4C5B67;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"Barlow","Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+h1,h2,h3{margin:0;text-wrap:balance}
+img{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* Opening */
+.hero{background:var(--navy);color:#fff;padding:44px 0 36px}
+.hero .wrap{display:grid;gap:16px}
+.hero h1{font:800 clamp(44px,8vw,88px)/.88 var(--display);text-transform:uppercase}
+.hero h1 span{color:var(--teal)}
+.hero p{margin:0;max-width:62ch;font-size:17px;color:#DCE4EA}
+.checked{font-size:14px;color:#A9B8C4}
+.checked b{color:#fff;font-weight:600}
+
+/* Picker */
+.pick{background:var(--mist);padding:26px 0 28px}
+.pick-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:14px}
+.pick h2{font:800 30px/1 var(--display);text-transform:uppercase;color:var(--navy)}
+.pick-count{font-size:15px;color:var(--muted)}
+.pick-count b{color:var(--navy)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:0;border-radius:6px;background:var(--grey);color:var(--navy);padding:10px 14px;font-weight:600;font-size:15px;
+  transition:transform .15s,background .15s,box-shadow .15s,color .15s}
+.opt:hover{transform:translateY(-2px);background:#fff;box-shadow:0 0 0 1px var(--navy),0 6px 14px rgba(14,33,49,.12)}
+.opt[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:none}
+.opt[aria-pressed="true"]::before{content:"\2713\00a0"}
+.opt:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;background:var(--grey)}
+.pick-msg{margin:12px 0 0;font-size:15px;color:var(--muted);min-height:1.5em}
+
+/* Quick verdict */
+.verdict{padding:34px 0 10px}
+.sec-title{font:800 34px/1 var(--display);text-transform:uppercase;color:var(--navy);margin-bottom:6px}
+.sec-sub{margin:0 0 18px;color:var(--muted);max-width:64ch}
+.cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:16px}
+.card{position:relative;min-height:300px;border-radius:10px;overflow:hidden;color:#fff;background:var(--navy);display:flex;flex-direction:column;justify-content:flex-end}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.card:hover img{transform:scale(1.06)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,33,49,0) 25%,rgba(14,33,49,.72) 58%,rgba(14,33,49,.96) 100%)}
+.card-body{position:relative;z-index:1;padding:18px 18px 16px;display:grid;gap:8px}
+.card h3{font:800 28px/1 var(--display);text-transform:uppercase}
+.card .best{margin:0;font-size:15px;color:#E6EDF2}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0;list-style:none}
+.badges li{background:var(--teal);color:var(--navy-deep);font-weight:700;font-size:13px;padding:4px 8px 5px;border-radius:4px}
+.badges li.alt{background:#fff;color:var(--navy)}
+.card a{justify-self:start;color:var(--teal);font-weight:700;text-decoration:none}
+.card a:hover{text-decoration:underline}
+
+/* Side by side */
+.table{padding:26px 0 20px}
+.grp{border-top:1px solid var(--line)}
+.grp:last-of-type{border-bottom:1px solid var(--line)}
+.grp>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 4px;cursor:pointer}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary h3{font:800 24px/1 var(--display);text-transform:uppercase;color:var(--navy)}
+.grp>summary .chev{width:28px;height:28px;border-radius:50%;background:var(--grey);display:grid;place-items:center;transition:transform .2s}
+.grp[open]>summary .chev{transform:rotate(180deg)}
+.chev svg{width:14px;height:14px;stroke:var(--navy);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.row{display:grid;grid-template-columns:200px repeat(var(--n,3),minmax(0,1fr));gap:0;border-top:1px solid var(--grey)}
+.row:first-child{border-top:0}
+.row>div{padding:12px 12px}
+.row .lab{font-weight:700;color:var(--navy);font-size:15px}
+.row.head{position:sticky;top:0;z-index:2;background:#fff;box-shadow:0 1px 0 var(--line)}
+.row.head>div{font:800 20px/1.05 var(--display);text-transform:uppercase;color:var(--navy);padding-top:14px;padding-bottom:14px}
+.row.head .lab{font:600 14px/1.3 var(--body);text-transform:none;color:var(--muted)}
+.cell{font-size:15px}
+.cell small{display:block;color:var(--muted);font-size:14px}
+.cell a{color:var(--teal-dark);font-weight:700}
+.win{background:#EAF7F6}
+.win::after{content:"Best of these";display:block;margin-top:4px;font-size:12px;font-weight:700;color:var(--teal-dark);text-transform:uppercase;letter-spacing:.04em}
+.dots{display:inline-flex;gap:4px;vertical-align:middle;margin-right:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--teal-dark)}
+.st{display:inline-block;font-weight:700;font-size:14px;padding:2px 8px 3px;border-radius:4px}
+.st.yes{background:#E3F4EA;color:#1D6B3A}
+.st.no{background:#FBE6E6;color:#9B2C2C}
+.st.check{background:#FDF1DC;color:#8A5A12}
+.more{display:block;margin-top:6px;border:0;background:none;padding:0;color:var(--teal-dark);font-weight:700;font-size:14px}
+.more[aria-expanded="true"]+.long{display:block}
+.long{display:none;margin-top:6px;color:var(--muted);font-size:14px}
+
+/* Keep reading: clean photo tabs */
+.next{padding:30px 0 44px}
+.tiles{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:16px}
+.tile{position:relative;min-height:240px;border-radius:10px;overflow:hidden;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;
+  transition:transform .25s,box-shadow .25s;background:var(--navy)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,41,60,0) 35%,rgba(19,41,60,.9) 100%)}
+.tile:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(14,33,49,.22)}
+.tile:hover img{transform:scale(1.07)}
+.tile span{position:relative;z-index:1;padding:16px;display:grid;gap:4px}
+.tile b{font:800 24px/1 var(--display);text-transform:uppercase}
+.tile em{font-style:normal;font-size:15px;color:#E6EDF2}
+.tile i{font-style:normal;color:var(--teal);font-weight:700}
+.empty{padding:20px;background:var(--mist);border-radius:8px;color:var(--muted)}
+
+@media (max-width:820px){
+  .cards,.tiles{grid-template-columns:1fr}
+  .card{min-height:230px}
+  .row{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+  .row .lab{grid-column:1/-1;padding-bottom:0}
+  .row.head .lab{display:none}
+  .row.head>div{font-size:17px}
+  .row>div{padding:10px 8px}
+  .cell{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .card img,.tile img,.tile,.opt,.chev{transition:none}
+  .card:hover img,.tile:hover img{transform:none}
+  .tile:hover,.opt:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Compare <span>Airshows</span></h1>
+    <p>Pick two or three shows and I’ll put them side by side: what a ticket costs, how parking works, whether you can camp, the nearest station and how each one suits a family day. It’s a quick way to choose before you read the full guides.</p>
+    <p class="checked"><b>Last checked</b> 2 December 2026. Where a price says 2026, it’s from last year’s show until the 2027 details are out.</p>
+  </div>
+</header>
+
+<section class="pick" aria-labelledby="pick-h">
+  <div class="wrap">
+    <div class="pick-head">
+      <h2 id="pick-h">Pick your shows</h2>
+      <div class="pick-count" id="count" aria-live="polite"></div>
+    </div>
+    <div class="opts" id="opts" role="group" aria-label="Shows to compare"></div>
+    <p class="pick-msg" id="msg" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="verdict" aria-labelledby="v-h">
+  <div class="wrap">
+    <h2 class="sec-title" id="v-h">The quick answer</h2>
+    <p class="sec-sub">What each show does best, with a tag where it beats the others you picked.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="table" aria-labelledby="t-h">
+  <div class="wrap">
+    <h2 class="sec-title" id="t-h">Side by side</h2>
+    <p class="sec-sub">Tap a heading to fold it away. Where one show comes out best of the ones you picked, its box is shaded.</p>
+    <div id="table"></div>
+  </div>
+</section>
+
+<section class="next" aria-labelledby="n-h">
+  <div class="wrap">
+    <h2 class="sec-title" id="n-h">Keep reading</h2>
+    <p class="sec-sub">Each show has a full guide with the line-up, where to watch and how the day runs.</p>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var DATA = {"gtkTitles": ["Pushchairs and buggies", "Dogs", "Your own food and drink", "Gazebos, windbreaks and chairs", "Water refill points", "Changing Places toilet", "Carers' tickets", "Hearing support", "Quiet area", "Re-entry", "First aid and lost children", "If it rains"], "shows": [{"id": "riat", "name": "Royal International Air Tattoo", "short": "RIAT", "page": "riat", "extras": "riat", "img": "https://jskedge1.github.io/airshow-pages/find-img/rafale.jpg", "best": "Fast jets and the biggest static park in the world", "when": "Fri 16 to Sun 18 July 2027", "where": "MOD Boscombe Down, Wiltshire", "entry": "2027 tickets still to come", "children": "Still to come", "parking": "Park and Ride planned, details still to come", "camping": "Official campsite beside the airfield", "station": "Salisbury, Andover or Swindon", "stationNote": "Free rail shuttles planned, no times yet", "train": "", "free": false, "price": 3, "family": 2, "tiny": 1, "teen": 3, "keen": 3, "noise": 3, "camp": 1, "gtk": [{"ans": "No ban listed", "state": "check", "text": "I can’t find any rule against pushchairs, and each big toilet block has baby changing. It’s up to two miles end to end, so I would bring one, but leave camping trolleys at home as every bag is searched."}, {"ans": "Not allowed", "state": "no", "text": "Dogs aren’t allowed on the showground, because of the noise, the heat and the hot ground on a working airfield. The rules I read don’t agree on assistance dogs, so I would call Customer Services on 01285 713456 if this affects you."}, {"ans": "Welcome", "state": "yes", "text": "You can bring your own food and drink, but no barbecues anywhere on site. I couldn’t find a clear rule on bringing your own alcohol, so I would check before you pack any."}, {"ans": "Under 1.5 metres", "state": "check", "text": "Folding chairs and blankets are fine. Shelters and step ladders up to 1.5 metres are allowed, but not within 10 metres of the crowd line, and full height gazebos and tents aren’t allowed."}, {"ans": "Free water points", "state": "yes", "text": "There are free water bowsers at each refuelling station and around the showground. I would bring a refillable bottle, or you can buy one from the merch units."}, {"ans": "HDU toilet instead", "state": "check", "text": "I haven’t seen a Changing Places toilet confirmed, but there’s a High Dependency Unit toilet in the Restricted Mobility Viewing Area. Bring your RADAR key if you have one, and I would call Customer Services first."}, {"ans": "Free carer ticket", "state": "yes", "text": "Blue Badge holders and Access Card holders with the +1 symbol can ask for a free carer ticket, but conditions apply. Book it by phone, not online, and it doesn’t cover Park and View days."}, {"ans": "Ask when booking", "state": "check", "text": "I haven’t seen hearing loops or BSL confirmed. The Access Card can flag that you need help with auditory information, and the commentary is on Airtattoo LIVE, 87.7FM, so I would call Customer Services before you go."}, {"ans": "Wellness Room", "state": "yes", "text": "If you need a break, ask at the Central Information Point and they’ll take you to the Wellness Room. Just bear in mind nowhere on an airfield is fully quiet once the flying starts."}, {"ans": "No re-entry", "state": "no", "text": "Tickets are valid for a single entry only. I would pack everything you need for the day, and use the free Drop Zone for anything heavy."}, {"ans": "Central information point", "state": "yes", "text": "The first aid post is next to the blue customer entry point, and lost children are looked after at the Central Visitor Information Point. I would pick up a free wristband for each child when you arrive."}, {"ans": "Show goes on", "state": "check", "text": "Unfortunately the weather on the day will be what it will be, so plan accordingly. If it’s fresh, dress in layers to keep warm. The refuelling stations have some shelter, and a changed programme doesn’t mean a refund."}]}, {"id": "cosford", "name": "The RAF Air Show", "short": "Cosford", "page": "cosfordairshow", "extras": "cosford", "img": "https://jskedge1.github.io/airshow-pages/find-img/typhoon-static.jpg", "best": "Meeting RAF crews on the ground", "when": "Sun 13 June 2027", "where": "RAF Cosford, Shropshire", "entry": "£50, advance only", "children": "Under 16s free with an adult", "parking": "Included in the ticket", "camping": "None on site", "station": "Cosford", "stationNote": "Under 300m from the gate", "train": "train-to-cosford", "free": false, "price": 2, "family": 3, "tiny": 2, "teen": 3, "keen": 2, "noise": 3, "camp": 0, "gtk": [{"ans": "No ban listed", "state": "check", "text": "I can’t find any rule against pushchairs, and there’s baby changing next to the toilets. It’s mostly grass and a long walk from the car parks, so I would bring one with chunky wheels."}, {"ans": "Assistance dogs only", "state": "no", "text": "Only assistance dogs are allowed, and that includes leaving pets in the car. I would leave yours at home with someone you trust, as an airfield is no place for them."}, {"ans": "Welcome", "state": "yes", "text": "Picnics are welcome, but cooking equipment and barbecues aren’t allowed. The rules I read don’t say either way about alcohol, so I would check with the show before you pack any."}, {"ans": "Under 1.5 metres", "state": "check", "text": "Folding chairs are fine. Shelters and step ladders up to 1.5 metres are allowed, but not within 10 metres of the crowd line, and tents aren’t allowed along it."}, {"ans": "Not confirmed yet", "state": "check", "text": "I haven’t seen free water points confirmed for Cosford. I would bring plenty of your own, as there is very little shade on the crowd line."}, {"ans": "Not confirmed yet", "state": "check", "text": "There are disabled toilets across the showground. The museum has a Changing Places toilet in its Visitor Centre on normal days, so I would ask the show whether you can use it on air show day."}, {"ans": "Free carer ticket", "state": "yes", "text": "Qualifying disabled visitors can bring a registered carer free of charge, but conditions apply. I would sort this out when you book, as nothing is sold at the gate."}, {"ans": "Not confirmed yet", "state": "check", "text": "I haven’t seen hearing loops or BSL confirmed for the air show itself. I would contact the show before you go, so you know what to expect on the day."}, {"ans": "Not confirmed yet", "state": "check", "text": "There’s no quiet area confirmed on the showground. The museum has quiet rooms on normal days, and its hangars are a good place to get away from the noise for a bit."}, {"ans": "Not confirmed yet", "state": "check", "text": "The rules I read don’t cover re-entry. If you think you’ll need to pop back to the car, I would ask the show before you go, as it’s a long walk each way."}, {"ans": "Ask a steward", "state": "yes", "text": "There are medical facilities across the site, and any steward can point you to the nearest one. Under 16s must be with an adult, so I would agree a meeting point before you go in. There’s more in Help on show days."}, {"ans": "Show goes on", "state": "check", "text": "Unfortunately the weather on the day will be what it will be, so plan accordingly. If it’s fresh, dress in layers to keep warm. If the flying is cut back, aircraft may be taxied instead, and there are no refunds."}]}, {"id": "midlands", "name": "Midlands Air Festival", "short": "Midlands", "page": "midlandsairfestival", "extras": "midlands", "img": "https://jskedge1.github.io/airshow-pages/find-img/thunderbolt.jpg", "best": "Balloons and a festival weekend", "when": "Fri 4 to Sun 6 June 2027", "where": "Ragley Hall, Warwickshire", "entry": "Advance only, no gate sales", "children": "See the festival ticket page", "parking": "Standard parking free with your ticket", "camping": "On site, with 3 day tickets", "station": "Redditch", "stationNote": "Then the Diamond 247 bus", "train": "train-to-midlands", "free": false, "price": 2, "family": 3, "tiny": 2, "teen": 2, "keen": 2, "noise": 2, "camp": 2, "gtk": [{"ans": "Not confirmed yet", "state": "check", "text": "I couldn&rsquo;t find a rule on pushchairs. The site is a mix of tarmac roads and grass, and it&rsquo;s up to a kilometre from the main car park, so I would bring one with big wheels."}, {"ans": "Not allowed", "state": "no", "text": "No dogs or other pets anywhere on site, including the car parks. Assistance dogs and guide dogs are welcome."}, {"ans": "Allowed, no glass", "state": "yes", "text": "You can bring your own food and drink, but glass bottles, glasses and cans aren&rsquo;t allowed, and nor are BBQs. Nothing I read bans alcohol as such, so if you bring some I would decant it into plastic."}, {"ans": "No gazebos", "state": "no", "text": "Chairs are fine and small pop up tents are allowed, but gazebos aren&rsquo;t, as they block other people&rsquo;s view. Poles are on the banned list too, so I would leave the windbreak at home."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn&rsquo;t find any refill points listed for the festival field. I would bring a full bottle in plastic, plus a flask for the early start."}, {"ans": "Not confirmed yet", "state": "check", "text": "There are disabled toilets right around the site, including in the disabled car park, but a Changing Places toilet isn&rsquo;t mentioned. I would contact the festival before you book if you need one."}, {"ans": "Available, over 16", "state": "yes", "text": "Carer and companion tickets are booked through the Nimbus Access Card, or a free Digital Access Pass you can apply for. If someone under 16 needs a professional carer, I would contact the festival."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn&rsquo;t find anything on hearing loops or BSL. I would ask the festival before you go, and agree a meeting point in case you miss an announcement."}, {"ans": "Not confirmed yet", "state": "check", "text": "There&rsquo;s no quiet or sensory space listed. The parkland is big, so I would pick a spot away from the families zone and the burners if someone needs calm."}, {"ans": "Allowed", "state": "yes", "text": "You can leave and come back in. Just get your hand stamped on the way out."}, {"ans": "Ask a steward", "state": "check", "text": "I couldn&rsquo;t find where the first aid point is, so I would ask a steward when you arrive. Agree a meeting point and write your phone number on younger children&rsquo;s wrists."}, {"ans": "All weather event", "state": "yes", "text": "Unfortunately the weather on the day will be what it will be, so plan accordingly. If it&rsquo;s fresh, dress in layers to keep warm. The festival carries on, though the balloons only fly in calm air."}]}, {"id": "eastbourne", "name": "Airbourne, Eastbourne International Airshow", "short": "Eastbourne", "page": "eastbourneairshow", "extras": "eastbourne", "img": "https://jskedge1.github.io/airshow-pages/find-img/blenheim-smoke.jpg", "best": "A free four day seaside show", "when": "Thu 12 to Sun 15 August 2027", "where": "Western Lawns, Eastbourne seafront", "entry": "Free", "children": "Free", "parking": "Event car parks £22 to £40 a car booked ahead (2026)", "camping": "None on site", "station": "Eastbourne", "stationNote": "10 to 15 minute walk", "train": "train-to-eastbourne", "free": true, "price": 0, "family": 3, "tiny": 3, "teen": 2, "keen": 2, "noise": 3, "camp": 0, "gtk": [{"ans": "Fine on the prom", "state": "yes", "text": "It&rsquo;s a public seafront, so you can bring a pushchair. The beach is shingle and hard going, so I would stick to the promenade or the Western Lawns."}, {"ans": "Welcome", "state": "yes", "text": "Responsible dog owners are welcome, but it gets crowded and noisy, and the Typhoon is very loud. I would think about how your dog copes before bringing them."}, {"ans": "Picnics welcome", "state": "check", "text": "A picnic is fine, but barbecues and open fires weren&rsquo;t allowed anywhere on the site in 2026, beaches included. I couldn&rsquo;t find a clear rule on bringing alcohol, so I would ask the show before you go."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn&rsquo;t find a rule on gazebos or windbreaks. Low chairs or cushions work well on the shingle, and I would ask before taking anything big, as space gets tight at the weekend."}, {"ans": "Free refill points", "state": "yes", "text": "In 2026 there were free water refill points, so bring a reusable bottle. There&rsquo;s very little shade on the seafront, so keep drinking."}, {"ans": "At the Bandstand", "state": "yes", "text": "In 2026 there was a Changing Places toilet at the Bandstand, next to free RADAR toilets. The other public toilets at the Bandstand and the pier cost &pound;1, card only."}, {"ans": "No ticket needed", "state": "yes", "text": "It&rsquo;s free for everyone, so there&rsquo;s no carer ticket to sort. If you&rsquo;re booking paid seating, I would ask about carers when you book."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn&rsquo;t find anything on hearing loops or BSL. I would contact Visitor Services on 01323 415415 before you go if you need support."}, {"ans": "Not confirmed yet", "state": "check", "text": "In 2023 and 2024 there was an accessible viewing area for families with profound and multiple learning disabilities, with sunshades and beds. I couldn&rsquo;t find it confirmed since, so I would ask Visitor Services."}, {"ans": "Free to come and go", "state": "yes", "text": "It&rsquo;s an open public seafront with no gates, so you can pop into town and come back whenever you like."}, {"ans": "On site", "state": "yes", "text": "In 2026 there were first aid points at the Pier, the Bandstand and the RNLI Museum, and lost persons went to the Lifeguard Station. Pick up a free Kidzsafe wristband and write your mobile number on it."}, {"ans": "Goes ahead, weather allowing", "state": "check", "text": "Unfortunately the weather on the day will be what it will be, so plan accordingly. If it&rsquo;s fresh, dress in layers to keep warm. Sea mist and low cloud can change the flying, so I would check Airbourne&rsquo;s social media on the morning."}]}, {"id": "clacton", "name": "Clacton Airshow", "short": "Clacton", "page": "clactonairshow", "extras": "clacton", "img": "https://jskedge1.github.io/airshow-pages/find-img/pitts.jpg", "best": "A relaxed day by the beach and pier", "when": "Thu 26 and Fri 27 August 2027", "where": "West Greensward, Clacton seafront", "entry": "Free", "children": "Free", "parking": "Park and Ride, or West Road at £10 a car (2026)", "camping": "None on site", "station": "Clacton-on-Sea", "stationNote": "About 15 minute walk", "train": "train-to-clacton", "free": true, "price": 0, "family": 3, "tiny": 3, "teen": 2, "keen": 1, "noise": 2, "camp": 0, "gtk": [{"ans": "Fine on the prom", "state": "yes", "text": "It's an open public seafront, so pushchairs come along with no fuss. I would stick to the promenade and the Greensward, as the sand is hard going."}, {"ans": "On a lead", "state": "yes", "text": "Dogs are welcome on a lead, but not on the beach, apart from guide dogs. With the jet noise and the crowds, I would think hard about whether yours would be happier at home."}, {"ans": "Welcome", "state": "yes", "text": "You can bring your own picnic, and the council asks you to use the bins and cut down on single use plastic. Nothing is said about alcohol for the show, and Clacton town centre has a street drinking order, so I would leave it at home to be safe."}, {"ans": "Not confirmed yet", "state": "check", "text": "I haven't seen a rule either way. Chairs and windbreaks are what I see most people bring, and I would ask the show before packing a gazebo, as it blocks the view for everyone behind you."}, {"ans": "Not confirmed yet", "state": "check", "text": "When I last checked there were no refill points listed for the show. I would bring more water than you think you need, as there's very little shade on the front."}, {"ans": "West Greensward", "state": "yes", "text": "There's a Changing Places toilet next to the West Greensward toilets, with a hoist and changing bench. It needs an entrance key from the council, and a Radar key won't open it, so I would apply well before the show."}, {"ans": "Not needed, it's free", "state": "yes", "text": "The whole show is free to watch, so there are no tickets for anyone. In 2026 there was a courtesy shuttle for Blue Badge holders and one carer from the West Road car park."}, {"ans": "Not confirmed yet", "state": "check", "text": "I haven't found anything about hearing loops or BSL for the show. I would email the airshow team before you go, and Radio Airshow on Actual Radio carried the commentary in 2026 if that helps."}, {"ans": "Not confirmed yet", "state": "check", "text": "There's no calm or sensory space listed. The high ground at Holland on Sea is a quieter place to watch, further from the crowds, and that may work for you."}, {"ans": "Free to come and go", "state": "yes", "text": "It's a public seafront with no gates, so you can pop into town and come back. Police searches and vehicle checks were part of the security in 2026, so I would keep your bags light."}, {"ans": "On the seafront", "state": "yes", "text": "In 2026 there were first aid points at the Hastings Avenue seafront car park, at Pier Gap and in the middle of the event site. I would pick up a free coloured wristband for each child from a Beach Patrol office or a steward, as it makes reuniting lost children much quicker."}, {"ans": "Pack a waterproof", "state": "check", "text": "Unfortunately the weather on the day will be what it will be, so plan accordingly. If it's fresh, dress in layers to keep warm, and the cafés and the pier are close by if a shower rolls in."}]}, {"id": "wales", "name": "Wales National Airshow", "short": "Wales", "page": "walesairshow", "extras": "wales", "img": "https://jskedge1.github.io/airshow-pages/find-img/chinook.jpg", "best": "A big free weekend on Swansea Bay", "when": "Sat 24 and Sun 25 July 2027", "where": "Swansea promenade", "entry": "Free", "children": "Free", "parking": "Park and Ride at Fabian Way, £10 a car (2026)", "camping": "None at the show, campsites on the Gower", "station": "Swansea", "stationNote": "Walk down to the seafront", "train": "train-to-swansea", "free": true, "price": 0, "family": 3, "tiny": 3, "teen": 2, "keen": 2, "noise": 3, "camp": 0, "gtk": [{"ans": "Fine on the prom", "state": "yes", "text": "There&rsquo;s no rule against pushchairs on the promenade, and there are ramps and dropped kerbs along Oystermouth Road. In 2026 there were baby changing facilities and baby feeding areas by the information points at the Civic Centre and the Cenotaph."}, {"ans": "Advised against", "state": "check", "text": "Dogs aren&rsquo;t banned from the seafront, but the show advises against bringing them because of the aircraft noise and the crowds. I would leave yours at home, and only guide dogs are allowed in the Flight Deck."}, {"ans": "No BBQs", "state": "check", "text": "BBQs aren&rsquo;t allowed. I couldn&rsquo;t find a rule on bringing your own food or alcohol onto the prom, so I would check the FAQs before you pack any drink. Alcohol can&rsquo;t be taken into the Flight Deck, and in 2026 there were bars at the Civic Centre and near the Cenotaph."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn&rsquo;t find a rule on gazebos, windbreaks or chairs for the seafront. Low chairs or a blanket are what I would bring, and I would ask the show before you take a gazebo, as the prom gets tight."}, {"ans": "Refill stations", "state": "yes", "text": "In 2026 there were dedicated water stations where you could refill bottles. I would bring a refillable bottle and top it up before the flying starts."}, {"ans": "Yes, Civic Centre", "state": "yes", "text": "The Civic Centre Changing Places toilet is about 50 metres from the accessible viewing area there. There&rsquo;s another at the Secret Bar and Caf&eacute;, about 250 metres from the Cenotaph viewing area."}, {"ans": "Free for everyone", "state": "yes", "text": "The show is free, so there&rsquo;s no carer ticket to sort out. In 2026 the two accessible viewing areas had folding chairs for companions if needed, first come first served."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn&rsquo;t find anything on hearing loops or BSL. If you rely on either, I would ring the show&rsquo;s accessibility line on 01792 635428 before you go."}, {"ans": "Library nearby", "state": "yes", "text": "The Civic Centre viewing area is close to Swansea Library inside the building, which is somewhere quieter if the noise gets too much. In 2026 the National Autistic Society Swansea branch were at both accessible viewing areas to help families."}, {"ans": "Free to come and go", "state": "yes", "text": "It&rsquo;s a public seafront with no gates, so you can pop into town and come back. Just bear in mind the event car parks had no re-admittance in 2026."}, {"ans": "Two points on site", "state": "yes", "text": "St John Ambulance ran first aid points at the Civic Centre and on the prom near the Cenotaph in 2026. Lost children are taken to the information points in the same two places, so I would pick up a free Stay Safe wristband when you arrive."}, {"ans": "Pack a waterproof", "state": "check", "text": "Unfortunately the weather on the day will be what it will be, so plan accordingly. If it&rsquo;s fresh, dress in layers to keep warm. The Flight Deck has marquee cover if you&rsquo;ve booked it."}]}, {"id": "duxford", "name": "IWM Duxford Air Shows", "short": "Duxford", "page": "duxfordairshows", "extras": "duxford", "img": "https://jskedge1.github.io/airshow-pages/find-img/b17.jpg", "best": "Warbirds, with the museum on site", "when": "Seven events, May to October 2027", "where": "IWM Duxford, near Cambridge", "entry": "From £49.50 at the Big Air Shows (2026), advance only", "children": "15 and under free at the Big Air Shows", "parking": "Permit booked with your ticket at the Big Air Shows", "camping": "None on site", "station": "Cambridge", "stationNote": "Then the free Air Show shuttle", "train": "train-to-duxford", "free": false, "price": 2, "family": 2, "tiny": 2, "teen": 2, "keen": 3, "noise": 2, "camp": 0, "gtk": [{"ans": "Welcome", "state": "yes", "text": "Buggies are allowed right across the site, but there’s no buggy park, so I would bring one you’re happy to keep with you all day. The shuttle buses at the big Air Shows take a limited number of unfolded buggies."}, {"ans": "Assistance dogs only", "state": "no", "text": "Only guide dogs and assistance dogs are allowed, and that includes the car parks. Please leave pet dogs at home, as a car gets far too hot on a show day."}, {"ans": "Picnics welcome", "state": "yes", "text": "Packed lunches and picnics are fine, but barbecues aren’t. When I last checked, the rules didn’t say whether you can bring your own alcohol, so I would ask IWM before you pack any, as there are licensed bars on site."}, {"ans": "Chairs yes, gazebos no", "state": "check", "text": "Folding chairs, picnic blankets and a properly secured windbreak are fine, and small tents are allowed if they don’t block anyone’s view. Large tents, gazebos, stools and step ladders aren’t."}, {"ans": "Free water points", "state": "yes", "text": "There are free water points across the site. I would bring a refillable bottle and top it up through the day, especially on the crowd line."}, {"ans": "In Hangar 1", "state": "yes", "text": "There’s a registered Changing Places toilet in Hangar 1, next to the Visitor Centre. It opens with a Radar key, and staff or volunteers can lend you one."}, {"ans": "Free carer ticket", "state": "yes", "text": "Disabled visitors can bring a carer free of charge. You book the free carer ticket at the same time as your own, and I would bring your documentation on the day, dated within the last two years."}, {"ans": "Hearing loops", "state": "yes", "text": "Hearing loops are fitted at the Visitor Centre admissions desk and shop, Hangar 1, the American Air Museum and Historic Duxford, and the films in Hangar 1 and Historic Duxford have BSL. I couldn’t see anything about BSL for the show commentary, so I would ask IWM before you go."}, {"ans": "Quiet Room", "state": "yes", "text": "There’s a Quiet Room behind the 19 Squadron Restaurant, and sensory backpacks with ear defenders can be borrowed free from the Visitor Centre and the Visit Planning Point in Hangar 1. Your child’s ears are delicate, so try to protect them as much as possible."}, {"ans": "Ask before you leave", "state": "check", "text": "The ticket rules say a ticket that has already been used will be refused at the gate. So I would plan on staying in once you’re through, and if you really need to pop back to the car, ask a steward at the gate first."}, {"ans": "Ask a steward", "state": "yes", "text": "First aid is in the Green Zone, and children must be with an adult at all times. I would agree a meeting point as soon as you arrive and tell the nearest steward straight away if you get separated."}, {"ans": "Hangars for shelter", "state": "check", "text": "Unfortunately the weather on the day will be what it will be, so plan accordingly. If it’s fresh, dress in layers to keep warm. The hangars are the best shelter on site, and there are no refunds if a show is called off because of the weather."}]}, {"id": "shuttleworth", "name": "Shuttleworth Air Shows", "short": "Shuttleworth", "page": "shuttleworthairshows", "extras": "shuttleworth", "img": "https://jskedge1.github.io/airshow-pages/find-img/swordfish.jpg", "best": "Old aircraft you won’t see flying anywhere else", "when": "Seven shows, 9 May to 25 September 2027", "where": "Old Warden Aerodrome, Bedfordshire", "entry": "From £35", "children": "Under 18s free at most shows", "parking": "Free, no booking needed", "camping": "£27.50 a pitch a night, at every show", "station": "Biggleswade", "stationNote": "Then the £10 return shuttle bus", "train": "train-to-shuttleworth", "free": false, "price": 2, "family": 2, "tiny": 2, "teen": 1, "keen": 3, "noise": 1, "camp": 1, "gtk": [{"ans": "Not confirmed yet", "state": "check", "text": "I couldn’t find anything about pushchairs in the show rules. The paddocks and car parks are grass, so I would bring one with sturdy wheels and ask Shuttleworth before you go if you’re unsure. Baby changing is in the Visitor Centre and the hangar toilets."}, {"ans": "On leads, not Proms", "state": "yes", "text": "Well behaved dogs on leads are welcome on the airfield paddocks, but not in the hangars, the main café, the Swiss Garden or Shuttleworth House. Dogs aren’t allowed at all at the Flying Proms because of the pyrotechnics."}, {"ans": "Picnics welcome", "state": "yes", "text": "You’re welcome to bring your own food and drink, but no barbecues, sharp knives or glass bottles. Shuttleworth can take away any alcohol you bring in, so I would leave it at home and buy a drink on site."}, {"ans": "No gazebos", "state": "check", "text": "Gazebos and oversized umbrellas aren’t allowed, but a well tethered beach tent up to 1.2m high is fine. Ladders are banned too. Folding chairs aren’t on the banned list, but I couldn’t see windbreaks mentioned, so I would check before you pack one."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn’t find anything about free water refills on show days. I would bring plenty to drink and a refillable bottle, and ask at the Visitor Centre on the day."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn’t see a Changing Places toilet listed. There are accessible toilets at the Visitor Centre, the Runway Café, between Hangars 4 and 5 and in the Swiss Garden, so I would ask the team before you go if you need one."}, {"ans": "Free carer ticket", "state": "yes", "text": "Carers of disabled visitors get a free ticket alongside the paid ticket for the person they look after, booked by emailing enquiries@shuttleworth.org. Random spot checks happen on the day, so bring your paperwork."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn’t find anything about hearing loops or BSL at the air shows. I would ask Shuttleworth before you go, so they know what would help on the day."}, {"ans": "Not confirmed yet", "state": "check", "text": "There’s no quiet room listed for show days. The Swiss Garden is calmer and shady, which may work for you if someone needs a break, although dogs can’t go in. Your child’s ears are delicate, so try to protect them as much as possible."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn’t find a re-entry rule for show days. With the holding queue and stewarded car parks, I would ask a steward before you head back out to the car."}, {"ans": "Ask a steward", "state": "check", "text": "The first aid point isn’t shown before the day, but the site map emailed out before the big shows should help. I would agree a meeting point like a hangar number, and tell the nearest steward straight away if you get separated."}, {"ans": "Hangars for shelter", "state": "check", "text": "Unfortunately the weather on the day will be what it will be, so plan accordingly. If it’s fresh, dress in layers to keep warm. Vintage aircraft are fussy about wind and rain, and tickets aren’t refunded even if a show is called off, unless you bought ticket protection."}]}, {"id": "headcorn", "name": "Headcorn International Airshow", "short": "Headcorn", "page": "headcorn-air-show", "extras": "headcorn", "img": "https://jskedge1.github.io/airshow-pages/camping-layout/img/e0c95ed4bee341b0.webp", "best": "Warbirds from a grass airfield, with camping", "when": "Sat 26 and Sun 27 June 2027", "where": "Headcorn Aerodrome, Kent", "entry": "From £30, advance only", "children": "5 and under free with an adult", "parking": "Free, first come first served", "camping": "On the airfield, pre-booked", "station": "Headcorn", "stationNote": "Southeastern from London and Kent", "train": "https://jskedge1.github.io/airshow-pages/train-routes/headcorn.html", "free": false, "price": 2, "family": 2, "tiny": 2, "teen": 2, "keen": 3, "noise": 2, "camp": 2, "gtk": [{"ans": "Not confirmed yet", "state": "check", "text": "I couldn’t find anything about pushchairs in the show rules. Bicycles and scooters are banned, apart from mobility aids, and it’s all grass, so I would ask the show before you go."}, {"ans": "Assistance dogs only", "state": "no", "text": "Pets aren’t allowed at the airshow, only guide dogs and assistance dogs. The aerodrome welcomes dogs on normal days, but that doesn’t apply on show weekend."}, {"ans": "Not confirmed yet", "state": "check", "text": "When I last checked, the rules didn’t say whether you can bring a picnic or your own alcohol. There are more than 20 food and drink stands, so I would check the FAQ or ask the show before you pack a cool box."}, {"ans": "Not confirmed yet", "state": "check", "text": "Nothing is said about chairs, windbreaks or gazebos. Ladders and step stools can be taken off you at the gate, and tripods mustn’t block anyone’s view, so I would ask before you bring anything big."}, {"ans": "Not confirmed yet", "state": "check", "text": "The campsite has a fresh water point, but I couldn’t see refills listed for day visitors. I would bring plenty to drink and a refillable bottle."}, {"ans": "Not confirmed yet", "state": "check", "text": "There are accessible toilets on site, but I couldn’t find a Changing Places toilet listed. The show asks you to get in touch about access needs before you visit, and I would do that."}, {"ans": "Carer at child rate", "state": "yes", "text": "A carer ticket costs the same as a child ticket, one per disabled visitor, booked alongside their ticket. Bring proof such as a Blue Badge in case you’re asked at the gate."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn’t find anything about hearing loops or BSL. The show warns that the engines are extremely loud, so if anyone in your group has sensitive hearing, I would get in touch before you go."}, {"ans": "Not confirmed yet", "state": "check", "text": "There’s no quiet or sensory space listed. Your child’s ears are delicate, so try to protect them as much as possible, and think about where you could step away from the crowd line if it all gets too much."}, {"ans": "Same day, wristband on", "state": "yes", "text": "You can leave and come back on the same day, as long as you keep on the wristband you’re given at the gate. Bear in mind cars may be held in the car parks while the flying is on."}, {"ans": "Tell a marshal", "state": "check", "text": "The first aid point isn’t published. Children must be with an adult at all times, so I would agree a meeting point when you arrive and tell the nearest member of staff straight away if you get separated."}, {"ans": "Rain or shine", "state": "check", "text": "Unfortunately the weather on the day will be what it will be, so plan accordingly. If it’s fresh, dress in layers to keep warm. The show goes ahead in the rain, but the flying can change at short notice, and tickets are only refunded if the whole show is cancelled."}]}, {"id": "gransden", "name": "Little Gransden Air & Car Show", "short": "Little Gransden", "page": "little-gransden-air-and-car-show", "extras": "gransden", "img": "https://jskedge1.github.io/airshow-pages/find-img/spitfire.jpg", "best": "A friendly first show, with cars too", "when": "Sun 29 August 2027", "where": "Little Gransden Airfield, Cambridgeshire", "entry": "Adult £33, family £100", "children": "5 to 15 £23, under 5s free", "parking": "On site, signposted from the road", "camping": "None on site", "station": "St Neots", "stationNote": "Then a taxi", "train": "train-to-little-gransden", "free": false, "price": 1, "family": 3, "tiny": 2, "teen": 2, "keen": 1, "noise": 2, "camp": 0, "gtk": [{"ans": "Big wheels best", "state": "yes", "text": "The whole site is grass, which can be bumpy and soft after rain. I have found a pushchair with big wheels copes much better than a small buggy."}, {"ans": "Welcome on a lead", "state": "yes", "text": "Dogs are welcome on a lead. I would bring water for them, and think about a quiet spot away from the crowd line if your dog is nervous of loud engines."}, {"ans": "Picnics welcome", "state": "yes", "text": "A picnic is a great way to save money, and I would bring plenty of water. When I last checked nothing said if you can bring your own alcohol, so I would ask the show before you pack any."}, {"ans": "Chairs, yes", "state": "check", "text": "I would bring chairs, as there&rsquo;s no seating on the grass. Nothing I could find says if gazebos or windbreaks are allowed, so I would ask the organisers first and keep anything tall to the back."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn&rsquo;t find anything about refill points. There&rsquo;s very little shade, so I would bring more water than you think you need."}, {"ans": "Not confirmed yet", "state": "check", "text": "At a recent show there were portable toilets, including an accessible one, just inside the gate. A Changing Places toilet isn&rsquo;t mentioned, so I would ask the show before you go if you need one."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn&rsquo;t find a carer ticket listed. It&rsquo;s a volunteer run charity show, so I would message the organisers through the contact page and ask."}, {"ans": "Not confirmed yet", "state": "check", "text": "Nothing says if there&rsquo;s a hearing loop or BSL. I would ask the show before you go, and agree a meeting point with your group in case you can&rsquo;t hear the commentary."}, {"ans": "Not confirmed yet", "state": "check", "text": "There&rsquo;s no quiet or sensory space listed. The west end of the crowd line is usually the calmer side, away from the busiest stalls, so this may work for you."}, {"ans": "Allowed", "state": "yes", "text": "You can leave and come back. I would keep your wristband on, as you need it to get back in."}, {"ans": "Ask a steward", "state": "check", "text": "I couldn&rsquo;t find where the first aid point is, so I would ask a steward when you arrive. Agree a meeting point by the car show and write your phone number on younger children&rsquo;s wrists."}, {"ans": "The show goes on", "state": "yes", "text": "Unfortunately the weather on the day will be what it will be, so plan accordingly. If it&rsquo;s fresh, dress in layers to keep warm. Displays may be changed for safety, but the show carries on."}]}, {"id": "southport", "name": "Southport Air Show", "short": "Southport", "page": "southport-air-show", "extras": "southport", "img": "https://static.wixstatic.com/media/a0546b_eca2a0e42f7a4b93bb8fd2e5bb4b471b~mv2.jpg", "best": "Lots of space on the sands", "when": "2027 dates to be confirmed", "where": "Southport seafront and Marine Drive", "entry": "£13 adult (2026)", "children": "Under 16s free", "parking": "£10 a car (2026)", "camping": "None on site", "station": "Southport", "stationNote": "About 10 minute walk", "train": "train-to-southport", "free": false, "price": 1, "family": 3, "tiny": 3, "teen": 2, "keen": 1, "noise": 2, "camp": 0, "gtk": [{"ans": "Step free prom", "state": "yes", "text": "The promenade has ramped, step free access and wide routes along the seafront. The sand is hard going with wheels, and it gets congested at busy times, so I would pick your pitch on the prom early."}, {"ans": "Allowed, not advised", "state": "yes", "text": "Dogs are allowed on a lead, but the show strongly advises against bringing them because of the noise, and off lead dogs mean you&rsquo;re asked to leave. I would think about how yours copes with jets before you decide."}, {"ans": "Welcome, no BBQs", "state": "yes", "text": "You can bring your own food, but BBQs, gas and open fires aren&rsquo;t allowed. Alcohol isn&rsquo;t mentioned, and the Sefton coast has an order letting officers tell you to stop drinking, so I would leave it at home."}, {"ans": "Chairs welcome", "state": "check", "text": "Your own chairs are welcome as long as they don&rsquo;t block paths, accessible areas or anyone&rsquo;s view. Gazebos and windbreaks aren&rsquo;t mentioned, so I would ask the show before you pack one."}, {"ans": "Not confirmed yet", "state": "check", "text": "I haven&rsquo;t found any refill points listed for the show. I would bring plenty of water, as there&rsquo;s very little shade on the seawall."}, {"ans": "Nearby, not on site", "state": "check", "text": "There isn&rsquo;t one on the site, but you&rsquo;re given a pass out stamp so you can use one and come back. In 2026 the closest weekend options were Victoria Park on the Esplanade, 10:00 to 18:00, and Dunes Splashworld, 09:00 to 16:00."}, {"ans": "Free carer ticket", "state": "yes", "text": "In 2026 a carer got in free with proof such as Carer&rsquo;s Allowance, Attendance Allowance, DLA or PIP, with the ticket issued at the box office. Without the paperwork the carer pays on the gate, so please bring it with you."}, {"ans": "Not confirmed yet", "state": "check", "text": "I haven&rsquo;t found anything on hearing loops or BSL. I would email Tourism@sefton.gov.uk before you go, as they handle accessibility questions for the show."}, {"ans": "Not confirmed yet", "state": "check", "text": "There&rsquo;s no calm or sensory space listed. The show itself suggests arriving when the gates open for a quieter time, and I would bring ear defenders or noise cancelling headphones."}, {"ans": "Ask at the gate", "state": "check", "text": "It&rsquo;s a gated, ticketed site. A pass out stamp was confirmed in 2026 for visiting a Changing Places toilet, but for anything else I would ask at the gate before you leave."}, {"ans": "Ask a steward", "state": "check", "text": "The show hasn&rsquo;t said where first aid or a lost children point will be, but stewards are spread right along the site. I would agree a meeting point when you arrive and write your phone number on younger children&rsquo;s wrists."}, {"ans": "Pack a waterproof", "state": "check", "text": "Unfortunately the weather on the day will be what it will be, so plan accordingly. If it&rsquo;s fresh, dress in layers to keep warm, and remember the wind comes straight off the Irish Sea here."}]}, {"id": "blackpool", "name": "Blackpool Air Show", "short": "Blackpool", "page": "blackpool-air-show", "extras": "blackpool", "img": "https://static.wixstatic.com/media/a0546b_a7b4f37f7bba44838efc5d671948ae61~mv2.jpg", "best": "Free flying with all of Blackpool around it", "when": "August 2027, dates to be confirmed", "where": "Blackpool Promenade, by the Tower", "entry": "Free, no tickets", "children": "Free", "parking": "Council car parks, from £7.20 for 6 hours", "camping": "None on site", "station": "Blackpool North", "stationNote": "About 15 minute walk", "train": "train-to-blackpool", "free": true, "price": 0, "family": 3, "tiny": 3, "teen": 3, "keen": 1, "noise": 3, "camp": 0, "gtk": [{"ans": "Flat promenade", "state": "yes", "text": "It&rsquo;s a public seafront and the prom is flat and paved, so a pushchair is fine. It gets packed near the Tower in the afternoon, so I would find your spot early."}, {"ans": "On a lead", "state": "check", "text": "From May to September dogs aren&rsquo;t allowed on the beach between North Pier and the Mirror Ball, and they must be on a lead on the prom between North and South Piers. The jets are loud, so I would think carefully before bringing yours."}, {"ans": "Picnics, no alcohol", "state": "yes", "text": "Bring a picnic for the prom if you like. North Pier is different on show days, as you can&rsquo;t take your own food and drink on, so you have to buy theirs. Drinking alcohol in public is banned on the promenade, and glass isn&rsquo;t allowed on the beach or the sea wall."}, {"ans": "Not confirmed yet", "state": "check", "text": "Folding chairs and blankets are fine. I couldn&rsquo;t find a rule on gazebos or windbreaks for the show, so I would ask before you take anything big, as space by the sea wall gets tight."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn&rsquo;t find any refill points for the show. There&rsquo;s almost no shade on the prom, so I would bring more water than you think you&rsquo;ll need, in plastic bottles."}, {"ans": "Holiday Inn, Talbot Road", "state": "yes", "text": "There&rsquo;s a council Changing Places toilet at the Holiday Inn on Talbot Gateway, open 08:00 to 20:00 in summer and about 10 minutes&rsquo; walk from the front. The prom toilets have accessible loos on a RADAR key."}, {"ans": "No tickets needed", "state": "yes", "text": "The show is free for everyone, so there&rsquo;s no carer ticket to sort out. You just turn up."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn&rsquo;t find anything on hearing loops or BSL for the show. I would ask Visit Blackpool before you go if you need support."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn&rsquo;t find a calm or sensory space for the show. If someone needs a break from the noise, the streets back from the front are much quieter than the prom."}, {"ans": "Free to come and go", "state": "yes", "text": "It&rsquo;s an open public seafront with no gates, so you can wander off into town and come back whenever you like."}, {"ans": "Event first aiders", "state": "check", "text": "There are event first aiders, and any steward or police officer can point you to them. I couldn&rsquo;t find a lost children point for 2026, so I would agree a meeting point like the Tower and put your number on younger ones."}, {"ans": "Goes ahead, weather allowing", "state": "check", "text": "Unfortunately the weather on the day will be what it will be, so plan accordingly. If it&rsquo;s fresh, dress in layers to keep warm. It&rsquo;s a two day show, so if one day looks poor the other may be better."}]}, {"id": "ayr", "name": "The International Ayr Show", "short": "Ayr", "page": "international-ayr-show", "extras": "ayr", "img": "https://jskedge1.github.io/airshow-pages/find-img/c17.jpg", "best": "Scotland’s big free show, late in the season", "when": "Fri 3 and Sat 4 September 2027", "where": "Low Green, Ayr", "entry": "Free, no tickets", "children": "Free", "parking": "Booked ahead, from £18 (2026)", "camping": "None on site", "station": "Ayr", "stationNote": "15 to 20 minute walk", "train": "train-to-ayr", "free": true, "price": 0, "family": 3, "tiny": 3, "teen": 2, "keen": 1, "noise": 2, "camp": 0, "gtk": [{"ans": "Fine, expect crowds", "state": "yes", "text": "There&rsquo;s no rule against pushchairs, and in 2026 there was baby changing at each toilet bank. The park and ride buses only take a limited number of unfolded buggies, so I would bring one that folds."}, {"ans": "Allowed, think twice", "state": "check", "text": "It&rsquo;s a public area, so dogs aren&rsquo;t banned, but the crowds are huge and the jets are extremely loud. You&rsquo;re responsible for your dog&rsquo;s safety, and only assistance animals are allowed in the Chill Out Zone, so I would leave yours at home if you can."}, {"ans": "Welcome, no alcohol", "state": "yes", "text": "You can bring your own food and drink, but BBQs and gas stoves aren&rsquo;t allowed. The Low Green is an alcohol free zone apart from the bar area, so I would leave your own alcohol at home."}, {"ans": "Chairs fine, no tents", "state": "check", "text": "Folding chairs and blankets are fine, but you&rsquo;re asked not to bring tents or windbreaks, as they block the crowds and are a fire risk. Chairs, tables and awnings aren&rsquo;t allowed in the car parks either."}, {"ans": "Refill stations", "state": "yes", "text": "In 2026 there were drinking water stations around the festival site. I would bring a refillable bottle and fill it before the flying starts."}, {"ans": "Yes, Low Green", "state": "yes", "text": "There&rsquo;s a Changing Places toilet with a hoist and a height adjustable bench next to the public toilets on the Low Green. RADAR toilets are at the Pavilion too."}, {"ans": "Free for everyone", "state": "yes", "text": "Entry is free, so there&rsquo;s no carer ticket to buy. The two accessible viewing platforms take a disabled visitor plus one companion, first come first served."}, {"ans": "Not confirmed yet", "state": "check", "text": "I couldn&rsquo;t find anything on hearing loops or BSL for the show. If you need either, I would ask the show before you go."}, {"ans": "Welfare marquee", "state": "yes", "text": "In 2026 TLC Welfare had a quiet space in their marquee, on your right as you come in from Wellington Square. It&rsquo;s worth knowing about if someone needs a break from the noise."}, {"ans": "Free to come and go", "state": "yes", "text": "There are no tickets for the seafront, so you can head into town and come back. The site does have a secured perimeter, so allow a little time to get back in when it&rsquo;s busy."}, {"ans": "Welfare points", "state": "yes", "text": "Any steward or police officer can point you to first aid. Free wristbands for children were given out at the Destination South Ayrshire marquees and by the police in 2026, and found children go to the welfare points, so agree a meeting point too as phone signal can be poor."}, {"ans": "Pack a waterproof", "state": "check", "text": "Unfortunately the weather on the day will be what it will be, so plan accordingly. If it&rsquo;s fresh, dress in layers to keep warm. The Chill Out Zone is only partly under cover, and there were no refunds for rain."}]}]};
+  var SITE = 'https://www.ukairshowguide.co.uk/';
+  var SHOWS = DATA.shows, BY = {};
+  SHOWS.forEach(function(s){ BY[s.id] = s; });
+  var MAX = 3, DEFAULT = ['eastbourne','duxford','cosford'];
+
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function link(path){ return /^https?:/.test(path) ? path : SITE + path; }
+
+  // Picked shows: from ?shows=a,b,c, else the last pick on this device, else the default
+  var picked = [];
+  try {
+    var q = new URLSearchParams(location.search).get('shows');
+    if (q) picked = q.split(',');
+    else picked = JSON.parse(localStorage.getItem('ukag-compare') || '[]');
+  } catch (e) {}
+  picked = picked.filter(function(id){ return BY[id]; }).slice(0, MAX);
+  if (picked.length < 2) picked = DEFAULT.slice();
+
+  // Picker
+  var opts = document.getElementById('opts');
+  SHOWS.forEach(function(s){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.dataset.id = s.id; b.textContent = s.short;
+    b.addEventListener('click', function(){ toggle(s.id); });
+    opts.appendChild(b);
+  });
+
+  function toggle(id){
+    var i = picked.indexOf(id), msg = document.getElementById('msg');
+    if (i > -1) {
+      if (picked.length <= 1) { msg.textContent = 'Keep at least one show picked.'; return; }
+      picked.splice(i, 1);
+    } else {
+      if (picked.length >= MAX) { msg.textContent = 'You can compare up to three. Untick one to swap it.'; return; }
+      picked.push(id);
+    }
+    msg.textContent = '';
+    try { localStorage.setItem('ukag-compare', JSON.stringify(picked)); } catch (e) {}
+    render();
+  }
+
+  // Which picked show is best on a measure (ties count for all, nothing if all tie)
+  function best(list, score, low){
+    var vals = list.map(score), top = low ? Math.min.apply(null, vals) : Math.max.apply(null, vals);
+    var winners = list.filter(function(s, i){ return vals[i] === top; });
+    return (winners.length === list.length) ? [] : winners.map(function(s){ return s.id; });
+  }
+
+  function dots(n){ var h = '<span class="dots" aria-hidden="true">'; for (var i = 0; i < 3; i++) h += '<i' + (i < n ? ' class="on"' : '') + '></i>'; return h + '</span>'; }
+  var WORD = ['Not really','Fair','Good','Very good'];
+  var NOISE = ['Quiet','Gentle','Loud at times','Very loud'];
+
+  var GROUPS = [
+    {t:'When and where', rows:[
+      {l:'Dates', v:function(s){ return esc(s.when); }},
+      {l:'Where', v:function(s){ return esc(s.where); }}
+    ]},
+    {t:'Cost', rows:[
+      {l:'Entry', v:function(s){ return esc(s.entry); }, win:function(l){ return best(l, function(s){ return s.price; }, true); }},
+      {l:'Children', v:function(s){ return esc(s.children); }}
+    ]},
+    {t:'Parking and camping', rows:[
+      {l:'Parking', v:function(s){ return esc(s.parking); }},
+      {l:'Camping', v:function(s){ return esc(s.camping); }, win:function(l){ return best(l, function(s){ return s.camp; }); }}
+    ]},
+    {t:'By train', rows:[
+      {l:'Nearest station', v:function(s){ return esc(s.station) + '<small>' + esc(s.stationNote) + '</small>'; }},
+      {l:'Train guide', v:function(s){
+        if (!s.train) return '<small>Coming once the 2027 shuttles are out</small>';
+        var ext = /^https?:/.test(s.train);
+        return '<a href="' + esc(link(s.train)) + '" target="' + (ext ? '_blank' : '_top') + '"' + (ext ? ' rel="noopener"' : '') + '>Train route details</a>';
+      }}
+    ]},
+    {t:'For families', rows:[
+      {l:'Family day out', v:function(s){ return dots(s.family) + WORD[s.family]; }, win:function(l){ return best(l, function(s){ return s.family; }); }},
+      {l:'Little ones', v:function(s){ return dots(s.tiny) + WORD[s.tiny]; }, win:function(l){ return best(l, function(s){ return s.tiny; }); }},
+      {l:'Teenagers', v:function(s){ return dots(s.teen) + WORD[s.teen]; }, win:function(l){ return best(l, function(s){ return s.teen; }); }},
+      {l:'Noise', v:function(s){ return dots(s.noise) + NOISE[s.noise]; }, win:function(l){ return best(l, function(s){ return s.noise; }, true); }}
+    ]},
+    {t:'Good to know', rows:[0,1,2,9,8,11,5].map(function(i){
+      return {l:(DATA.gtkTitles[i] || ''), v:function(s){
+        var g = (s.gtk || [])[i]; if (!g) return '<small>Not checked yet</small>';
+        return '<span class="st ' + esc(g.state) + '">' + esc(g.ans) + '</span>' +
+          '<button type="button" class="more" aria-expanded="false">More</button><span class="long">' + g.text + '</span>';
+      }};
+    })}
+  ];
+
+  function render(){
+    var list = picked.map(function(id){ return BY[id]; }), n = list.length;
+    document.documentElement.style.setProperty('--n', n);
+    [].forEach.call(opts.children, function(b){
+      var on = picked.indexOf(b.dataset.id) > -1;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.disabled = !on && picked.length >= MAX;
+    });
+    document.getElementById('count').innerHTML = '<b>' + n + ' of ' + MAX + '</b> picked';
+
+    // Quick answer cards
+    var tags = {}; list.forEach(function(s){ tags[s.id] = []; });
+    function tag(ids, label){ ids.forEach(function(id){ tags[id].push(label); }); }
+    tag(best(list, function(s){ return s.price; }, true), 'Cheapest');
+    tag(best(list, function(s){ return s.tiny; }), 'Best with little ones');
+    tag(best(list, function(s){ return s.teen; }), 'Best for teenagers');
+    tag(best(list, function(s){ return s.keen; }), 'Best for keen fans');
+    tag(best(list, function(s){ return s.noise; }, true), 'Quietest');
+    list.forEach(function(s){ if (s.camp > 0) tags[s.id].push('Camping on site'); if (s.free) tags[s.id].unshift('Free'); });
+    document.getElementById('cards').innerHTML = list.map(function(s){
+      return '<article class="card"><img src="' + esc(s.img) + '" alt="" loading="lazy"><div class="card-body">' +
+        '<h3>' + esc(s.short) + '</h3><p class="best">Best for: ' + esc(s.best) + '</p>' +
+        (tags[s.id].length ? '<ul class="badges">' + tags[s.id].map(function(t, i){ return '<li' + (t === 'Free' || t === 'Camping on site' ? ' class="alt"' : '') + '>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+        '<a href="' + link(s.page) + '" target="_top">Read the full guide →</a></div></article>';
+    }).join('');
+
+    // Side by side groups
+    var open = {};
+    [].forEach.call(document.querySelectorAll('#table details'), function(d){ open[d.dataset.g] = d.open; });
+    var head = '<div class="row head"><div class="lab">Your shows</div>' + list.map(function(s){ return '<div>' + esc(s.short) + '</div>'; }).join('') + '</div>';
+    document.getElementById('table').innerHTML = GROUPS.map(function(g, gi){
+      var isOpen = (gi in open) ? open[gi] : true;
+      return '<details class="grp" data-g="' + gi + '"' + (isOpen ? ' open' : '') + '><summary><h3>' + esc(g.t) + '</h3><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 5l5 5 5-5"/></svg></span></summary>' +
+        (gi === 0 ? head : '') +
+        g.rows.map(function(r){
+          var wins = (r.win && n > 1) ? r.win(list) : [];
+          return '<div class="row"><div class="lab">' + esc(r.l) + '</div>' + list.map(function(s){
+            return '<div class="cell' + (wins.indexOf(s.id) > -1 ? ' win' : '') + '">' + r.v(s) + '</div>';
+          }).join('') + '</div>';
+        }).join('') + '</details>';
+    }).join('');
+
+    // Keep reading tiles
+    document.getElementById('tiles').innerHTML = list.map(function(s){
+      return '<a class="tile" href="' + link(s.page) + '" target="_top"><img src="' + esc(s.img) + '" alt="" loading="lazy"><span><b>' + esc(s.short) + '</b><em>' + esc(s.when) + '</em><i>Read more →</i></span></a>';
+    }).join('');
+
+    // Keep the pick in the address only on the page's own copy, not inside the Wix site
+    if (/github\.io$/.test(location.hostname)) { try { history.replaceState(null, '', '?shows=' + picked.join(',')); } catch (e) {} }
+  }
+
+  document.getElementById('table').addEventListener('click', function(e){
+    var b = e.target.closest('.more'); if (!b) return;
+    var on = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', on ? 'false' : 'true'); b.textContent = on ? 'More' : 'Less';
+  });
+
+  render();
+})();
+</script>
+
+<!-- mobile-fit: keeps every part of the page inside the screen on phones and tablets. Same block in every page and template. -->
+<style id="mobile-fit">
+  img,video,iframe{max-width:100%}
+  h1,h2,h3,h4,p,li,dd,dt,td,th,a,button,figcaption,label{overflow-wrap:break-word}
+  .cards>*,.tiles>*,.row>*{min-width:0}
+  @media (max-width:440px){.hero h1{font-size:44px}.opt{padding:9px 11px;font-size:14px}.row.head>div{font-size:15px}}
+  @media (pointer:coarse){.opt,.more{min-height:40px}}
+</style>
+<!-- mobile-fit -->
+</body>
+</html>
