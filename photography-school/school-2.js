@@ -327,7 +327,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           "<ol><li><strong>Technique and settings.</strong> Free, and the biggest improvement of all: shutter priority, continuous autofocus, short bursts and smooth panning.</li>" +
           "<li><strong>Batteries and memory cards.</strong> At least two spare batteries per camera, and a fast, reliable card. Running out mid display is a common first season mistake.</li>" +
           "<li><strong>A longer lens.</strong> If your aircraft are always small, more reach helps most. A 70 to 300mm is a good first step, and a 100 to 400mm or 150 to 600mm type zoom is where many people settle.</li>" +
-          "<li><strong>The camera body.</strong> Upgrade when the body itself is the limit: slow autofocus, a small buffer (the memory that holds photos before they are written to the card), or a burst slower than about six frames per second.</li></ol>" +
+          "<li><strong>The camera body.</strong> Upgrade when the body itself is the limit: slow autofocus, a small buffer (the memory that holds photos before they are written to the card), or a burst slower than about five frames per second.</li></ol>" +
           "<p>Buying used is a good way to stretch a budget. A used body often leaves more money for the lens, and the lens usually makes the bigger difference.</p>" +
           "<h4>Carrying it all day</h4>" +
           "<p>A long lens feels light at nine in the morning and heavy at four in the afternoon. Plan for comfort:</p>" +

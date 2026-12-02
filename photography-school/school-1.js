@@ -80,7 +80,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           "<li><strong>Shutter speed.</strong> How long the shutter stays open, in fractions of a second. 1/1000 is fast and freezes a jet. 1/320 is slower and lets a propeller blur. In shutter priority you change it with the main control dial.</li>" +
           "<li><strong>Auto ISO.</strong> ISO is how sensitive the camera is to light. Auto ISO lets the camera raise or lower it as the light changes, so your shutter speed stays where you set it. I set a maximum of 1200, which keeps files clean. Look in the shooting menu, often under ISO settings.</li>" +
           "<li><strong>Focus mode.</strong> Continuous autofocus keeps adjusting focus as the aircraft moves. It is called AF-C on many cameras and AI Servo on Canon. You may find it on a button, a switch or the quick menu.</li>" +
-          "<li><strong>Drive mode.</strong> This decides how many photos the camera takes while you hold the shutter button. Set continuous high, sometimes called burst, and take short bursts of 3 to 5 frames. Look for a button marked with stacked rectangles, or a drive dial.</li></ol>" +
+          "<li><strong>Drive mode.</strong> This decides how many photos the camera takes while you hold the shutter button. Set continuous high, sometimes called burst, and take short bursts of 3 to 5 frames. Look for a button marked with stacked rectangles, or a drive dial. If you are in the market for a new camera, look for one that shoots at least 5 frames per second. That gives you a better chance of getting the shot on take-off, as a display team crosses in front of you, or in those tight turns. If yours is slower, that's fine: there's no right or wrong, it just helps.</li></ol>" +
           "<h4>Two more worth a look</h4>" +
           "<p>Exposure compensation brightens or darkens the picture. It is usually a button or dial marked with plus and minus. Image quality set to RAW, or RAW plus JPEG, gives you more room to fix a dark underside later. Module 2 covers both.</p>" +
           "<h4>Finding them on your camera</h4>" +
@@ -307,7 +307,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           "<h4>Anticipate, do not react</h4>" +
           "<p>By the time you see a moment and press the button, it has often gone. Start the burst a fraction early, as the aircraft approaches the spot. Watching a display once from start to finish, or watching videos of it beforehand, helps you learn where these moments happen.</p>" +
           "<h4>How fast does your camera need to be?</h4>" +
-          "<p>Around 6 frames per second or more is very useful, but if your camera only manages 3, that is completely fine. Timing matters more than speed. A faster camera gives you more choice within a moment, not better moments.</p>" +
+          "<p>Around 5 frames per second or more is very useful, but if your camera only manages 3, that is completely fine. Timing matters more than speed. A faster camera gives you more choice within a moment, not better moments.</p>" +
           "<p>As you gain experience you will take fewer photos, because you know what you want. Fewer frames means less sorting at home, more battery and more card space for the end of the day.</p>",
         kit: {
           phone: "Hold the shutter button, or slide it on some phones, to take a burst. Phones can slow down on long bursts too, so keep them short.",
