@@ -28,7 +28,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           entry: "A kit lens is ideal on the static and for anything taxiing close by. For the flying, a 70 to 300mm type zoom is the most useful first upgrade. It is also a good set-up if you are on a budget, or simply want better memories of the day than a phone can give.",
           keen: "Your long lens covers the display, so the risk is going too tight. Carry a wider lens or a phone as well, because the best scenes on the ground rarely need 600mm."
         },
-        tryIt: "Take your camera to a road, park or airport viewing area and photograph something moving at three focal lengths: widest, middle and longest. At home, decide which gave a usable picture, and write down the longest focal length you would trust at a show.",
+        tryIt: "Take your camera to a road, park or airport viewing area and photograph something moving at three focal lengths: widest, middle and longest. At home, decide which gave a usable picture, and write down the longest focal length you would trust at a show. Knowing how far your lens really reaches means you only shoot when an aircraft is close enough to fill the frame, instead of holding the shutter button down on every pass. That saves your memory card and your battery, and leaves you far fewer photos to sort through.",
         checklist: [
           "I know the focal length range of my lens or phone cameras",
           "I know whether my camera has a crop or full frame sensor",
