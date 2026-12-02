@@ -232,7 +232,7 @@
       (x.hook?'<div class="hook">'+esc(x.hook)+'</div>':'')+
       (x.why?'<p class="muted"><b>Why viewers want it:</b> '+esc(x.why)+'</p>':'')+
       '<p class="muted">'+(x.filmWhen?'<b>When to film:</b> '+esc(x.filmWhen)+'. ':'')+(page?'<b>Links to:</b> '+page:'')+'</p>'+
-      '<div class="btns no-print" style="margin:16px 0 22px"><button class="btn go" id="read">Read on teleprompter</button><button class="btn" id="copy">Copy script</button><button class="btn" id="txt">Download script</button>'+
+      '<div class="btns no-print" style="margin:16px 0 22px"><button class="btn go" id="tp">Send to Teleprompter</button><button class="btn" id="read">Quick read</button><button class="btn" id="copy">Copy script</button><button class="btn" id="txt">Download script</button>'+
       '<button class="btn" id="edit">'+(editing?'Done editing':'Edit script')+'</button><button class="btn" id="ai">'+(x.script&&x.script.length&&!x.mine?'Rewrite with AI':'Write with AI')+'</button><button class="btn" onclick="print()">Print</button>'+
       (x.mine?'<button class="btn red" id="del">Delete idea</button>':(YS.store.get('edit:'+id,null)?'<button class="btn" id="reset">Undo my edits</button>':''))+'</div>'+
       '<div id="aiState"></div>'+
@@ -251,6 +251,7 @@
     $$('.shot input',ep).forEach(function(c){c.onchange=function(){var t=YS.store.get('shots:'+id,[]),i=+c.dataset.i;t=t.filter(function(v){return v!==i});if(c.checked)t.push(i);YS.store.set('shots:'+id,t);renderEpisode(id)}});
     $('#myNotes').oninput=function(){YS.store.set('notes:'+id,this.value)};
     $('#read').onclick=function(){var cur=YS.idea(id);if(!cur.script||!cur.script.length)return YS.toast('No script yet');YS.prompter(cur.title,cur.script)};
+    $('#tp').onclick=function(){var cur=YS.idea(id);if(!cur.script||!cur.script.length)return YS.toast('No script yet');YS.toTeleprompter(cur)};
     $('#copy').onclick=function(){YS.copy(YS.scriptText(YS.idea(id),false))};
     $('#txt').onclick=function(){var cur=YS.idea(id);YS.download(id+'-script.txt',cur.title.toUpperCase()+'\n\n'+YS.scriptText(cur,true)+'\n','text/plain')};
     $('#edit').onclick=function(){if(editing)saveEdits(id);editing=!editing;renderEpisode(id)};

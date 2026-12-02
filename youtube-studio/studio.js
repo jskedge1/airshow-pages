@@ -90,6 +90,19 @@
   YS.camChip = function(c){return '<span class="cam '+c+'" title="'+YS.esc((YS.CAMS[c]||{}).name||c)+'">'+c+'</span>'};
   YS.seriesChip = function(s){var x=YS.SERIES[s]||{name:s,color:'#9FB3C4'};return '<span class="chip" style="color:'+x.color+';border-color:'+x.color+'66;background:'+x.color+'1a">'+YS.esc(x.name)+'</span>'};
 
+  /* ---------- Hand a script to the Teleprompter app (../teleprompter/, same site so same storage) ----------
+     Adds or updates a script with id "ys-<idea id>" in the Teleprompter's own list (localStorage "tp.scripts"),
+     makes it the current script, then opens the Teleprompter. Part names become [CUE] labels. */
+  YS.toTeleprompter = function(idea){
+    var text=idea.title+'\n\n'+(idea.script||[]).map(function(p){return '['+String(p.part).replace(/[\[\]]/g,'').toUpperCase()+'] '+String(p.say||'').trim()}).join('\n\n');
+    var list;try{list=JSON.parse(localStorage.getItem('tp.scripts'))}catch(e){list=null}
+    if(!Array.isArray(list))list=[];
+    var id='ys-'+idea.id,old=list.filter(function(s){return s.id===id})[0];
+    if(old)old.text=text;else list.unshift({id:id,text:text});
+    try{localStorage.setItem('tp.scripts',JSON.stringify(list));localStorage.setItem('tp.current',JSON.stringify(id))}catch(e){YS.toast('Could not save the script for the Teleprompter');return}
+    location.href='../teleprompter/index.html';
+  };
+
   /* ---------- Calendar file (.ics) for iPhone and Apple Watch alerts ---------- */
   YS.ics = function(events,calName){
     function e(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
