@@ -114,7 +114,7 @@
       <div class="panel">
         <div class="kicker">Take log</div><h2>Good moments</h2>
         <p class="muted">Every clap is logged with the time. Tap Mark moment when something great happens (a close pass, a good line) so you can find it in the edit.</p>
-        <div class="btns"><button class="btn go" id="mark">Mark moment</button><button class="btn" id="csv">Download log</button><button class="btn" id="clearLog">Clear</button></div>
+        <input type="text" id="markNote" placeholder="What happened? e.g. Typhoon low pass, great line" style="margin-bottom:8px"><div class="btns"><button class="btn go" id="mark">Mark moment</button><button class="btn" id="csv">Download log</button><button class="btn" id="clearLog">Clear</button></div>
         <table class="log" style="width:100%;margin-top:12px" id="log"></table>
       </div>
     </div>
@@ -223,7 +223,7 @@
       if(a==='next'){$('#take').value=(parseInt($('#take').value,10)||0)+1;paint()}
       if(a==='clap'){beep();el.classList.add('flash');setTimeout(function(){el.classList.remove('flash')},160);logIt('Clap','Scene '+$('#scene').value+' take '+$('#take').value+($('#slate').value?' ('+$('#slate').value+')':''))}};
   };
-  $('#mark').onclick=function(){var n=prompt('What happened? (optional)','');if(n===null)return;logIt('Moment',n||'Good moment');YS.toast('Marked')};
+  $('#mark').onclick=function(){var n=$('#markNote').value.trim();logIt('Moment',n||'Good moment');$('#markNote').value='';YS.toast('Marked')};
   $('#csv').onclick=function(){var L=st('log',[]).slice().reverse();YS.download('take-log-'+show().key+'.csv','Date,Time,Type,Note\n'+L.map(function(r){return [$('#date').value,r.time,r.type,'"'+String(r.label).replace(/"/g,'""')+'"'].join(',')}).join('\n')+'\n','text/csv')};
   $('#clearLog').onclick=function(){if(confirm('Clear the take log for this show?')){sst('log',[]);renderLog()}};
 
