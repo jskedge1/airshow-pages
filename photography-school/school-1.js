@@ -47,6 +47,12 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           "<p>The RAF Air Show at Cosford is a good example. There you are photographing into the sun for most of the day. By late afternoon the sun has moved round to your left, and the light works well for shots facing east.</p>" +
           "<h4>Afternoon: the flying display</h4>" +
           "<p>The flying programme often runs for several hours, with a mix of fast jets, propeller aircraft, helicopters and display teams. Each type needs slightly different settings, which later modules cover. Short gaps between displays are your chance to check photos, swap cards and change batteries.</p>" +
+          "<h4>Preparation is key</h4>" +
+          "<p>Those gaps are short, so a quick change depends on how you pack. People spend a lot on the camera and lens, then very little on cases and the small accessories that keep the day running.</p>" +
+          "<ul><li><strong>Memory cards:</strong> keep them in a card holder, not loose in a pocket.</li>" +
+          "<li><strong>Spare batteries:</strong> keep them charged in a battery bag or case.</li>" +
+          "<li><strong>Keep them handy:</strong> put cards and batteries at the top of your bag, or somewhere you can reach straight away. You never know when you will need them, and I have been caught out a few times myself.</li>" +
+          "<li><strong>Everything within reach:</strong> keep all your accessories in one easy-to-reach place, so a change takes seconds rather than minutes.</li></ul>" +
           "<h4>Arrivals and departures days</h4>" +
           "<p>Some larger shows have days before or after the main event when display and static aircraft fly in or out. These can be quieter, and they give you take-offs and landings you will not see during the display. Access, tickets and timings vary a lot, so check with each show rather than assuming.</p>" +
           "<h4>A few rules worth knowing</h4>" +
