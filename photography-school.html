@@ -155,7 +155,7 @@ const img=k=>'photography-hub-img/'+(PH[k]||'f16-pan')+'.jpg';
 const LV={Foundation:'F',Core:'C',Advanced:'A'};
 
 /* ---------- Diagrams (navy panels) ---------- */
-const W='#EAF1F6',T='#5FD3CE',R='#ff7b7b',A='#F2B33D',P='#b7a3ec',D='#8fa6ba',BG='#13293C';
+const C0='#071420',W='#EAF1F6',T='#5FD3CE',R='#ff7b7b',A='#F2B33D',P='#b7a3ec',D='#8fa6ba',BG='#13293C';
 const tx=(x,y,s,c,z,a,w)=>`<text x="${x}" y="${y}" fill="${c||W}" font-size="${z||15}" text-anchor="${a||'middle'}" font-weight="${w||600}">${s}</text>`;
 const jetOld=(x,y,s,c,r)=>`<g transform="translate(${x},${y}) rotate(${r||0}) scale(${s||1})" fill="${c||W}"><path d="M-40 0 L30 -4 L40 0 L30 4 Z"/><path d="M0 -2 L-12 -26 L-4 -26 L12 -2 Z M0 2 L-12 26 L-4 26 L12 2 Z M-34 -1 L-40 -12 L-36 -12 L-28 -1 Z"/></g>`;
 /* Aircraft in the diagrams: the site's own top-down pictures, the Red Arrows Hawk (hub-img/red-arrows-hawk.webp)
@@ -165,11 +165,43 @@ const AC={hawk:['hub-img/red-arrows-hawk.webp',148/180],typhoon:['hub-img/typhoo
 const jet=(x,y,s,c,r,k)=>{const a=AC[k||'hawk'],L=88*(s||1),Wd=L*a[1];return `<g transform="translate(${x},${y}) rotate(${(r||0)+90})"${c===D?' opacity=".4"':''}><image href="${a[0]}" x="${-Wd/2}" y="${-L/2}" width="${Wd}" height="${L}"/></g>`};
 const svg=(w,h,b,l)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}">${b}</svg>`;
 const DIAG={
- 'exposure-triangle':()=>svg(900,380,`<polygon points="450,40 160,320 740,320" fill="none" stroke="${T}" stroke-width="4"/>`+
-   tx(450,30,'SHUTTER SPEED',T,18,'middle',800)+tx(450,62,'freezes or blurs movement',D,14)+
-   tx(130,350,'APERTURE (f-number)',A,18,'middle',800)+tx(130,372,'how much is sharp front to back',D,14)+
-   tx(770,350,'ISO',P,18,'middle',800)+tx(770,372,'brightness boost, more noise',D,14)+
-   tx(450,200,'Airshow rule of thumb:',W,18,'middle',700)+tx(450,226,'set the shutter for the aircraft,',W,16)+tx(450,250,'let auto ISO do the rest',W,16),'Shutter, aperture and ISO as a triangle'),
+ 'exposure-triangle':()=>{
+   /* mini pictures for each corner */
+   const panel=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#17405c" stroke="#2E4E68"/>`;
+   const blurJet=(x,y)=>[0,1,2,3,4,5].map(i=>`<g opacity="${i===5?1:.12+i*.05}">${jet(x-30+i*6,y,.62,W,0,'hawk')}</g>`).join('');
+   const iris=(x,y,r,open)=>{let pts=[];for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;pts.push((x+Math.cos(a)*r*open).toFixed(1)+','+(y+Math.sin(a)*r*open).toFixed(1))}
+     return `<circle cx="${x}" cy="${y}" r="${r}" fill="#0b1b28" stroke="${A}" stroke-width="3"/>`+[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3;return `<path d="M${x} ${y} L${x+Math.cos(a)*r} ${y+Math.sin(a)*r} A${r} ${r} 0 0 1 ${x+Math.cos(a+Math.PI/3)*r} ${y+Math.sin(a+Math.PI/3)*r}Z" fill="#2E4E68" stroke="#0b1b28"/>`}).join('')+`<polygon points="${pts.join(' ')}" fill="#cfe9ff"/>`};
+   let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+   const noise=(x,y,w,h,n)=>{let d='';for(let i=0;i<n;i++)d+=`<rect x="${(x+rnd()*w).toFixed(1)}" y="${(y+rnd()*h).toFixed(1)}" width="2.4" height="2.4" fill="${rnd()>.5?'#ffffff':'#ff9b9b'}" opacity="${(.35+rnd()*.5).toFixed(2)}"/>`;return d};
+   const sky=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#5b8fb8"/>`+jet(x+w/2,y+h/2,.55,W,-10,'hawk');
+   const arrow=(x1,y1,x2,y2,c)=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="3" marker-end="url(#xa)"/>`;
+   return svg(1000,600,
+   `<defs><marker id="xa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="${D}"/></marker><filter id="xb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter></defs>`+
+   `<polygon points="500,150 250,440 750,440" fill="#32b4af10" stroke="${T}" stroke-width="4" stroke-linejoin="round"/>`+
+   /* centre */
+   `<circle cx="500" cy="345" r="62" fill="#0b1b28" stroke="${W}" stroke-opacity=".25"/>`+
+   `<g transform="translate(500,328)" fill="none" stroke="${W}" stroke-width="3"><rect x="-26" y="-14" width="52" height="34" rx="5"/><circle cx="0" cy="3" r="10"/><path d="M-10 -14 l5 -8 h10 l5 8"/></g>`+
+   tx(500,375,'EXPOSURE',W,14,'middle',800)+tx(500,392,'how bright the photo is',D,12)+
+   /* shutter (top) */
+   tx(500,24,'SHUTTER SPEED',T,20,'middle',800)+tx(500,44,'freezes or blurs movement',D,14)+
+   panel(330,56,160,84)+jet(410,98,.62,W,0,'hawk')+tx(410,135,'1/2000s: frozen',W,13)+
+   panel(510,56,160,84)+blurJet(600,98)+tx(590,135,'1/60s: motion blur',W,13)+
+   /* aperture (bottom left) */
+   tx(150,470,'APERTURE',A,20,'middle',800)+tx(150,490,'f-number: how much is sharp',D,14)+
+   iris(85,545,34,.9)+tx(85,592,'f/4 wide open',W,13)+
+   iris(215,545,34,.38)+tx(215,592,'f/11 small hole',W,13)+
+   panel(40,330,210,90)+`<g filter="url(#xb)"><rect x="55" y="350" width="40" height="55" fill="#8fa6ba" opacity=".5"/><rect x="200" y="345" width="38" height="62" fill="#8fa6ba" opacity=".5"/><circle cx="120" cy="352" r="9" fill="#5FD3CE" opacity=".4"/></g>`+jet(145,375,.7,W,0,'typhoon')+tx(145,430,'f/4: soft background',D,12)+
+   /* iso (bottom right) */
+   tx(850,470,'ISO',P,20,'middle',800)+tx(850,490,'brightness boost, more grain',D,14)+
+   sky(765,515,80,60)+tx(805,592,'ISO 200 clean',W,13)+
+   sky(875,515,80,60)+noise(875,515,80,60,170)+tx(915,592,'ISO 6400 grainy',W,13)+
+   panel(750,330,210,90)+tx(855,360,'Dull day?',W,15,'middle',700)+tx(855,382,'Let ISO rise before',D,13)+tx(855,400,'you slow the shutter',D,13)+
+   /* trade-off arrows along the sides */
+   arrow(392,250,330,325,D)+tx(300,262,'Faster shutter needs',D,13,'end')+tx(300,279,'a wider aperture...',D,13,'end')+
+   arrow(608,250,670,325,D)+tx(700,262,'...or a higher ISO',D,13,'start')+tx(700,279,'to keep it bright',D,13,'start')+
+   /* airshow rule */
+   `<rect x="330" y="455" width="340" height="66" rx="8" fill="${T}"/>`+tx(500,482,'Airshow starting point',C0,15,'middle',800)+tx(500,506,'Shutter priority, Auto ISO',C0,15,'middle',700),
+   'Exposure triangle with pictures: a sharp and a blurred Red Arrows Hawk for shutter speed, wide and small apertures, and clean and grainy ISO')},
  'shutter-props':()=>{const p=(x,b,l,s,c)=>(b?`<circle cx="${x}" cy="130" r="70" fill="${W}" fill-opacity=".14"/><circle cx="${x}" cy="130" r="70" fill="none" stroke="${W}" stroke-opacity=".35"/>`:`<g stroke="${W}" stroke-width="12" stroke-linecap="round"><line x1="${x}" y1="130" x2="${x+8}" y2="62"/><line x1="${x}" y1="130" x2="${x-62}" y2="162"/><line x1="${x}" y1="130" x2="${x+56}" y2="172"/></g>`)+`<circle cx="${x}" cy="130" r="14" fill="${A}"/>`+tx(x,240,l,c,21,'middle',800)+tx(x,266,s,D,15);
    return svg(900,290,p(150,0,'1/1000s','Frozen: looks parked',R)+p(450,1,'1/320s','Some blur: where to start',A)+p(750,1,'1/250 to 1/160s','Fuller disc as panning improves',T),'Propeller frozen at fast shutter and blurred at slow shutter')},
  'panning':()=>svg(900,330,`<path d="M100 120 Q450 40 800 120" fill="none" stroke="${D}" stroke-dasharray="6 6"/>`+jet(160,108,1,D,-12,'typhoon')+jet(450,62,1.1,W,0,'typhoon')+jet(740,108,1,D,12,'typhoon')+
