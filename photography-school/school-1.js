@@ -20,7 +20,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           "<ul><li><strong>Phone:</strong> the static park, crowd scenes, the flight line, big formations, smoke and short video. Avoid pinching in to heavy digital zoom on distant aircraft, as it only enlarges the dot.</li>" +
           "<li><strong>Compact or bridge camera:</strong> a bridge camera's long zoom reaches further than many people expect. Its smaller sensor gets noisy, or grainy, in dull light, so bright days suit it best.</li>" +
           "<li><strong>Entry DSLR or mirrorless with a kit lens:</strong> excellent on the static, and fine for take-offs, landings and taxiing aircraft that pass close to you.</li>" +
-          "<li><strong>Long zoom on a faster body:</strong> the whole flying display, close crops of the cockpit and fast continuous shooting. It is heavier, so think about carrying it all day.</li></ul>" +
+          "<li><strong>Long zoom on a faster body:</strong> the whole flying display, close crops of the cockpit and fast continuous shooting. It can be heavy, so think about carrying it all day. That matters less than it used to: modern mirrorless bodies and lenses are much lighter than the old DSLR set-ups, and many people are moving to a lighter kit for exactly that reason.</li></ul>" +
           "<h4>Use what you have first</h4>" +
           "<p>I would shoot a show or two with your current camera before you buy anything. You will quickly find out what held you back, and that is the thing worth upgrading. For most people it is the lens, not the camera body.</p>",
         kit: {

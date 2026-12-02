@@ -335,6 +335,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           "<li>A backpack style camera bag spreads the load better than a shoulder bag on the long walk from the car park.</li>" +
           "<li>A monopod takes the lens weight on the crowd line while leaving you free to pan.</li>" +
           "<li>Take only what you will use. Many people shoot the whole day on one long zoom and a phone.</li>" +
+          "<li>Think about weight when you upgrade. Mirrorless bodies and their lenses have become much lighter than the DSLR kit of a few years ago, and plenty of airshow photographers are switching to a lighter set-up so they can carry it all day.</li>" +
           "<li>Rest the camera between displays instead of holding it ready for hours.</li>" +
           "<li>A small folding stool, where the show allows it, saves your back between displays.</li></ul>" +
           "<p>A lighter kit you carry happily all day will take better pictures than a heavy one left in the car.</p>",
