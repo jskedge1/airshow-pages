@@ -90,10 +90,17 @@ img{display:block}
 .cell small{display:block;color:var(--muted);font-size:14px}
 .cell a{color:var(--teal-dark);font-weight:700}
 .win{background:#EAF7F6}
-.win::after{content:"Best of these";display:block;margin-top:4px;font-size:12px;font-weight:700;color:var(--teal-dark);text-transform:uppercase;letter-spacing:.04em}
-.dots{display:inline-flex;gap:4px;vertical-align:middle;margin-right:6px}
-.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.dots i.on{background:var(--teal-dark)}
+.win::after{content:"\2605\00a0 Best of these";display:inline-block;margin-top:8px;padding:3px 9px 4px;border-radius:999px;background:var(--teal);color:var(--navy-deep);font-size:12px;font-weight:700;line-height:1.2}
+.meter{display:grid;gap:7px;max-width:190px}
+.meter-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.meter-top b{font-weight:700;color:var(--navy);font-size:15px}
+.meter-top small{color:var(--muted);font-size:13px;white-space:nowrap}
+.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.bar i{height:8px;border-radius:4px;background:var(--grey)}
+.bar i.on{background:var(--teal-dark)}
+.win .bar i.on{background:var(--teal)}
+.bar.loud i.on{background:#E08A3C}
+.bar.loud i.on:nth-child(3){background:var(--red)}
 .st{display:inline-block;font-weight:700;font-size:14px;padding:2px 8px 3px;border-radius:4px}
 .st.yes{background:#E3F4EA;color:#1D6B3A}
 .st.no{background:#FBE6E6;color:#9B2C2C}
@@ -126,6 +133,9 @@ img{display:block}
   .row.head>div{font-size:17px}
   .row>div{padding:10px 8px}
   .cell{font-size:14px}
+  .meter-top small{display:none}
+  .meter-top b{font-size:14px}
+  .win::after{content:"\2605\00a0 Best";padding:2px 8px 3px}
 }
 @media (prefers-reduced-motion:reduce){
   .card img,.tile img,.tile,.opt,.chev{transition:none}
@@ -230,7 +240,12 @@ img{display:block}
     return (winners.length === list.length) ? [] : winners.map(function(s){ return s.id; });
   }
 
-  function dots(n){ var h = '<span class="dots" aria-hidden="true">'; for (var i = 0; i < 3; i++) h += '<i' + (i < n ? ' class="on"' : '') + '></i>'; return h + '</span>'; }
+  // Score bar: the word, a small score out of 3 and a three part bar
+  function meter(n, words, loud){
+    var h = '<div class="meter"><div class="meter-top"><b>' + words[n] + '</b><small>' + n + ' of 3</small></div><div class="bar' + (loud ? ' loud' : '') + '" aria-hidden="true">';
+    for (var i = 0; i < 3; i++) h += '<i' + (i < n ? ' class="on"' : '') + '></i>';
+    return h + '</div></div>';
+  }
   var WORD = ['Not really','Fair','Good','Very good'];
   var NOISE = ['Quiet','Gentle','Loud at times','Very loud'];
 
@@ -256,10 +271,10 @@ img{display:block}
       }}
     ]},
     {t:'For families', rows:[
-      {l:'Family day out', v:function(s){ return dots(s.family) + WORD[s.family]; }, win:function(l){ return best(l, function(s){ return s.family; }); }},
-      {l:'Little ones', v:function(s){ return dots(s.tiny) + WORD[s.tiny]; }, win:function(l){ return best(l, function(s){ return s.tiny; }); }},
-      {l:'Teenagers', v:function(s){ return dots(s.teen) + WORD[s.teen]; }, win:function(l){ return best(l, function(s){ return s.teen; }); }},
-      {l:'Noise', v:function(s){ return dots(s.noise) + NOISE[s.noise]; }, win:function(l){ return best(l, function(s){ return s.noise; }, true); }}
+      {l:'Family day out', v:function(s){ return meter(s.family, WORD); }, win:function(l){ return best(l, function(s){ return s.family; }); }},
+      {l:'Little ones', v:function(s){ return meter(s.tiny, WORD); }, win:function(l){ return best(l, function(s){ return s.tiny; }); }},
+      {l:'Teenagers', v:function(s){ return meter(s.teen, WORD); }, win:function(l){ return best(l, function(s){ return s.teen; }); }},
+      {l:'Noise', v:function(s){ return meter(s.noise, NOISE, true); }, win:function(l){ return best(l, function(s){ return s.noise; }, true); }}
     ]},
     {t:'Good to know', rows:[0,1,2,9,8,11,5].map(function(i){
       return {l:(DATA.gtkTitles[i] || ''), v:function(s){
