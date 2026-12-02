@@ -137,7 +137,6 @@ body.inhub .side{position:static;max-height:none}
 <main id="app"></main>
 <footer class="foot"><div class="in">Your progress and ticks are saved in this browser only. Settings in this course are starting points: every show, aircraft and camera is a little different, so check your shots and adjust as you go. Always follow the show's own rules on the crowd line.</div></footer>
 
-<script src="forum-planes.js"></script>
 <script src="photography-school/school-1.js"></script>
 <script src="photography-school/school-2.js"></script>
 <script>
@@ -159,8 +158,11 @@ const LV={Foundation:'F',Core:'C',Advanced:'A'};
 const W='#EAF1F6',T='#5FD3CE',R='#ff7b7b',A='#F2B33D',P='#b7a3ec',D='#8fa6ba',BG='#13293C';
 const tx=(x,y,s,c,z,a,w)=>`<text x="${x}" y="${y}" fill="${c||W}" font-size="${z||15}" text-anchor="${a||'middle'}" font-weight="${w||600}">${s}</text>`;
 const jetOld=(x,y,s,c,r)=>`<g transform="translate(${x},${y}) rotate(${r||0}) scale(${s||1})" fill="${c||W}"><path d="M-40 0 L30 -4 L40 0 L30 4 Z"/><path d="M0 -2 L-12 -26 L-4 -26 L12 -2 Z M0 2 L-12 26 L-4 26 L12 2 Z M-34 -1 L-40 -12 L-36 -12 L-28 -1 Z"/></g>`;
-/* Aircraft in the diagrams: the site's own top-down drawings from forum-planes.js (Red Arrows Hawk T1 and RAF Typhoon), nose pointing right. A grey colour (D) draws it faded. */
-const jet=(x,y,s,c,r,k)=>window.ForumPlanes?`<g transform="translate(${x},${y}) rotate(${r||0}) scale(${(s||1)*0.85}) translate(-50,-50)"${c===D?' opacity=".4"':''}>${ForumPlanes.g(k||'hawk')}</g>`:jetOld(x,y,s,c,r);
+/* Aircraft in the diagrams: the site's own top-down pictures, the Red Arrows Hawk (hub-img/red-arrows-hawk.webp)
+   and the RAF Typhoon (hub-img/typhoon-top.webp), as used on My Airshow Hub. Both point nose up, so they are turned to
+   point right. A grey colour (D) draws the aircraft faded. */
+const AC={hawk:['hub-img/red-arrows-hawk.webp',148/180],typhoon:['hub-img/typhoon-top.webp',241/360]};
+const jet=(x,y,s,c,r,k)=>{const a=AC[k||'hawk'],L=88*(s||1),Wd=L*a[1];return `<g transform="translate(${x},${y}) rotate(${(r||0)+90})"${c===D?' opacity=".4"':''}><image href="${a[0]}" x="${-Wd/2}" y="${-L/2}" width="${Wd}" height="${L}"/></g>`};
 const svg=(w,h,b,l)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}">${b}</svg>`;
 const DIAG={
  'exposure-triangle':()=>svg(900,380,`<polygon points="450,40 160,320 740,320" fill="none" stroke="${T}" stroke-width="4"/>`+
