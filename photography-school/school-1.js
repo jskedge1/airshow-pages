@@ -44,6 +44,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           "<p>When the gates open, the flying has usually not started. This is the time for the static display, the aircraft parked on the ground for you to walk around. The crowds are thinner, the light is often softer and you can take your time. I head there first.</p>" +
           "<h4>Before the flying: find your spot</h4>" +
           "<p>Before the display starts, I pick a place on the crowd line, the fence or barrier that separates the public from the display area. Look at where the sun is. If it is behind you, the aircraft will be lit on the side facing you. If you are facing into it, undersides go dark and the sky glares. The sun moves through the day, so a spot that is perfect at lunchtime may face into the light by late afternoon.</p>" +
+          "<p>The RAF Air Show at Cosford is a good example. There you are photographing into the sun for most of the day. By late afternoon the sun has moved round to your left, and the light works well for shots facing east.</p>" +
           "<h4>Afternoon: the flying display</h4>" +
           "<p>The flying programme often runs for several hours, with a mix of fast jets, propeller aircraft, helicopters and display teams. Each type needs slightly different settings, which later modules cover. Short gaps between displays are your chance to check photos, swap cards and change batteries.</p>" +
           "<h4>Arrivals and departures days</h4>" +
