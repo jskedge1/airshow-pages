@@ -84,6 +84,7 @@ PAGES = [
     ('/my-airshow-hub', 'my-airshow-hub.html', COMMUNITY, 'My Airshow Hub', 'Log in to plan your shows, save aircraft and follow show day updates.', 'hub log in login sign up members planner checklist account'),
     ('/my-airshow-hub?p=forum', 'forum-clean.html', COMMUNITY, 'Airshow Forum', 'Ask questions and chat with other visitors.', 'forum chat questions members community'),
     ('/groups', 'groups-header.html', COMMUNITY, 'Airshow Groups', 'A group for every show.', 'groups community'),
+    ('/blog', 'airshow-blog.html', COMMUNITY, 'Airshow Blog', 'Longer reads on planning, photography and guide news, plus my social posts.', 'blog posts articles read social facebook instagram'),
     ('/youtube', 'youtube.html', COMMUNITY, 'Airshow Videos', 'My airshow videos, sorted by show.', 'youtube videos watch'),
     ('/airshow-traders', 'traders/directory.html', COMMUNITY, 'Airshow Traders', 'Small businesses you can find at the shows.', 'traders stalls shop merch businesses'),
     ('/how-my-airshow-hub-works', 'join-my-airshow-hub.html', COMMUNITY, 'How My Airshow Hub Works', 'How the free hub works and how to join in about a minute.', 'hub how it works join sign up free account planner'),

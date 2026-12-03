@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prompter">
+<meta name="theme-color" content="#0b0d10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Teleprompter</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- =============== EDITOR =============== -->
+<section id="editor" class="page screen">
+  <div class="note hidden" id="previewNote">Preview inside Claude: the camera, microphone, recording, saving and the remote are switched off here, so the words scroll on black. They all work in the real app in Safari on your iPhone or iPad.</div>
+  <div class="head">
+    <div class="titlebar">
+      <h1><i></i>Teleprompter</h1>
+      <button class="chip" id="takesBtn">Takes <b id="takesCount" class="hidden">0</b></button>
+      <button class="chip icon" id="moreBtn" aria-label="More options">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+    </div>
+    <div class="pick">
+      <select id="scriptSel" aria-label="Choose a script"></select>
+      <button class="chip" id="newBtn">New</button>
+      <button class="chip danger" id="delBtn">Delete</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="col">
+      <div class="fmt" id="fmt" aria-label="Add formatting">
+        <button data-ins="[PAUSE]" class="c-pause">Pause</button>
+        <button data-ins="[SLOW]" class="c-slow">Slow</button>
+        <button data-ins="[FAST]" class="c-fast">Fast</button>
+        <button data-ins="[NORMAL]">Normal</button>
+        <button data-ins="[SMILE]">Cue</button>
+        <button data-wrap="**" class="f-b">Bold</button>
+        <button data-wrap="==" class="f-hl">Highlight</button>
+        <button data-speaker>Speaker</button>
+        <button data-help>Help</button>
+      </div>
+      <textarea id="script" placeholder="Type or paste your script here…" spellcheck="true"></textarea>
+      <div class="count" id="count"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="settings">
+      <h3>Scrolling</h3>
+      <div class="row"><label>Scroll speed<small id="speedHint"></small></label>
+        <div class="rng"><input type="range" id="sSpeed" min="1" max="30" step="1"><output id="oSpeed"></output></div></div>
+      <div class="row"><label>Target time<small id="targetHint">Sets the speed so you finish on time</small></label>
+        <input class="txt" id="target" inputmode="text" placeholder="e.g. 1:30" autocomplete="off"></div>
+      <div class="row"><label>Countdown 3‑2‑1</label><span class="sw"><input type="checkbox" id="tCount"><span></span></span></div>
+      <div class="row" id="voiceRow"><label>Follow my voice<small>Scrolls as you speak and waits when you stop</small></label><span class="sw"><input type="checkbox" id="tVoice"><span></span></span></div>
+
+      <h3>Words</h3>
+      <div class="row"><label>Text size</label>
+        <div class="rng"><input type="range" id="sSize" min="24" max="140" step="2"><output id="oSize"></output></div></div>
+      <div class="row"><label>Text width<small>Narrower keeps your eyes near the camera</small></label>
+        <div class="rng"><input type="range" id="sWidth" min="40" max="100" step="5"><output id="oWidth"></output></div></div>
+      <div class="row"><label>Reading line<small>How far down the screen you read</small></label>
+        <div class="rng"><input type="range" id="sLine" min="10" max="70" step="1"><output id="oLine"></output></div></div>
+      <div class="row"><label>Text alignment</label>
+        <div class="seg" id="segAlign"><button data-v="left">Left</button><button data-v="center">Centre</button></div></div>
+      <div class="row"><label>Mirror text<small>For a glass teleprompter rig</small></label><span class="sw"><input type="checkbox" id="tMirror"><span></span></span></div>
+
+      <h3>Camera</h3>
+      <div class="row stack"><label>See myself</label>
+        <div class="seg" id="segCam"><button data-v="full">Full screen</button><button data-v="window">Small window</button><button data-v="off">Off</button></div></div>
+      <div class="row" id="dimRow"><label>Video dimming<small>Behind the words</small></label>
+        <div class="rng"><input type="range" id="sDim" min="0" max="85" step="5"><output id="oDim"></output></div></div>
+      <div class="row stack"><label>Video shape<small>The recording is cropped to this shape</small></label>
+        <div class="seg" id="segShape"><button data-v="camera">As camera</button><button data-v="9:16">9:16</button><button data-v="4:5">4:5</button><button data-v="1:1">1:1</button><button data-v="16:9">16:9</button></div></div>
+      <div class="row stack"><label>Video quality<small>4K needs a recent iPhone or iPad and lots of space</small></label>
+        <div class="seg" id="segQuality"><button data-v="720">720p</button><button data-v="1080">1080p HD</button><button data-v="4k">4K</button></div></div>
+      <div class="row"><label>Framing grid<small>Rule-of-thirds lines over the video</small></label><span class="sw"><input type="checkbox" id="tGrid"><span></span></span></div>
+      <div class="row"><label>“Look here” marker<small>Shows where the camera lens is</small></label><span class="sw"><input type="checkbox" id="tLook"><span></span></span></div>
+      <div class="row stack" id="lookRow"><label>The camera is at the screen’s</label>
+        <div class="seg" id="segLookAt"><button data-v="top">Top</button><button data-v="left">Left</button><button data-v="right">Right</button></div></div>
+
+      <h3>Recording</h3>
+      <div class="row"><label>Keep takes on this device<small>So you can watch and compare them later</small></label><span class="sw"><input type="checkbox" id="tKeep"><span></span></span></div>
+      <div class="tip">Tap the words to pause or play. Drag up or down to move through the script, swipe left or right to change speed, and pinch to change the text size. Keyboards and page‑turner pedals work too.<br><br>
+        On iPhone or iPad, tap Share, then <b>Add to Home Screen</b> to use it full screen like an app.</div>
+    </div>
+  </div>
+
+  <div class="go"><button id="startBtn">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+    Start prompter</button></div>
+</section>
+
+<!-- =============== PROMPTER =============== -->
+<section id="prompter" class="screen hidden">
+  <div id="camBox"><video id="cam" playsinline muted autoplay></video><canvas id="frame"></canvas><div id="grid" class="hidden"></div></div>
+  <div id="shade"></div>
+  <div id="stage"><div id="text"></div></div>
+  <div id="marker"></div>
+  <div id="look" class="hidden"><span></span>Look here</div>
+
+  <div class="bar" id="topbar">
+    <button class="btn" id="exitBtn" aria-label="Back to script">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl2">Script</span></button>
+    <span id="timer" class="pill hidden"></span>
+    <span id="voiceTag" class="pill hidden">Voice</span>
+    <div class="spacer"></div>
+    <span id="recTime" class="hidden">0:00</span>
+    <button class="btn round" id="micBtn" aria-label="Microphone check"><span class="lvl"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button class="btn round" id="flipBtn" aria-label="Switch camera">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 12.5a3 3 0 0 1 5.2-2M15 11.5a3 3 0 0 1-5.2 2"/><path d="M14.5 8.3v2.3h-2.3M9.5 15.7v-2.3h2.3"/></svg></button>
+    <button class="btn round" id="remoteBtn" aria-label="Remote control">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="8" r="2"/><path d="M10 14h4M10 17h4"/></svg></button>
+    <button class="btn" id="recBtn" aria-label="Record"><span class="dot"></span><span id="recLbl">Record</span></button>
+  </div>
+
+  <div class="bar" id="bottombar">
+    <button class="btn" id="restartBtn" aria-label="Back to start">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    <div class="grp"><span class="lbl">Speed</span>
+      <button class="btn" id="spdDn" aria-label="Slower">−</button><output id="spdOut"></output><button class="btn" id="spdUp" aria-label="Faster">+</button></div>
+    <button class="btn" id="play" aria-label="Play">
+      <svg id="icPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+      <svg id="icPause" class="hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+    <div class="grp"><span class="lbl">Size</span>
+      <button class="btn" id="szDn" aria-label="Smaller text">A−</button><button class="btn" id="szUp" aria-label="Bigger text">A+</button></div>
+  </div>
+
+  <div id="progress"></div>
+  <div id="countdown"></div>
+</section>
+
+<!-- =============== TAKES =============== -->
+<section id="takes" class="page screen hidden">
+  <div class="head">
+    <div class="titlebar">
+      <button class="chip" id="takesBack">‹ Script</button>
+      <h1>Takes</h1>
+      <button class="chip" id="cmpBtn">Compare</button>
+    </div>
+    <div class="seg" id="takesFilter" style="align-self:flex-start"><button data-v="script" class="on">This script</button><button data-v="all">All scripts</button></div>
+    <div class="count" id="takesInfo"></div>
+  </div>
+  <div id="takesList" class="takes"></div>
+</section>
+
+<!-- =============== REMOTE =============== -->
+<section id="remote" class="page screen hidden">
+  <div class="head">
+    <div class="titlebar">
+      <button class="chip" id="remoteBack">‹ Back</button>
+      <h1>Remote control</h1>
+    </div>
+  </div>
+  <div id="rConnect" class="rpanel">
+    <p>On the iPad or iPhone running the prompter, tap the remote button at the top right. Scan its QR code with this phone’s Camera app, or type the 6‑digit code here.</p>
+    <input id="rCode" inputmode="numeric" maxlength="7" placeholder="000000" autocomplete="one-time-code" aria-label="Code">
+    <button class="bigbtn" id="rGo">Connect</button>
+    <p id="rMsg"></p>
+  </div>
+  <div id="rPad" class="rpanel hidden">
+    <div class="rstatus"><b id="rTitle">Connected</b><span id="rState"></span><div class="rprog"><i id="rProg"></i></div></div>
+    <button class="rplay" id="rPlay" data-cmd="toggle">Play</button>
+    <div class="rgrid">
+      <button data-cmd="back">▲ Back</button><button data-cmd="restart">⟲ Start</button><button data-cmd="fwd">▼ On</button>
+      <button data-cmd="slower">− Slower</button><output id="rSpeed">Speed</output><button data-cmd="faster">+ Faster</button>
+      <button data-cmd="smaller">A− Smaller</button><output id="rSize">Size</output><button data-cmd="bigger">A+ Bigger</button>
+      <button class="rrec" id="rRec" data-cmd="record">● Record</button>
+      <button class="wide" id="rDisc">Disconnect</button>
+    </div>
+  </div>
+</section>
+
+<div id="modal" class="hidden"><div id="modalCard" role="dialog" aria-modal="true"></div></div>
+<div id="toast" class="hidden"></div>
+<input type="file" id="fileIn" accept=".txt,.md,.text,.docx,.json,text/plain,application/json,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
+
+<script src="app.js"></script>
+</body>
+</html>
