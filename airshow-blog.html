@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airshow Blog | The Big Guide to UK Airshows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* Blog page in the home page style: Barlow Condensed headings, centred titles with a flight path,
+   white cards with soft shadows, icon squares on photos, photo tiles with a coloured edge. */
+:root{
+  --navy:#13293C;--navy-2:#1C3850;--deep:#0E2131;--deeper:#0B1A27;
+  --teal:#32B4AF;--teal-d:#0E7C78;--teal-pale:#9ED9D6;--purple:#6950A1;--red:#D74949;--red-d:#B93A3A;
+  --amber:#F5B942;--blue:#1D63B7;--green:#2BA84A;--pink:#C2255C;
+  --light:#F4F7F9;--line:#E2E8ED;--body:#4A5A66;--soft:#C9D6E0;
+  --hf:'Barlow Condensed','Arial Narrow',sans-serif;--bf:'Barlow',Arial,sans-serif;
+  --shadow:0 14px 40px rgba(19,41,60,.12);--shadow-h:0 22px 50px rgba(19,41,60,.18);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:var(--bf);font-size:16px;line-height:1.65;color:var(--body);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit}
+img,canvas{display:block;max-width:100%}
+h1,h2,h3,h4{font-family:var(--hf);color:var(--navy);font-weight:600;line-height:1.08;text-wrap:balance}
+h1,h2,h3,h4,p,li,dd,dt,a,button{overflow-wrap:break-word}
+[hidden]{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* ===== Buttons: square, like the home page ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--bf);font-weight:700;font-size:15px;letter-spacing:.5px;line-height:1.2;padding:15px 28px;background:var(--red);color:#fff;border:2px solid var(--red);cursor:pointer;transition:background .3s,border-color .3s,color .3s,transform .3s}
+.btn:hover{background:var(--red-d);border-color:var(--red-d)}
+.btn i{font-style:normal;transition:transform .3s}
+.btn:hover i{transform:translateX(4px)}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:var(--deeper)}
+.btn.teal:hover{background:#2a9d98;border-color:#2a9d98}
+.btn.white{background:#fff;border-color:#fff;color:var(--navy)}
+.btn.white:hover{background:transparent;color:#fff}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
+.btn.ghost:hover{background:#fff;color:var(--navy);border-color:#fff}
+.btn.line{background:transparent;border-color:var(--c,var(--navy));color:var(--navy)}
+.btn.line:hover{background:var(--c,var(--navy));border-color:var(--c,var(--navy));color:#fff}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.navy:hover{background:var(--navy-2);border-color:var(--navy-2)}
+.btn.small{padding:10px 16px;font-size:14px}
+.btn svg{width:18px;height:18px;flex:none;fill:currentColor}
+
+/* "Read more" link with a line that grows */
+.more{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--navy)}
+.more::before{content:"";width:16px;height:2px;background:var(--c,var(--teal));transition:width .35s var(--ease)}
+.more:hover::before,.post:hover .more::before,.soc:hover .more::before{width:38px}
+
+/* ===== Header ===== */
+.hd{position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:#fff}
+.hd-bg{position:absolute;inset:0;z-index:0}
+.hd-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 45%;animation:drift 26s ease-in-out infinite alternate;pointer-events:none;user-select:none}
+.hd-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,33,49,.94) 0%,rgba(14,33,49,.72) 45%,rgba(14,33,49,.18) 100%)}
+.hd-body{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:center;padding-top:96px;padding-bottom:150px;min-height:620px}
+.hd-main>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hd-main>*:nth-child(2){animation-delay:.12s}.hd-main>*:nth-child(3){animation-delay:.24s}.hd-main>*:nth-child(4){animation-delay:.36s}.hd-main>*:nth-child(5){animation-delay:.48s}
+.crumb{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-weight:500;font-size:14px;color:var(--teal-pale);margin-bottom:20px}
+.crumb a{color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
+.crumb a:hover{border-color:var(--teal)}
+.banner{display:inline-block;background:var(--purple);color:#fff;font-weight:600;font-size:14px;line-height:1;padding:9px 14px;margin-bottom:22px}
+.hd h1{font-family:var(--hf);color:#fff;font-weight:700;font-size:clamp(52px,7.4vw,92px);line-height:.96;margin-bottom:20px}
+.hd h1 span{display:block;color:var(--teal)}
+.hd .intro{max-width:560px;font-size:18px;line-height:1.65;color:#E3EBF1}
+.hd .intro b{color:#fff;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* Key details box, styled like the home page countdown */
+.keybox{background:var(--deep);box-shadow:0 30px 60px rgba(0,0,0,.35);animation:up .9s .5s cubic-bezier(.2,.7,.2,1) both}
+.keybox-top{background:var(--purple);padding:16px 22px}
+.keybox-top small{display:block;font-size:13px;color:#DCD3F0}
+.keybox-top h2{font-family:var(--hf);font-size:22px;font-weight:600;color:#fff;line-height:1.1}
+.digits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:22px 22px 6px}
+.digit{text-align:center}
+.digit b{display:block;font-family:'Share Tech Mono',ui-monospace,monospace;font-weight:400;font-size:34px;line-height:1;color:var(--teal);background:var(--deeper);border:1px solid rgba(255,255,255,.08);padding:12px 4px}
+.digit span{display:block;margin-top:8px;font-size:13px;color:var(--soft)}
+.keylist{padding:12px 22px 4px;font-size:14px;line-height:1.5;color:var(--soft)}
+.keylist div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid rgba(255,255,255,.08)}
+.keylist b{color:#fff;font-weight:600;text-align:right}
+.keybox .btn{display:flex;margin:12px 22px 22px}
+.trail{position:absolute;left:0;right:0;bottom:118px;height:2px;z-index:2;pointer-events:none;overflow:hidden}
+.trail i{position:absolute;top:0;left:-30%;width:30%;height:100%;background:linear-gradient(90deg,transparent,rgba(50,180,175,.9),transparent);animation:fly 7s ease-in-out infinite}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
+@keyframes up{from{opacity:.001;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes fly{0%{left:-30%}60%,100%{left:110%}}
+
+/* ===== Topic boxes, sitting over the bottom of the header like the home page "start here" boxes ===== */
+.facts{position:relative;z-index:4;margin-top:-90px;padding-bottom:84px}
+.tboxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.fact{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;box-shadow:var(--shadow);border-bottom:4px solid transparent;overflow:hidden;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.fact:hover{transform:translateY(-6px);border-bottom-color:var(--c);box-shadow:var(--shadow-h)}
+.fact-p{width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;background:var(--navy)}
+.fact-p img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);pointer-events:none;user-select:none}
+.fact:hover .fact-p img{transform:scale(1.06)}
+.ic{width:66px;height:66px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--c,var(--teal-d));transition:background .35s,color .35s,border-color .35s}
+.ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fact .ic{margin-top:-33px;position:relative;z-index:2;box-shadow:0 0 0 5px #fff}
+.fact:hover .ic{background:var(--c);border-color:var(--c);color:#fff}
+.fact-in{display:flex;flex-direction:column;align-items:center;flex:1;padding:18px 30px 32px}
+.fact h3{font-size:27px;margin-bottom:8px}
+.fact p{font-size:15px;margin-bottom:20px}
+.fact .n{display:block;font-size:13px;font-weight:600;color:var(--c);margin-bottom:14px}
+.fact .btn{margin-top:auto}
+
+/* ===== Jump links ===== */
+.jumpbar{position:sticky;top:0;z-index:30;background:var(--deeper);box-shadow:0 6px 20px rgba(11,26,39,.18)}
+.jumps{display:flex;overflow-x:auto;scrollbar-width:none}
+.jumps::-webkit-scrollbar{display:none}
+.jumps a{flex:none;position:relative;display:block;padding:17px 20px;color:#fff;font-weight:600;font-size:15px}
+.jumps a::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:3px;background:var(--teal);transform:scaleX(0);transition:transform .35s var(--ease)}
+.jumps a:hover::after,.jumps a.on::after{transform:none}
+
+/* ===== Sections and centred titles with the flight path ===== */
+.sec{padding:96px 0}
+.sec.light{background:var(--light)}
+.sec.navy{background:var(--navy)}
+.head{max-width:760px;margin:0 auto 52px;text-align:center}
+.title{font-size:clamp(36px,4.4vw,52px)}
+.title::after{content:"";display:block;height:20px;width:0;margin:16px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='rotate(90 12 12)' fill='%2332B4AF' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E") right center/20px 20px no-repeat,repeating-linear-gradient(90deg,var(--teal) 0 8px,transparent 8px 14px) left center/calc(100% - 26px) 2px no-repeat;transition:width 1.6s cubic-bezier(.3,.1,.2,1) .3s}
+.reveal.in .title::after,.no-io .title::after{width:170px}
+.head p{margin-top:18px;font-size:17px}
+.navy .title{color:#fff}
+.navy .head p{color:var(--soft)}
+.back{display:inline-flex;align-items:center;gap:8px;margin-top:40px;font-weight:700;font-size:14px;color:var(--navy)}
+.back::before{content:"";width:16px;height:2px;background:var(--teal);transition:width .35s var(--ease)}
+.back:hover::before{width:34px}
+.navy .back{color:#fff}
+.center{text-align:center}
+
+/* ===== Lead post: photo with a white panel, like the home page "kinds" feature ===== */
+.leadpost{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:#fff;box-shadow:var(--shadow);margin-bottom:40px}
+.leadpost .cover{aspect-ratio:auto;min-height:420px}
+.leadpost-in{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:40px 40px 38px;border-top:6px solid var(--c,var(--red))}
+.leadpost h3{font-size:clamp(30px,3.2vw,42px);line-height:1.04}
+.leadpost h3 a:hover{color:var(--teal-d)}
+.leadpost .ex{font-size:16px}
+.leadpost .btn{align-self:flex-start;margin-top:8px}
+
+/* ===== Covers ===== */
+.cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--navy)}
+.cover img,.cover canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:transform .8s var(--ease)}
+.post:hover .cover img,.leadpost:hover .cover img,.soc:hover .cover img{transform:scale(1.06)}
+
+/* ===== Labels and meta line ===== */
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;font-weight:700;font-size:12.5px;line-height:1;padding:6px 9px;background:var(--c,var(--navy));color:#fff;white-space:nowrap}
+.tag.soft{background:var(--light);color:var(--navy);font-weight:600}
+.tag.new{background:var(--purple)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:500;font-size:14px;color:#6B7B87;font-variant-numeric:tabular-nums}
+.meta span+span::before,.meta time+span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--c,var(--teal));margin-right:14px;vertical-align:middle}
+
+/* ===== Filters ===== */
+.tools{background:#fff;box-shadow:0 8px 24px rgba(19,41,60,.06);padding:16px 18px;margin-bottom:30px;display:grid;gap:14px}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.filters .lbl{font-weight:700;font-size:14px;color:var(--navy);margin-right:4px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:600;font-size:14px;line-height:1;padding:10px 14px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.chip:hover{border-color:var(--navy)}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip .n{font-weight:500;margin-left:6px;opacity:.7;font-variant-numeric:tabular-nums}
+.navy .chip{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
+.navy .chip:hover{border-color:#fff}
+.navy .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--deeper)}
+.navy .filters .lbl{color:#fff}
+.fline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;padding-top:14px;border-top:1px solid var(--line)}
+.fline select,.fline input[type=search]{border:1px solid var(--line);background:var(--light);color:var(--navy);font-weight:600;font-size:14px;padding:10px 12px;border-radius:0}
+.fline input[type=search]{width:250px;max-width:100%;-webkit-appearance:none;appearance:none}
+.fline input[type=search]::placeholder{color:#6B7B87;font-weight:500}
+.count{font-weight:600;font-size:14px;color:var(--navy)}
+.clear{background:none;border:0;color:var(--red);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== Post cards, like the home page ticket cards ===== */
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.posts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.post{display:flex;flex-direction:column;min-width:0;background:#fff;box-shadow:0 10px 30px rgba(19,41,60,.07);border-bottom:6px solid var(--c,var(--teal));transition:transform .35s var(--ease),box-shadow .35s}
+.post:hover{transform:translateY(-6px);box-shadow:var(--shadow-h)}
+.post-in{flex:1;display:flex;flex-direction:column;gap:12px;padding:22px 24px 24px}
+.post h3{font-size:25px;line-height:1.08}
+.post h3 a:hover{color:var(--teal-d)}
+.post .ex{font-size:15px;line-height:1.6}
+.post .meta{margin-top:auto}
+.empty{background:#fff;box-shadow:var(--shadow);padding:24px;font-weight:500;color:var(--navy)}
+.showmore{margin-top:30px}
+
+/* ===== Social posts: white cards on navy ===== */
+.socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.soc{display:flex;flex-direction:column;min-width:0;background:#fff;border-top:4px solid var(--c);box-shadow:0 20px 50px -20px rgba(0,0,0,.5);transition:transform .35s var(--ease)}
+.soc:hover{transform:translateY(-6px)}
+.soc .cover{aspect-ratio:16/10}
+.soc-in{flex:1;display:flex;flex-direction:column;gap:12px;padding:0 26px 26px}
+.soc .ic{margin-top:-33px;position:relative;z-index:2;box-shadow:0 0 0 5px #fff;color:var(--c)}
+.soc .ic svg{fill:currentColor;stroke:none;width:28px;height:28px}
+.soc-in.noimg .ic{margin-top:22px}
+.soc-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.soc-top .tag{margin-bottom:6px}
+.soc h3{font-size:24px;line-height:1.1}
+.soc h3 small{display:block;font-family:var(--bf);font-size:13px;font-weight:600;color:var(--c);margin-top:3px}
+.soc-text{font-size:15px;line-height:1.6;white-space:pre-line}
+.soc .more{margin-top:auto;padding-top:4px}
+.pf-facebook{--c:#1877F2}.pf-instagram{--c:#C13584}.pf-youtube{--c:#E62117}.pf-tiktok,.pf-x{--c:#0B0B0B}
+
+/* Follow rows, like the home page list beside the RIAT feature */
+.follow-h{margin-top:64px;text-align:center;font-size:30px;color:#fff}
+.follow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;background:#fff;border-left:5px solid var(--c,var(--teal));padding:14px 18px;color:var(--navy);transition:transform .3s var(--ease),box-shadow .3s}
+.pick:hover{transform:translateX(4px);box-shadow:var(--shadow)}
+.pick .sq{width:42px;height:42px;display:grid;place-items:center;background:var(--c,var(--teal));color:#fff}
+.pick .sq svg{width:22px;height:22px;fill:currentColor}
+.pick b{display:block;font-family:var(--hf);font-size:20px;font-weight:600;line-height:1.1}
+.pick small{display:block;font-size:13px;color:var(--body);margin-top:2px}
+.pick i{font-style:normal;font-weight:700;color:var(--red);transition:transform .3s var(--ease)}
+.pick:hover i{transform:translateX(4px)}
+
+/* ===== Guide links: photo tiles, like "Airshow Highlights" on the home page ===== */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tile{position:relative;aspect-ratio:4/5;overflow:hidden;display:block;background:var(--navy)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);pointer-events:none;user-select:none}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,33,49,0) 35%,rgba(14,33,49,.92));transition:background .5s}
+.tile:hover img{transform:scale(1.08)}
+.tile:hover::after{background:linear-gradient(180deg,rgba(14,33,49,.2) 0%,rgba(14,33,49,.95))}
+.tile .tt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 20px;border-bottom:6px solid var(--c)}
+.tile .tt small{display:block;font-family:var(--hf);font-size:19px;color:#fff;font-weight:500;line-height:1}
+.tile .tt b{display:block;font-family:var(--hf);font-size:29px;color:#fff;font-weight:600;line-height:1.05;margin-top:2px}
+.tile .tt span{display:block;max-height:0;overflow:hidden;color:#DCE6EE;font-size:14px;line-height:1.45;transition:max-height .5s,margin .5s}
+.tile:hover .tt span,.tile:focus-visible .tt span{max-height:80px;margin-top:8px}
+
+/* ===== Small print ===== */
+.small{background:var(--light);padding:30px 0;font-size:14px;line-height:1.6;color:var(--body);border-top:1px solid var(--line)}
+.small a{color:var(--navy);font-weight:600}
+
+/* ===== Reading a post ===== */
+.rd-hd{position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:#fff;padding:84px 0 76px}
+.rd-hd .hd-bg::after{background:linear-gradient(90deg,rgba(14,33,49,.95) 0%,rgba(14,33,49,.8) 50%,rgba(14,33,49,.35) 100%)}
+.rd-hd .hd-bg img{animation:none}
+.rd-hd .wrap{position:relative;z-index:2}
+.rd-hd .tags{margin-bottom:18px}
+.rd-hd h1{font-family:var(--hf);color:#fff;font-weight:700;font-size:clamp(40px,5.6vw,72px);line-height:.98;max-width:16ch}
+.rd-hd h1:focus{outline:none}
+.rd-hd .stand{margin-top:18px;max-width:58ch;font-size:19px;line-height:1.55;color:#E3EBF1}
+.rd-hd .meta{margin-top:20px;color:var(--teal-pale)}
+.rd-body{background:var(--light);padding:56px 0 96px}
+.rd-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.rd-main{min-width:0;background:#fff;box-shadow:var(--shadow);padding:44px 52px 48px}
+.rd-main>.cover{margin:-44px -52px 36px}
+.prose{max-width:68ch;font-size:18px;line-height:1.75;color:#2B3A45}
+.prose>*+*{margin-top:18px}
+.prose h2{font-size:32px;line-height:1.06;margin-top:40px}
+.prose h3{font-size:24px;margin-top:30px}
+.prose ul,.prose ol{padding-left:22px}
+.prose li+li{margin-top:8px}
+.prose li::marker{color:var(--red);font-weight:700}
+.prose b{color:var(--navy)}
+.prose a{color:var(--navy);font-weight:600;border-bottom:2px solid var(--teal)}
+.prose a:hover{background:#E6F5F4}
+.prose blockquote{position:relative;padding:22px 26px 22px 30px;background:var(--navy);color:#fff;font-family:var(--hf);font-weight:500;font-size:26px;line-height:1.25;border-left:6px solid var(--teal)}
+.prose hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.prose figure{margin:32px 0}
+.prose figure img{width:100%;height:auto;pointer-events:none;user-select:none}
+.prose figcaption{margin-top:10px;padding-left:12px;border-left:3px solid var(--teal);font-size:14px;line-height:1.5;color:var(--body)}
+.tip{background:var(--light);border-top:4px solid var(--purple);padding:20px 22px}
+.tip h3{margin-top:0;font-size:22px}
+.tip p{margin-top:6px;font-size:16px;line-height:1.6}
+.rd-side{display:grid;gap:24px;position:sticky;top:76px}
+.sidebox{background:#fff;box-shadow:var(--shadow);border-top:4px solid var(--c,var(--teal));padding:22px 22px 22px}
+.sidebox h2{font-size:25px;line-height:1.1;margin-bottom:14px}
+.sidebox .list{display:grid;gap:10px}
+.sidebox .pick{background:var(--light);border-left-width:4px;padding:12px 14px;grid-template-columns:minmax(0,1fr) auto}
+.sidebox .pick b{font-size:18px}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share .btn{padding:11px 10px;font-size:14px}
+.share-note{margin-top:10px;font-weight:600;font-size:14px;color:var(--teal-d);overflow-wrap:anywhere}
+.share-note:empty{display:none}
+.rd-main .back{margin-top:44px}
+
+/* ===== Reveal on scroll (only once scripts are running) ===== */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ===== Responsive ===== */
+@media(max-width:1020px){
+  .hd-body{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:150px;padding-bottom:140px;min-height:0}
+  .hd-bg::after{background:linear-gradient(180deg,rgba(14,33,49,.35) 0%,rgba(14,33,49,.9) 32%,rgba(14,33,49,.97) 100%)}
+  .hd-bg img{object-position:55% 10%}
+  .keybox{max-width:460px}
+  .leadpost{grid-template-columns:minmax(0,1fr)}
+  .leadpost .cover{aspect-ratio:16/9;min-height:0}
+  .posts,.socials{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile{aspect-ratio:4/3}
+  .rd-grid{grid-template-columns:minmax(0,1fr)}
+  .rd-side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rd-side>.sidebox:last-child{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .tboxes{grid-template-columns:minmax(0,1fr);gap:18px}
+  .follow{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  .sec{padding:64px 0}
+  .hd-body{padding-top:130px;padding-bottom:120px}
+  .hd h1{font-size:clamp(46px,14vw,62px)}
+  .hd .intro{font-size:17px}
+  .btns .btn{flex:1 1 100%}
+  .facts{margin-top:-70px;padding-bottom:56px}
+  .head{margin-bottom:36px}
+  .posts,.posts.two,.socials,.tiles{grid-template-columns:minmax(0,1fr)}
+  .tile{aspect-ratio:16/10}
+  .leadpost-in{padding:26px 22px}
+  .fline input[type=search]{width:100%}
+  .fline>.filters{width:100%}
+  .rd-hd{padding:56px 0 48px}
+  .rd-body{padding:0 0 56px}
+  .rd-body>.wrap{padding:0}
+  .rd-main{padding:28px 20px 34px;box-shadow:none}
+  .rd-main>.cover{margin:-28px -20px 26px}
+  .rd-side{grid-template-columns:minmax(0,1fr);padding:0 16px}
+  .prose{font-size:17px}
+  .prose h2{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hd-bg img,.hd-main>*,.keybox,.trail i{animation:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .title::after{width:170px;transition:none}
+  .post,.fact,.soc,.tile img,.cover img,.btn,.pick,.more::before{transition:none}
+  .post:hover,.fact:hover,.soc:hover{transform:none}
+}
+</style>
+
+<style id="mobile-comfort">html,body{overflow-x:clip}
+@media (max-width:760px){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+  select,input[type=search],input[type=text],input[type=email],input[type=number]{min-height:44px}
+  .filters .chip{min-height:44px}
+  .crumb a,.more,.wrap>.back{display:inline-flex;align-items:center;min-height:44px}
+}
+@media (hover:none) and (pointer:coarse){
+  .filters .chip{min-height:44px}
+}
+</style>
+<!-- seo: to match the Wix page on ukairshowguide.co.uk once the blog page has its address -->
+<meta name="description" content="The blog from The Big Guide to UK Airshows. Planning tips, photography advice and guide news, with the latest posts from Facebook, Instagram and YouTube.">
+<link rel="canonical" href="https://www.ukairshowguide.co.uk/blog">
+<meta property="og:url" content="https://www.ukairshowguide.co.uk/blog">
+<meta property="og:title" content="Airshow Blog | The Big Guide to UK Airshows">
+<meta property="og:description" content="Planning tips, photography advice and guide news, with the latest posts from Facebook, Instagram and YouTube.">
+<meta property="og:site_name" content="The Big Guide to UK Airshows">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://static.wixstatic.com/media/a0546b_e9ac2e401b564c6083fb2a13997c3349~mv2.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+</head>
+<body>
+
+<!-- ===================== BLOG HOME ===================== -->
+<div id="home">
+<header class="hd" id="top">
+  <div class="hd-bg"><img src="https://jskedge1.github.io/airshow-pages/blog-img/hero.jpg" alt="" draggable="false"></div>
+  <div class="wrap hd-body">
+    <div class="hd-main">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="https://www.ukairshowguide.co.uk/" target="_top">The Big Guide to UK Airshows</a><span aria-hidden="true">›</span><span>Blog</span></nav>
+      <span class="banner">Planning tips, photography and guide news</span>
+      <h1>Airshow <span>Blog</span></h1>
+      <p class="intro">Longer reads to go with the guide, written one subject at a time, from planning your day to getting better photos. <b>Every post links back to the guide pages that go with it,</b> and my social posts are gathered here too.</p>
+      <div class="btns">
+        <a class="btn" href="#posts">Read the latest posts <i aria-hidden="true">→</i></a>
+        <a class="btn ghost" href="#social">Social posts</a>
+      </div>
+    </div>
+    <aside class="keybox" aria-label="Key details">
+      <div class="keybox-top"><small>At a glance</small><h2>The blog so far</h2></div>
+      <div id="keys"></div>
+    </aside>
+  </div>
+  <div class="trail" aria-hidden="true"><i></i></div>
+</header>
+
+<section class="facts" id="topics-band" aria-label="Pick a topic">
+  <div class="wrap"><div class="tboxes" id="tboxes"></div></div>
+</section>
+
+<nav class="jumpbar" aria-label="On this page">
+  <div class="wrap jumps" id="jumps">
+    <a href="#posts">Latest posts</a>
+    <a href="#social">Social posts</a>
+    <a href="#guide">Plan on the guide</a>
+  </div>
+</nav>
+
+<main>
+  <section class="sec light" id="posts">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2 class="title">Latest Posts</h2>
+        <p>Start with the newest post, pick a topic or search for something. You will find links to the matching guide pages at the end of every post.</p>
+      </div>
+
+      <div id="lead"></div>
+
+      <div class="tools">
+        <div class="filters" id="topics" role="group" aria-label="Filter posts by topic"></div>
+        <div class="fline">
+          <form class="filters" id="search-form" role="search" style="margin:0">
+            <label class="lbl" for="q">Search</label>
+            <input type="search" id="q" placeholder="For example, parking" autocomplete="off">
+            <label class="lbl" for="sort" style="margin-left:8px">Sort</label>
+            <select id="sort">
+              <option value="new">Newest first</option>
+              <option value="old">Oldest first</option>
+              <option value="az">Title A to Z</option>
+            </select>
+          </form>
+          <div class="filters" style="margin:0">
+            <span class="count" id="count" aria-live="polite"></span>
+            <button type="button" class="clear" id="clear" hidden>Clear filters</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="posts" id="grid"></div>
+      <p class="empty" id="empty" hidden>No posts match that yet. I would suggest clearing the filters, or trying a shorter search.</p>
+      <div class="center"><button type="button" class="btn navy showmore" id="more" hidden>Show more posts</button></div>
+      <div class="center"><a class="back" href="#top">Back to the top</a></div>
+    </div>
+  </section>
+
+  <section class="sec navy" id="social">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2 class="title">Social Posts</h2>
+        <p>My latest posts from Facebook, Instagram and YouTube, gathered in one place. Each one opens on the platform it was posted on, so you can read, watch or join in there.</p>
+      </div>
+      <div class="filters" id="platforms" role="group" aria-label="Filter social posts by platform" style="justify-content:center;margin-bottom:30px"></div>
+      <div class="socials" id="socials"></div>
+      <p class="empty" id="social-empty" hidden>No social posts to show for that platform yet.</p>
+      <h3 class="follow-h">Follow The Guide</h3>
+      <div class="follow" id="follow"></div>
+      <div class="center"><a class="back" href="#top">Back to the top</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="guide">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2 class="title">Carry On Planning</h2>
+        <p>The blog is for reading and the guide is for planning. These are the pages I would suggest starting with.</p>
+      </div>
+      <div class="tiles" id="dir"></div>
+      <div class="center"><a class="back" href="#top">Back to the top</a></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<!-- ===================== READING A POST ===================== -->
+<article id="reader" hidden>
+  <header class="rd-hd">
+    <div class="hd-bg" id="rd-bg"></div>
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="https://www.ukairshowguide.co.uk/" target="_top">The Big Guide to UK Airshows</a><span aria-hidden="true">›</span><a href="#posts" data-home>Blog</a><span aria-hidden="true">›</span><span id="rd-crumb"></span></nav>
+      <div class="tags" id="rd-tags"></div>
+      <h1 id="rd-title" tabindex="-1"></h1>
+      <p class="stand" id="rd-stand"></p>
+      <div class="meta" id="rd-meta"></div>
+    </div>
+  </header>
+  <div class="rd-body">
+    <div class="wrap rd-grid">
+      <div class="rd-main">
+        <div class="cover" id="rd-cover"></div>
+        <div class="prose" id="rd-prose"></div>
+        <a class="back" href="#posts" data-home>Back to all posts</a>
+      </div>
+      <aside class="rd-side" aria-label="More from the guide">
+        <section class="sidebox" id="rd-links-box" style="--c:var(--red)">
+          <h2>Carry On Planning</h2>
+          <div class="list" id="rd-links"></div>
+        </section>
+        <section class="sidebox" style="--c:var(--purple)">
+          <h2>Share This Post</h2>
+          <div class="share" id="rd-share"></div>
+          <p class="share-note" id="rd-share-note" aria-live="polite"></p>
+        </section>
+        <section class="sidebox" id="rd-more-box">
+          <h2>Keep Reading</h2>
+          <div class="list" id="rd-more"></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</article>
+
+<section class="useful small" aria-label="Small print">
+  <div class="wrap">
+    <p>The Big Guide to UK Airshows is an independent guide and is not run by any airshow organiser. Dates, times and prices can change, so I would always advise checking the show's own website before you travel. Questions or ideas for a post? Email <a href="mailto:contactus@ukairshowguide.co.uk">contactus@ukairshowguide.co.uk</a>.</p>
+  </div>
+</section>
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+
+  /* Photos used by the posts, written as pic:name in the content below. */
+  var PICS = {
+    "arrival": "https://jskedge1.github.io/airshow-pages/blog-img/arrival.jpg",
+    "chinook": "https://jskedge1.github.io/airshow-pages/blog-img/chinook.jpg",
+    "crowd": "https://jskedge1.github.io/airshow-pages/blog-img/crowd.jpg",
+    "crowdline": "https://jskedge1.github.io/airshow-pages/blog-img/crowdline.jpg",
+    "dakota": "https://jskedge1.github.io/airshow-pages/blog-img/dakota.jpg",
+    "formation": "https://jskedge1.github.io/airshow-pages/blog-img/formation.jpg",
+    "helicopter": "https://jskedge1.github.io/airshow-pages/blog-img/helicopter.jpg",
+    "lancaster": "https://jskedge1.github.io/airshow-pages/blog-img/lancaster.jpg",
+    "redarrow": "https://jskedge1.github.io/airshow-pages/blog-img/redarrow.jpg",
+    "spitfire": "https://jskedge1.github.io/airshow-pages/blog-img/spitfire.jpg",
+    "swordfish": "https://jskedge1.github.io/airshow-pages/blog-img/swordfish.jpg",
+    "t-chipmunk": "https://jskedge1.github.io/airshow-pages/blog-img/t-chipmunk.jpg",
+    "t-grey": "https://jskedge1.github.io/airshow-pages/blog-img/t-grey.jpg",
+    "t-mig": "https://jskedge1.github.io/airshow-pages/blog-img/t-mig.jpg",
+    "t-pitts": "https://jskedge1.github.io/airshow-pages/blog-img/t-pitts.jpg",
+    "t-queue": "https://jskedge1.github.io/airshow-pages/blog-img/t-queue.jpg",
+    "t-rafale": "https://jskedge1.github.io/airshow-pages/blog-img/t-rafale.jpg",
+    "t-stalls": "https://jskedge1.github.io/airshow-pages/blog-img/t-stalls.jpg",
+    "t-wingwalk": "https://jskedge1.github.io/airshow-pages/blog-img/t-wingwalk.jpg"
+  };
+
+  /* =====================================================================
+     THE CONTENT. Everything a new post needs is in these blocks.
+     Site links can be written as a path, for example "/air-shows-guides".
+     Photos are written as pic:name (see PICS above) or as a web address.
+     ===================================================================== */
+  var SITE = {
+    name: "The Big Guide to UK Airshows",
+    home: "https://www.ukairshowguide.co.uk",
+    blog: "https://www.ukairshowguide.co.uk/blog"
+  };
+
+  /* Live posts. Published Wix Blog posts are read with the same visitor key the
+     Airshow news page uses. If that cannot be reached, the posts below are shown.
+     socialCollection: name of a Wix collection of social posts, or "" for none. */
+  var WIX = { clientId: "55f753ce-f3b9-49c4-a747-5d4ad4502a05", loadBlog: true, socialCollection: "" };
+
+  var PROFILES = /*PROFILES_START*/[
+    { platform: "facebook",  label: "Facebook",  note: "News, photos and show updates", url: "https://www.facebook.com/share/19Ywfe4EcE/" },
+    { platform: "instagram", label: "Instagram", note: "@ukairshowguide",               url: "https://www.instagram.com/ukairshowguide/" },
+    { platform: "youtube",   label: "YouTube",   note: "Videos from the guide",         url: "/youtube" }
+  ]/*PROFILES_END*/;
+
+  /* The photo boxes near the top of the page. Each one filters the posts to its topic. */
+  var TOPIC_BOXES = [
+    { topic: "Planning your day", title: "Planning Your Day", icon: "plan", pic: "pic:crowd", alt: "Visitors gathered along the crowd line fence on a sunny afternoon, with the airfield behind them",
+      text: "When to arrive, where to stand and how to get the most from the day without rushing it." },
+    { topic: "Photography", title: "Photography", icon: "camera", pic: "pic:spitfire", alt: "A Spitfire banking against grey cloud, its propeller blurred",
+      text: "Settings, sun direction and simple habits that make a real difference to your photos." },
+    { topic: "Guide news", title: "Guide News", icon: "news", pic: "pic:lancaster", alt: "A Lancaster bomber flying with a Spitfire and a Hurricane",
+      text: "New show pages, new tools and what is changing on the guide." }
+  ];
+
+  /* Body blocks: {t:"p"} paragraph, {t:"h"} heading, {t:"list", items:[]},
+     {t:"quote"}, {t:"tip", title:"", x:""}, {t:"img", src:"", alt:"", caption:""}.
+     In text, **bold** and [link words](/page) both work. */
+  var POSTS = /*POSTS_START*/[
+    {
+      slug: "welcome-to-the-airshow-blog",
+      title: "Welcome to the airshow blog",
+      date: "2026-12-03",
+      category: "Guide news",
+      tags: ["The guide", "Pip"],
+      cover: "pic:formation", coverAlt: "Five display aircraft flying in formation, trailing white smoke across a blue sky",
+      excerpt: "Why I have started a blog alongside the guide, and what you can expect to find here.",
+      body: [
+        { t: "p", x: "The guide pages are where the detail lives: dates, parking, where to watch and what to bring. They are built to be checked quickly. What they do not leave room for is the longer stuff, the things I have learnt standing on crowd lines that do not fit neatly into a table." },
+        { t: "p", x: "That is what this blog is for. One subject at a time, written the way I would explain it if you asked me at a show." },
+        { t: "h", x: "What I will write about" },
+        { t: "list", items: [
+          "**Planning your day**, from the night before to the drive home",
+          "**Photography**, whether you are using a phone or a long lens",
+          "**Guide news**, such as new show pages and tools as they go live"
+        ] },
+        { t: "h", x: "Every post links back to the guide" },
+        { t: "p", x: "At the end of each post you will find the guide pages that go with it, so you can carry on planning from where the post leaves off. If you are still choosing a show, I would suggest starting with [Find your Air Show](/air-shows-guides)." },
+        { t: "img", src: "pic:dakota", alt: "A Dakota flying with two Spitfires", caption: "A Dakota with two Spitfires. Moments like this are why I keep going back." },
+        { t: "h", x: "Social posts in one place" },
+        { t: "p", x: "I also post on Facebook, Instagram and YouTube. The social posts section of this page gathers those together, so you do not need to follow every account to keep up." },
+        { t: "tip", title: "Look out for Pip", x: "Pip is the guide's little propeller plane. Her name stands for Plan, Inform, Prepare, and that is exactly what this blog is here to help you do." }
+      ],
+      links: [
+        { label: "Find your Air Show", note: "Every show guide in one place", url: "/air-shows-guides" },
+        { label: "Airshow news", note: "The latest from the shows", url: "/airshow-news" },
+        { label: "Airshow questions", note: "Quick answers to common questions", url: "/airshow-questions" }
+      ]
+    },
+    {
+      slug: "how-to-plan-your-first-airshow-day",
+      title: "How to plan your first airshow day",
+      date: "2026-12-02",
+      category: "Planning your day",
+      tags: ["First visit", "Arriving", "Crowd line"],
+      cover: "pic:crowdline", coverAlt: "Visitors in chairs along the crowd line fence, with Second World War fighters parked on the grass behind them",
+      excerpt: "A simple plan for the day, from when to arrive to where to stand, so you can enjoy the flying and not spend it queuing.",
+      body: [
+        { t: "p", x: "Your first airshow can feel like a lot. There are car parks to find, a spot on the crowd line to pick, aircraft on the ground to look round and a flying programme that will not wait for you. The good news is that a simple plan covers most of it." },
+        { t: "h", x: "Decide what sort of day you want" },
+        { t: "p", x: "Before anything else, think about how into aviation you are. If you want a front row view of every display, your day will be built around the crowd line. If you are there for a family day out with flying overhead, you can take things at a much easier pace. Neither is wrong, and it changes almost every choice below." },
+        { t: "h", x: "Arrive before it gets busy" },
+        { t: "p", x: "I would advise checking when the car parks open and aiming to arrive about an hour before. The show's own website is the place to check, as times can change from year to year. This will work well when you want a choice of where to park and where to stand." },
+        { t: "img", src: "pic:arrival", alt: "Visitors queuing along a grass path beside a car park on a sunny morning", caption: "Queues build quickly once the gates open, so arriving early really does pay off." },
+        { t: "h", x: "Go to the crowd line first" },
+        { t: "p", x: "For a front row seat, I would suggest heading to the crowd line first and saving your pitch. Once your chairs or blanket are down, you can take turns to look round the static show, speak to the pilots, visit the trade stalls and check the food." },
+        { t: "tip", title: "A small thing that helps", x: "Visit the toilet before the flying starts. Once it is under way, I would suggest using a display you are not waiting for as your toilet break." },
+        { t: "h", x: "Think about the way home" },
+        { t: "p", x: "The roads out are often at their busiest straight after the last display. I would suggest deciding before you arrive whether you will leave a little early or stay and let the queues clear. [Getting home from an airshow](/getting-home-from-an-airshow) covers this in more detail." }
+      ],
+      links: [
+        { label: "Planning your first airshow", note: "The full guide for first time visitors", url: "/planning-your-first-airshow" },
+        { label: "The night before an airshow", note: "What to get ready the evening before", url: "/night-before-an-airshow" },
+        { label: "Find your Air Show", note: "Choose a show and read its guide", url: "/air-shows-guides" }
+      ]
+    },
+    {
+      slug: "airshow-photos-sun-and-shutter-speed",
+      title: "Airshow photos: start with the sun and your shutter speed",
+      date: "2026-12-01",
+      category: "Photography",
+      tags: ["Shutter speed", "Sun direction", "Beginners"],
+      cover: "pic:swordfish", coverAlt: "A Fairey Swordfish biplane climbing away past trees, its propeller blurred",
+      excerpt: "Two things make the biggest difference to airshow photos. Where the sun is, and how fast your shutter is.",
+      body: [
+        { t: "p", x: "You do not need the most expensive camera on the crowd line to come home with photos you are proud of. I would suggest getting two things right first: where the sun is, and what shutter speed you are using." },
+        { t: "h", x: "Find out where the sun will be" },
+        { t: "p", x: "At some shows the crowd faces the sun for much of the flying, which can leave the aircraft dark against a bright sky. At others the sun is behind you and lights the aircraft up. The show pages on the guide have a sun direction guide, so you can check before you travel and choose where to stand." },
+        { t: "h", x: "Propellers need a slower shutter" },
+        { t: "p", x: "A fast shutter freezes a propeller, and the aircraft can look as if it has stopped in the sky. A slower shutter lets the propeller blur into a disc, like the Swordfish at the top of this post. As a starting point I would suggest around **1/320 second** for propeller aircraft, then going slower as your panning gets steadier. Expect some blurred frames. That is normal." },
+        { t: "h", x: "Jets can go much faster" },
+        { t: "p", x: "A jet has no propeller to blur, so you can use a fast shutter to keep it sharp. I would suggest **1/1000 second and faster**." },
+        { t: "img", src: "pic:redarrow", alt: "A Red Arrows Hawk rolling inverted, trailing blue smoke", caption: "Jets like the Red Arrows Hawk can be frozen with a fast shutter." },
+        { t: "h", x: "Helicopters are the hardest" },
+        { t: "p", x: "Rotor blades turn slowly, so they need the slowest shutter of all to show any movement. I would suggest starting at around **1/125 second**, then going slower. This will work well when you are already happy with your propeller shots." },
+        { t: "img", src: "pic:helicopter", alt: "A helicopter banking hard against grey cloud, its rotor blades blurred into a sweep", caption: "A slow shutter keeps the rotor blades moving." },
+        { t: "quote", x: "Sun first, shutter second. Everything else can wait until you are comfortable with those two." },
+        { t: "p", x: "The [Airshow photography hub](/airshow-photography-hub) goes into much more detail on settings, kit and technique." }
+      ],
+      links: [
+        { label: "Airshow photography hub", note: "Settings, kit and technique in detail", url: "/airshow-photography-hub" },
+        { label: "Airshow aircraft A to Z", note: "Know what you are pointing the camera at", url: "/airshow-aircraft-a-to-z" },
+        { label: "Find your Air Show", note: "Each show page has a sun direction guide", url: "/air-shows-guides" }
+      ]
+    }
+  ]/*POSTS_END*/;
+
+  /* Social posts. platform: facebook, instagram, youtube, tiktok or x.
+     url is the link to the post itself. A YouTube link gets its thumbnail automatically.
+     example:true marks a stand in card that links to the profile, not to a real post. */
+  var SOCIAL = /*SOCIAL_START*/[
+    { platform: "facebook",  type: "Post",  example: true, image: "pic:dakota", imageAlt: "A Dakota flying with two Spitfires",
+      text: "See Pip? It must be airshow season. ✈️", url: "https://www.facebook.com/share/19Ywfe4EcE/" },
+    { platform: "instagram", type: "Photo", example: true, image: "pic:spitfire", imageAlt: "A Spitfire banking against grey cloud",
+      text: "A Spitfire banking away from the crowd. Slow the shutter and let the propeller move.", url: "https://www.instagram.com/ukairshowguide/" },
+    { platform: "youtube",   type: "Video", example: true, image: "pic:chinook", imageAlt: "A Chinook helicopter hovering low over the grass",
+      text: "Airshow days from the crowd line, with tips to help you plan your own.", url: "/youtube" }
+  ]/*SOCIAL_END*/;
+
+  /* Photo tiles in "Carry on planning". small is the first line, label the big second line. */
+  var GUIDE = [
+    { small: "Find your", label: "Air Show", note: "Every show guide in one place", url: "/air-shows-guides", pic: "pic:t-rafale", alt: "A Rafale in red, white and blue display colours" },
+    { small: "Planning your", label: "First Airshow", note: "Start here if it is your first visit", url: "/planning-your-first-airshow", pic: "pic:t-stalls", alt: "Visitors walking between trade stalls and marquees" },
+    { small: "The night", label: "Before", note: "What to get ready the evening before", url: "/night-before-an-airshow", pic: "pic:t-chipmunk", alt: "A Chipmunk parked on the grass" },
+    { small: "Airshow", label: "Photography Hub", note: "Settings, kit and technique", url: "/airshow-photography-hub", pic: "pic:t-pitts", alt: "A Pitts biplane trailing smoke against grey cloud" },
+    { small: "Getting", label: "Home", note: "Beat the queues on the way out", url: "/getting-home-from-an-airshow", pic: "pic:t-queue", alt: "Visitors queuing along a grass path beside the car park" },
+    { small: "Rainy day", label: "Plan", note: "What to do when the weather turns", url: "/airshow-rainy-day-plan", pic: "pic:t-grey", alt: "Two jets flying under heavy grey cloud" },
+    { small: "Airshows on a", label: "Budget", note: "Enjoy the day for less", url: "/airshows-on-a-budget", pic: "pic:t-wingwalk", alt: "A wing walker standing on top of a biplane in flight" },
+    { small: "Airshow", label: "News", note: "The latest from the shows", url: "/airshow-news", pic: "pic:t-mig", alt: "A silver MiG-17 jet against a blue sky" }
+  ];
+
+  /* ===================== Helpers ===================== */
+  function $(id){ return document.getElementById(id); }
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var PLATFORMS = { facebook:"Facebook", instagram:"Instagram", youtube:"YouTube", tiktok:"TikTok", x:"X" };
+  var ICON = {
+    facebook: "M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z",
+    instagram: "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm4.8-3.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z",
+    youtube: "M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.7 2 12 2 12s0 3.3.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.8.4-4.8s0-3.3-.4-4.8zM10 15V9l5.2 3z",
+    tiktok: "M16.5 3c.3 2.1 1.6 3.6 3.5 3.9v3c-1.3 0-2.5-.4-3.5-1v6.2a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 1 0 1.7 2.4V3z",
+    x: "M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z",
+    arrow: "M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"
+  };
+  function svg(name){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="'+(ICON[name]||ICON.arrow)+'"/></svg>'; }
+
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  /* Only web links, site paths, page anchors and email links are allowed through. */
+  function safeUrl(u){
+    u=String(u==null?"":u).trim();
+    if(!u) return "";
+    if(u.charAt(0)==="/" && u.charAt(1)!=="/") return SITE.home+u;
+    if(/^#[\w-]+$/.test(u)) return u;
+    if(/^https?:\/\/[^\s"'<>]+$/i.test(u)) return u;
+    if(/^mailto:[^\s"'<>]+$/i.test(u)) return u;
+    return "";
+  }
+  function isSite(u){ return /^https?:\/\/(www\.)?ukairshowguide\.co\.uk(\/|$|\?|#)/i.test(u); }
+  /* Site links open in the whole window, other links in a new tab. */
+  function linkAttrs(u){
+    u=safeUrl(u);
+    if(!u) return "";
+    if(u.charAt(0)==="#") return ' href="'+esc(u)+'"';
+    return ' href="'+esc(u)+'" '+(isSite(u)?'target="_top"':'target="_blank" rel="noopener"');
+  }
+  function bold(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"); }
+  function inline(s){
+    s=String(s==null?"":s);
+    var out="", re=/\[([^\]]+)\]\(([^)\s]+)\)/g, last=0, m;
+    while((m=re.exec(s))){
+      out+=bold(s.slice(last,m.index))+"<a"+linkAttrs(m[2])+">"+bold(m[1])+"</a>";
+      last=re.lastIndex;
+    }
+    return out+bold(s.slice(last));
+  }
+  function parseDate(v){
+    if(!v) return null;
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v)), d;
+    d=m?new Date(+m[1],+m[2]-1,+m[3]):new Date(v);
+    return isNaN(d.getTime())?null:d;
+  }
+  function fmtDate(d){ return d?d.getDate()+" "+MONTHS[d.getMonth()]+" "+d.getFullYear():""; }
+  function isoDay(d){ function p(n){return (n<10?"0":"")+n;} return d?d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()):""; }
+  function slugify(s){ return String(s||"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80); }
+  function plain(html){ return String(html||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(); }
+  function minutesFor(text){ return Math.max(1,Math.round(String(text||"").split(/\s+/).filter(Boolean).length/220)); }
+  /* Wix image ids become a sized picture address. Web addresses and embedded pictures pass through. */
+  function imgUrl(v,w,h){
+    v=String(v==null?"":v).trim();
+    if(!v) return "";
+    if(/^pic:[\w-]+$/.test(v)) return PICS[v.slice(4)]||"";
+    if(/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(v)) return v;
+    var m=/^wix:image:\/\/v1\/([^\/#?]+)/.exec(v);
+    if(m) v=m[1];
+    if(/^https:\/\/[^\s"'<>]+$/i.test(v)) return v;
+    if(/^[\w.~-]+\.(jpe?g|png|webp|gif)$/i.test(v)) return "https://static.wixstatic.com/media/"+v+"/v1/fill/w_"+(w||1200)+",h_"+(h||675)+",al_c,q_85/"+v;
+    return "";
+  }
+  function store(k,v){
+    try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){}
+    return null;
+  }
+
+  /* ===================== Shaping the content ===================== */
+  var TOPIC_CLASS = { "Planning your day":"t0", "Photography":"t1", "Show news":"t2", "Guide news":"t3" };
+  function topicClass(c){
+    if(TOPIC_CLASS[c]) return TOPIC_CLASS[c];
+    var n=0, i; for(i=0;i<c.length;i++) n=(n+c.charCodeAt(i))%3;
+    return "t"+n;
+  }
+  function blockText(b){
+    if(!b) return "";
+    if(b.t==="list") return (b.items||[]).join(" ");
+    return [b.title,b.x,b.caption].filter(Boolean).join(" ");
+  }
+  function normPost(p,live){
+    p=p||{};
+    var title=String(p.title||"").trim();
+    var body=Array.isArray(p.body)?p.body:[];
+    var html=live?String(p.html||""):"";
+    var text=live?(p.text||plain(html)):body.map(blockText).join(" ").replace(/\*\*|\[|\]\([^)]*\)/g,"");
+    var o={
+      live:!!live, title:title, slug:slugify(p.slug||title),
+      excerpt:String(p.excerpt||"").trim(), date:parseDate(p.date),
+      category:String(p.category||"Guide news").trim()||"Guide news",
+      tags:(Array.isArray(p.tags)?p.tags:[]).map(String).filter(Boolean).slice(0,6),
+      cover:imgUrl(p.cover), coverAlt:String(p.coverAlt||""),
+      body:body, html:html, links:Array.isArray(p.links)?p.links:[],
+      minutes:+p.minutes||minutesFor(text)
+    };
+    if(!o.excerpt) o.excerpt=text.slice(0,160).replace(/\s+\S*$/,"")+(text.length>160?"…":"");
+    o.search=(o.title+" "+o.excerpt+" "+o.category+" "+o.tags.join(" ")+" "+text).toLowerCase();
+    return o.title&&o.slug?o:null;
+  }
+  function youtubeId(u){
+    var m=/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(String(u||""));
+    return m?m[1]:"";
+  }
+  function normSocial(s){
+    s=s||{};
+    var pf=String(s.platform||"").toLowerCase();
+    if(pf==="twitter") pf="x";
+    if(!PLATFORMS[pf]) return null;
+    var url=safeUrl(s.url), yt=pf==="youtube"?youtubeId(url):"";
+    var o={
+      platform:pf, type:String(s.type||"Post"), text:String(s.text||"").trim(), date:parseDate(s.date),
+      url:url, image:imgUrl(s.image,800,450)||(yt?"https://i.ytimg.com/vi/"+yt+"/hqdefault.jpg":""),
+      imageAlt:String(s.imageAlt||""), example:!!s.example
+    };
+    return o.text&&o.url?o:null;
+  }
+  function byNewest(a,b){ return (b.date?b.date.getTime():0)-(a.date?a.date.getTime():0); }
+
+  var posts = POSTS.map(function(p){return normPost(p,false);}).filter(Boolean);
+  var social = SOCIAL.map(normSocial).filter(Boolean);
+  var st = { topic:"", q:"", sort:"new", shown:6, platform:"" };
+  var PAGE = 6;
+
+  function findPost(slug){ for(var i=0;i<posts.length;i++) if(posts[i].slug===slug) return posts[i]; return null; }
+  function topics(){
+    var seen={}, out=[];
+    posts.forEach(function(p){ if(!seen[p.category]){seen[p.category]={name:p.category,n:0};out.push(seen[p.category]);} seen[p.category].n++; });
+    return out.sort(function(a,b){return b.n-a.n||a.name.localeCompare(b.name);});
+  }
+  function filtering(){ return !!(st.topic||st.q||st.sort!=="new"); }
+  function leadPost(){ return filtering()?null:posts.slice().sort(byNewest)[0]||null; }
+  function filtered(){
+    var q=st.q.toLowerCase().split(/\s+/).filter(Boolean), lead=leadPost();
+    var list=posts.filter(function(p){
+      if(lead&&p===lead&&posts.length>1) return false;
+      if(st.topic&&p.category!==st.topic) return false;
+      return q.every(function(w){return p.search.indexOf(w)>-1;});
+    });
+    if(st.sort==="az") list.sort(function(a,b){return a.title.localeCompare(b.title);});
+    else { list.sort(byNewest); if(st.sort==="old") list.reverse(); }
+    return list;
+  }
+
+  /* ===================== Covers =====================
+     Until a post has its own photo it gets a drawn cover: sky, sun glow and display smoke. */
+  function rng(seed){
+    var h=2166136261, i;
+    for(i=0;i<seed.length;i++){ h^=seed.charCodeAt(i); h=Math.imul(h,16777619); }
+    return function(){ h+=0x6D2B79F5; var t=Math.imul(h^(h>>>15),1|h); t^=t+Math.imul(t^(t>>>7),61|t); return ((t^(t>>>14))>>>0)/4294967296; };
+  }
+  var SKIES = { t0:["#0E2131","#1C5A6E","#32B4AF"], t1:["#17142B","#57428A","#9A86C9"], t2:["#2A1216","#B83A3A","#E7A08A"], t3:["#0B1A27","#1C3850","#5C86A6"] };
+  function drawCover(c){
+    var x=c.getContext&&c.getContext("2d"); if(!x) return;
+    var W=c.width, H=c.height, r=rng(c.getAttribute("data-seed")||"blog"), sky=SKIES[c.getAttribute("data-topic")]||SKIES.t3, i, k;
+    var g=x.createLinearGradient(0,0,W*0.35,H); g.addColorStop(0,sky[0]); g.addColorStop(0.62,sky[1]); g.addColorStop(1,sky[2]);
+    x.fillStyle=g; x.fillRect(0,0,W,H);
+    var sx=W*(0.62+r()*0.3), sy=H*(0.55+r()*0.3), glow=x.createRadialGradient(sx,sy,0,sx,sy,W*0.5);
+    glow.addColorStop(0,"rgba(255,255,255,.42)"); glow.addColorStop(0.35,"rgba(255,255,255,.12)"); glow.addColorStop(1,"rgba(255,255,255,0)");
+    x.fillStyle=glow; x.fillRect(0,0,W,H);
+    for(i=0;i<5;i++){
+      var cx=r()*W, cy=H*(0.55+r()*0.45), cw=W*(0.18+r()*0.22);
+      var cl=x.createRadialGradient(cx,cy,0,cx,cy,cw); cl.addColorStop(0,"rgba(255,255,255,.14)"); cl.addColorStop(1,"rgba(255,255,255,0)");
+      x.fillStyle=cl; x.fillRect(cx-cw,cy-cw,cw*2,cw*2);
+    }
+    /* A formation climbing across the frame, each aircraft trailing smoke. */
+    var cols=["#D74949","#FFFFFF","#32B4AF"], n=3, rise=0.5+r()*0.25, bend=(r()-0.5)*0.5;
+    var sxp=-W*0.05, syp=H*(0.92-r()*0.1), exp=W*(0.66+r()*0.14), eyp=H*(0.5-rise*0.6);
+    x.lineCap="round";
+    for(k=0;k<n;k++){
+      var off=(k-(n-1)/2)*H*0.085;
+      var ax=sxp, ay=syp+off*1.6, bx=exp-Math.abs(k-(n-1)/2)*W*0.035, by=eyp+off;
+      var mx=(ax+bx)/2+bend*W*0.3, my=(ay+by)/2+H*0.2;
+      var tg=x.createLinearGradient(ax,ay,bx,by); tg.addColorStop(0,"rgba(255,255,255,0)"); tg.addColorStop(0.35,cols[k%3]); tg.addColorStop(1,cols[k%3]);
+      x.globalAlpha=0.28; x.strokeStyle=tg; x.lineWidth=H*0.05; x.beginPath(); x.moveTo(ax,ay); x.quadraticCurveTo(mx,my,bx,by); x.stroke();
+      x.globalAlpha=0.9; x.lineWidth=H*0.014; x.beginPath(); x.moveTo(ax,ay); x.quadraticCurveTo(mx,my,bx,by); x.stroke();
+      x.globalAlpha=1;
+      var ang=Math.atan2(by-my,bx-mx), s=H*0.055;
+      x.save(); x.translate(bx,by); x.rotate(ang); x.fillStyle="#F1F4F6";
+      x.beginPath(); x.moveTo(s*1.25,0); x.lineTo(s*0.25,-s*0.14); x.lineTo(-s*0.2,-s*0.72); x.lineTo(-s*0.48,-s*0.72); x.lineTo(-s*0.3,-s*0.13);
+      x.lineTo(-s*0.85,-s*0.1); x.lineTo(-s*1.05,-s*0.38); x.lineTo(-s*1.2,-s*0.38); x.lineTo(-s*1.1,0);
+      x.lineTo(-s*1.2,s*0.38); x.lineTo(-s*1.05,s*0.38); x.lineTo(-s*0.85,s*0.1); x.lineTo(-s*0.3,s*0.13); x.lineTo(-s*0.48,s*0.72); x.lineTo(-s*0.2,s*0.72); x.lineTo(s*0.25,s*0.14);
+      x.closePath(); x.fill(); x.restore();
+    }
+  }
+  function paintCovers(root){
+    [].forEach.call((root||document).querySelectorAll("canvas[data-seed]:not([data-done])"),function(c){
+      c.setAttribute("data-done","1"); try{ drawCover(c); }catch(e){}
+    });
+  }
+  function coverHtml(p){
+    if(p.cover) return '<img src="'+esc(p.cover)+'" alt="'+esc(p.coverAlt)+'" draggable="false" data-fallback="'+esc(p.slug)+'|'+topicClass(p.category)+'">';
+    return '<canvas width="960" height="540" data-seed="'+esc(p.slug)+'" data-topic="'+topicClass(p.category)+'" role="img" aria-label="Illustration of display aircraft trailing smoke"></canvas>';
+  }
+
+  /* Each topic has its own colour, used on its labels, card edges and buttons. */
+  var TOPIC_COLOUR = { "Planning your day":"var(--teal)", "Photography":"var(--purple)", "Guide news":"var(--red)", "Show news":"var(--blue)" };
+  function topicColour(c){ return TOPIC_COLOUR[c]||["var(--teal)","var(--purple)","var(--blue)","var(--green)"][topicClass(c).slice(1)%4]; }
+  function cvar(c){ return ' style="--c:'+topicColour(c)+'"'; }
+  var LINE_ICON = {
+    plan: '<rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 13.5h7M8.5 17h4"/>',
+    camera: '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.8"/>',
+    news: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M7.5 9h6M7.5 12.5h6M7.5 16h4"/>'
+  };
+  function lineIcon(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(LINE_ICON[k]||LINE_ICON.news)+'</svg>'; }
+
+  /* ===================== Drawing the blog home ===================== */
+  function metaHtml(p){
+    return (p.date?'<time datetime="'+isoDay(p.date)+'">'+fmtDate(p.date)+'</time>':'')+'<span>'+p.minutes+' minute read</span>';
+  }
+  function topicTag(p){ return '<span class="tag"'+cvar(p.category)+'>'+esc(p.category)+'</span>'; }
+  function postLink(p,inner,cls){ return '<a'+(cls?' class="'+cls+'"':'')+' href="#post-'+esc(p.slug)+'" data-post="'+esc(p.slug)+'">'+inner+'</a>'; }
+
+  function renderLead(){
+    var p=leadPost(), el=$("lead");
+    if(!p){ el.innerHTML=""; return; }
+    el.innerHTML='<article class="leadpost reveal"'+cvar(p.category)+'><div class="cover">'+coverHtml(p)+'</div><div class="leadpost-in">'
+      +'<div class="tags"><span class="tag new">Latest post</span>'+topicTag(p)+'</div>'
+      +'<h3>'+postLink(p,esc(p.title))+'</h3>'
+      +'<p class="ex">'+esc(p.excerpt)+'</p>'
+      +'<div class="meta">'+metaHtml(p)+'</div>'
+      +postLink(p,'Read the post <i aria-hidden="true">→</i>',"btn")
+      +'</div></article>';
+  }
+  function renderTopics(){
+    var t=topics();
+    $("topics").innerHTML='<span class="lbl">Topic</span>'
+      +'<button type="button" class="chip" data-topic="" aria-pressed="'+(!st.topic)+'">All posts<span class="n">'+posts.length+'</span></button>'
+      +t.map(function(c){
+        return '<button type="button" class="chip" data-topic="'+esc(c.name)+'" aria-pressed="'+(st.topic===c.name)+'">'+esc(c.name)+'<span class="n">'+c.n+'</span></button>';
+      }).join("");
+  }
+  function renderGrid(){
+    var list=filtered(), show=list.slice(0,st.shown), grid=$("grid"), lead=leadPost();
+    grid.className="posts"+(show.length===2||show.length===4?" two":"");
+    grid.innerHTML=show.map(function(p){
+      return '<article class="post reveal"'+cvar(p.category)+'><div class="cover">'+coverHtml(p)+'</div><div class="post-in">'
+        +'<div class="tags">'+topicTag(p)+'</div>'
+        +'<h3>'+postLink(p,esc(p.title))+'</h3>'
+        +'<p class="ex">'+esc(p.excerpt)+'</p>'
+        +'<div class="meta">'+metaHtml(p)+'</div>'
+        +postLink(p,'Read the post',"more")
+        +'</div></article>';
+    }).join("");
+    var total=list.length+(lead&&posts.length>1?1:0);
+    $("empty").hidden=total>0;
+    $("more").hidden=list.length<=st.shown;
+    $("clear").hidden=!filtering();
+    $("count").textContent=total===0?"No posts found":total===1?"1 post":total+" posts";
+    paintCovers(); observe();
+  }
+  function renderPlatforms(){
+    var seen={}, list=[];
+    social.forEach(function(s){ if(!seen[s.platform]){seen[s.platform]=1;list.push(s.platform);} });
+    var el=$("platforms");
+    el.hidden=list.length<2;
+    el.innerHTML='<button type="button" class="chip" data-platform="" aria-pressed="'+(!st.platform)+'">All platforms</button>'
+      +list.map(function(pf){ return '<button type="button" class="chip" data-platform="'+pf+'" aria-pressed="'+(st.platform===pf)+'">'+PLATFORMS[pf]+'</button>'; }).join("");
+  }
+  function renderSocial(){
+    var list=social.filter(function(s){return !st.platform||s.platform===st.platform;}).sort(function(a,b){
+      return (a.example?1:0)-(b.example?1:0)||byNewest(a,b);
+    }).slice(0,9);
+    $("socials").innerHTML=list.map(function(s){
+      var name=PLATFORMS[s.platform];
+      return '<article class="soc pf-'+s.platform+' reveal">'
+        +(s.image?'<div class="cover"><img src="'+esc(s.image)+'" alt="'+esc(s.imageAlt)+'" draggable="false" data-hide="1"></div>':'')
+        +'<div class="soc-in'+(s.image?'':' noimg')+'">'
+        +'<div class="soc-top"><span class="ic">'+svg(s.platform)+'</span>'+(s.example?'<span class="tag new">Example</span>':'')+'</div>'
+        +'<h3>'+name+'<small>'+esc(s.type)+(s.date?' · <time datetime="'+isoDay(s.date)+'">'+fmtDate(s.date)+'</time>':'')+'</small></h3>'
+        +'<p class="soc-text">'+esc(s.text)+'</p>'
+        +'<a class="more"'+linkAttrs(s.url)+'>'+(s.platform==="youtube"?"Watch on ":"View on ")+name+'</a>'
+        +'</div></article>';
+    }).join("");
+    $("social-empty").hidden=list.length>0;
+    observe();
+  }
+  function renderFollow(){
+    $("follow").innerHTML=PROFILES.map(function(p){
+      if(!PLATFORMS[p.platform]||!safeUrl(p.url)) return "";
+      return '<a class="pick pf-'+p.platform+'"'+linkAttrs(p.url)+'><span class="sq">'+svg(p.platform)+'</span><span><b>'+esc(p.label||PLATFORMS[p.platform])+'</b><small>'+esc(p.note||"")+'</small></span><i aria-hidden="true">→</i></a>';
+    }).join("");
+  }
+  function renderGuide(){
+    var cols=["var(--red)","var(--amber)","var(--teal)","var(--purple)","var(--blue)","var(--green)","var(--pink)","var(--teal)"];
+    $("dir").innerHTML=GUIDE.map(function(g,i){
+      var src=imgUrl(g.pic,560,700);
+      return '<a class="tile reveal" style="--c:'+cols[i%cols.length]+'"'+linkAttrs(g.url)+'>'
+        +(src?'<img src="'+esc(src)+'" alt="'+esc(g.alt||"")+'" draggable="false">':'')
+        +'<span class="tt"><small>'+esc(g.small||"")+'</small><b>'+esc(g.label)+'</b><span>'+esc(g.note)+'</span></span></a>';
+    }).join("");
+  }
+  function renderKeys(){
+    var newest=posts.slice().sort(byNewest)[0];
+    var where=PROFILES.map(function(p){return p.label||PLATFORMS[p.platform];}).filter(Boolean);
+    var digits=[[posts.length,"Posts"],[topics().length,"Topics"],[where.length,"Platforms"]];
+    $("keys").innerHTML='<div class="digits">'+digits.map(function(d){ return '<div class="digit"><b>'+(d[0]<10?"0":"")+d[0]+'</b><span>'+d[1]+'</span></div>'; }).join("")+'</div>'
+      +'<div class="keylist">'
+      +'<div><span>Latest post</span><b>'+(newest&&newest.date?fmtDate(newest.date):"Coming soon")+'</b></div>'
+      +'<div><span>Where I post</span><b>'+esc(where.join(", "))+'</b></div>'
+      +'</div>'
+      +(newest?postLink(newest,'Read the latest post <i aria-hidden="true">→</i>',"btn"):'');
+  }
+  function renderTopicBoxes(){
+    var counts={}; posts.forEach(function(p){counts[p.category]=(counts[p.category]||0)+1;});
+    $("tboxes").innerHTML=TOPIC_BOXES.map(function(b){
+      var n=counts[b.topic]||0, src=imgUrl(b.pic,900,506);
+      return '<article class="fact"'+cvar(b.topic)+'>'
+        +'<div class="fact-p">'+(src?'<img src="'+esc(src)+'" alt="'+esc(b.alt||"")+'" draggable="false">':'')+'</div>'
+        +'<span class="ic">'+lineIcon(b.icon)+'</span>'
+        +'<div class="fact-in"><h3>'+esc(b.title||b.topic)+'</h3><p>'+esc(b.text)+'</p>'
+        +'<span class="n">'+(n===0?"Posts coming soon":n===1?"1 post so far":n+" posts so far")+'</span>'
+        +(n?'<button type="button" class="btn line small" data-topic="'+esc(b.topic)+'" data-jump="1">Read these posts <i aria-hidden="true">→</i></button>':'')
+        +'</div></article>';
+    }).join("");
+  }
+  function renderHome(){ renderKeys(); renderTopicBoxes(); renderLead(); renderTopics(); renderGrid(); renderPlatforms(); renderSocial(); renderFollow(); renderGuide(); observe(); }
+
+  /* ===================== Reading a post ===================== */
+  function blockHtml(b){
+    if(!b||!b.t) return "";
+    if(b.t==="h") return "<h2>"+inline(b.x)+"</h2>";
+    if(b.t==="p") return "<p>"+inline(b.x)+"</p>";
+    if(b.t==="list") return "<ul>"+(b.items||[]).map(function(i){return "<li>"+inline(i)+"</li>";}).join("")+"</ul>";
+    if(b.t==="quote") return "<blockquote>"+inline(b.x)+"</blockquote>";
+    if(b.t==="tip") return '<div class="tip">'+(b.title?"<h3>"+inline(b.title)+"</h3>":"")+"<p>"+inline(b.x)+"</p></div>";
+    if(b.t==="img"){ var src=imgUrl(b.src,1200,800); return src?'<figure><img src="'+esc(src)+'" alt="'+esc(b.alt||"")+'" draggable="false">'+(b.caption?"<figcaption>"+inline(b.caption)+"</figcaption>":"")+"</figure>":""; }
+    return "";
+  }
+  function shareUrl(p){ return SITE.blog+"?post="+encodeURIComponent(p.slug); }
+  function pickHtml(label,note,attrs){
+    return '<a class="pick"'+attrs+'><span><b>'+esc(label)+'</b>'+(note?'<small>'+esc(note)+'</small>':'')+'</span><i aria-hidden="true">→</i></a>';
+  }
+  function related(p){
+    var rest=posts.filter(function(o){return o!==p;}).sort(byNewest);
+    return rest.filter(function(o){return o.category===p.category;}).concat(rest.filter(function(o){return o.category!==p.category;})).slice(0,3);
+  }
+  var baseTitle=document.title, current=null;
+  function showPost(p){
+    current=p;
+    $("rd-crumb").textContent=p.title;
+    $("rd-tags").innerHTML=topicTag(p)+p.tags.map(function(t){return '<span class="tag soft">'+esc(t)+'</span>';}).join("");
+    $("rd-more-box").style.setProperty("--c",topicColour(p.category));
+    $("rd-title").textContent=p.title;
+    $("rd-stand").textContent=p.excerpt;
+    $("rd-meta").innerHTML=metaHtml(p);
+    $("rd-bg").innerHTML=p.cover?'<img src="'+esc(p.cover)+'" alt="" draggable="false">':'';
+    $("rd-cover").innerHTML=coverHtml(p);
+    $("rd-cover").hidden=!!p.cover;
+    $("rd-prose").innerHTML=p.live?p.html:p.body.map(blockHtml).join("");
+    var links=p.links.filter(function(l){return l&&l.label&&safeUrl(l.url);});
+    $("rd-links-box").hidden=!links.length;
+    $("rd-links").innerHTML=links.map(function(l){return pickHtml(l.label,l.note,linkAttrs(l.url));}).join("");
+    var u=shareUrl(p), eu=encodeURIComponent(u), et=encodeURIComponent(p.title);
+    $("rd-share").innerHTML='<button type="button" class="btn small" id="copy">Copy link</button>'
+      +'<a class="btn small navy" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+eu+'">Facebook</a>'
+      +'<a class="btn small navy" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+et+'&amp;url='+eu+'">X</a>'
+      +'<a class="btn small navy" target="_blank" rel="noopener" href="https://wa.me/?text='+et+'%20'+eu+'">WhatsApp</a>';
+    $("rd-share-note").textContent="";
+    var more=related(p);
+    $("rd-more-box").hidden=!more.length;
+    $("rd-more").innerHTML=more.map(function(o){return pickHtml(o.title,o.category,' href="#post-'+esc(o.slug)+'" data-post="'+esc(o.slug)+'"');}).join("");
+    $("home").hidden=true; $("reader").hidden=false;
+    document.title=p.title+" | "+SITE.name;
+    paintCovers($("reader"));
+    toTop($("reader"));
+    try{ $("rd-title").focus({preventScroll:true}); }catch(e){}
+  }
+  function showHome(anchor){
+    current=null;
+    $("reader").hidden=true; $("home").hidden=false;
+    document.title=baseTitle;
+    var el=anchor&&$(anchor);
+    if(el) toTop(el);
+  }
+  function toTop(el){ try{ el.scrollIntoView({block:"start"}); }catch(e){ try{window.scrollTo(0,0);}catch(e2){} } }
+
+  /* The address remembers which post is open, so Back works and links can be shared. */
+  function slugFromAddress(){
+    var m=/^#post-([\w-]+)$/.exec(location.hash||"");
+    if(m) return m[1];
+    try{ return slugify(new URLSearchParams(location.search).get("post")||""); }catch(e){ return ""; }
+  }
+  function setAddress(hash){
+    try{ history.pushState(null,"",hash); }catch(e){ try{ location.hash=hash; }catch(e2){} }
+  }
+  function route(){
+    var slug=/^#post-/.test(location.hash||"")||!location.hash?slugFromAddress():"";
+    var p=slug&&findPost(slug);
+    if(p) showPost(p);
+    else if(current) showHome(/^#[\w-]+$/.test(location.hash||"")?location.hash.slice(1):"posts");
+  }
+
+  /* ===================== Live posts from Wix Blog ===================== */
+  function ricosText(n){
+    var d=(n.textData&&n.textData.decorations)||[], h=esc((n.textData&&n.textData.text)||"").replace(/\n/g,"<br>"), i, t, url;
+    for(i=0;i<d.length;i++){
+      t=d[i]&&d[i].type;
+      if(t==="BOLD"&&!(d[i].fontWeightValue<600)) h="<b>"+h+"</b>";
+      else if(t==="ITALIC"&&d[i].italicData!==false) h="<i>"+h+"</i>";
+      else if(t==="UNDERLINE"&&d[i].underlineData!==false) h="<u>"+h+"</u>";
+    }
+    for(i=0;i<d.length;i++){
+      if(d[i]&&d[i].type==="LINK"){ url=d[i].linkData&&d[i].linkData.link&&d[i].linkData.link.url; if(safeUrl(url)) h="<a"+linkAttrs(url)+">"+h+"</a>"; }
+    }
+    return h;
+  }
+  function ricosKids(n){ return (n.nodes||[]).map(ricosNode).join(""); }
+  function ricosSrc(s,w,h){ return s?imgUrl(s.id||s.url,w,h):""; }
+  function ricosNode(n){
+    if(!n||!n.type) return "";
+    var t=n.type, inner, d, src, url;
+    if(t==="TEXT") return ricosText(n);
+    if(t==="PARAGRAPH"){ inner=ricosKids(n); return inner?"<p>"+inner+"</p>":""; }
+    if(t==="HEADING"){ inner=ricosKids(n); d=(n.headingData&&n.headingData.level)||2; return inner?(d<=2?"<h2>"+inner+"</h2>":"<h3>"+inner+"</h3>"):""; }
+    if(t==="BULLETED_LIST") return "<ul>"+ricosKids(n)+"</ul>";
+    if(t==="ORDERED_LIST") return "<ol>"+ricosKids(n)+"</ol>";
+    if(t==="LIST_ITEM") return "<li>"+(n.nodes||[]).map(function(c){return c&&c.type==="PARAGRAPH"?ricosKids(c):ricosNode(c);}).join("")+"</li>";
+    if(t==="BLOCKQUOTE") return "<blockquote>"+(n.nodes||[]).map(function(c){return c&&c.type==="PARAGRAPH"?ricosKids(c):ricosNode(c);}).join(" ")+"</blockquote>";
+    if(t==="DIVIDER") return "<hr>";
+    if(t==="CAPTION") return "";
+    if(t==="IMAGE"){
+      d=n.imageData||{}; src=ricosSrc(d.image&&d.image.src,1200,800); if(!src) return "";
+      inner=(n.nodes||[]).filter(function(c){return c&&c.type==="CAPTION";}).map(ricosKids).join("");
+      return '<figure><img src="'+esc(src)+'" alt="'+esc(d.altText||"")+'" draggable="false">'+(inner?"<figcaption>"+inner+"</figcaption>":"")+"</figure>";
+    }
+    if(t==="BUTTON"){ d=n.buttonData||{}; url=d.link&&d.link.url; return safeUrl(url)&&d.text?'<p><a class="btn navy"'+linkAttrs(url)+">"+esc(d.text)+"</a></p>":""; }
+    if(t==="LINK_PREVIEW"){ d=n.linkPreviewData||{}; url=d.link&&d.link.url; return safeUrl(url)?"<p><a"+linkAttrs(url)+">"+esc(d.title||url)+"</a></p>":""; }
+    if(t==="EMBED"){ d=n.embedData||{}; url=d.src||(d.oembed&&(d.oembed.videoUrl||d.oembed.url)); return safeUrl(url)?"<p><a"+linkAttrs(url)+">"+esc((d.oembed&&d.oembed.title)||"Open this link")+"</a></p>":""; }
+    if(t==="VIDEO"){ d=n.videoData||{}; url=d.video&&d.video.src&&d.video.src.url; return safeUrl(url)?"<p><a"+linkAttrs(url)+">"+esc(d.title||"Watch the video")+"</a></p>":""; }
+    return n.nodes?ricosKids(n):"";
+  }
+  /* Links to the guide inside a live post are gathered for the "Carry on planning" box. */
+  function siteLinksIn(html){
+    var out=[], seen={}, re=/<a href="([^"]+)"[^>]*>(.*?)<\/a>/g, m, u, label;
+    while((m=re.exec(html))&&out.length<4){
+      u=m[1].replace(/&amp;/g,"&"); label=plain(m[2]);
+      if(isSite(u)&&!seen[u]&&label){ seen[u]=1; out.push({label:label,note:"",url:u}); }
+    }
+    return out;
+  }
+  function mapWixPost(w,cats){
+    var html=w.richContent&&w.richContent.nodes?w.richContent.nodes.map(ricosNode).join(""):"";
+    var img=w.media&&w.media.displayed!==false&&w.media.wixMedia&&w.media.wixMedia.image;
+    return normPost({
+      slug:w.slug, title:w.title, excerpt:w.excerpt, date:w.firstPublishedDate, minutes:w.minutesToRead,
+      category:cats[(w.categoryIds||[])[0]]||"Guide news", tags:(w.hashtags||[]).map(function(h){return String(h).replace(/^#/,"");}),
+      cover:img?(img.id||img.url):"", coverAlt:(img&&img.altText)||(w.media&&w.media.altText)||"",
+      html:html, text:w.contentText||"", links:siteLinksIn(html)
+    },true);
+  }
+  function api(path,token,body){
+    return fetch("https://www.wixapis.com"+path,{method:"POST",headers:token?{"Content-Type":"application/json","Authorization":token}:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+      .then(function(r){ if(!r.ok) throw new Error(path+" "+r.status); return r.json(); });
+  }
+  function token(){
+    var saved=null; try{ saved=JSON.parse(store("asg-wix-tok")||"null"); }catch(e){}
+    if(saved&&saved.a&&saved.exp>Date.now()+60000) return Promise.resolve(saved.a);
+    var anon={clientId:WIX.clientId,grantType:"anonymous"};
+    var first=saved&&saved.r?api("/oauth2/token",null,{clientId:WIX.clientId,grantType:"refresh_token",refreshToken:saved.r}).catch(function(){ store("asg-wix-tok","null"); return api("/oauth2/token",null,anon); }):api("/oauth2/token",null,anon);
+    return first.then(function(j){
+      store("asg-wix-tok",JSON.stringify({a:j.access_token,r:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000}));
+      return j.access_token;
+    });
+  }
+  function merge(livePosts){
+    var seen={};
+    livePosts.forEach(function(p){seen[p.slug]=1;});
+    posts=livePosts.concat(posts.filter(function(p){return !seen[p.slug];}));
+  }
+  function live(){
+    if(!window.fetch||!WIX.clientId||(!WIX.loadBlog&&!WIX.socialCollection)) return;
+    token().then(function(t){
+      if(WIX.loadBlog){
+        var cats={};
+        api("/blog/v3/categories/query",t,{query:{paging:{limit:100}}})
+          .then(function(j){ (j.categories||[]).forEach(function(c){cats[c.id]=c.label;}); },function(){})
+          .then(function(){ return api("/blog/v3/posts/query",t,{fieldsets:["RICH_CONTENT","URL","CONTENT_TEXT"],query:{sort:[{fieldName:"firstPublishedDate",order:"DESC"}],cursorPaging:{limit:100}}}); })
+          .then(function(j){
+            var got=(j.posts||[]).map(function(w){return mapWixPost(w,cats);}).filter(Boolean);
+            if(!got.length) return;
+            merge(got);
+            if(current){ var again=findPost(current.slug); renderHome(); if(again&&again!==current) showPost(again); }
+            else { renderHome(); route(); }
+          }).catch(function(){ /* keep the posts built into the page */ });
+      }
+      if(WIX.socialCollection){
+        api("/wix-data/v2/items/query",t,{dataCollectionId:WIX.socialCollection,query:{sort:[{fieldName:"date",order:"DESC"}],paging:{limit:50}}})
+          .then(function(j){
+            var got=(j.dataItems||[]).map(function(x){return normSocial(x.data||{});}).filter(Boolean);
+            if(!got.length) return;
+            social=got; renderKeys(); renderPlatforms(); renderSocial();
+          }).catch(function(){ /* keep the social posts built into the page */ });
+      }
+    }).catch(function(){ /* no live connection: the page still works from its own content */ });
+  }
+
+  /* ===================== Reveal, jump links, events ===================== */
+  var io=null;
+  function observe(){
+    var els=document.querySelectorAll(".reveal:not(.in)");
+    if(!("IntersectionObserver" in window)){ [].forEach.call(els,function(el){el.classList.add("in");}); return; }
+    if(!io) io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -6% 0px"});
+    [].forEach.call(els,function(el){io.observe(el);});
+  }
+  function spy(){
+    if(!("IntersectionObserver" in window)) return;
+    var links=[].slice.call(document.querySelectorAll("#jumps a"));
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id);});}});},{rootMargin:"-45% 0px -50% 0px"});
+    ["topics-band","posts","social","guide"].forEach(function(id){var el=$(id);if(el)so.observe(el);});
+  }
+  function closest(el,sel){ while(el&&el.nodeType===1){ if(el.matches(sel)) return el; el=el.parentNode; } return null; }
+
+  document.addEventListener("click",function(e){
+    var a=closest(e.target,"[data-post]"), b, p;
+    if(a){ p=findPost(a.getAttribute("data-post")); if(p){ e.preventDefault(); setAddress("#post-"+p.slug); showPost(p); } return; }
+    if(closest(e.target,"[data-home]")){ e.preventDefault(); setAddress("#posts"); showHome("posts"); return; }
+    b=closest(e.target,"[data-topic]");
+    if(b){ st.topic=b.getAttribute("data-topic"); st.shown=PAGE; renderLead(); renderTopics(); renderGrid(); if(b.getAttribute("data-jump")) toTop($("posts")); return; }
+    b=closest(e.target,"[data-platform]");
+    if(b){ st.platform=b.getAttribute("data-platform"); renderPlatforms(); renderSocial(); return; }
+    if(closest(e.target,"#more")){ st.shown+=PAGE; renderGrid(); return; }
+    if(closest(e.target,"#clear")){ st.topic=""; st.q=""; st.sort="new"; st.shown=PAGE; $("q").value=""; $("sort").value="new"; renderLead(); renderTopics(); renderGrid(); return; }
+    if(closest(e.target,"#copy")&&current){
+      var u=shareUrl(current), note=$("rd-share-note");
+      var fallback=function(){ note.textContent="Copy this link: "+u; };
+      try{ navigator.clipboard.writeText(u).then(function(){ note.textContent="Link copied."; },fallback); }catch(err){ fallback(); }
+    }
+  });
+  /* Covers are never links. A photo that fails to load is swapped for a drawn cover or hidden. */
+  document.addEventListener("error",function(e){
+    var t=e.target, f;
+    if(!t||t.tagName!=="IMG") return;
+    if(t.getAttribute("data-hide")&&t.parentNode){ t.parentNode.hidden=true; return; }
+    f=t.getAttribute("data-fallback");
+    if(f&&t.parentNode){
+      f=f.split("|");
+      t.parentNode.innerHTML='<canvas width="960" height="540" data-seed="'+esc(f[0])+'" data-topic="'+esc(f[1])+'" role="img" aria-label="Illustration of display aircraft trailing smoke"></canvas>';
+      paintCovers();
+    }
+  },true);
+  $("search-form").addEventListener("submit",function(e){ e.preventDefault(); });
+  $("q").addEventListener("input",function(){ st.q=this.value.trim(); st.shown=PAGE; renderLead(); renderGrid(); });
+  $("sort").addEventListener("change",function(){ st.sort=this.value; st.shown=PAGE; renderLead(); renderGrid(); });
+  window.addEventListener("hashchange",route);
+  window.addEventListener("popstate",route);
+  /* On the Wix page the box cannot see the site address, so the page code sends
+     the ?post= value from /blog?post=slug as a message and the post opens here. */
+  window.addEventListener("message",function(e){
+    var d=e.data, slug;
+    if(!d||d.source!=="ukag-blog"||typeof d.post!=="string") return;
+    slug=slugify(d.post); if(!slug) return;
+    try{ history.replaceState(null,"","#post-"+slug); }catch(err){ return; }
+    route();
+  });
+
+  renderHome(); spy(); route(); live();
+})();
+</script>
+<script src="https://jskedge1.github.io/airshow-pages/links.js" defer></script>
+<script src="https://jskedge1.github.io/airshow-pages/fit-frame.js" defer></script>
+<!-- mobile-fit: keeps every part of the page inside the screen on phones and tablets. Same block in every page and template. -->
+<style id="mobile-fit">
+  img,video,iframe{max-width:100%}
+  h1,h2,h3,h4,p,li,dd,dt,td,th,a,button,figcaption,label{overflow-wrap:break-word}
+  .hd-body>*,.tboxes>*,.posts>*,.socials>*,.tiles>*,.rd-grid>*,.fline>*{min-width:0}
+  @media (pointer:coarse){.chip,.btn{min-height:40px}}
+</style>
+<!-- mobile-fit -->
+</body>
+</html>
