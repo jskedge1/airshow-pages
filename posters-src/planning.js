@@ -281,6 +281,8 @@ module.exports = function (k) {
       return s;
     } });
 
+  /* the calendar data and highlight colours, also used by the social calendar post (social-src/calendar-post.js) */
+  SHEETS.calendar = calendar; SHEETS.wash = { purple: PURPLE_WASH, teal: TEAL_WASH };
   /* helpers for the one page show guides (guides.js) */
   SHEETS.kit = { header, panel, panelTop, heading, txt, tick, wline, timebox, field, bullet, X0, X1, FOOT, NAVY, INK };
   return SHEETS;
