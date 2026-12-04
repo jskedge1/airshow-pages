@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airshow Photography School | The Big Guide to UK Airshows</title>
+<meta name="description" content="A free airshow photography course in thirteen modules: exposure, focus, fast jets, prop blur and panning, display teams, the static, light, composition, phones, lenses, editing and crowd line etiquette.">
+<!--
+  Airshow Photography School: a free course for visitors, opened inside the Airshow Photography Hub from its
+  full width tile (schoolView() in photography-hub.html loads this page with ?in=hub). Like the 3D camera guides it
+  sends its height (school-height), a scroll-to-top request (school-top) and Back to the hub clicks (school-hub)
+  to the hub with postMessage. Works on its own too. Course text: photography-school/school-1.js and school-2.js.
+  Diagrams are drawn below (DIAG). Progress and ticks are kept in the visitor's browser only (keys pss:*).
+  Links: #p5 opens a module, #p5l2 a lesson.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<style>
+:root{--navy:#0E2131;--navy2:#13293C;--teal:#32B4AF;--tealtext:#1F7F7B;--red:#D74949;--purple:#6950A1;--bg:#fff;--soft:#F2F4F5;--line:#D7E1E8;--ink:#13293C;--muted:#4A6074;--cond:'Barlow Condensed','Barlow',Arial Narrow,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
+body.inhub{overflow:hidden}
+a{color:var(--tealtext)}a:hover{color:var(--navy)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.in{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--cond);font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+
+/* Hero */
+.hero{position:relative;color:#fff;background:var(--navy) center 45%/cover;padding:56px 0 40px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,33,49,.96) 0%,rgba(14,33,49,.82) 45%,rgba(14,33,49,.35) 100%)}
+.hero .in{position:relative}
+.badge{display:inline-block;background:var(--purple);color:#fff;font-weight:600;font-size:14px;padding:3px 10px;margin-bottom:12px}
+.hero h1{font-size:clamp(44px,6.4vw,80px);max-width:12ch}
+.hero p{max-width:56ch;color:#DCE6EE;font-size:19px;margin:14px 0 0}
+.hstats{display:flex;flex-wrap:wrap;gap:0;margin-top:26px;border-top:3px solid var(--teal);background:rgba(14,33,49,.9);max-width:820px}
+.hstats div{padding:12px 20px;border-right:1px solid #ffffff22}
+.hstats b{display:block;font:800 32px/1 var(--cond)}
+.hstats span{font-size:14px;color:#A9BDCD}
+.backbar{background:var(--navy);border-top:1px solid #ffffff1a}
+.backbar .in{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:54px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;background:var(--teal);color:var(--navy);font-weight:700;text-decoration:none}
+.btn:hover{background:#5FD3CE;color:var(--navy)}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#c03b3b;color:#fff}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff55}
+.btn.line:hover{box-shadow:inset 0 0 0 2px var(--teal);color:#fff}
+.btn.ghost{background:var(--soft);color:var(--navy)}
+.btn.ghost:hover{background:var(--line)}
+.prog{height:8px;background:#ffffff22;flex:1;max-width:320px}.prog i{display:block;height:100%;background:var(--teal)}
+.backbar .pt{color:#DCE6EE;font-size:15px;display:flex;align-items:center;gap:12px;flex:1;justify-content:flex-end}
+
+/* Overview */
+.sec{padding:42px 0}
+.sec h2{font-size:clamp(34px,4vw,48px);color:var(--red)}
+.sec .lead{color:var(--muted);max-width:68ch;margin:8px 0 22px}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:30px}
+@media(max-width:860px){.path{grid-template-columns:1fr}}
+.path .st{background:var(--soft);padding:18px 20px;border-top:4px solid var(--c)}
+.path .st b{font:800 26px/1 var(--cond);color:var(--navy)}
+.path .st p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.mods{grid-template-columns:1fr}}
+.mod{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:#fff;padding:0;color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.mod:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(14,33,49,.15);color:var(--ink)}
+.mod .ph{height:150px;background:var(--navy) center/cover;position:relative}
+.mod .no{position:absolute;left:0;bottom:0;background:var(--navy);color:#fff;font:800 30px/1 var(--cond);padding:8px 14px}
+.mod .lv{position:absolute;right:10px;top:10px}
+.mod .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mod h3{font-size:25px;color:var(--navy)}
+.mod p{margin:0;color:var(--muted);font-size:15px}
+.mod .meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:auto;padding-top:8px}
+.bar{height:6px;background:var(--soft)}.bar i{display:block;height:100%;background:var(--teal)}
+.lvl{display:inline-block;font-weight:700;font-size:13px;padding:2px 9px;color:#fff}
+.lvl.F{background:var(--teal);color:var(--navy)}.lvl.C{background:var(--purple)}.lvl.A{background:var(--red)}
+
+/* Lesson */
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start;padding:28px 0 50px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.side{border:1px solid var(--line);background:var(--soft);padding:10px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
+body.inhub .side{position:static;max-height:none}
+@media(max-width:900px){.side{position:static;max-height:none}}
+.side .home{width:100%;margin-bottom:8px}
+.sm>button{width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;background:none;border:0;padding:8px 6px;font-weight:700;font-size:15px;color:var(--navy)}
+.sm>button:hover{background:#fff}
+.sm>button .n{font:800 19px/1 var(--cond);color:var(--red);min-width:22px}
+.sm>button .c{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600}
+.sl a{display:flex;gap:6px;padding:6px 8px 6px 38px;font-size:14.5px;color:var(--muted);text-decoration:none}
+.sl a:hover{background:#fff;color:var(--navy)}
+.sl a.on{background:var(--navy);color:#fff;font-weight:700}
+.sl a.done:before{content:"\2713";color:var(--teal);font-weight:800}
+.les .crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.les h1{font-size:clamp(38px,5vw,58px);color:var(--navy);margin:10px 0 16px}
+.diag{background:var(--navy);padding:14px;margin:0 0 22px}
+.diag svg{display:block;width:100%;height:auto}
+.diag svg text{font-family:Barlow,sans-serif}
+.body{max-width:72ch;font-size:18px;line-height:1.7}
+.body h4{font:800 26px/1.1 var(--cond);color:var(--red);margin:28px 0 6px}
+.body li{margin:6px 0}
+.start{margin:24px 0;border:2px solid var(--navy)}
+.start h3{background:var(--navy);color:#fff;font-size:22px;padding:10px 16px}
+.start table{width:100%;border-collapse:collapse}
+.start td{padding:10px 16px;border-top:1px solid var(--line);font-size:16px}
+.start td:first-child{font-weight:700;width:40%;color:var(--navy)}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+@media(max-width:760px){.kit{grid-template-columns:1fr}}
+.kit div{background:var(--soft);padding:16px;border-top:4px solid var(--c)}
+.kit b{display:flex;align-items:center;gap:8px;font:800 21px/1 var(--cond);color:var(--navy);margin-bottom:8px}
+.kit b svg{width:22px;height:22px;color:var(--c)}
+.kit p{margin:0;font-size:15.5px;color:var(--ink)}
+.try{background:var(--navy);color:#fff;padding:20px 22px;margin:24px 0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+.try .ic{grid-row:span 2;width:46px;height:46px;background:var(--red);display:grid;place-items:center}
+.try h3{font-size:24px;color:#5FD3CE}
+.try p{margin:0;color:#DCE6EE}
+.check{border:1px solid var(--line);padding:10px 18px}
+.check h3{font-size:22px;color:var(--navy);margin:6px 0}
+.tick{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.tick input{width:22px;height:22px;accent-color:var(--teal);flex:none;margin:2px 0 0}
+.tick.done span{color:var(--muted);text-decoration:line-through}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.pager a{max-width:34ch}
+.done-msg{background:#E6F4F3;border-left:4px solid var(--teal);padding:14px 16px;margin-top:20px}
+.foot{background:var(--soft);padding:22px 0;color:var(--muted);font-size:14.5px}
+@media(prefers-reduced-motion:reduce){.mod{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero" style="background-image:url(photography-hub-img/typhoon-pan.jpg)">
+  <div class="in">
+    <span class="badge">New</span>
+    <h1>Airshow Photography School</h1>
+    <p>A free course that takes you from your first airshow photo to sharp jets, blurred propellers and photos that tell the story of the day. Work through it in order, or jump to what you need before your next show. It suits a phone as much as a long lens.</p>
+    <div class="hstats" id="hstats"></div>
+  </div>
+</header>
+<div class="backbar"><div class="in"><a class="btn line" id="toHub" href="https://www.ukairshowguide.co.uk/airshow-photography-hub">&larr; Back to the photography hub</a><div class="pt" id="pt"></div></div></div>
+<main id="app"></main>
+<footer class="foot"><div class="in">Your progress and ticks are saved in this browser only. Settings in this course are starting points: every show, aircraft and camera is a little different, so check your shots and adjust as you go. Always follow the show's own rules on the crowd line.</div></footer>
+
+<script src="photography-school/school-1.js"></script>
+<script src="photography-school/school-2.js"></script>
+<script>
+{
+const INHUB=/[?&]in=hub\b/.test(location.search)&&window.parent!==window;
+if(INHUB)document.body.classList.add('inhub');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem('pss:'+k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('pss:'+k,JSON.stringify(v))}catch(e){}};
+const C=(window.PHOTO_SCHOOL||[]).slice().sort((a,b)=>a.num-b.num);
+const ALL=[];C.forEach(m=>m.lessons.forEach(l=>ALL.push({m,l})));
+let DONE=load('done',{});
+const PH={p1:'photographers-crowd-line',p2:'white-jet',p3:'typhoon-gear',p4:'f16-burner',p5:'prop-runway',p6:'hawks-smoke',p7:'typhoon-static',p8:'c17-cloud',p9:'f16-taxi',p10:'heli-hover',p11:'photo-kit-flatlay',p12:'jet-vapour',p13:'battery-swap'};
+const img=k=>'photography-hub-img/'+(PH[k]||'f16-pan')+'.jpg';
+const LV={Foundation:'F',Core:'C',Advanced:'A'};
+
+/* ---------- Diagrams (navy panels) ---------- */
+const C0='#071420',W='#EAF1F6',T='#5FD3CE',R='#ff7b7b',A='#F2B33D',P='#b7a3ec',D='#8fa6ba',BG='#13293C';
+const tx=(x,y,s,c,z,a,w)=>`<text x="${x}" y="${y}" fill="${c||W}" font-size="${z||15}" text-anchor="${a||'middle'}" font-weight="${w||600}">${s}</text>`;
+const jetOld=(x,y,s,c,r)=>`<g transform="translate(${x},${y}) rotate(${r||0}) scale(${s||1})" fill="${c||W}"><path d="M-40 0 L30 -4 L40 0 L30 4 Z"/><path d="M0 -2 L-12 -26 L-4 -26 L12 -2 Z M0 2 L-12 26 L-4 26 L12 2 Z M-34 -1 L-40 -12 L-36 -12 L-28 -1 Z"/></g>`;
+/* Aircraft in the diagrams: the site's own top-down pictures, the Red Arrows Hawk (hub-img/red-arrows-hawk.webp)
+   and the RAF Typhoon (hub-img/typhoon-top.webp), as used on My Airshow Hub. Both point nose up, so they are turned to
+   point right. A grey colour (D) draws the aircraft faded. */
+const AC={hawk:['hub-img/red-arrows-hawk.webp',148/180],typhoon:['hub-img/typhoon-top.webp',241/360]};
+const jet=(x,y,s,c,r,k)=>{const a=AC[k||'hawk'],L=88*(s||1),Wd=L*a[1];return `<g transform="translate(${x},${y}) rotate(${(r||0)+90})"${c===D?' opacity=".4"':''}><image href="${a[0]}" x="${-Wd/2}" y="${-L/2}" width="${Wd}" height="${L}"/></g>`};
+const svg=(w,h,b,l)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}">${b}</svg>`;
+const DIAG={
+ 'exposure-triangle':()=>{
+   /* mini pictures for each corner */
+   const panel=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#17405c" stroke="#2E4E68"/>`;
+   const blurJet=(x,y)=>[0,1,2,3,4,5].map(i=>`<g opacity="${i===5?1:.12+i*.05}">${jet(x-30+i*6,y,.62,W,0,'hawk')}</g>`).join('');
+   const iris=(x,y,r,open)=>{let pts=[];for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;pts.push((x+Math.cos(a)*r*open).toFixed(1)+','+(y+Math.sin(a)*r*open).toFixed(1))}
+     return `<circle cx="${x}" cy="${y}" r="${r}" fill="#0b1b28" stroke="${A}" stroke-width="3"/>`+[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3;return `<path d="M${x} ${y} L${x+Math.cos(a)*r} ${y+Math.sin(a)*r} A${r} ${r} 0 0 1 ${x+Math.cos(a+Math.PI/3)*r} ${y+Math.sin(a+Math.PI/3)*r}Z" fill="#2E4E68" stroke="#0b1b28"/>`}).join('')+`<polygon points="${pts.join(' ')}" fill="#cfe9ff"/>`};
+   let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+   const noise=(x,y,w,h,n)=>{let d='';for(let i=0;i<n;i++)d+=`<rect x="${(x+rnd()*w).toFixed(1)}" y="${(y+rnd()*h).toFixed(1)}" width="2.4" height="2.4" fill="${rnd()>.5?'#ffffff':'#ff9b9b'}" opacity="${(.35+rnd()*.5).toFixed(2)}"/>`;return d};
+   const sky=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#5b8fb8"/>`+jet(x+w/2,y+h/2,.55,W,-10,'hawk');
+   const arrow=(x1,y1,x2,y2,c)=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="3" marker-end="url(#xa)"/>`;
+   return svg(1000,600,
+   `<defs><marker id="xa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="${D}"/></marker><filter id="xb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter></defs>`+
+   `<polygon points="500,150 250,440 750,440" fill="#32b4af10" stroke="${T}" stroke-width="4" stroke-linejoin="round"/>`+
+   /* centre */
+   `<circle cx="500" cy="345" r="62" fill="#0b1b28" stroke="${W}" stroke-opacity=".25"/>`+
+   `<g transform="translate(500,328)" fill="none" stroke="${W}" stroke-width="3"><rect x="-26" y="-14" width="52" height="34" rx="5"/><circle cx="0" cy="3" r="10"/><path d="M-10 -14 l5 -8 h10 l5 8"/></g>`+
+   tx(500,375,'EXPOSURE',W,14,'middle',800)+tx(500,392,'how bright the photo is',D,12)+
+   /* shutter (top) */
+   tx(500,24,'SHUTTER SPEED',T,20,'middle',800)+tx(500,44,'freezes or blurs movement',D,14)+
+   panel(330,56,160,84)+jet(410,98,.62,W,0,'hawk')+tx(410,135,'1/2000s: frozen',W,13)+
+   panel(510,56,160,84)+blurJet(600,98)+tx(590,135,'1/60s: motion blur',W,13)+
+   /* aperture (bottom left) */
+   tx(150,470,'APERTURE',A,20,'middle',800)+tx(150,490,'f-number: how much is sharp',D,14)+
+   iris(85,545,34,.9)+tx(85,592,'f/4 wide open',W,13)+
+   iris(215,545,34,.38)+tx(215,592,'f/11 small hole',W,13)+
+   panel(40,330,210,90)+`<g filter="url(#xb)"><rect x="55" y="350" width="40" height="55" fill="#8fa6ba" opacity=".5"/><rect x="200" y="345" width="38" height="62" fill="#8fa6ba" opacity=".5"/><circle cx="120" cy="352" r="9" fill="#5FD3CE" opacity=".4"/></g>`+jet(145,375,.7,W,0,'typhoon')+tx(145,430,'f/4: soft background',D,12)+
+   /* iso (bottom right) */
+   tx(850,470,'ISO',P,20,'middle',800)+tx(850,490,'brightness boost, more grain',D,14)+
+   sky(765,515,80,60)+tx(805,592,'ISO 200 clean',W,13)+
+   sky(875,515,80,60)+noise(875,515,80,60,170)+tx(915,592,'ISO 6400 grainy',W,13)+
+   panel(750,330,210,90)+tx(855,360,'Dull day?',W,15,'middle',700)+tx(855,382,'Let ISO rise before',D,13)+tx(855,400,'you slow the shutter',D,13)+
+   /* trade-off arrows along the sides */
+   arrow(392,250,330,325,D)+tx(300,262,'Faster shutter needs',D,13,'end')+tx(300,279,'a wider aperture...',D,13,'end')+
+   arrow(608,250,670,325,D)+tx(700,262,'...or a higher ISO',D,13,'start')+tx(700,279,'to keep it bright',D,13,'start')+
+   /* airshow rule */
+   `<rect x="330" y="455" width="340" height="66" rx="8" fill="${T}"/>`+tx(500,482,'Airshow starting point',C0,15,'middle',800)+tx(500,506,'Shutter priority, Auto ISO',C0,15,'middle',700),
+   'Exposure triangle with pictures: a sharp and a blurred Red Arrows Hawk for shutter speed, wide and small apertures, and clean and grainy ISO')},
+ 'shutter-props':()=>{const p=(x,b,l,s,c)=>(b?`<circle cx="${x}" cy="130" r="70" fill="${W}" fill-opacity=".14"/><circle cx="${x}" cy="130" r="70" fill="none" stroke="${W}" stroke-opacity=".35"/>`:`<g stroke="${W}" stroke-width="12" stroke-linecap="round"><line x1="${x}" y1="130" x2="${x+8}" y2="62"/><line x1="${x}" y1="130" x2="${x-62}" y2="162"/><line x1="${x}" y1="130" x2="${x+56}" y2="172"/></g>`)+`<circle cx="${x}" cy="130" r="14" fill="${A}"/>`+tx(x,240,l,c,21,'middle',800)+tx(x,266,s,D,15);
+   return svg(900,290,p(150,0,'1/1000s','Frozen: looks parked',R)+p(450,1,'1/320s','Some blur: where to start',A)+p(750,1,'1/250 to 1/160s','Fuller disc as panning improves',T),'Propeller frozen at fast shutter and blurred at slow shutter')},
+ 'panning':()=>svg(900,330,`<path d="M100 120 Q450 40 800 120" fill="none" stroke="${D}" stroke-dasharray="6 6"/>`+jet(160,108,1,D,-12,'typhoon')+jet(450,62,1.1,W,0,'typhoon')+jet(740,108,1,D,12,'typhoon')+
+   `<circle cx="450" cy="280" r="18" fill="${T}"/><path d="M450 262 L190 128 M450 262 L450 92 M450 262 L710 128" stroke="${T}" stroke-width="2" stroke-dasharray="4 5"/>`+
+   `<path d="M330 250 A130 70 0 0 1 570 250" fill="none" stroke="${A}" stroke-width="4"/><path d="M562 238 l10 12 l-15 3" fill="none" stroke="${A}" stroke-width="4"/>`+
+   tx(160,170,'1. Pick it up early',W,15)+tx(450,130,'2. Shoot as it passes',W,15)+tx(740,170,'3. Keep turning after',W,15)+tx(450,320,'Turn from the hips, feet pointing to where you will take the shot',A,15),'Panning: follow the aircraft through the shot'),
+ 'af-areas':()=>{const f=(x,lab,sub,inner)=>`<rect x="${x}" y="30" width="260" height="170" fill="#17405c" stroke="${D}"/>${jet(x+130,115,1,W,0,x===320?'typhoon':'hawk')}${inner}`+tx(x+130,232,lab,T,19,'middle',800)+tx(x+130,256,sub,D,14);
+   return svg(900,280,f(20,'Single point','precise, hard to hold on a jet',`<rect x="140" y="105" width="20" height="20" fill="none" stroke="${R}" stroke-width="3"/>`)+
+     f(320,'Zone or group','the airshow sweet spot',`<rect x="410" y="80" width="80" height="70" fill="none" stroke="${A}" stroke-width="3"/>`)+
+     f(620,'Tracking','camera follows the subject',`<rect x="700" y="92" width="100" height="46" fill="none" stroke="${T}" stroke-width="3"/><circle cx="752" cy="115" r="5" fill="${T}"/>`),'Autofocus area modes')},
+ 'focal-reach':()=>{const f=[[24,.25],[70,.55],[200,1.1],[400,2.1],[600,3]];return svg(1000,260,f.map((o,i)=>{const x=10+i*198;return `<clipPath id="fr${i}"><rect x="${x}" y="20" width="180" height="150"/></clipPath><rect x="${x}" y="20" width="180" height="150" fill="#17405c" stroke="${D}"/><g clip-path="url(#fr${i})">${jet(x+90,95,o[1],W,-6)}</g>`+tx(x+90,200,o[0]+'mm',T,22,'middle',800)+tx(x+90,224,['the whole scene','a small dot','fine on the static','fills more of the frame','tight on a flypast'][i],D,14)}).join('')+tx(500,252,'Same aircraft, same distance (full frame). A crop sensor makes each one look tighter still.',A,14),'How focal length changes the size of the aircraft')},
+ 'thirds':()=>svg(800,420,`<rect x="20" y="20" width="760" height="380" fill="#17405c"/><rect x="20" y="300" width="760" height="100" fill="#22394d"/>`+[273,527].map(x=>`<line x1="${x}" y1="20" x2="${x}" y2="400" stroke="${W}" stroke-opacity=".45" stroke-dasharray="6 6"/>`).join('')+[147,273].map(y=>`<line x1="20" y1="${y}" x2="780" y2="${y}" stroke="${W}" stroke-opacity=".45" stroke-dasharray="6 6"/>`).join('')+jet(273,147,1.6,A,-8,'typhoon')+`<circle cx="273" cy="147" r="10" fill="none" stroke="${R}" stroke-width="3"/>`+tx(600,94,'Aircraft on a third,',W,18)+tx(600,118,'space ahead of it',W,18)+tx(400,360,'Horizon low: more sky, more drama',D,16),'Rule of thirds'),
+ 'lead-room':()=>{const f=(x,g)=>`<rect x="${x}" y="20" width="400" height="220" fill="#17405c"/>${jet(g?x+120:x+300,130,1.3,A)}<path d="M${g?x+175:x+355} 130 L${g?x+370:x+395} 130" stroke="${W}" stroke-dasharray="6 6"/>`+tx(x+200,275,g?'Room to fly into':'Cramped: about to leave the frame',g?T:R,18,'middle',700);return svg(860,300,f(20,1)+f(440,0),'Lead room in front of the aircraft')},
+ 'sun-position':()=>svg(900,370,`<rect x="0" y="60" width="900" height="40" fill="#22394d"/>`+tx(20,85,'DISPLAY LINE',D,13,'start',700)+`<rect x="0" y="200" width="900" height="8" fill="${A}"/>`+tx(20,230,'CROWD LINE',A,13,'start',700)+
+   `<circle cx="450" cy="290" r="16" fill="${T}"/><path d="M450 270 L450 112" stroke="${T}" stroke-width="3" stroke-dasharray="6 5"/>`+tx(462,160,'you face the display',T,14,'start')+
+   [[150,'Sun beside or behind you: lit aircraft',T],[750,'Sun in front: silhouettes, flare',R]].map(o=>`<circle cx="${o[0]}" cy="300" r="22" fill="${A}"/>`+tx(o[0],346,o[1],o[2],15)).join('')+tx(450,30,'Check where the sun will be at flying time before you pick your spot',W,16),'Sun position and the crowd line'),
+ 'histogram':()=>{const bars=(x,f,c)=>Array.from({length:40},(_,i)=>{const h=f(i/39)*150;return `<rect x="${x+i*6.5}" y="${190-h}" width="5" height="${h}" fill="${c}"/>`}).join('');
+   return svg(900,270,`<rect x="20" y="30" width="270" height="160" fill="#17405c"/><rect x="315" y="30" width="270" height="160" fill="#17405c"/><rect x="610" y="30" width="270" height="160" fill="#17405c"/>`+
+   bars(25,t=>Math.exp(-((t-.15)**2)/.01)+.05,R)+bars(320,t=>Math.exp(-((t-.55)**2)/.04)+.05,T)+bars(615,t=>Math.exp(-((t-.93)**2)/.006)+.05,R)+
+   tx(155,220,'Bunched left: too dark',R,17,'middle',700)+tx(450,220,'Spread out: about right',T,17,'middle',700)+tx(745,220,'Climbing the right wall:',R,17,'middle',700)+tx(745,242,'white parts lost',R,15),'Reading a histogram')},
+ 'burst-timing':()=>svg(900,260,`<path d="M40 180 Q450 20 860 180" fill="none" stroke="${D}" stroke-dasharray="6 6"/>`+[0,1,2,3,4,5,6].map(i=>{const t=i/6,x=40+t*820,y=180-4*t*(1-t)*160*.98;return `<circle cx="${x}" cy="${y}" r="${i===3?11:7}" fill="${i===3?A:T}"/>`}).join('')+jet(450,92,.7,W)+
+   tx(450,226,'Start the burst before the moment and keep going after it',W,16)+tx(450,250,'The best frame is usually in the middle of the run',A,15),'Burst timing'),
+ 'crowd-line-spots':()=>svg(900,330,`<rect x="0" y="40" width="900" height="34" fill="#22394d"/>`+tx(16,62,'RUNWAY',D,13,'start',700)+`<line x1="0" y1="120" x2="900" y2="120" stroke="${R}" stroke-width="3" stroke-dasharray="12 8"/>`+tx(16,112,'DISPLAY LINE',R,13,'start',700)+
+   `<line x1="450" y1="30" x2="450" y2="200" stroke="${T}" stroke-dasharray="4 5"/>`+tx(460,160,'DISPLAY CENTRE',T,13,'start',700)+`<rect x="0" y="200" width="900" height="8" fill="${A}"/>`+
+   [[450,'Centre: everything is flown to you',T],[150,'End of the line: take-offs, landings, fewer people',P],[750,'Away from tall flags, trees and stands',A]].map(o=>`<circle cx="${o[0]}" cy="245" r="16" fill="${o[2]}"/>`+tx(o[0],290,o[1],o[2],14)).join(''),'Where to stand on the crowd line'),
+ 'depth-of-field':()=>svg(900,260,[[150,'f/4','Background soft',T,3],[450,'f/8','Most of it sharp',A,1.5],[750,'f/11','Front to back sharp',P,.4]].map(o=>`<rect x="${o[0]-130}" y="20" width="260" height="160" fill="#17405c"/><rect x="${o[0]-100}" y="60" width="60" height="80" fill="${D}" style="filter:blur(${o[4]}px)"/><rect x="${o[0]+40}" y="70" width="60" height="70" fill="${D}" style="filter:blur(${o[4]}px)"/><circle cx="${o[0]}" cy="110" r="30" fill="${W}"/>`+tx(o[0],212,o[1],o[3],21,'middle',800)+tx(o[0],236,o[2],D,14)).join(''),'Aperture and depth of field')
+};
+
+/* ---------- Kit icons ---------- */
+const ICO={phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/></svg>',
+ entry:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
+ keen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="11" height="11" rx="2"/><rect x="13" y="10" width="9" height="7"/></svg>'};
+
+/* ---------- Height and hub messages ---------- */
+function tell(type,extra){if(!INHUB)return;try{parent.postMessage(Object.assign({type},extra||{}),'*')}catch(e){}}
+function sendH(){tell('school-height',{h:document.documentElement.scrollHeight})}
+if(INHUB){new ResizeObserver(sendH).observe(document.body);addEventListener('load',sendH);
+  $('toHub').addEventListener('click',e=>{e.preventDefault();tell('school-hub')})}
+
+/* ---------- Views ---------- */
+function pct(m){const n=m.lessons.filter(l=>DONE[l.id]).length;return [n,m.lessons.length]}
+function header(){const n=ALL.filter(x=>DONE[x.l.id]).length,mins=ALL.reduce((s,x)=>s+(x.l.minutes||0),0);
+  $('hstats').innerHTML=[[C.length,'modules'],[ALL.length,'lessons'],[Math.round(mins/60)+' hrs','of reading'],['Free','no sign up']].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+  $('pt').innerHTML=`<span>${n} of ${ALL.length} lessons done</span><span class="prog"><i style="width:${ALL.length?n/ALL.length*100:0}%"></i></span>`}
+function overview(){
+  const lv=['Foundation','Core','Advanced'].map(k=>[k,C.filter(m=>m.level===k)]).filter(x=>x[1].length);
+  const next=ALL.find(x=>!DONE[x.l.id]);
+  $('app').innerHTML=`<section class="sec"><div class="in"><h2>How the course works</h2><p class="lead">Each lesson takes five to ten minutes. You get a diagram where it helps, starting settings, notes for a phone, a starter camera and a long lens, something to try at your next show, and a checklist. Tick a lesson off when you are done and the course remembers where you got to.</p>
+    <div class="path">${lv.map((x,i)=>`<div class="st" style="--c:${['#32B4AF','#6950A1','#D74949'][i]}"><b>${x[0]}</b><p>${x[1].map(m=>m.num+'. '+esc(m.title)).join('<br>')}</p></div>`).join('')}</div>
+    ${next?`<a class="btn red" href="#${next.l.id}">${ALL.some(x=>DONE[x.l.id])?'Carry on: '+esc(next.l.title):'Start lesson 1: '+esc(next.l.title)} &rarr;</a>`:'<div class="done-msg"><b>You have finished every lesson.</b> Brilliant. Take what you have learnt to a show, and come back to any module before you go.</div>'}
+    </div></section>
+    <section class="sec" style="padding-top:0"><div class="in"><h2>All thirteen modules</h2><p class="lead">Start at module 1 if you are new. If you already know your camera, jump straight to the aircraft you want to photograph.</p>
+    <div class="mods">${C.map(m=>{const p=pct(m);return `<a class="mod" href="#${m.lessons[0].id}"><div class="ph" style="background-image:url(${img(m.id)})"><span class="no">${m.num}</span><span class="lv lvl ${LV[m.level]||'F'}">${esc(m.level)}</span></div><div class="tx"><h3>${esc(m.title)}</h3><p>${esc(m.summary)}</p><div class="meta"><span>${m.lessons.length} lessons</span><span>${p[0]} done</span></div><div class="bar"><i style="width:${p[0]/p[1]*100}%"></i></div></div></a>`}).join('')}</div></div></section>`;
+}
+let OPEN=load('open','p1');
+function side(active){
+  return `<nav class="side" aria-label="Course contents"><a class="btn ghost home" href="#">Course overview</a>${C.map(m=>{const p=pct(m);return `<div class="sm"><button data-m="${m.id}" aria-expanded="${OPEN===m.id}"><span class="n">${m.num}</span><span>${esc(m.title)}</span><span class="c">${p[0]}/${p[1]}</span></button><div class="sl"${OPEN===m.id?'':' hidden'}>${m.lessons.map(l=>`<a href="#${l.id}" class="${l.id===active?'on ':''}${DONE[l.id]?'done':''}">${esc(l.title)}</a>`).join('')}</div></div>`}).join('')}</nav>`}
+function lesson(id){
+  const i=ALL.findIndex(x=>x.l.id===id);if(i<0)return overview();
+  const {m,l}=ALL[i],prev=ALL[i-1],next=ALL[i+1],n=m.lessons.indexOf(l)+1,ck=load('ck:'+id,{});
+  OPEN=m.id;save('open',OPEN);
+  const kit=l.kit||{};
+  $('app').innerHTML=`<div class="in layout">${side(id)}<article class="les">
+    <div class="crumbs"><span class="lvl ${LV[m.level]||'F'}">${esc(m.level)}</span><span>Module ${m.num}: ${esc(m.title)}</span><span>&middot; Lesson ${n} of ${m.lessons.length}</span><span>&middot; ${l.minutes||6} min</span></div>
+    <h1>${esc(l.title)}</h1>
+    ${l.diagram&&DIAG[l.diagram]?`<div class="diag">${DIAG[l.diagram]()}</div>`:''}
+    <div class="body">${l.body}</div>
+    ${l.settings&&l.settings.length?`<div class="start"><h3>Where I would start</h3><table>${l.settings.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>`:''}
+    <div class="kit">${[['phone','On a phone','#32B4AF'],['entry','Starter camera','#6950A1'],['keen','Long lens','#D74949']].filter(k=>kit[k[0]]).map(k=>`<div style="--c:${k[2]}"><b>${ICO[k[0]]}${k[1]}</b><p>${esc(kit[k[0]])}</p></div>`).join('')}</div>
+    ${l.tryIt?`<div class="try"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg></div><h3>Try it</h3><p>${esc(l.tryIt)}</p></div>`:''}
+    ${(l.checklist||[]).length?`<div class="check"><h3>Checklist</h3>${l.checklist.map((c,j)=>`<label class="tick${ck[j]?' done':''}"><input type="checkbox" data-c="${j}"${ck[j]?' checked':''}><span>${esc(c)}</span></label>`).join('')}</div>`:''}
+    <div class="pager"><span>${prev?`<a class="btn ghost" href="#${prev.l.id}">&larr; ${esc(prev.l.title)}</a>`:''}</span>
+      <button class="btn ${DONE[id]?'ghost':'red'}" id="doneBtn">${DONE[id]?'Done ✓ (tap to undo)':'Mark this lesson done'}</button>
+      <span>${next?`<a class="btn ghost" href="#${next.l.id}">${esc(next.l.title)} &rarr;</a>`:''}</span></div>
+    ${!next&&DONE[id]?'<div class="done-msg"><b>That is the last lesson.</b> Thank you for taking the course. See you on the crowd line.</div>':''}
+  </article></div>`;
+  $('app').querySelectorAll('[data-c]').forEach(c=>c.addEventListener('change',()=>{ck[c.dataset.c]=c.checked;save('ck:'+id,ck);c.closest('.tick').classList.toggle('done',c.checked)}));
+  $('doneBtn').addEventListener('click',()=>{DONE[id]=!DONE[id];save('done',DONE);header();if(DONE[id]&&next)location.hash='#'+next.l.id;else lesson(id)});
+}
+$('app').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;OPEN=OPEN===b.dataset.m?'':b.dataset.m;save('open',OPEN);const h=location.hash.slice(1);lesson(ALL.some(x=>x.l.id===h)?h:ALL.find(x=>x.m.id===b.dataset.m).l.id)});
+function route(first){
+  const h=location.hash.slice(1),m=C.find(x=>x.id===h);
+  if(m){location.replace('#'+m.lessons[0].id);return}
+  header();
+  if(h&&ALL.some(x=>x.l.id===h))lesson(h);
+  else overview();
+  if(!first){if(INHUB)tell('school-top');else{const t=document.querySelector('.backbar');window.scrollTo(0,h?t.offsetTop+t.offsetHeight:0)}}
+  sendH();
+}
+addEventListener('hashchange',()=>route(false));
+if(!C.length)$('app').innerHTML='<div class="in sec"><p>The course is loading. If this stays empty, refresh the page.</p></div>';else route(true);
+}
+</script>
+</body>
+</html>
