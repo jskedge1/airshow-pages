@@ -68,17 +68,17 @@ module.exports = function (k) {
     scene: () => S.sky('dusk') + S.stars(3, 16) + S.sun(700, 600, 70) + S.hills(604, [[150, 150, 110], [300, 230, 100], [430, 170, 110], [560, 90, 120]], '#2A2350') + S.sea(600, ['#6950A1', '#4A3D7A', '#2A2350']) + S.beach(672, '#C9A27A') + S.land(730, '#0B4F4B', 12) + S.house(820, 742, 240, 'towers', C.cream),
     ac: { name: 'f16', x: 450, y: 270, w: 580, rot: 4 } });
 
-  add({ slug: 'wales-national-airshow', name: ['WALES NATIONAL', 'AIRSHOW'], sub: 'Swansea Bay. July 2027, dates to be confirmed.', pose: 'sun', from: 'camping-layout/wales.html',
+  add({ slug: 'wales-national-airshow', name: ['WALES NATIONAL', 'AIRSHOW'], sub: 'Swansea Bay. 24 to 25 July 2027.', pose: 'sun', from: 'camping-layout/wales.html',
     tips: ['Free to watch from the promenade and the beach.', 'Seafront roads close. Use the Fabian Way Park and Ride.', 'Check the tide times. High tide leaves far less beach.', 'More room west of the Cenotaph, towards Brynmill Lane.'],
     scene: () => S.sky('day') + S.clouds(22, 3) + S.sea(486) + S.headland(1, 560, 420, 150, C.tealDk) + `<path d="M470 566Q500 520 540 566Z" fill="${C.tealDk}"/><path d="M380 568Q404 536 436 568Z" fill="${C.tealDk}"/>` + S.lighthouse(404, 542, 56, { cap: C.navy }) + S.beach(640) + S.land(742, C.tealDk, 16) + `<rect x="120" y="640" width="26" height="110" fill="${X.STONE}"${st(6)}/><path d="M112 640H154L133 606Z" fill="${X.STONE}"${st(6)}/>`,
     ac: { name: 'chinook', x: 420, y: 260, w: 420, rot: -4 } });
 
-  add({ slug: 'blackpool', name: ['BLACKPOOL'], sub: 'Blackpool seafront, Lancashire. August 2027, date to come.', pose: 'cheer', from: 'camping-layout/blackpool.html',
+  add({ slug: 'blackpool', name: ['BLACKPOOL'], sub: 'Blackpool seafront, Lancashire. 2027 date to come.', pose: 'cheer', from: 'camping-layout/blackpool.html',
     tips: ['Free to watch, with no tickets and no gates.', 'Blackpool North station is about 15 minutes on foot.', 'The beach by the Tower closes. Go south of Central Pier.', 'Much quieter at North Shore, towards Gynn Square.'],
     scene: () => S.sky('day') + S.clouds(24, 2) + S.terrace(300, 600, 12, 1) + S.tower(640, 600, 430) + S.wheel(140, 520, 66) + `<rect y="596" width="1000" height="40" fill="${X.STONE_DK}"/><rect y="596" width="1000" height="8" fill="${INK}" opacity=".35"/>` + `<rect x="330" y="560" width="170" height="38" rx="8" fill="${C.cream}"${st(6)}/><rect x="330" y="578" width="170" height="20" fill="${C.tealDk}"/><rect x="346" y="566" width="138" height="12" fill="${C.glass}"/>` + S.beach(650) + S.sea(716, [C.teal, '#2C9CA8', C.blue]) + S.pier(700, 1010, 664, { legs: 70, pav: 1, end: 700 }),
     ac: { name: 'redarrow', x: 330, y: 250, w: 250, rot: 12, before: () => `<path d="M40 470L-1700 440V520Z" fill="${C.white}" opacity=".95"/>` } });
 
-  add({ slug: 'southport', name: ['SOUTHPORT'], sub: 'Southport Air Show, Merseyside. August 2027, date to come.', pose: 'tip', from: 'camping-layout/southport.html',
+  add({ slug: 'southport', name: ['SOUTHPORT'], sub: 'Merseyside. June 2027, with Armed Forces Day. Date to come.', pose: 'tip', from: 'camping-layout/southport.html',
     tips: ['Southport station is about a ten minute walk away.', 'This is a ticketed show, not a free seafront one.', 'Marine Drive closes on show days. Come by train.', 'The sea comes in quickly. Check the tide times.'],
     scene: () => S.sky('day') + S.clouds(26, 3) + `<rect y="520" width="1000" height="40" fill="${C.teal}"/>` + S.tower(120, 522, 60) + `<path d="M0 548Q500 536 1000 552V840H0Z" fill="${X.SAND}"/><path d="M80 590H420M560 620H900M200 700H520" stroke="${C.cream}" stroke-width="6" stroke-linecap="round" opacity=".7"/>` + `<path d="M800 600L850 330 870 600Z" fill="${C.white}"${st(6)}/>` + [0, 1, 2, 3, 4].map(i => `<path d="M${852 - i * 3} ${370 + i * 34}L${720 - i * 26} 600M${854 - i * 3} ${370 + i * 34}L${930 + i * 14} 600" stroke="${C.white}" stroke-width="3"/>`).join('') + S.pier(-10, 1010, 606, { legs: 56, mid: 420 }) + S.land(744, C.tealDk, 10),
     ac: { name: 'a400m', x: 430, y: 260, w: 380, rot: 0 } });
