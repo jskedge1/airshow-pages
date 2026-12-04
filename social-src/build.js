@@ -155,6 +155,16 @@ function makerPage(shows) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Airshow Lock Screen Maker | The Big Guide to UK Airshows</title>
 <meta name="description" content="Make a lock screen picture for your airshow day: the show, where you parked, your meeting point, gate and flying times and the last train home, all on your phone even with no signal.">
+<!-- seo: matches the Wix page on ukairshowguide.co.uk -->
+<link rel="canonical" href="https://www.ukairshowguide.co.uk/airshow-lock-screen">
+<meta property="og:url" content="https://www.ukairshowguide.co.uk/airshow-lock-screen">
+<meta property="og:title" content="Airshow Lock Screen Maker | The Big Guide to UK Airshows">
+<meta property="og:description" content="Make a lock screen picture for your airshow day: the show, where you parked, your meeting point, gate and flying times and the last train home, all on your phone even with no signal.">
+<meta property="og:site_name" content="The Big Guide to UK Airshows">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jskedge1.github.io/airshow-pages/social/cards/shuttleworth.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&display=swap">
@@ -258,6 +268,8 @@ button,.save{display:inline-flex;align-items:center;justify-content:center;min-h
 })();
 </script>
 ${mobileFit}
+<script src="https://jskedge1.github.io/airshow-pages/trail.js" defer></script>
+<script src="https://jskedge1.github.io/airshow-pages/back-tab.js" defer></script>
 </body>
 </html>
 `;
