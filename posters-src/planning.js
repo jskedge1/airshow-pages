@@ -30,6 +30,7 @@ module.exports = function (k) {
   const bullet = (x, y, t, fill, size) => `<path d="M0-50L6-30 8-10 40 20 40 28 8 22 6 36 18 46 18 50 0 46-18 50-18 46-6 36-8 22-40 28-40 20-8-10-6-30Z" transform="translate(${x + 11} ${y - 8}) rotate(90) scale(.27)" fill="${fill || C.teal}"/>` + txt(x + 34, y, t, { size: size || 22, fitw: X1 - x - 34 });
 
   const SHEETS = [];
+  const PURPLE_WASH = '#E0D5F3', TEAL_WASH = '#CDEEE9';
 
   /* ---------- 1 and 2. the 2027 calendar ---------- */
   const CAL_FIX = {
@@ -52,12 +53,12 @@ module.exports = function (k) {
     D.forEach(d => {
       if (CAL_FIX.drop.includes(d[6])) return;
       const fx = CAL_FIX.date[d[6]];
-      rows.push({ m: fx ? fx[0] : d[0], day: fx ? fx[1] : d[1], date: fx ? fx[2] : (d[0] !== d[2] ? d[1] + ' ' + M[d[0]].slice(0, 3) + ' to ' + d[3] + ' ' + M[d[2]].slice(0, 3) : d[4]), name: (fx && fx[3]) || CAL_FIX.rename[d[6]] || (d[6] === 'Battle Proms' ? 'Battle Proms, ' + d[7].split(' ')[0] : d[6]), free: !!d[12] });
+      rows.push({ m: fx ? fx[0] : d[0], day: fx ? fx[1] : d[1], date: fx ? fx[2] : (d[0] !== d[2] ? d[1] + ' ' + M[d[0]].slice(0, 3) + ' to ' + d[3] + ' ' + M[d[2]].slice(0, 3) : d[4]), name: (fx && fx[3]) || CAL_FIX.rename[d[6]] || (d[6] === 'Battle Proms' ? 'Battle Proms, ' + d[7].split(' ')[0] : d[6]), free: !!d[12], feat: !!d[9] });
     });
     T.forEach(t => {
       if (CAL_FIX.drop.includes(t[0])) return;
       const fx = CAL_FIX.date[t[0]];
-      rows.push({ m: fx ? fx[0] : M.indexOf(t[1]), day: fx ? fx[1] : 99, date: fx ? fx[2] : 'tbc', name: (fx && fx[3]) || CAL_FIX.rename[t[0]] || t[0], free: CAL_FIX.free.includes(t[0]) });
+      rows.push({ m: fx ? fx[0] : M.indexOf(t[1]), day: fx ? fx[1] : 99, date: fx ? fx[2] : 'tbc', name: (fx && fx[3]) || CAL_FIX.rename[t[0]] || t[0], free: CAL_FIX.free.includes(t[0]), feat: !!t[4] });
     });
     rows.sort((a, b) => a.m - b.m || a.day - b.day || a.name.localeCompare(b.name));
     return { M, rows };
@@ -68,6 +69,7 @@ module.exports = function (k) {
       const { M, rows } = calendar(), top = panelTop(this.ph);
       const mine = rows.filter(r => months.includes(r.m)), dated = mine.filter(r => r.date !== 'tbc'), later = mine.filter(r => r.date === 'tbc');
       let s = header(slug, photo, align, this.ph, title.toUpperCase(), 'Every show in my calendar. Pin it up and circle the ones you want.') + panel(top);
+      s += `<linearGradient id="cal-both" x1="0" y1="0" x2="1" y2="0"><stop offset="0.25" stop-color="${PURPLE_WASH}"/><stop offset="0.95" stop-color="${TEAL_WASH}"/></linearGradient>`;
       /* a month heading counts as a row and a half; split into two columns at a month boundary where it balances */
       const items = []; let last = -1;
       dated.forEach(r => { if (r.m !== last) { items.push({ head: M[r.m], u: 1.5 }); last = r.m; } items.push(Object.assign({ u: 1 }, r)); });
@@ -83,15 +85,16 @@ module.exports = function (k) {
         col.forEach((it, n) => {
           if (it.head) {
             const hh = lh * 1.5;
-            s += `<rect x="${x}" y="${r1(y + hh * 0.18)}" width="${w}" height="${r1(hh * 0.7)}" rx="8" fill="#E7F2F1"/><text x="${x + 16}" y="${r1(y + hh * 0.7)}" font-family="${HF}" font-weight="800" font-size="${r1(fs * 1.25)}" fill="${C.tealDk}" letter-spacing="1">${esc(it.head.toUpperCase())}</text>`;
+            s += `<rect x="${x}" y="${r1(y + hh * 0.18)}" width="${w}" height="${r1(hh * 0.7)}" rx="8" fill="#ECEFF2"/><text x="${x + 16}" y="${r1(y + hh * 0.7)}" font-family="${HF}" font-weight="800" font-size="${r1(fs * 1.25)}" fill="${NAVY}" letter-spacing="1">${esc(it.head.toUpperCase())}</text>`;
             y += hh; return;
           }
           const base = r1(y + lh * 0.66);
-          if (it.free) s += `<circle cx="${x + 7}" cy="${r1(base - fs * 0.34)}" r="${r1(fs * 0.24)}" fill="${C.teal}"/>`;
+          const tint = it.feat && it.free ? 'url(#cal-both)' : it.feat ? PURPLE_WASH : it.free ? TEAL_WASH : null;
+          if (tint) s += `<rect x="${x + 8}" y="${r1(y + 3)}" width="${w - 8}" height="${r1(lh - 6)}" rx="7" fill="${tint}"/>`;
           s += `<text x="${x + 22}" y="${base}" font-family="${BF}" font-weight="700" font-size="${fs}" fill="${NAVY}" data-fitw="114">${esc(it.date)}</text>`;
           s += `<text x="${x + 142}" y="${base}" font-family="${BF}" font-weight="500" font-size="${fs}" fill="${INK}" data-fitw="${w - 146}">${esc(it.name)}</text>`;
           const nx = col[n + 1];
-          if (nx && !nx.head) s += `<path d="M${x + 22} ${r1(y + lh)}H${x + w}" stroke="#E3E9ED" stroke-width="1.5"/>`;
+          if (nx && !nx.head && !tint && !(nx.feat || nx.free)) s += `<path d="M${x + 22} ${r1(y + lh)}H${x + w}" stroke="#E3E9ED" stroke-width="1.5"/>`;
           y += lh;
         });
       });
@@ -103,8 +106,9 @@ module.exports = function (k) {
         const lines = list.length > 2 ? [list.slice(0, half).join(', ') + ',', list.slice(half).join(', ')] : [list.join(', ')];
         lines.forEach((l, k) => { s += txt(X0 + 22, by + 66 + k * 27, l, { size: 19, fitw: X1 - X0 - 44 }); });
       }
-      s += `<circle cx="${X0 + 7}" cy="${FOOT - 51}" r="6" fill="${C.teal}"/>` + txt(X0 + 20, FOOT - 44, 'Free to watch.   Checked December 2026. Dates can change, so check the show’s own website.', { size: 18, weight: 600, fitw: X1 - X0 - 20 });
-      s += txt(X0 + 20, FOOT - 18, 'Not running in 2027: Old Buckenham (back in 2028) and the Hampshire Air Festival.', { size: 18, weight: 600, fitw: X1 - X0 - 20 });
+      const sw = (x, fill, label) => `<rect x="${x}" y="${FOOT - 62}" width="34" height="22" rx="6" fill="${fill}"/>` + txt(x + 44, FOOT - 45, label, { size: 18, weight: 600 });
+      s += sw(X0, PURPLE_WASH, 'Full guide on my site') + sw(X0 + 270, TEAL_WASH, 'Free to watch') + sw(X0 + 480, 'url(#cal-both)', 'Both') + txt(X0 + 600, FOOT - 45, 'Checked December 2026.', { size: 18, weight: 600, fitw: X1 - X0 - 600 });
+      s += txt(X0, FOOT - 18, 'Dates can change, so check the show’s own website. Not running in 2027: Old Buckenham and the Hampshire Air Festival.', { size: 17, weight: 600, fitw: X1 - X0 });
       return s;
     } };
   }
