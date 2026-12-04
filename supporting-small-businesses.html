@@ -105,6 +105,15 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
 .jj-facts span{display:block;font:500 14px/1.3 var(--b);color:#A9A190}
 .jj-facts b{display:block;font:700 17px/1.3 var(--b);color:#fff;margin-top:2px}
 .jj-facts div.hl{border-top-color:var(--red)}
+.jj-tabs{display:flex;gap:4px;margin:0 0 22px;max-width:640px}
+.jj-tabs button{flex:1 1 0;appearance:none;border:0;border-bottom:3px solid rgba(233,226,210,.25);background:rgba(233,226,210,.07);color:#A9A190;font:700 16px/1.2 var(--b);padding:14px 16px;cursor:pointer;text-align:left;transition:background .3s,color .3s,border-color .3s}
+.jj-tabs button:hover{color:#fff;background:rgba(233,226,210,.12)}
+.jj-tabs button[aria-selected="true"]{background:var(--gold);color:#0F1418;border-bottom-color:var(--red)}
+.jj-tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.jj-panel[hidden]{display:none}
+.jj-panel{animation:jjin .45s var(--ease)}
+@keyframes jjin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.jj-panel{animation:none}}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--b);padding:14px 20px;transition:transform .3s var(--ease),background .3s}
 .btn.gold{background:var(--gold);color:#0F1418}
@@ -403,10 +412,20 @@ a.plate:hover{transform:translateY(-3px);background:rgba(14,43,66,.92);border-co
       <div class="rv">
         <h2 id="jj-h">Just Jane</h2>
         <p class="by">A Second World War love story by <b>Jessica Ingle-Wood</b></p>
+        <div class="jj-tabs" role="tablist" aria-label="About Just Jane">
+          <button type="button" role="tab" id="jjt1" aria-selected="true" aria-controls="jjp1">The book</button>
+          <button type="button" role="tab" id="jjt2" aria-selected="false" aria-controls="jjp2" tabindex="-1">Why it was written</button>
+        </div>
+        <div class="jj-panel" role="tabpanel" id="jjp1" aria-labelledby="jjt1">
         <p>I'm really pleased to be working with Jessica, a talented author who has just written <strong>Just Jane</strong>. It's a love story set at RAF East Kirkby during the war, and it's linked to the famous Lancaster that still lives there today, Just Jane.</p>
         <p>This is the part I love. <strong>All profits from the book go towards getting Just Jane back in the air.</strong> So if you buy a copy, you get a good story and you help a Lancaster fly again. That's a pretty good deal.</p>
-        <p>The reason it exists is a good one. In 2024 Jessica finished cancer treatment and wrote herself a bucket list. A taxi ride in the Lancaster at East Kirkby was near the top, and the book grew out of that day. She keeps none of the royalties, they all go to the Lincolnshire Aviation Heritage Centre. I've written up the full story on the blog.</p>
         <p>We made the short film to tell you a bit more about it. Take a look and see what you think.</p>
+        </div>
+        <div class="jj-panel" role="tabpanel" id="jjp2" aria-labelledby="jjt2" hidden>
+        <p>The reason it exists is a good one. In 2024 Jessica finished cancer treatment and wrote herself a bucket list. A taxi ride in the Lancaster at East Kirkby was near the top, and the book grew out of that day. She keeps none of the royalties, they all go to the Lincolnshire Aviation Heritage Centre.</p>
+          <p>I've written up the whole story on the blog if you would like to read more.</p>
+          <p><a class="btn line" href="https://www.ukairshowguide.co.uk/post/just-jane-a-ww2-love-story-that-helps-get-a-lancaster-flying-again" target="_top">Read the full story</a></p>
+        </div>
         <div class="jj-facts">
           <div><span>Set at</span><b>RAF East Kirkby</b></div>
           <div><span>Story</span><b>Love under fire</b></div>
@@ -414,7 +433,6 @@ a.plate:hover{transform:translateY(-3px);background:rgba(14,43,66,.92);border-co
         </div>
         <div class="btns">
           <a class="btn gold" href="https://www.bombercountybooks.co.uk/books" target="_blank" rel="noopener">Order your copy</a>
-          <a class="btn line" href="https://www.ukairshowguide.co.uk/post/just-jane-a-ww2-love-story-that-helps-get-a-lancaster-flying-again" target="_top">Read the full story</a>
           <a class="btn line" href="mailto:contactus@ukairshowguide.co.uk?subject=Just%20Jane">Ask me about the book</a>
         </div>
       </div>
@@ -592,6 +610,19 @@ a.plate:hover{transform:translateY(-3px);background:rgba(14,43,66,.92);border-co
 </main>
 
 <script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.jj-tabs [role=tab]'));
+  if(!tabs.length)return;
+  function pick(t){tabs.forEach(function(x){
+    var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    var p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on;});}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(t)});
+    t.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;
+      if(n<0)return;n=(n+tabs.length)%tabs.length;pick(tabs[n]);tabs[n].focus();e.preventDefault();});
+  });
+})();
 (function(){
   /* heritage boxes: fade out, then open in this same tab, the way the Airshow Hub opens the forum */
   document.addEventListener('click',function(e){
