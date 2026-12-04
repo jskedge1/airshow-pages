@@ -96,7 +96,7 @@ module.exports = function (k) {
   /* a 1930s clubhouse: long, low and white, with rounded ends */
   const deco = (x, base, w) => `<rect x="${x - w / 2}" y="${base - 70}" width="${w}" height="70" rx="34" fill="${C.white}"${st(6)}/><rect x="${x - w * 0.16}" y="${base - 124}" width="${w * 0.32}" height="124" fill="${C.white}"${st(6)}/><rect x="${x - w * 0.16 - 8}" y="${base - 132}" width="${w * 0.32 + 16}" height="12" fill="${C.teal}"${st(5)}/><rect x="${x - w * 0.42}" y="${base - 50}" width="${w * 0.22}" height="18" rx="9" fill="${C.glass}"${st(4)}/><rect x="${x + w * 0.2}" y="${base - 50}" width="${w * 0.22}" height="18" rx="9" fill="${C.glass}"${st(4)}/><rect x="${x - w * 0.1}" y="${base - 104}" width="${w * 0.2}" height="20" fill="${C.glass}"${st(4)}/><rect x="${x - 14}" y="${base - 44}" width="28" height="44" fill="${INK}" opacity=".6"/><rect x="${x - 3}" y="${base - 190}" width="6" height="60" fill="${INK}"/><path d="M${x + 3} ${base - 190}h44l-10 12 10 12h-44Z" fill="${C.red}"/>`;
 
-  add({ slug: 'east-kirkby', name: ['EAST KIRKBY'], sub: 'Lincolnshire Aviation Heritage Centre. Summer 2027, date to come.', pose: 'point', from: 'Lincolnshire Aviation Heritage Centre',
+  add({ slug: 'east-kirkby', name: ['EAST KIRKBY'], sub: 'Lincolnshire Aviation Heritage Centre. 31 July 2027.', pose: 'point', from: 'Lincolnshire Aviation Heritage Centre',
     tips: ['Lancaster Just Jane taxis but does not fly. Stay for it.', 'Book ahead. Tickets are capped and it has sold out.', 'Bring a chair. The site only has about 700 seats.'],
     scene: () => S.sky('day') + S.clouds(41, 4) + S.trees(42, 640, C.tealDk, 26) + S.hangar(60, 330, 170, 692, '#5F6B3A') + S.watch(560, 692, 1) + S.windsock(800, 690, 130) + S.land(686, C.tealDk, 4) + S.stripes(690) + S.fence(772, 26),
     ac: { name: 'spitfire', x: 480, y: 290, w: 460, rot: 10 } });
@@ -121,7 +121,7 @@ module.exports = function (k) {
     scene: () => S.sky('day') + S.clouds(50, 3) + S.downs(650, '#3F8F6B') + S.shed(70, 180, 70) + S.windsock(330, 690, 120) + S.land(686, C.tealDk, 6) + S.runway(704) + S.car(160, 764, 0.9, C.teal) + S.car(400, 764, 0.9, C.red) + S.car(640, 764, 0.9, C.cream) + S.car(870, 764, 0.9, C.yellow),
     ac: { name: 'biplane', x: 560, y: 310, w: 360, rot: 6 } });
 
-  add({ slug: 'laa-rally', name: ['LAA RALLY'], sub: 'Usually Leicester Airport. Date for 2027 to come.', pose: 'hello', from: 'Light Aircraft Association (2026 rally pages)',
+  add({ slug: 'laa-rally', name: ['LAA RALLY'], sub: 'Light Aircraft Association. 3 to 5 September 2027.', pose: 'hello', from: 'Light Aircraft Association (2026 rally pages)',
     tips: ['A fly in, not a display. Hundreds of light aircraft.', 'Pay extra for airside access to walk the aircraft park.', 'Parking is free. Follow the Rally car park signs.', 'Dogs on leads are welcome, but not in the aircraft park.'],
     scene: () => S.sky('day') + S.clouds(52, 4) + S.trees(53, 636) + S.control(140, 692, 0.6) + S.marquee(300, 690, 420) + S.windsock(820, 690, 130) + S.land(686, C.tealDk, 6) + S.stripes(690) + S.tent(170, 764, 0.7, C.red) + S.tent(300, 764, 0.7, C.yellow) + S.tent(720, 764, 0.7, C.teal) + S.tent(850, 764, 0.7, C.cream),
     ac: { name: 'extra', x: 500, y: 300, w: 600, rot: -6 } });
@@ -131,7 +131,7 @@ module.exports = function (k) {
     scene: () => S.sky('dawn') + S.sun(800, 566, 80) + S.trees(55, 596, C.tealDk, 18) + S.house(470, 640, 460, 'towers', X.STONE) + S.land(634, C.tealDk, 30) + S.lake(716, 36) + S.balloon(140, 220, 0.9, [C.teal, C.cream, C.teal]) + S.balloon(860, 230, 0.95, [C.red, C.yellow, C.red]) + S.balloon(300, 420, 0.45, [C.yellow, C.red, C.yellow]) + S.balloon(690, 400, 0.5, [C.blue, C.cream, C.blue]) + S.balloon(900, 480, 0.34, [C.purple, C.cream, C.purple]),
     ac: { name: 'spitfire', x: 510, y: 230, w: 300, rot: 8 } });
 
-  add({ slug: 'sywell-classic', name: ['SYWELL CLASSIC'], sub: 'Pistons & Props, Northamptonshire. September 2027.', pose: 'cheer', from: 'Sywell Classic: Pistons & Props',
+  add({ slug: 'sywell-classic', name: ['SYWELL CLASSIC'], sub: 'Pistons & Props, Northamptonshire. 25 to 26 September 2027.', pose: 'cheer', from: 'Sywell Classic: Pistons & Props',
     tips: ['Racing cars and bikes run on the runway all weekend.', 'Own a classic? Book Pole Position Parking in the show.', 'Parking is free. Bring cash if you pay on the gate.', 'Dogs on leads are fine, but not in the paddock.'],
     scene: () => S.sky('gold') + S.trees(57, 636) + deco(300, 692, 420) + S.windsock(700, 690, 130) + S.land(686, C.tealDk, 4) + `<path d="M-20 730H1020V800H-20Z" fill="#33404D"/>` + S.car(250, 766, 1.1, C.red, true) + S.car(620, 766, 1.1, C.tealDk, true) + S.bales(820, 766, 3),
     ac: { name: 'blenheim', x: 540, y: 290, w: 520, rot: -6 } });
@@ -249,7 +249,7 @@ module.exports = function (k) {
 
   /* ---------- smaller airfields ---------- */
   G = 'air';
-  add({ slug: 'abingdon', name: ['ABINGDON'], sub: 'Air & Country Show, Oxfordshire. 12 June 2027.', pose: 'hello', from: 'Abingdon Air & Country Show',
+  add({ slug: 'abingdon', name: ['ABINGDON'], sub: 'Abingdon (Air) Country Show, Oxfordshire. 12 June 2027.', pose: 'hello', from: 'Abingdon Air & Country Show',
     tips: ['It is a country show now. Expect flypasts, not displays.', 'Take the A415 off the A34. Follow Dalton Barracks signs.', 'On foot, use the Faringdon Road gate. Allow 15 minutes.', 'Dogs are welcome but must stay on a lead at all times.'],
     scene: () => S.sky('day') + S.clouds(103, 3) + S.trees(104, 632) + S.hangar(50, 260, 150, 692) + S.marquee(380, 690, 330) + S.windsock(800, 690, 130) + S.land(686, C.tealDk, 6) + S.stripes(690) + S.car(170, 764, 0.9, C.cream) + S.car(420, 766, 0.9, C.red) + S.car(670, 766, 0.9, C.tealPale) + S.car(890, 764, 0.9, C.blueLt) + S.bunting(52, 34, 2),
     ac: { name: 'a400m', x: 520, y: 270, w: 330, rot: 0 } });
@@ -259,7 +259,7 @@ module.exports = function (k) {
     scene: () => S.sky('day') + S.clouds(105, 3) + S.downs(650, '#3F8F6B') + S.hangar(60, 300, 150, 692, '#5F6B3A') + S.hangar(380, 220, 120, 692, '#8FA3B0') + S.windsock(700, 690, 130) + S.land(686, C.tealDk, 4) + S.stripes(690) + S.car(200, 764, 0.9, C.red) + S.car(470, 766, 0.9, C.yellow) + S.car(740, 766, 0.9, C.cream),
     ac: { name: 'apache', x: 560, y: 290, w: 520, rot: -3 } });
 
-  add({ slug: 'breighton', name: ['BREIGHTON'], sub: 'G-George 1940s event, East Yorkshire. 14 August 2027.', pose: 'hello', from: 'Breighton Aerodrome',
+  add({ slug: 'breighton', name: ['BREIGHTON'], sub: 'G-George at Breighton, East Yorkshire. 14 August 2027.', pose: 'hello', from: 'Breighton Aerodrome',
     tips: ['Named after a Lancaster that flew from here in the war.', 'Spot the original T2 hangar north of the grass runway.', 'Expect reenactors and military vehicles on the ground.'],
     scene: () => S.sky('gold') + S.sun(820, 590, 80) + S.trees(108, 640, C.tealDk, 26) + S.hangar(60, 340, 180, 692, '#3A4450') + S.shed(450, 150, 64) + S.windsock(680, 690, 120) + S.land(686, C.tealDk, 4) + S.stripes(690) + S.tent(180, 760, 0.8) + S.tent(300, 764, 0.7, C.cream) + S.car(640, 766, 0.9, X.OLIVE) + S.bunting(52, 34, 0),
     ac: { name: 'lancaster', x: 520, y: 280, w: 620, rot: 2 } });
