@@ -36,13 +36,13 @@ module.exports = function (k) {
     drop: ['Hampshire Air Festival', 'Old Buckenham Airshow'],
     date: {
       'Popham Model Show': [0, 8, '8 to 9'], 'Stow Maries Wings and Wheels': [0, 23, '23'], 'North Coates Wings & Wheels': [2, 17, '17 to 18'],
-      'Large Model Association Airshow': [3, 7, '7 to 8', 'Large Model Airshow, Elvington'], 'Rochester Airport Air Display': [3, 14, '14 to 15', 'Rochester Airport Airshow'],
-      'The Stow Maries Air Show': [3, 15, '15'], 'Henstridge Wings & Wheels': [3, 28, '28'], 'Sidmouth Regatta Airshow': [3, 27, '27 to 29', 'Sidmouth Regatta'],
+      'Large Model Association Airshow': [3, 7, '7 to 8', 'Elvington Large Models'], 'Rochester Airport Air Display': [3, 14, '14 to 15', 'Rochester Airport Airshow'],
+      'The Stow Maries Air Show': [3, 15, '15', 'Stow Maries Air Show'], 'Henstridge Wings & Wheels': [3, 28, '28'], 'Sidmouth Regatta Airshow': [3, 27, '27 to 29', 'Sidmouth Regatta'],
       'Weymouth Air Festival': [3, 18, '18 to 20', 'Weymouth (proposed)'], 'Falmouth Week': [3, 11, '11', 'Falmouth Week air display'],
       'Wales National Airshow': [2, 24, '24 to 25'], 'Duxford Flying Day: The Americans': [2, 30, '30'], 'Southport Air Show': [1, 99, 'tbc', 'Southport Air Show'],
       'East Kirkby Air Show': [2, 31, '31'], 'LAA Rally': [4, 3, '3 to 5'], 'Sywell Classic: Pistons & Props': [4, 25, '25 to 26'], 'Icons of the Sky': [4, 10, '10 to 12']
     },
-    rename: { 'Weston Park Air International': 'Weston Park Model Air Show', 'Shuttleworth Season Premiere Air Show': 'Shuttleworth Season Premiere', 'Shuttleworth Season Finale Air Show': 'Shuttleworth Season Finale', 'Shuttleworth Wings & Wheels Air Show': 'Shuttleworth Wings & Wheels', 'Jersey International Air Display': 'Jersey Air Display', 'Lyme Regis RNLI Lifeboat Week': 'Lyme Regis Lifeboat Week', 'Bristol International Balloon Fiesta': 'Bristol Balloon Fiesta', 'Cromer Carnival Air Displays': 'Cromer Carnival', 'Scarborough Armed Forces Day': 'Scarborough Armed Forces', 'Lancaster & Morecambe Armed Forces Weekend': 'Morecambe Armed Forces', 'International Ayr Show: Festival of Flight': 'International Ayr Show', 'Airbourne: Eastbourne International Airshow': 'Airbourne, Eastbourne', 'Heveningham Hall Country Fair & Concours': 'Heveningham Hall Country Fair', 'Aero Legends Battle of Britain Airshow': 'Aero Legends Battle of Britain', 'Duxford Flying Day: The Americans': 'Duxford Flying Day: The Americans' },
+    rename: { 'Duxford Flying Day: VE Day': 'Duxford: VE Day', 'Duxford Flying Day: D-Day': 'Duxford: D-Day', 'Duxford Flying Day: The Americans': 'Duxford: The Americans', 'Duxford Battle of Britain Air Show': 'Duxford Battle of Britain', 'Headcorn International Airshow': 'Headcorn Airshow', 'Little Gransden Air & Car Show': 'Little Gransden', 'Sywell Classic: Pistons & Props': 'Sywell Classic', 'Abingdon (Air) Country Show': 'Abingdon Country Show', 'Shuttleworth Military Air Show': 'Shuttleworth Military', 'Shuttleworth Summer Air Show': 'Shuttleworth Summer', 'Shuttleworth Festival of Flight': 'Shuttleworth Festival of Flight', 'Heveningham Hall Country Fair & Concours': 'Heveningham Country Fair', 'Stow Maries Large Model Air Show': 'Stow Maries Large Models', 'Withernsea Blue Light Weekend': 'Withernsea Blue Light', 'Weston Park Air International': 'Weston Park Model Air Show', 'Shuttleworth Season Premiere Air Show': 'Shuttleworth Season Premiere', 'Shuttleworth Season Finale Air Show': 'Shuttleworth Season Finale', 'Shuttleworth Wings & Wheels Air Show': 'Shuttleworth Wings & Wheels', 'Jersey International Air Display': 'Jersey Air Display', 'Lyme Regis RNLI Lifeboat Week': 'Lyme Regis Lifeboat Week', 'Bristol International Balloon Fiesta': 'Bristol Balloon Fiesta', 'Cromer Carnival Air Displays': 'Cromer Carnival', 'Scarborough Armed Forces Day': 'Scarborough Armed Forces', 'Lancaster & Morecambe Armed Forces Weekend': 'Morecambe Armed Forces', 'International Ayr Show: Festival of Flight': 'International Ayr Show', 'Airbourne: Eastbourne International Airshow': 'Airbourne, Eastbourne', 'Heveningham Hall Country Fair & Concours': 'Heveningham Hall Country Fair', 'Aero Legends Battle of Britain Airshow': 'Aero Legends Battle of Britain' },
     free: ['Weymouth Air Festival', 'Sidmouth Regatta Airshow', 'Lyme Regis RNLI Lifeboat Week', 'Guernsey Air Display', 'Blackpool Airshow', 'Wales National Airshow']
   };
   function calendar() {
@@ -52,7 +52,7 @@ module.exports = function (k) {
     D.forEach(d => {
       if (CAL_FIX.drop.includes(d[6])) return;
       const fx = CAL_FIX.date[d[6]];
-      rows.push({ m: fx ? fx[0] : d[0], day: fx ? fx[1] : d[1], date: fx ? fx[2] : (d[0] !== d[2] ? d[1] + ' ' + M[d[0]].slice(0, 3) + ' to ' + d[3] + ' ' + M[d[2]].slice(0, 3) : d[4]), name: (fx && fx[3]) || CAL_FIX.rename[d[6]] || d[6], free: !!d[12] });
+      rows.push({ m: fx ? fx[0] : d[0], day: fx ? fx[1] : d[1], date: fx ? fx[2] : (d[0] !== d[2] ? d[1] + ' ' + M[d[0]].slice(0, 3) + ' to ' + d[3] + ' ' + M[d[2]].slice(0, 3) : d[4]), name: (fx && fx[3]) || CAL_FIX.rename[d[6]] || (d[6] === 'Battle Proms' ? 'Battle Proms, ' + d[7].split(' ')[0] : d[6]), free: !!d[12] });
     });
     T.forEach(t => {
       if (CAL_FIX.drop.includes(t[0])) return;
@@ -64,28 +64,47 @@ module.exports = function (k) {
   }
   /* two sheets, so the print stays big enough to read on a wall */
   function calSheet(slug, title, months, photo, align, text) {
-    return { slug, title, pose: 'map', photo, ph: 330, text, draw() {
-      const { M, rows } = calendar(), top = panelTop(this.ph), mine = rows.filter(r => months.includes(r.m));
+    return { slug, title, pose: 'map', photo, ph: 250, text, draw() {
+      const { M, rows } = calendar(), top = panelTop(this.ph);
+      const mine = rows.filter(r => months.includes(r.m)), dated = mine.filter(r => r.date !== 'tbc'), later = mine.filter(r => r.date === 'tbc');
       let s = header(slug, photo, align, this.ph, title.toUpperCase(), 'Every show in my calendar. Pin it up and circle the ones you want.') + panel(top);
-      const lines = []; let last = -1;
-      mine.forEach(r => { if (r.m !== last) { lines.push({ head: M[r.m] }); last = r.m; } lines.push(r); });
-      /* split into two columns, never leaving a month heading at the foot of the first */
-      let cut = Math.ceil(lines.length / 2); while (lines[cut - 1] && lines[cut - 1].head) cut--;
-      const cols = [lines.slice(0, cut), lines.slice(cut)], avail = FOOT - top - 64 - 96, lh = Math.min(36, avail / Math.max(cols[0].length, cols[1].length));
-      const size = Math.min(22, lh * 0.66), dw = 128;
-      s += `<g transform="translate(0 ${top + 30})"><rect x="${X0}" y="-3" width="50" height="24" rx="12" fill="${C.teal}"/><text x="${X0 + 25}" y="15" text-anchor="middle" font-family="${BF}" font-weight="700" font-size="16" fill="${C.deep}">Free</text>` + txt(X0 + 62, 16, 'free to watch', { size: 19, weight: 600 }) + `<text x="${X0 + 250}" y="16" font-family="${BF}" font-weight="700" font-size="19" fill="${NAVY}">tbc</text>` + txt(X0 + 290, 16, 'date not announced yet', { size: 19, weight: 600 }) + '</g>';
+      /* a month heading counts as a row and a half; split into two columns at a month boundary where it balances */
+      const items = []; let last = -1;
+      dated.forEach(r => { if (r.m !== last) { items.push({ head: M[r.m], u: 1.5 }); last = r.m; } items.push(Object.assign({ u: 1 }, r)); });
+      const total = items.reduce((a, b) => a + b.u, 0);
+      let best = 1, bestDiff = 1e9, run = 0;
+      items.forEach((it, i) => { run += it.u; const next = items[i + 1]; if (!next) return; let d = Math.abs(total / 2 - run); if (!next.head) d += 6; if (it.head) d += 99; if (d < bestDiff) { bestDiff = d; best = i + 1; } });
+      const cols = [items.slice(0, best), items.slice(best)];
+      const boxH = later.length ? 116 : 0, y0 = top + 26, y1 = FOOT - 74 - boxH;
+      const units = Math.max.apply(null, cols.map(c => c.reduce((a, b) => a + b.u, 0)));
+      const lh = Math.min(42, (y1 - y0) / units), fs = r1(Math.min(22, lh * 0.56));
       cols.forEach((col, ci) => {
-        const x = ci ? 516 : X0, w = ci ? X1 - 516 : 468 - X0;
-        col.forEach((l, n) => {
-          const y = r1(top + 70 + (n + 0.82) * lh);
-          if (l.head) { s += `<text x="${x}" y="${y}" font-family="${HF}" font-weight="800" font-size="${r1(size * 1.4)}" fill="${C.tealDk}">${esc(l.head.toUpperCase())}</text>`; return; }
-          s += `<text x="${x}" y="${y}" font-family="${BF}" font-weight="700" font-size="${r1(size)}" fill="${NAVY}" data-fitw="${dw - 8}">${esc(l.date)}</text>`;
-          s += `<text x="${x + dw}" y="${y}" font-family="${BF}" font-weight="500" font-size="${r1(size)}" fill="${INK}" data-fitw="${w - dw - (l.free ? 56 : 0)}" data-after="${l.free ? 1 : 0}">${esc(l.name)}</text>`;
-          if (l.free) s += `<g data-tag><rect y="${r1(y - size * 0.8)}" width="42" height="${r1(size * 1.02)}" rx="${r1(size * 0.51)}" fill="${C.teal}"/><text y="${r1(y - size * 0.07)}" text-anchor="middle" font-family="${BF}" font-weight="700" font-size="${r1(size * 0.68)}" fill="${C.deep}">Free</text></g>`;
+        const x = ci ? 516 : X0, w = 424; let y = y0;
+        col.forEach((it, n) => {
+          if (it.head) {
+            const hh = lh * 1.5;
+            s += `<rect x="${x}" y="${r1(y + hh * 0.18)}" width="${w}" height="${r1(hh * 0.7)}" rx="8" fill="#E7F2F1"/><text x="${x + 16}" y="${r1(y + hh * 0.7)}" font-family="${HF}" font-weight="800" font-size="${r1(fs * 1.25)}" fill="${C.tealDk}" letter-spacing="1">${esc(it.head.toUpperCase())}</text>`;
+            y += hh; return;
+          }
+          const base = r1(y + lh * 0.66);
+          if (it.free) s += `<circle cx="${x + 7}" cy="${r1(base - fs * 0.34)}" r="${r1(fs * 0.24)}" fill="${C.teal}"/>`;
+          s += `<text x="${x + 22}" y="${base}" font-family="${BF}" font-weight="700" font-size="${fs}" fill="${NAVY}" data-fitw="114">${esc(it.date)}</text>`;
+          s += `<text x="${x + 142}" y="${base}" font-family="${BF}" font-weight="500" font-size="${fs}" fill="${INK}" data-fitw="${w - 146}">${esc(it.name)}</text>`;
+          const nx = col[n + 1];
+          if (nx && !nx.head) s += `<path d="M${x + 22} ${r1(y + lh)}H${x + w}" stroke="#E3E9ED" stroke-width="1.5"/>`;
+          y += lh;
         });
       });
-      s += txt(X0, FOOT - 50, 'Checked December 2026. Dates can change, so check each show’s own website before you book.', { size: 18, weight: 600, fitw: 880 });
-      s += txt(X0, FOOT - 22, 'Not running in 2027: Old Buckenham (back in 2028) and the Hampshire Air Festival.', { size: 18, weight: 600, fitw: 880 });
+      if (later.length) {
+        const by = FOOT - 68 - boxH;
+        s += `<rect x="${X0}" y="${by}" width="${X1 - X0}" height="${boxH - 14}" rx="12" fill="#F1F4F6"/>`;
+        s += heading(X0 + 22, by + 36, 'Dates still to come', 24);
+        const list = later.map(r => r.name + ' (' + M[r.m] + ')'), half = Math.ceil(list.length / 2);
+        const lines = list.length > 2 ? [list.slice(0, half).join(', ') + ',', list.slice(half).join(', ')] : [list.join(', ')];
+        lines.forEach((l, k) => { s += txt(X0 + 22, by + 66 + k * 27, l, { size: 19, fitw: X1 - X0 - 44 }); });
+      }
+      s += `<circle cx="${X0 + 7}" cy="${FOOT - 51}" r="6" fill="${C.teal}"/>` + txt(X0 + 20, FOOT - 44, 'Free to watch.   Checked December 2026. Dates can change, so check the show’s own website.', { size: 18, weight: 600, fitw: X1 - X0 - 20 });
+      s += txt(X0 + 20, FOOT - 18, 'Not running in 2027: Old Buckenham (back in 2028) and the Hampshire Air Festival.', { size: 18, weight: 600, fitw: X1 - X0 - 20 });
       return s;
     } };
   }
