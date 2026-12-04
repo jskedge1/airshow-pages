@@ -79,7 +79,7 @@ module.exports = function (k) {
     ac: { name: 'redarrow', x: 330, y: 250, w: 250, rot: 12, before: () => `<path d="M40 470L-1700 440V520Z" fill="${C.white}" opacity=".95"/>` } });
 
   add({ slug: 'southport', name: ['SOUTHPORT'], sub: 'Merseyside. June 2027, with Armed Forces Day. Date to come.', pose: 'tip', from: 'camping-layout/southport.html',
-    tips: ['Southport station is about a ten minute walk away.', 'This is a ticketed show, not a free seafront one.', 'Marine Drive closes on show days. Come by train.', 'The sea comes in quickly. Check the tide times.'],
+    tips: ['Southport station is about a ten minute walk away.', 'In 2026 it was ticketed, not a free seafront show.', 'Marine Drive closes on show days. Come by train.', 'The sea comes in quickly. Check the tide times.'],
     scene: () => S.sky('day') + S.clouds(26, 3) + `<rect y="520" width="1000" height="40" fill="${C.teal}"/>` + S.tower(120, 522, 60) + `<path d="M0 548Q500 536 1000 552V840H0Z" fill="${X.SAND}"/><path d="M80 590H420M560 620H900M200 700H520" stroke="${C.cream}" stroke-width="6" stroke-linecap="round" opacity=".7"/>` + `<path d="M800 600L850 330 870 600Z" fill="${C.white}"${st(6)}/>` + [0, 1, 2, 3, 4].map(i => `<path d="M${852 - i * 3} ${370 + i * 34}L${720 - i * 26} 600M${854 - i * 3} ${370 + i * 34}L${930 + i * 14} 600" stroke="${C.white}" stroke-width="3"/>`).join('') + S.pier(-10, 1010, 606, { legs: 56, mid: 420 }) + S.land(744, C.tealDk, 10),
     ac: { name: 'a400m', x: 430, y: 260, w: 380, rot: 0 } });
 
@@ -126,7 +126,7 @@ module.exports = function (k) {
     scene: () => S.sky('day') + S.clouds(52, 4) + S.trees(53, 636) + S.control(140, 692, 0.6) + S.marquee(300, 690, 420) + S.windsock(820, 690, 130) + S.land(686, C.tealDk, 6) + S.stripes(690) + S.tent(170, 764, 0.7, C.red) + S.tent(300, 764, 0.7, C.yellow) + S.tent(720, 764, 0.7, C.teal) + S.tent(850, 764, 0.7, C.cream),
     ac: { name: 'extra', x: 500, y: 300, w: 600, rot: -6 } });
 
-  add({ group: 'estate', slug: 'icons-of-the-sky', name: ['ICONS OF', 'THE SKY'], sub: 'Longleat, Wiltshire. September 2027.', pose: 'cheer', from: 'Longleat and the BBC guide to the 2026 event',
+  add({ group: 'estate', slug: 'icons-of-the-sky', name: ['ICONS OF', 'THE SKY'], sub: 'Longleat, Wiltshire. 10 to 12 September 2027.', pose: 'cheer', from: 'Longleat and the BBC guide to the 2026 event',
     tips: ['Hot air balloons share the sky with the aircraft here.', 'It is part of a Longleat day ticket. Book ahead.', 'Balloons go up morning and evening, so stay late.', 'No car? Frome, Warminster or Westbury, then a taxi.'],
     scene: () => S.sky('dawn') + S.sun(800, 566, 80) + S.trees(55, 596, C.tealDk, 18) + S.house(470, 640, 460, 'towers', X.STONE) + S.land(634, C.tealDk, 30) + S.lake(716, 36) + S.balloon(140, 220, 0.9, [C.teal, C.cream, C.teal]) + S.balloon(860, 230, 0.95, [C.red, C.yellow, C.red]) + S.balloon(300, 420, 0.45, [C.yellow, C.red, C.yellow]) + S.balloon(690, 400, 0.5, [C.blue, C.cream, C.blue]) + S.balloon(900, 480, 0.34, [C.purple, C.cream, C.purple]),
     ac: { name: 'spitfire', x: 510, y: 230, w: 300, rot: 8 } });

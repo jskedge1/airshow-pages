@@ -38,11 +38,11 @@ module.exports = function (k) {
       'Popham Model Show': [0, 8, '8 to 9'], 'Stow Maries Wings and Wheels': [0, 23, '23'], 'North Coates Wings & Wheels': [2, 17, '17 to 18'],
       'Large Model Association Airshow': [3, 7, '7 to 8', 'Large Model Airshow, Elvington'], 'Rochester Airport Air Display': [3, 14, '14 to 15', 'Rochester Airport Airshow'],
       'The Stow Maries Air Show': [3, 15, '15'], 'Henstridge Wings & Wheels': [3, 28, '28'], 'Sidmouth Regatta Airshow': [3, 27, '27 to 29', 'Sidmouth Regatta'],
-      'Weymouth Air Festival': [3, 18, '18 to 20', 'Weymouth Air Festival (proposed)'], 'Falmouth Week': [3, 11, '11', 'Falmouth Week air display'],
-      'Wales National Airshow': [2, 24, '24 to 25'], 'Duxford Flying Day: The Americans': [2, 30, '30'], 'Southport Air Show': [1, 99, 'tbc', 'Southport Air Show (with Armed Forces Day)'],
-      'East Kirkby Air Show': [2, 31, '31'], 'LAA Rally': [4, 3, '3 to 5'], 'Sywell Classic: Pistons & Props': [4, 25, '25 to 26']
+      'Weymouth Air Festival': [3, 18, '18 to 20', 'Weymouth (proposed)'], 'Falmouth Week': [3, 11, '11', 'Falmouth Week air display'],
+      'Wales National Airshow': [2, 24, '24 to 25'], 'Duxford Flying Day: The Americans': [2, 30, '30'], 'Southport Air Show': [1, 99, 'tbc', 'Southport Air Show'],
+      'East Kirkby Air Show': [2, 31, '31'], 'LAA Rally': [4, 3, '3 to 5'], 'Sywell Classic: Pistons & Props': [4, 25, '25 to 26'], 'Icons of the Sky': [4, 10, '10 to 12']
     },
-    rename: { 'Weston Park Air International': 'Weston Park Model Air Show', 'Shuttleworth Season Premiere Air Show': 'Shuttleworth Season Premiere', 'Shuttleworth Season Finale Air Show': 'Shuttleworth Season Finale', 'Shuttleworth Wings & Wheels Air Show': 'Shuttleworth Wings & Wheels', 'Jersey International Air Display': 'Jersey Air Display', 'Lyme Regis RNLI Lifeboat Week': 'Lyme Regis Lifeboat Week', 'Bristol International Balloon Fiesta': 'Bristol Balloon Fiesta', 'Cromer Carnival Air Displays': 'Cromer Carnival', 'Scarborough Armed Forces Day': 'Scarborough Armed Forces', 'Lancaster & Morecambe Armed Forces Weekend': 'Morecambe Armed Forces', 'International Ayr Show: Festival of Flight': 'International Ayr Show', 'Airbourne: Eastbourne International Airshow': 'Airbourne, Eastbourne', 'Heveningham Hall Country Fair & Concours': 'Heveningham Hall Country Fair', 'Aero Legends Battle of Britain Airshow': 'Aero Legends Battle of Britain (venue tbc)', 'Duxford Flying Day: The Americans': 'Duxford Flying Day: The Americans' },
+    rename: { 'Weston Park Air International': 'Weston Park Model Air Show', 'Shuttleworth Season Premiere Air Show': 'Shuttleworth Season Premiere', 'Shuttleworth Season Finale Air Show': 'Shuttleworth Season Finale', 'Shuttleworth Wings & Wheels Air Show': 'Shuttleworth Wings & Wheels', 'Jersey International Air Display': 'Jersey Air Display', 'Lyme Regis RNLI Lifeboat Week': 'Lyme Regis Lifeboat Week', 'Bristol International Balloon Fiesta': 'Bristol Balloon Fiesta', 'Cromer Carnival Air Displays': 'Cromer Carnival', 'Scarborough Armed Forces Day': 'Scarborough Armed Forces', 'Lancaster & Morecambe Armed Forces Weekend': 'Morecambe Armed Forces', 'International Ayr Show: Festival of Flight': 'International Ayr Show', 'Airbourne: Eastbourne International Airshow': 'Airbourne, Eastbourne', 'Heveningham Hall Country Fair & Concours': 'Heveningham Hall Country Fair', 'Aero Legends Battle of Britain Airshow': 'Aero Legends Battle of Britain', 'Duxford Flying Day: The Americans': 'Duxford Flying Day: The Americans' },
     free: ['Weymouth Air Festival', 'Sidmouth Regatta Airshow', 'Lyme Regis RNLI Lifeboat Week', 'Guernsey Air Display', 'Blackpool Airshow', 'Wales National Airshow']
   };
   function calendar() {
@@ -84,15 +84,15 @@ module.exports = function (k) {
           if (l.free) s += `<g data-tag><rect y="${r1(y - size * 0.8)}" width="42" height="${r1(size * 1.02)}" rx="${r1(size * 0.51)}" fill="${C.teal}"/><text y="${r1(y - size * 0.07)}" text-anchor="middle" font-family="${BF}" font-weight="700" font-size="${r1(size * 0.68)}" fill="${C.deep}">Free</text></g>`;
         });
       });
-      s += txt(X0, FOOT - 50, 'Checked November 2026. Dates can change, so check each show’s own website before you book.', { size: 18, weight: 600, fitw: 880 });
+      s += txt(X0, FOOT - 50, 'Checked December 2026. Dates can change, so check each show’s own website before you book.', { size: 18, weight: 600, fitw: 880 });
       s += txt(X0, FOOT - 22, 'Not running in 2027: Old Buckenham (back in 2028) and the Hampshire Air Festival.', { size: 18, weight: 600, fitw: 880 });
       return s;
     } };
   }
   SHEETS.push(calSheet('calendar-2027-may-to-july', '2027 airshows: May to July', [0, 1, 2], 'camping-layout/img/p-4f31792c651aed.webp', 'xMidYMid',
-    'Every show from May to July 2027 on one sheet, with the free to watch shows marked. Checked November 2026.'));
+    'Every show from May to July 2027 on one sheet, with the free to watch shows marked. Checked December 2026.'));
   SHEETS.push(calSheet('calendar-2027-august-to-october', '2027 airshows: August to October', [3, 4, 5], 'camping-layout/img/p-0dcac55a5c25fa.webp', 'xMidYMid',
-    'Every show from August to October 2027 on one sheet, with the free to watch shows marked. Checked November 2026.'));
+    'Every show from August to October 2027 on one sheet, with the free to watch shows marked. Checked December 2026.'));
 
   /* ---------- 2. pack list ---------- */
   SHEETS.push({ slug: 'pack-list', title: 'Airshow pack list', pose: 'tip', photo: 'home-img/day-0830.webp', align: 'xMidYMax', ph: 400,

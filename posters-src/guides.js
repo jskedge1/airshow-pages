@@ -34,7 +34,7 @@ const DETAILS = {
   'stow-maries': ['Stow Maries Great War Aerodrome, Essex', 'Wings and Wheels 23 May, Air Show 15 August 2027', 'Tickets needed. Book ahead', 'stowmaries.org.uk'],
   'old-buckenham': ['Old Buckenham Airfield, Norfolk', 'No airshow in 2027. Back in 2028', 'Not running in 2027', 'oldbuckenhamairshow.com'],
   'north-coates': ['North Coates Airfield, Lincolnshire', '17 to 18 July 2027', 'Check the website', 'northcoatesflyingclub.com'],
-  'icons-of-the-sky': ['Longleat, near Warminster, Wiltshire', 'September 2027, date to come', 'Part of a Longleat day ticket', 'longleat.co.uk'],
+  'icons-of-the-sky': ['Longleat, near Warminster, Wiltshire', '10 to 12 September 2027', 'Part of a Longleat day ticket', 'longleat.co.uk'],
   'weston-park': ['Weston Park, near Shifnal, on the A5', '18 to 20 June 2027', 'Tickets needed', 'airshowinternational.co.uk'],
   'heveningham-hall': ['Heveningham Hall, near Halesworth, Suffolk', '26 to 27 June 2027, 10am to 5pm', 'Tickets needed. The Concours is extra', 'countryfair.co.uk'],
   'capel-military-show': ['Aldhurst Farm, Temple Lane, Capel, Surrey, RH5 5HJ', '2 to 4 July 2027', 'Tickets needed', 'capelmilitaryshow.com'],
@@ -74,7 +74,7 @@ module.exports = function (k) {
       text: d[0] + '. ' + d[1] + '. ' + sh.tips.join(' '),
       draw() {
         const ph = PH, ptop = one ? ph + 14 + 70 + 70 : ph + 14 + 140 + 74;
-        let s = top(sh, ph) + copy('gt-' + sh.slug, { top: ph + 14, lines: sh.name, head: { fill: C.cream, max: one ? 100 : 92, gap: 12 }, gap: 22, block: { sub: ['Show guide. Checked November 2026.'], fill: C.yellow, subFill: C.yellow, subSize: 27 } }) + panel(ptop);
+        let s = top(sh, ph) + copy('gt-' + sh.slug, { top: ph + 14, lines: sh.name, head: { fill: C.cream, max: one ? 100 : 92, gap: 12 }, gap: 22, block: { sub: ['Show guide. Checked December 2026.'], fill: C.yellow, subFill: C.yellow, subSize: 27 } }) + panel(ptop);
         /* lay the panel out at a natural size, then stretch or squeeze it to fill the space above the footer note */
         const rows = [['head', 'The details'], ...[['Where', d[0]], ['When', d[1]], ['Entry', d[2]], ['Website', d[3]]].map(r => ['detail', r]), ['gap'],
           ['head', 'Know before you go'], ...sh.tips.map(t => ['tip', t]), ['gap'], ['head', 'My plan for the day'], ['plan', 0], ['plan', 1], ['plan', 2]];

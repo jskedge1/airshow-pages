@@ -876,7 +876,7 @@ ${cards}
 ${planCards}
 </div>
 <h2 class="sec" id="guides">Show guides</h2>
-<p class="secp">A one page guide for every show without a full guide on this site: where and when, how to get in, the show’s own tips, and space to plan your day. Checked November 2026, so look at the official website before you travel.</p>
+<p class="secp">A one page guide for every show without a full guide on this site: where and when, how to get in, the show’s own tips, and space to plan your day. Checked December 2026, so look at the official website before you travel.</p>
 ${guideSections}
 <h2 class="sec" id="lockscreens">Lock screen cards</h2>
 <p class="secp">Phone sized cards to save as a lock screen, so the show’s details are there even with no signal. Make your own with where you parked, your meeting point, gate and flying times and the last train home.</p>
@@ -886,7 +886,7 @@ ${cardSections}
 <p class="secp">Short vertical videos for Instagram, TikTok and YouTube Shorts, one for each show, plus a ten days to go version for each show with a full guide on this site. They are silent, so you can add music in the app.</p>
 ${videoSections}
 <h2 class="sec" id="shows">Show posters</h2>
-<p class="secp">One for every show in the 2027 calendar, each on one of my own photographs with that show’s own advice. Show details were checked in November 2026 and can change, so look at the official show website before you travel. The photo is not always from that show, and it does not mean that aircraft is booked to appear.</p>
+<p class="secp">One for every show in the 2027 calendar, each on one of my own photographs with that show’s own advice. Show details were checked in December 2026 and can change, so look at the official show website before you travel. The photo is not always from that show, and it does not mean that aircraft is booked to appear.</p>
 ${showSections}
 <h2 class="sec" id="photos">Photo posters</h2>
 <p class="secp">Three of the tips on my own photographs.</p>

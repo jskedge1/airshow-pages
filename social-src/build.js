@@ -234,7 +234,7 @@ button,.save{display:inline-flex;align-items:center;justify-content:center;min-h
 </form>
 <div class="phone"><img id="out" alt="Your lock screen card" width="1080" height="1920"></div>
 </main>
-<footer class="end"><div class="wrap">Made by The Big Guide to UK Airshows, ukairshowguide.co.uk. Show details were checked in November 2026. Always check the official show website before you travel.</div></footer>
+<footer class="end"><div class="wrap">Made by The Big Guide to UK Airshows, ukairshowguide.co.uk. Show details were checked in December 2026. Always check the official show website before you travel.</div></footer>
 <canvas id="cv" hidden></canvas>
 <script>${CARD_JS}</script>
 <script>
