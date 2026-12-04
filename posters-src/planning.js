@@ -44,6 +44,8 @@ module.exports = function (k) {
       'East Kirkby Air Show': [2, 31, '31'], 'LAA Rally': [4, 3, '3 to 5'], 'Sywell Classic: Pistons & Props': [4, 25, '25 to 26'], 'Icons of the Sky': [4, 10, '10 to 12']
     },
     rename: { 'Duxford Flying Day: VE Day': 'Duxford: VE Day', 'Duxford Flying Day: D-Day': 'Duxford: D-Day', 'Duxford Flying Day: The Americans': 'Duxford: The Americans', 'Duxford Battle of Britain Air Show': 'Duxford Battle of Britain', 'Headcorn International Airshow': 'Headcorn Airshow', 'Little Gransden Air & Car Show': 'Little Gransden', 'Sywell Classic: Pistons & Props': 'Sywell Classic', 'Abingdon (Air) Country Show': 'Abingdon Country Show', 'Shuttleworth Military Air Show': 'Shuttleworth Military', 'Shuttleworth Summer Air Show': 'Shuttleworth Summer', 'Shuttleworth Festival of Flight': 'Shuttleworth Festival of Flight', 'Heveningham Hall Country Fair & Concours': 'Heveningham Country Fair', 'Stow Maries Large Model Air Show': 'Stow Maries Large Models', 'Withernsea Blue Light Weekend': 'Withernsea Blue Light', 'Weston Park Air International': 'Weston Park Model Air Show', 'Shuttleworth Season Premiere Air Show': 'Shuttleworth Season Premiere', 'Shuttleworth Season Finale Air Show': 'Shuttleworth Season Finale', 'Shuttleworth Wings & Wheels Air Show': 'Shuttleworth Wings & Wheels', 'Jersey International Air Display': 'Jersey Air Display', 'Lyme Regis RNLI Lifeboat Week': 'Lyme Regis Lifeboat Week', 'Bristol International Balloon Fiesta': 'Bristol Balloon Fiesta', 'Cromer Carnival Air Displays': 'Cromer Carnival', 'Scarborough Armed Forces Day': 'Scarborough Armed Forces', 'Lancaster & Morecambe Armed Forces Weekend': 'Morecambe Armed Forces', 'International Ayr Show: Festival of Flight': 'International Ayr Show', 'Airbourne: Eastbourne International Airshow': 'Airbourne, Eastbourne', 'Heveningham Hall Country Fair & Concours': 'Heveningham Hall Country Fair', 'Aero Legends Battle of Britain Airshow': 'Aero Legends Battle of Britain' },
+    /* the county shown beside a show on the wall poster, where the calendar's own wording is long */
+    where: { 'Withernsea Blue Light Weekend': 'East Yorkshire', 'G-George 1940s Weekend': 'East Yorkshire', 'International Ayr Show: Festival of Flight': 'Ayrshire', 'Wales National Airshow': 'Swansea', 'Large Model Association Airshow': 'York', 'Aero Legends Battle of Britain Airshow': 'Kent' },
     free: ['Weymouth Air Festival', 'Sidmouth Regatta Airshow', 'Lyme Regis RNLI Lifeboat Week', 'Guernsey Air Display', 'Blackpool Airshow', 'Wales National Airshow']
   };
   function calendar() {
@@ -53,12 +55,12 @@ module.exports = function (k) {
     D.forEach(d => {
       if (CAL_FIX.drop.includes(d[6])) return;
       const fx = CAL_FIX.date[d[6]];
-      rows.push({ m: fx ? fx[0] : d[0], day: fx ? fx[1] : d[1], date: fx ? fx[2] : (d[0] !== d[2] ? d[1] + ' ' + M[d[0]].slice(0, 3) + ' to ' + d[3] + ' ' + M[d[2]].slice(0, 3) : d[4]), name: (fx && fx[3]) || CAL_FIX.rename[d[6]] || (d[6] === 'Battle Proms' ? 'Battle Proms, ' + d[7].split(' ')[0] : d[6]), free: !!d[12], feat: !!d[9] });
+      rows.push({ m: fx ? fx[0] : d[0], day: fx ? fx[1] : d[1], date: fx ? fx[2] : (d[0] !== d[2] ? d[1] + ' ' + M[d[0]].slice(0, 3) + ' to ' + d[3] + ' ' + M[d[2]].slice(0, 3) : d[4]), name: (fx && fx[3]) || CAL_FIX.rename[d[6]] || (d[6] === 'Battle Proms' ? 'Battle Proms, ' + d[7].split(' ')[0] : d[6]), free: !!d[12], feat: !!d[9], where: CAL_FIX.where[d[6]] || d[8] });
     });
     T.forEach(t => {
       if (CAL_FIX.drop.includes(t[0])) return;
       const fx = CAL_FIX.date[t[0]];
-      rows.push({ m: fx ? fx[0] : M.indexOf(t[1]), day: fx ? fx[1] : 99, date: fx ? fx[2] : 'tbc', name: (fx && fx[3]) || CAL_FIX.rename[t[0]] || t[0], free: CAL_FIX.free.includes(t[0]), feat: !!t[4] });
+      rows.push({ m: fx ? fx[0] : M.indexOf(t[1]), day: fx ? fx[1] : 99, date: fx ? fx[2] : 'tbc', name: (fx && fx[3]) || CAL_FIX.rename[t[0]] || t[0], free: CAL_FIX.free.includes(t[0]), feat: !!t[4], where: CAL_FIX.where[t[0]] || t[2] });
     });
     rows.sort((a, b) => a.m - b.m || a.day - b.day || a.name.localeCompare(b.name));
     return { M, rows };
