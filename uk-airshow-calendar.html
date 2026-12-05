@@ -164,6 +164,28 @@ body{background:#FFFFFF;color:#0B141C;font-family:"Barlow",system-ui,sans-serif;
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--navy);color:#FFFFFF;border-top:4px solid var(--teal);padding:12px 18px;font-weight:600;transition:transform .35s var(--ease);z-index:20;max-width:calc(100% - 32px)}
 .toast.show{transform:translate(-50%,0)}
 
+/* quick glance: screenshot calendar */
+.qg{background:#FFFFFF;padding-top:60px;padding-bottom:68px}
+.qg-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.qg-text{position:sticky;top:24px;padding-top:12px}
+.qg h2{font-size:76px;line-height:.86;color:var(--navy)}
+.qg h2 span{color:var(--teal)}
+.qg-text p{margin:18px 0 0;font-size:17px;line-height:1.6;max-width:46ch}
+.qg-text p.qg-lead{font-size:20px;line-height:1.45;font-weight:500;color:var(--navy)}
+.qg-note{margin-top:22px;background:#EFEBF7;border-left:4px solid var(--purple);padding:14px 18px;max-width:46ch}
+.qg-note p{margin:0!important;font-size:16px!important}
+.qg-jump{display:inline-flex;align-items:center;gap:8px;margin-top:22px;min-height:44px;padding:0 16px;background:var(--navy);color:#FFFFFF!important;font-weight:700;text-decoration:none;transition:background .3s var(--ease),gap .3s var(--ease)}
+.qg-jump:hover{background:var(--teal-ink);gap:12px}
+.qg-fig{position:relative;margin:0 0 28px 18px}
+.qg-fig::before{content:"";position:absolute;left:-18px;top:36px;bottom:-28px;width:62%;background:var(--teal);z-index:0}
+.qg-fig img{position:relative;z-index:1;display:block;width:100%;height:auto;box-shadow:0 22px 48px rgba(19,41,60,.22)}
+@media (max-width:900px){
+  .qg-in{grid-template-columns:minmax(0,1fr);gap:28px}
+  .qg-text{position:static}
+  .qg h2{font-size:54px}
+  .qg{padding-top:40px;padding-bottom:48px}
+}
+
 /* motion */
 @keyframes arrive{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
@@ -247,6 +269,21 @@ body{background:#FFFFFF;color:#0B141C;font-family:"Barlow",system-ui,sans-serif;
         </dl>
         <p class="updated">Last updated 5 November 2026</p>
       </aside>
+    </div>
+  </section>
+
+  <section class="qg" id="quick-glance" aria-labelledby="qg-title">
+    <div class="wrap qg-in">
+      <div class="qg-text">
+        <h2 class="disp" id="qg-title">Quick <span>glance</span></h2>
+        <p class="qg-lead">This is my whole 2027 calendar on one page, made for you to screenshot and keep on your phone.</p>
+        <p>Every show I know of so far is on it, May to October, with the county next to each one. Circle the ones you fancy, send it to whoever you're going with, and then use the full calendar below to plan the details.</p>
+        <div class="qg-note"><p>Please bear in mind it's a snapshot. I'll update it once we have official confirmation from the organisers, so a few dates may still move and the shows still to come will be added as they're announced.</p></div>
+        <a class="qg-jump" href="#calendar">Go to the full calendar <span aria-hidden="true">&darr;</span></a>
+      </div>
+      <figure class="qg-fig">
+        <img src="https://jskedge1.github.io/airshow-pages/calendar-img/uk-airshow-calendar-2027-quick-glance.jpg" width="1754" height="2480" loading="lazy" decoding="async" alt="2027 UK airshow calendar on one page, listing every show from May to October with dates and counties: 5 in May, 13 in June, 14 in July, 19 in August, 10 in September and 1 in October, plus the shows with dates still to come">
+      </figure>
     </div>
   </section>
 
