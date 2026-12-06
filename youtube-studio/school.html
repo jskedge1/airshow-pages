@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#071420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="YT Studio">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Film School | YouTube Studio</title>
+<!-- Film School: a college-style course for a solo airshow YouTuber. Modules in data/course-1.js and data/course-2.js,
+     diagrams in diagrams.js. Links: school.html#m6 opens a module, school.html#m6l2 a lesson. Progress is kept on this device. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studio.css">
+<style>
+.layout{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start;margin-top:10px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static!important;max-height:none!important}}
+.side{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;padding:12px}
+.side .mod{margin-bottom:8px}
+.side .mod>button{width:100%;text-align:left;background:none;border:0;color:#fff;font:700 15px/1.3 Barlow;padding:8px 6px;border-radius:8px;cursor:pointer;display:flex;gap:8px;align-items:baseline}
+.side .mod>button:hover{background:var(--panel2)}
+.side .mod>button .no{font:800 18px/1 var(--hfont);color:var(--teal2);min-width:24px}
+.side .mod>button .pc{margin-left:auto;font-size:12px;color:var(--dim)}
+.side .les a{display:flex;gap:8px;padding:6px 8px 6px 38px;font-size:14px;color:var(--soft);text-decoration:none;border-radius:8px}
+.side .les a:hover{background:var(--panel2);color:#fff}
+.side .les a.on{background:var(--teal);color:var(--ink);font-weight:700}
+.side .les a.done:before{content:"\2713";color:var(--green);font-weight:800}
+.side .les a.on.done:before{color:var(--ink)}
+.mods .card .no{font:800 44px/1 var(--hfont);color:var(--teal2)}
+.mods .card ul{padding-left:18px;color:var(--soft);font-size:14.5px;margin:8px 0}
+.bar{height:6px;background:var(--ink);border-radius:6px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--teal)}
+.lesson h1{font-size:clamp(34px,4.6vw,52px);margin:8px 0 6px}
+.lesson .body{font-size:18px;line-height:1.7;max-width:74ch}
+.lesson .body h4{font:800 24px/1.1 var(--hfont);color:var(--teal2);margin:26px 0 6px}
+.lesson .body li{margin:6px 0}
+.lesson .body strong{color:#fff}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media(max-width:760px){.boxes{grid-template-columns:1fr}}
+.kitbox{border-left:5px solid var(--purple)}.trybox{border-left:5px solid var(--amber)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head">
+    <div class="kicker">Film School</div>
+    <h1>Learn the craft, one lesson at a time</h1>
+    <p class="lead" id="lead"></p>
+  </div>
+  <div class="layout">
+    <nav class="panel side" id="side" aria-label="Course contents"></nav>
+    <div id="main"></div>
+  </div>
+</main>
+
+<script src="data/course-1.js"></script>
+<script src="data/course-2.js"></script>
+<script src="diagrams.js"></script>
+<script src="studio.js"></script>
+<script>
+(function(){
+  YS.header('school');
+  var $=YS.$,$$=YS.$$,esc=YS.esc,C=(window.STUDIO_COURSE||[]).slice().sort(function(a,b){return a.num-b.num});
+  var all=[];C.forEach(function(m){m.lessons.forEach(function(l){all.push({m:m,l:l})})});
+  var done=YS.store.get('lessons',{});
+  var mins=all.reduce(function(n,x){return n+(x.l.minutes||0)},0);
+  $('#lead').textContent=C.length+' modules and '+all.length+' lessons, about '+Math.round(mins/60)+' hours of reading. Each lesson ends with something to try with your own kit, and a checklist. Start at module 1, or jump to what you need for the next show.';
+  var open=YS.store.get('open-mod','m1');
+
+  function pct(m){var n=m.lessons.filter(function(l){return done[l.id]}).length;return [n,m.lessons.length]}
+  function side(active){
+    $('#side').innerHTML='<a class="btn sm" href="#" style="margin-bottom:10px">Course overview</a>'+C.map(function(m){var p=pct(m);return '<div class="mod"><button data-m="'+m.id+'"><span class="no">'+m.num+'</span><span>'+esc(m.title)+'</span><span class="pc">'+p[0]+'/'+p[1]+'</span></button>'+
+      '<div class="les"'+(open===m.id?'':' hidden')+'>'+m.lessons.map(function(l){return '<a href="#'+l.id+'" class="'+(l.id===active?'on ':'')+(done[l.id]?'done':'')+'">'+esc(l.title)+'</a>'}).join('')+'</div></div>'}).join('');
+    $$('#side [data-m]').forEach(function(b){b.onclick=function(){open=open===b.dataset.m?'':b.dataset.m;YS.store.set('open-mod',open);side(active)}});
+  }
+  function overview(){
+    side('');
+    var total=all.filter(function(x){return done[x.l.id]}).length;
+    $('#main').innerHTML='<div class="panel" style="margin-bottom:16px"><div class="kicker">Your progress</div><h2>'+total+' of '+all.length+' lessons done</h2><div class="bar"><i style="width:'+(total/all.length*100)+'%"></i></div></div>'+
+      '<div class="grid g2 mods">'+C.map(function(m){var p=pct(m);return '<a class="card" href="#'+m.lessons[0].id+'"><div style="display:flex;justify-content:space-between;align-items:center"><span class="no">'+m.num+'</span><span class="chip '+(m.level==='Advanced'?'r':m.level==='Core'?'t':'a')+'">'+esc(m.level)+'</span></div><h3>'+esc(m.title)+'</h3><p class="muted small">'+esc(m.summary)+'</p><ul>'+(m.outcomes||[]).map(function(o){return '<li>'+esc(o)+'</li>'}).join('')+'</ul><div class="small dim">'+m.lessons.length+' lessons · '+p[0]+' done</div><div class="bar"><i style="width:'+(p[0]/p[1]*100)+'%"></i></div></a>'}).join('')+'</div>';
+  }
+  function lesson(id){
+    var idx=all.findIndex(function(x){return x.l.id===id});if(idx<0)return overview();
+    var m=all[idx].m,l=all[idx].l,prev=all[idx-1],next=all[idx+1],li=m.lessons.indexOf(l)+1;
+    open=m.id;YS.store.set('open-mod',open);side(id);
+    var checks=YS.store.get('checks:'+id,{});
+    $('#main').innerHTML='<article class="lesson"><div class="chips"><span class="chip t">Module '+m.num+': '+esc(m.title)+'</span><span class="chip">Lesson '+li+' of '+m.lessons.length+'</span><span class="chip">'+(l.minutes||5)+' min</span></div>'+
+      '<h1>'+esc(l.title)+'</h1>'+(l.diagram&&window.STUDIO_DIAGRAM(l.diagram)?'<div class="diagram" style="margin:18px 0">'+window.STUDIO_DIAGRAM(l.diagram)+'</div>':'')+
+      '<div class="body">'+l.body+'</div>'+
+      '<div class="boxes"><div class="panel kitbox"><div class="kicker">With your kit</div><p>'+esc(l.yourKit)+'</p></div><div class="panel trybox"><div class="kicker">Try it</div><p>'+esc(l.tryIt)+'</p></div></div>'+
+      '<div class="panel" style="margin-top:14px"><div class="kicker">Checklist</div>'+(l.checklist||[]).map(function(c,i){return '<label class="tick'+(checks[i]?' done':'')+'"><input type="checkbox" data-c="'+i+'"'+(checks[i]?' checked':'')+'><span class="tx">'+esc(c)+'</span></label>'}).join('')+'</div>'+
+      '<div class="pager"><span>'+(prev?'<a class="btn" href="#'+prev.l.id+'">&larr; '+esc(prev.l.title)+'</a>':'')+'</span>'+
+      '<button class="btn '+(done[id]?'':'go')+'" id="done">'+(done[id]?'Done ✓ (tap to undo)':'Mark lesson done')+'</button>'+
+      '<span>'+(next?'<a class="btn" href="#'+next.l.id+'">'+esc(next.l.title)+' &rarr;</a>':'')+'</span></div></article>';
+    $$('#main [data-c]').forEach(function(c){c.onchange=function(){checks[c.dataset.c]=c.checked;YS.store.set('checks:'+id,checks);c.closest('.tick').classList.toggle('done',c.checked)}});
+    $('#done').onclick=function(){done[id]=!done[id];YS.store.set('lessons',done);if(done[id]&&next){YS.toast('Nice. On to the next one');location.hash='#'+next.l.id}else lesson(id)};
+  }
+  function route(){var h=location.hash.slice(1);if(!h)return overview();var m=C.filter(function(x){return x.id===h})[0];if(m){location.replace('#'+m.lessons[0].id);return}lesson(h);window.scrollTo(0,document.querySelector('.layout').offsetTop-80)}
+  window.addEventListener('hashchange',route);
+  if(!C.length){$('#main').innerHTML='<div class="empty">The course files are missing.</div>';return}
+  route();
+})();
+</script>
+</body>
+</html>
