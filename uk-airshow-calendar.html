@@ -234,6 +234,25 @@ body{background:#FFFFFF;color:#0B141C;font-family:"Barlow",system-ui,sans-serif;
 <meta property="og:image" content="https://static.wixstatic.com/media/a0546b_e9ac2e401b564c6083fb2a13997c3349~mv2.png">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
+<style id="np-path">
+/* Planning guides reading order: the same previous and next bar on every guide, with a link back to the hub */
+.np-path{margin:10px 0 0;font-family:inherit}
+.np-path .nextprev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0}
+.np-path .nextprev a{display:flex;flex-direction:column;gap:4px;text-decoration:none;border-bottom:0;background:#13293C;border-left:8px solid #32B4AF;padding:22px 24px;transition:background .3s ease,transform .3s ease}
+.np-path .nextprev a small{display:block;color:#9FE3DF;font-weight:600;font-size:15px;line-height:1.4;text-transform:none;letter-spacing:0}
+.np-path .nextprev a b{display:block;color:#fff;font-weight:700;font-size:21px;line-height:1.25;text-transform:none;letter-spacing:0}
+.np-path .nextprev a.next{text-align:right;align-items:flex-end;background:#32B4AF;border-left:0;border-right:8px solid #13293C}
+.np-path .nextprev a.next small{color:#0B3A38}
+.np-path .nextprev a.next b{color:#0B1A27}
+.np-path .nextprev a:hover{background:#1D3B55;transform:translateY(-2px)}
+.np-path .nextprev a.next:hover{background:#2A9E99}
+.np-path .np-hub{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;margin:12px 0 0;padding:14px 20px;background:#fff;border:1px solid #DDE3E8;border-left:8px solid #13293C;color:#13293C;font-size:16px;line-height:1.4;font-weight:500;text-transform:none;letter-spacing:0}
+.np-path .np-hub b{font-weight:700}
+.np-path .np-hub a{color:#0E5F5B;font-weight:700;text-decoration:underline;text-underline-offset:3px;border-bottom:0}
+.np-path .np-hub a:hover{color:#13293C}
+@media (max-width:600px){.np-path .nextprev{grid-template-columns:minmax(0,1fr)}.np-path .nextprev a.next{text-align:left;align-items:flex-start}.np-path .nextprev a{padding:18px 20px}.np-path .nextprev a b{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.np-path .nextprev a{transition:none}}
+</style>
 </head>
 <body>
 <div class="cal" id="cal">
@@ -287,7 +306,7 @@ body{background:#FFFFFF;color:#0B141C;font-family:"Barlow",system-ui,sans-serif;
     </div>
   </section>
 
-  <section class="new" aria-label="New this week">
+  <section class="new" aria-label="Just confirmed">
     <div class="wrap new-in">
       <div class="new-intro">
         <span class="label-red"><i class="pulse" aria-hidden="true"></i>New this week</span>
@@ -335,8 +354,9 @@ body{background:#FFFFFF;color:#0B141C;font-family:"Barlow",system-ui,sans-serif;
   <section class="wrap close">
     <div class="view">
       <h2 class="disp">My view</h2>
-      <p>Most of the big military and heritage shows have now named their 2027 dates, so I would start planning around RIAT, Cosford and the Duxford and Shuttleworth seasons now. The seaside shows in August usually confirm over the winter, once councils set their budgets, so it's worth a bit of patience with those.</p>
+      <p>Most of the big military and heritage shows have now named their 2027 dates, so I would start planning around RIAT, the RAF Air Show at Cosford, Wales and the Duxford and Shuttleworth seasons now. The seaside shows in August usually confirm over the winter, once councils set their budgets, so it's worth a bit of patience with those.</p>
     </div>
+    <div class="np-path" role="navigation" aria-label="Planning guides in reading order"><div class="nextprev"><a href="https://www.ukairshowguide.co.uk/first-airshow-which-show" target="_top"><small>Previous stop</small><b>&larr; Which airshow suits you?</b></a><a class="next" href="https://www.ukairshowguide.co.uk/airshows-on-a-budget" target="_top"><small>Next stop</small><b>Airshows on a budget &rarr;</b></a></div><p class="np-hub"><span><b>Stop 03 of 15:</b> Plan</span><a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top">See all planning guides</a></p></div>
     <p class="small">Dates are correct as of 5 December 2026 and can change. Old Buckenham Airshow and Hampshire Air Festival are not running in 2027. Please check the official airshow website before you book travel, tickets or somewhere to stay. I only add a date once the organiser has announced it, or when two independent airshow calendars agree.</p>
     <p class="small">The Big Guide to UK Airshows is my independent visitor guide and isn't affiliated with any of the shows listed. Shows with a guide button have their own planning page that I've written, and you can find them all on <a href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Find your Air Show</a>.</p>
   </section>
@@ -453,7 +473,7 @@ body{background:#FFFFFF;color:#0B141C;font-family:"Barlow",system-ui,sans-serif;
     if(!shown) html='<div class="empty"><h2 class="disp">No shows match that</h2><p>I would try a different word, or clear a filter. The show you\'re after might also be one of the 5 still to name a date, just further down.</p><button type="button" class="btn-navy" data-clear="1">Clear filters</button></div>';
     $("months").innerHTML=html;
     var filtered=!!(st.q||st.county||st.type||st.month!==""||st.feat||st.free);
-    $("status").textContent=filtered?"Showing "+shown+" of 62 shows":"Showing all 62 confirmed shows";
+    $("status").textContent=filtered?"Showing "+shown+" of "+D.length+" shows":"Showing all "+D.length+" confirmed shows";
     $("clear").hidden=!filtered;
     renderChips();
   }
