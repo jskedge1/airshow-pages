@@ -141,6 +141,7 @@ body{background:#fff;color:var(--ink);font:400 17px/1.55 'Barlow',Arial,sans-ser
 .save{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:15px;color:var(--navy);background:#fff;border:2px solid var(--navy);padding:8px 12px;cursor:pointer;transition:background .3s,color .3s}
 .save:hover{background:var(--navy);color:#fff}
 .save.done{background:var(--teal);border-color:var(--teal);color:var(--navy)}
+a.linkbtn{display:inline-flex;align-items:center}
 .linkbtn{font-weight:600;font-size:14px;background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--tealink)}
 .linkbtn.red{color:var(--red)}
 .join{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:#fff;padding:14px 18px;border-top:4px solid var(--purple);animation:pop .4s ease both}
@@ -376,19 +377,19 @@ body{background:#fff;color:var(--ink);font:400 17px/1.55 'Barlow',Arial,sans-ser
 
   /* Facts this page needs that the collection does not hold, keyed by the show page address. */
   var META = {
-    'riat':                             {k:'riat',  lat:51.15, lon:-1.75, stn:'Salisbury',              mo:'July',      img:'rafale.jpg'},
-    'cosfordairshow':                   {k:'cosf',  lat:52.64, lon:-2.31, stn:'Cosford',              mo:'June',      img:'typhoon-static.jpg'},
-    'midlandsairfestival':              {k:'midl',  lat:52.19, lon:-1.92, stn:'Redditch',             mo:'June',      img:'thunderbolt.jpg'},
-    'eastbourneairshow':                {k:'eastb', lat:50.76, lon:0.29,  stn:'Eastbourne',           mo:'August',    img:'blenheim-smoke.jpg'},
-    'clactonairshow':                   {k:'clac',  lat:51.79, lon:1.15,  stn:'Clacton on Sea',       mo:'August',    img:'pitts.jpg'},
-    'walesairshow':                     {k:'wales', lat:51.61, lon:-3.95, stn:'Swansea',              mo:'July',      img:'chinook.jpg'},
-    'duxfordairshows':                  {k:'dux',   lat:52.09, lon:0.13,  stn:'Whittlesford Parkway', mo:'June',      img:'b17.jpg'},
-    'shuttleworthairshows':             {k:'shut',  lat:52.09, lon:-0.32, stn:'Biggleswade',          mo:'May',       img:'swordfish.jpg'},
-    'headcorn-air-show':                {k:'head',  lat:51.16, lon:0.68,  stn:'Headcorn',             mo:'June',      img:'https://jskedge1.github.io/airshow-pages/camping-layout/img/e0c95ed4bee341b0.webp'},
-    'little-gransden-air-and-car-show': {k:'gran',  lat:52.17, lon:-0.14, stn:'St Neots',             mo:'August',    img:'spitfire.jpg'},
-    'southport-air-show':               {k:'sport', lat:53.65, lon:-3.01, stn:'Southport',            mo:'June', img:'https://static.wixstatic.com/media/a0546b_eca2a0e42f7a4b93bb8fd2e5bb4b471b~mv2.jpg'},
-    'blackpool-air-show':               {k:'bpool', lat:53.81, lon:-3.05, stn:'Blackpool North',      mo:'August',    img:'https://static.wixstatic.com/media/a0546b_a7b4f37f7bba44838efc5d671948ae61~mv2.jpg'},
-    'international-ayr-show':           {k:'ayr',   lat:55.46, lon:-4.63, stn:'Ayr',                  mo:'September', img:'c17.jpg'}
+    'riat':                             {k:'riat', off:'https://www.airtattoo.com/',  lat:51.15, lon:-1.75, stn:'Salisbury',              mo:'July',      img:'rafale.jpg'},
+    'cosfordairshow':                   {k:'cosf', off:'https://cosfordairshow.co.uk/',  lat:52.64, lon:-2.31, stn:'Cosford',              mo:'June',      img:'typhoon-static.jpg'},
+    'midlandsairfestival':              {k:'midl', off:'https://www.midlandsairfestival.com/',  lat:52.19, lon:-1.92, stn:'Redditch',             mo:'June',      img:'thunderbolt.jpg'},
+    'eastbourneairshow':                {k:'eastb', off:'https://www.visiteastbourne.com/airshow', lat:50.76, lon:0.29,  stn:'Eastbourne',           mo:'August',    img:'blenheim-smoke.jpg'},
+    'clactonairshow':                   {k:'clac', off:'https://clactonairshow.com/',  lat:51.79, lon:1.15,  stn:'Clacton on Sea',       mo:'August',    img:'pitts.jpg'},
+    'walesairshow':                     {k:'wales', off:'https://www.walesnationalairshow.com/', lat:51.61, lon:-3.95, stn:'Swansea',              mo:'July',      img:'chinook.jpg'},
+    'duxfordairshows':                  {k:'dux', off:'https://www.iwm.org.uk/airshows',   lat:52.09, lon:0.13,  stn:'Whittlesford Parkway', mo:'June',      img:'b17.jpg'},
+    'shuttleworthairshows':             {k:'shut', off:'https://www.shuttleworth.org/air-shows',  lat:52.09, lon:-0.32, stn:'Biggleswade',          mo:'May',       img:'swordfish.jpg'},
+    'headcorn-air-show':                {k:'head', off:'https://headcornairshow.com/',  lat:51.16, lon:0.68,  stn:'Headcorn',             mo:'June',      img:'https://jskedge1.github.io/airshow-pages/camping-layout/img/e0c95ed4bee341b0.webp'},
+    'little-gransden-air-and-car-show': {k:'gran', off:'https://littlegransdenairshow.co.uk/',  lat:52.17, lon:-0.14, stn:'St Neots',             mo:'August',    img:'spitfire.jpg'},
+    'southport-air-show':               {k:'sport', off:'https://www.visitsouthport.com/airshow', lat:53.65, lon:-3.01, stn:'Southport',            mo:'June', img:'https://static.wixstatic.com/media/a0546b_eca2a0e42f7a4b93bb8fd2e5bb4b471b~mv2.jpg'},
+    'blackpool-air-show':               {k:'bpool', off:'https://www.visitblackpool.com/things-to-do/events/blackpool-air-show/', lat:53.81, lon:-3.05, stn:'Blackpool North',      mo:'August',    img:'https://static.wixstatic.com/media/a0546b_a7b4f37f7bba44838efc5d671948ae61~mv2.jpg'},
+    'international-ayr-show':           {k:'ayr', off:'https://destinationsouthayrshire.co.uk/ayrshow/',   lat:55.46, lon:-4.63, stn:'Ayr',                  mo:'September', img:'c17.jpg'}
   };
 
   /* Used until the live data arrives, and if it never does. Matches the Featured Air Shows collection on 19 Oct 2026 (Headcorn added). */
@@ -472,7 +473,7 @@ body{background:#fff;color:var(--ink);font:400 17px/1.55 'Barlow',Arial,sans-ser
         if (/airfield/i.test(x.showType) && filters.indexOf('festival') < 0) filters.push('festival');
         return {
           slug:slug, key:meta.k, n:x.title, short:x.shortName || x.title, p:x.location, type:x.showType || '', entry:x.entry || '',
-          what:x.whatYouGet || '', url:x.pageLink, filters:filters, lat:meta.lat, lon:meta.lon, stn:meta.stn,
+          what:x.whatYouGet || '', url:x.pageLink, off:meta.off || '', filters:filters, lat:meta.lat, lon:meta.lon, stn:meta.stn,
           img: imgUrl(x.image, 480, 420) || spare(meta.img), thumb: imgUrl(x.image, 120, 84) || spare(meta.img),
           datesTxt:x.dates || '', next:next, days:days, mo: next ? MONTHS[next.start.getMonth()] : meta.mo,
           soon:!!x.comingSoon, isNew:!!(x.newTag || x.isNew), updated: x.updatedOn ? String(x.updatedOn) : '',
@@ -556,7 +557,8 @@ body{background:#fff;color:var(--ink);font:400 17px/1.55 'Barlow',Arial,sans-ser
         + '<div class="pacts"><button type="button" class="save' + (saved ? ' done' : '') + '" data-save="' + s.slug + '">'
         + (saved ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Saved to my hub' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Save to my hub') + '</button>'
         + (M.loggedIn ? '<button type="button" class="linkbtn red" data-been="' + s.slug + '">' + (been ? 'Remove my stamp' : 'I have been to this show') + '</button>' : '')
-        + '<button type="button" class="linkbtn" data-pick="' + s.slug + '">Show on the radar</button></div></div>'
+        + '<button type="button" class="linkbtn" data-pick="' + s.slug + '">Show on the radar</button>'
+        + (s.off ? '<a class="linkbtn" href="' + esc(s.off) + '" target="_blank" rel="noopener">Official website</a>' : '') + '</div></div>'
         + '<a class="pstub" href="' + esc(s.url) + '" target="_top">'
         + (s.days !== null ? '<span class="cd">' + s.days + '</span><span class="cdl">' + (s.days === 1 ? 'day to go' : 'days to go') + '</span>' : '<span class="tba">Dates to be announced</span>')
         + '<span class="gl">Open Guide</span><small>Gate ' + s.gate + '</small></a>'

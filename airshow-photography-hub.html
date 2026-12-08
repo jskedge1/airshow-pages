@@ -720,7 +720,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .sh-body p{font-size:15px;line-height:24px}
 .sh-row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;background:var(--mist);padding:8px 10px;font-size:15px;line-height:22px}
 .sh-row b{color:var(--teal-text);font-weight:600}
-.sh-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-top:4px solid var(--mist)}
+.sh-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-top:4px solid var(--mist)}
 .sh-foot a{font:600 16px/22px "Barlow",Arial,sans-serif;color:var(--navy);text-decoration:none;display:inline-flex;gap:6px;align-items:center}
 .sh-foot a em{font-style:normal;color:var(--red)}
 .sh-foot a i{font-style:normal;color:var(--red);transition:transform .3s var(--ease)}
@@ -2759,6 +2759,10 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
       p:'Warbirds, formations and historic jets over a famous airfield, with the museum hangars to explore between displays.',lens:'A long zoom and slow shutter speeds for propeller blur',tip:'The best place I know to practise propeller blur, with pass after pass of warbirds.'},
     {k:'shuttleworth',n:'Shuttleworth Air Shows',w:'Old Warden, Bedfordshire',tags:['props'],ph:'ph-8',
       p:'Rare vintage aircraft flown low and slow over a grass airfield, including evening shows.',lens:'A 70 to 300mm covers a lot of it',tip:'Evening shows can give lovely warm light. For day shows, I would arrive around 08:00.'},
+    {k:'midlands',n:'Midlands Air Festival',w:'Ragley Hall, Warwickshire',tags:['props','jets'],ph:'ph-6',
+      p:'An air display over the parkland at Ragley Hall, with hot air balloon mass ascents early in the morning and in the evening.',lens:'A 100 to 400mm for the flying, and a wide lens for the balloons going up together',tip:'The balloons launch around dawn and in the evening, weather permitting, so I would plan for an early start or a late finish to catch the softest light.'},
+    {k:'headcorn',n:'Headcorn International Airshow',w:'Headcorn Aerodrome, Kent',tags:['props'],ph:'ph-9',
+      p:'Spitfires, Hurricanes and Mustangs flying from a wartime grass strip, with take offs and landings close to the crowd.',lens:'A 70 to 300mm or 100 to 400mm, with slower shutter speeds for propeller blur',tip:'Take offs from the grass happen close in, so I would keep a shorter lens handy as well as the long zoom.'},
     {k:'little-gransden',n:'Little Gransden Air and Car Show',w:'Cambridgeshire',tags:['props'],ph:'ph-10',
       p:'A friendly grass airfield show with close displays and a car show alongside.',lens:'A 70 to 300mm, as the aircraft are often close',tip:'A relaxed show to learn at, with fewer crowds than the big events.'},
     {k:'eastbourne',n:'Eastbourne Airshow',w:'East Sussex seafront',tags:['jets','sea','free'],ph:'ph-4',
@@ -2774,6 +2778,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
     {k:'ayr',n:'International Ayr Show',w:'Ayr seafront, South Ayrshire',tags:['jets','sea','free'],ph:'ph-23',
       p:'Displays over the Firth of Clyde, watched from the Low Green and the esplanade.',lens:'A long zoom for the flying over the water',tip:'The sun guide on the show page shows where the light falls on the Low Green through the day.'}
   ];
+  var OFFU={"riat": "https://www.airtattoo.com/", "raf-cosford": "https://cosfordairshow.co.uk/", "duxford": "https://www.iwm.org.uk/airshows", "shuttleworth": "https://www.shuttleworth.org/air-shows", "little-gransden": "https://littlegransdenairshow.co.uk/", "eastbourne": "https://www.visiteastbourne.com/airshow", "clacton": "https://clactonairshow.com/", "wales": "https://www.walesnationalairshow.com/", "blackpool": "https://www.visitblackpool.com/things-to-do/events/blackpool-air-show/", "southport": "https://www.visitsouthport.com/airshow", "ayr": "https://destinationsouthayrshire.co.uk/ayrshow/", "midlands": "https://www.midlandsairfestival.com/", "headcorn": "https://headcornairshow.com/"};
   function showLink(k){
     var L=window.AIRSHOW_LINKS, p=null;
     if(L&&L.pages) L.pages.forEach(function(x){if(x.key===k)p=x;});
@@ -2789,7 +2794,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
       return '<article class="sh fade" data-tags="'+s.tags.join(' ')+'"><div class="sh-ph"><img src="'+photo(s.ph)+'" alt="" loading="lazy"><h3>'+E(s.n)+'<small>'+E(s.w)+'</small></h3></div>'
         +'<div class="sh-tags">'+s.tags.map(function(t){return '<span'+(t==='free'?' class="free"':'')+'>'+TAGN[t]+'</span>';}).join('')+'</div>'
         +'<div class="sh-body"><p>'+E(s.p)+'</p><div class="sh-row"><b>Lens</b><span>'+E(s.lens)+'</span></div><div class="sh-row"><b>Tip</b><span>'+E(s.tip)+'</span></div></div>'
-        +'<div class="sh-foot"><a href="'+showLink(s.k)+'" target="_top"><em>Open</em> the show guide <i>&rsaquo;</i></a></div></article>';
+        +'<div class="sh-foot"><a href="'+showLink(s.k)+'" target="_top"><em>Open</em> the show guide <i>&rsaquo;</i></a>'+(OFFU[s.k]?'<a class="sh-off" href="'+OFFU[s.k]+'" target="_blank" rel="noopener">Official website <i>&nearr;</i></a>':'')+'</div></article>';
     }).join('');
     shPaint();
   }
