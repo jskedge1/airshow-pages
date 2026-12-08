@@ -973,6 +973,7 @@ a.bnum{width:64px;min-width:64px;padding:0}
   .topbar,.hero,.board,.res-h,.alert,.filters,.opts,.map,.faq,footer,.plan-acts{display:none!important}
   body{background:#fff}.layout{display:block}.side{position:static}
 }
+.res-h .offp{margin:8px 0 0}.res-h .offp a{font-weight:700;color:#13293C;text-decoration:underline;text-underline-offset:3px}
 </style>
 <script src="https://jskedge1.github.io/airshow-pages/journey-planner.js" defer></script>
 <style id="np-path">
@@ -1570,7 +1571,7 @@ body.px .px-plan .px-plan-pane{--d:.62s}
 
 <main class="res" id="results"><svg class="tube t1" viewBox="0 0 520 560" aria-hidden="true"><rect x="238" y="0" width="120" height="330" fill="#F6E1EC"/><path d="M298 0V215" stroke="#A3135A" stroke-width="22" fill="none"/><circle cx="298" cy="262" r="42" fill="#fff" stroke="#A3135A" stroke-width="22"/><path d="M0 500C130 500 180 440 290 440S470 400 520 330" fill="none" stroke="#9ACFF0" stroke-width="34" stroke-linecap="round"/><path d="M0 500C130 500 180 440 290 440S470 400 520 330" fill="none" stroke="#EAF5FD" stroke-width="16" stroke-linecap="round"/></svg><div class="wrap">
   <div class="res-h">
-    <div><div class="kick" id="rKick"></div><h2 id="rTitle"></h2><p id="rIntro"></p></div>
+    <div><div class="kick" id="rKick"></div><h2 id="rTitle"></h2><p id="rIntro"></p><p class="offp"><a id="rOff" href="#" target="_blank" rel="noopener">Official show website &nearr;</a></p></div>
     <a class="guide" id="rGuide" href="#" target="_top"><span class="g-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg></span><span class="g-t"><b>Full show guide</b><small>Next stop, everything else for this show</small></span><span class="g-a" aria-hidden="true">→</span></a>
   </div>
   <div class="alert" role="note"><span class="ai" aria-hidden="true">!</span><div><b>Check your last bus or train home before you set off.</b> Roads near the show can close on the day, so stops may move. I would take a screenshot of the times, as phone signal can be poor in big crowds.</div></div>
@@ -1794,6 +1795,8 @@ body.px .px-plan .px-plan-pane{--d:.62s}
     $('rTitle').textContent=s.full;
     $('rIntro').textContent=s.intro;
     $('rGuide').href=s.url;
+    var OFFU={"riat": "https://www.airtattoo.com/", "cosford": "https://cosfordairshow.co.uk/", "midlands": "https://www.midlandsairfestival.com/", "eastbourne": "https://www.visiteastbourne.com/airshow", "clacton": "https://clactonairshow.com/", "wales": "https://www.walesnationalairshow.com/", "duxford": "https://www.iwm.org.uk/airshows", "shuttleworth": "https://www.shuttleworth.org/air-shows", "headcorn": "https://headcornairshow.com/", "gransden": "https://littlegransdenairshow.co.uk/", "southport": "https://www.visitsouthport.com/airshow", "blackpool": "https://www.visitblackpool.com/things-to-do/events/blackpool-air-show/", "ayr": "https://destinationsouthayrshire.co.uk/ayrshow/"};
+    if(OFFU[s.k]){$('rOff').href=OFFU[s.k];$('rOff').parentNode.hidden=false;}else{$('rOff').parentNode.hidden=true;}
     $('rFilters').innerHTML='<span>Jump to</span><button type="button" class="chip" data-m="all" aria-pressed="'+(st.mode==='all')+'">All ways in ('+s.count+')</button>'+s.groups.map(function(g){var m=MODE[g.name];return '<button type="button" class="chip" data-m="'+esc(g.name)+'" style="--m:'+m.c+'" aria-pressed="'+(st.mode===g.name)+'"><i>'+ic(m.k)+'</i>'+esc(m.lb)+' ('+g.items.length+')</button>';}).join('');
     var q=st.from, hits=0, html='';
     s.groups.forEach(function(g){
