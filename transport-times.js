@@ -2475,7 +2475,7 @@ var DATA = {
       "Last train, arrives 23:26"
      ]
     ],
-    "note": "From the Northern timetable valid 17 May to 12 December 2026. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. On Sundays the Bolton to Wigan Wallgate leg is shown as a bus in this timetable. The show is on the bank holiday weekend, so check for engineering work.",
+    "note": "From the Northern timetable valid 17 May to 12 December 2026. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. On Sundays the Bolton to Wigan Wallgate leg is shown as a bus in this timetable. The 2027 show is on Saturday 26 June, so I would check for engineering work before you travel.",
     "source": [
      "Northern timetable N14, Manchester to Southport",
      "https://www.northernrailway.co.uk/sites/default/files/templates/N14/2026-05-17-to-2026-12-12-1775569236.pdf"
@@ -3593,7 +3593,7 @@ var DATA = {
     ],
     "note": "These are the official 2026 hours. The 2027 Park and Ride times have not been published yet, and no individual bus times were given.",
     "source": [
-     "Visit Swansea Bay: Wales National Airshow parking",
+     "Visit Swansea Bay: Wales Airshow parking",
      "https://www.visitswanseabay.com/wales-airshow-parking/"
     ]
    }
