@@ -245,7 +245,7 @@
     clacton: { name: 'Clacton Air Show', page: 'clactonairshow', train: 'train-to-clacton', dest: [51.7860, 1.1400], time: '10:00',
       arr: [{ c: 'CLT', m: 15, how: 'walk', t: 'From Clacton-on-Sea station it is about a 15 minute walk down to the seafront and the West Greensward.' },
             { c: 'COL', m: 65, how: 'bus', t: 'If you are coming through Colchester, the Central Connect 74, 74B and 76 buses run into Clacton, or stay on the train to Clacton-on-Sea.' }] },
-    wales: { name: 'Wales National Airshow', page: 'walesairshow', train: 'train-to-swansea', dest: [51.6150, -3.9550], time: '10:00',
+    wales: { name: 'Wales Airshow', page: 'walesairshow', train: 'train-to-swansea', dest: [51.6150, -3.9550], time: '10:00',
       arr: [{ c: 'SWA', m: 25, how: 'bus', t: 'From Swansea station the local buses run into town and towards the seafront, and they were free at weekends in 2026. Please read the road closures on the show page first, as stops can move on Airshow weekend.' }] },
     duxford: { name: 'Duxford Air Shows', page: 'duxfordairshows', train: 'train-to-duxford', dest: [52.0950, 0.1320], pc: 'CB22 4QR', time: '09:00',
       arr: [{ c: 'CBG', m: 30, how: 'shuttle', t: 'For the big Air Shows there is a free shuttle bus from Cambridge station, stand 5, taking about 30 minutes. This is the one I would use.' },
