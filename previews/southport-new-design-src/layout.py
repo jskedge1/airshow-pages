@@ -111,11 +111,11 @@ def overview(t):
 def travel(t):
     """Duxford's topic explorer markup: a wrap holding the heading block, then the grid (the explorer script
     builds the same layout from either, but the wrapper decides where it sits)."""
-    old_open = '<div class="wrap explore-grid">\n      <aside class="explore-side">\n        <h2>Choose a topic</h2>\n'
+    old_open = '<div class="wrap explore-grid">\n      <aside class="explore-side">\n        <h2>How to get to Southport Air Show</h2>\n'
     m = re.search(re.escape(old_open) + r'        <p>(.*?)</p>\n', t)
     assert m, "travel explorer"
     lede = m.group(1)
-    new_open = ('<div class="wrap">\n      <div class="explore-head reveal">\n        <h2>Choose a topic</h2>\n'
+    new_open = ('<div class="wrap">\n      <div class="explore-head reveal">\n        <h2>How to get to Southport Air Show</h2>\n'
                 '        <p>' + lede + '</p>\n      </div>\n      <div class="explore-grid">\n'
                 '      <aside class="explore-side">\n')
     t = t[:m.start()] + new_open + t[m.end():]

@@ -425,6 +425,12 @@ h3{font-weight:700;font-size:24px;line-height:1.05}
 .areas h4{font-family:"Barlow",sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:10px 0 4px}
 .areas div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:rgba(255,255,255,.06);padding:9px 14px;font-family:"Barlow",sans-serif;font-weight:600;font-size:14px;color:#D8E3EC}
 .areas div b{font-family:"Barlow",sans-serif;font-size:18px;color:#fff}
+/* Petrol stations and services open in Google Maps: the whole row is the link (Jack, 12 Dec 2026) */
+.areas div.has-map{position:relative;cursor:pointer}
+.areas div.has-map a{flex:0 0 100%;color:inherit;font-weight:700;font-size:16px;line-height:22px;text-decoration:underline;text-underline-offset:3px}
+.areas div.has-map a::after{content:"";position:absolute;inset:0}
+.areas div.has-map a:focus-visible{outline:0}
+.areas div.has-map:focus-within{outline:3px solid #32B4AF;outline-offset:2px}
 .d-warn{margin-top:var(--gap);background:rgba(223,51,54,.16);border-left:5px solid var(--red);padding:12px 16px;font-size:15px;line-height:23px;color:#fff}
 @media(max-width:1100px){.opt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.opt-grid{grid-template-columns:1fr}}
@@ -7275,7 +7281,7 @@ window.PHOTO_ALT={"bbmf": "Battle of Britain Memorial Flight Dakota, Spitfire an
     <div class="gt-hero reveal">
       <div>
         <h2><small>Blackpool Air Show</small>Parking &amp; arrival guide</h2>
-        <p class="lead">Blackpool is really built for big crowds. The motorway runs almost to the beach, there are thousands of spaces in the town centre car parks, and Blackpool North station is about 15 minutes&rsquo; walk from the Tower. The catch is that the promenade closes to traffic on show days and the trams run in two sections, so it’s best to plan on walking the last few hundred metres. I would advise the train if you can, or arriving by car before 11:00.</p>
+        <p class="lead">Blackpool is really built for big crowds. Driving in is simple, as the M55 runs almost to the beach. There are thousands of spaces in the town centre car parks, and Blackpool North station is about 15 minutes&rsquo; walk from the Tower. The promenade closes to traffic on show days and the trams run in two sections, so it’s best to plan on walking the last few hundred metres. If you’re driving, I would advise arriving before 11:00 to get a space in the closest car parks.</p>
         <div class="btns">
           <button class="btn" data-topic="rail">Arriving by train</button>
           <button class="btn" data-topic="car">Driving and parking</button>
@@ -7376,7 +7382,7 @@ window.PHOTO_ALT={"bbmf": "Battle of Britain Memorial Flight Dakota, Spitfire an
   <section class="explore" id="explore" aria-label="Arrival map and information">
     <div class="wrap explore-grid">
       <aside class="explore-side">
-        <h2>Choose a topic</h2>
+        <h2>How to get to Blackpool Air Show</h2>
         <p>Pick a train, road, parking, tram or access option and you’ll see my planning notes and where it is on Google Maps.</p>
         <div class="park-list" id="parkList" role="group" aria-label="Travel and parking options"></div>
         <p class="side-note">The promenade is the display area on show days, so there is no parking or stopping on it. There are cycle stands dotted around the town centre, but I would bring a good lock.</p>
@@ -7504,7 +7510,7 @@ window.PHOTO_ALT={"bbmf": "Battle of Britain Memorial Flight Dakota, Spitfire an
       <h3>Closest to the display</h3>
       <ul class="stay-list">
         <li><b>Premier Inn Blackpool (North Pier)</b><span>Talbot Square, FY1 1LF, right by North Pier and the display</span><a href="https://www.premierinn.com/gb/en/hotels/england/lancashire/blackpool.html" target="_blank" rel="noopener">premierinn.com</a></li>
-        <li><b>Holiday Inn Blackpool</b><span>85 Talbot Road, FY1 1LL, about 10 minutes&rsquo; walk. Has a Changing Places toilet</span><a href="https://www.ihg.com/holidayinn/hotels/gb/en/blackpool/" target="_blank" rel="noopener">ihg.com</a></li>
+        <li><b>Holiday Inn Blackpool</b><span>85 Talbot Road, FY1 1LL, about 10 minutes&rsquo; walk. Has a Changing Places toilet</span><a href="https://www.ihg.com/holidayinn/hotels/gb/en/blackpool/blkdt/hoteldetail" target="_blank" rel="noopener">ihg.com</a></li>
         <li><b>Premier Inn Blackpool (Beach)</b><span>Yeadon Way, FY1 6BF, next to South car park, about 20 minutes&rsquo; walk</span><a href="https://www.premierinn.com/gb/en/hotels/england/lancashire/blackpool.html" target="_blank" rel="noopener">premierinn.com</a></li>
         <li><b>Travelodge Blackpool South Promenade</b><span>Balmoral Road, FY4 1HR, by the Pleasure Beach</span><a href="https://www.travelodge.co.uk/hotels/382/blackpool-" target="_blank" rel="noopener">travelodge.co.uk</a></li>
         <li><b>Guest houses and B&amp;Bs</b><span>Hundreds of small hotels in the streets behind the promenade. It’s worth searching early</span><a href="https://www.booking.com/city/gb/blackpool.html" target="_blank" rel="noopener">booking.com</a></li>
@@ -7729,7 +7735,7 @@ window.PHOTO_ALT={"bbmf": "Battle of Britain Memorial Flight Dakota, Spitfire an
         <details><summary><span>Can I fly my drone?</span></summary><p>No. Drones aren&rsquo;t allowed in the restricted area over the display.</p></details>
         <details><summary><span>Where are the toilets?</span></summary><p>There are promenade toilets, including the Undercroft at North Pier, and Changing Places toilets at the Holiday Inn on Talbot Road and the Solaris Centre and Harrowside on the promenade. Full details in <button type="button" class="inlink" data-goto="facilities">Facilities</button>.</p></details>
         <details><summary><span>Are the trams running?</span></summary><p>Yes, but the promenade closes to traffic and the trams run as a split service while the show is on. See <button type="button" class="inlink" data-goto="travel">Getting There</button> for the details.</p></details>
-        <details><summary><span>Where can I park?</span></summary><p>The council car parks fill early, and the prom roads close from mid morning, so I would advise coming by train if you can. Blue Badge holders get 3 hours free in most council car parks. More in <button type="button" class="inlink" data-goto="travel">Getting There</button>.</p></details>
+        <details><summary><span>Where can I park?</span></summary><p>There are big council car parks in the town centre. They fill early and the prom roads close from mid morning, so I would advise arriving before 11:00. Blue Badge holders get 3 hours free in most council car parks. More in <button type="button" class="inlink" data-goto="travel">Getting There</button>.</p></details>
         <details><summary><span>Can I watch from the beach?</span></summary><p>Yes, but not right in front of the Tower. A bit before the air display starts, the beach between North Pier and Central Pier is cleared and closed. South of Central Pier the beach stays open, so if you want to be on the sand for the flying, I would head that way and keep an eye on the tide.</p></details>
         <details><summary><span>Can I watch from North Pier?</span></summary><p>You can, but it isn&rsquo;t free on show days. When I last went, North Pier charged a fiver to go on, searched your bags, and you weren&rsquo;t allowed to take your own food and drink, so you have to buy theirs. I would leave the picnic for the prom.</p></details>
         <details><summary><span>Can I camp on the beach?</span></summary><p>No. Camping and tents overnight aren&rsquo;t allowed, so please see the rules before you go. Have a look at <button type="button" class="inlink" data-goto="stay">Where To Stay</button> for places nearby.</p></details>
@@ -8911,7 +8917,7 @@ window.PHOTO_ALT={"bbmf": "Battle of Britain Memorial Flight Dakota, Spitfire an
       arrive:'The flying started at about 14:00 in 2026, but the town fills up through the morning. I would advise arriving before 11:00, when the Air Show Village opens, to get a space in the closest car parks and a good spot on the prom.',
       walk:'Everyone leaves at once after the last display, and the M55 queues back into town. I would suggest staying for food, or a walk on the pier, and letting the traffic clear for an hour.',
       meta:[['Postcode','FY1 4BJ'],['Motorway','M6 J32, M55'],['Promenade','Closed 10:30 to 19:00']],off:OFFICIAL.show,
-      opt:['Driving','It’s easy to reach on the M55, with big car parks in town. Arriving early really helps, and I would expect a slow exit.']},
+      opt:['Driving','Easy to reach on the M55, with big car parks in town. I would arrive before 11:00, then stay for food while the roads clear.']},
     {id:'closures',name:'Road closures',sub:'Promenade closed 10:30 to 19:00',title:'Road closures on the promenade',
       text:'In 2026 the promenade was closed to all traffic from 10:30 to 19:00 on both days, between Chapel Street and Springfield Road, with signed diversions. Buses were diverted and the trams ran in two sections, so nothing runs along the prom past the display.',
       place:'Blackpool Promenade, Blackpool',
@@ -8944,7 +8950,7 @@ window.PHOTO_ALT={"bbmf": "Battle of Britain Memorial Flight Dakota, Spitfire an
       text:'It’s worth filling up before you join the M55, as the forecourts in town are busy on show days.',
       place:'Petrol stations near Blackpool',
       areasTitle:'Fuel and services',
-      areas:[['Lancaster (Forton) services, M6 between junctions 32 and 33','The last motorway services from the north'],['Charnock Richard services, M6 between junctions 27 and 28','The last big services from the south'],['Supermarket forecourts in Blackpool and Preston','Usually the cheapest fuel, and handy for the drive home']],
+      areas:[['Lancaster (Forton) services, M6 between junctions 32 and 33','The last motorway services from the north','Lancaster Forton Services M6'],['Charnock Richard services, M6 between junctions 27 and 28','The last big services from the south','Charnock Richard Services M6'],['Supermarket forecourts in Blackpool and Preston','Usually the cheapest fuel, and handy for the drive home','petrol stations in Blackpool']],
       arrive:'I always bring cash as well as cards. The town copes well, but card signal on a packed promenade can drop.',
       walk:'Heading home, the M55 queues back towards the M6 after the show. I find waiting an hour often saves fuel as well as time.',
       meta:[['Services','M6 Lancaster, Charnock Richard']],off:OFFICIAL.fuel},
@@ -8987,7 +8993,7 @@ window.PHOTO_ALT={"bbmf": "Battle of Britain Memorial Flight Dakota, Spitfire an
       +((window.UKAG_BR&&window.UKAG_BR.render)?window.UKAG_BR.render('blackpool',t.id):'')
       +(t.id==='rail'?'<div class="tr-box"><h4>Train route map</h4><p>Pick your station, see every train with live times, the platforms, any changes at Preston and the line it takes to Blackpool, on both show days. These times are from the winter timetable, and the summer one will be different, so please check before you travel.</p><a class="tr-btn" href="https://www.ukairshowguide.co.uk/train-to-blackpool" target="_top"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="4" y="2" width="12" height="12" rx="2.5" fill="#fff"/><rect x="5.6" y="3.6" width="8.8" height="4.4" fill="#13293C"/><rect x="5.4" y="10" width="9.2" height="2.2" fill="#32B4AF"/><path d="M7 15l-2 3M13 15l2 3" stroke="#fff" stroke-width="1.6"/></svg></span><span class="tr-txt">Train route details<small>Avanti and Northern trains</small></span><i aria-hidden="true">→</i></a></div>':'')
       +(t.route?jxSteps(t.route):'')
-      +(t.areas?'<div class="areas"><h4>'+esc(t.areasTitle||'Routes and connections')+'</h4>'+t.areas.map(function(a){return '<div><span>'+esc(a[0])+'</span><b>'+esc(a[1])+'</b></div>';}).join('')+'</div>':'')
+      +(t.areas?'<div class="areas"><h4>'+esc(t.areasTitle||'Routes and connections')+'</h4>'+t.areas.map(function(a){return '<div'+(a[2]?' class="has-map"':'')+'><span>'+esc(a[0])+'</span><b>'+esc(a[1])+'</b>'+(a[2]?'<a target="_blank" rel="noopener" aria-label="Open '+esc(a[0])+' in Google Maps" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a[2])+'">Open in Google Maps ↗</a>':'')+'</div>';}).join('')+'</div>':'')
       +(t.warn?'<p class="d-warn">'+esc(t.warn)+'</p>':'')
       +((window.UKAG_TT&&window.UKAG_TT.render)?window.UKAG_TT.render('blackpool',t.id):'')
       +'<div class="cols"><div><h4>Arriving &amp; planning</h4><p>'+esc(t.arrive)+'</p></div><div><h4>Walking &amp; leaving</h4><p>'+esc(t.walk)+'</p></div></div>'
@@ -9010,7 +9016,7 @@ window.PHOTO_ALT={"bbmf": "Battle of Britain Memorial Flight Dakota, Spitfire an
   pl.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){setTopic(b.dataset.id,true);}); });
   var groupOf={}, gname='';
   topics.forEach(function(t){ if(t.g) gname=t.g; else groupOf[t.id]=gname; });
-  var OPT_BADGE={'rail':['Easiest way in',''],'parking':['Pay on the day','teal'],'tram':['Extra trams','teal'],'disabled':['Accessible','teal']};
+  var OPT_BADGE={'rail':['Easiest way in',''],'car':['Motorway to the coast','teal'],'parking':['Pay on the day','teal'],'tram':['Extra trams','teal'],'disabled':['Accessible','teal']};
   var optItems=items.filter(function(t){return t.opt;}), ost={f:'all',sort:'rec'};
   var og=document.getElementById('optGrid')||(function(){var w=document.createElement('div'),d=document.createElement('div');w.hidden=true;w.appendChild(d);document.body.appendChild(w);return d;})(); /* Ways to arrive section removed from the page (2 Nov 2026) */
   og.className='cards r2 reveal';
@@ -12512,7 +12518,7 @@ window.LU_EXTRA = [
     hold.appendChild(grid);
     explore.appendChild(hold);
 
-    var headHTML = '<div class="xd-head"><h2>' + esc(h2 ? h2.textContent : 'Choose a topic') + '</h2><p>' + esc(intro ? intro.textContent : '') + '</p></div>';
+    var headHTML = '<div class="xd-head"><h2>' + esc(h2 ? h2.textContent : 'How to get to Blackpool Air Show') + '</h2><p>' + esc(intro ? intro.textContent : '') + '</p></div>';
     var noteText = note ? note.textContent.trim() : '';
     var pickers = [];
     function current() { return all.filter(function (it) { return it.btn.getAttribute('aria-pressed') === 'true'; })[0] || all[0]; }
@@ -14397,7 +14403,7 @@ body.part .fold-body,body.part .fold-in{transition:none}
       <div class="note-wrap">
         <div class="band">
           <h3>My view</h3>
-          <p>If you want a big, free day out with the family, I think Blackpool is hard to beat. The flying is in front of the Tower, the beach and the Air Show Village keep everyone busy, and nobody has to buy a ticket. I would suggest coming by train if you can and claiming your spot by late morning. Staying for the last display while the roads clear has worked for me in the past.</p>
+          <p>If you want a big, free day out with the family, I think Blackpool is hard to beat. The flying is in front of the Tower, the beach and the Air Show Village keep everyone busy, and nobody has to buy a ticket. I would suggest coming by train, or parking in town before 11:00, and claiming your spot by late morning. Staying for the last display while the roads clear has worked for me in the past.</p>
         </div>
         <a class="guide" href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top"><span class="g-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg></span><span class="g-t"><b>Find your Air Show</b><small>Every UK show on the guide</small></span><span class="g-a" aria-hidden="true">→</span></a>
       </div>
@@ -14478,7 +14484,7 @@ body.part .fold-body,body.part .fold-in{transition:none}
   var SEE=[{"t":"Eurofighter Typhoon","z":"#D74949","k":"air","tag":"Fast jet","e":5,"n":5,"p":"The RAF Typhoon flew in 2026. <b>Bring ear defenders for this one.</b>"},{"t":"Red Arrows","z":"#D74949","k":"air","tag":"Display team","e":5,"n":3,"p":"Usually the headline act at Blackpool, but they missed 2026 because of their North America tour."},{"t":"MiG-17","z":"#F2B233","k":"air","tag":"Rare visitor","e":4,"n":4,"p":"The MiG-17 made its first UK display at Blackpool in 2026."},{"t":"Spitfire, Hurricane and Dakota","z":"#F2B233","k":"air","tag":"Historic","e":3,"n":2,"p":"The Battle of Britain Memorial Flight was on the 2026 line-up."},{"t":"US warbirds","z":"#F2B233","k":"air","tag":"Historic","e":4,"n":3,"p":"A P-47 Thunderbolt and a P-51D Mustang were on the 2026 line-up."},{"t":"Aerosuperbatics Wingwalkers","z":"#1D63B7","k":"air","tag":"Wingwalkers","e":4,"n":2,"p":"Wingwalking on Boeing Stearmans, flown in 2026."},{"t":"Team Raven and aerobatics","z":"#1D63B7","k":"air","tag":"Aerobatic","e":3,"n":2,"p":"Formation and solo aerobatics, with Yaks, a Pitts, an XtremeAir and a Harvard in 2026."},{"t":"Red Devils","z":"#1D63B7","k":"air","tag":"Parachute team","e":3,"n":1,"p":"The Red Devils parachute display team was on the 2026 line-up."},{"t":"Air Show Village and the resort","z":"#32B4AF","k":"ground","tag":"On the ground","e":2,"n":1,"p":"Stalls, food and armed forces stands on the Tower Festival Headland, with the Tower, piers and beach around it."}];
     var FILTERS=[{id:"all",t:"Everything",c:"#13293C"},{id:"air",t:"In the air",c:"#D74949"},{id:"ground",t:"On the ground",c:"#32B4AF"},{id:"quiet",t:"Quieter ones",c:"#2BA84A"}];
 
-  var SCORE=[{"t":"Flying displays","sc":"#D74949","ic":"plane","r":4,"p":"A strong programme in front of the Tower, with rare visitors like the MiG-17. The Red Arrows are usually there but missed 2026.","tags":["Typhoon","Warbirds"]},{"t":"On the ground","sc":"#32B4AF","ic":"ground","r":3,"p":"No static aircraft, but the Air Show Village and the whole resort: the Tower, the piers and the beach.","tags":["Air Show Village","The resort"]},{"t":"Crowds","sc":"#C2255C","ic":"people","r":2,"p":"More than 350,000 expected over the 2026 weekend. The prom fills up early.","tags":["Very large","Arrive early"]},{"t":"Getting there","sc":"#2BA84A","ic":"car","r":4,"p":"Blackpool North is about a 15 minute walk. Driving means a town car park, the closed promenade and a split tram service.","tags":["Train","Road closures"]},{"t":"Food and facilities","sc":"#F2B233","ic":"food","r":4,"p":"Food, drink and toilets are never far away in a seaside resort. Alcohol is banned on the promenade, and I couldn't find refill points.","tags":["Picnics welcome","No alcohol on the prom"]},{"t":"Value for money","sc":"#00A6E2","ic":"ticket","r":5,"p":"Free, with no tickets and no gates. You only pay for parking if you drive.","tags":["Free entry","2027 dates to be confirmed"]}];
+  var SCORE=[{"t":"Flying displays","sc":"#D74949","ic":"plane","r":4,"p":"A strong programme in front of the Tower, with rare visitors like the MiG-17. The Red Arrows are usually there but missed 2026.","tags":["Typhoon","Warbirds"]},{"t":"On the ground","sc":"#32B4AF","ic":"ground","r":3,"p":"No static aircraft, but the Air Show Village and the whole resort: the Tower, the piers and the beach.","tags":["Air Show Village","The resort"]},{"t":"Crowds","sc":"#C2255C","ic":"people","r":2,"p":"More than 350,000 expected over the 2026 weekend. The prom fills up early.","tags":["Very large","Arrive early"]},{"t":"Getting there","sc":"#2BA84A","ic":"car","r":4,"p":"Blackpool North is about a 15 minute walk. The M55 brings drivers to the big town car parks. The promenade closes and the trams run in two sections.","tags":["Train","Road closures"]},{"t":"Food and facilities","sc":"#F2B233","ic":"food","r":4,"p":"Food, drink and toilets are never far away in a seaside resort. Alcohol is banned on the promenade, and I couldn't find refill points.","tags":["Picnics welcome","No alcohol on the prom"]},{"t":"Value for money","sc":"#00A6E2","ic":"ticket","r":5,"p":"Free, with no tickets and no gates. You only pay for parking if you drive.","tags":["Free entry","2027 dates to be confirmed"]}];
 
     var CMP_HEADS=["Blackpool","Southport","International Ayr Show","Eastbourne"];
   var CMP=[["Best for","A big free day out on the prom","A North West seaside weekend","A free Friday evening and Saturday by the sea","A free four day seaside show"],["Main flying","Typhoon, BBMF, US warbirds","Red Arrows, BBMF and the Typhoon","Red Arrows, Typhoon, Chinook and visitors","Warbirds, classic jets and display teams"],["Show days","Two days in August, dates to be confirmed","Two days, 2027 dates to be confirmed","Friday evening and Saturday","Four days, Thursday to Sunday"],["Entry","Free","£13 adult, under 16s free (2026)","Free","Free"],["Crowds","350,000+ over the weekend","Tens of thousands","About 260,000 (2025)","Hundreds of thousands"],["On the ground","Air Show Village and the resort","Military Village, stalls, rides","Festival Village and funfair","RAF Village, stalls, funfair"],["Best arrival","Train, or car before 11:00","Train","Train, or a booked car park","Train or bus"]];
@@ -15959,10 +15965,20 @@ body nav.tabbar .tb-arrow[hidden]{display:none}
   var host=list.parentNode; if(host.querySelector('.tb-arrow')) return;
   function mk(cls,lab,ch){var b=document.createElement('button');b.type='button';b.className='tb-arrow '+cls;b.setAttribute('aria-label',lab);b.innerHTML='<span aria-hidden="true">'+ch+'</span>';host.appendChild(b);return b;}
   var prev=mk('tb-prev','Earlier tabs','‹'), next=mk('tb-next','More tabs','›');
-  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;}
-  prev.addEventListener('click',function(){list.scrollBy({left:-list.clientWidth*0.7,behavior:'smooth'});});
-  next.addEventListener('click',function(){list.scrollBy({left:list.clientWidth*0.7,behavior:'smooth'});});
-  list.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  var mv=false,tm=0;
+  function tabs(){return [].slice.call(list.querySelectorAll('.tab'));}
+  function by(x){list.scrollBy({left:x,behavior:'smooth'});}
+  function edges(){var b=list.getBoundingClientRect();return {l:b.left+(prev.hidden?-9:34),r:b.right-(next.hidden?-9:34),b:b};}
+  /* a label the arrow would cover is hidden once the bar stops moving, and one whole label always stays in view */
+  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;
+    list.toggleAttribute('data-l',!prev.hidden);list.toggleAttribute('data-r',!next.hidden);
+    var e=edges(),all=tabs(),shown=0,near=null;if(e.b.width<100)return;
+    all.forEach(function(t){var r=t.getBoundingClientRect(),cut=!mv&&r.width<e.r-e.l&&(r.left<e.l||r.right>e.r);t.toggleAttribute('data-cut',cut);
+      if(!cut)shown++;var d=r.left-e.b.left-46;if(near===null||Math.abs(d)<Math.abs(near))near=d;});
+    if(!shown&&Math.abs(near)>2)by(near);}
+  prev.addEventListener('click',function(){var e=edges(),c=tabs().filter(function(t){return t.getBoundingClientRect().left<e.l;}).pop();if(c)by(c.getBoundingClientRect().right-e.b.right+46);});
+  next.addEventListener('click',function(){var e=edges(),c=tabs().filter(function(t){return t.getBoundingClientRect().right>e.r;})[0];if(c)by(c.getBoundingClientRect().left-e.b.left-46);});
+  list.addEventListener('scroll',function(){mv=true;upd();clearTimeout(tm);tm=setTimeout(function(){mv=false;upd();},160);},{passive:true});window.addEventListener('resize',upd);
   new MutationObserver(function(){var on=list.querySelector('.tab.on');if(on){var l=on.offsetLeft,r=l+on.offsetWidth;if(l<list.scrollLeft+40||r>list.scrollLeft+list.clientWidth-40)list.scrollTo({left:l-60,behavior:'smooth'});}}).observe(list,{subtree:true,attributes:true,attributeFilter:['class']});
   upd();setInterval(upd,500);
 })();})();
@@ -16631,10 +16647,20 @@ body nav.tabbar .tb-arrow[hidden]{display:none}
   var host=list.parentNode; if(host.querySelector('.tb-arrow')) return;
   function mk(cls,lab,ch){var b=document.createElement('button');b.type='button';b.className='tb-arrow '+cls;b.setAttribute('aria-label',lab);b.innerHTML='<span aria-hidden="true">'+ch+'</span>';host.appendChild(b);return b;}
   var prev=mk('tb-prev','Earlier tabs','‹'), next=mk('tb-next','More tabs','›');
-  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;}
-  prev.addEventListener('click',function(){list.scrollBy({left:-list.clientWidth*0.7,behavior:'smooth'});});
-  next.addEventListener('click',function(){list.scrollBy({left:list.clientWidth*0.7,behavior:'smooth'});});
-  list.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  var mv=false,tm=0;
+  function tabs(){return [].slice.call(list.querySelectorAll('.tab'));}
+  function by(x){list.scrollBy({left:x,behavior:'smooth'});}
+  function edges(){var b=list.getBoundingClientRect();return {l:b.left+(prev.hidden?-9:34),r:b.right-(next.hidden?-9:34),b:b};}
+  /* a label the arrow would cover is hidden once the bar stops moving, and one whole label always stays in view */
+  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;
+    list.toggleAttribute('data-l',!prev.hidden);list.toggleAttribute('data-r',!next.hidden);
+    var e=edges(),all=tabs(),shown=0,near=null;if(e.b.width<100)return;
+    all.forEach(function(t){var r=t.getBoundingClientRect(),cut=!mv&&r.width<e.r-e.l&&(r.left<e.l||r.right>e.r);t.toggleAttribute('data-cut',cut);
+      if(!cut)shown++;var d=r.left-e.b.left-46;if(near===null||Math.abs(d)<Math.abs(near))near=d;});
+    if(!shown&&Math.abs(near)>2)by(near);}
+  prev.addEventListener('click',function(){var e=edges(),c=tabs().filter(function(t){return t.getBoundingClientRect().left<e.l;}).pop();if(c)by(c.getBoundingClientRect().right-e.b.right+46);});
+  next.addEventListener('click',function(){var e=edges(),c=tabs().filter(function(t){return t.getBoundingClientRect().right>e.r;})[0];if(c)by(c.getBoundingClientRect().left-e.b.left-46);});
+  list.addEventListener('scroll',function(){mv=true;upd();clearTimeout(tm);tm=setTimeout(function(){mv=false;upd();},160);},{passive:true});window.addEventListener('resize',upd);
   new MutationObserver(function(){var on=list.querySelector('.tab.on');if(on){var l=on.offsetLeft,r=l+on.offsetWidth;if(l<list.scrollLeft+40||r>list.scrollLeft+list.clientWidth-40)list.scrollTo({left:l-60,behavior:'smooth'});}}).observe(list,{subtree:true,attributes:true,attributeFilter:['class']});
   upd();setInterval(upd,500);
 })();})();

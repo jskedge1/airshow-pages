@@ -1190,3 +1190,22 @@ html.nz body main:not(#nz0):not(#nz1) #travel .xd-kp-h > span + span{display:non
 /* The food panel has two boxes here, not four, so the photo keeps the panel's height. */
 html.nz body main:not(#nz0):not(#nz1):not(#nz2):not(#nz3) #facilities .food .food-main{min-height:420px!important}
 @media (max-width:900px){html.nz body main:not(#nz0):not(#nz1):not(#nz2):not(#nz3) #facilities .food .food-main{min-height:0!important}}
+
+/* Caption under the My view photo: white and plain, so it reads on the purple box (12 Dec 2026). */
+html.nz body main:not(#nz0):not(#nz1) #overview .ov-intro figure.pic figcaption{font:500 16px/1.45 var(--nz-f)!important;color:#fff!important;padding:12px 0 0!important}
+
+/* The three boxes over the header photo: a solid enough navy and lighter, larger words, so they read over any photo (12 Dec 2026). */
+html.nz .nz-feat3 .h1x-card:not(:hover){background:rgba(19,41,60,.84)!important}
+html.nz .nz-feat3 .h1x-card b{font:600 16.5px/1.45 var(--nz-f)!important;color:#fff!important}
+html.nz .nz-feat3 .h1x-card > span:not(.h1x-ic){font:400 16px/1.5 var(--nz-f)!important;color:#E3EBF0!important}
+
+/* Section bar: a label the round arrow would cover is hidden until it is scrolled into view (12 Dec 2026). */
+nav.tabbar .tablist .tab{transition:opacity .2s ease!important}
+nav.tabbar .tablist .tab[data-cut]:not(:focus-visible){opacity:0!important;pointer-events:none!important}
+/* phones: the next label fades out before the arrow instead, so it is clear there is more */
+@media (max-width:760px){
+  nav.tabbar .tablist .tab[data-cut]:not(:focus-visible){opacity:1!important;pointer-events:auto!important}
+  nav.tabbar .tablist[data-r]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 78px),transparent calc(100% - 42px));mask-image:linear-gradient(90deg,#000 calc(100% - 78px),transparent calc(100% - 42px))}
+  nav.tabbar .tablist[data-l]{-webkit-mask-image:linear-gradient(90deg,transparent 38px,#000 46px);mask-image:linear-gradient(90deg,transparent 38px,#000 46px)}
+  nav.tabbar .tablist[data-l][data-r]{-webkit-mask-image:linear-gradient(90deg,transparent 38px,#000 46px,#000 calc(100% - 78px),transparent calc(100% - 42px));mask-image:linear-gradient(90deg,transparent 38px,#000 46px,#000 calc(100% - 78px),transparent calc(100% - 42px))}
+}

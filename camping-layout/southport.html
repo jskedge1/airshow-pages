@@ -438,6 +438,12 @@ h3{font-weight:700;font-size:24px;line-height:1.05}
 .areas h4{font-family:"Barlow",sans-serif;font-size:12px;letter-spacing:0;text-transform:none;color:var(--teal);margin:10px 0 4px}
 .areas div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:rgba(255,255,255,.06);padding:9px 14px;font-family:"Barlow",sans-serif;font-weight:600;font-size:14px;color:#D8E3EC}
 .areas div b{font-family:"Barlow",sans-serif;font-size:18px;color:#fff}
+/* Petrol stations and services open in Google Maps: the whole row is the link (Jack, 12 Dec 2026) */
+.areas div.has-map{position:relative;cursor:pointer}
+.areas div.has-map a{flex:0 0 100%;color:inherit;font-weight:700;font-size:16px;line-height:22px;text-decoration:underline;text-underline-offset:3px}
+.areas div.has-map a::after{content:"";position:absolute;inset:0}
+.areas div.has-map a:focus-visible{outline:0}
+.areas div.has-map:focus-within{outline:3px solid #32B4AF;outline-offset:2px}
 .d-warn{margin-top:var(--gap);background:rgba(223,51,54,.16);border-left:5px solid var(--red);padding:12px 16px;font-size:15px;line-height:23px;color:#fff}
 @media(max-width:1100px){.opt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.opt-grid{grid-template-columns:1fr}}
@@ -5119,6 +5125,32 @@ body:not(.nzx):not(nzx) footer.small-print{display:none!important}
    "Key places" on its own, as on the Duxford page Jack signed off (22 Nov 2026). */
 body:not(.nzx):not(nzx) main:not(#nz0):not(#nz1) #travel .xd-kp-h > span + span{display:none!important}
 
+/* Caption under the My view photo: white and plain, so it reads on the purple box (12 Dec 2026). */
+body:not(.nzx):not(nzx) main:not(#nz0):not(#nz1) #overview .ov-intro figure.pic figcaption{font:500 16px/1.45 var(--nz-f)!important;color:#fff!important;padding:12px 0 0!important}
+
+/* Intro photo: the whole Dakota, nose to tail, with the days box underneath (12 Dec 2026). */
+.nz-about .nz-abph{padding:0}
+.nz-about .nz-abph img{aspect-ratio:16/9}
+.nz-about .nz-abph .nz-stat{position:static;width:auto;display:flex;align-items:center;gap:18px;text-align:left;padding:18px 24px}
+.nz-about .nz-abph .nz-stat b{font-size:64px}
+.nz-about .nz-abph .nz-stat span{margin-top:0}
+.nz-about .nz-abph:hover .nz-stat{transform:none;box-shadow:none}
+
+/* The three boxes over the header photo: a solid enough navy and lighter, larger words, so they read over any photo (12 Dec 2026). */
+html.nz .nz-feat3 .h1x-card:not(:hover){background:rgba(19,41,60,.84)!important}
+html.nz .nz-feat3 .h1x-card b{font:600 16.5px/1.45 var(--nz-f)!important;color:#fff!important}
+html.nz .nz-feat3 .h1x-card > span:not(.h1x-ic){font:400 16px/1.5 var(--nz-f)!important;color:#E3EBF0!important}
+
+/* Section bar: a label the round arrow would cover is hidden until it is scrolled into view (12 Dec 2026). */
+nav.tabbar .tablist .tab{transition:opacity .2s ease!important}
+nav.tabbar .tablist .tab[data-cut]:not(:focus-visible){opacity:0!important;pointer-events:none!important}
+/* phones: the next label fades out before the arrow instead, so it is clear there is more */
+@media (max-width:760px){
+  nav.tabbar .tablist .tab[data-cut]:not(:focus-visible){opacity:1!important;pointer-events:auto!important}
+  nav.tabbar .tablist[data-r]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 78px),transparent calc(100% - 42px));mask-image:linear-gradient(90deg,#000 calc(100% - 78px),transparent calc(100% - 42px))}
+  nav.tabbar .tablist[data-l]{-webkit-mask-image:linear-gradient(90deg,transparent 38px,#000 46px);mask-image:linear-gradient(90deg,transparent 38px,#000 46px)}
+  nav.tabbar .tablist[data-l][data-r]{-webkit-mask-image:linear-gradient(90deg,transparent 38px,#000 46px,#000 calc(100% - 78px),transparent calc(100% - 42px));mask-image:linear-gradient(90deg,transparent 38px,#000 46px,#000 calc(100% - 78px),transparent calc(100% - 42px))}
+}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10661,7 +10693,7 @@ window.UKAG_TT={data:DATA,render:render};
         social:[
           {k:"web",name:"Official air show page",handle:"visitsouthport.com/airshow",url:"https://www.visitsouthport.com/airshow"},
           {k:"news",name:"Sefton Council news",handle:"The organisers’ press releases",url:"https://www.sefton.gov.uk/mysefton-news/latest-news/"},
-          {k:"web",name:"Merseyrail event page",handle:"Show weekend fares and travel",url:"https://www.merseyrail.org/destination-merseyside/events/southport-air-show/"}
+          {k:"web",name:"Merseyrail",handle:"Train times and journey planner",url:"https://www.merseyrail.org/journey-planning/plan-your-journey/"}
         ],
         /* cat: show | lineup | visit */
         items:[
@@ -10773,7 +10805,7 @@ window.UKAG_TT={data:DATA,render:render};
     <div class="gt-hero reveal">
       <div>
         <h2><small>Southport Air Show</small>Parking &amp; arrival guide</h2>
-        <p class="lead">Southport is one of the easiest seaside shows to reach by train. Merseyrail runs every 15 minutes from Liverpool (Sunday times will be confirmed closer to the show), Northern runs from Manchester and Wigan, and the station is about ten minutes’ walk from the seafront. Marine Drive closes to through traffic on show days, so I would advise leaving the car at home if you can. This has made my own days at seaside shows much easier.</p>
+        <p class="lead">Southport is an easy show to reach by car or train. The A565 runs in from Liverpool and Preston, the A570 comes in from the M58, and the official car parks are about five minutes’ walk from the show. Merseyrail runs every 15 minutes from Liverpool (Sunday times will be confirmed closer to the show), Northern runs from Manchester and Wigan, and the station is about ten minutes’ walk from the seafront. Marine Drive closes to through traffic on show days, so if you’re driving I would advise arriving around 09:00 and following the event signs to the car parks.</p>
         <div class="btns">
           <button class="btn" data-topic="rail">Arriving by train</button>
           <button class="btn" data-topic="car">Driving and parking</button>
@@ -10919,7 +10951,7 @@ window.UKAG_TT={data:DATA,render:render};
   <section class="explore" id="explore" aria-label="Arrival map and information">
     <div class="wrap">
       <div class="explore-head reveal">
-        <h2>Choose a topic</h2>
+        <h2>How to get to Southport Air Show</h2>
         <p>Pick a train, bus, road or parking option and I’ll show you the planning information and where it is on Google Maps.</p>
       </div>
       <div class="explore-grid">
@@ -11792,7 +11824,7 @@ window.UKAG_TT={data:DATA,render:render};
       <li><a href="https://www.visitsouthport.com/airshow" target="_blank" rel="noopener">Southport Air Show official page ↗</a></li>
       <li><a href="https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/southport/Accessibility_Guide_Southport_Airshow_2026_73c84977-35ed-4873-a48b-4f07d826cb53.pdf" target="_blank" rel="noopener">2026 accessibility guide ↗</a></li>
       <li><a href="https://www.visitsouthport.com/visitor-information/getting-to-southport/" target="_blank" rel="noopener">Getting to Southport ↗</a></li>
-      <li><a href="https://www.merseyrail.org/destination-merseyside/events/southport-air-show/" target="_blank" rel="noopener">Merseyrail ↗</a></li>
+      <li><a href="https://www.merseyrail.org/journey-planning/plan-your-journey/" target="_blank" rel="noopener">Merseyrail ↗</a></li>
       <li><a href="https://www.northernrailway.co.uk" target="_blank" rel="noopener">Northern trains ↗</a></li>
       <li><a href="https://www.arrivabus.co.uk" target="_blank" rel="noopener">Arriva buses ↗</a></li>
       <li><a href="https://www.stagecoachbus.com" target="_blank" rel="noopener">Stagecoach buses ↗</a></li>
@@ -12011,7 +12043,7 @@ window.UKAG_TT={data:DATA,render:render};
   };
   window.RICON=RICON;
   /* getting there & parking */
-  var OFFICIAL={show:['Southport Air Show','https://www.visitsouthport.com/airshow'],merseyrail:['Merseyrail','https://www.merseyrail.org/destination-merseyside/events/southport-air-show/'],northern:['Northern','https://www.northernrailway.co.uk'],arriva:['Arriva','https://www.arrivabus.co.uk'],stage:['Stagecoach','https://www.stagecoachbus.com'],buses:['Lancashire bus timetables','https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/'],getting:['Getting to Southport','https://www.visitsouthport.com/visitor-information/getting-to-southport/'],access:['Accessibility guide','https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/southport/Accessibility_Guide_Southport_Airshow_2026_73c84977-35ed-4873-a48b-4f07d826cb53.pdf'],fuel:['Fuel Finder','https://www.fuel-finder.uk']};
+  var OFFICIAL={show:['Southport Air Show','https://www.visitsouthport.com/airshow'],merseyrail:['Merseyrail','https://www.merseyrail.org/journey-planning/plan-your-journey/'],northern:['Northern','https://www.northernrailway.co.uk'],arriva:['Arriva','https://www.arrivabus.co.uk'],stage:['Stagecoach','https://www.stagecoachbus.com'],buses:['Lancashire bus timetables','https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/'],getting:['Getting to Southport','https://www.visitsouthport.com/visitor-information/getting-to-southport/'],access:['Accessibility guide','https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/southport/Accessibility_Guide_Southport_Airshow_2026_73c84977-35ed-4873-a48b-4f07d826cb53.pdf'],fuel:['Fuel Finder','https://www.fuel-finder.uk']};
   var JX_P={
     train:'<rect x="5" y="3" width="14" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 10h14M8 20l2-4M16 20l-2-4" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/>',
     bus:'<rect x="4" y="3" width="16" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 11h16M7 17v3M17 17v3" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/>',
@@ -12107,7 +12139,7 @@ window.UKAG_TT={data:DATA,render:render};
       arrive:'I would check when the car parks open, and try to arrive about an hour before the gates, around 09:00. Dune Radio ran live air show travel updates in 2026, which I find handy.',
       walk:'I would expect slow traffic leaving after the flying, as everyone heads for the A565, A570 and A59 at once. A meal in town first lets the worst of it clear.',
       meta:[['Car parks','£10 per car (2026)'],['Open','09:00'],['Sat nav','PR8 1RY']],off:OFFICIAL.show,
-      opt:['Driving','The official car parks are five minutes from the show, but I would expect long queues.']},
+      opt:['Driving','Good roads from every direction, and the official car parks are five minutes from the show. I would arrive around 09:00 to beat the queues.']},
     {id:'closures',name:'Road closures',sub:'Marine Drive and the Esplanade',title:'Road closures',
       text:'In 2025 Marine Drive closed between the Pleasureland roundabout and the Marine Way bridge roundabout from the Wednesday to the Monday, and was closed to through traffic from 07:00 to 19:00 on show days. I haven’t checked the 2026 and 2027 orders, so please treat this as a guide.',
       place:'Marine Drive, Southport',
@@ -12119,7 +12151,7 @@ window.UKAG_TT={data:DATA,render:render};
       text:'I would suggest filling up on your way in rather than on the way home, when the queues out of town are long. The M58 has no services, so I would plan your stop before you leave the M6.',
       place:'Charnock Richard services, M6',
       areasTitle:'Motorway services on the way',
-      areas:[['Charnock Richard','M6 between junctions 27 and 28, the closest services for Southport'],['On the M58 and A570','No motorway services, so fill up before you leave the M6 or in Ormskirk']],
+      areas:[['Charnock Richard','M6 between junctions 27 and 28, the closest services for Southport','Charnock Richard Services M6'],['On the M58 and A570','No motorway services, so fill up before you leave the M6 or in Ormskirk'],['Petrol stations in Southport','See the forecourts near the show on Google Maps','petrol stations in Southport']],
       arrive:'You can use Fuel Finder to compare prices at the forecourts in and around Southport before you set off.',
       walk:'I find the supermarket forecourts on the edge of town the easiest to reach if you are leaving towards the A570 or A565.',
       meta:[['Nearest services','Charnock Richard, M6']],off:OFFICIAL.fuel},
@@ -12154,7 +12186,7 @@ window.UKAG_TT={data:DATA,render:render};
       +((window.UKAG_BR&&window.UKAG_BR.render)?window.UKAG_BR.render('southport',t.id):'')
       +(t.id==='rail'?'<div class="tr-box"><h4>Train route map</h4><p>Pick your station, see every train with live times, the platforms, any changes and the line it takes to Southport, on both show days. These times are from the winter timetable, and the summer one will be different, so please check before you travel.</p><a class="tr-btn" href="https://www.ukairshowguide.co.uk/train-to-southport" target="_top"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="4" y="2" width="12" height="12" rx="2.5" fill="#fff"/><rect x="5.6" y="3.6" width="8.8" height="4.4" fill="#13293C"/><rect x="5.4" y="10" width="9.2" height="2.2" fill="#32B4AF"/><path d="M7 15l-2 3M13 15l2 3" stroke="#fff" stroke-width="1.6"/></svg></span><span class="tr-txt">Train route details<small>Merseyrail and Northern trains</small></span><i aria-hidden="true">→</i></a></div>':'')
       +(t.route?jxSteps(t.route):'')
-      +(t.areas?'<div class="areas"><h4>'+esc(t.areasTitle||'Bus routes into Southport')+'</h4>'+t.areas.map(function(a){return '<div><span>'+esc(a[0])+'</span><b>'+esc(a[1])+'</b></div>';}).join('')+'</div>':'')
+      +(t.areas?'<div class="areas"><h4>'+esc(t.areasTitle||'Bus routes into Southport')+'</h4>'+t.areas.map(function(a){return '<div'+(a[2]?' class="has-map"':'')+'><span>'+esc(a[0])+'</span><b>'+esc(a[1])+'</b>'+(a[2]?'<a target="_blank" rel="noopener" aria-label="Open '+esc(a[0])+' in Google Maps" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a[2])+'">Open in Google Maps ↗</a>':'')+'</div>';}).join('')+'</div>':'')
       +(t.warn?'<p class="d-warn">'+esc(t.warn)+'</p>':'')
       +((window.UKAG_TT&&window.UKAG_TT.render)?window.UKAG_TT.render('southport',t.id):'')
       +'<div class="cols"><div><h4>Arriving &amp; planning</h4><p>'+esc(t.arrive)+'</p></div><div><h4>Walking &amp; leaving</h4><p>'+esc(t.walk)+'</p></div></div>'
@@ -12177,7 +12209,7 @@ window.UKAG_TT={data:DATA,render:render};
   pl.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){setTopic(b.dataset.id,true);}); });
   var groupOf={}, gname='';
   topics.forEach(function(t){ if(t.g) gname=t.g; else groupOf[t.id]=gname; });
-  var OPT_BADGE={'rail':['Easiest way in',''],'rail-manc':['Direct from Manchester','teal'],'bus-liverpool':['Frequent buses','teal'],'bus-preston':['From the north','teal'],'car':['Arrive early','warn'],'access':['Step free viewing','teal'],'taxi':['Book ahead','warn']};
+  var OPT_BADGE={'rail':['Easiest way in',''],'rail-manc':['Direct from Manchester','teal'],'bus-liverpool':['Frequent buses','teal'],'bus-preston':['From the north','teal'],'car':['Park close by','teal'],'access':['Step free viewing','teal'],'taxi':['Book ahead','warn']};
   var optItems=items.filter(function(t){return t.opt;}), ost={f:'all',sort:'rec'};
   var og=document.getElementById('optGrid')||(function(){var w=document.createElement('div'),d=document.createElement('div');w.hidden=true;w.appendChild(d);document.body.appendChild(w);return d;})(); /* Ways to arrive section removed from the page (2 Nov 2026) */
   og.className='cards r2 reveal';
@@ -14664,7 +14696,7 @@ window.LU_EXTRA = [
     hold.appendChild(grid);
     explore.appendChild(hold);
 
-    var headHTML = '<div class="xd-head"><h2>' + esc(h2 ? h2.textContent : 'Choose a topic') + '</h2><p>' + esc(intro ? intro.textContent : '') + '</p></div>';
+    var headHTML = '<div class="xd-head"><h2>' + esc(h2 ? h2.textContent : 'How to get to Southport Air Show') + '</h2><p>' + esc(intro ? intro.textContent : '') + '</p></div>';
     var noteText = note ? note.textContent.trim() : '';
     var pickers = [];
     function current() { return all.filter(function (it) { return it.btn.getAttribute('aria-pressed') === 'true'; })[0] || all[0]; }
@@ -16187,7 +16219,7 @@ body.part .fold-body,body.part .fold-in{transition:none}
   var SEE=[{"t":"Red Arrows","z":"#D74949","k":"air","tag":"Display team","e":5,"n":3,"p":"The Red Arrows flew both days in 2026, billed as their only public display in the North West that year."},{"t":"Eurofighter Typhoon","z":"#D74949","k":"air","tag":"Fast jet","e":5,"n":5,"p":"The RAF Typhoon closed the show on the Sunday in 2026. <b>Very loud along the seafront.</b>"},{"t":"Spitfire and Hurricane","z":"#F2B233","k":"air","tag":"Historic","e":3,"n":2,"p":"The Battle of Britain Memorial Flight was on the 2026 line-up."},{"t":"Mustang and A-26 Invader","z":"#F2B233","k":"air","tag":"Historic","e":4,"n":3,"p":"Warbirds on the 2026 line-up, alongside a Dakota and a Strikemaster."},{"t":"RAF Tutor","z":"#1D63B7","k":"air","tag":"RAF","e":2,"n":1,"p":"The RAF's training aircraft display was on the 2026 line-up."},{"t":"Wingwalkers and aerobatics","z":"#1D63B7","k":"air","tag":"Aerobatic","e":4,"n":2,"p":"Civilian acts in 2026 included a Stearman, a Pitts and an aerobatic formation."},{"t":"Helicopter pyrotechnics","z":"#2BA84A","k":"air","tag":"Helicopter","e":4,"n":2,"p":"A helicopter pyrotechnic display and a Gazelle were on the 2026 line-up."},{"t":"Military Village","z":"#32B4AF","k":"ground","tag":"On the ground","e":3,"n":1,"p":"In 2026 it had a replica Chinook, the RAF Typhoon Display Team stand, military vehicles and flight simulators nearby."},{"t":"Rides, beach and the town","z":"#32B4AF","k":"ground","tag":"On the ground","e":2,"n":1,"p":"Bumper cars, bungee trampolines and the beach, with Lord Street and Ocean Plaza behind the show."}];
     var FILTERS=[{id:"all",t:"Everything",c:"#13293C"},{id:"air",t:"In the air",c:"#D74949"},{id:"ground",t:"On the ground",c:"#32B4AF"},{id:"quiet",t:"Quieter ones",c:"#2BA84A"}];
 
-  var SCORE=[{"t":"Flying displays","sc":"#D74949","ic":"plane","r":4,"p":"A strong RAF line-up with the Red Arrows, the BBMF and the Typhoon, plus a full line-up of civilian acts. Aircraft fly further out than at an airfield.","tags":["Red Arrows","Typhoon"]},{"t":"On the ground","sc":"#32B4AF","ic":"ground","r":3,"p":"No real static aircraft, only replicas, but the Military Village, rides and stalls, with the town behind you.","tags":["Military Village","Seaside"]},{"t":"Crowds","sc":"#C2255C","ic":"people","r":2,"p":"Tens of thousands on the seafront, and in 2027 it joins the national Armed Forces Day, so I would expect it to be very busy.","tags":["Armed Forces Day","Very busy"]},{"t":"Getting there","sc":"#2BA84A","ic":"car","r":4,"p":"The station is about ten minutes from the seafront, with frequent Merseyrail trains. Driving means road closures along Marine Drive.","tags":["Train","Road closures"]},{"t":"Food and facilities","sc":"#F2B233","ic":"food","r":3,"p":"Food traders on Marine Drive and the whole town behind you, picnics welcome, but no refill points listed and no Changing Places toilet on site.","tags":["Picnics welcome","Bring water"]},{"t":"Value for money","sc":"#00A6E2","ic":"ticket","r":5,"p":"Free entry has been reported for 2027, though it wasn't confirmed when I last checked. In 2026 it was £13 for an adult with under 16s free.","tags":["Under 16s free","Free entry reported"]}];
+  var SCORE=[{"t":"Flying displays","sc":"#D74949","ic":"plane","r":4,"p":"A strong RAF line-up with the Red Arrows, the BBMF and the Typhoon, plus a full line-up of civilian acts. Aircraft fly further out than at an airfield.","tags":["Red Arrows","Typhoon"]},{"t":"On the ground","sc":"#32B4AF","ic":"ground","r":3,"p":"No real static aircraft, only replicas, but the Military Village, rides and stalls, with the town behind you.","tags":["Military Village","Seaside"]},{"t":"Crowds","sc":"#C2255C","ic":"people","r":2,"p":"Tens of thousands on the seafront, and in 2027 it joins the national Armed Forces Day, so I would expect it to be very busy.","tags":["Armed Forces Day","Very busy"]},{"t":"Getting there","sc":"#2BA84A","ic":"car","r":4,"p":"The station is about ten minutes from the seafront, with frequent Merseyrail trains. The official car parks are about five minutes away, with Marine Drive closed to through traffic.","tags":["Train","Road closures"]},{"t":"Food and facilities","sc":"#F2B233","ic":"food","r":3,"p":"Food traders on Marine Drive and the whole town behind you, picnics welcome, but no refill points listed and no Changing Places toilet on site.","tags":["Picnics welcome","Bring water"]},{"t":"Value for money","sc":"#00A6E2","ic":"ticket","r":5,"p":"Free entry has been reported for 2027, though it wasn't confirmed when I last checked. In 2026 it was £13 for an adult with under 16s free.","tags":["Under 16s free","Free entry reported"]}];
 
     var CMP_HEADS=["Southport","Eastbourne","Clacton","RAF Cosford"];
   var CMP=[["Best for","A North West seaside weekend","A free four day seaside show","A free weekday seaside show","Modern RAF jets on one busy day"],["Main flying","Red Arrows, BBMF and the Typhoon","Warbirds, classic jets and display teams","Red Arrows, BBMF and warbirds","RAF fast jets, Red Arrows, helicopters"],["Show days","Sat 26 June 2027, with Armed Forces Day","Four days, Thursday to Sunday","Two weekdays, Thursday and Friday","One day, Sunday"],["Entry","Free entry reported for 2027, £13 adult in 2026","Free","Free","£50 adult, under 16s free (2027)"],["On the ground","Military Village, stalls, rides","RAF Village, stalls, funfair","Airshow Village, stalls, RAF careers","Static park, RAF Museum next door"],["By train","Southport, about 10 min walk","Eastbourne, 10 to 15 min walk","Clacton-on-Sea, about 15 min walk","Cosford, under 300 m"]];
@@ -17315,10 +17347,20 @@ t.parentNode.insertBefore(h,t);})();})();
   var host=list.parentNode; if(host.querySelector('.tb-arrow')) return;
   function mk(cls,lab,ch){var b=document.createElement('button');b.type='button';b.className='tb-arrow '+cls;b.setAttribute('aria-label',lab);b.innerHTML='<span aria-hidden="true">'+ch+'</span>';host.appendChild(b);return b;}
   var prev=mk('tb-prev','Earlier tabs','‹'), next=mk('tb-next','More tabs','›');
-  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;}
-  prev.addEventListener('click',function(){list.scrollBy({left:-list.clientWidth*0.7,behavior:'smooth'});});
-  next.addEventListener('click',function(){list.scrollBy({left:list.clientWidth*0.7,behavior:'smooth'});});
-  list.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  var mv=false,tm=0;
+  function tabs(){return [].slice.call(list.querySelectorAll('.tab'));}
+  function by(x){list.scrollBy({left:x,behavior:'smooth'});}
+  function edges(){var b=list.getBoundingClientRect();return {l:b.left+(prev.hidden?-9:34),r:b.right-(next.hidden?-9:34),b:b};}
+  /* a label the arrow would cover is hidden once the bar stops moving, and one whole label always stays in view */
+  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;
+    list.toggleAttribute('data-l',!prev.hidden);list.toggleAttribute('data-r',!next.hidden);
+    var e=edges(),all=tabs(),shown=0,near=null;if(e.b.width<100)return;
+    all.forEach(function(t){var r=t.getBoundingClientRect(),cut=!mv&&r.width<e.r-e.l&&(r.left<e.l||r.right>e.r);t.toggleAttribute('data-cut',cut);
+      if(!cut)shown++;var d=r.left-e.b.left-46;if(near===null||Math.abs(d)<Math.abs(near))near=d;});
+    if(!shown&&Math.abs(near)>2)by(near);}
+  prev.addEventListener('click',function(){var e=edges(),c=tabs().filter(function(t){return t.getBoundingClientRect().left<e.l;}).pop();if(c)by(c.getBoundingClientRect().right-e.b.right+46);});
+  next.addEventListener('click',function(){var e=edges(),c=tabs().filter(function(t){return t.getBoundingClientRect().right>e.r;})[0];if(c)by(c.getBoundingClientRect().left-e.b.left-46);});
+  list.addEventListener('scroll',function(){mv=true;upd();clearTimeout(tm);tm=setTimeout(function(){mv=false;upd();},160);},{passive:true});window.addEventListener('resize',upd);
   new MutationObserver(function(){var on=list.querySelector('.tab.on');if(on){var l=on.offsetLeft,r=l+on.offsetWidth;if(l<list.scrollLeft+40||r>list.scrollLeft+list.clientWidth-40)list.scrollTo({left:l-60,behavior:'smooth'});}}).observe(list,{subtree:true,attributes:true,attributeFilter:['class']});
   upd();setInterval(upd,500);
 })();})();
@@ -17719,10 +17761,20 @@ if(!p||!s){if(++n<80)setTimeout(w,150);return;} if(!p.textContent.trim())p.textC
   var host=list.parentNode; if(host.querySelector('.tb-arrow')) return;
   function mk(cls,lab,ch){var b=document.createElement('button');b.type='button';b.className='tb-arrow '+cls;b.setAttribute('aria-label',lab);b.innerHTML='<span aria-hidden="true">'+ch+'</span>';host.appendChild(b);return b;}
   var prev=mk('tb-prev','Earlier tabs','‹'), next=mk('tb-next','More tabs','›');
-  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;}
-  prev.addEventListener('click',function(){list.scrollBy({left:-list.clientWidth*0.7,behavior:'smooth'});});
-  next.addEventListener('click',function(){list.scrollBy({left:list.clientWidth*0.7,behavior:'smooth'});});
-  list.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  var mv=false,tm=0;
+  function tabs(){return [].slice.call(list.querySelectorAll('.tab'));}
+  function by(x){list.scrollBy({left:x,behavior:'smooth'});}
+  function edges(){var b=list.getBoundingClientRect();return {l:b.left+(prev.hidden?-9:34),r:b.right-(next.hidden?-9:34),b:b};}
+  /* a label the arrow would cover is hidden once the bar stops moving, and one whole label always stays in view */
+  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;
+    list.toggleAttribute('data-l',!prev.hidden);list.toggleAttribute('data-r',!next.hidden);
+    var e=edges(),all=tabs(),shown=0,near=null;if(e.b.width<100)return;
+    all.forEach(function(t){var r=t.getBoundingClientRect(),cut=!mv&&r.width<e.r-e.l&&(r.left<e.l||r.right>e.r);t.toggleAttribute('data-cut',cut);
+      if(!cut)shown++;var d=r.left-e.b.left-46;if(near===null||Math.abs(d)<Math.abs(near))near=d;});
+    if(!shown&&Math.abs(near)>2)by(near);}
+  prev.addEventListener('click',function(){var e=edges(),c=tabs().filter(function(t){return t.getBoundingClientRect().left<e.l;}).pop();if(c)by(c.getBoundingClientRect().right-e.b.right+46);});
+  next.addEventListener('click',function(){var e=edges(),c=tabs().filter(function(t){return t.getBoundingClientRect().right>e.r;})[0];if(c)by(c.getBoundingClientRect().left-e.b.left-46);});
+  list.addEventListener('scroll',function(){mv=true;upd();clearTimeout(tm);tm=setTimeout(function(){mv=false;upd();},160);},{passive:true});window.addEventListener('resize',upd);
   new MutationObserver(function(){var on=list.querySelector('.tab.on');if(on){var l=on.offsetLeft,r=l+on.offsetWidth;if(l<list.scrollLeft+40||r>list.scrollLeft+list.clientWidth-40)list.scrollTo({left:l-60,behavior:'smooth'});}}).observe(list,{subtree:true,attributes:true,attributeFilter:['class']});
   upd();setInterval(upd,500);
 })();})();

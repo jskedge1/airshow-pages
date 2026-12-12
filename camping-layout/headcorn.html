@@ -427,6 +427,12 @@ h3{font-weight:700;font-size:24px;line-height:1.05}
 .areas h4{font-family:"Barlow",sans-serif;font-size:12px;letter-spacing:0;text-transform:none;color:var(--teal);margin:10px 0 4px}
 .areas div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:rgba(255,255,255,.06);padding:9px 14px;font-family:"Barlow",sans-serif;font-weight:600;font-size:14px;color:#D8E3EC}
 .areas div b{font-family:"Barlow",sans-serif;font-size:18px;color:#fff}
+/* Petrol stations and services open in Google Maps: the whole row is the link (Jack, 12 Dec 2026) */
+.areas div.has-map{position:relative;cursor:pointer}
+.areas div.has-map a{flex:0 0 100%;color:inherit;font-weight:700;font-size:16px;line-height:22px;text-decoration:underline;text-underline-offset:3px}
+.areas div.has-map a::after{content:"";position:absolute;inset:0}
+.areas div.has-map a:focus-visible{outline:0}
+.areas div.has-map:focus-within{outline:3px solid #32B4AF;outline-offset:2px}
 .d-warn{margin-top:var(--gap);background:rgba(223,51,54,.16);border-left:5px solid var(--red);padding:12px 16px;font-size:15px;line-height:23px;color:#fff}
 @media(max-width:1100px){.opt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.opt-grid{grid-template-columns:1fr}}
@@ -5169,6 +5175,24 @@ body:not(.nzx):not(nzx) footer.small-print{display:none!important}
    "Key places" on its own, as on the Duxford page Jack signed off (22 Nov 2026). */
 body:not(.nzx):not(nzx) main:not(#nz0):not(#nz1) #travel .xd-kp-h > span + span{display:none!important}
 
+/* Caption under the My view photo: white and plain, so it reads on the purple box (12 Dec 2026). */
+body:not(.nzx):not(nzx) main:not(#nz0):not(#nz1) #overview .ov-intro figure.pic figcaption{font:500 16px/1.45 var(--nz-f)!important;color:#fff!important;padding:12px 0 0!important}
+
+/* The three boxes over the header photo: a solid enough navy and lighter, larger words, so they read over any photo (12 Dec 2026). */
+html.nz .nz-feat3 .h1x-card:not(:hover){background:rgba(19,41,60,.84)!important}
+html.nz .nz-feat3 .h1x-card b{font:600 16.5px/1.45 var(--nz-f)!important;color:#fff!important}
+html.nz .nz-feat3 .h1x-card > span:not(.h1x-ic){font:400 16px/1.5 var(--nz-f)!important;color:#E3EBF0!important}
+
+/* Section bar: a label the round arrow would cover is hidden until it is scrolled into view (12 Dec 2026). */
+nav.tabbar .tablist .tab{transition:opacity .2s ease!important}
+nav.tabbar .tablist .tab[data-cut]:not(:focus-visible){opacity:0!important;pointer-events:none!important}
+/* phones: the next label fades out before the arrow instead, so it is clear there is more */
+@media (max-width:760px){
+  nav.tabbar .tablist .tab[data-cut]:not(:focus-visible){opacity:1!important;pointer-events:auto!important}
+  nav.tabbar .tablist[data-r]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 78px),transparent calc(100% - 42px));mask-image:linear-gradient(90deg,#000 calc(100% - 78px),transparent calc(100% - 42px))}
+  nav.tabbar .tablist[data-l]{-webkit-mask-image:linear-gradient(90deg,transparent 38px,#000 46px);mask-image:linear-gradient(90deg,transparent 38px,#000 46px)}
+  nav.tabbar .tablist[data-l][data-r]{-webkit-mask-image:linear-gradient(90deg,transparent 38px,#000 46px,#000 calc(100% - 78px),transparent calc(100% - 42px));mask-image:linear-gradient(90deg,transparent 38px,#000 46px,#000 calc(100% - 78px),transparent calc(100% - 42px))}
+}
 </style>
 
 
@@ -10921,7 +10945,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
   <section class="explore" id="explore" aria-label="Arrival map and information">
     <div class="wrap">
       <div class="explore-head reveal">
-        <h2>Choose your topic</h2>
+        <h2>How to get to Headcorn Airshow</h2>
         <p>Pick a road, train, bus, taxi or parking option and you&rsquo;ll see my planning notes for it, plus where it is on Google Maps.</p>
       </div>
       <div class="explore-grid">
@@ -12462,7 +12486,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
       text:'Take the M20 towards Maidstone and Folkestone, from the M25 at junction 3 or by the M26 from junction 5, and leave at junction 8. Take the B2163 south to the A274 at the Plough pub, turn left towards Tenterden, go through Headcorn village, and the airfield is on your left. It’s about 15 minutes from junction 8.',
       place:'M20 Junction 8',
       areasTitle:'Services on the way',
-      areas:[['Maidstone services','M20 junction 8'],['Clacket Lane services','M25 between junctions 5 and 6, if you’re coming round the M25']],
+      areas:[['Maidstone services','M20 junction 8','Maidstone Services M20'],['Petrol stations near Headcorn','See the forecourts near the show on Google Maps','petrol stations near Headcorn Kent'],['Clacket Lane services','M25 between junctions 5 and 6, if you’re coming round the M25','Clacket Lane Services M25']],
       arrive:'I’d follow the local signs and marshals as you get close to Headcorn. Traffic builds on the A274 through the village as the car parks open.',
       walk:'When you leave, retrace your route to the A274 and the B2163 for the M20 at junction 8.',
       meta:[['Motorway','M20 J8'],['Then','B2163, A274']],off:['National Highways','https://nationalhighways.co.uk/travel-updates/'],
@@ -12557,7 +12581,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
       +((window.UKAG_BR&&window.UKAG_BR.render)?window.UKAG_BR.render('headcorn',t.id):'')
       +(t.id==='rail-headcorn'?'<div class="tr-box"><h4>Train route map</h4><p>Pick your station, see every train with live times, any changes and the line it takes to Headcorn, on both show days. These times are from the winter timetable, and the summer one will be different, so please check before you travel.</p><a class="tr-btn" href="https://www.ukairshowguide.co.uk/train-to-headcorn" target="_top"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="4" y="2" width="12" height="12" rx="2.5" fill="#fff"/><rect x="5.6" y="3.6" width="8.8" height="4.4" fill="#1E1E50"/><rect x="5.4" y="10" width="9.2" height="2.2" fill="#FFC72C"/><path d="M7 15l-2 3M13 15l2 3" stroke="#fff" stroke-width="1.6"/></svg></span><span class="tr-txt">Train route details<small>Southeastern trains only</small></span><i aria-hidden="true">→</i></a></div>':'')
       +(t.route?jxSteps(t.route):'')
-      +(t.areas?'<div class="areas"><h4>'+esc(t.areasTitle||'Details')+'</h4>'+t.areas.map(function(a){return '<div><span>'+esc(a[0])+'</span><b>'+a[1]+'</b></div>';}).join('')+'</div>':'')
+      +(t.areas?'<div class="areas"><h4>'+esc(t.areasTitle||'Details')+'</h4>'+t.areas.map(function(a){return '<div'+(a[2]?' class="has-map"':'')+'><span>'+esc(a[0])+'</span><b>'+a[1]+'</b>'+(a[2]?'<a target="_blank" rel="noopener" aria-label="Open '+esc(a[0])+' in Google Maps" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a[2])+'">Open in Google Maps ↗</a>':'')+'</div>';}).join('')+'</div>':'')
       +(t.timesHtml?'<div class="d-times">'+t.timesHtml+'</div>':'')
       +(t.warn?'<p class="d-warn">'+esc(t.warn)+'</p>':'')
       +((window.UKAG_TT&&window.UKAG_TT.render)?window.UKAG_TT.render('headcorn',t.id):'')
@@ -15451,7 +15475,7 @@ window.LU_EXTRA = [
     hold.appendChild(grid);
     explore.appendChild(hold);
 
-    var headHTML = '<div class="xd-head"><h2>' + esc(h2 ? h2.textContent : 'Choose a topic') + '</h2><p>' + esc(intro ? intro.textContent : '') + '</p></div>';
+    var headHTML = '<div class="xd-head"><h2>' + esc(h2 ? h2.textContent : 'How to get to Headcorn Airshow') + '</h2><p>' + esc(intro ? intro.textContent : '') + '</p></div>';
     var noteText = note ? note.textContent.trim() : '';
     var pickers = [];
     function current() { return all.filter(function (it) { return it.btn.getAttribute('aria-pressed') === 'true'; })[0] || all[0]; }
@@ -18291,10 +18315,20 @@ t.parentNode.insertBefore(h,t);})();})();
   var host=list.parentNode; if(host.querySelector('.tb-arrow')) return;
   function mk(cls,lab,ch){var b=document.createElement('button');b.type='button';b.className='tb-arrow '+cls;b.setAttribute('aria-label',lab);b.innerHTML='<span aria-hidden="true">'+ch+'</span>';host.appendChild(b);return b;}
   var prev=mk('tb-prev','Earlier tabs','‹'), next=mk('tb-next','More tabs','›');
-  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;}
-  prev.addEventListener('click',function(){list.scrollBy({left:-list.clientWidth*0.7,behavior:'smooth'});});
-  next.addEventListener('click',function(){list.scrollBy({left:list.clientWidth*0.7,behavior:'smooth'});});
-  list.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  var mv=false,tm=0;
+  function tabs(){return [].slice.call(list.querySelectorAll('.tab'));}
+  function by(x){list.scrollBy({left:x,behavior:'smooth'});}
+  function edges(){var b=list.getBoundingClientRect();return {l:b.left+(prev.hidden?-9:34),r:b.right-(next.hidden?-9:34),b:b};}
+  /* a label the arrow would cover is hidden once the bar stops moving, and one whole label always stays in view */
+  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;
+    list.toggleAttribute('data-l',!prev.hidden);list.toggleAttribute('data-r',!next.hidden);
+    var e=edges(),all=tabs(),shown=0,near=null;if(e.b.width<100)return;
+    all.forEach(function(t){var r=t.getBoundingClientRect(),cut=!mv&&r.width<e.r-e.l&&(r.left<e.l||r.right>e.r);t.toggleAttribute('data-cut',cut);
+      if(!cut)shown++;var d=r.left-e.b.left-46;if(near===null||Math.abs(d)<Math.abs(near))near=d;});
+    if(!shown&&Math.abs(near)>2)by(near);}
+  prev.addEventListener('click',function(){var e=edges(),c=tabs().filter(function(t){return t.getBoundingClientRect().left<e.l;}).pop();if(c)by(c.getBoundingClientRect().right-e.b.right+46);});
+  next.addEventListener('click',function(){var e=edges(),c=tabs().filter(function(t){return t.getBoundingClientRect().right>e.r;})[0];if(c)by(c.getBoundingClientRect().left-e.b.left-46);});
+  list.addEventListener('scroll',function(){mv=true;upd();clearTimeout(tm);tm=setTimeout(function(){mv=false;upd();},160);},{passive:true});window.addEventListener('resize',upd);
   new MutationObserver(function(){var on=list.querySelector('.tab.on');if(on){var l=on.offsetLeft,r=l+on.offsetWidth;if(l<list.scrollLeft+40||r>list.scrollLeft+list.clientWidth-40)list.scrollTo({left:l-60,behavior:'smooth'});}}).observe(list,{subtree:true,attributes:true,attributeFilter:['class']});
   upd();setInterval(upd,500);
 })();})();
@@ -18725,10 +18759,20 @@ if(!p||!s){if(++n<80)setTimeout(w,150);return;} if(!p.textContent.trim())p.textC
   var host=list.parentNode; if(host.querySelector('.tb-arrow')) return;
   function mk(cls,lab,ch){var b=document.createElement('button');b.type='button';b.className='tb-arrow '+cls;b.setAttribute('aria-label',lab);b.innerHTML='<span aria-hidden="true">'+ch+'</span>';host.appendChild(b);return b;}
   var prev=mk('tb-prev','Earlier tabs','‹'), next=mk('tb-next','More tabs','›');
-  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;}
-  prev.addEventListener('click',function(){list.scrollBy({left:-list.clientWidth*0.7,behavior:'smooth'});});
-  next.addEventListener('click',function(){list.scrollBy({left:list.clientWidth*0.7,behavior:'smooth'});});
-  list.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  var mv=false,tm=0;
+  function tabs(){return [].slice.call(list.querySelectorAll('.tab'));}
+  function by(x){list.scrollBy({left:x,behavior:'smooth'});}
+  function edges(){var b=list.getBoundingClientRect();return {l:b.left+(prev.hidden?-9:34),r:b.right-(next.hidden?-9:34),b:b};}
+  /* a label the arrow would cover is hidden once the bar stops moving, and one whole label always stays in view */
+  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;
+    list.toggleAttribute('data-l',!prev.hidden);list.toggleAttribute('data-r',!next.hidden);
+    var e=edges(),all=tabs(),shown=0,near=null;if(e.b.width<100)return;
+    all.forEach(function(t){var r=t.getBoundingClientRect(),cut=!mv&&r.width<e.r-e.l&&(r.left<e.l||r.right>e.r);t.toggleAttribute('data-cut',cut);
+      if(!cut)shown++;var d=r.left-e.b.left-46;if(near===null||Math.abs(d)<Math.abs(near))near=d;});
+    if(!shown&&Math.abs(near)>2)by(near);}
+  prev.addEventListener('click',function(){var e=edges(),c=tabs().filter(function(t){return t.getBoundingClientRect().left<e.l;}).pop();if(c)by(c.getBoundingClientRect().right-e.b.right+46);});
+  next.addEventListener('click',function(){var e=edges(),c=tabs().filter(function(t){return t.getBoundingClientRect().right>e.r;})[0];if(c)by(c.getBoundingClientRect().left-e.b.left-46);});
+  list.addEventListener('scroll',function(){mv=true;upd();clearTimeout(tm);tm=setTimeout(function(){mv=false;upd();},160);},{passive:true});window.addEventListener('resize',upd);
   new MutationObserver(function(){var on=list.querySelector('.tab.on');if(on){var l=on.offsetLeft,r=l+on.offsetWidth;if(l<list.scrollLeft+40||r>list.scrollLeft+list.clientWidth-40)list.scrollTo({left:l-60,behavior:'smooth'});}}).observe(list,{subtree:true,attributes:true,attributeFilter:['class']});
   upd();setInterval(upd,500);
 })();})();
