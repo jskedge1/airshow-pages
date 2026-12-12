@@ -85,6 +85,7 @@ for f in sorted(glob.glob('bus-routes/*.html')):
     show = rid.split('-', 1)[1]
     if show not in SHOWNAME: continue
     h = open(f, encoding='utf8').read()
+    if 'retired' in h[:900]: continue   # the old RIAT at Fairford buses: a notice, not a route
     g = lambda k: (re.search(r'"%s"\s*:\s*"((?:[^"\\]|\\.)*)"' % k, h) or [None, ''])[1]
     title = re.search(r'<title>([^<|]*)', h).group(1).strip()
     m = re.match(r'Bus \S+, (.+?) for the', title) or re.match(r'Bus \S+ (to .+?) for the', title)
