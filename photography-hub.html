@@ -1266,7 +1266,9 @@ document.addEventListener('click',function(e){var x;
  if(x=e.target.closest('[data-gf]')){var f=x.getAttribute('data-gf');onlyOn('data-gf',x);[].forEach.call(document.querySelectorAll('.gcard'),function(c){c.hidden=!(f==='all'||c.getAttribute('data-p')===f)});return}
  if(x=e.target.closest('[data-af]')){var a=x.getAttribute('data-af');onlyOn('data-af',x);[].forEach.call(document.querySelectorAll('#acclist .accd'),function(d){d.hidden=!(a==='all'||(d.getAttribute('data-tags')||'').split(' ').indexOf(a)>=0)});return}
 });
-go('hub');
+/* /airshow-photography-hub?guide=kit opens that guide straight away (used by the Photography Equipment menu link) */
+var START=(/[?&]guide=(\w+)/.exec(location.search)||[])[1];
+go(T.some(function(t){return t.k===START})?START:'hub');
 
 </script>
 

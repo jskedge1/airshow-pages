@@ -371,7 +371,7 @@ h1,h2,h3,h4,p,li,dd,dt,a,button{overflow-wrap:break-word}
       <nav class="crumb" aria-label="Breadcrumb"><a href="https://www.ukairshowguide.co.uk/" target="_top">The Big Guide to UK Airshows</a><span aria-hidden="true">›</span><span>Blog</span></nav>
       <span class="banner">Planning tips, photography and guide news</span>
       <h1>Airshow <span>Blog</span></h1>
-      <p class="intro">Longer reads to go with the guide, written one subject at a time, from planning your day to getting better photos. <b>Every post links back to the guide pages that go with it,</b> and my social posts are gathered here too.</p>
+      <p class="intro">Longer reads to go with the guide, written one subject at a time, from planning your day to getting better photos. <b>Every post links back to the guide pages that go with it,</b> and links to my social pages are here too.</p>
       <div class="btns">
         <a class="btn" href="#posts">Read the latest posts <i aria-hidden="true">→</i></a>
         <a class="btn ghost" href="#social">Social posts</a>
@@ -590,7 +590,7 @@ h1,h2,h3,h4,p,li,dd,dt,a,button{overflow-wrap:break-word}
         { t: "p", x: "At the end of each post you will find the guide pages that go with it, so you can carry on planning from where the post leaves off. If you are still choosing a show, I would suggest starting with [Find your Air Show](/air-shows-guides)." },
         { t: "img", src: "pic:dakota", alt: "A Dakota flying with two Spitfires", caption: "A Dakota with two Spitfires. Moments like this are why I keep going back." },
         { t: "h", x: "Social posts in one place" },
-        { t: "p", x: "I also post on Facebook, Instagram and YouTube. The social posts section of this page gathers those together, so you do not need to follow every account to keep up." },
+        { t: "p", x: "I also post on Facebook, Instagram and YouTube. The links are further down this page." },
         { t: "tip", title: "Look out for Pip", x: "Pip is the guide's little propeller plane. Her name stands for Plan, Inform, Prepare, and that is exactly what this blog is here to help you do." }
       ],
       links: [
@@ -660,14 +660,7 @@ h1,h2,h3,h4,p,li,dd,dt,a,button{overflow-wrap:break-word}
   /* Social posts. platform: facebook, instagram, youtube, tiktok or x.
      url is the link to the post itself. A YouTube link gets its thumbnail automatically.
      example:true marks a stand in card that links to the profile, not to a real post. */
-  var SOCIAL = /*SOCIAL_START*/[
-    { platform: "facebook",  type: "Post",  example: true, image: "pic:dakota", imageAlt: "A Dakota flying with two Spitfires",
-      text: "See Pip? It must be airshow season. ✈️", url: "https://www.facebook.com/share/19Ywfe4EcE/" },
-    { platform: "instagram", type: "Photo", example: true, image: "pic:spitfire", imageAlt: "A Spitfire banking against grey cloud",
-      text: "A Spitfire banking away from the crowd. Slow the shutter and let the propeller move.", url: "https://www.instagram.com/ukairshowguide/" },
-    { platform: "youtube",   type: "Video", example: true, image: "pic:chinook", imageAlt: "A Chinook helicopter hovering low over the grass",
-      text: "Airshow days from the crowd line, with tips to help you plan your own.", url: "/youtube" }
-  ]/*SOCIAL_END*/;
+  var SOCIAL = /*SOCIAL_START*/[]/*SOCIAL_END*/;
 
   /* Photo tiles in "Carry on planning". small is the first line, label the big second line. */
   var GUIDE = [
@@ -947,6 +940,17 @@ h1,h2,h3,h4,p,li,dd,dt,a,button{overflow-wrap:break-word}
       +list.map(function(pf){ return '<button type="button" class="chip" data-platform="'+pf+'" aria-pressed="'+(st.platform===pf)+'">'+PLATFORMS[pf]+'</button>'; }).join("");
   }
   function renderSocial(){
+    /* No real posts yet: show only the Follow The Guide links. The cards come back when SOCIAL has posts. */
+    if(!social.length){
+      var sec=$("social"), p=sec.querySelector(".head p");
+      sec.querySelector(".head h2").textContent="Follow The Guide";
+      p.textContent="News, photos and videos from the guide are on Facebook, Instagram and YouTube.";
+      document.querySelectorAll('a[href="#social"]').forEach(function(a){ a.textContent="Follow the guide"; });
+      $("platforms").hidden=$("socials").hidden=$("social-empty").hidden=sec.querySelector(".follow-h").hidden=true;
+      ["platforms","socials"].forEach(function(id){ $(id).style.display="none"; });
+      observe();
+      return;
+    }
     var list=social.filter(function(s){return !st.platform||s.platform===st.platform;}).sort(function(a,b){
       return (a.example?1:0)-(b.example?1:0)||byNewest(a,b);
     }).slice(0,9);
