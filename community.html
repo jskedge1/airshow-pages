@@ -88,6 +88,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .tb[aria-selected=true] .n{color:rgba(255,255,255,.85)}
 .panel{padding:28px 0 0}
 .gnote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;border-left:4px solid var(--purple);background:#F6F4FA;padding:14px 18px;margin-bottom:22px}
+.gnote[hidden]{display:none}
 .gnote b{font:800 22px/1 var(--c);text-transform:uppercase;color:var(--navy)}
 .gnote p{margin:0;color:#33424F;font-size:16px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:16px}
@@ -96,27 +97,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .tile::before{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:var(--gc,var(--teal));z-index:2;transition:width .5s var(--ease)}
 .tile:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(19,41,60,.14)}
 .tile:hover::before{width:100%}
-.tile .ph{position:relative;height:190px;overflow:hidden}
-.tile .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .8s}
-.tile .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 38%,#fff 100%)}
-.tile:hover .ph img{transform:scale(1.05);filter:brightness(1.06)}
-.tile .bd{position:relative;padding:0 20px 20px;margin-top:-34px;flex:1;display:flex;flex-direction:column}
-.tile .gt{align-self:flex-start;background:var(--gc);color:#fff;font:600 14px var(--b);padding:3px 10px;margin-bottom:10px}
+.tile .ph{position:relative;aspect-ratio:16/9;overflow:hidden;background:#F2F5F7;border-bottom:1px solid var(--line)}
+.tile .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .8s var(--ease),filter .8s}
+.tile .ph img[src*="forum-groups"],.tile .ph img[src*="jack.webp"]{object-fit:contain;object-position:50% 50%}
+.tile .bd{position:relative;padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
+.tile .tg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tile .gt{background:var(--gc);color:#fff;font:600 14px var(--b);padding:3px 10px}
 .tile h3{font:800 28px/1 var(--c);text-transform:uppercase;color:var(--navy);margin:0 0 8px;letter-spacing:.005em}
 .tile p{margin:0 0 14px;font-size:16px;color:#33424F;flex:1}
 .tile .go{font:700 16px var(--b);color:var(--navy)}
 .tile .go span{color:var(--red);display:inline-block;transition:transform .3s var(--ease)}
 .tile:hover .go span{transform:translateX(5px)}
 .tiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tiles.two .tile .ph{height:240px}
-.tile.big{grid-column:span 2}
-.tile.big .ph{height:260px}
-.tile.big h3{font-size:38px}
-.tile .lock{position:absolute;top:12px;right:12px;z-index:2;background:var(--navy);color:#fff;font:600 14px var(--b);padding:4px 10px}
+.tile .lock{background:var(--navy);color:#fff;font:600 14px var(--b);padding:3px 10px}
 .tile.solo{grid-column:1/-1;flex-direction:row}
-.tile.solo .ph{flex:0 0 44%;height:auto;min-height:240px}
-.tile.solo .ph::after{background:linear-gradient(90deg,rgba(255,255,255,0) 45%,#fff 100%)}
-.tile.solo .bd{margin:0;padding:28px 28px 26px 0;justify-content:center}
+.tile.solo .ph{flex:0 0 44%;align-self:flex-start;border-bottom:0}
+.tile.solo .bd{padding:28px;justify-content:center}
 
 /* ===== start here: the 3 tabs ===== */
 .steps-wrap{background:var(--pale);padding:84px 0 80px;margin-top:70px}
@@ -198,7 +194,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .pg-top{grid-template-columns:minmax(0,1fr)}
   .count{justify-self:start;margin:-10px 0 24px 22px}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tile.big{grid-column:1/-1}
   .steps-top{grid-template-columns:minmax(0,1fr);gap:12px}
   .gets{grid-template-columns:repeat(2,minmax(0,1fr))}
   .get:nth-child(4){margin-top:0}
@@ -216,13 +211,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .tabs{padding:8px 8px 0;flex-wrap:nowrap}
   .tb{border-radius:10px 10px 0 0;padding:8px 12px 8px 8px;font-size:15px}
   .tiles,.tiles.two{grid-template-columns:minmax(0,1fr)}
-  .tiles.two .tile .ph{height:190px}
-  .tile.big .ph{height:200px}
-  .tile.big h3{font-size:30px}
   .tile.solo{flex-direction:column}
-  .tile.solo .ph{flex:none;min-height:0;height:190px}
-  .tile.solo .ph::after{background:linear-gradient(180deg,rgba(255,255,255,0) 38%,#fff 100%)}
-  .tile.solo .bd{margin-top:-34px;padding:0 20px 20px}
+  .tile.solo .ph{flex:none;align-self:auto}
+  .tile.solo .bd{padding:18px 20px 20px}
   .gnote{grid-template-columns:minmax(0,1fr);gap:4px}
   .steps-wrap{padding:60px 0;margin-top:50px}
   .steps{grid-template-columns:minmax(0,1fr)}
@@ -436,12 +427,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 
   function tile(p,inAll){
     var g=grp(p.g),cls='tile';
-    if(p.big)cls+=' big';
     if(p.solo&&!inAll)cls+=' solo';
     return '<a class="'+cls+'" href="'+SITE+p.s+'" target="_top" style="--gc:'+g.c+'">'+
-      (p.lock?'<span class="lock">'+esc(p.lock)+'</span>':'')+
       '<span class="ph"><img src="'+IMG+p.img+'" alt="" loading="lazy"></span>'+
-      '<span class="bd"><span class="gt">'+esc(g.n)+'</span><h3>'+esc(p.n)+'</h3><p>'+esc(p.p)+'</p><span class="go">Open page <span>→</span></span></span></a>';
+      '<span class="bd"><span class="tg"><span class="gt">'+esc(g.n)+'</span>'+(p.lock?'<span class="lock">'+esc(p.lock)+'</span>':'')+'</span><h3>'+esc(p.n)+'</h3><p>'+esc(p.p)+'</p><span class="go">Open page <span>→</span></span></span></a>';
   }
   function pick(i,focus){
     var g=GROUPS[i],inAll=g.k==='all';
