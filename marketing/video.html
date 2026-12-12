@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Pip in Look Up | Promo video | UK Airshow Guide</title>
+<!-- "Pip in LOOK UP!" promo film (2 Dec 2026), the poster brought to life. 23 seconds.
+     Every frame is a pure function of time: render(t) draws the frame at t seconds.
+     Open video.html?t=12 to look at one moment, or video.html?play to watch it run in the browser.
+     marketing/render-video.js opens it at 1080 x 1920 (Reels, TikTok, Shorts) and 1920 x 1080 (YouTube, Facebook),
+     saves every frame and joins them with the music from marketing/score.py.
+
+     Running order:  0-3 sky and "presents" | 3-6 Pip flies in along the smoke loop | 6-7 tagline
+                     7-15 four running order cards | 15-17 Pip loops away, 16 "LOOK UP!" lands | 19-23 end card -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,700&family=Barlow+Condensed:wght@600;700;800;900&family=Share+Tech+Mono&family=Fredoka:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="campaign.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#0B2147}
+#stage{position:fixed;inset:0;color:var(--cream);font-family:var(--bf)}
+#art{position:absolute;inset:0;width:100%;height:100%}
+.el{position:absolute;left:0;right:0;text-align:center;will-change:transform,opacity}
+#presents{font-family:var(--hf);font-weight:600;font-size:2.6vmin;letter-spacing:.42em;text-transform:uppercase}
+#tag{font-style:italic;font-weight:700;font-size:4.6vmin;text-shadow:0 .4vmin 1.4vmin rgba(5,15,35,.7)}
+
+#card{left:auto;right:auto;text-align:left;background:rgba(8,20,40,.82);border:.5vmin solid var(--cream);box-shadow:1.2vmin 1.2vmin 0 rgba(0,0,0,.35)}
+#card::before{content:"";display:block;height:1.4vmin;background:linear-gradient(90deg,var(--red) 0 33.3%,var(--ink) 33.3% 66.6%,var(--teal) 66.6%)}
+#card .bh{display:flex;justify-content:space-between;padding:2vmin 3vmin 1.2vmin;border-bottom:.3vmin dashed rgba(248,244,234,.35);font-family:var(--hf);font-weight:800;font-size:2.8vmin;letter-spacing:.18em;text-transform:uppercase}
+#card .bh i{font-style:normal;font-family:'Share Tech Mono',monospace;color:var(--sun);letter-spacing:.06em}
+#card .row{display:flex;gap:3vmin;align-items:flex-start;padding:2.6vmin 3vmin 3vmin}
+#card time{font-family:'Share Tech Mono',monospace;font-size:7vmin;line-height:1;color:var(--sun)}
+#card b{display:block;font-family:var(--hf);font-weight:900;font-size:6.6vmin;line-height:.95;text-transform:uppercase}
+#card p{font-size:3.3vmin;font-weight:600;line-height:1.3;margin-top:1vmin;opacity:.9}
+#card .dots{display:flex;gap:1.2vmin;padding:0 3vmin 2.4vmin}
+#card .dots i{width:5vmin;height:.9vmin;background:rgba(248,244,234,.25)}
+#card .dots i.on{background:var(--sun)}
+#card.star time{color:var(--red)}
+
+#title .pipname{display:block;font-family:'Fredoka',var(--bf);font-weight:700;font-size:10vmin;line-height:1;color:var(--sun);text-shadow:0 .6vmin 0 var(--red-dk),0 1.1vmin 0 #5A1A1A,0 1.6vmin 2vmin rgba(0,0,0,.5)}
+#title .pipname em{font-style:normal;font-family:var(--hf);font-weight:600;font-size:4.8vmin;color:var(--cream);letter-spacing:.2em;vertical-align:.9em;margin-left:.8vmin}
+#title h1{font-family:var(--hf);font-weight:900;font-size:26vmin;line-height:.8;text-transform:uppercase;color:var(--cream);
+  text-shadow:.25vmin .25vmin 0 #C9D6E6,.5vmin .5vmin 0 #1F4E8C,.75vmin .75vmin 0 #1F4E8C,1vmin 1vmin 0 #173A6B,1.25vmin 1.25vmin 0 #173A6B,1.5vmin 1.5vmin 0 #10202F,1.75vmin 1.75vmin 0 #10202F,2vmin 2vmin 0 #10202F,2vmin 2.4vmin 3vmin rgba(0,0,0,.55)}
+#title h1 span{color:var(--red)}
+#date{font-family:var(--hf);font-weight:700;font-size:3.6vmin;letter-spacing:.3em;text-transform:uppercase}
+#date span{display:inline-block;border-top:.35vmin solid var(--sun);border-bottom:.35vmin solid var(--sun);padding:.6vmin 1.8vmin;text-shadow:0 .3vmin 1vmin rgba(0,0,0,.6)}
+#end img{width:46vmin;display:block;margin:0 auto}
+#end .join{display:inline-block;margin-top:3vmin;background:var(--red);color:#fff;font-family:var(--hf);font-weight:800;font-size:5.4vmin;text-transform:uppercase;letter-spacing:.04em;padding:.6vmin 3.2vmin;border:.45vmin solid var(--cream)}
+#end .url{display:block;font-family:var(--hf);font-weight:800;font-size:6.4vmin;letter-spacing:.03em;margin-top:1.6vmin;text-shadow:0 .4vmin 1.2vmin rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="art" aria-hidden="true"></svg>
+  <p class="el" id="presents">The Big Guide to UK Airshows presents</p>
+  <p class="el" id="tag">One little plane. Every big show.</p>
+  <div class="el" id="card"><div class="bh">Flying programme <i>SUMMER 2027</i></div><div class="row"><time></time><div><b></b><p></p></div></div><div class="dots"><i></i><i></i><i></i><i></i></div></div>
+  <div class="el" id="title"><span class="pipname">Pip<em>in</em></span><h1>Look up<span>!</span></h1></div>
+  <p class="el" id="date"><span>At an airshow near you &middot; Summer 2027</span></p>
+  <div class="el" id="end"><img src="img/logo-on-dark.png" alt="UK Airshow Guide"><span class="join">Join free</span><span class="url">ukairshowguide.co.uk</span></div>
+</div>
+<script src="../pip/mascot.js"></script>
+<script src="trails.js"></script>
+<script src="scene.js"></script>
+<script>
+(function () {
+  var W = innerWidth, H = innerHeight, wide = W > H, S = UKAGScene, id = 'v';
+  var art = document.getElementById('art');
+  art.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  var $ = function (q) { return document.getElementById(q); };
+  var DUR = 23;
+
+  // easing and helpers
+  function cl(x) { return Math.max(0, Math.min(1, x)); }
+  function seg(t, a, b) { return cl((t - a) / (b - a)); }
+  function eo(x) { return 1 - Math.pow(1 - x, 3); }
+  function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function back(x) { var c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
+  function lerp(a, b, x) { return a + (b - a) * x; }
+
+  // fixed pieces, worked out once
+  var defs = S.defs(id), sky = S.sky(W, H, id);
+  var sx = wide ? W * 0.74 : W * 0.72, sy = wide ? H * 0.2 : H * 0.17;
+  var U = Math.min(W, H);
+  var home = wide ? [W * 0.5, H * 0.4] : [W * 0.5, H * 0.33];           // where Pip hovers after flying in
+  var side = wide ? [W * 0.27, H * 0.46] : [W * 0.5, H * 0.27];          // where Pip hovers while the cards show
+  var PW = wide ? H * 0.5 : W * 0.6;                                     // Pip's full width
+  function P(x, y) { return wide ? [W * (0.5 + (x - 0.5) * 0.62), H * y * 0.95 + H * 0.02] : [W * x, H * (0.06 + y * 0.62)]; }
+  var inLine = UKAGTrails.through([P(-0.2, 0.75), P(0.22, 0.7), P(0.66, 0.62), P(0.96, 0.4), P(0.86, 0.14), P(0.52, 0.04), P(0.14, 0.14), P(0.06, 0.36), P(0.24, 0.48), P(0.42, 0.44), home], 40);
+  var outStart = side;
+  var outLine = UKAGTrails.through([outStart, [outStart[0] + U * 0.25, outStart[1] - U * 0.08], [outStart[0] + U * 0.3, outStart[1] - U * 0.38], [outStart[0] + U * 0.02, outStart[1] - U * 0.48],
+    [outStart[0] - U * 0.2, outStart[1] - U * 0.3], [outStart[0] - U * 0.05, outStart[1] - U * 0.08], [W * 0.6, H * 0.12], [W * 1.25, -H * 0.2]], 40);
+  var sc = U / 1080;
+  var crowdBack = S.crowd(W, H, H * 0.84, sc * (wide ? 0.95 : 1.15), 11, 0);
+  var crowdFront = S.crowd(W, H, H * 0.9, sc * (wide ? 1.2 : 1.45), 29, 1);
+  var clouds = [ // x (fraction), y (fraction), size (of U), far, drift speed
+    [0.15, 0.12, 0.13, 1, 6], [0.88, 0.22, 0.1, 1, 5], [0.5, 0.7, 0.32, 1, 3], [0.08, 0.66, 0.2, 1, 4], [0.95, 0.68, 0.22, 1, 3.5],
+    [0.02, 0.5, 0.25, 0, 14], [1.02, 0.44, 0.28, 0, 12]];
+
+  var CARDS = [
+    ['09:30', 'Pick your show', 'The 2027 calendar, a map of every show and a family quiz', 'map'],
+    ['10:15', 'Plan the trip', 'Parking, trains, camping and what to pack', 'tip'],
+    ['13:00', 'Show Day Live', 'The flying times live on your phone, on the day', 'loud'],
+    ['15:30', 'Ask the forum', 'Real answers from people who\'ve been there', 'hello']
+  ];
+
+  function pipAt(x, y, w, opts, rot) {
+    var s = UKAGTrails.pip(opts), box = (opts.box || (opts.pose === 'fly' ? '-40 0 480 400' : '0 20 400 350')).split(' ').map(Number);
+    var h = w * box[3] / box[2];
+    return '<g transform="rotate(' + (rot || 0).toFixed(2) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')">' +
+      s.replace('<svg ', '<svg x="' + (x - w / 2).toFixed(1) + '" y="' + (y - h * 0.53).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" ') + '</g>';
+  }
+
+  function render(t) {
+    var s = '<defs>' + defs.replace('seed="7"', 'seed="' + (Math.floor(t * 12) % 50 + 1) + '"') + '</defs>' + sky;
+    s += S.sun(W, H, sx, sy, t, id);
+    clouds.forEach(function (c) {
+      if (!c[3]) return;
+      var x = ((c[0] * W - t * c[4] * sc * 3) % (W * 1.3) + W * 1.3) % (W * 1.3) - W * 0.15;
+      s += S.cloud(x, c[1] * H, c[2] * U, id, true);
+    });
+
+    // smoke trails
+    var pin = eio(seg(t, 3, 6));
+    var trailFade = (1 - 0.55 * seg(t, 6.5, 7.5) + 0.55 * seg(t, 14.6, 15.2)) * (1 - 0.65 * seg(t, 17, 18.6));
+    if (t >= 3) s += '<g opacity="' + trailFade.toFixed(3) + '">' + UKAGTrails.along(inLine, { width: U * 0.045, gap: U * 0.04, draw: Math.max(0.01, pin) }) + '</g>';
+    var pout = eio(seg(t, 15, 17));
+    if (t >= 15) s += '<g opacity="' + (1 - 0.4 * seg(t, 18.4, 19.4)).toFixed(3) + '">' + UKAGTrails.along(outLine, { width: U * 0.04, gap: U * 0.035, draw: Math.max(0.01, pout) }) + '</g>';
+
+    clouds.forEach(function (c) {
+      if (c[3]) return;
+      s += S.cloud(c[0] * W - t * c[4] * sc * 3, c[1] * H, c[2] * U, id);
+    });
+
+    // Pip
+    var prop = (t * 1700) % 360;
+    if (t >= 3 && t < 6) {
+      var i = Math.min(inLine.length - 1, Math.round(pin * (inLine.length - 1))), p = inLine[i];
+      var depth = lerp(0.12, 1, Math.pow(pin, 1.6));
+      s += pipAt(p[0], p[1], PW * depth, { pose: 'fly', spin: false, prop: prop, eyes: 'happy', mouth: 'grin', left: -18, right: -30, title: '' }, Math.sin(t * 5) * 8);
+    } else if (t >= 6 && t < 15) {
+      var mv = eio(seg(t, 6.6, 7.4)), x = lerp(home[0], side[0], mv), y = lerp(home[1], side[1], mv), w = PW * lerp(1, wide ? 0.85 : 0.7, mv);
+      y += Math.sin(t * 2.6) * U * 0.012;
+      var k = t < 7 ? -1 : Math.min(3, Math.floor((t - 7) / 2)), o;
+      if (k < 0) o = { pose: 'cheer', prop: prop, ground: false };
+      else {
+        o = { pose: CARDS[k][3], prop: prop, ground: false };
+        if (CARDS[k][3] === 'hello') o.right = -52 + Math.sin(t * 14) * 18;
+        if (CARDS[k][3] === 'loud') o.spin = true;
+      }
+      // a little hop each time a new card arrives
+      var hop = k >= 0 ? Math.sin(Math.PI * seg(t, 7 + k * 2, 7.35 + k * 2)) * U * 0.03 : 0;
+      o.title = '';
+      s += pipAt(x, y - hop, w, o, Math.sin(t * 2.6 + 1) * 3);
+    } else if (t >= 15 && t < 17.2) {
+      var j = Math.min(outLine.length - 1, Math.round(pout * (outLine.length - 1))), q = outLine[j];
+      s += pipAt(q[0], q[1], PW * lerp(wide ? 0.85 : 0.7, 0.35, pout), { pose: 'fly', spin: false, prop: prop, eyes: 'happy', mouth: 'grin', left: -30, right: -30, title: '' }, -pout * 360 * 0.6);
+    } else if (t >= 19) {
+      // Pip comes back for the end card and waves
+      var back1 = eo(seg(t, 19.3, 20.2));
+      var ex = wide ? lerp(W * 1.15, W * 0.8, back1) : lerp(W * 1.2, W * 0.76, back1), ey = wide ? H * 0.62 : H * 0.73;
+      s += pipAt(ex, ey + Math.sin(t * 2.6) * U * 0.01, wide ? H * 0.3 : W * 0.3, { pose: 'hello', ground: false, prop: prop, right: -52 + Math.sin(t * 14) * 16, title: '' }, -6);
+    }
+
+    // crowd, jumping when the title lands
+    var jump = t > 16 ? Math.abs(Math.sin((t - 16) * 6)) * Math.exp(-(t - 16) * 1.4) * U * 0.03 : 0;
+    var rise = (1 - eo(seg(t, 0.2, 1.6))) * U * 0.15;
+    s += '<rect y="' + H * 0.72 + '" width="' + W + '" height="' + H * 0.28 + '" fill="url(#' + id + 'ground)"/>';
+    s += '<g transform="translate(0 ' + (rise + jump * 0.6).toFixed(1) + ')">' + crowdBack + '</g>';
+    s += '<g transform="translate(0 ' + (rise + jump).toFixed(1) + ')">' + crowdFront + '</g>';
+    s += '<rect width="' + W + '" height="' + H + '" fill="url(#' + id + 'vig)"/>';
+    s += S.grain(W, H, id, 0.14);
+    // fade in from black and out at the very end
+    var fade = Math.max(1 - seg(t, 0, 0.6), seg(t, DUR - 0.5, DUR));
+    if (fade > 0) s += '<rect width="' + W + '" height="' + H + '" fill="#050C18" opacity="' + fade.toFixed(3) + '"/>';
+    art.innerHTML = s;
+
+    // words
+    var pr = seg(t, 0.6, 1.4) * (1 - seg(t, 5.4, 6));
+    style('presents', pr, 'translateY(' + ((1 - eo(seg(t, 0.6, 1.4))) * 2) + 'vmin)', wide ? 7 : 7);
+    var tg = seg(t, 6, 6.5) * (1 - seg(t, 7, 7.3));
+    style('tag', t < 3 ? 0 : (t < 6 ? seg(t, 1.2, 2) * (1 - seg(t, 5.4, 6)) : tg), '', wide ? 13 : 11);
+
+    var card = $('card');
+    if (t >= 7 && t < 15) {
+      var n = Math.min(3, Math.floor((t - 7) / 2)), lt = t - 7 - n * 2, c = CARDS[n];
+      if (card.getAttribute('data-n') !== String(n)) {
+        card.setAttribute('data-n', n);
+        card.querySelector('time').textContent = c[0];
+        card.querySelector('b').textContent = c[1];
+        card.querySelector('p').textContent = c[2];
+        card.className = 'el' + (c[1] === 'Show Day Live' ? ' star' : '');
+        [].forEach.call(card.querySelectorAll('.dots i'), function (d, ii) { d.className = ii <= n ? 'on' : ''; });
+      }
+      var inn = back(seg(lt, 0, 0.45)), out = eio(seg(lt, 1.7, 2));
+      var dx = (1 - inn) * 120 - out * 130;
+      card.style.opacity = 1 - out * 0.9;
+      card.style.transform = 'translateX(' + dx + 'vw)';
+      if (wide) { card.style.left = '48vw'; card.style.width = '44vw'; card.style.top = '30vh'; }
+      else { card.style.left = '6vw'; card.style.width = '88vw'; card.style.top = '50vh'; }
+    } else card.style.opacity = 0;
+
+    // title: slams in at 16, moves up for the end card at 19
+    var ti = $('title');
+    if (t >= 16) {
+      var slam = seg(t, 16, 16.35), up = eio(seg(t, 18.8, 19.6));
+      var scl = lerp(2.4, 1, eo(slam)) * lerp(1, wide ? 0.62 : 0.78, up);
+      var ty = wide ? lerp(30, 7, up) : lerp(36, 14, up);
+      // a short shake as it lands
+      var shake = t < 16.7 && t > 16.35 ? Math.sin(t * 90) * (16.7 - t) * 3 : 0;
+      ti.style.opacity = cl(slam * 3);
+      ti.style.top = ty + 'vh';
+      ti.style.transform = 'translate(' + shake + 'vmin,0) scale(' + scl + ')';
+    } else ti.style.opacity = 0;
+    var dt = seg(t, 16.6, 17.1);
+    style('date', dt * (1 - seg(t, 18.6, 19)) + seg(t, 19.6, 20) * (t > 19 ? 1 : 0), '', t > 19 ? (wide ? 45 : 38) : (wide ? 72 : 66));
+    var en = $('end');
+    if (t >= 19.4) {
+      var e = seg(t, 19.4, 19.9);
+      en.style.opacity = e;
+      en.style.top = (wide ? 53 : 45) + 'vh';
+      en.style.transform = 'scale(' + lerp(0.85, 1, back(e)) + ')';
+      en.style.left = wide ? '-22vw' : '0';
+    } else en.style.opacity = 0;
+  }
+  function style(el, op, tr, top) {
+    var e = $(el); e.style.opacity = op; e.style.transform = tr || ''; if (top != null) e.style.top = top + 'vh';
+  }
+
+  window.render = render;
+  window.DUR = DUR;
+  var q = new URLSearchParams(location.search);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+    if (q.has('play')) {
+      var t0 = performance.now();
+      (function loop() { render(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); })();
+    } else render(parseFloat(q.get('t') || '12'));
+    document.body.setAttribute('data-ready', '1');
+  });
+})();
+</script>
+</body>
+</html>
