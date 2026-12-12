@@ -211,7 +211,7 @@ def travel(p, dux, live):
     old = re.search(r'  <section class="explore" id="explore" aria-label="Arrival map and information">\n    <div class="wrap explore-grid">\n      <aside class="explore-side">\n        <h2>Choose a topic</h2>\n        <p>(.*?)</p>\n', p.s, re.S)
     assert old
     p.rep(old.group(0), '  <section class="explore" id="explore" aria-label="Arrival map and information">\n    <div class="wrap">\n'
-          '      <div class="explore-head reveal">\n        <h2>Choose your topic</h2>\n        <p>' + old.group(1) + '</p>\n      </div>\n'
+          '      <div class="explore-head reveal">\n        <h2>How to get to The RAF Air Show</h2>\n        <p>' + old.group(1) + '</p>\n      </div>\n'
           '      <div class="explore-grid">\n        <aside class="explore-side">\n')
     i = p.s.index('<section class="explore" id="explore"')
     j = p.s.index("</section>", i)
