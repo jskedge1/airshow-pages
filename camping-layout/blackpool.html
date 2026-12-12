@@ -5139,6 +5139,14 @@ html.nz #photo nav.ph-jump.nz-jtabs a .nz-jt-ph > .cm-credit{bottom:auto;top:6px
    "Key places" on its own, as on the Duxford page Jack signed off (22 Nov 2026). */
 body:not(.nzx):not(nzx) main:not(#nz0):not(#nz1) #travel .xd-kp-h > span + span{display:none!important}
 
+/* The three boxes over the header photo: a solid enough navy and lighter, larger words, so they read over any photo (12 Dec 2026). */
+html.nz .nz-feat3 .h1x-card:not(:hover){background:rgba(19,41,60,.84)!important}
+html.nz .nz-feat3 .h1x-card b{font:600 16.5px/1.45 var(--nz-f)!important;color:#fff!important}
+html.nz .nz-feat3 .h1x-card > span:not(.h1x-ic){font:400 16px/1.5 var(--nz-f)!important;color:#E3EBF0!important}
+
+/* Section bar: a label the round arrow would cover is hidden until it is scrolled into view (12 Dec 2026). */
+nav.tabbar .tablist .tab{transition:opacity .2s ease!important}
+nav.tabbar .tablist .tab[data-cut]:not(:focus-visible){opacity:0!important;pointer-events:none!important}
 </style>
 
 
@@ -18072,7 +18080,7 @@ t.parentNode.insertBefore(h,t);})();})();
   var host=list.parentNode; if(host.querySelector('.tb-arrow')) return;
   function mk(cls,lab,ch){var b=document.createElement('button');b.type='button';b.className='tb-arrow '+cls;b.setAttribute('aria-label',lab);b.innerHTML='<span aria-hidden="true">'+ch+'</span>';host.appendChild(b);return b;}
   var prev=mk('tb-prev','Earlier tabs','‹'), next=mk('tb-next','More tabs','›');
-  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;}
+  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;var b=list.getBoundingClientRect(),vl=b.left+(prev.hidden?-9:34),vr=b.right-(next.hidden?-9:34);[].forEach.call(list.querySelectorAll('.tab'),function(t){var r=t.getBoundingClientRect();t.toggleAttribute('data-cut',r.width>0&&r.width<vr-vl&&(r.left<vl||r.right>vr));});}
   prev.addEventListener('click',function(){list.scrollBy({left:-list.clientWidth*0.7,behavior:'smooth'});});
   next.addEventListener('click',function(){list.scrollBy({left:list.clientWidth*0.7,behavior:'smooth'});});
   list.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
@@ -18476,7 +18484,7 @@ if(!p||!s){if(++n<80)setTimeout(w,150);return;} if(!p.textContent.trim())p.textC
   var host=list.parentNode; if(host.querySelector('.tb-arrow')) return;
   function mk(cls,lab,ch){var b=document.createElement('button');b.type='button';b.className='tb-arrow '+cls;b.setAttribute('aria-label',lab);b.innerHTML='<span aria-hidden="true">'+ch+'</span>';host.appendChild(b);return b;}
   var prev=mk('tb-prev','Earlier tabs','‹'), next=mk('tb-next','More tabs','›');
-  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;}
+  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;var b=list.getBoundingClientRect(),vl=b.left+(prev.hidden?-9:34),vr=b.right-(next.hidden?-9:34);[].forEach.call(list.querySelectorAll('.tab'),function(t){var r=t.getBoundingClientRect();t.toggleAttribute('data-cut',r.width>0&&r.width<vr-vl&&(r.left<vl||r.right>vr));});}
   prev.addEventListener('click',function(){list.scrollBy({left:-list.clientWidth*0.7,behavior:'smooth'});});
   next.addEventListener('click',function(){list.scrollBy({left:list.clientWidth*0.7,behavior:'smooth'});});
   list.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);

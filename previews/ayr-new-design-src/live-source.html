@@ -16089,7 +16089,7 @@ body nav.tabbar .tb-arrow[hidden]{display:none}
   var host=list.parentNode; if(host.querySelector('.tb-arrow')) return;
   function mk(cls,lab,ch){var b=document.createElement('button');b.type='button';b.className='tb-arrow '+cls;b.setAttribute('aria-label',lab);b.innerHTML='<span aria-hidden="true">'+ch+'</span>';host.appendChild(b);return b;}
   var prev=mk('tb-prev','Earlier tabs','‹'), next=mk('tb-next','More tabs','›');
-  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;}
+  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;var b=list.getBoundingClientRect(),vl=b.left+(prev.hidden?-9:34),vr=b.right-(next.hidden?-9:34);[].forEach.call(list.querySelectorAll('.tab'),function(t){var r=t.getBoundingClientRect();t.toggleAttribute('data-cut',r.width>0&&r.width<vr-vl&&(r.left<vl||r.right>vr));});}
   prev.addEventListener('click',function(){list.scrollBy({left:-list.clientWidth*0.7,behavior:'smooth'});});
   next.addEventListener('click',function(){list.scrollBy({left:list.clientWidth*0.7,behavior:'smooth'});});
   list.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
@@ -16761,7 +16761,7 @@ body nav.tabbar .tb-arrow[hidden]{display:none}
   var host=list.parentNode; if(host.querySelector('.tb-arrow')) return;
   function mk(cls,lab,ch){var b=document.createElement('button');b.type='button';b.className='tb-arrow '+cls;b.setAttribute('aria-label',lab);b.innerHTML='<span aria-hidden="true">'+ch+'</span>';host.appendChild(b);return b;}
   var prev=mk('tb-prev','Earlier tabs','‹'), next=mk('tb-next','More tabs','›');
-  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;}
+  function upd(){var max=list.scrollWidth-list.clientWidth-2;prev.hidden=list.scrollLeft<=2;next.hidden=list.scrollLeft>=max;var b=list.getBoundingClientRect(),vl=b.left+(prev.hidden?-9:34),vr=b.right-(next.hidden?-9:34);[].forEach.call(list.querySelectorAll('.tab'),function(t){var r=t.getBoundingClientRect();t.toggleAttribute('data-cut',r.width>0&&r.width<vr-vl&&(r.left<vl||r.right>vr));});}
   prev.addEventListener('click',function(){list.scrollBy({left:-list.clientWidth*0.7,behavior:'smooth'});});
   next.addEventListener('click',function(){list.scrollBy({left:list.clientWidth*0.7,behavior:'smooth'});});
   list.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
