@@ -23,7 +23,7 @@
     {key:'headcorn',        name:'Headcorn Airshow',               where:'Headcorn Aerodrome, Kent',      slug:'headcorn-air-show',       live:true}
   ];
   var GUIDES=[
-    {key:'find',        name:'Find your Air Show',          where:'Every show we cover',            slug:FIND,                          live:true},
+    {key:'find',        name:'Featured Airshows',           where:'The shows with their own guide',            slug:FIND,                          live:true},
     {key:'airshow-photography-hub', name:'Airshow Photography Hub', where:'Beginner guide, kit and photo tools', slug:'airshow-photography-hub', live:true},
     {key:'new-to-aviation-photography', name:'New to Aviation Photography', where:'Settings, kit and planning', slug:'new-to-aviation-photography', live:false},
     {key:'first',       name:'Planning your first air show', where:'Start here if you are new',     slug:'planning-your-first-airshow', live:true},
@@ -125,7 +125,7 @@
     sec.id='xl-band';sec.setAttribute('aria-label','More air shows');
     sec.innerHTML='<div class="xl-wrap"><div><h2>More air <span>shows</span></h2>'
       +'<p class="xl-lede">Planning more than one this year? Every guide follows the same layout, so you can compare travel, parking and where to watch at a glance.</p>'
-      +'<a class="xl-find" href="'+SITE+FIND+'" target="_top">Find your Air Show</a></div>'
+      +'<a class="xl-find" href="'+SITE+FIND+'" target="_top">Featured Airshows</a></div>'
       +'<div><ul>'+shows.map(li).join('')+'</ul>'
       +(guides.length?'<h3>Visitor guides</h3><ul>'+guides.filter(function(g){return g.key!=='find';}).map(li).join('')+'</ul>':'')
       +'</div></div>';

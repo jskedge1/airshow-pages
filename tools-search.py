@@ -41,8 +41,8 @@ PAGES = [
     ('/blackpool-air-show', 'camping-layout/blackpool.html', SHOWS, 'Blackpool Air Show', None, 'Blackpool Lancashire seafront promenade free'),
     ('/international-ayr-show', 'camping-layout/ayr.html', SHOWS, 'International Ayr Show', None, 'Ayr Scotland Ayrshire seafront free Festival of Flight'),
 
-    ('/air-shows-guides', 'find-your-airshow.html', SHOWS, 'Find Your Airshow', 'Every show I cover in one place, so you can compare them.', 'find choose compare list all shows featured'),
-    ('/uk-airshow-calendar', 'uk-airshow-calendar.html', TOOLS, 'UK Airshow Calendar 2027', 'Every UK airshow date for the 2027 season.', 'calendar dates 2027 season when'),
+    ('/air-shows-guides', 'find-your-airshow.html', SHOWS, 'Featured Airshows', 'Every show I cover in one place, so you can compare them.', 'choose compare featured shows show guides'),
+    ('/uk-airshow-calendar', 'uk-airshow-calendar.html', TOOLS, 'Find Your Airshow: UK Airshow Calendar 2027', 'Every UK airshow date for the 2027 season.', 'calendar dates 2027 season when find your airshow every show near me'),
     ('/airshow-map', 'airshow-map.html', TOOLS, 'UK Airshow Map', 'Find the shows near you on a map.', 'map near me nearby location'),
     ('/airshow-news', 'airshow-news.html', TOOLS, 'Airshow News', 'The latest updates from the shows, checked every day.', 'news updates latest announcements'),
     ('/show-day-live', 'show-day.html', TOOLS, 'Show Day Live', None, 'show day live running order timings today flying display times'),

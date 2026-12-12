@@ -41,7 +41,7 @@ GROUPS = [
             ('lineup', 'When are the aircraft line up and flying times announced?', [
                 "Line ups build over the months before a show and can change right up to the weekend. Flying times usually come out a day or two before.",
                 "I keep the line up on every show page up to date. If you join My Airshow Hub you can add the aircraft you don't want to miss to your must see list and get a note when they are confirmed.",
-            ], ('Find your airshow', '/air-shows-guides')),
+            ], ('Featured Airshows', '/air-shows-guides')),
             ('dropped-out', 'What happens if an aircraft I wanted to see drops out?', [
                 "It happens more than you would think. Aircraft cancel for weather, faults or operational reasons, sometimes on the morning of the show.",
                 "Most shows say in their terms that a change to the line up isn't grounds for a refund. I would never book a show for one aircraft alone, and please see the rules before you buy.",
@@ -77,7 +77,7 @@ GROUPS = [
             ('sat-nav', 'What should I put in my sat nav?', [
                 "The postcode or what3words for your car park, not the airfield's own address. The address can take you round to the wrong side of the site, and at a big show that can cost you an hour.",
                 "Every show page lists the car park postcodes and what3words.",
-            ], ('Find your airshow', '/air-shows-guides')),
+            ], ('Featured Airshows', '/air-shows-guides')),
             ('exit-queue', 'How do I avoid the queue to leave?', [
                 "My answer is to stay longer. When the flying ends, thousands of people head for the car parks at the same moment. Give it an hour and you'll drive straight out.",
                 "I spend that hour on the static display and watching the aircraft taxi back in. If you have to get away quickly, park near the exit and pack up during the last display.",
@@ -163,12 +163,12 @@ GROUPS = [
         'line': 'Parking, viewing areas, carers and getting around',
         'intro': "Every show does this a little differently, and some need you to get in touch before the day. I check each one on its show page.",
         'photo': (IMG + 'guide-img/accessible-viewing.jpg', 'A raised accessible viewing platform on an airfield crowd line with wheelchair users and their families watching a display', 'An accessible viewing area on the crowd line. AI generated for a visual look.'),
-        'guide': ('Find your airshow', '/air-shows-guides'),
+        'guide': ('Featured Airshows', '/air-shows-guides'),
         'qs': [
             ('blue-badge', 'Is there disabled parking?', [
                 "Most shows have Blue Badge parking closer to the gate, but the spaces are limited.",
                 "Some shows want you to contact them with proof before the day, others are first come, first served. Each show page tells you which.",
-            ], ('Find your airshow', '/air-shows-guides')),
+            ], ('Featured Airshows', '/air-shows-guides')),
             ('viewing-area', 'Are there accessible viewing areas?', [
                 "Many of the bigger shows have a viewing area for wheelchair users and their carers, often with accessible toilets close by. Some need booking, so I would ask the show early as they fill up.",
             ], None),
@@ -285,7 +285,7 @@ GROUPS = [
             ], None),
             ('photo-spot', 'Where should I stand for photos?', [
                 "With the sun behind you if you can. Every featured show page has a sun guide that shows where the sun will be through the day and which side of the aircraft will be lit.",
-            ], ('Find your airshow', '/air-shows-guides')),
+            ], ('Featured Airshows', '/air-shows-guides')),
             ('tripod', 'Should I take a tripod?', [
                 "I would leave it at home. A tripod takes up a lot of room on a busy crowd line and some seating areas don't allow them. A monopod is far easier to live with.",
             ], None),

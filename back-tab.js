@@ -43,7 +43,7 @@
   };
   var SRC = {
     home: ["Home", "The Big Guide to UK Airshows", ""],
-    find: ["Find your airshow", "All the featured shows", "air-shows-guides"],
+    find: ["Featured Airshows", "All the featured shows", "air-shows-guides"],
     calendar: ["Airshow calendar", "UK airshow dates", "uk-airshow-calendar"],
     map: ["Airshow map", "Every show on the map", "airshow-map"],
     pt: ["Public transport", "Public transport to UK airshows", "airshow-public-transport"],
