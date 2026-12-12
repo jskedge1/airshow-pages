@@ -61,7 +61,7 @@ dialog{background:var(--navy);color:var(--ink);border:1px solid var(--line);bord
 <script>
 const PAGES=__PAGES__;   // key -> {file,title,src,sid,demoHead,demoBar}
 const VIEWS=__VIEWS__;   // [{label,page,demo}]
-let VIEW=0,KEY=VIEWS[0].page,SOURCE=PAGES[KEY].src,SOURCE_ID=PAGES[KEY].sid,PAGE_FILE=PAGES[KEY].file;
+let VIEW=Math.max(0,VIEWS.findIndex(v=>location.hash==="#"+v.page)),KEY=VIEWS[VIEW].page,SOURCE=PAGES[KEY].src,SOURCE_ID=PAGES[KEY].sid,PAGE_FILE=PAGES[KEY].file;
 const ALL={},IMGS={};    // per page: edits and the images already saved
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -221,7 +221,7 @@ $("#dlBtn").onclick=async()=>{const html=build();
 
 /* ---- switch page / view ---- */
 (function(){const sel=$("#viewSel");if(VIEWS.length<2)return;sel.hidden=false;
- sel.innerHTML=VIEWS.map((v,i)=>`<option value="${i}">${esc(v.label)}</option>`).join("");
+ sel.innerHTML=VIEWS.map((v,i)=>`<option value="${i}">${esc(v.label)}</option>`).join("");sel.value=String(VIEW);
  sel.onchange=async()=>{sel.disabled=true;clearTimeout(saveT);save();await saving;sel.disabled=false;ALL[KEY]=E;IMGS[KEY]=imgSaved;VIEW=+sel.value;KEY=VIEWS[VIEW].page;SOURCE=PAGES[KEY].src;SOURCE_ID=PAGES[KEY].sid;PAGE_FILE=PAGES[KEY].file;
   E=ALL[KEY]||(()=>{const l=lget();return l&&l.src===SOURCE_ID&&l.E?{img:{},...l.E}:{text:{},attr:{},img:{},hide:{},order:[]}})();imgSaved=IMGS[KEY]||{};
   renderChanges();reload();toast("Now editing: "+VIEWS[VIEW].label)}})();

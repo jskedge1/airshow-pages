@@ -1,0 +1,32 @@
+name: Command Center sync
+# Sends the website's pages, links, 2027 dates, recent changes and latest videos
+# to the private Wix collection the Command Center app reads. See tools/command-center/README.md.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["YouTube videos"]
+    types: [completed]
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: command-center-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Send the site to the Command Center
+        env:
+          WIX_API_KEY: ${{ secrets.WIX_API_KEY }}
+        run: node tools/command-center/sync.mjs
