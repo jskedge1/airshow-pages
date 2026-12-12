@@ -126,8 +126,6 @@ h1,h2,h3,h4,p,li,dd,dt,a,button{overflow-wrap:break-word}
 .sec.navy{background:var(--navy)}
 .head{max-width:760px;margin:0 auto 52px;text-align:center}
 .title{font-size:clamp(36px,4.4vw,52px)}
-.title::after{content:"";display:block;height:20px;width:0;margin:16px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='rotate(90 12 12)' fill='%2332B4AF' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E") right center/20px 20px no-repeat,repeating-linear-gradient(90deg,var(--teal) 0 8px,transparent 8px 14px) left center/calc(100% - 26px) 2px no-repeat;transition:width 1.6s cubic-bezier(.3,.1,.2,1) .3s}
-.reveal.in .title::after,.no-io .title::after{width:170px}
 .head p{margin-top:18px;font-size:17px}
 .navy .title{color:#fff}
 .navy .head p{color:var(--soft)}
@@ -149,6 +147,8 @@ h1,h2,h3,h4,p,li,dd,dt,a,button{overflow-wrap:break-word}
 /* ===== Covers ===== */
 .cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--navy)}
 .cover img,.cover canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:transform .8s var(--ease)}
+/* a tall picture, such as a book cover, is shown whole at its own size */
+.cover img.tall{inset:0;object-fit:contain;padding:22px 0;box-sizing:border-box}
 .post:hover .cover img,.leadpost:hover .cover img,.soc:hover .cover img{transform:scale(1.06)}
 
 /* ===== Labels and meta line ===== */
@@ -331,7 +331,6 @@ h1,h2,h3,h4,p,li,dd,dt,a,button{overflow-wrap:break-word}
   html{scroll-behavior:auto}
   .hd-bg img,.hd-main>*,.keybox,.trail i{animation:none}
   .js .reveal{opacity:1;transform:none;transition:none}
-  .title::after{width:170px;transition:none}
   .post,.fact,.soc,.tile img,.cover img,.btn,.pick,.more::before{transition:none}
   .post:hover,.fact:hover,.soc:hover{transform:none}
 }
@@ -772,7 +771,7 @@ h1,h2,h3,h4,p,li,dd,dt,a,button{overflow-wrap:break-word}
       excerpt:String(p.excerpt||"").trim(), date:parseDate(p.date),
       category:String(p.category||"Guide news").trim()||"Guide news",
       tags:(Array.isArray(p.tags)?p.tags:[]).map(String).filter(Boolean).slice(0,6),
-      cover:imgUrl(p.cover), coverAlt:String(p.coverAlt||""),
+      cover:imgUrl(p.cover), coverTall:!!p.coverTall, coverAlt:String(p.coverAlt||""),
       body:body, html:html, links:Array.isArray(p.links)?p.links:[],
       minutes:+p.minutes||minutesFor(text)
     };
@@ -871,7 +870,7 @@ h1,h2,h3,h4,p,li,dd,dt,a,button{overflow-wrap:break-word}
     });
   }
   function coverHtml(p){
-    if(p.cover) return '<img src="'+esc(p.cover)+'" alt="'+esc(p.coverAlt)+'" draggable="false" data-fallback="'+esc(p.slug)+'|'+topicClass(p.category)+'">';
+    if(p.cover) return '<img'+(p.coverTall?' class="tall"':'')+' src="'+esc(p.cover)+'" alt="'+esc(p.coverAlt)+'" draggable="false" data-fallback="'+esc(p.slug)+'|'+topicClass(p.category)+'">';
     return '<canvas width="960" height="540" data-seed="'+esc(p.slug)+'" data-topic="'+topicClass(p.category)+'" role="img" aria-label="Illustration of display aircraft trailing smoke"></canvas>';
   }
 
@@ -1138,7 +1137,7 @@ h1,h2,h3,h4,p,li,dd,dt,a,button{overflow-wrap:break-word}
     return normPost({
       slug:w.slug, title:w.title, excerpt:w.excerpt, date:w.firstPublishedDate, minutes:w.minutesToRead,
       category:cats[(w.categoryIds||[])[0]]||"Guide news", tags:(w.hashtags||[]).map(function(h){return String(h).replace(/^#/,"");}),
-      cover:img?(img.id||img.url):"", coverAlt:(img&&img.altText)||(w.media&&w.media.altText)||"",
+      cover:img?(img.height>img.width&&img.id?"https://static.wixstatic.com/media/"+String(img.id).split("/").pop():(img.id||img.url)):"", coverTall:!!(img&&img.height>img.width), coverAlt:(img&&img.altText)||(w.media&&w.media.altText)||"",
       html:html, text:w.contentText||"", links:siteLinksIn(html)
     },true);
   }
