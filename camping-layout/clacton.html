@@ -445,6 +445,12 @@ h3{font-weight:700;font-size:24px;line-height:1.05}
 .areas h4{font-family:"Barlow",sans-serif;font-size:12px;letter-spacing:0;text-transform:none;color:var(--teal);margin:10px 0 4px}
 .areas div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:rgba(255,255,255,.06);padding:9px 14px;font-family:"Barlow",sans-serif;font-weight:600;font-size:14px;color:#D8E3EC}
 .areas div b{font-family:"Barlow",sans-serif;font-size:18px;color:#fff}
+/* Petrol stations and services open in Google Maps: the whole row is the link (Jack, 12 Dec 2026) */
+.areas div.has-map{position:relative;cursor:pointer}
+.areas div.has-map a{flex:0 0 100%;color:inherit;font-weight:700;font-size:16px;line-height:22px;text-decoration:underline;text-underline-offset:3px}
+.areas div.has-map a::after{content:"";position:absolute;inset:0}
+.areas div.has-map a:focus-visible{outline:0}
+.areas div.has-map:focus-within{outline:3px solid #32B4AF;outline-offset:2px}
 .d-warn{margin-top:var(--gap);background:rgba(223,51,54,.16);border-left:5px solid var(--red);padding:12px 16px;font-size:15px;line-height:23px;color:#fff}
 @media(max-width:1100px){.opt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.opt-grid{grid-template-columns:1fr}}
@@ -10785,7 +10791,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <section class="explore" id="explore" aria-label="Arrival map and information">
     <div class="wrap explore-grid">
       <aside class="explore-side">
-        <h2>Choose a topic</h2>
+        <h2>How to get to Clacton Airshow</h2>
         <p>Pick a train, bus, road or parking option and I’ll show you the planning information and where it is on Google Maps.</p>
         <div class="park-list" id="parkList" role="group" aria-label="Travel and parking options"></div>
         <p class="side-note">Temporary road closures change the usual routes in. As you come into town on the A133, I would follow the airshow signs for the Park and Ride.</p>
@@ -12146,7 +12152,7 @@ document.addEventListener('DOMContentLoaded',function(){
       text:'The seafront car parks near the display are often shut during the show, and the roads around the seafront close as well. I would suggest the Park and Ride or the West Road event car park as the easiest options.',
       place:'Clacton-on-Sea',
       areasTitle:'Main roads into Clacton',
-      areas:[['From London and the M25','Leave the M25 at junction 28 for the A12. Stay on the A12 past Chelmsford to junction 29 at Colchester, then take the A120 towards Harwich and follow the signs for the A133 to Clacton'],['Services on the way','South Weald services, a Shell garage, sits right at M25 junction 28. On the A12 there are services at Chelmsford (junction 19) and Colchester (junction 28, just before you turn off). If you come round the M25 from the Dartford Crossing, Thurrock services, between junctions 30 and 31, is the nearest full motorway services'],['From Colchester','The A133 east through Elmstead Market and Weeley into Clacton'],['From Ipswich and Suffolk','The A12 south to Colchester, then the A133'],['Coming into town','Follow the airshow signs for the Park and Ride or the West Road car park']],
+      areas:[['From London and the M25','Leave the M25 at junction 28 for the A12. Stay on the A12 past Chelmsford to junction 29 at Colchester, then take the A120 towards Harwich and follow the signs for the A133 to Clacton'],['South Weald services','A Shell garage right at M25 junction 28','Shell South Weald Services Brentwood A12 M25'],['Chelmsford services','A12 junction 19','Chelmsford Services A12 Boreham'],['Colchester services','A12 junction 28, just before you turn off','Colchester Services A12 junction 28'],['Thurrock services','Between M25 junctions 30 and 31, the nearest full motorway services if you come round from the Dartford Crossing','Thurrock Services M25'],['Petrol stations in Clacton','See the forecourts near the show on Google Maps','petrol stations in Clacton-on-Sea'],['From Colchester','The A133 east through Elmstead Market and Weeley into Clacton'],['From Ipswich and Suffolk','The A12 south to Colchester, then the A133'],['Coming into town','Follow the airshow signs for the Park and Ride or the West Road car park']],
       route:[['car','Park and Ride','Clacton Shopping Village, Stephenson Road West. For me, the easiest choice.'],
              ['car','West Road event car park','Run by Clacton-on-Sea Rotary Club, opposite Clacton Golf Club, CO15 1AJ. In 2026 it was £10 a car and £20 for vans and motorhomes.'],
              ['car','Town car parks','Council car parks such as Carnarvon Road and Wellesley Road, pay by the hour.']],
@@ -12252,7 +12258,7 @@ document.addEventListener('DOMContentLoaded',function(){
       +(t.id==='rail'?'<div class="tr-box"><h4>Train route map</h4><p>Pick your station, see every train with live times, the platforms, any changes and the line it takes to Clacton-on-Sea. These times are from the winter timetable, and the summer one will be different, so please check before you travel.</p><a class="tr-btn" href="https://www.ukairshowguide.co.uk/train-to-clacton" target="_top"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="4" y="2" width="12" height="12" rx="2.5" fill="#fff"/><rect x="5.6" y="3.6" width="8.8" height="4.4" fill="#13293C"/><rect x="5.4" y="10" width="9.2" height="2.2" fill="#32B4AF"/><path d="M7 15l-2 3M13 15l2 3" stroke="#fff" stroke-width="1.6"/></svg></span><span class="tr-txt">Train route details<small>Greater Anglia trains only</small></span><i aria-hidden="true">→</i></a></div>':'')
       +(t.id==='car'?'<div class="tr-box"><h4>Road map and car parks</h4><p>See every way in on a detailed map, with Street View of the junctions, the closed roads, each car park and sat nav links. Routes can change from year to year, so please check before you travel.</p><a class="tr-btn" href="https://www.ukairshowguide.co.uk/clacton-by-road" target="_top"><span class="tr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16v3H5z" fill="#fff"/><circle cx="8" cy="16" r="1.4" fill="#13293C"/><circle cx="16" cy="16" r="1.4" fill="#13293C"/></svg></span><span class="tr-txt">Road map and car parks<small>Ways in, Street View and sat nav</small></span><i aria-hidden="true">→</i></a></div>':'')
       +(t.route?jxSteps(t.route):'')
-      +(t.areas?'<div class="areas"><h4>'+esc(t.areasTitle||'Bus routes into Clacton')+'</h4>'+t.areas.map(function(a){return '<div><span>'+esc(a[0])+'</span><b>'+esc(a[1])+'</b></div>';}).join('')+'</div>':'')
+      +(t.areas?'<div class="areas"><h4>'+esc(t.areasTitle||'Bus routes into Clacton')+'</h4>'+t.areas.map(function(a){return '<div'+(a[2]?' class="has-map"':'')+'><span>'+esc(a[0])+'</span><b>'+esc(a[1])+'</b>'+(a[2]?'<a target="_blank" rel="noopener" aria-label="Open '+esc(a[0])+' in Google Maps" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a[2])+'">Open in Google Maps ↗</a>':'')+'</div>';}).join('')+'</div>':'')
       +(t.warn?'<p class="d-warn">'+esc(t.warn)+'</p>':'')
       +jxBoard(t.id)
       +((window.UKAG_TT&&window.UKAG_TT.render)?window.UKAG_TT.render('clacton',t.id):'')
@@ -14709,7 +14715,7 @@ window.LU_EXTRA = [
     hold.appendChild(grid);
     explore.appendChild(hold);
 
-    var headHTML = '<div class="xd-head"><h2>' + esc(h2 ? h2.textContent : 'Choose a topic') + '</h2><p>' + esc(intro ? intro.textContent : '') + '</p></div>';
+    var headHTML = '<div class="xd-head"><h2>' + esc(h2 ? h2.textContent : 'How to get to Clacton Airshow') + '</h2><p>' + esc(intro ? intro.textContent : '') + '</p></div>';
     var noteText = note ? note.textContent.trim() : '';
     var pickers = [];
     function current() { return all.filter(function (it) { return it.btn.getAttribute('aria-pressed') === 'true'; })[0] || all[0]; }
