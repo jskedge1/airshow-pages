@@ -9,20 +9,13 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 |---|---|
 | Royal International Air Tattoo, now The Big Guide to RIAT home page (Wix page /riat shows camping-layout/riat.html; riat.html is kept the same). Since 22 Nov 2026 both are built by `previews/big-guide-to-riat-src/golive.py`, so edit the build scripts, not these files. The old holding page is in backups/riat-holding-page-2026-11-22/ | https://jskedge1.github.io/airshow-pages/camping-layout/riat.html |
 | The Big Guide to RIAT pages (What we know, Still to come, Already booked?, Camping, Aircraft line-up), live since 22 Nov 2026, no Wix pages of their own yet so their tabs open these addresses | https://jskedge1.github.io/airshow-pages/big-guide-to-riat/ |
-| The RAF Air Show | https://jskedge1.github.io/airshow-pages/raf-cosford.html |
-| Eastbourne Airshow | https://jskedge1.github.io/airshow-pages/eastbourne.html |
-| Duxford Air Shows | https://jskedge1.github.io/airshow-pages/duxford.html |
-| Shuttleworth Air Shows | https://jskedge1.github.io/airshow-pages/shuttleworth.html |
-| Blackpool Air Show | https://jskedge1.github.io/airshow-pages/blackpool.html |
-| Southport Air Show | https://jskedge1.github.io/airshow-pages/southport.html |
-| International Ayr Show | https://jskedge1.github.io/airshow-pages/ayr.html |
-| Little Gransden Air & Car Show | https://jskedge1.github.io/airshow-pages/little-gransden.html |
 | Airshow Photography Hub (live on Wix since 19 Oct, photos in photography-hub-img/) | https://jskedge1.github.io/airshow-pages/photography-hub.html |
 | Airshow Photography Hub (previous version) | Moved to backups/old-photography-pages-2026-11-27/ on 27 Nov 2026 (not linked from anywhere; the hub frames camera-guides.html) |
 | Camping at Airshows hub (live on Wix since 19 Oct, photos in camping-hub-img/) | https://jskedge1.github.io/airshow-pages/camping-hub.html |
 | RIAT camping home page: campsite tabs, cards, show maps for Boscombe Down and Fairford, and the "List your campsite" section (no Wix page yet, planned /riat-camping; built by riat-camping-src/build.py) | https://jskedge1.github.io/airshow-pages/riat-camping/index.html |
 | RIAT campsite pages, one per campsite (sample.html shows owners what a listing looks like) | https://jskedge1.github.io/airshow-pages/riat-camping/<slug>.html |
 | Show pages, camping style layout (live on Wix since 19 Oct) | https://jskedge1.github.io/airshow-pages/camping-layout/<show>.html |
+| Old copies of 12 show pages (raf-cosford, eastbourne, duxford, shuttleworth, blackpool, southport, ayr, little-gransden, clacton, headcorn, midlands-air-festival, wales-national-airshow): since 12 Dec 2026 these only send visitors to the current guide on ukairshowguide.co.uk. Do not put facts, prices or line-ups in them, edit camping-layout/<show>.html instead. The old pages are in git history | https://jskedge1.github.io/airshow-pages/<name>.html |
 | New to Aviation Photography | Moved to backups/old-photography-pages-2026-11-27/ on 27 Nov 2026 (not linked from anywhere; the hub frames camera-guides.html) |
 | Airshow News | https://jskedge1.github.io/airshow-pages/airshow-news.html |
 | UK Airshow Map (Find your Air Show page) | https://jskedge1.github.io/airshow-pages/airshow-map.html |
@@ -128,7 +121,7 @@ Each task has one job, so no two tasks change the same thing.
 - Train to Eastbourne checks, 14:23 on the 12th, January to June 2027, then Mondays in July and August: the Eastbourne train page.
 - RIAT confirmed aircraft check, Thursdays 12:05 from February 2027: RIAT aircraft (AircraftParticipation rows with showSlug riat and the RIAT page's own list). The Morning show check never touches RIAT aircraft.
 
-Aircraft line-ups go live after every check (Jack, 20 Nov 2026). Whenever an aircraft check (the Morning show check's line-up job, weekly on Fridays and daily from March, or the Thursday RIAT check) adds, cancels or changes an aircraft, it publishes the Wix rows, updates the line-up built into the show page (the items in `var FALLBACK={type:"aircraftLineup",...}` in camping-layout/<show>.html, plus midlands-air-festival.html for Midlands, matched to each SW_SHOWS `event` by eventName), pushes to main, then opens the live GitHub Pages address to confirm the new aircraft are showing. The same applies when a line-up is updated by hand in a chat.
+Aircraft line-ups go live after every check (Jack, 20 Nov 2026). Whenever an aircraft check (the Morning show check's line-up job, weekly on Fridays and daily from March, or the Thursday RIAT check) adds, cancels or changes an aircraft, it publishes the Wix rows, updates the line-up built into the show page (the items in `var FALLBACK={type:"aircraftLineup",...}` in camping-layout/<show>.html, including camping-layout/midlands.html for Midlands, matched to each SW_SHOWS `event` by eventName), pushes to main, then opens the live GitHub Pages address to confirm the new aircraft are showing. The same applies when a line-up is updated by hand in a chat.
 Every task adds a row to AdminLog for each change. Pull with rebase before pushing, as several tasks push to this repository.
 
 ## Train and bus times (29 Oct 2026)
