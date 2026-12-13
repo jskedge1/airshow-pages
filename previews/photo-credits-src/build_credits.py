@@ -14,12 +14,14 @@ PC_NEW=PC_OLD+'''      /* Chris Murgatroyd's name stays on a saved postcard */
         cx.fillStyle = 'rgba(19,41,60,.78)'; cx.fillRect(W - 24 - cw, cy, cw, 42); cx.fillStyle = '#fff'; cx.fillText(ct, W - 10 - cw, cy + 30);
       }
 '''
+OLDER="logo(W-450,H-136,4);\n      }\n"  # five shows also hold an older copy of the postcard code, and Headcorn's page uses it
 files=[p for s in SHOWS for p in (f'camping-layout/{s}.html',f'previews/{s}-new-design-src/live-source.html')]+['aircraft-a-to-z.html','spotter-cards.html','airshow-blog.html']
 for f in files:
     o=t=rd(f); t=re.sub(r'<style id="cm-credits-css">.*?</script>\n','',t,flags=re.S)
     show='/' in f
     if show:
         if PC_NEW not in t: assert t.count(PC_OLD)>=1,(f,'postcard code'); t=t.replace(PC_OLD,PC_NEW)  # Duxford and Headcorn hold this code twice
+        if OLDER in t and OLDER+PC_NEW[len(PC_OLD):] not in t: t=t.replace(OLDER,OLDER+PC_NEW[len(PC_OLD):])
         assert t.count('<script id="kids-js">')==1,f; i=t.index('</script>',t.index('<script id="kids-js">'))+len('</script>'); i+= t[i]=='\n'; t=t[:i]+BLOCK+t[i:]
     else: assert t.count('</body>')==1,f; t=t.replace('</body>',BLOCK+'</body>')
     print('same' if t==o else 'changed',f)
