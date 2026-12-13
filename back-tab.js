@@ -28,13 +28,13 @@
   /* ---------- where a visitor can come from ---------- */
   var SHOWS = {
     riat: ["Royal International Air Tattoo", "riat"],
-    cosford: ["RAF Cosford Air Show", "cosfordairshow"],
+    cosford: ["The RAF Air Show", "cosfordairshow"],
     duxford: ["IWM Duxford Air Shows", "duxfordairshows"],
     shuttleworth: ["Shuttleworth Air Shows", "shuttleworthairshows"],
     gransden: ["Little Gransden Air and Car Show", "little-gransden-air-and-car-show"],
     eastbourne: ["Eastbourne Airshow", "eastbourneairshow"],
     clacton: ["Clacton Air Show", "clactonairshow"],
-    wales: ["Wales National Airshow", "walesairshow"],
+    wales: ["Wales Airshow", "walesairshow"],
     midlands: ["Midlands Air Festival", "midlandsairfestival"],
     blackpool: ["Blackpool Air Show", "blackpool-air-show"],
     southport: ["Southport Air Show", "southport-air-show"],

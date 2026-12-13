@@ -15,64 +15,115 @@
 <style>
   html, body {
     margin: 0; height: 100%; background: #000; color: #666;
-    font: 15px/1.4 -apple-system, system-ui, sans-serif;
+    font: 16px/1.4 -apple-system, system-ui, sans-serif;
     overflow: hidden; overscroll-behavior: none;
     -webkit-user-select: none; user-select: none;
     -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
   }
-  /* The camera feed stays live but is never shown. */
-  #feed { position: fixed; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
-  #pad { position: fixed; inset: 0; background: #000; cursor: none; touch-action: none; }
+  button {
+    font: inherit; color: #bbb; background: #161616; border: 1px solid #2a2a2a;
+    border-radius: 12px; padding: 11px 16px; cursor: pointer;
+  }
+  button:active { filter: brightness(1.3); }
+  [hidden] { display: none !important; }
+
+  /* Camera feed: invisible in dark mode, full screen when brightened. */
+  #feed { position: fixed; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; object-fit: cover; }
+  body.bright #feed { width: 100%; height: 100%; opacity: 1; }
+  #pad { position: fixed; inset: 0; cursor: none; touch-action: none; }
+  body.bright #pad { cursor: default; }
+
   #pip {
     position: fixed; top: calc(env(safe-area-inset-top) + 10px); right: 12px;
     width: 4px; height: 4px; border-radius: 50%; background: #1c1c1c; opacity: 0;
     pointer-events: none;
   }
   #pip.on { opacity: 1; }
+  #pip.rec { opacity: 1; background: #2a0000; }
 
-  #intro, #menu { position: fixed; inset: 0; background: #000; display: flex; flex-direction: column; }
-  #intro { align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 14px; }
-  #intro h1 { margin: 0; font-size: 20px; color: #999; font-weight: 600; }
-  #intro p { margin: 0; max-width: 320px; color: #555; }
-  #intro small { color: #444; max-width: 320px; }
-  button {
-    font: inherit; color: #bbb; background: #161616; border: 1px solid #2a2a2a;
-    border-radius: 10px; padding: 10px 16px; cursor: pointer;
+  /* Controls shown only in bright mode */
+  #hud {
+    position: fixed; left: 0; right: 0; bottom: 0; display: none;
+    padding: 16px 16px calc(env(safe-area-inset-bottom) + 16px);
+    background: linear-gradient(transparent, rgba(0,0,0,.6));
+    align-items: center; justify-content: space-between; gap: 12px;
   }
-  button:active { background: #222; }
-  #start { padding: 14px 28px; font-size: 17px; }
-  #err { color: #a55; max-width: 320px; }
+  body.bright #hud { display: flex; }
+  #hud button { background: rgba(0,0,0,.45); color: #fff; border-color: rgba(255,255,255,.35); }
+  #hud .shutter { width: 72px; height: 72px; border-radius: 50%; background: #fff; border: 4px solid rgba(255,255,255,.5); padding: 0; }
+  #hud .recbtn { width: 56px; height: 56px; border-radius: 50%; padding: 0; display: grid; place-items: center; }
+  #hud .recbtn::after { content: ''; width: 22px; height: 22px; border-radius: 50%; background: #e33; }
+  #hud .recbtn.on::after { border-radius: 4px; }
+  #recTime {
+    position: fixed; top: calc(env(safe-area-inset-top) + 12px); left: 50%; transform: translateX(-50%);
+    background: #e33; color: #fff; border-radius: 8px; padding: 2px 10px; font-variant-numeric: tabular-nums; display: none;
+  }
+  body.bright.recording #recTime { display: block; }
 
-  #menu { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
-  #menu header { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; align-items: center; border-bottom: 1px solid #1a1a1a; }
-  #menu header .count { margin-right: auto; color: #777; }
-  #grid { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 3px; padding: 3px; align-content: start; }
-  #grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: #111; }
-  #grid .empty { grid-column: 1 / -1; text-align: center; color: #555; padding: 40px 12px; }
-  #menu footer { padding: 10px 12px; color: #555; font-size: 13px; border-top: 1px solid #1a1a1a; }
-  #menu footer label { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
-
-  #viewer { position: fixed; inset: 0; background: #000; display: flex; flex-direction: column; touch-action: auto; }
-  #viewer img { flex: 1; min-height: 0; object-fit: contain; width: 100%; }
-  #viewer .bar { display: flex; gap: 8px; padding: 12px; justify-content: center; padding-bottom: calc(env(safe-area-inset-bottom) + 12px); }
-  #install { margin-top: 10px; padding-top: 14px; border-top: 1px solid #1a1a1a; max-width: 320px; }
+  #intro { position: fixed; inset: 0; background: #000; display: flex; flex-direction: column;
+           align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 14px; overflow-y: auto; }
+  #intro h1 { margin: 0; font-size: 22px; color: #aaa; font-weight: 600; }
+  #intro p { margin: 0; max-width: 330px; color: #666; }
+  #intro b { color: #999; }
+  #intro small { color: #444; max-width: 330px; }
+  #start { padding: 14px 32px; font-size: 18px; }
+  #err { color: #c66; max-width: 330px; }
+  #install { margin-top: 10px; padding-top: 14px; border-top: 1px solid #1a1a1a; max-width: 330px; }
   #install p { color: #777; margin: 0 0 10px; }
-  [hidden] { display: none !important; }
+
+  /* The menu is bright on purpose so you can see it. */
+  #menu { position: fixed; inset: 0; background: #f4f4f6; color: #111; display: flex; flex-direction: column;
+          padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  #menu button { background: #fff; color: #111; border: 1px solid #d4d4da; }
+  #menu button.primary { background: #111; color: #fff; border-color: #111; }
+  #menu button.danger { color: #c22; }
+  #menu .top { padding: 14px 14px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #recBar { margin: 0 14px 8px; padding: 10px 14px; border-radius: 12px; background: #e33; color: #fff;
+            display: flex; align-items: center; justify-content: space-between; font-variant-numeric: tabular-nums; }
+  #recBar button { background: #fff; color: #c22; border: 0; }
+  #menu .row { display: flex; align-items: center; gap: 8px; padding: 6px 14px; }
+  #menu .row .count { margin-right: auto; color: #555; }
+  #grid { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 3px; padding: 3px; align-content: start; }
+  #grid .tile { position: relative; aspect-ratio: 1; background: #ddd; }
+  #grid .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #grid .tile .badge { position: absolute; left: 4px; bottom: 4px; background: rgba(0,0,0,.65); color: #fff;
+                       font-size: 12px; border-radius: 6px; padding: 1px 6px; }
+  #grid .empty { grid-column: 1 / -1; text-align: center; color: #777; padding: 40px 12px; }
+  #menu details { border-top: 1px solid #ddd; padding: 10px 14px; font-size: 15px; color: #333; }
+  #menu details summary { cursor: pointer; font-weight: 600; }
+  #menu details label { display: flex; gap: 10px; align-items: center; margin: 10px 0; }
+  #menu details p { margin: 8px 0; color: #666; font-size: 14px; }
+
+  #viewer { position: fixed; inset: 0; background: #000; display: flex; flex-direction: column; }
+  #viewer .media { flex: 1; min-height: 0; display: flex; }
+  #viewer img, #viewer video { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+  #viewer .bar { display: flex; gap: 8px; padding: 12px; justify-content: center; padding-bottom: calc(env(safe-area-inset-bottom) + 12px); }
+  #viewer .bar button { background: #222; color: #fff; border-color: #333; }
 </style>
 </head>
 <body>
 <video id="feed" playsinline muted autoplay></video>
 <div id="pad"></div>
 <div id="pip"></div>
+<div id="recTime">0:00</div>
+
+<div id="hud">
+  <button id="hudMenu">Menu</button>
+  <button class="recbtn" id="hudRec" aria-label="Record video"></button>
+  <button class="shutter" id="hudShoot" aria-label="Take photo"></button>
+  <button id="hudDark">Go dark</button>
+</div>
 
 <div id="intro">
   <h1>Dark Cam</h1>
   <p>The screen goes fully black but the camera stays on.</p>
-  <p><b style="color:#888">Tap</b> anywhere to take a photo.<br>
-     <b style="color:#888">Press and hold</b> for about a second to see your photos and settings.</p>
+  <p><b>Tap</b> with one finger: take a photo.<br>
+     <b>Tap with two fingers</b>: start or stop a video.<br>
+     <b>Press and hold</b>: brighten the screen and open the menu.</p>
   <button id="start">Start</button>
   <div id="err" hidden></div>
-  <small>Turn your screen brightness right down first. Photos stay on this phone only.</small>
+  <small>Turn your screen brightness right down first. Photos and videos stay on this phone only.</small>
   <div id="install" hidden>
     <p id="installText"></p>
     <button id="installBtn" hidden>Install app</button>
@@ -80,23 +131,32 @@
 </div>
 
 <div id="menu" hidden>
-  <header>
-    <span class="count" id="count">0 photos</span>
-    <button id="flip">Switch camera</button>
+  <div id="recBar" hidden><span>&#9679; Recording <span id="recBarTime">0:00</span></span><button id="recBarStop">Stop</button></div>
+  <div class="top">
+    <button class="primary" id="mDark">Back to dark</button>
+    <button id="mBright">Brighten: show camera</button>
+    <button id="mRec">Start video</button>
+    <button id="mFlip">Switch camera</button>
+  </div>
+  <div class="row">
+    <span class="count" id="count">0 items</span>
     <button id="saveAll">Save all</button>
-    <button id="clear">Delete all</button>
-    <button id="back">Back to dark</button>
-  </header>
+    <button class="danger" id="clear">Delete all</button>
+  </div>
   <div id="grid"></div>
-  <footer>
-    <label><input type="checkbox" id="optVibrate" checked> Buzz when a photo is taken (Android)</label>
-    <label><input type="checkbox" id="optPip" checked> Tiny dim dot in the corner when a photo is taken</label>
+  <details>
+    <summary>Settings and help</summary>
+    <label><input type="checkbox" id="optPip"> Tiny dim dot in the corner when a photo is taken or a video is recording</label>
+    <label><input type="checkbox" id="optSound"> Record sound with videos</label>
     <label><input type="checkbox" id="optBurst"> Burst: each tap takes 3 photos</label>
-  </footer>
+    <p><b>Dark screen:</b> one-finger tap = photo, two-finger tap = start/stop video, hold = this menu.</p>
+    <p><b>Brighten</b> shows the camera on screen with buttons, so you can line up a shot. It can't change the phone's own brightness; use Control Centre for that.</p>
+    <p>iPhones don't let web apps use the volume buttons or vibrate, so the corner dot is the only sign a photo was taken.</p>
+  </details>
 </div>
 
 <div id="viewer" hidden>
-  <img id="big" alt="">
+  <div class="media" id="viewMedia"></div>
   <div class="bar">
     <button id="vSave">Save</button>
     <button id="vDel">Delete</button>
@@ -107,19 +167,21 @@
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const feed = $('feed'), pad = $('pad'), pip = $('pip');
+  const body = document.body, feed = $('feed'), pad = $('pad'), pip = $('pip');
   const intro = $('intro'), menu = $('menu'), viewer = $('viewer');
+  const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (_) {} };
 
   // ---------- settings ----------
-  const opts = JSON.parse(localStorage.getItem('darkcam-opts') || '{}');
-  const settings = { vibrate: opts.vibrate ?? true, pip: opts.pip ?? true, burst: opts.burst ?? false, facing: opts.facing || 'environment' };
+  const saved = JSON.parse(localStorage.getItem('darkcam-opts') || '{}');
+  const settings = {
+    pip: saved.pip ?? true, sound: saved.sound ?? true, burst: saved.burst ?? false,
+    facing: saved.facing || 'environment'
+  };
   const saveOpts = () => localStorage.setItem('darkcam-opts', JSON.stringify(settings));
-  $('optVibrate').checked = settings.vibrate;
-  $('optPip').checked = settings.pip;
-  $('optBurst').checked = settings.burst;
-  $('optVibrate').onchange = e => { settings.vibrate = e.target.checked; saveOpts(); };
-  $('optPip').onchange = e => { settings.pip = e.target.checked; saveOpts(); };
-  $('optBurst').onchange = e => { settings.burst = e.target.checked; saveOpts(); };
+  for (const [id, key] of [['optPip', 'pip'], ['optSound', 'sound'], ['optBurst', 'burst']]) {
+    $(id).checked = settings[key];
+    $(id).onchange = e => { settings[key] = e.target.checked; saveOpts(); updateRecUI(); };
+  }
 
   // ---------- storage (IndexedDB) ----------
   let dbp;
@@ -133,15 +195,15 @@
     const d = await db();
     return new Promise((res, rej) => {
       const t = d.transaction('photos', mode);
-      const out = fn(t.objectStore('photos'));
-      t.oncomplete = () => res(out && out.result);
+      const req = fn(t.objectStore('photos'));
+      t.oncomplete = () => res(req && req.result);
       t.onerror = () => rej(t.error);
     });
   };
-  const addPhoto = blob => tx('readwrite', s => s.add({ blob, time: Date.now() }));
-  const allPhotos = () => tx('readonly', s => s.getAll());
-  const delPhoto = id => tx('readwrite', s => s.delete(id));
-  const clearPhotos = () => tx('readwrite', s => s.clear());
+  const addItem = item => tx('readwrite', s => s.add({ time: Date.now(), ...item }));
+  const allItems = () => tx('readonly', s => s.getAll());
+  const delItem = id => tx('readwrite', s => s.delete(id));
+  const clearItems = () => tx('readwrite', s => s.clear());
 
   // ---------- camera ----------
   let stream = null, imageCapture = null;
@@ -150,107 +212,195 @@
     stopCamera();
     stream = await navigator.mediaDevices.getUserMedia({
       audio: false,
-      video: { facingMode: { ideal: settings.facing }, width: { ideal: 4096 }, height: { ideal: 4096 } }
+      video: { facingMode: { ideal: settings.facing }, width: { ideal: 1920 }, height: { ideal: 1080 } }
     });
     feed.srcObject = stream;
+    feed.style.transform = settings.facing === 'user' ? 'scaleX(-1)' : '';
     await feed.play().catch(() => {});
     const track = stream.getVideoTracks()[0];
     imageCapture = ('ImageCapture' in window) ? new ImageCapture(track) : null;
   }
-
   function stopCamera() {
     if (stream) stream.getTracks().forEach(t => t.stop());
     stream = null; imageCapture = null;
   }
+  const cameraLive = () => stream && stream.getVideoTracks()[0]?.readyState === 'live';
 
-  async function grabFrame() {
-    // Full-resolution still where the browser supports it (Chrome on Android), silent.
-    if (imageCapture) {
-      try { return await imageCapture.takePhoto(); } catch (_) { /* fall back to a video frame */ }
-    }
+  function frameToBlob(maxSide, quality) {
     const w = feed.videoWidth, h = feed.videoHeight;
-    if (!w || !h) throw new Error('Camera not ready');
+    if (!w || !h) return Promise.resolve(null);
+    const k = maxSide ? Math.min(1, maxSide / Math.max(w, h)) : 1;
     const c = document.createElement('canvas');
-    c.width = w; c.height = h;
-    c.getContext('2d').drawImage(feed, 0, 0, w, h);
-    return new Promise(res => c.toBlob(res, 'image/jpeg', 0.92));
+    c.width = Math.round(w * k); c.height = Math.round(h * k);
+    c.getContext('2d').drawImage(feed, 0, 0, c.width, c.height);
+    return new Promise(res => c.toBlob(res, 'image/jpeg', quality));
   }
 
-  let busy = false;
+  async function grabPhoto() {
+    // Full-resolution still where supported (Chrome on Android); otherwise a frame from the live feed.
+    if (imageCapture && !recorder) {
+      try { return await imageCapture.takePhoto(); } catch (_) {}
+    }
+    const b = await frameToBlob(0, 0.92);
+    if (!b) throw new Error('Camera not ready');
+    return b;
+  }
+
+  let shooting = false;
   async function shoot() {
-    if (busy || !stream) return;
-    busy = true;
+    if (shooting || !cameraLive()) return;
+    shooting = true;
     try {
       const n = settings.burst ? 3 : 1;
       for (let i = 0; i < n; i++) {
-        const blob = await grabFrame();
-        if (blob) await addPhoto(blob);
+        const blob = await grabPhoto();
+        await addItem({ kind: 'photo', blob });
         if (i < n - 1) await new Promise(r => setTimeout(r, 250));
       }
-      confirmShot();
-    } catch (e) {
-      if (settings.vibrate && navigator.vibrate) navigator.vibrate([40, 60, 40, 60, 40]);
+      buzz(25);
+      if (settings.pip && !recorder) { pip.classList.add('on'); setTimeout(() => pip.classList.remove('on'), 180); }
+      if (!menu.hidden) renderGrid();
+    } catch (_) {
+      buzz([40, 60, 40, 60, 40]);
     } finally {
-      busy = false;
+      shooting = false;
     }
   }
 
-  function confirmShot() {
-    if (settings.vibrate && navigator.vibrate) navigator.vibrate(25);
-    if (settings.pip) {
-      pip.classList.add('on');
-      setTimeout(() => pip.classList.remove('on'), 180);
+  // ---------- video recording ----------
+  let recorder = null, recStart = 0, recTimer = null, micStream = null;
+
+  function pickType() {
+    const types = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'];
+    return window.MediaRecorder ? (types.find(t => MediaRecorder.isTypeSupported?.(t)) || '') : null;
+  }
+
+  async function startRec() {
+    if (recorder || !cameraLive()) return;
+    const type = pickType();
+    if (type === null) { alert('This phone cannot record video in a web app.'); return; }
+    const tracks = [...stream.getVideoTracks()];
+    if (settings.sound) {
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        tracks.push(...micStream.getAudioTracks());
+      } catch (_) { micStream = null; }
     }
+    const thumb = await frameToBlob(400, 0.7);
+    const chunks = [];
+    let r;
+    try { r = new MediaRecorder(new MediaStream(tracks), type ? { mimeType: type } : undefined); }
+    catch (_) { r = new MediaRecorder(new MediaStream(tracks)); }
+    r.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    r.onstop = async () => {
+      const duration = Math.round((Date.now() - recStart) / 1000);
+      if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+      const blob = new Blob(chunks, { type: r.mimeType || type || 'video/mp4' });
+      recorder = null; clearInterval(recTimer); updateRecUI();
+      if (blob.size) await addItem({ kind: 'video', blob, thumb, duration });
+      if (!menu.hidden) renderGrid();
+    };
+    recorder = r;
+    recStart = Date.now();
+    r.start(1000);
+    buzz([20, 80, 20]);
+    recTimer = setInterval(updateRecUI, 500);
+    updateRecUI();
+  }
+
+  function stopRec() {
+    if (!recorder) return;
+    try { recorder.stop(); } catch (_) {}
+    buzz(60);
+  }
+  const toggleRec = () => recorder ? stopRec() : startRec();
+
+  const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  function updateRecUI() {
+    const on = !!recorder;
+    const t = on ? fmt(Math.floor((Date.now() - recStart) / 1000)) : '0:00';
+    body.classList.toggle('recording', on);
+    pip.classList.toggle('rec', on && settings.pip);
+    $('recTime').textContent = t;
+    $('recBarTime').textContent = t;
+    $('recBar').hidden = !on;
+    $('mRec').textContent = on ? 'Stop video' : 'Start video';
+    $('hudRec').classList.toggle('on', on);
+    $('mFlip').disabled = on;
   }
 
   // ---------- keep screen awake / fullscreen ----------
-  let wakeLock = null;
   async function keepAwake() {
-    try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (_) {}
+    try { if ('wakeLock' in navigator) await navigator.wakeLock.request('screen'); } catch (_) {}
   }
   function goFullscreen() {
     const el = document.documentElement;
     const fn = el.requestFullscreen || el.webkitRequestFullscreen;
-    if (fn && !document.fullscreenElement) fn.call(el, { navigationUI: 'hide' })?.catch?.(() => {});
+    if (fn && !document.fullscreenElement) { try { fn.call(el, { navigationUI: 'hide' })?.catch?.(() => {}); } catch (_) {} }
   }
 
   document.addEventListener('visibilitychange', async () => {
-    if (document.visibilityState === 'visible' && intro.hidden) {
+    if (document.visibilityState === 'hidden') { stopRec(); return; }
+    if (intro.hidden) {
       await keepAwake();
-      if (!stream || stream.getVideoTracks()[0]?.readyState !== 'live') openCamera().catch(() => {});
+      if (!cameraLive()) openCamera().catch(() => {});
     }
   });
 
-  // ---------- gestures on the black pad ----------
-  // Tap = photo. Hold ~0.9s = menu. Movement cancels (so a pocket brush or scroll won't fire).
-  let downAt = 0, holdTimer = null, startX = 0, startY = 0, moved = false, held = false;
+  // ---------- modes ----------
+  function goDark() { body.classList.remove('bright'); menu.hidden = true; viewer.hidden = true; goFullscreen(); }
+  function goBright() { body.classList.add('bright'); menu.hidden = true; viewer.hidden = true; }
+  async function openMenu() { menu.hidden = false; updateRecUI(); await renderGrid(); }
+
+  // ---------- gestures on the screen ----------
+  // 1-finger tap = photo, 2-finger tap = start/stop video, hold ~0.8s = menu.
+  const touches = new Map();
+  let gStart = 0, gMax = 0, gMoved = false, gHeld = false, holdTimer = null;
+
   pad.addEventListener('pointerdown', e => {
     e.preventDefault();
-    downAt = Date.now(); startX = e.clientX; startY = e.clientY; moved = false; held = false;
-    clearTimeout(holdTimer);
-    holdTimer = setTimeout(() => { held = true; if (navigator.vibrate) navigator.vibrate(10); openMenu(); }, 900);
+    if (touches.size === 0) {
+      gStart = Date.now(); gMax = 0; gMoved = false; gHeld = false;
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        if (touches.size === 1 && !gMoved) { gHeld = true; buzz(10); openMenu(); }
+      }, 800);
+    }
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    gMax = Math.max(gMax, touches.size);
+    if (touches.size > 1) clearTimeout(holdTimer);
   });
   pad.addEventListener('pointermove', e => {
-    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 20) { moved = true; clearTimeout(holdTimer); }
+    const t = touches.get(e.pointerId);
+    if (t && Math.hypot(e.clientX - t.x, e.clientY - t.y) > 25) { gMoved = true; clearTimeout(holdTimer); }
   });
-  pad.addEventListener('pointerup', e => {
-    e.preventDefault();
+  const endTouch = (e, cancelled) => {
+    if (!touches.has(e.pointerId)) return;
+    touches.delete(e.pointerId);
+    if (touches.size > 0) return;
     clearTimeout(holdTimer);
-    if (!held && !moved && Date.now() - downAt < 600) shoot();
-  });
-  pad.addEventListener('pointercancel', () => clearTimeout(holdTimer));
+    if (cancelled || gHeld || gMoved || Date.now() - gStart > 600) return;
+    if (gMax === 1) shoot();
+    else if (gMax === 2) toggleRec();
+  };
+  pad.addEventListener('pointerup', e => { e.preventDefault(); endTouch(e, false); });
+  pad.addEventListener('pointercancel', e => endTouch(e, true));
   pad.addEventListener('contextmenu', e => e.preventDefault());
-  // Keyboard / Bluetooth remote shutters usually send Enter, Space or Volume keys.
+  // iOS Safari can turn a two-finger touch into a zoom gesture; block it.
+  for (const ev of ['gesturestart', 'gesturechange']) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
+
+  // Bluetooth / keyboard shutters (these do work; the phone's own volume buttons don't reach web apps on iPhone).
   document.addEventListener('keydown', e => {
     if (!menu.hidden || !viewer.hidden || !intro.hidden) return;
-    if ([' ', 'Enter', 'AudioVolumeUp', 'AudioVolumeDown', 'VolumeUp', 'VolumeDown'].includes(e.key)) { e.preventDefault(); shoot(); }
+    if ([' ', 'Enter', 'AudioVolumeUp', 'VolumeUp'].includes(e.key)) { e.preventDefault(); shoot(); }
+    else if (['AudioVolumeDown', 'VolumeDown'].includes(e.key)) { e.preventDefault(); toggleRec(); }
   });
 
   // ---------- start ----------
   $('start').onclick = async () => {
     $('err').hidden = true;
     if (!navigator.mediaDevices?.getUserMedia) {
-      $('err').textContent = 'This browser cannot open the camera. Try Safari on iPhone or Chrome on Android.';
+      $('err').textContent = 'This browser cannot open the camera. On iPhone, use Safari.';
       $('err').hidden = false; return;
     }
     try {
@@ -259,50 +409,73 @@
       await keepAwake();
       intro.hidden = true;
     } catch (e) {
-      $('err').textContent = 'Could not open the camera: ' + (e.message || e.name) + '. Allow camera access and try again.';
+      $('err').textContent = 'Could not open the camera (' + (e.message || e.name) + '). Allow camera access and try again.';
       $('err').hidden = false;
     }
   };
 
-  // ---------- menu / gallery ----------
-  let urls = [], photos = [], current = null;
+  // ---------- bright-mode buttons ----------
+  $('hudShoot').onclick = shoot;
+  $('hudRec').onclick = toggleRec;
+  $('hudMenu').onclick = openMenu;
+  $('hudDark').onclick = goDark;
 
-  async function openMenu() {
-    menu.hidden = false;
-    await renderGrid();
-  }
-  function closeMenu() {
-    menu.hidden = true;
-    goFullscreen();
-  }
+  // ---------- menu ----------
+  $('mDark').onclick = goDark;
+  $('mBright').onclick = goBright;
+  $('mRec').onclick = toggleRec;
+  $('recBarStop').onclick = stopRec;
+  const flipLabel = () => $('mFlip').textContent = settings.facing === 'user' ? 'Camera: front' : 'Camera: back';
+  flipLabel();
+  $('mFlip').onclick = async () => {
+    if (recorder) return;
+    settings.facing = settings.facing === 'environment' ? 'user' : 'environment';
+    saveOpts(); flipLabel();
+    try { await openCamera(); } catch (_) { alert('Could not switch camera.'); }
+  };
+
+  let urls = [], items = [], current = null;
 
   async function renderGrid() {
-    urls.forEach(URL.revokeObjectURL); urls = [];
-    photos = (await allPhotos()).reverse();
-    $('count').textContent = photos.length + (photos.length === 1 ? ' photo' : ' photos');
+    urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
+    items = (await allItems()).reverse();
+    const nP = items.filter(i => i.kind !== 'video').length, nV = items.length - nP;
+    $('count').textContent = `${nP} photo${nP === 1 ? '' : 's'}, ${nV} video${nV === 1 ? '' : 's'}`;
     const grid = $('grid');
     grid.innerHTML = '';
-    if (!photos.length) {
-      grid.innerHTML = '<div class="empty">No photos yet. Go back to dark and tap the screen.</div>';
+    if (!items.length) {
+      grid.innerHTML = '<div class="empty">Nothing yet. Go back to dark and tap the screen.</div>';
       return;
     }
-    for (const p of photos) {
-      const u = URL.createObjectURL(p.blob); urls.push(u);
-      const img = document.createElement('img');
-      img.src = u; img.loading = 'lazy';
-      img.onclick = () => openViewer(p, u);
-      grid.appendChild(img);
+    for (const it of items) {
+      const tile = document.createElement('div'); tile.className = 'tile';
+      const src = it.kind === 'video' ? it.thumb : it.blob;
+      if (src) {
+        const u = URL.createObjectURL(src); urls.push(u);
+        const img = document.createElement('img'); img.src = u; img.loading = 'lazy';
+        tile.appendChild(img);
+      }
+      if (it.kind === 'video') {
+        const b = document.createElement('span'); b.className = 'badge';
+        b.textContent = '▶ ' + fmt(it.duration || 0);
+        tile.appendChild(b);
+      }
+      tile.onclick = () => openViewer(it);
+      grid.appendChild(tile);
     }
   }
 
-  function fileName(p) {
-    const d = new Date(p.time), z = n => String(n).padStart(2, '0');
-    return `IMG_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}_${p.id}.jpg`;
+  function extFor(type) { return /mp4/.test(type) ? 'mp4' : /webm/.test(type) ? 'webm' : /quicktime/.test(type) ? 'mov' : 'jpg'; }
+  function fileName(it) {
+    const d = new Date(it.time), z = n => String(n).padStart(2, '0');
+    const kind = it.kind === 'video' ? 'VID' : 'IMG';
+    const type = it.blob.type || (it.kind === 'video' ? 'video/mp4' : 'image/jpeg');
+    return `${kind}_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}_${it.id}.${extFor(type)}`;
   }
 
-  // Share sheet first (on iPhone this offers "Save Image" to Photos), download as a fallback.
-  async function savePhotos(list) {
-    const files = list.map(p => new File([p.blob], fileName(p), { type: p.blob.type || 'image/jpeg' }));
+  // Share sheet first (on iPhone it offers "Save Image" / "Save Video" to Photos), download as a fallback.
+  async function saveItems(list) {
+    const files = list.map(it => new File([it.blob], fileName(it), { type: it.blob.type || (it.kind === 'video' ? 'video/mp4' : 'image/jpeg') }));
     if (navigator.canShare && navigator.canShare({ files })) {
       try { await navigator.share({ files }); return; } catch (e) { if (e.name === 'AbortError') return; }
     }
@@ -310,39 +483,41 @@
       const a = document.createElement('a');
       a.href = URL.createObjectURL(f); a.download = f.name;
       document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
       await new Promise(r => setTimeout(r, 300));
     }
   }
 
-  function openViewer(p, u) {
-    current = p;
-    $('big').src = u;
+  let viewUrl = null;
+  function openViewer(it) {
+    current = it;
+    if (viewUrl) URL.revokeObjectURL(viewUrl);
+    viewUrl = URL.createObjectURL(it.blob);
+    const box = $('viewMedia'); box.innerHTML = '';
+    const el = document.createElement(it.kind === 'video' ? 'video' : 'img');
+    el.src = viewUrl;
+    if (it.kind === 'video') { el.controls = true; el.playsInline = true; }
+    box.appendChild(el);
+    $('vSave').textContent = it.kind === 'video' ? 'Save video' : 'Save photo';
     viewer.hidden = false;
   }
-
-  $('vClose').onclick = () => { viewer.hidden = true; current = null; };
-  $('vSave').onclick = () => current && savePhotos([current]);
+  function closeViewer() {
+    viewer.hidden = true; current = null; $('viewMedia').innerHTML = '';
+    if (viewUrl) { URL.revokeObjectURL(viewUrl); viewUrl = null; }
+  }
+  $('vClose').onclick = closeViewer;
+  $('vSave').onclick = () => current && saveItems([current]);
   $('vDel').onclick = async () => {
-    if (!current) return;
-    await delPhoto(current.id);
-    viewer.hidden = true; current = null;
-    renderGrid();
+    if (!current || !confirm('Delete this from Dark Cam?')) return;
+    await delItem(current.id);
+    closeViewer(); renderGrid();
   };
-  $('saveAll').onclick = () => photos.length && savePhotos(photos);
+  $('saveAll').onclick = () => items.length && saveItems(items);
   $('clear').onclick = async () => {
-    if (!photos.length || !confirm(`Delete all ${photos.length} photos from this app?`)) return;
-    await clearPhotos();
+    if (!items.length || !confirm(`Delete all ${items.length} photos and videos from Dark Cam?`)) return;
+    await clearItems();
     renderGrid();
   };
-  $('flip').onclick = async () => {
-    settings.facing = settings.facing === 'environment' ? 'user' : 'environment';
-    saveOpts();
-    try { await openCamera(); $('flip').textContent = settings.facing === 'user' ? 'Switch camera (front)' : 'Switch camera (back)'; }
-    catch (_) { alert('Could not switch camera.'); }
-  };
-  $('flip').textContent = settings.facing === 'user' ? 'Switch camera (front)' : 'Switch camera (back)';
-  $('back').onclick = closeMenu;
 
   // ---------- install as a Home Screen app ----------
   const standalone = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone;
@@ -354,10 +529,7 @@
     $('install').hidden = false;
   }
   let deferredPrompt = null;
-  addEventListener('beforeinstallprompt', e => {
-    e.preventDefault(); deferredPrompt = e;
-    $('installBtn').hidden = false;
-  });
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('installBtn').hidden = false; });
   $('installBtn').onclick = async () => {
     if (!deferredPrompt) return;
     deferredPrompt.prompt();

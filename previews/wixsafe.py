@@ -87,4 +87,16 @@ def wix_safe(html: str) -> str:
         out.append(m.group(0))
         last = m.end()
     out.append(_fix(html[last:]))
-    return ''.join(out)
+    # Last step (28 Nov 2026): gather every <style> at the top of the page. The page is a few MB, so on a slower
+    # connection it is drawn while still arriving, and styles sitting low in the file left the icons huge and
+    # black for several seconds. See tools-styles-first.py. The finished page looks exactly the same.
+    from importlib.util import module_from_spec, spec_from_file_location
+    from pathlib import Path
+    spec = spec_from_file_location('tools_styles_first', Path(__file__).resolve().parent.parent / 'tools-styles-first.py')
+    mod = module_from_spec(spec); spec.loader.exec_module(mod)
+    html = mod.styles_first(''.join(out))[0]
+    # Photos then go out to camping-layout/img/ as their own files (29 Nov 2026), so the page stays about 1.5 MB
+    # instead of 4 to 6 MB. See tools-extract-photos.py. The finished page looks exactly the same.
+    spec2 = spec_from_file_location('tools_extract_photos', Path(__file__).resolve().parent.parent / 'tools-extract-photos.py')
+    mod2 = module_from_spec(spec2); spec2.loader.exec_module(mod2)
+    return mod2.extract(html, Path(__file__).resolve().parent.parent / 'camping-layout' / 'img')[0]

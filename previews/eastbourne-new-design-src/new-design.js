@@ -7,7 +7,7 @@
   function txt(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
   /* one of the page's own photos by its key: an embedded <img>, or the page's PHOTO store */
   function pic(k) {
-    var i = $('img[data-pic="' + k + '"]:not([data-dup])[src^="data:"],img[data-k="' + k + '"][src^="data:"]');
+    var i = $('img[data-pic="' + k + '"]:not([data-dup])[src],img[data-k="' + k + '"][src]');
     return i ? i.getAttribute('src') : ((window.PHOTO && window.PHOTO[k]) || '');
   }
   function alt(k) { return (window.PHOTO_ALT && window.PHOTO_ALT[k]) || ''; }
@@ -242,7 +242,7 @@
   var PICS={phSun:'beachy',phCreative:'b17under',phCalc:'typhoon',phKit:'wildcat',phPack:'pier',phCheck:'spitfire',phDl:'dakota'};
   var ORDER=['beachy','b17under','typhoon','wildcat','pier','spitfire','dakota'];
   function src(k){
-    var i=document.querySelector('img[data-pic="'+k+'"][src^="data:"],img[data-k="'+k+'"][src^="data:"]');
+    var i=document.querySelector('img[data-pic="'+k+'"][src],img[data-k="'+k+'"][src]');
     return i?i.getAttribute('src'):((window.PHOTO&&window.PHOTO[k])||'');
   }
   function setup(){

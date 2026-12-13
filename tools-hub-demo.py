@@ -41,7 +41,7 @@ demo = r'''
   /* example shows: dates are examples for the preview */
   var shows = [
     ["riat", "Royal International Air Tattoo", "RIAT", "2027-07-16", "2027-07-18", "07:00"],
-    ["cosford", "RAF Cosford Air Show", "Cosford", "2027-06-13", "2027-06-13", "08:00"],
+    ["cosford", "The RAF Air Show", "Cosford", "2027-06-13", "2027-06-13", "08:00"],
     ["eastbourne", "Airbourne: Eastbourne International Airshow", "Eastbourne", "2027-08-12", "2027-08-15", "10:00"],
     ["duxford", "IWM Duxford Air Shows", "Duxford", "2027-05-22", "2027-05-23", "09:00"],
     ["shuttleworth", "Shuttleworth Air Shows", "Shuttleworth", "2027-06-06", "2027-06-06", "09:00"],

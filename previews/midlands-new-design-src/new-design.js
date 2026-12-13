@@ -245,7 +245,7 @@
   var PICS={phGuide:'spitfire',phSun:'bbmf',phCreative:'formation',phCalc:'pitts',phKit:'b17',phPack:'spitfire',phCheck:'formation',phDl:'pitts'};
   var ORDER=['spitfire','bbmf','formation','pitts','b17'];
   function src(k){
-    var i=document.querySelector('img[data-pic="'+k+'"][src^="data:"],img[data-k="'+k+'"][src^="data:"]');
+    var i=document.querySelector('img[data-pic="'+k+'"][src],img[data-k="'+k+'"][src]');
     return i?i.getAttribute('src'):'';
   }
   function setup(){
@@ -274,7 +274,7 @@
    with a photo and that spot's details under the map. Photos are Jack's own; spots without one show text only. */
 (function(){
   var PIC={}; /* Midlands has no photographers' map, so this does nothing here. Kept so the template stays the same. */
-  function src(k){var i=document.querySelector('img[data-nzpic="'+k+'"],img[data-pic="'+k+'"][src^="data:"],img[data-k="'+k+'"][src^="data:"]');return i?i.getAttribute('src'):'';}
+  function src(k){var i=document.querySelector('img[data-nzpic="'+k+'"],img[data-pic="'+k+'"][src],img[data-k="'+k+'"][src]');return i?i.getAttribute('src'):'';}
   function setup(){
     var map=document.getElementById('photoMap');if(!map){return true;}
     var svg=map.querySelector('.pmap-fig svg');if(!svg){return true;}
@@ -404,7 +404,7 @@
 
 /* Plan your day: Jack's photo behind the plan's title band (Jack, 22 Nov 2026) */
 (function(){
-  function go(){var p=document.getElementById('planner');var i=document.querySelector('img[data-pic="bbmf"][data-dup][src^="data:"]')||document.querySelector('img[data-pic="bbmf"][src^="data:"]');
+  function go(){var p=document.getElementById('planner');var i=document.querySelector('img[data-pic="bbmf"][data-dup][src]')||document.querySelector('img[data-pic="bbmf"][src]');
     if(!p||!i){return false;}p.style.setProperty('--nz-plimg','url("'+i.getAttribute('src')+'")');return true;}
   var n=0;(function t(){if(go()||++n>40){return;}setTimeout(t,250);})();
 })();

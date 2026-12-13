@@ -5,7 +5,7 @@
   function $(s, r) { return (r || D).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || D).querySelectorAll(s)); }
   function txt(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
-  function pic(k) { var w = window.PHOTO; if (w && w[k]) return w[k]; var i = $('img[data-nzpic="' + k + '"],img[data-pic="' + k + '"][src^="data:"],img[data-k="' + k + '"][src^="data:"]'); return i ? i.getAttribute('src') : ''; }
+  function pic(k) { var w = window.PHOTO; if (w && w[k]) return w[k]; var i = $('img[data-nzpic="' + k + '"],img[data-pic="' + k + '"][src],img[data-k="' + k + '"][src]'); return i ? i.getAttribute('src') : ''; }
   function alt(k) { return (window.PHOTO_ALT && window.PHOTO_ALT[k]) || ''; }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   D.documentElement.classList.add('nz');
@@ -239,7 +239,7 @@
   var ORDER=['spitfire','formation','typhoon','invader','dakota','stearman','jetpitts'];
   function src(k){
     if(window.PHOTO&&window.PHOTO[k]){return window.PHOTO[k];}
-    var i=document.querySelector('img[data-pic="'+k+'"][src^="data:"],img[data-k="'+k+'"][src^="data:"]');
+    var i=document.querySelector('img[data-pic="'+k+'"][src],img[data-k="'+k+'"][src]');
     return i?i.getAttribute('src'):'';
   }
   function setup(){
@@ -268,7 +268,7 @@
    with a photo and that spot's details under the map. Photos are Jack's own; spots without one show text only. */
 (function(){
   var PIC={};
-  function src(k){var i=document.querySelector('img[data-nzpic="'+k+'"],img[data-pic="'+k+'"][src^="data:"],img[data-k="'+k+'"][src^="data:"]');return i?i.getAttribute('src'):'';}
+  function src(k){var i=document.querySelector('img[data-nzpic="'+k+'"],img[data-pic="'+k+'"][src],img[data-k="'+k+'"][src]');return i?i.getAttribute('src'):'';}
   function setup(){
     var map=document.getElementById('photoMap');if(!map){return true;}
     var svg=map.querySelector('.pmap-fig svg');if(!svg){return true;}

@@ -22,7 +22,7 @@ const SHOWS = {
   duxford: "IWM Duxford Air Shows",
   shuttleworth: "Shuttleworth Air Shows (Old Warden)",
   midlands: "Midlands Air Festival",
-  cosford: "RAF Cosford Air Show",
+  cosford: "The RAF Air Show",
   wales: "Wales Airshow",
   riat: "Royal International Air Tattoo",
   "little-gransden": "Little Gransden Air & Car Show",

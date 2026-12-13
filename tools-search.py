@@ -28,11 +28,11 @@ SITE = 'About the guide'
 PAGES = [
     # path, file, group, title, line, extra words
     ('/riat', 'camping-layout/riat.html', SHOWS, 'Royal International Air Tattoo', None, 'RIAT Boscombe Down Wiltshire Salisbury Amesbury Fairford tattoo July military'),
-    ('/cosfordairshow', 'camping-layout/cosford.html', SHOWS, 'RAF Cosford Air Show', None, 'Cosford Shropshire RAF Museum June'),
+    ('/cosfordairshow', 'camping-layout/cosford.html', SHOWS, 'The RAF Air Show', None, 'Cosford Shropshire RAF Museum June'),
     ('/midlandsairfestival', 'camping-layout/midlands.html', SHOWS, 'Midlands Air Festival', None, 'Ragley Warwickshire balloons Alcester'),
     ('/eastbourneairshow', 'camping-layout/eastbourne.html', SHOWS, 'Eastbourne Airshow', None, 'Airbourne Eastbourne Sussex seafront beach free'),
     ('/clactonairshow', 'camping-layout/clacton.html', SHOWS, 'Clacton Air Show', None, 'Clacton Essex seafront beach free Tendring'),
-    ('/walesairshow', 'camping-layout/wales.html', SHOWS, 'Wales National Airshow', None, 'Swansea Wales seafront beach free'),
+    ('/walesairshow', 'camping-layout/wales.html', SHOWS, 'Wales Airshow', None, 'Swansea Wales seafront beach free'),
     ('/duxfordairshows', 'camping-layout/duxford.html', SHOWS, 'Duxford Air Shows', None, 'IWM Duxford Cambridgeshire Spitfire warbirds Imperial War Museum'),
     # Headcorn is not on the site for now (27 Oct 2026), so it is left out of search until its page returns.
     ('/shuttleworthairshows', 'camping-layout/shuttleworth.html', SHOWS, 'Shuttleworth Air Shows', None, 'Shuttleworth Old Warden Bedfordshire vintage evening'),
@@ -64,7 +64,7 @@ PAGES = [
 
     ('/bus-route', 'bus-routes/index.html', TRAVEL, 'Bus Route Maps', 'Every bus to the shows, with the roads it takes and where to get off.', 'bus buses route map timetable stop'),
     ('/airshow-public-transport', 'public-transport.html', TRAVEL, 'Public Transport To UK Airshows', 'Every bus and train route page, sorted by show, with a town search.', 'public transport bus train route town no car'),
-    ('/train-to-swansea', 'train-routes/wales.html', TRAVEL, 'Train To Swansea', 'Transport for Wales and GWR trains to Swansea for the Wales National Airshow.', 'train rail Swansea Wales GWR Transport for Wales station'),
+    ('/train-to-swansea', 'train-routes/wales.html', TRAVEL, 'Train To Swansea', 'Transport for Wales and GWR trains to Swansea for the Wales Airshow.', 'train rail Swansea Wales GWR Transport for Wales station'),
     ('/train-to-clacton', 'train-routes/clacton.html', TRAVEL, 'Train To Clacton', 'Greater Anglia trains to Clacton for the air show.', 'train rail Clacton Greater Anglia station'),
     ('/train-to-eastbourne', 'train-routes/eastbourne.html', TRAVEL, 'Train To Eastbourne', 'Southern trains to Eastbourne for Airbourne.', 'train rail Eastbourne Southern station Airbourne'),
     ('/train-to-cosford', 'train-routes/cosford.html', TRAVEL, 'Train To Cosford', 'West Midlands Railway trains to Cosford for the air show.', 'train rail Cosford West Midlands Railway station'),
@@ -72,8 +72,10 @@ PAGES = [
     ('/my-airshow-hub', 'my-airshow-hub.html', COMMUNITY, 'My Airshow Hub', 'Log in to plan your shows, save aircraft and follow show day updates.', 'hub log in login sign up members planner checklist account'),
     ('/my-airshow-hub?p=forum', 'forum-clean.html', COMMUNITY, 'Airshow Forum', 'Ask questions and chat with other visitors.', 'forum chat questions members community'),
     ('/groups', 'groups-header.html', COMMUNITY, 'Airshow Groups', 'A group for every show.', 'groups community'),
+    ('/blog', 'airshow-blog.html', COMMUNITY, 'Airshow Blog', 'Longer reads on planning, photography and guide news, plus my social posts.', 'blog posts articles read social facebook instagram'),
     ('/youtube', 'youtube.html', COMMUNITY, 'Airshow Videos', 'My airshow videos, sorted by show.', 'youtube videos watch'),
     ('/airshow-traders', 'traders/directory.html', COMMUNITY, 'Airshow Traders', 'Small businesses you can find at the shows.', 'traders stalls shop merch businesses'),
+    ('/supporting-small-businesses', 'supporting-small-businesses.html', COMMUNITY, 'Supporting Small Businesses', 'Museums, makers, authors and restorers I help get seen.', 'small business museum author restorer just jane lancaster book'),
     ('/how-my-airshow-hub-works', 'join-my-airshow-hub.html', COMMUNITY, 'How My Airshow Hub Works', 'How the free hub works and how to join in about a minute.', 'hub how it works join sign up free account planner'),
     ('/how-the-forum-works', 'forum-how-it-works.html', COMMUNITY, 'How The Forum Works', 'Joining, finding your group, posting and the forum rules.', 'forum how it works join post reply rules photographers corner buddy kit swap'),
     ('/join-the-team', 'join-the-team.html', COMMUNITY, 'Join The Team', 'Volunteer as a photographer, writer, video maker or show expert.', 'volunteer join team help write photos contribute'),

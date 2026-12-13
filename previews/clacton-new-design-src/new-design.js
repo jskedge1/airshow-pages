@@ -249,7 +249,7 @@
   var ORDER=['spitfire','tracker','redsmoke','dakota','formation','p40','redarrows'];
   function src(k){
     var P=window.PHOTO||{};if(P[k]){return P[k];}
-    var i=document.querySelector('img[data-pic="'+k+'"][src^="data:"],img[data-k="'+k+'"][src^="data:"]');
+    var i=document.querySelector('img[data-pic="'+k+'"][src],img[data-k="'+k+'"][src]');
     return i?i.getAttribute('src'):'';
   }
   function setup(){
@@ -280,7 +280,7 @@
    {1:'key'} using a key from window.PHOTO, or a .webp in img/ (its file name is the key). */
 (function(){
   var PIC={};
-  function src(k){var P=window.PHOTO||{};if(P[k]){return P[k];}var i=document.querySelector('img[data-nzpic="'+k+'"],img[data-pic="'+k+'"][src^="data:"],img[data-k="'+k+'"][src^="data:"]');return i?i.getAttribute('src'):'';}
+  function src(k){var P=window.PHOTO||{};if(P[k]){return P[k];}var i=document.querySelector('img[data-nzpic="'+k+'"],img[data-pic="'+k+'"][src],img[data-k="'+k+'"][src]');return i?i.getAttribute('src'):'';}
   function setup(){
     var map=document.getElementById('photoMap');if(!map){return true;}
     var svg=map.querySelector('.pmap-fig svg');if(!svg){return true;}

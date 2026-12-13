@@ -245,7 +245,7 @@
   var PICS={phSun:'invader',phShows:'static_line',photoMap:'crowd_rain',phCreative:'harvard_static',phCalc:'beech18',phKit:'hangars',phPack:'vintage_bus',phCheck:'queue',phDl:'food'};
   var ORDER=['invader','static_line','crowd_rain','harvard_static','beech18','hangars','vintage_bus','queue','food'];
   function src(k){
-    var i=document.querySelector('img[data-pic="'+k+'"][src^="data:"],img[data-k="'+k+'"][src^="data:"]');
+    var i=document.querySelector('img[data-pic="'+k+'"][src],img[data-k="'+k+'"][src]');
     return i?i.getAttribute('src'):'';
   }
   function setup(){
@@ -274,7 +274,7 @@
    with a photo and that spot's details under the map. Photos are Jack's own; spots without one show text only. On Old Warden the map is the page's own airfield drawing. */
 (function(){
   var PIC={1:'invader',2:'hangars',3:'crowd_rain'};
-  function src(k){var i=document.querySelector('img[data-nzpic="'+k+'"],img[data-pic="'+k+'"][src^="data:"],img[data-k="'+k+'"][src^="data:"]');return i?i.getAttribute('src'):'';}
+  function src(k){var i=document.querySelector('img[data-nzpic="'+k+'"],img[data-pic="'+k+'"][src],img[data-k="'+k+'"][src]');return i?i.getAttribute('src'):'';}
   function setup(){
     var map=document.getElementById('photoMap');if(!map){return true;}
     var svg=map.querySelector('.pmap-fig svg');if(!svg){return true;}
@@ -404,7 +404,7 @@
 
 /* Plan your day: Jack's photo behind the plan's title band (Jack, 22 Nov 2026) */
 (function(){
-  function go(){var p=document.getElementById('planner');var i=document.querySelector('img[data-pic="harvard_static"][src^="data:"]');
+  function go(){var p=document.getElementById('planner');var i=document.querySelector('img[data-pic="harvard_static"][src]');
     if(!p||!i){return false;}p.style.setProperty('--nz-plimg','url("'+i.getAttribute('src')+'")');return true;}
   var n=0;(function t(){if(go()||++n>40){return;}setTimeout(t,250);})();
 })();

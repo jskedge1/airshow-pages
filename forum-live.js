@@ -681,7 +681,7 @@
       '<div class="fl-field"><label for="flPf">Photo</label><input type="file" id="flPf" name="file" accept="image/jpeg,image/png,image/webp"></div>' +
       '<div class="fl-field"><label for="flPt">Title</label><input type="text" id="flPt" name="title" maxlength="90" placeholder="e.g. Typhoon vapour at RIAT"></div>' +
       '<div class="fl-field"><label for="flPc2">Category</label><select id="flPc2" name="category"><option value="">Choose one</option>' + CATS.map(function (c) { return "<option>" + esc(c) + "</option>"; }).join("") + "</select></div>" +
-      '<div class="fl-field"><label for="flPs">Show</label><input type="text" id="flPs" name="showName" maxlength="80" placeholder="e.g. RAF Cosford Air Show"></div>' +
+      '<div class="fl-field"><label for="flPs">Show</label><input type="text" id="flPs" name="showName" maxlength="80" placeholder="e.g. The RAF Air Show"></div>' +
       '<div class="fl-field"><label for="flPa">Aircraft</label><input type="text" id="flPa" name="aircraft" maxlength="80"></div>' +
       '<div class="fl-row" style="gap:8px;justify-content:flex-start">' +
       '<div class="fl-field" style="flex:1 1 140px"><label for="flPcam">Camera</label><input type="text" id="flPcam" name="camera" maxlength="60"></div>' +

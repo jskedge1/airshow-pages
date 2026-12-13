@@ -184,7 +184,7 @@ def travel(p, dux, live):
              "Give yourself 10 to 20 minutes from the car parks to the showground.",
              "I would advise arriving as the gates open, as this has worked for me in the past.",
              "If you want a front row seat, I would head to the crowd line first and set up your chairs or blanket before doing anything else.",
-             "In 2026 Gate 4 was open for arrivals from about 08:00 to 10:30 and for departures from about 18:00, and the one way system usually reverses around 13:00 so you can leave through Gate 2."]
+             "Gate 4, off the A464, only lets cars in for part of the morning. The organiser gives 07:00 to 10:00 on one page and 08:00 to 10:30 on another, so I would aim to arrive between 08:00 and 10:00. It opens for leaving at about 18:00, once the flying has finished. If you need to leave earlier, use Gate 2, as the one way system usually reverses at around 13:00."]
     for t in lines:
         assert t in p.orig, t
     arrive = """
@@ -211,7 +211,7 @@ def travel(p, dux, live):
     old = re.search(r'  <section class="explore" id="explore" aria-label="Arrival map and information">\n    <div class="wrap explore-grid">\n      <aside class="explore-side">\n        <h2>Choose a topic</h2>\n        <p>(.*?)</p>\n', p.s, re.S)
     assert old
     p.rep(old.group(0), '  <section class="explore" id="explore" aria-label="Arrival map and information">\n    <div class="wrap">\n'
-          '      <div class="explore-head reveal">\n        <h2>Choose your topic</h2>\n        <p>' + old.group(1) + '</p>\n      </div>\n'
+          '      <div class="explore-head reveal">\n        <h2>How to get to The RAF Air Show</h2>\n        <p>' + old.group(1) + '</p>\n      </div>\n'
           '      <div class="explore-grid">\n        <aside class="explore-side">\n')
     i = p.s.index('<section class="explore" id="explore"')
     j = p.s.index("</section>", i)
@@ -538,7 +538,7 @@ FARES = """
 <div>
 <p class="nss-sub">Show ticket <em>Parking included</em></p>
 <div class="nss-tiles">
-<div class="nss-tile" style="--c:#E0592A"><i>Adult</i><span>Adult, 2026<b>£44</b></span></div>
+<div class="nss-tile" style="--c:#E0592A"><i>Adult</i><span>Adult, 2027<b>£50</b></span></div>
 <div class="nss-tile" style="--c:#6950A1"><i>Child</i><span>Under 16s<b>Free</b></span></div>
 <div class="nss-tile" style="--c:#2BA84A"><i>Car</i><span>Airfield parking<b>Included</b></span></div>
 <div class="nss-tile" style="--c:#44AED6;--i:#13293C"><i>Prog</i><span>Programme<b>£10</b></span></div>
@@ -566,7 +566,7 @@ FARES = """
 </div>
 </div></div></div>
 """
-FARES_FACTS = ["&pound;44 in 2026, advance only", "Under 16s go free with a paying adult, but you do need to say how many children are coming when you book.",
+FARES_FACTS = ["&pound;50 in 2027, advance only", "Under 16s go free with a paying adult, but you do need to say how many children are coming when you book.",
                "Parking on the airfield is included in the admission price.", "The souvenir programme was &pound;10 in 2026",
                "£25 a car and £35 a camper van", "£5 to walk in and £30 for a car or van",
                "These aren't official viewing areas, so you won't get the static park or the commentary.",

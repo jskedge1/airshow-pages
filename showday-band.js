@@ -6,15 +6,15 @@
   var SITE='https://www.ukairshowguide.co.uk/';
   var SHOWS={
     'riat':['riat','Royal International Air Tattoo'],
-    'cosford':['cosford','RAF Cosford Air Show'],
-    'raf-cosford':['cosford','RAF Cosford Air Show'],
+    'cosford':['cosford','The RAF Air Show'],
+    'raf-cosford':['cosford','The RAF Air Show'],
     'duxford':['duxford','Duxford Air Shows'],
     'shuttleworth':['shuttleworth','Shuttleworth Air Shows'],
     'gransden':['little-gransden','Little Gransden Air and Car Show'],
     'little-gransden':['little-gransden','Little Gransden Air and Car Show'],
     'eastbourne':['eastbourne','Eastbourne Airshow'],
     'clacton':['clacton','Clacton Air Show'],
-    'wales':['wales','Wales National Airshow'],
+    'wales':['wales','Wales Airshow'],
     'midlands':['midlands','Midlands Air Festival'],
     'blackpool':['blackpool','Blackpool Air Show'],
     'southport':['southport','Southport Air Show'],
