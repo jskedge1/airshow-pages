@@ -30,6 +30,7 @@ JSON_TYPES = {"application/json", "application/ld+json", "importmap"}
 SCRIPT_RE = re.compile(r"<script\b([^>]*)>(.*?)</script\s*>", re.S | re.I)
 TAG_RE = re.compile(r"<[a-zA-Z][^<>]*>", re.S)
 ATTR_RE = re.compile(r"""\s(href|src)\s*=\s*(["'])(.*?)\2""", re.I | re.S)
+CONCAT_RE = re.compile(r"""["'`]\s*\+""")
 SITE_URL_RE = re.compile(re.escape(SITE) + r"""([^\s"'`<>)\\]*)""")
 DASH_RE = re.compile("[\u2013\u2014]")  # en dash, em dash
 
@@ -146,6 +147,8 @@ def check_links():
             path = m.group(1)
             if any(c in path for c in "{}$+"):
                 continue
+            if CONCAT_RE.match(text, m.end()):
+                continue  # code adds to this address ('.../episode-' + n), so it is only the start of one
             seen += 1
             if path.split("?")[0].endswith("/") or path == "":
                 # a folder address, usually a prefix the code adds a file name to
