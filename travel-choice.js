@@ -1,6 +1,7 @@
 /* UK Airshow Guide: "Driving or public transport?" box (13 Dec 2026).
    One file for every page that points visitors at both ways of getting to a show.
-   Put <div class="ukag-tc"></div> where it should go and load this script.
+   Put <ukag-travel-choice></ukag-travel-choice> where it should go and load this script.
+   It is a custom element, so it also draws inside the <airshow-page> box the Wix site shows pages in.
    data-hide="guide", "public" or "budget" leaves out the link to the page you are already on.
    data-fold="1" starts it as one bar that opens when tapped (used on the show pages).
    Edit SIDES, PICKS and LINKS below; nothing else needs changing. No dashes in the text. */
@@ -204,6 +205,12 @@
     var list = document.querySelectorAll('.ukag-tc');
     if (list.length) font();
     list.forEach(render);
+  }
+
+  if (window.customElements && !customElements.get('ukag-travel-choice')) {
+    customElements.define('ukag-travel-choice', class extends HTMLElement {
+      connectedCallback() { font(); render(this); }
+    });
   }
 
   window.UKAG_TC = { render: render, all: all };
