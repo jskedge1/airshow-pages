@@ -15,7 +15,7 @@ os.chdir(ROOT)
 
 SHOWS = [
     ('riat', 'RIAT', 'Royal International Air Tattoo', 'MOD Boscombe Down, Wiltshire', 'riat',
-     'RIAT moves from RAF Fairford to MOD Boscombe Down, near Amesbury in Wiltshire, from 2027. The organisers haven’t released the travel plan for the new airfield yet, so I have taken the old Fairford trains, buses and shuttles off this page. I will add the new ones in due course.'),
+     'RIAT moves from RAF Fairford to MOD Boscombe Down, near Amesbury in Wiltshire, from 2027. The organisers say there will be rail shuttles from Swindon, Salisbury and Andover, plus Park and Ride. The times and sites are not out yet, so I have taken the old Fairford trains, buses and shuttles off this page and will add the new ones when they are confirmed.'),
     ('cosford', 'Cosford', 'The RAF Air Show', 'RAF Cosford, Shropshire', 'cosfordairshow',
      'Cosford is the easy one for the train. The station is under 300 metres from the entrance, with a train an hour each way on the Birmingham to Shrewsbury line. There are no Sunday buses, so the train really is the way in.'),
     ('midlands', 'Midlands', 'Midlands Air Festival', 'Ragley Hall, Alcester', 'midlandsairfestival',
@@ -33,7 +33,7 @@ SHOWS = [
     ('gransden', 'Little Gransden', 'Little Gransden Air & Car Show', 'Little Gransden Airfield', 'little-gransden-air-and-car-show',
      'The airfield is out in the countryside. St Neots is the nearest station and the Whippet 18 runs on weekdays and Saturdays, so for a Sunday show I would think about a taxi from the station or sharing a lift.'),
     ('headcorn', 'Headcorn', 'Headcorn Airshow', 'Headcorn Aerodrome, Kent', 'headcorn-air-show',
-     'Headcorn station is about a mile and a half from the aerodrome, with Southeastern trains from London and across Kent. I would think about how you will do that last stretch before you go, as it is a fair walk along country lanes.'),
+     'Headcorn station is about a mile and a half from the aerodrome, with Southeastern trains from London and across Kent. The last stretch is about a 30 minute walk along the A274, a 5 minute taxi or the number 12 bus, so I would decide which before you go.'),
     ('southport', 'Southport', 'Southport Air Show', 'Southport beach and pier', 'southport-air-show',
      'Merseyrail from Liverpool is the easy way in, about 10 minutes’ walk from the seafront. Lots of buses come in from Liverpool, Preston, Wigan and St Helens too.'),
     ('blackpool', 'Blackpool', 'Blackpool Air Show', 'Central Pier, Blackpool', 'blackpool-air-show',
@@ -54,8 +54,8 @@ FAQ = [
     ['Do bus passes work on show days?', 'In England the free bus pass usually works after 09:30 on weekdays and all day at weekends and on bank holidays. Airshow shuttles and Park and Ride buses are often run separately, and some don’t take passes at all, so I would check the rules for your show before you rely on it. Scotland and Wales have their own pass rules.'],
     ['Can I take a camping chair on the bus?', 'Folding chairs are usually fine, but it’s down to the driver, and space goes quickly on show days. I would keep it folded and small, and leave the big cool box at home if you’re coming by bus.'],
     ['What if I miss the last bus or train?', 'This is the one I see catch people out. Take a screenshot of the last times before you leave home, and have a local taxi number saved. Each option above has the times for the way home where I have them.'],
-    ['Are these the 2027 times?', 'Not yet. They are this winter’s timetables. Train and bus companies change their timetables twice a year, and the summer one is not the same as the winter one. Some services run at different times, and a few get added or taken away. When I last checked, the summer 2027 times had not been published. They usually come out in the spring, and I will update the pages then. Until then, please treat the times as a guide to how often things run, and check again with the company about a week before you go.'],
-    ['Is there a train route page for my show?', 'Yes. Every show with a train option now has its own train route page, and you can open it from the Train route details button on the show page. The times on those pages are winter times too, so the same advice applies.'],
+    ['Are these the 2027 times?', 'Not yet. They are from November 2026, before the timetable changed on 13 December. Train times change twice a year, and the next change is in the middle of May 2027. Some services run at different times, and a few get added or taken away. The times for shows after that change usually come out in the spring, and I will update the pages then. Until then, please treat the times as a guide to how often things run, and check again with the company about a week before you go.'],
+    ['Is there a train route page for my show?', 'Yes. Every show with a train option now has its own train route page, and you can open it from the Train route details button on the show page. The times on those pages are from November 2026 too, so the same advice applies.'],
 ]
 
 COL = {
@@ -119,7 +119,7 @@ for k, name, full, place, slug, intro in SHOWS:
         gi = [{'id': t['id']} for t in items if t['g'] == gname]
         if gi: groups.append({'name': gname, 'items': [t for t in items if t['g'] == gname]})
     buses = sorted({b[1] for lst in BR.get(k, {}).values() for b in lst})
-    ops = sorted({b[3] for lst in BR.get(k, {}).values() for b in lst})
+    ops = sorted({o for lst in BR.get(k, {}).values() for b in lst for o in re.split(r', | and (?=Adventure)', b[3])})
     station = ''
     for t in items:
         if t['g'] == 'By train':
@@ -127,8 +127,8 @@ for k, name, full, place, slug, intro in SHOWS:
             break
     facts = [['Showground', place, 'By road']]
     if station: facts.append(['Nearest station', station, 'By train'])
-    facts.append(['Bus route pages', ('%d buses' % len(buses)) if buses else 'None for this show', 'By bus'])
-    if ops: facts.append(['Bus companies', ', '.join(ops) if len(ops) < 3 else '%d companies' % len(ops), 'By bus'])
+    facts.append(['Bus route pages', ('%d bus%s' % (len(buses), '' if len(buses) == 1 else 'es')) if buses else 'None for this show', 'By bus'])
+    if ops: facts.append(['Bus companies', ' and '.join(ops) if len(ops) < 3 else '%d companies' % len(ops), 'By bus'])
     facts.append(['Train route page', 'Yes, with live times' if train_page else 'Not yet', 'By train'])
     if any(t['g'] == 'Park and Ride' for t in items):
         pr = [t for t in items if t['g'] == 'Park and Ride'][0]
@@ -138,8 +138,8 @@ for k, name, full, place, slug, intro in SHOWS:
     tag = 'Before you go'
     if k == 'riat':
         # RIAT moves to MOD Boscombe Down from 2027: no confirmed public transport yet
-        facts = [['Showground', place, 'By road'], ['Travel plans', 'Still to be announced', 'By train'], ['Bus route pages', 'Coming in due course', 'By bus']]
-        status = '<b>RIAT is moving to MOD Boscombe Down for 2027.</b> Shuttles, Park and Ride and the best stations will all change, so I would hold off booking trains until the travel plan is out.'
+        facts = [['Showground', place, 'By road'], ['Rail shuttles', 'Swindon, Salisbury and Andover', 'By train'], ['Times', 'Still to be announced', 'By train'], ['Bus route pages', 'Coming in due course', 'By bus']]
+        status = '<b>RIAT is moving to MOD Boscombe Down for 2027.</b> The rail shuttles are planned from Swindon, Salisbury and Andover, but I would hold off booking trains until the times are out.'
         note = 'The RIAT page has everything confirmed so far, and I will update this section as soon as the new travel details are released.'
         tag = 'Moving for 2027'
     data.append(dict(k=k, name=name, full=full, place=place, url=SITE + slug, intro=intro, trainPage=train_page,
@@ -148,6 +148,17 @@ for k, name, full, place, slug, intro in SHOWS:
                      tag=tag,
                      status=status,
                      note=note))
+
+# ---- wording that has moved on since the show pages were written (checked 12 December 2026)
+FIXES = json.load(open(os.path.join(HERE, 'fixes.json'), encoding='utf8'))
+def mend(x):
+    if isinstance(x, str):
+        for a, c in FIXES: x = x.replace(a, c)
+        return x
+    if isinstance(x, list): return [mend(y) for y in x]
+    if isinstance(x, dict): return {y: mend(z) for y, z in x.items()}
+    return x
+data = mend(data)
 
 # ---- page
 LINE = ['#D74949', '#00A6E2', '#2BA84A', '#F2B233', '#6950A1', '#32B4AF', '#C2255C', '#1D4F91', '#E07A1F', '#0E5F5B', '#8A6D3B', '#13293C']

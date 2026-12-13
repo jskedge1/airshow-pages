@@ -229,7 +229,7 @@
     box.addEventListener('click', function(e){ var t = e.target.closest('.px-plan-tabs button'); if (!t) return; var n = +t.getAttribute('data-i');
       [].forEach.call(box.querySelectorAll('.px-plan-tabs button'), function(q, k){ q.setAttribute('aria-selected', k === n ? 'true' : 'false'); });
       [].forEach.call(box.querySelectorAll('.px-plan-pane'), function(q, k){ q.hidden = k !== n; }); });
-    if (p) { p.className = 'px-plan-note'; p.textContent = 'These times are from the winter timetable, and the summer one will be different, so please check before you travel.'; }
+    if (p) { p.className = 'px-plan-note'; p.textContent = 'These times are from November 2026. Train times changed on 13 December 2026 and change again in May 2027, so please check before you travel.'; }
     a.innerHTML = '<span class="px-plan-go">Open the train planner<small>Start with your station</small></span><i aria-hidden="true">→</i>';
     if (planIO) planIO.observe(b); else b.classList.add('px-in');
   }
