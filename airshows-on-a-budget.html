@@ -13,7 +13,7 @@
   --navy:#13293C;--navy-deep:#0E2131;--navy-2:#1C3850;--navy-line:#2A4256;
   --teal:#32B4AF;--teal-dark:#0E5F5B;--teal-pale:#A9E3E0;--teal-wash:#E6F5F4;
   --red:#D74949;--purple:#6950A1;--purple-wash:#EFEBF6;
-  --white:#FFFFFF;--ink:#1A2731;--muted:#4E5D68;--line:#E3E9ED;--pale:#D5E1E9;--mist:#F1F4F6;
+  --pier:#44AED6;--screen:#E3F1F8;--black:#0B0D0F;--green:#2BA84A;--orange:#E07A1F;--white:#FFFFFF;--ink:#1A2731;--muted:#4E5D68;--line:#E3E9ED;--pale:#D5E1E9;--mist:#F1F4F6;
   --f:'Barlow',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--c:'Barlow Condensed','Barlow',system-ui,sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);color-scheme:light;
 }
@@ -40,7 +40,6 @@ button,input,select{font-family:var(--f)}
 .crumb{display:flex;flex-wrap:wrap;gap:6px 10px;font-weight:500;font-size:15px;color:var(--pale);margin-bottom:14px}
 .crumb a{text-decoration:none}
 .crumb a:hover{color:#fff}
-.tag{display:inline-block;background:var(--purple);color:#fff;font-weight:600;font-size:14px;padding:5px 12px;margin-bottom:14px}
 h1{font-family:var(--c);font-weight:800;text-transform:uppercase;font-size:clamp(46px,7vw,92px);line-height:.9;letter-spacing:.005em}
 h1 em{font-style:normal;color:var(--teal)}
 .lede{margin-top:16px;font-size:19px;color:#E4EDF3;max-width:56ch}
@@ -59,16 +58,23 @@ h1 em{font-style:normal;color:var(--teal)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cover .wrap>div:first-child,.cover .info{background:rgba(14,33,49,.88)}}
 @media (max-width:680px){.cover .wrap>div:first-child{padding:20px 18px 22px}}
 
-/* Jump bar */
-.jump{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid var(--navy-line)}
-.jump .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+/* Line of stops (jump bar) */
+.jump{position:sticky;top:0;z-index:20;background:#DDE4E9;box-shadow:0 16px 24px -20px rgba(19,41,60,.7)}
+.jump .wrap{display:flex;overflow-x:auto;scrollbar-width:none;padding-top:8px}
 .jump .wrap::-webkit-scrollbar{display:none}
-.jump a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:15.5px;padding:14px 16px;transition:background .3s var(--ease)}
-.jump a:hover,.jump a.on{background:var(--teal)}
+.jump a{flex:1 0 auto;display:flex;align-items:center;gap:10px;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:15.5px;line-height:1.2;padding:10px 14px 11px;border-top:5px solid var(--tc);border-right:1px solid var(--line);transition:background .3s var(--ease),color .3s var(--ease)}
+.jump a i{flex:none;display:grid;place-items:center;width:26px;height:26px;font-style:normal;font-weight:800;font-size:15px;background:var(--navy);color:#fff;transition:background .3s var(--ease)}
+.jump a:hover,.jump a.on{background:var(--navy);color:#fff}
+.jump a:hover i,.jump a.on i{background:var(--tc);color:var(--black)}
+.led{background:var(--black);color:var(--pier);font-weight:600;font-size:15.5px}
+.led .wrap{display:flex;gap:14px;padding-top:7px;padding-bottom:7px;white-space:nowrap;overflow:hidden}
+.led b{flex:none;color:#fff;font-weight:700}
+.led span{overflow:hidden;text-overflow:ellipsis}
 
 /* Sections */
-section.s{padding:72px 0 8px;scroll-margin-top:52px}
+section.s{padding:72px 0 8px;scroll-margin-top:96px}
 .sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 48px;align-items:end;margin-bottom:28px}
+h2.t .no{display:inline-grid;place-items:center;width:.95em;height:.95em;margin-right:.28em;background:var(--navy);color:#fff;font-size:.8em;vertical-align:.06em}
 h2.t{font-family:var(--c);font-weight:800;text-transform:uppercase;color:var(--red);font-size:clamp(34px,4.6vw,54px);line-height:.95;padding-left:16px;border-left:5px solid var(--red)}
 .sh p{color:var(--muted);max-width:60ch}
 .prose p+p{margin-top:12px}
@@ -77,13 +83,23 @@ h2.t{font-family:var(--c);font-weight:800;text-transform:uppercase;color:var(--r
 .tip b{display:block;color:var(--purple);font-weight:700;margin-bottom:2px}
 
 /* Why this page */
-.why{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px 56px;align-items:start}
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px 56px;align-items:start}
 .why .prose p{font-size:18px}
-.stat{background:var(--navy);color:#fff;border-top:4px solid var(--teal);padding:22px 22px 20px;box-shadow:0 24px 40px -30px rgba(19,41,60,.7)}
-.stat b{display:block;font-family:var(--c);font-weight:800;font-size:clamp(60px,7vw,88px);line-height:.9;color:var(--teal);font-variant-numeric:tabular-nums}
-.stat span{display:block;margin-top:10px;color:#E4EDF3}
-.stat a{display:inline-block;margin-top:14px;font-weight:600;color:var(--teal-pale);text-decoration:none;transition:color .3s var(--ease)}
-.stat a:hover{color:#fff}
+/* Budget board */
+.board{background:var(--black);padding:10px;color:#fff;box-shadow:0 26px 44px -28px rgba(19,41,60,.8)}
+.board .bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--screen);color:var(--navy);padding:12px 16px;font-weight:700;font-size:21px;line-height:1.2}
+.board .bh time{font-variant-numeric:tabular-nums}
+.board .bt{background:var(--purple);padding:8px 16px;font-weight:700;font-size:19px}
+.board a{display:grid;grid-template-columns:38px 86px minmax(0,1fr) auto;align-items:stretch;color:#fff;text-decoration:none;background:#0D1722;border-bottom:1px solid #223140;font-size:17.5px;font-weight:500;transition:background .3s var(--ease),color .3s var(--ease)}
+.board a>*{display:flex;align-items:center;padding:12px 0}
+.board a .n{justify-content:center;font-size:19px;font-variant-numeric:tabular-nums}
+.board a .m{justify-content:center;background:var(--mc);color:var(--mk,#fff);font-weight:700;font-size:15.5px}
+.board a .d{padding-left:16px;padding-right:10px;line-height:1.3}
+.board a .g{padding-right:16px;color:var(--pier);font-weight:600;font-size:15.5px;white-space:nowrap}
+.board a:hover,.board a:focus-visible{background:var(--screen);color:var(--navy)}
+.board a:hover .g,.board a:focus-visible .g{color:var(--navy)}
+.board .for{background:var(--navy);padding:10px 16px;font-size:16px;line-height:1.4}
+.board .for b{color:var(--pier)}
 @media (max-width:980px){.why{grid-template-columns:1fr}}
 
 /* Planner */
@@ -111,17 +127,26 @@ h2.t{font-family:var(--c);font-weight:800;text-transform:uppercase;color:var(--r
 .prices em{font-style:normal;font-size:14px;color:var(--muted)}
 .chk{display:flex;align-items:center;gap:10px;cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--teal)}
-.pout{background:var(--navy);color:#fff;padding:26px 26px 24px;display:flex;flex-direction:column;gap:16px}
-.pout .lbl{align-self:flex-start;background:var(--purple);font-weight:600;font-size:14px;padding:4px 10px}
+.pout{background:var(--black);color:#fff;padding:10px 10px 18px;display:flex;flex-direction:column;gap:14px}
+.pout>*{margin-left:14px;margin-right:14px}
+.pout .scr{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--screen);color:var(--navy);padding:12px 16px;font-weight:700;font-size:20px;line-height:1.2}
+.pout .scr span{font-weight:600;font-size:15.5px;text-align:right}
 .total{font-family:var(--c);font-weight:800;font-size:clamp(56px,7vw,84px);line-height:.9;font-variant-numeric:tabular-nums}
-.per{color:var(--teal-pale);font-weight:500}
+.per{color:var(--pier);font-weight:500}
 .bars{display:grid;gap:9px}
-.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:15px}
-.bar i{display:block;height:10px;background:var(--navy-2);position:relative;overflow:hidden}
-.bar i b{position:absolute;inset:0 auto 0 0;background:var(--teal);transition:width .6s var(--ease)}
+.bar em{font-style:normal;font-weight:700;font-size:14.5px;text-align:center;padding:3px 0;background:var(--mc);color:var(--mk,#fff)}
+.bar{display:grid;grid-template-columns:76px minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:10px;background:#1B2733;position:relative;overflow:hidden}
+.bar i b{position:absolute;inset:0 auto 0 0;background:var(--mc);transition:width .6s var(--ease)}
 .bar span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.save{background:rgba(50,180,175,.14);border-left:4px solid var(--teal);padding:12px 14px;font-size:15.5px;color:#E4EDF3}
+.save{background:#0D1722;border-left:5px solid var(--pier);padding:12px 14px;font-size:15.5px;color:#E4EDF3}
 .save b{color:#fff}
+.save:empty{display:none}
+.save.g{border-left-color:var(--green)}
+.planner{border:2px solid var(--navy)}
+.pin{border-top:5px solid var(--pier)}
+/* Getting there tips */
+.tcwrap{margin:6px 0 34px}
 .pnote{margin-top:14px;color:var(--muted);font-size:15px;max-width:70ch}
 
 /* Free shows */
@@ -196,6 +221,11 @@ footer a{color:#fff}
   .pin,.pout{padding:20px 18px}
   .more{grid-template-columns:1fr}
   section.s{padding-top:56px}
+  .board a{grid-template-columns:32px 70px minmax(0,1fr)}
+  .board a .g{display:none}
+  .board a .d{padding-right:12px;font-size:16.5px}
+  .board .bh{font-size:19px}
+  .jump a{padding:9px 12px 10px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
@@ -207,7 +237,6 @@ footer a{color:#fff}
   <div class="wrap">
     <div>
       <nav class="crumb" aria-label="Breadcrumb"><a href="https://www.ukairshowguide.co.uk/" target="_top">Home</a><span aria-hidden="true">/</span><a href="https://www.ukairshowguide.co.uk/planning-your-first-airshow" target="_top">Planning your first airshow</a><span aria-hidden="true">/</span><span>Airshows on a budget</span></nav>
-      <span class="tag">Planning guide</span>
       <h1>Airshows on a <em>budget</em></h1>
       <p class="lede">A day at an airshow doesn't have to cost a fortune. This is how I keep the cost down for a family day out, from picking the right show to what to leave at home and what is actually worth paying for.</p>
     </div>
@@ -216,7 +245,7 @@ footer a{color:#fff}
       <div class="kv"><span>Free to watch</span><span>Most seaside shows</span></div>
       <div class="kv"><span>Biggest saving</span><span>Booking early</span></div>
       <div class="kv"><span>Food and drink</span><span>Bring your own</span></div>
-      <div class="kv"><span>By train</span><span>Use a railcard</span></div>
+      <div class="kv"><span>Car or train</span><span>Compare the two</span></div>
       <div class="kv hl"><span>Watch out for</span><span>Parking costs</span></div>
     </aside>
   </div>
@@ -224,13 +253,14 @@ footer a{color:#fff}
 
 <nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#planner">Day cost planner</a>
-    <a href="#free">Free shows</a>
-    <a href="#tickets">Tickets</a>
-    <a href="#travel">Getting there</a>
-    <a href="#food">Food and drink</a>
-    <a href="#worth">Worth paying for</a>
+    <a href="#planner" style="--tc:#44AED6"><i>1</i>Day cost planner</a>
+    <a href="#free" style="--tc:#32B4AF"><i>2</i>Free shows</a>
+    <a href="#tickets" style="--tc:#D74949"><i>3</i>Tickets</a>
+    <a href="#travel" style="--tc:#2BA84A"><i>4</i>Getting there</a>
+    <a href="#food" style="--tc:#E07A1F"><i>5</i>Food and drink</a>
+    <a href="#worth" style="--tc:#A892DB"><i>6</i>Worth paying for</a>
   </div>
+  <div class="led" aria-live="off"><div class="wrap"><b>Your day</b><span id="led">Add up your day in the planner below.</span></div></div>
 </nav>
 
 <main>
@@ -244,10 +274,15 @@ footer a{color:#fff}
         <p>I focus on the free seaside airshows. For a family of four, that can be a saving of over &pound;100 on tickets alone. You will then need to budget for food, drinks and getting there.</p>
         <p>There are many ways to bring the price down when you go to an airshow, and this is the page to help you.</p>
       </div>
-      <aside class="stat" aria-label="Ticket saving at a free show">
-        <b>&pound;100+</b>
-        <span>What a family of four can save on tickets alone by choosing a free seaside airshow.</span>
-        <a href="#free">See the free shows &rarr;</a>
+      <aside class="board" aria-label="Where the savings are">
+        <div class="bh"><span>Airshows on a budget</span><time id="b-clock"></time></div>
+        <div class="bt">Where the savings are</div>
+        <a href="#free"><span class="n">1</span><span class="m" style="--mc:#32B4AF;--mk:#0B0D0F">Free</span><span class="d">Pick a free seaside show</span><span class="g">No tickets &rarr;</span></a>
+        <div class="for"><b>For</b> a family of four, that can save over &pound;100 on tickets alone</div>
+        <a href="#tickets"><span class="n">2</span><span class="m" style="--mc:#D74949">Tickets</span><span class="d">Book early for the airfield shows</span><span class="g">Pay less &rarr;</span></a>
+        <a href="#travel"><span class="n">3</span><span class="m" style="--mc:#2BA84A">Travel</span><span class="d">Driving or public transport</span><span class="g">Compare &rarr;</span></a>
+        <a href="#food"><span class="n">4</span><span class="m" style="--mc:#E07A1F;--mk:#0B0D0F">Food</span><span class="d">Bring a picnic and a water bottle</span><span class="g">Save more &rarr;</span></a>
+        <a href="#planner"><span class="n">5</span><span class="m" style="--mc:#44AED6;--mk:#0B0D0F">Plan</span><span class="d">Add up what your day will cost</span><span class="g">Start &rarr;</span></a>
       </aside>
     </div>
   </div>
@@ -256,8 +291,8 @@ footer a{color:#fff}
 <section class="s" id="planner">
   <div class="wrap">
     <div class="sh rv">
-      <h2 class="t">Day cost planner</h2>
-      <p>Before you go, have a quick play with this. Pick your show, who is coming and how you will get there, and you will see roughly what the day comes to. The prices are only my rough examples, so do type in the real ones for your show.</p>
+      <h2 class="t"><span class="no">1</span>Day cost planner</h2>
+      <p>Before you go, have a quick play with this. Pick your show, who is coming and how you will get there, and you will see roughly what the day comes to. It also tells you whether the car or public transport works out cheaper for your group. The prices are only my rough examples, so do type in the real ones for your show.</p>
     </div>
     <div class="planner rv">
       <div class="pin">
@@ -284,15 +319,18 @@ footer a{color:#fff}
           </div>
         </div>
         <div class="row">
-          <div class="lb">Getting there</div>
+          <div class="lb">Getting there<small>Both are great options, so compare the two</small></div>
           <div class="seg" role="group" aria-label="Getting there">
             <button type="button" data-travel="car" aria-pressed="true">Car</button>
-            <button type="button" data-travel="train" aria-pressed="false">Train</button>
+            <button type="button" data-travel="train" aria-pressed="false">Public transport</button>
           </div>
         </div>
         <div class="row">
-          <div class="lb" id="tr-lbl">Fuel and parking<small id="tr-note">For the whole car</small></div>
-          <div class="prices"><label class="money"><span>&pound;</span><input type="number" min="0" step="1" id="p-tr" value="35" aria-labelledby="tr-lbl"></label></div>
+          <div class="lb">Travel costs<small>Car is fuel and parking for the whole car. Train or bus is a return for each adult, with children worked out at less</small></div>
+          <div class="prices">
+            <label class="money"><span>&pound;</span><input type="number" min="0" step="1" id="p-car" value="35" aria-label="Fuel and parking for the whole car"></label><em>car</em>
+            <label class="money"><span>&pound;</span><input type="number" min="0" step="1" id="p-pt" value="28" aria-label="Return fare for each adult"></label><em>each adult</em>
+          </div>
         </div>
         <div class="row">
           <div class="lb">Food and drink</div>
@@ -322,10 +360,11 @@ footer a{color:#fff}
         </div>
       </div>
       <div class="pout" aria-live="polite">
-        <span class="lbl">Your day comes to about</span>
+        <div class="scr"><b>Your day comes to about</b><span id="scr-sum"></span></div>
         <div class="total" id="total">&pound;0</div>
         <div class="per" id="per"></div>
         <div class="bars" id="bars"></div>
+        <div class="save g" id="cmp"></div>
         <div class="save" id="save"></div>
       </div>
     </div>
@@ -336,7 +375,7 @@ footer a{color:#fff}
 <section class="s" id="free">
   <div class="wrap">
     <div class="sh rv">
-      <h2 class="t">Free shows</h2>
+      <h2 class="t"><span class="no">2</span>Free shows</h2>
       <p>If money is tight, a seaside show is the place to start. There are no tickets and no gates, so you can just turn up, find a spot on the prom or the beach and watch the whole display for nothing.</p>
     </div>
     <div class="free rv">
@@ -354,7 +393,7 @@ footer a{color:#fff}
 <section class="s" id="tickets">
   <div class="wrap">
     <div class="sh rv">
-      <h2 class="t">Saving on tickets</h2>
+      <h2 class="t"><span class="no">3</span>Saving on tickets</h2>
       <p>For the airfield shows like RIAT, Duxford and Cosford you will need a ticket. That said, there are a few easy ways to pay less for one.</p>
     </div>
     <div class="ways rv">
@@ -368,15 +407,17 @@ footer a{color:#fff}
 
 <section class="s" id="travel">
   <div class="wrap">
+    <div class="sh rv">
+      <h2 class="t"><span class="no">4</span>Getting there for less</h2>
+      <p>Getting there can easily cost more than the show itself, so it's well worth a bit of thought. Driving and public transport are both great options. Which one is cheaper depends on how many of you are going.</p>
+    </div>
+    <div class="tcwrap rv"><div class="ukag-tc" data-hide="budget"></div></div>
     <div class="split">
       <div class="rv">
-        <div class="sh" style="grid-template-columns:1fr;margin-bottom:18px"><h2 class="t">Getting there for less</h2></div>
-        <div class="prose">
-          <p>Getting there can easily cost more than the show itself, so it's well worth a bit of thought.</p>
-          <p><b>Share the car.</b> Four people in one car costs the same in parking as one person, so this can be the biggest saving of the day. The forum is a good place to find others going to the same show.</p>
-          <p><b>Use a railcard.</b> If you go by train, a Family and Friends Railcard takes money off adult fares and a lot off children's fares. Book in advance where you can, as it's usually cheaper than buying on the day.</p>
-          <p><b>Compare the parking.</b> The nearest car park is not always the cheapest. A park and ride or a car park a short walk away might work out better, and you often get away quicker at the end too.</p>
-          <p>For the full picture, have a look at my <a href="https://www.ukairshowguide.co.uk/first-airshow-getting-there" target="_top">getting there guide</a>.</p>
+        <div class="ways" style="grid-template-columns:1fr">
+          <div class="way"><span class="n">1</span><h3>Share the car</h3><p>Four people in one car costs the same in parking as one person, so this can be the biggest saving of the day. The forum is a good place to find others going to the same show.</p></div>
+          <div class="way"><span class="n">2</span><h3>Use a railcard</h3><p>If you go by train, a Family and Friends Railcard takes money off adult fares and a lot off children's fares. Book in advance where you can, as it's usually cheaper than buying on the day.</p></div>
+          <div class="way"><span class="n">3</span><h3>Compare the parking</h3><p>The nearest car park is not always the cheapest. A park and ride or a car park a short walk away might work out better, and you often get away quicker at the end too.</p></div>
         </div>
       </div>
       <figure class="rv"><img src="https://jskedge1.github.io/airshow-pages/guide-img/budget-car-park-queue.webp" alt="Visitors queuing beside parked cars at an airshow car park"></figure>
@@ -387,7 +428,7 @@ footer a{color:#fff}
 <section class="s" id="food">
   <div class="wrap">
     <div class="sh rv">
-      <h2 class="t">Food and drink</h2>
+      <h2 class="t"><span class="no">5</span>Food and drink</h2>
       <p>This is where most of the money goes on the day. Buying lunch, snacks and drinks for a family at a show can easily cost more than the tickets.</p>
     </div>
     <div class="ways rv">
@@ -403,7 +444,7 @@ footer a{color:#fff}
 <section class="s" id="worth">
   <div class="wrap">
     <div class="sh rv">
-      <h2 class="t">Worth paying for</h2>
+      <h2 class="t"><span class="no">6</span>Worth paying for</h2>
       <p>Saving money is great, but there are a few things I would always spend on. How would this affect you? Have a think about what matters most to your group.</p>
     </div>
     <div class="worth rv">
@@ -448,23 +489,31 @@ footer a{color:#fff}
 (function(){
   var st={show:'free',adults:2,kids:2,travel:'car',food:'bring'};
   var $=function(id){return document.getElementById(id)};
-  var travelDefault={car:35,train:28};
-  function num(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v}
+    function num(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v}
   function money(n){return '£'+Math.round(n).toLocaleString('en-GB')}
   function pressed(attr,val){document.querySelectorAll('['+attr+']').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute(attr)===val?'true':'false')})}
   function calc(){
     var people=st.adults+st.kids;
     var tickets=st.show==='paid'?st.adults*num('p-ta')+st.kids*num('p-tc'):0;
-    var travel=st.travel==='car'?num('p-tr'):num('p-tr')*st.adults+num('p-tr')*0.4*st.kids;
+    var car=num('p-car'),pt=num('p-pt')*st.adults+num('p-pt')*0.4*st.kids;
+    var travel=st.travel==='car'?car:pt;
     var foodEach=st.food==='bring'?num('p-fb'):num('p-fy');
     var food=foodEach*people;
     var extras=($('x-prog').checked?num('p-prog'):0)+($('x-merch').checked?num('p-merch'):0);
     var total=tickets+travel+food+extras;
     $('total').textContent=money(total);
     $('per').textContent=people?'That is about '+money(total/people)+' each for '+people+(people===1?' person':' people'):'Add at least one person';
-    var parts=[['Tickets',tickets],['Travel',travel],['Food',food],['Extras',extras]];
+    var parts=[['Tickets',tickets,'#D74949','#fff'],['Travel',travel,'#2BA84A','#fff'],['Food',food,'#E07A1F','#0B0D0F'],['Extras',extras,'#A892DB','#0B0D0F']];
     var max=Math.max.apply(null,parts.map(function(p){return p[1]}).concat([1]));
-    $('bars').innerHTML=parts.map(function(p){return '<div class="bar"><span>'+p[0]+'</span><i><b style="width:'+(p[1]/max*100)+'%"></b></i><span>'+money(p[1])+'</span></div>'}).join('');
+    $('bars').innerHTML=parts.map(function(p){return '<div class="bar" style="--mc:'+p[2]+';--mk:'+p[3]+'"><em>'+p[0]+'</em><i><b style="width:'+(p[1]/max*100)+'%"></b></i><span>'+money(p[1])+'</span></div>'}).join('');
+    var gap=Math.round(Math.abs(car-pt)),byCar=st.travel==='car';
+    $('cmp').innerHTML=!people?'':gap<1?'Driving and public transport come out about the same for your group, so pick the one that suits your day.'
+      :car<pt?(byCar?'Driving is about <b>'+money(gap)+'</b> cheaper than public transport for your group.':'What would happen if you drove? It would save your group about <b>'+money(gap)+'</b>.')
+      :(byCar?'What would happen if you went by train or bus? It would save your group about <b>'+money(gap)+'</b>.':'Public transport is about <b>'+money(gap)+'</b> cheaper than driving for your group.');
+    var who=st.adults+(st.adults===1?' adult':' adults')+(st.kids?' and '+st.kids+(st.kids===1?' child':' children'):'');
+    var sum=(st.show==='free'?'Free seaside show':'Ticketed airfield show')+', '+who+', '+(byCar?'by car':'by public transport')+', '+(st.food==='bring'?'with a picnic':'buying food there');
+    $('scr-sum').textContent=st.show==='free'?'Free seaside show':'Ticketed airfield show';
+    $('led').textContent='About '+money(total)+'. '+sum+'.';
     var diff=(num('p-fy')-num('p-fb'))*people;
     $('save').innerHTML=st.food==='bring'
       ? (diff>0?'Bringing a picnic saves you about <b>'+money(diff)+'</b> compared with buying food at the show.':'Try typing in what food costs at your show to see the difference.')
@@ -477,10 +526,7 @@ footer a{color:#fff}
     $('tk-note').textContent=off?'Nothing to pay at a free show':'Type in your show’s prices';calc();
   })});
   document.querySelectorAll('[data-travel]').forEach(function(b){b.addEventListener('click',function(){
-    var was=st.travel;st.travel=b.getAttribute('data-travel');pressed('data-travel',st.travel);
-    if(was!==st.travel&&num('p-tr')===travelDefault[was])$('p-tr').value=travelDefault[st.travel];
-    $('tr-lbl').firstChild.nodeValue=st.travel==='car'?'Fuel and parking':'Train fare';
-    $('tr-note').textContent=st.travel==='car'?'For the whole car':'Return, per adult. Children worked out at less';calc();
+    st.travel=b.getAttribute('data-travel');pressed('data-travel',st.travel);calc();
   })});
   document.querySelectorAll('[data-food]').forEach(function(b){b.addEventListener('click',function(){st.food=b.getAttribute('data-food');pressed('data-food',st.food);calc()})});
   document.querySelectorAll('[data-step]').forEach(function(b){b.addEventListener('click',function(){
@@ -489,16 +535,22 @@ footer a{color:#fff}
   document.querySelectorAll('.pin input').forEach(function(i){i.addEventListener('input',calc);i.addEventListener('change',calc)});
   calc();
 
+  /* board clock */
+  function tick(){var d=new Date(),c=$('b-clock');if(c)c.textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+  tick();setInterval(tick,30000);
+
   /* reveal on scroll */
   var rv=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});rv.forEach(function(el){io.observe(el)})}else rv.forEach(function(el){el.classList.add('in')});
 
   /* highlight the section you are in */
   var links=document.querySelectorAll('.jump a'),secs=[].map.call(links,function(a){return document.querySelector(a.getAttribute('href'))});
-  function onScroll(){var y=window.scrollY+90,cur=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+  var was=-2,bar=document.querySelector('.jump .wrap');
+  function onScroll(){var y=window.scrollY+130,cur=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)});if(cur!==was){was=cur;if(bar&&cur>=0)bar.scrollLeft=links[cur].offsetLeft-bar.offsetLeft-16}}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
 </script>
+<script src="https://jskedge1.github.io/airshow-pages/travel-choice.js"></script>
 <script src="https://jskedge1.github.io/airshow-pages/links.js"></script>
 <!-- mobile-fit: keeps every part of the page inside the screen on phones and tablets. Same block in every page and template. -->
 <style id="mobile-fit">
