@@ -28,14 +28,14 @@ GROUPS = [
             ], ('Which airshow suits you?', '/first-airshow-which-show')),
             ('book-early', 'Do I need to buy tickets in advance?', [
                 "For the big ticketed shows, yes. Some sell out, some don't sell on the gate at all, and advance tickets are often cheaper. Parking is usually booked at the same time.",
-                "The seafront shows are free to watch, so there's nothing to book apart from a car park or a paid seat if the show offers one.",
+                "Most seafront shows are free to watch, so there's nothing to book apart from a car park or a paid seat if the show offers one. Southport sold tickets in 2026, but entry is free for 2027.",
             ], None),
             ('cost', 'How much does a day at an airshow cost?', [
-                "It can vary a lot. A seafront show costs nothing to get in, so you are only paying for travel, parking and food.",
+                "It can vary a lot. Most seafront shows cost nothing to get in, so you are only paying for travel, parking and food.",
                 "A big airfield show adds up quickly for a family once tickets, parking and lunch are counted. I would advise taking a picnic and booking early. That's where most of the savings are.",
             ], ('Food and drink at airshows', '/foodanddrinkatairshows')),
             ('free-vs-paid', 'Are the free seafront shows as good as the paid ones?', [
-                "They are a different kind of day. You still get the Red Arrows and the RAF display teams at most of them, and a beach is a lovely spot for a family.",
+                "They are a different kind of day. You often get the Red Arrows and the RAF display teams too, but check the line up for your show, and a beach is a lovely spot for a family.",
                 "What you usually miss is a static display, where you can get right up close to the aircraft on the ground. If that matters to you, I would suggest an airfield show.",
             ], None),
             ('lineup', 'When are the aircraft line up and flying times announced?', [
@@ -152,7 +152,7 @@ GROUPS = [
                 "At many ticketed shows younger children get in free or cheaper with a paying adult. The ages and limits change from show to show, so take a look at the ticket page before you book.",
             ], None),
             ('keep-busy', 'What will keep them busy between displays?', [
-                "Most shows have a ground area with plenty going on. The RAF Village at shows like Eastbourne is a good one, where kids can get stickers and photos with the Red Arrows crews and find out about roles in the RAF.",
+                "Most shows have a ground area with plenty going on. The military area at shows like Eastbourne is a good one, where kids can meet the crews and find out about roles in the RAF and the Army.",
                 "I would still bring a few snacks and a game for the quieter bits, and something for the car park queue at the end.",
             ], None),
         ],
@@ -194,7 +194,7 @@ GROUPS = [
         'guide': ('Airshow security and bag searches', '/airshow-security'),
         'qs': [
             ('bag-search', 'Will my bag be searched?', [
-                "At the big ticketed shows and military bases, expect it. Smaller airfield shows may take a quick look, and seafront shows rarely check at all.",
+                "At the big ticketed shows and military bases, expect it. Smaller airfield shows may take a quick look, and the free seafront shows rarely check at all.",
                 "I've written a guide on packing so you get through the gate quicker.",
             ], ('Airshow security and bag searches', '/airshow-security')),
             ('banned', 'What am I not allowed to bring?', [
@@ -331,6 +331,10 @@ GROUPS = [
             ('join-cost', 'Does it cost anything to join?', [
                 "No, joining is free.",
             ], ('Join My Airshow Hub', '/my-airshow-hub')),
+            ('messages', 'Can I message other members?', [
+                "Yes. Tap someone's name on the forum, or find them on the Members page, then press Message. Only the two of you can read the chat.",
+                "You choose who can message you in the Settings tab of My Profile: any member, only people you follow, or nobody. If anyone makes you uneasy, block them or report the chat from the three dots at the top of it, and I will take a look.",
+            ], ('the Members page', '/community-forum?v=members')),
             ('ask', 'My question isn\'t here. Where can I ask?', [
                 "Ask in the forum, where other visitors can help, or send me a message. I read every one, and if a question keeps coming up I'll add it to this page.",
             ], ('Send me a message', '/contact-us')),
