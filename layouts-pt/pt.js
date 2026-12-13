@@ -42,6 +42,12 @@
   other.innerHTML = '<div><b>Looking at another way in?</b><span>Compare every option for getting to the show side by side</span></div><button type="button" class="px-other-go">See all ways in</button>';
   G[1].box.appendChild(other);
   other.querySelector('button').addEventListener('click', function(){ show(1, $('px-screen').parentNode); });
+
+  /* Driving or public transport box (travel-choice.js), first thing in Good to know */
+  var tc = document.createElement('div'); tc.className = 'ukag-tc px-tc'; tc.setAttribute('data-hide', 'public'); tc.style.cssText = 'max-width:1164px;width:calc(100% - 32px);margin:28px auto';
+  G[3].box.insertBefore(tc, G[3].box.firstChild);
+  if (window.UKAG_TC) window.UKAG_TC.render(tc);
+  else { var tcs = document.createElement('script'); tcs.src = 'https://jskedge1.github.io/airshow-pages/travel-choice.js'; document.body.appendChild(tcs); }
   if (jp) G[2].box.appendChild(jp);
   if (faq) G[3].box.appendChild(faq);
   if (!jp) { G[2].box.remove(); }
