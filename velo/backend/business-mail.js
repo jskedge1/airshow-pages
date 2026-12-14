@@ -108,7 +108,7 @@ const mark = async (row, changes) => (await change(COLLECTION.emails, row._id, (
 // The row is added first. It has a fixed id, so adding it is what makes sure each email goes once.
 // Returns "sent", "failed", "held" (over a limit), "dropped" (no longer makes sense) or "already".
 export async function sendEmail(kind, record, options) {
-  const { payment = null, round = "1", again = null } = options || {};
+  const { payment = null, round = "1", again = null, second = false } = options || {};
   const spec = EMAILS[kind];
   let row = again;
   let gone = false;
@@ -134,7 +134,8 @@ export async function sendEmail(kind, record, options) {
     if (!toEmail) throw new Error("There is no email address to send to.");
     if (spec.link) context.link = await bookingLink(record);
     // Within the hour the same key is used again, so if the last try did go there is still only one copy.
-    const key = keyStillGood(row) ? { keyNumber: row.keyNumber, keyDate: row.keyDate } : { keyNumber: (row.keyNumber || 0) + 1, keyDate: new Date() };
+    // sendAgain has already asked Jack about a second copy, so only his yes gets a new key.
+    const key = row.keyDate && !(second && !keyStillGood(row)) ? { keyNumber: row.keyNumber, keyDate: row.keyDate } : { keyNumber: (row.keyNumber || 0) + 1, keyDate: new Date() };
     row = await mark(row, Object.assign({ status: "sending", error: "", toEmail, tries: (row.tries || 0) + 1 }, key));
     await transmit({ mail: buildEmail(kind, context), toEmail, replyTo: spec.toJack ? cleanEmail(record.contactEmail) || PUBLIC_EMAIL : PUBLIC_EMAIL, key: `${row._id}|${key.keyNumber}` });
     gone = true;
@@ -156,8 +157,8 @@ export async function sendEmail(kind, record, options) {
 }
 
 // Looking first saves a pile of refused inserts in the log when the hourly job asks again and again.
-export async function sendOnce(kind, record, round) {
-  return (await emailWritten(kind, record, round)) ? "already" : sendEmail(kind, record, { round: round || "1" });
+export async function sendOnce(kind, record, round, payment) {
+  return (await emailWritten(kind, record, round)) ? "already" : sendEmail(kind, record, { round: round || "1", payment });
 }
 
 function emailRow(kind, record, payment, round, rest) {
@@ -170,6 +171,7 @@ function emailRow(kind, record, payment, round, rest) {
     recordId: record._id,
     paymentId: payment ? payment._id : "",
     round: String(round),
+    note: record.missingShows || "", // kept so it is still there if this has to be sent again
     toJack: !!spec.toJack,
     fromPublic: !!spec.public
   }, rest);
@@ -186,8 +188,9 @@ export async function sendAgain(id, second) {
     await mark(row, { status: "dropped", error: "The listing or booking has gone." });
     return { email: "dropped" };
   }
+  if (row.note && !(await claimed("sign up finished", record._id))) record.missingShows = row.note;
   const payment = row.paymentId ? await wixData.get(COLLECTION.payments, row.paymentId, OPTS) : null;
-  return { email: await sendEmail(row.kind, record, { payment, round: row.round, again: row }) };
+  return { email: await sendEmail(row.kind, record, { payment, round: row.round, again: row, second }) };
 }
 
 // Failed, held back, or started and never finished.

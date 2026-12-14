@@ -6,9 +6,9 @@
 import wixData from "wix-data";
 import { SEASON, artworkReminderDue, nextStage, reminderDue, seasonNoticeDue, seasonOver } from "backend/business-core";
 import { emailWritten, sendEmail, sendOnce } from "backend/business-mail";
-import { askForPayment, checkPayment, checkSpareLinks, findPayment, linksToWatch, repairPaid } from "backend/business-pay";
+import { askForPayment, askJackToCheck, checkPayment, checkSpareLinks, findPayment, linksToWatch, repairPaid } from "backend/business-pay";
 import { finishSignUp, tellAboutEnquiry } from "backend/business-signup";
-import { COLLECTION, OPTS, change } from "backend/business-store";
+import { COLLECTION, OPTS, change, findAll } from "backend/business-store";
 
 // One problem record must not stop the rest. Each is read again just before its turn, because somebody may have
 // changed it since the list was made, and saving an old copy would undo that.
@@ -40,7 +40,7 @@ async function remind(kind, record, { since, round, now, payment }) {
 }
 
 async function payments(now) {
-  const all = (await wixData.query(COLLECTION.payments).eq("season", SEASON.year).limit(1000).find(OPTS)).items;
+  const all = await findAll(() => wixData.query(COLLECTION.payments).eq("season", SEASON.year).ascending("_id"));
   const unpaid = all.filter((p) => p.status === "open" || p.status === "settling" || (p.status !== "paid" && p.status !== "check" && linksToWatch(p, now)));
   await each("payment", COLLECTION.payments, unpaid, async (found) => {
     if ((await checkPayment(found)).status !== "open") return;
@@ -52,6 +52,7 @@ async function payments(now) {
   });
   const counted = all.filter((p) => p.status === "paid" || p.status === "check");
   await each("spare link", COLLECTION.payments, counted.filter((p) => linksToWatch(p, now)), checkSpareLinks);
+  await each("payment to check", COLLECTION.payments, counted.filter((p) => p.status === "check"), askJackToCheck);
   const twoDaysAgo = now.getTime() - 2 * 864e5;
   await each("paid", COLLECTION.payments, counted.filter((p) => p.paidDate && new Date(p.paidDate).getTime() >= twoDaysAgo), repairPaid);
 }

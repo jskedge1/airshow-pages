@@ -39,20 +39,28 @@ function checkOpts(o) {
 
 function query(name) {
   const tests = [];
-  let max = 50, order = null;
+  let max = 50, from = 0, order = null;
   const q = {
     eq: (f, v) => (tests.push((r) => num(r[f]) === num(v)), q),
     ne: (f, v) => (tests.push((r) => num(r[f]) !== num(v)), q),
     ge: (f, v) => (tests.push((r) => num(r[f]) >= num(v)), q),
     hasSome: (f, vs) => (tests.push((r) => (Array.isArray(r[f]) ? r[f] : [r[f]]).some((x) => vs.includes(x))), q),
-    ascending: (f) => ((order = [f, 1]), q),
-    descending: (f) => ((order = [f, -1]), q),
-    limit: (n) => ((max = n), q),
+    ascending: (...f) => ((order = [f, 1]), q),
+    descending: (...f) => ((order = [f, -1]), q),
+    limit: (n) => {
+      if (n > 1000) throw new Error("WDE0092: the limit is 1000");
+      max = n;
+      return q;
+    },
+    skip: (n) => ((from = n), q),
     async find(o) {
       checkOpts(o);
       let items = [...table(name).values()].filter((r) => tests.every((t) => t(r)));
-      if (order) items.sort((a, b) => (num(a[order[0]]) > num(b[order[0]]) ? 1 : -1) * order[1]);
-      const found = copy(items.slice(0, max));
+      if (order) items.sort((a, b) => {
+        const f = order[0].find((x) => num(a[x]) !== num(b[x]));
+        return f ? (num(a[f]) > num(b[f]) ? 1 : -1) * order[1] : 0;
+      });
+      const found = copy(items.slice(from, from + max));
       if (world.afterRead) await world.afterRead(name, found);
       return { items: found };
     },

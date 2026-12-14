@@ -135,7 +135,8 @@ export function escapeHtml(s) {
 // the two other dots browsers accept, or four numbers with dots. A name like St.Mary is left out too, which does no harm.
 export function safeName(name, instead) {
   const v = cleanLine(name, 80);
-  return !v || /:\/\/|www\.|[^\s.][.\u3002\uFF0E\uFF61][^\s.\d]{2}|\d\.\d+\.\d+\.\d/i.test(v) ? instead : v;
+  const dots = v.replace(/[\u3002\uFF0E\uFF61]/g, ".");
+  return !v || /:\/\/|www\.|[^\s.]\.[^\s.\d]{2}|\d\.\d+\.\d+\.\d/i.test(dots) ? instead : v;
 }
 
 // Checks the advert form. Returns { error } or { booking }.
@@ -573,7 +574,7 @@ export const EMAILS = {
     ok: (c) => c.record.stage === "agreed",
     make: ({ record: r, payment: p, link }) => ({
       subject: `Thank you for agreeing, ${r.reference}`, title: "Payment is next",
-      parts: [hi(r.contactName), `Thank you. ${r.agreedName} agreed the main points on ${dateText(r.agreedDate)}.`,
+      parts: [hi(r.contactName), `Thank you. ${safeName(r.agreedName, "You")} agreed the main points on ${dateText(r.agreedDate)}.`,
         { facts: [["Reference", r.reference], ["Package", packageName(r.package)], ["Guides", guideNames(r.guides)], ["Price", `${pounds(r.amount)} for the season`], ["Points agreed", r.termsVersion]] },
         unpaid({ payment: p }) ? "You can pay securely with the button below. Once your payment is in, your booking page asks for your artwork." : LATER,
         unpaid({ payment: p }) ? { button: `Pay ${pounds(p.amount)}`, url: p.linkUrl } : null, unpaid({ payment: p }) ? NO_RENEWAL : "",

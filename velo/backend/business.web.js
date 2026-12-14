@@ -74,14 +74,18 @@ export const submitAdvert = webMethod(Permissions.Anyone, (input) => wrap(async 
   const answer = (b) => ({ sent: true, reference: b.reference, business: b.business });
   const _id = recordId("advert", i.submission, booking.contactEmail);
   const first = await wixData.get(COLLECTION.adverts, _id, OPTS);
-  if (first) {
-    await finish(first);
-    return answer(first);
-  }
+  const again = async (b) => {
+    await finish(b);
+    return answer(b);
+  };
+  if (first) return again(first);
   const open = await wixData.query(COLLECTION.adverts).eq("contactEmail", booking.contactEmail).eq("stage", "new").count(OPTS);
-  if (open >= MAX_OPEN_PER_EMAIL) fail("I already have your enquiries and will email you back. If you need to add something, reply to my email.");
   const today = await wixData.query(COLLECTION.adverts).ge("_createdDate", new Date(Date.now() - 864e5)).count(OPTS);
-  if (today >= MAX_ENQUIRIES_A_DAY) fail(`The form is very busy today. ${EMAIL_ME}`);
+  if (open >= MAX_OPEN_PER_EMAIL || today >= MAX_ENQUIRIES_A_DAY) {
+    const justNow = await wixData.get(COLLECTION.adverts, _id, OPTS); // the same form, sent twice at once, may be what filled it
+    if (justNow) return again(justNow);
+    fail(open >= MAX_OPEN_PER_EMAIL ? "I already have your enquiries and will email you back. If you need to add something, reply to my email." : `The form is very busy today. ${EMAIL_ME}`);
+  }
 
   let reference = "";
   for (let n = 0; n < 5 && !reference; n++) {
@@ -90,8 +94,7 @@ export const submitAdvert = webMethod(Permissions.Anyone, (input) => wrap(async 
   }
   if (!reference) fail("Something went wrong. Please try again in a moment.");
   const saved = await saveOnce(COLLECTION.adverts, Object.assign({}, booking, { _id, title: booking.business, reference, stage: "new", season: SEASON.year, submittedDate: new Date() }));
-  await finish(saved);
-  return answer(saved);
+  return again(saved);
 }));
 
 // The enquiry is safely saved by now, so trouble here is for the hourly job to finish, not for them to send it again.

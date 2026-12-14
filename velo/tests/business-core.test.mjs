@@ -66,7 +66,7 @@ test("references and private codes are random, and fixed ids are steady GUIDs", 
 });
 
 test("a name with anything like a web address in it is left out, and ordinary names are kept", () => {
-  for (const name of ["win at bad.example now", "bad.example. Thanks", "BAD.EXAMPLE", "https://bad.example", "www bad.example/x", "www.bad", "a@bad.example", "bad\u3002example", "bad\uFF0Eexample", "x b\u00e4d.xn--p1ai", "1.2.3.4", "go to bad.example, today", "bad.example:8080"]) assert.equal(core.safeName(name, "there"), "there", name);
+  for (const name of ["win at bad.example now", "bad.example. Thanks", "BAD.EXAMPLE", "https://bad.example", "www bad.example/x", "www.bad", "a@bad.example", "bad\u3002example", "bad\uFF0Eexample", "x b\u00e4d.xn--p1ai", "1.2.3.4", "1\u30022\u30023\u30024", "go to bad.example, today", "bad.example:8080"]) assert.equal(core.safeName(name, "there"), "there", name);
   for (const name of ["Propwash Pies", "J. Smith and Sons", "U.K. Models", "Mr. Example", "Pies for 4.50", "Smith & Co.", "No.12 Stall", "Dr. Who, Ltd."]) assert.equal(core.safeName(name, "there"), name);
 });
 

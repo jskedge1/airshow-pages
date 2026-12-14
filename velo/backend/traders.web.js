@@ -14,7 +14,7 @@ import { SEASON, fixShowId } from "backend/business-core";
 import { sendEmail } from "backend/business-mail";
 import { traderPayment, traderWentLive } from "backend/business-pay";
 import { finishSignUp, recordId, saveOnce } from "backend/business-signup";
-import { change, claimNumber, markersIn, oneAtATime } from "backend/business-store";
+import { change, claim, claimNumber, findAll, markersIn, oneAtATime } from "backend/business-store";
 
 const C = { traders: "Traders", shows: "TraderShows" };
 const OPTS = { suppressAuth: true };
@@ -200,8 +200,7 @@ async function takeFoundingPlace(trader) {
 
 async function showsFor(traderIds) {
   if (!traderIds.length) return [];
-  const res = await wixData.query(C.shows).hasSome("traderId", traderIds).ascending("sortDate").limit(1000).find(OPTS);
-  return res.items;
+  return findAll(() => wixData.query(C.shows).hasSome("traderId", traderIds).ascending("sortDate", "_id"));
 }
 
 function planOf(t) {
@@ -346,14 +345,19 @@ export const submitListing = webMethod(Permissions.Anyone, (input) => wrap(async
   const plan = ["founding", "free", "flypast", ...TOP_PLANS].includes(i.plan) ? i.plan : "free";
 
   const answer = (t) => ({ sent: true, name: t.title, founding: t.requestedPlan === "founding" });
+  const again = async (t) => {
+    await finish(t);
+    return answer(t);
+  };
   const _id = recordId("trader", i.submission, email);
   const first = await findOne(C.traders, "_id", _id);
-  if (first) {
-    await finish(first);
-    return answer(first);
-  }
+  if (first) return again(first);
   const already = await wixData.query(C.traders).eq("contactEmail", email).count(OPTS);
-  if (already >= MAX_SIGNUPS_PER_EMAIL) fail("You have already sent a listing with this email. Log in to your Trader Hub to change it, or message me.");
+  if (already >= MAX_SIGNUPS_PER_EMAIL) {
+    const justNow = await findOne(C.traders, "_id", _id); // the same form, sent twice at once, may be what filled it
+    if (justNow) return again(justNow);
+    fail("You have already sent a listing with this email. Log in to your Trader Hub to change it, or message me.");
+  }
 
   const m = await getMemberOrNull();
   let slug = slugify(listing.title);
@@ -376,8 +380,7 @@ export const submitListing = webMethod(Permissions.Anyone, (input) => wrap(async
     // kept with the listing, so the shows can still be added if Wix stops half way
     sentShows: shows.map((s) => Object.assign({}, s, { sortDate: s.sortDate ? s.sortDate.toISOString() : "" }))
   }));
-  await finish(trader);
-  return answer(trader);
+  return again(trader);
 }));
 
 // The listing is safely saved by now, so trouble here is for the hourly job to finish, not for them to send it again.
@@ -476,6 +479,7 @@ export const removeMyShow = webMethod(Permissions.SiteMember, (input) => wrap(as
   const { trader } = await requireTrader();
   const row = await findOne(C.shows, "_id", clean(input && input.id, 60));
   if (!row || row.traderId !== trader._id) fail("That show could not be found.");
+  await claim("sign up finished", trader._id, { recordId: trader._id }); // so the hourly job never puts it back
   await wixData.remove(C.shows, row._id, OPTS);
   return editView(trader, await showsFor([trader._id]));
 }));

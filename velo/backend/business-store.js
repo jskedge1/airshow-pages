@@ -20,6 +20,16 @@ export async function change(collection, id, edit) {
   return { row: await wixData.update(collection, Object.assign(row, changes), OPTS), changed: true };
 }
 
+// Every item a query matches, past the 1,000 Wix gives at a time. Sort by _id last, so no item falls between two pages.
+export async function findAll(query) {
+  const items = [];
+  for (;;) {
+    const page = (await query().skip(items.length).limit(1000).find(OPTS)).items;
+    items.push(...page);
+    if (page.length < 1000) return items;
+  }
+}
+
 // Adds an item whose id is fixed. Returns false if it was there already.
 export async function insertOnce(collection, item) {
   try {

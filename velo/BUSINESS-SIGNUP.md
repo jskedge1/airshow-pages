@@ -62,7 +62,7 @@ Set all five to **admin only for read, create, update and delete**. The field ID
 
 | Fields | Type |
 |---|---|
-| title, kind, recordType, recordId, paymentId, round, toEmail, status, error | Text |
+| title, kind, recordType, recordId, paymentId, round, toEmail, status, error, note | Text |
 | tries, keyNumber | Number |
 | toJack, fromPublic | Boolean |
 | sentDate, keyDate | Date and time |

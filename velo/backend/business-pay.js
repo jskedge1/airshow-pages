@@ -8,7 +8,7 @@ import wixData from "wix-data";
 import { paymentLinks } from "@wix/get-paid";
 import { auth } from "@wix/essentials";
 import { PACKAGES, SEASON, TRADER_PLANS, cleanLine, fixedGuid, makeReference, nextStage, packagePrice, paymentPayload, readPaymentLink, seasonOver, traderPrice } from "backend/business-core";
-import { sendEmail } from "backend/business-mail";
+import { sendEmail, sendOnce } from "backend/business-mail";
 import { COLLECTION, OPTS, change, oneAtATime } from "backend/business-store";
 
 export async function paymentsOpen() {
@@ -166,17 +166,26 @@ export async function checkPayment(row) {
 // Money is in but something is not right, so nothing is switched on until Jack has looked.
 async function needsJack(found, paidLink, error) {
   const { row } = await change(COLLECTION.payments, found._id, (now) => (now.status === "paid" || now.status === "check" ? null : { status: "check", paidLink, error }));
-  const record = row && row.status === "check" ? await recordFor(row) : null;
-  if (record) await sendEmail("paymentCheck", record, { payment: row, round: `${row.season} ${row.paidLink}` });
+  if (row && row.status === "check") await askJackToCheck(row);
   return row;
+}
+
+// The hourly job asks again, in case Wix stopped before the email was written down. It only ever goes once.
+export async function askJackToCheck(row) {
+  const record = await recordFor(row);
+  if (record) await sendOnce("paymentCheck", record, `${row.season} ${row.paidLink}`, row);
 }
 
 // For the hourly job, once a purchase is paid for: is there money on one of its other links as well?
 export async function checkSpareLinks(row) {
   for (const linkId of everyLink(row)) {
     if (linkId === row.paidLink) continue;
-    const record = (await switchOff(linkId, row.amount)) ? await recordFor(row) : null;
-    if (record) await sendEmail("paymentTwice", record, { payment: row, round: linkId });
+    try {
+      const record = (await switchOff(linkId, row.amount)) ? await recordFor(row) : null;
+      if (record) await sendOnce("paymentTwice", record, linkId, row);
+    } catch (e) {
+      console.error("A spare payment link could not be checked", (e && e.message) || e); // carry on to the others
+    }
   }
 }
 
@@ -280,6 +289,12 @@ export async function sendLink(id) {
 // For a bank transfer. The card link has to be off first, or they could pay twice. If it can't be checked or switched
 // off, nothing is marked and stuck is true. anyway is Jack choosing to go ahead; the hourly job then watches the link.
 export async function paidByHand(id, anyway) {
+  // never at the same time as a new link being made, or that link would be left on without Jack knowing
+  const done = await oneAtATime(`payment link ${id}`, () => markByHand(id, anyway));
+  return done || { why: "A payment link is being made right now. Please refresh the page and try again in a few minutes." };
+}
+
+async function markByHand(id, anyway) {
   let row = await wixData.get(COLLECTION.payments, id, OPTS);
   if (!row) return { why: "That payment could not be found." };
   if (row.status === "paid") return { row, why: "This has already been marked as paid." };
