@@ -1240,12 +1240,12 @@ def site_strip(live, current=None):
 
 
 SHOW_WEEK = [  # (day of July 2027, weekday, title, line, show day?) from the live RIAT page
-    (14, "Wed", "Park & View", "A Park & View day before the show. Enclosure locations are still to be revealed.", False),
-    (15, "Thu", "Park & View", "Another Park & View day, the day before the show opens.", False),
+    (14, "Wed", "Park & View", "A Park & View day before the show, 07:30 to 19:30. Tickets are off sale for now, and enclosure locations are still to be revealed.", False),
+    (15, "Thu", "Park & View", "Another Park & View day, the day before the show opens. This one has sold out.", False),
     (16, "Fri", "Show day one", "A four hour plus flying display. Car parks open at 06:00.", True),
     (17, "Sat", "Show day two", "A seven hour plus flying display. Car parks open at 06:00.", True),
     (18, "Sun", "Show day three", "A seven hour plus flying display. Car parks open at 06:00.", True),
-    (19, "Mon", "Park & View", "A Park & View day after the show.", False),
+    (19, "Mon", "Park & View", "A Park & View day after the show. This one has sold out.", False),
 ]
 
 

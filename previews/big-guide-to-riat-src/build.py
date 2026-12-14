@@ -67,7 +67,7 @@ PAGES = [  # key, file, name in the menu, one line
 
 KEY = [("When", "Friday 16 to Sunday 18 July 2027"), ("Where", "MOD Boscombe Down, Wiltshire"),
        ("Children", "Under 18s free with an adult"), ("Tickets", "On sale now, advance only"),
-       ("Park & View", "Wed 14, Thu 15 and Mon 19 July"), ("Travel", "Plans still to be announced")]
+       ("Park & View", "Thu 15 and Mon 19 July sold out, Wed 14 July off sale for now"), ("Travel", "Plans still to be announced")]
 
 KNOW = [
     ("Wiltshire", "pin", "A new, permanent home", "The flying and the showground move to MOD Boscombe Down, a military test airfield just south east of Amesbury, with the A303 alongside and Stonehenge a few miles north west. RIAT’s office stays in Fairford, but the show itself won’t be going back there."),
