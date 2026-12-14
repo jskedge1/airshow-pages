@@ -8,11 +8,9 @@ import wixData from "wix-data";
 import { getSecret } from "wix-secrets-backend";
 import { emailTransmissions } from "@wix/email-transmissions";
 import { auth } from "@wix/essentials";
-import { EMAILS, PUBLIC_EMAIL, SITE, buildEmail, cleanEmail, cleanLine, emailBlocked, fixedGuid, makeToken } from "backend/business-core";
+import { EMAILS, EMAIL_LIMITS, PUBLIC_EMAIL, SAME_KEY_MS, SITE, buildEmail, cleanEmail, cleanLine, fixedGuid, hashToken, isToken, makeToken } from "backend/business-core";
+import { COLLECTION, OPTS, change, claim, claimNumber, claimed, insertOnce, unclaim } from "backend/business-store";
 
-export const COLLECTION = { emails: "BusinessEmails", adverts: "AdvertBookings", payments: "BusinessPayments", settings: "BusinessSettings", traders: "Traders" };
-// consistentRead: always the newest copy, because these steps follow straight after each other
-export const OPTS = { suppressAuth: true, consistentRead: true };
 const SENDER_NAME = "Jack at UK Airshow Guide";
 
 // Jack's own address is kept in the Wix Secrets Manager because this code is public.
@@ -24,28 +22,36 @@ async function alertAddress() {
   }
 }
 
-// A fresh private link for each email. Only the hash is saved, so older links are kept working by their own hashes.
+// A fresh private link for each email. Only its hash is saved, in a row of its own, so every link sent keeps working.
 async function bookingLink(record) {
   const { token, hash } = makeToken();
-  const fresh = (await wixData.get(COLLECTION.adverts, record._id, OPTS)) || record;
-  fresh.tokenHashes = [...(fresh.tokenHashes || []), hash].slice(-20);
-  await wixData.update(COLLECTION.adverts, fresh, OPTS);
-  record.tokenHashes = fresh.tokenHashes;
+  await claim("booking link", `${record._id} ${hash}`, { title: `booking link: ${record.reference}`, recordId: record._id });
   return `${SITE}business-booking?b=${record.reference}&t=${token}`;
 }
 
-async function whyBlocked(toEmail, toJack, fromPublic) {
-  const now = new Date();
-  const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-  const dayAgo = new Date(now.getTime() - 864e5);
-  const went = () => wixData.query(COLLECTION.emails).hasSome("status", ["sending", "sent"]);
-  const [month, publicMonth, publicDay, addressDay] = await Promise.all([
-    went().ge("_createdDate", monthStart).count(OPTS),
-    went().ge("_createdDate", monthStart).eq("fromPublic", true).count(OPTS),
-    went().ge("_createdDate", dayAgo).eq("fromPublic", true).count(OPTS),
-    went().ge("_createdDate", dayAgo).eq("toEmail", toEmail).count(OPTS)
-  ]);
-  return emailBlocked({ fromPublic, toJack, month, publicMonth, publicDay, addressDay });
+export async function isBookingLink(booking, token) {
+  return isToken(token) && !!(await claimed("booking link", `${booking._id} ${hashToken(token)}`));
+}
+
+// Every email takes a numbered place for the month, and emails set off by the public forms also take one for the day
+// and one for the address. Places are taken by adding rows with fixed ids, so many at once can't slip past a limit.
+// Form emails count up from 1 and stop at publicMonth. The rest count down from the top. Returns why not, or "".
+async function takePlaces(row, { toJack, fromPublic }) {
+  const month = new Date().toISOString().slice(0, 7);
+  const day = new Date().toISOString().slice(0, 10);
+  const took = [];
+  const full = async (group, max) => {
+    const id = await claimNumber("email", group, max, { recordId: row._id });
+    if (id) took.push(id);
+    return !id;
+  };
+  let why = "";
+  if (fromPublic && !toJack && (await full(`${day} to ${row.toEmail}`, EMAIL_LIMITS.addressDay))) why = "This address has already had several emails today.";
+  else if (fromPublic && (await full(`${day} from the forms`, EMAIL_LIMITS.publicDay))) why = "The daily limit for emails from the forms has been reached.";
+  else if (fromPublic && (await full(month, EMAIL_LIMITS.publicMonth))) why = "The monthly limit for emails from the forms has been reached.";
+  else if (!fromPublic && !(await takeMonthPlace(row))) why = "The monthly email limit has been reached.";
+  if (why) await Promise.all(took.map(unclaim));
+  return why;
 }
 
 async function transmit({ mail, toEmail, replyTo, key }) {
@@ -84,8 +90,22 @@ function errorText(e) {
   return cleanLine(`${(e && e.message) || e} ${detail}`, 400).replace(/[0-9a-f]{64}/g, "[link]");
 }
 
+const takeMonthPlace = (row) => claimNumber("email", new Date().toISOString().slice(0, 7), EMAIL_LIMITS.month, { recordId: row._id, down: true });
+
+const emailId = (kind, record, round) => fixedGuid("email", kind, record._id, round);
+
+// The row for an email that has been sent, or tried, already. Reminders use this to know what has gone.
+export async function emailWritten(kind, record, round) {
+  return wixData.get(COLLECTION.emails, emailId(kind, record, round || "1"), OPTS);
+}
+
+// After this long a failed email has to go with a new key, and could then be a second copy.
+const keyStillGood = (row) => !!row.keyDate && Date.now() - new Date(row.keyDate).getTime() < SAME_KEY_MS;
+const mark = async (row, changes) => (await change(COLLECTION.emails, row._id, () => changes)).row || row;
+
 // Sends one email about one record, once. round tells apart emails that can rightly go twice (a second note, a
 // second reminder). again is the BusinessEmails row when Jack presses Send again.
+// The row is added first. It has a fixed id, so adding it is what makes sure each email goes once.
 // Returns "sent", "failed", "held" (over a limit), "dropped" (no longer makes sense) or "already".
 export async function sendEmail(kind, record, options) {
   const { payment = null, round = "1", again = null } = options || {};
@@ -95,37 +115,39 @@ export async function sendEmail(kind, record, options) {
   try {
     const context = { record, payment };
     if (!spec.ok(context)) {
-      if (row) await wixData.update(COLLECTION.emails, Object.assign(row, { status: "dropped", error: "No longer needed." }), OPTS);
+      if (row) await mark(row, { status: "dropped", error: "No longer needed." });
       return "dropped";
     }
     const toEmail = spec.toJack ? await alertAddress() : cleanEmail(record.contactEmail);
-    const blocked = again || !toEmail ? "" : await whyBlocked(toEmail, !!spec.toJack, !!spec.public);
     if (!row) {
-      try {
-        row = await wixData.insert(COLLECTION.emails, emailRow(kind, record, payment, round, { toEmail, status: blocked ? "held" : "sending", error: blocked, tries: blocked ? 0 : 1 }), OPTS);
-      } catch (e) {
-        const there = await wixData.get(COLLECTION.emails, fixedGuid("email", kind, record._id, round), OPTS);
-        if (there) return "already";
-        throw e;
+      const fresh = emailRow(kind, record, payment, round, { toEmail, status: "sending", error: "", tries: 0 });
+      if (!(await insertOnce(COLLECTION.emails, fresh))) return "already";
+      row = fresh;
+      const why = toEmail ? await takePlaces(row, { toJack: !!spec.toJack, fromPublic: !!spec.public }) : "";
+      if (why) {
+        await mark(row, { status: "held", error: why });
+        return "held";
       }
-      if (blocked) return "held";
-    } else {
-      row = await wixData.update(COLLECTION.emails, Object.assign(row, { status: "sending", error: "", toEmail, tries: (row.tries || 0) + 1 }), OPTS);
+    } else if (row.status === "held") {
+      await takeMonthPlace(row); // Jack is sending it over the limit, but it still counts
     }
     if (!toEmail) throw new Error("There is no email address to send to.");
     if (spec.link) context.link = await bookingLink(record);
-    await transmit({ mail: buildEmail(kind, context), toEmail, replyTo: spec.toJack ? cleanEmail(record.contactEmail) || PUBLIC_EMAIL : PUBLIC_EMAIL, key: `${row._id}|${row.tries}` });
+    // Within the hour the same key is used again, so if the last try did go there is still only one copy.
+    const key = keyStillGood(row) ? { keyNumber: row.keyNumber, keyDate: row.keyDate } : { keyNumber: (row.keyNumber || 0) + 1, keyDate: new Date() };
+    row = await mark(row, Object.assign({ status: "sending", error: "", toEmail, tries: (row.tries || 0) + 1 }, key));
+    await transmit({ mail: buildEmail(kind, context), toEmail, replyTo: spec.toJack ? cleanEmail(record.contactEmail) || PUBLIC_EMAIL : PUBLIC_EMAIL, key: `${row._id}|${key.keyNumber}` });
     gone = true;
-    await wixData.update(COLLECTION.emails, Object.assign(row, { status: "sent", error: "", sentDate: new Date() }), OPTS);
+    await mark(row, { status: "sent", error: "", sentDate: new Date() });
     return "sent";
   } catch (e) {
     const reason = errorText(e);
     console.error(`Business email ${kind} failed`, reason);
     try {
-      if (gone) await wixData.update(COLLECTION.emails, Object.assign(row, { status: "sent", error: "", sentDate: new Date() }), OPTS);
-      else if (row) await wixData.update(COLLECTION.emails, Object.assign(row, { status: "failed", error: reason }), OPTS);
+      if (gone) await mark(row, { status: "sent", error: "", sentDate: new Date() });
+      else if (row) await change(COLLECTION.emails, row._id, (now) => (now.status === "sent" ? null : { status: "failed", error: reason }));
       // it failed before it was written down, so write it down now or nobody would know
-      else await wixData.insert(COLLECTION.emails, emailRow(kind, record, payment, round, { toEmail: "", status: "failed", error: reason, tries: 0 }), OPTS);
+      else await insertOnce(COLLECTION.emails, emailRow(kind, record, payment, round, { toEmail: "", status: "failed", error: reason, tries: 0 }));
     } catch (x) {
       console.error("Business email row could not be saved", errorText(x));
     }
@@ -133,10 +155,15 @@ export async function sendEmail(kind, record, options) {
   }
 }
 
+// Looking first saves a pile of refused inserts in the log when the hourly job asks again and again.
+export async function sendOnce(kind, record, round) {
+  return (await emailWritten(kind, record, round)) ? "already" : sendEmail(kind, record, { round: round || "1" });
+}
+
 function emailRow(kind, record, payment, round, rest) {
   const spec = EMAILS[kind];
   return Object.assign({
-    _id: fixedGuid("email", kind, record._id, round),
+    _id: emailId(kind, record, round),
     title: `${spec.label}: ${record.business || record.title || ""}`,
     kind,
     recordType: record.reference && record.stage ? "advert" : "trader",
@@ -148,17 +175,19 @@ function emailRow(kind, record, payment, round, rest) {
   }, rest);
 }
 
-// The admin button: build the email again from how things stand now, and send it.
-export async function sendAgain(emailId) {
-  const row = await wixData.get(COLLECTION.emails, emailId, OPTS);
-  if (!row || !EMAILS[row.kind]) return null;
+// The admin button: build the email again from how things stand now, and send it. second is Jack saying a possible
+// second copy is fine. Returns { email } or { why }.
+export async function sendAgain(id, second) {
+  const row = await wixData.get(COLLECTION.emails, id, OPTS);
+  if (!row || !EMAILS[row.kind]) return { why: "That email is not waiting to be sent again." };
+  if (row.keyDate && !keyStillGood(row) && !second) return { why: "It is over an hour since this was last tried, so sending it again could be a second copy. Please refresh the page and check first." };
   const record = await wixData.get(row.recordType === "advert" ? COLLECTION.adverts : COLLECTION.traders, row.recordId, OPTS);
   if (!record) {
-    await wixData.update(COLLECTION.emails, Object.assign(row, { status: "dropped", error: "The listing or booking has gone." }), OPTS);
-    return "dropped";
+    await mark(row, { status: "dropped", error: "The listing or booking has gone." });
+    return { email: "dropped" };
   }
   const payment = row.paymentId ? await wixData.get(COLLECTION.payments, row.paymentId, OPTS) : null;
-  return sendEmail(row.kind, record, { payment, round: row.round, again: row });
+  return { email: await sendEmail(row.kind, record, { payment, round: row.round, again: row }) };
 }
 
 // Failed, held back, or started and never finished.
@@ -167,7 +196,9 @@ export async function emailProblems() {
   const tenMinutesAgo = Date.now() - 6e5;
   return bad.items
     .filter((r) => r.status !== "sending" || new Date(r._updatedDate || r._createdDate).getTime() < tenMinutesAgo)
-    .map((r) => ({ id: r._id, title: r.title, toEmail: r.toEmail, toJack: !!r.toJack, status: r.status, error: r.status === "sending" ? "It started but did not finish, so it may not have gone." : r.error, date: r._createdDate }));
+    .map((r) => ({ id: r._id, title: r.title, toEmail: r.toEmail, toJack: !!r.toJack, status: r.status, error: r.status === "sending" ? "It started but did not finish, so it may not have gone." : r.error, date: r._createdDate,
+      // until then, sending again can't make a second copy. Nothing here means it was never tried.
+      sameUntil: r.keyDate ? new Date(new Date(r.keyDate).getTime() + SAME_KEY_MS) : null }));
 }
 
 export async function emailsThisMonth() {

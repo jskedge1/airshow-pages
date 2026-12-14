@@ -256,6 +256,8 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
 .orow b{color:var(--navy)}
 .orow small{display:block;color:var(--muted);font-size:14px}
 .orow .why{color:#A92F2F}
+.orow .stuck{flex:1 1 100%;margin:0;padding:12px 14px;border-left:4px solid var(--red);background:#FBEFEC;color:var(--navy);font-size:15.5px}
+.orow .stuck .btn{display:block;margin-top:10px}
 .money-note{background:#fff;border-left:6px solid var(--purple);padding:14px 18px;margin-bottom:24px;max-width:860px}
 .money-note.on{border-left-color:var(--teal)}
 </style>
@@ -392,6 +394,7 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
     if(action==='approveArtwork')return go('approved','Approved');
     if(action==='askForChanges'){ad.artworkNote=p.note;return go('changes','Waiting for new artwork')}
     if(action==='resendEmail'){DEMOB.emails=DEMOB.emails.filter(x=>x.id!==p.id);return res({email:'sent'})}
+    if(action==='markPaidByHand'&&p.id==='p1'&&!p.anyway)return res({title:pay.title,status:'open',stuck:true,message:'Their card link could not be checked or switched off, so nothing has been marked as paid. Try again in a few minutes, or switch the link off in your Wix dashboard first. If you mark it as paid anyway, they could still pay by card as well.'});
     if(action==='markPaidByHand'){Object.assign(pay,{status:'paid',paidHow:'hand',paidDate:new Date().toISOString(),error:''});return res({title:pay.title})}
     if(action==='sendPaymentLink'){if(pay)pay.status='open';return res({title:pay?pay.title:'Example',email:'sent'})}
     res(JSON.parse(JSON.stringify(DEMO)));},300))}
@@ -409,7 +412,8 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
       {id:'p1',title:'Example Coaches: Regional Partner',recordType:'advert',recordId:'a3',amount:249,reference:'UKAG-2027-EX9C',status:'open',error:'',askedDate:daysAgo(2)},
       {id:'p2',title:'Example Patches: Flypast',recordType:'trader',recordId:'x1',amount:19,reference:'UKAG-2027-EX2D',status:'waiting',error:''},
       {id:'p3',title:'Example Camera Hire: Featured Partner',recordType:'advert',recordId:'a2',amount:129,reference:'UKAG-2027-EX7B',status:'paid',error:'',paidHow:'link',paidDate:daysAgo(5)}],
-    emails:[{id:'m1',title:'Reminder to pay: Example Coaches',toEmail:'dee@example.com',toJack:false,status:'failed',error:'The monthly email allowance has been used up.',date:daysAgo(0)}]};
+    emails:[{id:'m1',title:'Reminder to pay: Example Coaches',toEmail:'dee@example.com',toJack:false,status:'failed',error:'The monthly email allowance has been used up.',date:daysAgo(0)},
+      {id:'m2',title:'Enquiry received: Example Camera Hire',toEmail:'sam@example.com',toJack:false,status:'failed',error:'Wix did not answer.',date:daysAgo(1),sameUntil:daysAgo(0.9)}]};
 
   /* ---------- load ---------- */
   let A=null, qf='all', sel=null;
@@ -507,6 +511,8 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
   const guideNames=ids=>ids.map(i=>(B.guides.find(g=>g.id===i)||{}).name).filter(Boolean).join(', ');
   const rowsOf=rows=>`<div class="diff">${rows.filter(r=>r[1]).map(r=>`<div class="drow single"><div class="f">${esc(r[0])}</div><div>${r[2]?r[1]:esc(r[1])}</div></div>`).join('')}</div>`;
   // runs one of Jack's buttons, says what happened, then reloads
+  const STUCK={}; // payments whose card link could not be switched off, and why
+  const secondCopy=m=>!!m.sameUntil&&new Date(m.sameUntil)<new Date();
   async function act(btn,action,payload,say){btn.disabled=true;try{const r=await call(action,payload);toast(say(r));await load()}catch(err){toast(esc(err.message));btn.disabled=false}}
 
   function renderAds(){
@@ -552,16 +558,19 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
     $('#bM').textContent=n;$('#bM').hidden=!n;
     const send=p=>B.paymentsOpen&&p.status!=='check'&&p.status!=='settling'?`<button class="btn btn-teal btn-sm" type="button" data-do="link">${p.status==='open'?'Send the link again':'Send payment link'}</button>`:'';
     $('#money').innerHTML=`<div class="money-note${B.paymentsOpen?' on':''}">${B.paymentsOpen?'<b>Payments are open.</b> New payment links are made and emailed for you.':'<b>Payments are not open yet.</b> Businesses are told you will send payment details. To open them, tick paymentsOpen in the BusinessSettings collection. The ones waiting below can then be sent their link.'}</div>
-      <div class="owed"><h3>Waiting to be paid</h3>${owed.map(p=>`<div class="orow" data-id="${esc(p.id)}" data-name="${esc(p.title)}, ${gbp(p.amount)}"><div><b>${esc(p.title)}, ${gbp(p.amount)}</b><small${['failed','check'].includes(p.status)?' class="why"':''}>${SAY[p.status]||esc(p.status)}${p.error?'. '+esc(p.error):''}${p.askedDate?'. Asked '+fmt(p.askedDate):''}. ${esc(p.reference)}</small></div>${send(p)}<button class="btn btn-out btn-sm" type="button" data-do="hand">Paid another way</button></div>`).join('')}${early.map(t=>`<div class="orow" data-trader="${esc(t.id)}"><div><b>${esc(t.name)}: ${PLAN[t.requestedPlan]}, ${gbp(PAID[t.requestedPlan])}</b><small>Asked for this plan before payments were set up</small></div>${send({status:'waiting'})}</div>`).join('')}${owed.length+early.length?'':'<div class="orow"><div>Nobody owes anything.</div></div>'}</div>
-      <div class="owed"><h3>Emails that did not go</h3>${B.emails.map(m=>`<div class="orow" data-id="${esc(m.id)}"><div><b>${esc(m.title)}</b><small>To ${m.toJack?'you':esc(m.toEmail)}, ${fmt(m.date)}</small><small class="why">${esc(m.error||'')}</small></div><button class="btn btn-teal btn-sm" type="button" data-do="mail">Send again</button></div>`).join('')||'<div class="orow"><div>Every email has gone.</div></div>'}<div class="orow"><div><small>${B.emailsSent} automatic ${B.emailsSent===1?'email':'emails'} sent this month. The free Wix allowance is 200.</small></div></div></div>
+      <div class="owed"><h3>Waiting to be paid</h3>${owed.map(p=>`<div class="orow" data-id="${esc(p.id)}" data-name="${esc(p.title)}, ${gbp(p.amount)}"><div><b>${esc(p.title)}, ${gbp(p.amount)}</b><small${['failed','check'].includes(p.status)?' class="why"':''}>${SAY[p.status]||esc(p.status)}${p.error?'. '+esc(p.error):''}${p.askedDate?'. Asked '+fmt(p.askedDate):''}. ${esc(p.reference)}</small></div>${send(p)}<button class="btn btn-out btn-sm" type="button" data-do="hand">${STUCK[p.id]?'Try again':'Paid another way'}</button>${STUCK[p.id]?`<p class="stuck">${esc(STUCK[p.id])} <button class="btn btn-out btn-sm" type="button" data-do="anyway">Mark paid anyway</button></p>`:''}</div>`).join('')}${early.map(t=>`<div class="orow" data-trader="${esc(t.id)}"><div><b>${esc(t.name)}: ${PLAN[t.requestedPlan]}, ${gbp(PAID[t.requestedPlan])}</b><small>Asked for this plan before payments were set up</small></div>${send({status:'waiting'})}</div>`).join('')}${owed.length+early.length?'':'<div class="orow"><div>Nobody owes anything.</div></div>'}</div>
+      <div class="owed"><h3>Emails that did not go</h3>${B.emails.map(m=>`<div class="orow" data-id="${esc(m.id)}"><div><b>${esc(m.title)}</b><small>To ${m.toJack?'you':esc(m.toEmail)}, ${fmt(m.date)}</small><small class="why">${esc(m.error||'')}</small></div><button class="btn btn-teal btn-sm" type="button" data-do="mail"${secondCopy(m)?' data-second="1">Send again, may be a second copy':'>Send again'}</button></div>`).join('')||'<div class="orow"><div>Every email has gone.</div></div>'}<div class="orow"><div><small>${B.emailsSent} automatic ${B.emailsSent===1?'email':'emails'} sent this month. The free Wix allowance is 200.</small></div></div></div>
       <div class="owed"><h3>Paid</h3>${paid.map(p=>`<div class="orow"><div><b>${esc(p.title)}, ${gbp(p.amount)}</b><small>${fmt(p.paidDate)}, ${p.paidHow==='hand'?'marked by you':'by payment link'}. ${esc(p.reference)}</small></div></div>`).join('')||'<div class="orow"><div>Nothing paid yet.</div></div>'}</div>`;
   }
   $('#money').addEventListener('click',e=>{const b=e.target.closest('button[data-do]');if(!b)return;const row=b.closest('.orow'),id=row.dataset.id;
-    if(b.dataset.do==='mail')act(b,'resendEmail',{id},r=>r.email==='sent'?'<b>Sent.</b>':r.email==='dropped'?'That email is out of date now, so it was not sent.':'<b>It still did not go.</b> The reason is in the list.');
+    if(b.dataset.do==='mail')act(b,'resendEmail',{id,second:!!b.dataset.second},r=>r.email==='sent'?'<b>Sent.</b>':r.email==='dropped'?'That email is out of date now, so it was not sent.':'<b>It still did not go.</b> The reason is in the list.');
     if(b.dataset.do==='link')act(b,'sendPaymentLink',id?{id}:{recordType:'trader',recordId:row.dataset.trader},r=>`<b>${esc(r.title)}.</b>${mailed(r)}`);
-    // two presses, because this switches their plan or advert on
-    if(b.dataset.do==='hand'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Press again if the money is in';return}
-      act(b,'markPaidByHand',{id},r=>`<b>${esc(r.title)} is paid.</b>${r.linkLeftOn?' Their card link could not be switched off. Please switch it off in your Wix dashboard.':''}`)}});
+    // two presses, because this switches their plan or advert on. If their card link won't switch off, nothing is marked
+    // and the row offers Mark paid anyway as a separate choice.
+    const anyway=b.dataset.do==='anyway';
+    if(anyway||b.dataset.do==='hand'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=anyway?'Press again to mark it paid':'Press again if the money is in';return}
+      act(b,'markPaidByHand',{id,anyway},r=>{delete STUCK[id];if(r.stuck){STUCK[id]=r.message;return '<b>Not marked as paid yet.</b> Their card link may still be on. The reason is in the list.'}
+        return `<b>${esc(r.title)} is paid.</b>${r.linkLeftOn?' Their card link may still be on. Please switch it off in your Wix dashboard.':''}`})}});
 
   function tab(t){if(!document.getElementById('p-'+t))t='queue';$$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t))}
   $('#tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();tab(a.dataset.t)});

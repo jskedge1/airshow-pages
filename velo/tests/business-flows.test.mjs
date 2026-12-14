@@ -360,13 +360,14 @@ test("a wrong, missing or someone else's private code opens nothing", async () =
   good(await enquire());
   good(await accept());
   const { reference, token } = privateLink();
-  for (const input of [{}, { reference }, { reference, token: "" }, { reference, token: "0".repeat(64) }, { reference: "UKAG-2027-ZZZZ", token }, { reference, token: token.slice(1) }, { reference, token: { $ne: "" } }, { reference, token: one("AdvertBookings").tokenHashes[0] }]) {
+  for (const input of [{}, { reference }, { reference, token: "" }, { reference, token: "0".repeat(64) }, { reference: "UKAG-2027-ZZZZ", token }, { reference, token: token.slice(1) }, { reference, token: { $ne: "" } }, { reference, token: core.hashToken(token) }]) {
     bad(await biz.getBooking(input), /link does not work/);
     bad(await biz.agreeTerms({ ...input, name: "X", agree: true, termsVersion: core.TERMS_VERSION }), /link does not work/);
     bad(await biz.uploadArtwork({ ...input, dataUrl: JPG }), /link does not work/);
     bad(await biz.sendArtwork({ ...input }), /link does not work/);
   }
   assert.equal(stage(), "accepted");
+  assert.ok(!JSON.stringify(Object.values(world.tables).map((t) => [...t.values()])).includes(token), "the code itself is never saved");
 });
 
 test("private codes are never saved or logged", async () => {
@@ -779,10 +780,438 @@ test("if an email can't even be written down at first, Jack still sees it", asyn
   mock.restoreAll();
 });
 
+/* ---------- the second review: ten more ways for two things to collide ---------- */
+
+const quiet = () => mock.method(console, "error", () => {});
+const payment = () => one("BusinessPayments");
+const payRow = (type) => rows("BusinessPayments").find((p) => p.recordType === type);
+const sendLinkNow = () => asJack(() => biz.sendPaymentLink({ id: payment()._id }));
+const byHand = (more) => asJack(() => biz.markPaidByHand({ id: payment()._id, ...more }));
+async function owing(plan) {
+  openPayments();
+  good(await signUp({ plan: plan || "headliner" }));
+  good(await approve());
+}
+// runs something once, just after a table has been read, so whoever read it is holding an old copy
+const justAfterRead = (name, fn) => {
+  world.afterRead = async (table, found) => {
+    if (table !== name || !found.length) return;
+    world.afterRead = null;
+    await fn();
+  };
+};
+
+// 1. one live link, and no payment missed
+
+test("a link that has run out is not marked over the new one made a moment ago", async () => {
+  await owing();
+  later(31);
+  world.afterLinkCheck = async () => {
+    world.afterLinkCheck = null;
+    good(await sendLinkNow());
+  };
+  await runBusinessJobs();
+  assert.deepEqual([payment().status, payment().linkId, payment().links], ["open", "link-2", 2]);
+  assert.equal([...world.links.values()].filter((l) => l.status === "ACTIVE").length, 1);
+});
+
+test("a payment on an old link still counts, and the new link is switched off", async () => {
+  await owing();
+  later(31);
+  good(await sendLinkNow());
+  assert.deepEqual(payment().pastLinks, ["link-1"]);
+  payLink("link-1");
+  await runBusinessJobs();
+  assert.equal(one("Traders").plan, "headliner");
+  assert.equal(world.links.get("link-2").status, "INACTIVE");
+  assert.equal(mailTo(JACK, "Paid").length, 1);
+});
+
+test("if both links are paid, Jack is told once that there are two payments", async () => {
+  await owing();
+  later(31);
+  good(await sendLinkNow());
+  payLink("link-2");
+  await runBusinessJobs();
+  payLink("link-1");
+  await runBusinessJobs();
+  await runBusinessJobs();
+  assert.equal(mailTo(JACK, "Two payments").length, 1);
+  assert.equal(payment().status, "paid");
+});
+
+test("the old link is switched off before a new one is made", async () => {
+  await owing();
+  payment().status = "failed";
+  good(await sendLinkNow());
+  assert.deepEqual([...world.links.values()].map((l) => l.status), ["INACTIVE", "ACTIVE"]);
+});
+
+test("if the old link can't be switched off, no second link is made", async () => {
+  quiet();
+  await owing();
+  payment().status = "failed";
+  world.switchOffFails = "Wix is down";
+  bad(await sendLinkNow(), /old link could not be switched off/);
+  assert.equal(world.links.size, 1);
+  assert.equal(payment().linkId, "link-1");
+  mock.restoreAll();
+});
+
+test("marked paid while a new link was being made: it stays paid and the spare link is off", async () => {
+  good(await signUp({ plan: "headliner" }));
+  good(await approve());
+  openPayments();
+  world.afterLinkMade = async () => {
+    world.afterLinkMade = null;
+    good(await byHand());
+  };
+  await sendLinkNow();
+  assert.equal(payment().status, "paid");
+  assert.equal(world.links.get("link-1").status, "INACTIVE");
+  assert.ok([payment().linkId, ...payment().pastLinks].includes("link-1"), "the spare link is written down");
+  assert.equal(mailTo(STALL.email, "Your payment link").length, 0);
+});
+
+test("a payment that lands as Jack sends the link again is not undone", async () => {
+  await owing();
+  justAfterRead("Traders", async () => {
+    payLink("link-1");
+    await runBusinessJobs();
+  });
+  await sendLinkNow();
+  assert.deepEqual([payment().status, one("Traders").plan], ["paid", "headliner"]);
+});
+
+// 2. marking paid by hand
+
+for (const what of ["linkCheckFails", "switchOffFails"]) {
+  test(`bank transfer, but the card link is stuck (${what}): nothing is marked until Jack says so`, async () => {
+    quiet();
+    await owing();
+    world[what] = "Wix is down";
+    const r = good(await byHand());
+    assert.equal(r.stuck, true);
+    assert.match(r.message, /nothing has been marked as paid/i);
+    assert.match(r.message, /Wix dashboard/);
+    assert.deepEqual([payment().status, one("Traders").plan], ["open", "free"]);
+    const sure = good(await byHand({ anyway: true }));
+    assert.deepEqual([sure.status, sure.linkLeftOn, one("Traders").plan], ["paid", true, "headliner"]);
+    // the job keeps an eye on that link, and switches it off once it can
+    world[what] = null;
+    await runBusinessJobs();
+    assert.equal(world.links.get("link-1").status, "INACTIVE");
+    mock.restoreAll();
+  });
+}
+
+test("marked paid anyway, then the card link is paid too: Jack is told", async () => {
+  quiet();
+  await owing();
+  world.switchOffFails = "Wix is down";
+  good(await byHand({ anyway: true }));
+  payLink("link-1");
+  await runBusinessJobs();
+  assert.equal(mailTo(JACK, "Two payments").length, 1);
+  mock.restoreAll();
+});
+
+// 3. nothing is saved from an old copy
+
+// the first chance the job gives us: as it saves the booking, or as it writes down the email
+const duringTheJob = (tables, fn) => {
+  world.before = async (table) => {
+    if (!tables.includes(table)) return;
+    world.before = null;
+    await fn();
+  };
+};
+
+test("agreeing while the job is sending a reminder is not undone", async () => {
+  good(await enquire());
+  good(await accept());
+  const link = privateLink();
+  later(3);
+  duringTheJob(["AdvertBookings", "BusinessEmails"], async () => good(await agree(link)));
+  await runBusinessJobs();
+  assert.deepEqual([stage(), one("AdvertBookings").agreedName], ["agreed", "Bea Example"]);
+});
+
+test("artwork sent while the job is sending a reminder is not undone", async () => {
+  await paidBooking();
+  const link = privateLink();
+  const { url } = good(await biz.uploadArtwork({ ...link, dataUrl: JPG }));
+  later(5);
+  duringTheJob(["AdvertBookings", "BusinessEmails"], async () => good(await biz.sendArtwork({ ...link, images: [url], headline: "Rooms", description: "Made up.", link: "windsock.example" })));
+  await runBusinessJobs();
+  assert.equal(stage(), "artwork");
+});
+
+test("agreeing while a private link is being made for another email is not undone", async () => {
+  good(await enquire());
+  good(await accept());
+  const link = privateLink();
+  later(3);
+  let reads = 0;
+  // the job reads the list, then the booking, then (before this fix) the booking again to add the new link
+  world.afterRead = async (table, found) => {
+    if (table !== "AdvertBookings" || !found.length || ++reads < 3) return;
+    world.afterRead = null;
+    good(await agree(link));
+  };
+  await runBusinessJobs();
+  world.afterRead = null;
+  if (stage() === "accepted") good(await agree(link));
+  assert.equal(stage(), "agreed");
+  assert.equal(good(await biz.getBooking(link)).stage, "agreed", "the older link still works");
+});
+
+test("the season notice does not undo a pause", async () => {
+  await owing();
+  payLink("link-1");
+  await runBusinessJobs();
+  world.member = { _id: "m1", loginEmail: STALL.email };
+  good(await traders.getMyTrader());
+  goTo(Date.UTC(2027, 9, 1, 12));
+  duringTheJob(["Traders", "BusinessEmails"], async () => good(await traders.setMyPause({ pause: true })));
+  await runBusinessJobs();
+  assert.deepEqual([one("Traders").status, mailTo(STALL.email, "ends on 31 October").length], ["paused", 1]);
+});
+
+const trader1 = () => one("Traders")._id;
+for (const [what, act] of Object.entries({
+  "saving their listing": () => traders.saveMyListing({ ...STALL, about: "Now with peas." }),
+  "saving photos": () => traders.saveMyPhotos({ photos: ["wix:image://v1/a"], logo: "" }),
+  "pausing": () => traders.setMyPause({ pause: true }),
+  "having changes approved": () => asJack(() => traders.approveTrader({ id: trader1() }))
+})) {
+  test(`a plan paid for while a trader is ${what} is kept`, async () => {
+    await owing();
+    world.member = { _id: "m1", loginEmail: STALL.email };
+    good(await traders.getMyTrader());
+    justAfterRead("Traders", async () => {
+      payLink("link-1");
+      await runBusinessJobs();
+    });
+    good(await act());
+    assert.equal(one("Traders").plan, "headliner");
+  });
+}
+
+// Wix has no way to save "only if nothing changed", so a payment landing in the split second between the last read
+// and the save can still be written over. The payment row is the proof, and the next hourly job puts the plan back.
+for (const [what, act] of Object.entries({
+  "marked as checked": () => traders.markChecked({ id: trader1() }),
+  "paused by Jack": () => traders.setTraderStatus({ id: trader1(), status: "paused" }),
+  "sent back": () => traders.sendBackTrader({ id: trader1(), note: "Dates please." })
+})) {
+  test(`a plan paid for in the very split second a trader is ${what} is put right by the next job`, async () => {
+    await owing();
+    justAfterRead("Traders", async () => {
+      payLink("link-1");
+      await runBusinessJobs();
+    });
+    good(await asJack(act));
+    await runBusinessJobs();
+    assert.equal(one("Traders").plan, "headliner");
+  });
+}
+
+test("logging in for the first time does not undo a plan paid for at that moment", async () => {
+  await owing();
+  world.member = { _id: "m1", loginEmail: STALL.email };
+  justAfterRead("Traders", async () => {
+    payLink("link-1");
+    await runBusinessJobs();
+  });
+  good(await traders.getMyTrader());
+  assert.deepEqual([one("Traders").memberId, one("Traders").plan], ["m1", "headliner"]);
+});
+
+// 4. the free plan's three shows
+
+test("a free trader with five shows is on their first three show pages only, the same three as the directory", async () => {
+  good(await signUp({ shows: [["headcorn", "Sat 26 Jun"], ["duxford", "Sat 22 May"], ["riat", "Fri 16 Jul"], ["cosford", "Sun 13 Jun"], ["ayr", "Fri 3 Sep"]].map(([showId, dates]) => ({ showId, dates })) }));
+  good(await approve());
+  const inDirectory = good(await traders.getDirectory()).traders[0].shows.map((s) => s.showId);
+  assert.deepEqual(inDirectory, ["duxford", "cosford", "headcorn"]);
+  for (const id of ["headcorn", "duxford", "riat", "cosford", "ayr"]) assert.equal((await traders.getShowTraders(id)).traders.length, inDirectory.includes(id) ? 1 : 0, id);
+  one("Traders").plan = "flypast";
+  assert.equal((await traders.getShowTraders("ayr")).traders.length, 1, "no limit on a paid plan");
+});
+
+// 5. founding places
+
+test("approving several founding traders at the same moment never gives out a 26th place", async () => {
+  world.tables.Traders = new Map(Array.from({ length: 22 }, (_, n) => [`f${n}`, { _id: `f${n}`, title: `Founder ${n}`, founding: true, plan: "flypast", status: "live", contactEmail: `f${n}@x.example` }]));
+  for (let n = 0; n < 6; n++) good(await signUp({ plan: "founding", name: `New ${n}`, email: `new${n}@x.example` }));
+  const ids = rows("Traders").filter((t) => t.status === "pending").map((t) => t._id);
+  const answers = (await asJack(() => Promise.all(ids.map((id) => traders.approveTrader({ id }))))).map(good);
+  assert.equal(answers.filter((a) => a.founding).length, 3);
+  assert.equal(rows("Traders").filter((t) => t.founding).length, 25);
+  assert.equal(rows("Traders").filter((t) => t.status === "live").length, 28);
+});
+
+test("pressing approve twice uses one founding place", async () => {
+  for (let n = 0; n < 2; n++) good(await signUp({ plan: "founding", name: `New ${n}`, email: `new${n}@x.example` }));
+  const [a, b] = rows("Traders").map((t) => t._id);
+  await asJack(() => Promise.all([traders.approveTrader({ id: a }), traders.approveTrader({ id: a })]));
+  good(await approve(b));
+  assert.deepEqual(rows("BusinessMarkers").filter((m) => m.kind === "founding").map((m) => [m.number, m.recordId]).sort(), [[1, a], [2, b]]);
+  assert.equal(mailTo("new0@x.example", "You are live").length, 1);
+});
+
+// 6. limits on emails from the forms
+
+test("enquiries sent at the same moment can't get past the limit for one address", async () => {
+  await Promise.all(Array.from({ length: 8 }, () => enquire()));
+  assert.equal(mailTo(HOTEL.email, "").length, 3);
+  later(1);
+  good(await signUp({ email: HOTEL.email }));
+  assert.equal(mailTo(HOTEL.email, "").length, 4, "a new day starts again");
+});
+
+test("enquiries sent at the same moment can't get past the daily limit", async () => {
+  await Promise.all(Array.from({ length: 45 }, (_, n) => enquire({ email: `p${n}@x.example` })));
+  assert.equal(world.emails.length, core.EMAIL_LIMITS.publicDay);
+});
+
+// 7. web addresses in names
+
+test("a web address in the middle of a business name is left out of the emails to whoever was typed in", async () => {
+  const name = "You have won, claim at prize.bad.example today";
+  good(await enquire({ business: name, person: "Go to bad.example now" }));
+  good(await signUp({ name, contactName: "Visit bad.example. Thanks" }));
+  assert.equal(one("AdvertBookings").business, name, "still saved as typed");
+  assert.equal(one("Traders").title, name);
+  const toPublic = world.emails.filter((e) => e.to !== JACK);
+  assert.equal(toPublic.length, 2);
+  for (const m of toPublic) assert.doesNotMatch(m.text + m.subject + m.html, /bad\.example|You have won/);
+});
+
+// 8. sending a failed email again
+
+async function lostAnswer() {
+  quiet();
+  world.emailAnswerLost = true;
+  good(await enquire());
+  world.emailAnswerLost = false;
+  assert.equal(mailTo(HOTEL.email, "").length, 1, "it did go, but nobody heard back");
+  return good(await asJack(() => biz.getAdverts())).emails.find((e) => e.toEmail === HOTEL.email);
+}
+
+test("sending again within the hour can't send a second copy", async () => {
+  const row = await lostAnswer();
+  assert.ok(row.sameUntil > new Date());
+  later(0.5 / 24);
+  assert.equal(good(await asJack(() => biz.resendEmail({ id: row.id }))).email, "sent");
+  assert.equal(mailTo(HOTEL.email, "").length, 1);
+  mock.restoreAll();
+});
+
+test("after the hour Jack has to agree to a possible second copy", async () => {
+  const row = await lostAnswer();
+  later(2 / 24);
+  bad(await asJack(() => biz.resendEmail({ id: row.id })), /second copy/);
+  assert.equal(mailTo(HOTEL.email, "").length, 1);
+  assert.equal(good(await asJack(() => biz.resendEmail({ id: row.id, second: true }))).email, "sent");
+  assert.equal(mailTo(HOTEL.email, "").length, 2);
+  mock.restoreAll();
+});
+
+// 9. a listing saved without all its shows
+
+const FIVE = [["duxford", "Sat 22 May"], ["cosford", "Sun 13 Jun"], ["headcorn", "Sat 26 Jun"]].map(([showId, dates]) => ({ showId, dates }));
+const showTrouble = (times) => {
+  let n = 0;
+  world.before = async (table, item) => {
+    if (table === "TraderShows" && item.showId === "cosford" && n++ < times) throw new Error("Wix is busy");
+  };
+};
+
+test("one hiccup saving a show is tried again straight away", async () => {
+  showTrouble(1);
+  good(await signUp({ shows: FIVE }));
+  assert.deepEqual(rows("TraderShows").map((s) => s.showId).sort(), ["cosford", "duxford", "headcorn"]);
+  assert.equal(mailTo(JACK, "New trader").length, 1);
+  assert.doesNotMatch(mailTo(JACK, "New trader")[0].text, /could not be saved/);
+});
+
+test("if a show still can't be saved, Jack is told which, and the next job finishes it", async () => {
+  quiet();
+  showTrouble(99);
+  good(await signUp({ shows: FIVE }));
+  assert.equal(rows("TraderShows").length, 2);
+  assert.match(mailTo(JACK, "New trader")[0].text, /could not be saved yet[^]*RAF Air Show/);
+  assert.equal(mailTo(STALL.email, "I have your listing").length, 1);
+  world.before = null;
+  await runBusinessJobs();
+  await runBusinessJobs();
+  assert.equal(rows("TraderShows").length, 3);
+  assert.equal(mailTo(JACK, "New trader").length, 1);
+  mock.restoreAll();
+});
+
+test("a show the trader has removed is not put back by the job", async () => {
+  good(await signUp({ shows: FIVE }));
+  world.member = { _id: "m1", loginEmail: STALL.email };
+  good(await traders.removeMyShow({ id: rows("TraderShows")[0]._id }));
+  await runBusinessJobs();
+  assert.equal(rows("TraderShows").length, 2);
+});
+
+for (const [what, send, table, subject] of [["listing", signUp, "Traders", "New trader"], ["enquiry", enquire, "AdvertBookings", "New advert"]]) {
+  test(`if Wix stops right after saving a ${what}, the next job still tells Jack`, async () => {
+    good(await send());
+    // as if it had stopped before any email was written down
+    world.tables.BusinessEmails = new Map();
+    world.tables.BusinessMarkers = new Map();
+    world.emails = [];
+    world.emailKeys = new Map();
+    await runBusinessJobs();
+    await runBusinessJobs();
+    assert.equal(mailTo(JACK, subject).length, 1);
+    assert.equal(rows(table).length, 1);
+  });
+}
+
+// 10. the same form sent twice
+
+const ID = "5b0f6c1e-8a44-4d0e-9d55-0c2f1a7e9b10";
+for (const together of [false, true]) {
+  test(`the same form sent twice ${together ? "at the same moment" : "after a slow reply"} is saved once, with the same answer`, async () => {
+    const twice = async (send) => (together ? Promise.all([send(), send()]) : [await send(), await send()]);
+    const a = (await twice(() => enquire({ submission: ID }))).map(good);
+    assert.equal(one("AdvertBookings").reference, a[0].reference);
+    assert.deepEqual(a[0], a[1]);
+    const t = (await twice(() => signUp({ submission: ID, shows: FIVE }))).map(good);
+    assert.deepEqual(t[0], t[1]);
+    assert.equal(one("Traders").title, STALL.name);
+    assert.equal(rows("TraderShows").length, 3);
+    for (const who of [STALL.email, HOTEL.email]) assert.equal(mailTo(who, "").length, 1);
+    assert.equal(mailTo(JACK, "New").length, 2);
+  });
+}
+
+test("a retry gets the first answer even when the limits are full, and a new form is a new record", async () => {
+  good(await enquire({ submission: ID }));
+  for (let n = 0; n < 2; n++) good(await enquire({ submission: ID.replace(/0$/, String(n + 1)) }));
+  bad(await enquire({ submission: ID.replace(/0$/, "9") }), /already have/);
+  assert.equal(good(await enquire({ submission: ID })).sent, true);
+  assert.equal(rows("AdvertBookings").length, 3);
+});
+
+test("somebody else's submission id shows them nothing", async () => {
+  good(await enquire({ submission: ID }));
+  const r = good(await enquire({ submission: ID, business: "Other Ltd", email: "other@x.example" }));
+  assert.equal(r.business, "Other Ltd");
+  assert.equal(rows("AdvertBookings").length, 2);
+});
+
 // Keep this one last: it looks at everything the tests above saved.
 test("the set up guide lists every field that is saved, with the right type", () => {
   const guide = readFileSync(new URL("../BUSINESS-SIGNUP.md", import.meta.url), "utf8");
-  for (const name of ["AdvertBookings", "BusinessPayments", "BusinessEmails"]) {
+  for (const name of ["AdvertBookings", "BusinessPayments", "BusinessEmails", "BusinessMarkers"]) {
     const part = guide.slice(guide.indexOf(`**${name}**`)).split("\n\n")[1];
     const listed = {};
     for (const [, fields, type] of part.matchAll(/^\| (.+?) \| (.+?) \|$/gm)) if (fields !== "Fields") fields.split(", ").forEach((f) => (listed[f] = type));

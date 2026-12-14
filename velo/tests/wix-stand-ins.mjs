@@ -11,9 +11,9 @@ export const world = {};
 export function reset() {
   Object.assign(world, {
     tables: {}, seq: 0,
-    emails: [], emailFails: null, emailKeys: new Map(),
-    links: new Map(), linkFails: null,
-    before: null, afterLinkCheck: null,
+    emails: [], emailFails: null, emailAnswerLost: false, emailKeys: new Map(),
+    links: new Map(), linkFails: null, linkCheckFails: null, switchOffFails: null,
+    before: null, afterRead: null, afterLinkCheck: null, afterLinkMade: null,
     uploads: [],
     secrets: { businessAlertEmail: "jack.private@example.com" },
     member: null, admin: false
@@ -52,7 +52,9 @@ function query(name) {
       checkOpts(o);
       let items = [...table(name).values()].filter((r) => tests.every((t) => t(r)));
       if (order) items.sort((a, b) => (num(a[order[0]]) > num(b[order[0]]) ? 1 : -1) * order[1]);
-      return { items: copy(items.slice(0, max)) };
+      const found = copy(items.slice(0, max));
+      if (world.afterRead) await world.afterRead(name, found);
+      return { items: found };
     },
     async count(o) {
       checkOpts(o);
@@ -67,7 +69,9 @@ export const wixData = {
   async get(name, id, o) {
     checkOpts(o);
     const r = table(name).get(id);
-    return r ? copy(r) : null;
+    const found = r ? copy(r) : null;
+    if (world.afterRead) await world.afterRead(name, found ? [found] : []);
+    return found;
   },
   async insert(name, item, o) {
     checkOpts(o);
@@ -113,10 +117,12 @@ export const emailTransmissions = {
       const e = world.emailFails(mail);
       if (e) throw e;
     }
-    if (!world.emailKeys.has(options.idempotencyKey)) {
-      world.emailKeys.set(options.idempotencyKey, true);
+    // Wix remembers a key for about an hour
+    if (!(Date.now() - world.emailKeys.get(options.idempotencyKey) < 36e5)) {
+      world.emailKeys.set(options.idempotencyKey, Date.now());
       world.emails.push({ to: mail.toRecipients[0].emailAddress, replyTo: mail.replyTo.emailAddress, sender: mail.senderEmailAddress, subject: mail.emailSubject, html: mail.emailHtmlContent, text: mail.emailTextContent });
     }
+    if (world.emailAnswerLost) throw new Error("The answer from Wix never came back");
     return { emailTransmission: { _id: `email-${world.emails.length}`, status: "ACCEPTED" } };
   }
 };
@@ -130,10 +136,12 @@ export const paymentLinks = {
     const _id = `link-${world.links.size + 1}`;
     const link = { ...copy(p), _id, status: "ACTIVE", totalReceived: { amount: "0", paymentCount: 0 }, links: { url: `https://pay.example/${_id}` } };
     world.links.set(_id, link);
+    if (world.afterLinkMade) await world.afterLinkMade(_id);
     return copy(link);
   },
   async getPaymentLink(id) {
     if (!this || !this.elevated) throw new Error("Not allowed without elevate");
+    if (world.linkCheckFails) throw new Error(world.linkCheckFails);
     const l = world.links.get(id);
     if (!l) throw new Error("PAYMENT_LINK_NOT_FOUND");
     if (l.status === "ACTIVE" && l.expirationDate < new Date()) l.status = "EXPIRED";
@@ -142,6 +150,9 @@ export const paymentLinks = {
     return answer;
   },
   async deactivatePaymentLink(id) {
+    if (!this || !this.elevated) throw new Error("Not allowed without elevate");
+    if (world.switchOffFails) throw new Error(world.switchOffFails);
+    if (world.links.get(id).status !== "ACTIVE") throw new Error("INVALID_ACTION_NOT_ACTIVE");
     world.links.get(id).status = "INACTIVE";
   }
 };

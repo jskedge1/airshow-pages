@@ -3,7 +3,7 @@
 // email, and when reminders are due. No Wix imports, so it can be tested on a Mac (see velo/tests).
 // Used by business-mail.js, business-pay.js, business.web.js, business-jobs.js and traders.web.js.
 
-import { createHash, randomBytes, timingSafeEqual } from "crypto";
+import { createHash, randomBytes } from "crypto";
 
 /* ---------- the season: change these for 2028 ---------- */
 
@@ -131,9 +131,11 @@ export function escapeHtml(s) {
 }
 
 // The forms are public, so somebody could type a web address as a "business name" to get it emailed to a stranger.
+// Anything an email app might turn into a link counts: a dot with letters straight after it, anywhere in the name,
+// the two other dots browsers accept, or four numbers with dots. A name like St.Mary is left out too, which does no harm.
 export function safeName(name, instead) {
   const v = cleanLine(name, 80);
-  return !v || /:\/\/|www\.|\.[a-z]{2,}([/?]|$)/i.test(v) ? instead : v;
+  return !v || /:\/\/|www\.|[^\s.][.\u3002\uFF0E\uFF61][^\s.\d]{2}|\d\.\d+\.\d+\.\d/i.test(v) ? instead : v;
 }
 
 // Checks the advert form. Returns { error } or { booking }.
@@ -269,21 +271,14 @@ export function hashToken(token) {
   return createHash("sha256").update(String(token)).digest("hex");
 }
 
+export function isToken(value) {
+  return typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
+}
+
 // 256 random bits. Only the hash is ever saved.
 export function makeToken() {
   const token = randomBytes(32).toString("hex");
   return { token, hash: hashToken(token) };
-}
-
-export function tokenMatches(token, hashes) {
-  if (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)) return false;
-  const mine = Buffer.from(hashToken(token), "hex");
-  let found = false;
-  for (const h of Array.isArray(hashes) ? hashes : []) {
-    const other = Buffer.from(String(h), "hex");
-    if (other.length === mine.length && timingSafeEqual(other, mine)) found = true;
-  }
-  return found;
 }
 
 // The same parts always give the same GUID, so one email or payment can only be recorded once.
@@ -341,26 +336,24 @@ export function seasonOver(now, day) {
 }
 
 // 30 days before the last day, until the season is over.
-export function seasonNoticeDue(now, day, alreadySent) {
+export function seasonNoticeDue(now, day) {
   const t = new Date(now).getTime();
   const last = new Date(`${day || SEASON.end}T00:00:00Z`).getTime();
-  return !alreadySent && t >= last - 30 * DAY && !seasonOver(now, day);
+  return t >= last - 30 * DAY && !seasonOver(now, day);
 }
 
-// Reminders 3 and 7 days after asking. Returns "first", "last" or null. After "last" there are no more.
-export function reminderDue({ since, count, lastDate }, now) {
-  if (!since) return null;
-  const t = new Date(now).getTime();
-  const age = (t - new Date(since).getTime()) / DAY;
-  const done = Number(count) || 0;
-  if (done === 0 && age >= 3) return "first";
+// Reminders 3 and 7 days after asking. first and last are the dates those two went, if they have.
+// Returns "first", "last" or null. After "last" there are no more.
+export function reminderDue({ since, first, last }, now) {
+  if (!since || last) return null;
+  const days = (date) => (new Date(now).getTime() - new Date(date).getTime()) / DAY;
+  if (!first) return days(since) >= 3 ? "first" : null;
   // if the job was off for a while, still leave a few days between the two
-  if (done === 1 && age >= 7 && (!lastDate || (t - new Date(lastDate).getTime()) / DAY >= 3)) return "last";
-  return null;
+  return days(since) >= 7 && days(first) >= 3 ? "last" : null;
 }
 
-export function artworkReminderDue({ paidDate, reminded }, now) {
-  return !reminded && !!paidDate && (new Date(now).getTime() - new Date(paidDate).getTime()) / DAY >= 5;
+export function artworkReminderDue(paidDate, now) {
+  return !!paidDate && (new Date(now).getTime() - new Date(paidDate).getTime()) / DAY >= 5;
 }
 
 /* ---------- how many emails may go out ---------- */
@@ -369,15 +362,8 @@ export function artworkReminderDue({ paidDate, reminded }, now) {
 // which leaves room for payment links and approvals even if somebody floods the form.
 export const EMAIL_LIMITS = { month: 190, publicMonth: 120, publicDay: 30, addressDay: 3 };
 
-export function emailBlocked({ fromPublic, toJack, month, publicMonth, publicDay, addressDay }, limits) {
-  const l = limits || EMAIL_LIMITS;
-  if (month >= l.month) return "The monthly email limit has been reached.";
-  if (!fromPublic) return "";
-  if (publicMonth >= l.publicMonth) return "The monthly limit for emails from the forms has been reached.";
-  if (publicDay >= l.publicDay) return "The daily limit for emails from the forms has been reached.";
-  if (!toJack && addressDay >= l.addressDay) return "This address has already had several emails today.";
-  return "";
-}
+// Wix remembers an email's key for about an hour, and sending again with the same key can't make a second copy.
+export const SAME_KEY_MS = 50 * 6e4;
 
 /* ---------- the emails ---------- */
 
@@ -450,7 +436,9 @@ export const EMAILS = {
     ok: (c) => c.record.status === "pending",
     make: ({ record: r }) => ({
       subject: `New trader to check: ${r.title}`, title: "New trader to check",
-      parts: [{ facts: [["Business", r.title], ["Based in", r.town], ["Name", r.contactName], ["Email", r.contactEmail], ["Plan asked for", planName(r.requestedPlan)]] }, { button: "Open trader admin", url: ADMIN }]
+      parts: [{ facts: [["Business", r.title], ["Based in", r.town], ["Name", r.contactName], ["Email", r.contactEmail], ["Plan asked for", planName(r.requestedPlan)]] },
+        r.missingShows ? `These shows could not be saved yet: ${r.missingShows}. The site tries again every hour. If they are still missing tomorrow, please add them yourself.` : "",
+        { button: "Open trader admin", url: ADMIN }]
     })
   },
   traderLive: {
@@ -678,8 +666,17 @@ export const EMAILS = {
     ok: (c) => !!c.payment && c.payment.status === "check",
     make: ({ record: r, payment: p }) => ({
       subject: `Please check a payment: ${r.business || r.title}`, title: "Please check a payment",
-      parts: [`A payment came in for ${r.business || r.title}, but it does not match the price on the site, so nothing has been switched on. Please look at it in your Wix dashboard. If it is right, mark it as paid in trader admin.`,
+      parts: [`A payment came in for ${r.business || r.title}, but it needs you to look at it, so nothing has been switched on. ${p.error} Please find it in your Wix dashboard. If it is right, mark it as paid in trader admin.`,
         { facts: [["Expected", pounds(p.amount)], ["Reference", p.reference]] }, { button: "Open trader admin", url: ADMIN }]
+    })
+  },
+  paymentTwice: {
+    about: "either", toJack: true, label: "Two payments",
+    ok: (c) => !!c.payment,
+    make: ({ record: r, payment: p }) => ({
+      subject: `Two payments: ${r.business || r.title}`, title: "Two payments for the same thing",
+      parts: [`${r.business || r.title} has paid for ${p.itemName} more than once. ${p.status === "check" ? "One payment is already waiting for you to check" : "It was already marked as paid"}, then money came in on another payment link for it. Please look in your Wix dashboard and refund the extra payment.`,
+        { facts: [["Price", pounds(p.amount)], ["Reference", p.reference]] }, { button: "Open trader admin", url: ADMIN }]
     })
   }
 };

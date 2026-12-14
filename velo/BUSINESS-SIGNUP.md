@@ -29,7 +29,7 @@ Do this first. `traders.web.js` now needs them too, so without them the traders 
 
 ## 2. Collections
 
-Set all four to **admin only for read, create, update and delete**. The field IDs must match exactly. Wix adds `_id` and the dates itself.
+Set all five to **admin only for read, create, update and delete**. The field IDs must match exactly. Wix adds `_id` and the dates itself.
 
 **BusinessSettings** (one row)
 
@@ -43,30 +43,42 @@ Set all four to **admin only for read, create, update and delete**. The field ID
 | Fields | Type |
 |---|---|
 | title, reference, stage, business, contactName, contactEmail, phone, website, category, requestedPackage, message, package, note, declineNote, agreedName, termsVersion, artworkNote | Text |
-| season, amount, agreeRemindCount, artworkRound, seasonNotice | Number |
-| confirmedTrader, artworkReminded | Boolean |
-| submittedDate, acceptedDate, agreeRemindDate, agreedDate, paidDate, artworkDate, approvedDate | Date and time |
-| requestedGuides, guides, uploads, tokenHashes | Array |
+| season, amount, artworkRound | Number |
+| confirmedTrader | Boolean |
+| submittedDate, acceptedDate, agreedDate, paidDate, artworkDate, approvedDate | Date and time |
+| requestedGuides, guides, uploads | Array |
 | artwork | Object |
 
 **BusinessPayments**
 
 | Fields | Type |
 |---|---|
-| title, recordType, recordId, item, itemName, reference, status, linkId, linkUrl, error, paidHow | Text |
-| season, amount, links, sends, remindCount | Number |
-| askedDate, expires, remindDate, paidDate | Date and time |
+| title, recordType, recordId, item, itemName, reference, status, linkId, linkUrl, error, paidHow, paidLink | Text |
+| season, amount, links, sends | Number |
+| askedDate, expires, paidDate | Date and time |
+| pastLinks | Array |
 
 **BusinessEmails**
 
 | Fields | Type |
 |---|---|
 | title, kind, recordType, recordId, paymentId, round, toEmail, status, error | Text |
-| tries | Number |
+| tries, keyNumber | Number |
 | toJack, fromPublic | Boolean |
-| sentDate | Date and time |
+| sentDate, keyDate | Date and time |
 
-**Traders** (already there) gets two new text fields: `planUntil` and `seasonNotice`.
+**BusinessMarkers** (the site's own notes, so that each thing happens once)
+
+| Fields | Type |
+|---|---|
+| title, kind, group, recordId | Text |
+| number | Number |
+
+One row for each private booking link, booking reference, numbered email place, numbered founding place and finished sign up, and for a moment while
+a payment link is made or a trader is approved. **Don't delete rows here or in BusinessEmails.** Emails could go twice, and private links would stop
+working. The one exception: to free a founding place, delete its "founding" row here and untick `founding` on that trader.
+
+**Traders** (already there) gets two new fields: `planUntil` (Text) and `sentShows` (Array).
 
 ## 3. Secret and sender address
 
@@ -77,7 +89,7 @@ Set all four to **admin only for read, create, update and delete**. The field ID
 
 | File | Where in the Wix editor |
 |---|---|
-| `velo/backend/business-core.js`, `business-mail.js`, `business-pay.js`, `business-jobs.js` | Backend, new .js files with the same names |
+| `velo/backend/business-core.js`, `business-store.js`, `business-mail.js`, `business-pay.js`, `business-signup.js`, `business-jobs.js` | Backend, new .js files with the same names |
 | `velo/backend/business.web.js` | Backend, new web module |
 | `velo/backend/jobs.config` | Backend, Scheduled Jobs. If the site already has one, add this job to its list |
 | `velo/backend/traders.web.js`, `command.web.js` | Replace what is there. Check first that the live copy matches the old one in git |
@@ -107,6 +119,12 @@ search engines. One HTML embed with ID `html1`, set to Website address `https://
 ## Good to know
 
 - **Limits:** 190 automatic emails a month (Wix gives 200), of which the public forms can use 120, and 30 a day. One address gets at most 3 form emails a day. Anything held back is listed in trader admin with a Send again button. A sign up is always saved, even if its email fails.
+- **Send again:** for about an hour Wix remembers an email it has been given, so Send again can't make a second copy. After that the button says "Send again, may be a second copy".
+- **Payment links:** only one is on at a time. The old one is switched off first, and every old one is kept in `pastLinks` and checked each hour until two days after the newest runs out. A payment on an old link counts if nothing else has been paid. If it is a second payment, Jack is emailed to refund it.
+- **Paid another way:** their card link is switched off first. If that can't be done, nothing is marked, and Jack can try again or choose Mark paid anyway.
+- **Sent twice:** each filled in form has its own random id, so pressing send again after a slow reply gives the first answer back. Changing any answer first makes it a new form.
+- **Stopped half way:** if Wix stops after a listing or enquiry is saved, the hourly job adds any missing shows and sends the emails, for up to two days.
+- **Two people at once:** Velo's `wix-data` can only save a whole item, so every save reads the newest copy and checks it immediately before. A split second gap is left that can't be closed this way. If a payment ever lands in it, the hourly job puts the plan or booking right.
 - **Money:** prices are in `business-core.js` and nowhere else on the server. If the amount received is different, nothing switches on and Jack is told.
 - **Refunds:** refund in the Wix dashboard, then set the trader's `plan` to free by hand and leave `planUntil` as it is, so the hourly job knows you meant it.
 - **Private links:** only a scrambled copy of the code is saved, so nobody can look a link up. Sending an email again makes a new link.

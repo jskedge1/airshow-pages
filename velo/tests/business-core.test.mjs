@@ -65,15 +65,13 @@ test("references and private codes are random, and fixed ids are steady GUIDs", 
   assert.notEqual(core.fixedGuid("a", "b"), core.fixedGuid("a", "c"));
 });
 
-test("email limits: payment emails still go when the form emails have run out", () => {
-  const n = { month: 130, publicMonth: 120, publicDay: 0, addressDay: 0 };
-  assert.match(core.emailBlocked({ fromPublic: true, ...n }), /forms/);
-  assert.equal(core.emailBlocked({ fromPublic: false, ...n }), "");
-  assert.match(core.emailBlocked({ fromPublic: false, ...n, month: 190 }), /monthly/);
+test("a name with anything like a web address in it is left out, and ordinary names are kept", () => {
+  for (const name of ["win at bad.example now", "bad.example. Thanks", "BAD.EXAMPLE", "https://bad.example", "www bad.example/x", "www.bad", "a@bad.example", "bad\u3002example", "bad\uFF0Eexample", "x b\u00e4d.xn--p1ai", "1.2.3.4", "go to bad.example, today", "bad.example:8080"]) assert.equal(core.safeName(name, "there"), "there", name);
+  for (const name of ["Propwash Pies", "J. Smith and Sons", "U.K. Models", "Mr. Example", "Pies for 4.50", "Smith & Co.", "No.12 Stall", "Dr. Who, Ltd."]) assert.equal(core.safeName(name, "there"), name);
 });
 
 // Every email, in every version, for the wording rules and for anything left undefined.
-const pay = { _id: "p", status: "open", item: "headliner", itemName: "Headliner", amount: 49, reference: "UKAG-2027-ABCD", linkUrl: "https://pay.example/1", expires: new Date("2027-02-01") };
+const pay = { _id: "p", status: "open", error: "The amount paid does not match the price on the site.", item: "headliner", itemName: "Headliner", amount: 49, reference: "UKAG-2027-ABCD", linkUrl: "https://pay.example/1", expires: new Date("2027-02-01") };
 const art = { headline: "Rooms", description: "Nice", images: ["a"], link: "x.example" };
 const stall = { _id: "t", title: "Propwash Pies", town: "Kent", contactName: "Ada", contactEmail: "ada@x.example", adminNote: "Dates please.", plan: "headliner", status: "live" };
 const advert = { _id: "a", business: "Windsock Inn", reference: "UKAG-2027-WXYZ", contactName: "Bea", contactEmail: "bea@x.example", category: "Other", message: "Hello", package: "main", requestedPackage: "unsure", requestedGuides: [], guides: ["riat"], amount: 1249, agreedName: "Bea", agreedDate: new Date("2027-01-10"), termsVersion: core.TERMS_VERSION, note: "Hi", declineNote: "Sorry", artworkNote: "Wider", artwork: art, stage: "agreed" };

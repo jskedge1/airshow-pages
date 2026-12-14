@@ -13,6 +13,8 @@ import { mediaManager } from "wix-media-backend";
 import { SEASON, fixShowId } from "backend/business-core";
 import { sendEmail } from "backend/business-mail";
 import { traderPayment, traderWentLive } from "backend/business-pay";
+import { finishSignUp, recordId, saveOnce } from "backend/business-signup";
+import { change, claimNumber, markersIn, oneAtATime } from "backend/business-store";
 
 const C = { traders: "Traders", shows: "TraderShows" };
 const OPTS = { suppressAuth: true };
@@ -160,12 +162,17 @@ async function myTrader(m) {
   const email = memberEmail(m);
   if (!email) return null;
   t = await findOne(C.traders, "contactEmail", email);
-  if (t && !t.memberId) {
-    t.memberId = m._id;
-    t = await wixData.update(C.traders, t, OPTS);
-    return t;
-  }
-  return null;
+  if (!t || t.memberId) return null;
+  t = (await change(C.traders, t._id, (now) => (now.memberId ? null : { memberId: m._id }))).row;
+  return t && t.memberId === m._id ? t : null;
+}
+
+// Every save to a listing goes through here, so it starts from the newest copy. That way an edit can't undo a plan
+// that was paid for, or a check Jack made, a moment earlier.
+async function save(id, edit) {
+  const { row } = await change(C.traders, id, edit);
+  if (!row) fail("That trader could not be found.");
+  return row;
 }
 
 async function requireTrader() {
@@ -178,6 +185,17 @@ async function requireTrader() {
 
 async function foundingTaken() {
   return wixData.query(C.traders).eq("founding", true).count(OPTS);
+}
+
+// Takes one of the numbered founding places, so approvals at the same moment can't share or pass the last one.
+// Founding traders from before places were numbered have no marker, so they come off the total.
+// To free a place, delete its row in BusinessMarkers.
+async function takeFoundingPlace(trader) {
+  const before = (await wixData.query(C.traders).eq("founding", true).limit(1000).find(Object.assign({ consistentRead: true }, OPTS))).items;
+  const places = await markersIn("founding place"); // read second, so a trader approved in between is not counted twice
+  if (places.some((p) => p.recordId === trader._id)) return true; // an approval that stopped half way took it
+  const noMarker = before.filter((t) => !places.some((p) => p.recordId === t._id)).length;
+  return !!(await claimNumber("founding", "founding place", FOUNDING_PLACES - noMarker, { recordId: trader._id }));
 }
 
 async function showsFor(traderIds) {
@@ -300,17 +318,19 @@ export const getDirectory = webMethod(Permissions.Anyone, () => wrap(async () =>
 export async function getShowTraders(showId) {
   const id = fixShowId(clean(showId, 40));
   if (!SHOWS[id]) return { show: id, traders: [] };
-  const booked = await wixData.query(C.shows).eq("showId", id).hasSome("status", ["booked", "cancelled"]).limit(500).find(OPTS);
-  const ids = [...new Set(booked.items.map((s) => s.traderId))];
+  const here = await wixData.query(C.shows).eq("showId", id).hasSome("status", ["booked", "cancelled"]).limit(500).find(OPTS);
+  const ids = [...new Set(here.items.map((s) => s.traderId))];
   if (!ids.length) return { show: id, name: SHOWS[id], traders: [] };
   const res = await wixData.query(C.traders).hasSome("_id", ids).eq("status", "live").limit(500).find(OPTS);
+  // publicCard picks the shows their plan allows, so it needs all of them, in the same order as the directory
+  const shows = await showsFor(res.items.map((t) => t._id));
   const traders = [];
   res.items.forEach((t) => {
-    const card = publicCard(t, booked.items);
-    const here = card.shows.find((s) => s.showId === id);
-    if (!here) return;
+    const card = publicCard(t, shows);
+    const show = card.shows.find((s) => s.showId === id);
+    if (!show) return;
     delete card.shows;
-    traders.push(Object.assign(card, { dates: here.dates, pitch: here.pitch, cancelled: here.cancelled }));
+    traders.push(Object.assign(card, { dates: show.dates, pitch: show.pitch, cancelled: show.cancelled }));
   });
   return { show: id, name: SHOWS[id], traders };
 }
@@ -325,6 +345,13 @@ export const submitListing = webMethod(Permissions.Anyone, (input) => wrap(async
   if (!shows.length) fail("Please add at least one airshow you will be at.");
   const plan = ["founding", "free", "flypast", ...TOP_PLANS].includes(i.plan) ? i.plan : "free";
 
+  const answer = (t) => ({ sent: true, name: t.title, founding: t.requestedPlan === "founding" });
+  const _id = recordId("trader", i.submission, email);
+  const first = await findOne(C.traders, "_id", _id);
+  if (first) {
+    await finish(first);
+    return answer(first);
+  }
   const already = await wixData.query(C.traders).eq("contactEmail", email).count(OPTS);
   if (already >= MAX_SIGNUPS_PER_EMAIL) fail("You have already sent a listing with this email. Log in to your Trader Hub to change it, or message me.");
 
@@ -332,7 +359,8 @@ export const submitListing = webMethod(Permissions.Anyone, (input) => wrap(async
   let slug = slugify(listing.title);
   if (await findOne(C.traders, "slug", slug)) slug = `${slug}-${Math.random().toString(36).slice(2, 6)}`;
 
-  const trader = await wixData.insert(C.traders, Object.assign(listing, {
+  const trader = await saveOnce(C.traders, Object.assign(listing, {
+    _id,
     slug,
     memberId: m ? m._id : "",
     contactName: clean(i.contactName, 60),
@@ -344,12 +372,22 @@ export const submitListing = webMethod(Permissions.Anyone, (input) => wrap(async
     founding: false,
     status: "pending",
     pending: {},
-    submittedDate: new Date()
-  }), OPTS);
-  for (const s of shows) await wixData.insert(C.shows, Object.assign(s, { traderId: trader._id }), OPTS);
-  await Promise.all([sendEmail("traderReceived", trader), sendEmail("traderAlert", trader)]);
-  return { sent: true, name: trader.title, founding: plan === "founding" };
+    submittedDate: new Date(),
+    // kept with the listing, so the shows can still be added if Wix stops half way
+    sentShows: shows.map((s) => Object.assign({}, s, { sortDate: s.sortDate ? s.sortDate.toISOString() : "" }))
+  }));
+  await finish(trader);
+  return answer(trader);
 }));
+
+// The listing is safely saved by now, so trouble here is for the hourly job to finish, not for them to send it again.
+async function finish(trader) {
+  try {
+    await finishSignUp(trader);
+  } catch (e) {
+    console.error("A sign up could not be finished", (e && e.message) || e);
+  }
+}
 
 /* ---------- traders: the Trader Hub ---------- */
 
@@ -371,14 +409,12 @@ export const getMyTrader = webMethod(Permissions.Anyone, () => wrap(async () => 
 export const saveMyListing = webMethod(Permissions.SiteMember, (input) => wrap(async () => {
   const { trader } = await requireTrader();
   const listing = listingFromInput(input);
-  const again = trader.status === "sentBack";
-  if (trader.status === "pending" || again) {
-    Object.assign(trader, listing, { status: "pending", adminNote: "", submittedDate: new Date() });
-  } else {
-    trader.pending = Object.assign({}, trader.pending || {}, listing);
-    trader.submittedDate = new Date();
-  }
-  const saved = await wixData.update(C.traders, trader, OPTS);
+  let again = false;
+  const saved = await save(trader._id, (now) => {
+    again = now.status === "sentBack";
+    if (now.status === "pending" || again) return Object.assign({}, listing, { status: "pending", adminNote: "", submittedDate: new Date() });
+    return { pending: Object.assign({}, now.pending || {}, listing), submittedDate: new Date() };
+  });
   if (again) await sendEmail("traderAlert", saved, { round: new Date(saved.submittedDate).toISOString() });
   return editView(saved, await showsFor([saved._id]));
 }));
@@ -408,16 +444,13 @@ export const saveMyPhotos = webMethod(Permissions.SiteMember, (input) => wrap(as
   const logo = clean(i.logo || "", 400);
   const logoOk = !logo || /^(wix:image:\/\/|https:\/\/static\.wixstatic\.com\/)/.test(logo);
   if (!logoOk) fail("That logo could not be used. Please upload it again.");
-  const again = trader.status === "sentBack";
-  if (trader.status === "pending" || again) {
-    trader.photos = photos;
-    trader.logo = logo;
-    if (again) Object.assign(trader, { status: "pending", adminNote: "", submittedDate: new Date() });
-  } else {
-    trader.pending = Object.assign({}, trader.pending || {}, { photos, logo });
-    trader.submittedDate = new Date();
-  }
-  const saved = await wixData.update(C.traders, trader, OPTS);
+  let again = false;
+  const saved = await save(trader._id, (now) => {
+    again = now.status === "sentBack";
+    if (again) return { photos, logo, status: "pending", adminNote: "", submittedDate: new Date() };
+    if (now.status === "pending") return { photos, logo };
+    return { pending: Object.assign({}, now.pending || {}, { photos, logo }), submittedDate: new Date() };
+  });
   if (again) await sendEmail("traderAlert", saved, { round: new Date(saved.submittedDate).toISOString() });
   return editView(saved, await showsFor([saved._id]));
 }));
@@ -430,7 +463,7 @@ export const saveMyShow = webMethod(Permissions.SiteMember, (input) => wrap(asyn
   if (i.id) {
     const row = await findOne(C.shows, "_id", clean(i.id, 60));
     if (!row || row.traderId !== trader._id) fail("That show could not be found.");
-    await wixData.update(C.shows, Object.assign(row, s), OPTS);
+    await change(C.shows, row._id, () => s);
   } else {
     const active = await wixData.query(C.shows).eq("traderId", trader._id).ne("status", "cancelled").count(OPTS);
     if (active >= planOf(trader).shows) fail(`Your plan shows up to ${planOf(trader).shows} airshows. Remove one first, or move to Flypast for unlimited shows.`);
@@ -450,9 +483,10 @@ export const removeMyShow = webMethod(Permissions.SiteMember, (input) => wrap(as
 export const setMyPause = webMethod(Permissions.SiteMember, (input) => wrap(async () => {
   const { trader } = await requireTrader();
   const pause = !!(input && input.pause);
-  if (pause && trader.status === "live") trader.status = "paused";
-  else if (!pause && trader.status === "paused") trader.status = "live";
-  const saved = await wixData.update(C.traders, trader, OPTS);
+  const saved = await save(trader._id, (now) => {
+    if (pause) return now.status === "live" ? { status: "paused" } : null;
+    return now.status === "paused" ? { status: "live" } : null;
+  });
   return editView(saved, await showsFor([saved._id]));
 }));
 
@@ -501,44 +535,37 @@ export const getAdmin = webMethod(Permissions.Anyone, () => wrap(async () => {
 
 export const approveTrader = webMethod(Permissions.Anyone, (input) => wrap(async () => {
   await requireAdmin();
-  const t = await findOne(C.traders, "_id", clean(input && input.id, 60));
-  if (!t) fail("That trader could not be found.");
-  let founding = false;
-  const isNew = t.status === "pending";
-  if (isNew) {
-    t.status = "live";
-    if (t.requestedPlan === "founding" && !t.founding) {
-      if ((await foundingTaken()) < FOUNDING_PLACES) {
-        t.founding = true;
-        t.plan = "flypast";
-        t.planUntil = SEASON.end;
-        founding = true;
-      }
-    }
-  }
-  if (t.pending && Object.keys(t.pending).length) {
-    for (const k of Object.keys(t.pending)) if (EDITABLE.includes(k)) t[k] = t.pending[k];
-    t.pending = {};
-  }
-  t.adminNote = "";
-  t.lastChecked = new Date();
-  await wixData.update(C.traders, t, OPTS);
-  const payment = isNew ? await traderWentLive(t) : "none";
-  return { approved: true, name: t.title, founding, payment, foundingTaken: await foundingTaken() };
+  const id = clean(input && input.id, 60);
+  if (!(await findOne(C.traders, "_id", id))) fail("That trader could not be found.");
+  // one approval at a time for each trader, so a double press can't take two founding places
+  const done = await oneAtATime(`approve ${id}`, () => approve(id));
+  if (!done) fail("That trader is being approved already. Please refresh the page in a moment.");
+  return done;
 }));
+
+async function approve(id) {
+  const before = await findOne(C.traders, "_id", id);
+  const wantsFounding = before.status === "pending" && before.requestedPlan === "founding" && !before.founding;
+  const place = wantsFounding && (await takeFoundingPlace(before));
+  let isNew = false;
+  const t = await save(id, (now) => {
+    isNew = now.status === "pending";
+    const changes = { pending: {}, adminNote: "", lastChecked: new Date() };
+    for (const k of Object.keys(now.pending || {})) if (EDITABLE.includes(k)) changes[k] = now.pending[k];
+    if (isNew) changes.status = "live";
+    if (place) Object.assign(changes, { founding: true, plan: "flypast", planUntil: SEASON.end });
+    return changes;
+  });
+  const payment = isNew ? await traderWentLive(t) : "none";
+  return { approved: true, name: t.title, founding: !!place, payment, foundingTaken: await foundingTaken() };
+}
 
 export const sendBackTrader = webMethod(Permissions.Anyone, (input) => wrap(async () => {
   await requireAdmin();
   const i = input || {};
   const note = clean(i.note, 500);
   if (!note) fail("Please write a short note to say what to change.");
-  const t = await findOne(C.traders, "_id", clean(i.id, 60));
-  if (!t) fail("That trader could not be found.");
-  if (t.status === "pending") t.status = "sentBack";
-  t.pending = {};
-  t.adminNote = note;
-  t.lastChecked = new Date();
-  await wixData.update(C.traders, t, OPTS);
+  const t = await save(clean(i.id, 60) || "none", (now) => ({ status: now.status === "pending" ? "sentBack" : now.status, pending: {}, adminNote: note, lastChecked: new Date() }));
   const email = await sendEmail("traderSentBack", t, { round: t.lastChecked.toISOString() });
   return { sentBack: true, name: t.title, email };
 }));
@@ -548,18 +575,12 @@ export const setTraderStatus = webMethod(Permissions.Anyone, (input) => wrap(asy
   const i = input || {};
   const status = ["live", "paused"].includes(i.status) ? i.status : null;
   if (!status) fail("Unknown status.");
-  const t = await findOne(C.traders, "_id", clean(i.id, 60));
-  if (!t) fail("That trader could not be found.");
-  t.status = status;
-  await wixData.update(C.traders, t, OPTS);
+  await save(clean(i.id, 60) || "none", () => ({ status }));
   return { status };
 }));
 
 export const markChecked = webMethod(Permissions.Anyone, (input) => wrap(async () => {
   await requireAdmin();
-  const t = await findOne(C.traders, "_id", clean(input && input.id, 60));
-  if (!t) fail("That trader could not be found.");
-  t.lastChecked = new Date();
-  await wixData.update(C.traders, t, OPTS);
+  await save(clean(input && input.id, 60) || "none", () => ({ lastChecked: new Date() }));
   return { checked: true };
 }));

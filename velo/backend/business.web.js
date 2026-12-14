@@ -8,9 +8,11 @@ import { Permissions, webMethod } from "wix-web-module";
 import wixData from "wix-data";
 import { currentMember } from "wix-members-backend";
 import { mediaManager } from "wix-media-backend";
-import { GUIDES, MAX_IMAGES, MAX_UPLOADS, PACKAGES, PUBLIC_EMAIL, SEASON, STAGE_NAMES, TERMS, TERMS_VERSION, UNSURE, checkAccept, checkAdvert, checkArtwork, checkImage, clean, cleanLine, cleanReference, fixedGuid, makeReference, nextStage, tokenMatches } from "backend/business-core";
-import { COLLECTION, OPTS, emailProblems, emailsThisMonth, sendAgain, sendEmail } from "backend/business-mail";
+import { GUIDES, MAX_IMAGES, MAX_UPLOADS, PACKAGES, PUBLIC_EMAIL, SEASON, STAGE_NAMES, TERMS, TERMS_VERSION, UNSURE, checkAccept, checkAdvert, checkArtwork, checkImage, clean, cleanLine, cleanReference, makeReference, nextStage } from "backend/business-core";
+import { emailProblems, emailsThisMonth, isBookingLink, sendAgain, sendEmail } from "backend/business-mail";
 import { askForPayment, checkPayment, findPayment, paidByHand, paymentsOpen, repairPaid, sendLink } from "backend/business-pay";
+import { recordId, saveOnce, tellAboutEnquiry } from "backend/business-signup";
+import { COLLECTION, OPTS, change, claim } from "backend/business-store";
 
 const ADMIN_ROLE_ID = "00000000-0000-0000-0000-000000000001";
 const MAX_OPEN_PER_EMAIL = 3;
@@ -46,14 +48,20 @@ const adminMethod = (fn) => webMethod(Permissions.Anyone, (input) => wrap(async 
   return fn(input || {});
 }));
 
-async function save(booking, changes) {
-  return wixData.update(COLLECTION.adverts, Object.assign(booking, changes), OPTS);
+// Is this step allowed from here? A quick answer before doing any work.
+function canStep(booking, action, message) {
+  if (!nextStage(booking.stage, action)) fail(message);
 }
 
-function step(booking, action, message) {
-  const stage = nextStage(booking.stage, action);
-  if (!stage) fail(message);
-  return stage;
+// Moves a booking on. The stage is checked again on the newest copy, right before saving, in case two people moved
+// it at once. changes can be a function of the newest copy.
+async function step(booking, action, message, changes) {
+  const { row, changed } = await change(COLLECTION.adverts, booking._id, (now) => {
+    const stage = nextStage(now.stage, action);
+    return stage ? Object.assign({}, typeof changes === "function" ? changes(now) : changes, { stage }) : null;
+  });
+  if (!changed) fail(message);
+  return row;
 }
 
 /* ---------- the enquiry form ---------- */
@@ -63,26 +71,37 @@ export const submitAdvert = webMethod(Permissions.Anyone, (input) => wrap(async 
   if (i.trap) fail(`That did not send. ${EMAIL_ME}`);
   const { error, booking } = checkAdvert(i);
   if (error) fail(error);
+  const answer = (b) => ({ sent: true, reference: b.reference, business: b.business });
+  const _id = recordId("advert", i.submission, booking.contactEmail);
+  const first = await wixData.get(COLLECTION.adverts, _id, OPTS);
+  if (first) {
+    await finish(first);
+    return answer(first);
+  }
   const open = await wixData.query(COLLECTION.adverts).eq("contactEmail", booking.contactEmail).eq("stage", "new").count(OPTS);
   if (open >= MAX_OPEN_PER_EMAIL) fail("I already have your enquiries and will email you back. If you need to add something, reply to my email.");
   const today = await wixData.query(COLLECTION.adverts).ge("_createdDate", new Date(Date.now() - 864e5)).count(OPTS);
   if (today >= MAX_ENQUIRIES_A_DAY) fail(`The form is very busy today. ${EMAIL_ME}`);
 
-  let saved = null;
-  for (let n = 0; n < 5 && !saved; n++) {
-    const reference = makeReference();
-    const _id = fixedGuid("advert", reference);
-    try {
-      // the id comes from the reference, so two bookings can never share one
-      saved = await wixData.insert(COLLECTION.adverts, Object.assign({}, booking, { _id, title: booking.business, reference, stage: "new", season: SEASON.year, submittedDate: new Date() }), OPTS);
-    } catch (e) {
-      if (!(await wixData.get(COLLECTION.adverts, _id, OPTS))) throw e;
-    }
+  let reference = "";
+  for (let n = 0; n < 5 && !reference; n++) {
+    const made = makeReference();
+    if (await claim("reference", made, { recordId: _id })) reference = made; // so two bookings can never share one
   }
-  if (!saved) fail("Something went wrong. Please try again in a moment.");
-  await Promise.all([sendEmail("advertReceived", saved), sendEmail("advertAlert", saved)]);
-  return { sent: true, reference: saved.reference, business: saved.business };
+  if (!reference) fail("Something went wrong. Please try again in a moment.");
+  const saved = await saveOnce(COLLECTION.adverts, Object.assign({}, booking, { _id, title: booking.business, reference, stage: "new", season: SEASON.year, submittedDate: new Date() }));
+  await finish(saved);
+  return answer(saved);
 }));
+
+// The enquiry is safely saved by now, so trouble here is for the hourly job to finish, not for them to send it again.
+async function finish(booking) {
+  try {
+    await tellAboutEnquiry(booking);
+  } catch (e) {
+    console.error("The emails about an enquiry could not be finished", (e && e.message) || e);
+  }
+}
 
 /* ---------- the private booking page ---------- */
 
@@ -90,8 +109,8 @@ export const submitAdvert = webMethod(Permissions.Anyone, (input) => wrap(async 
 async function requireBooking(input) {
   const i = input || {};
   const reference = cleanReference(i.reference);
-  const booking = reference ? await wixData.get(COLLECTION.adverts, fixedGuid("advert", reference), OPTS) : null;
-  if (!booking || !tokenMatches(i.token, booking.tokenHashes)) fail("This link does not work. Please use the newest email I sent you, or reply to it and I will help.");
+  const booking = reference ? (await wixData.query(COLLECTION.adverts).eq("reference", reference).limit(1).find(OPTS)).items[0] : null;
+  if (!booking || !(await isBookingLink(booking, i.token))) fail("This link does not work. Please use the newest email I sent you, or reply to it and I will help.");
   return booking;
 }
 
@@ -138,12 +157,13 @@ export const getBooking = webMethod(Permissions.Anyone, (input) => wrap(async ()
 export const agreeTerms = webMethod(Permissions.Anyone, (input) => wrap(async () => {
   const i = input || {};
   const booking = await requireBooking(i);
-  const stage = step(booking, "agree", "This booking has already moved on. Please refresh the page.");
+  const movedOn = "This booking has already moved on. Please refresh the page.";
+  canStep(booking, "agree", movedOn);
   const agreedName = cleanLine(i.name, 100);
   if (i.agree !== true) fail("Please tick the box to agree the main points.");
   if (!agreedName) fail("Please type your full name.");
   if (i.termsVersion !== TERMS_VERSION) fail("The main points have changed since you opened this page. Please refresh and read them again.");
-  const saved = await save(booking, { stage, agreedName, agreedDate: new Date(), termsVersion: TERMS_VERSION });
+  const saved = await step(booking, "agree", movedOn, { agreedName, agreedDate: new Date(), termsVersion: TERMS_VERSION });
   let payment = null;
   try {
     payment = await askForPayment("advert", saved);
@@ -157,7 +177,7 @@ export const agreeTerms = webMethod(Permissions.Anyone, (input) => wrap(async ()
 export const uploadArtwork = webMethod(Permissions.Anyone, (input) => wrap(async () => {
   const i = input || {};
   const booking = await requireBooking(i);
-  step(booking, "upload", "Artwork can be sent once your payment is in.");
+  canStep(booking, "upload", "Artwork can be sent once your payment is in.");
   if ((booking.uploads || []).length >= MAX_UPLOADS) fail("You have sent a lot of pictures. Please reply to my email and I will help.");
   const image = checkImage(i.dataUrl);
   if (image.error) fail(image.error);
@@ -166,17 +186,17 @@ export const uploadArtwork = webMethod(Permissions.Anyone, (input) => wrap(async
     mediaOptions: { mimeType: image.mime, mediaType: "image" },
     metadataOptions: { isPrivate: false, isVisitorUpload: true }
   });
-  const fresh = await wixData.get(COLLECTION.adverts, booking._id, OPTS);
-  await save(fresh, { uploads: [...(fresh.uploads || []), upload.fileUrl] });
+  await change(COLLECTION.adverts, booking._id, (now) => ({ uploads: [...(now.uploads || []), upload.fileUrl] }));
   return { url: upload.fileUrl };
 }));
 
 export const sendArtwork = webMethod(Permissions.Anyone, (input) => wrap(async () => {
   const booking = await requireBooking(input);
-  const stage = step(booking, "sendArtwork", "Artwork can't be sent at this step. Please refresh the page.");
+  const notNow = "Artwork can't be sent at this step. Please refresh the page.";
+  canStep(booking, "sendArtwork", notNow);
   const { error, artwork } = checkArtwork(input, booking.uploads);
   if (error) fail(error);
-  const saved = await save(booking, { stage, artwork, artworkDate: new Date(), artworkRound: (booking.artworkRound || 0) + 1 });
+  const saved = await step(booking, "sendArtwork", notNow, (now) => ({ artwork, artworkDate: new Date(), artworkRound: (now.artworkRound || 0) + 1 }));
   await sendEmail("artworkAlert", saved, { round: String(saved.artworkRound) });
   return bookingView(saved, null);
 }));
@@ -198,7 +218,7 @@ export const getAdverts = webMethod(Permissions.Anyone, () => wrap(async () => {
   if (!(await isAdmin())) return { admin: false };
   const [adverts, payments, emails, emailsSent, open] = await Promise.all([
     wixData.query(COLLECTION.adverts).descending("_createdDate").limit(500).find(OPTS),
-    wixData.query(COLLECTION.payments).hasSome("recordType", ["trader", "advert"]).descending("_createdDate").limit(500).find(OPTS),
+    wixData.query(COLLECTION.payments).descending("_createdDate").limit(500).find(OPTS),
     emailProblems(),
     emailsThisMonth(),
     paymentsOpen()
@@ -224,20 +244,22 @@ async function adminBooking(id) {
 
 export const acceptAdvert = adminMethod(async (i) => {
   const booking = await adminBooking(i.id);
-  const stage = step(booking, "accept", "That booking has already been answered.");
+  const answered = "That booking has already been answered.";
+  canStep(booking, "accept", answered);
   const chosen = checkAccept(i);
   if (chosen.error) fail(chosen.error);
-  const saved = await save(booking, Object.assign(chosen, { stage, acceptedDate: new Date(), agreeRemindCount: 0 }));
+  const saved = await step(booking, "accept", answered, Object.assign(chosen, { acceptedDate: new Date() }));
   const email = await sendEmail("advertAccepted", saved);
   return { business: saved.business, email };
 });
 
 export const declineAdvert = adminMethod(async (i) => {
   const booking = await adminBooking(i.id);
-  const stage = step(booking, "decline", "That booking has gone too far to decline here. Please email them.");
+  const tooFar = "That booking has gone too far to decline here. Please email them.";
+  canStep(booking, "decline", tooFar);
   const declineNote = clean(i.note, 500);
   if (!declineNote) fail("Please write a short note to say why.");
-  const saved = await save(booking, { stage, declineNote });
+  const saved = await step(booking, "decline", tooFar, { declineNote });
   const email = await sendEmail("advertDeclined", saved);
   return { business: saved.business, email };
 });
@@ -249,20 +271,26 @@ function sameArtwork(booking, input) {
 
 export const approveArtwork = adminMethod(async (i) => {
   const booking = await adminBooking(i.id);
-  const stage = step(booking, "approve", "There is no new artwork to approve on that booking.");
-  sameArtwork(booking, i);
-  const saved = await save(booking, { stage, approvedDate: new Date(), artworkNote: "" });
+  const none = "There is no new artwork to approve on that booking.";
+  canStep(booking, "approve", none);
+  const saved = await step(booking, "approve", none, (now) => {
+    sameArtwork(now, i);
+    return { approvedDate: new Date(), artworkNote: "" };
+  });
   const email = await sendEmail("advertApproved", saved);
   return { business: saved.business, email };
 });
 
 export const askForChanges = adminMethod(async (i) => {
   const booking = await adminBooking(i.id);
-  const stage = step(booking, "askForChanges", "There is no new artwork to send back on that booking.");
-  sameArtwork(booking, i);
+  const none = "There is no new artwork to send back on that booking.";
+  canStep(booking, "askForChanges", none);
   const artworkNote = clean(i.note, 500);
   if (!artworkNote) fail("Please write a short note to say what to change.");
-  const saved = await save(booking, { stage, artworkNote });
+  const saved = await step(booking, "askForChanges", none, (now) => {
+    sameArtwork(now, i);
+    return { artworkNote };
+  });
   const email = await sendEmail("artworkChanges", saved, { round: String(saved.artworkRound) });
   return { business: saved.business, email };
 });
@@ -270,7 +298,9 @@ export const askForChanges = adminMethod(async (i) => {
 export const resendEmail = adminMethod(async (i) => {
   const id = clean(i.id, 60);
   if (!(await emailProblems()).some((e) => e.id === id)) fail("That email is not waiting to be sent again.");
-  return { email: await sendAgain(id) };
+  const { email, why } = await sendAgain(id, i.second === true);
+  if (why) fail(why);
+  return { email };
 });
 
 // id is a payment. recordType and recordId start one that never got going, for example a trader approved before
@@ -291,7 +321,8 @@ export const sendPaymentLink = adminMethod(async (i) => {
 });
 
 export const markPaidByHand = adminMethod(async (i) => {
-  const { row, linkLeftOn, why } = await paidByHand(clean(i.id, 60) || "none");
+  const { row, linkLeftOn, stuck, why } = await paidByHand(clean(i.id, 60) || "none", i.anyway === true);
   if (why) fail(why);
+  if (stuck) return { title: row.title, status: row.status, stuck, message: "Their card link could not be checked or switched off, so nothing has been marked as paid. Try again in a few minutes, or switch the link off in your Wix dashboard first. If you mark it as paid anyway, they could still pay by card as well." };
   return { title: row.title, status: row.status, linkLeftOn: !!linkLeftOn };
 });

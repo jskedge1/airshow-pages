@@ -1545,7 +1545,21 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
   const IN_WIX = window.parent !== window && (/ukairshowguide|wix|filesusr/i.test(HOST) || /ukairshowguide|wixsite|wixstudio|wix\.com/i.test(location.hostname));
   const SITE = 'https://www.ukairshowguide.co.uk/';
   const pendingCalls = {}; let seq = 0;
-  function call(action, payload, wait){
+  // Each filled in form gets one random id and keeps it however often it is sent, so a second try after a slow answer
+  // finds the first one instead of making another. Changing an answer, or a form that has gone, starts a new id.
+  const forms = {};
+  function withId(action, p){
+    const answers=JSON.stringify(p);
+    if(!forms[action]||forms[action].answers!==answers) forms[action]={answers,id:[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('')};
+    return Object.assign({submission:forms[action].id},p);
+  }
+  async function call(action, payload, wait){
+    if(action!=='submit'&&action!=='advert') return ask(action, payload, wait);
+    const r=await ask(action, withId(action, payload), wait);
+    delete forms[action];
+    return r;
+  }
+  function ask(action, payload, wait){
   if(!IN_WIX) return demo(action, payload||{});
     return new Promise((resolve,reject)=>{
       const id='t'+(++seq); pendingCalls[id]={resolve,reject};
@@ -1553,9 +1567,9 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
       const send=()=>{try{window.parent.postMessage(msg,'*')}catch(e){}};
       send();
       // the site's page code can start a moment after this page, so ask again until it answers
-      // (never for a sign up or an enquiry, so each is only ever sent once)
+      // (never for a sign up or an enquiry: those go again only when somebody presses the button)
       if(action!=='submit'&&action!=='advert'){let n=0;const t=setInterval(()=>{if(!pendingCalls[id]||++n>8){clearInterval(t);return}send()},2000)}
-      setTimeout(()=>{if(pendingCalls[id]){delete pendingCalls[id];reject(new Error('The page could not reach the site. Please refresh and try again.'))}},wait||20000);
+      setTimeout(()=>{if(pendingCalls[id]){delete pendingCalls[id];reject(action==='submit'||action==='advert'?Object.assign(new Error('The site has not answered yet. Please press send again. It will only be saved once.'),{slow:true}):new Error('The page could not reach the site. Please refresh and try again.'))}},wait||20000);
     });
   }
   window.ukagCall=call; // the advert form further down uses this too
@@ -1794,7 +1808,7 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
       const r=await call('submit',{name:v('fName'),town:v('fTown'),cat:fCat.value,web:v('fWeb'),about:v('fBlurb'),offer:v('fOffer'),shows:showRows,contactName:v('fContact'),email:v('fEmail'),plan:document.getElementById('fPlan').value,tags,trap:v('fTrap')});
       show(`<b>Thank you, ${esc(r.name)}.</b> Your listing has come to me to check, and I will email you within a few days${r.founding?' to confirm your founding trader place':''}. Once you are live, create your <a href="${SITE}trader-hub" target="_top" style="color:#32B4AF">Trader Hub</a> account with the same email to manage your listing.`);
       e.target.reset();rows.innerHTML='';addRow('','');addRow('','');live();
-    }catch(err){show(`<b>That did not send.</b> ${esc(err.message)}`)}
+    }catch(err){show(`<b>${err.slow?'Not sure that sent.':'That did not send.'}</b> ${esc(err.message)}`)}
     finally{sending=false;btn.disabled=false;btn.style.opacity=''}
   });
 
@@ -1893,7 +1907,7 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
       say((r.demo?'Example only, nothing was sent. On the live site you would see: ':'')+'Thank you, '+r.business+'. I have your enquiry and will email you back. Your reference is '+r.reference+'.');
       form.reset();picked().forEach(function(c){c.setAttribute('aria-pressed','false');});
     }).catch(function(err){
-      say('That did not send. '+err.message,true);writeOut();
+      say((err.slow?'Not sure that sent. ':'That did not send. ')+err.message,true);writeOut();
     }).then(function(){sending=false;btn.disabled=false;});
   });
   document.getElementById('copy').addEventListener('click',function(){
