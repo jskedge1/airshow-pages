@@ -4,12 +4,15 @@
 // The Traders and TraderShows collections only let admins read or write directly, so visitors only
 // ever see approved listings, and traders can only change their own listing through the checks below.
 // Phase 1 (25 Oct 2026): directory, sign up, approval queue, trader log in, editing a listing, photos, shows.
-// Phase 2 adds paid plans (Wix Pricing Plans), show day updates, offers, messages and emails.
+// Emails, paid plans and season end: business-core.js, business-mail.js, business-pay.js and business-jobs.js.
 
 import { Permissions, webMethod } from "wix-web-module";
 import wixData from "wix-data";
 import { currentMember } from "wix-members-backend";
 import { mediaManager } from "wix-media-backend";
+import { SEASON, fixShowId } from "backend/business-core";
+import { sendEmail } from "backend/business-mail";
+import { traderPayment, traderWentLive } from "backend/business-pay";
 
 const C = { traders: "Traders", shows: "TraderShows" };
 const OPTS = { suppressAuth: true };
@@ -30,14 +33,18 @@ const SHOWS = {
   eastbourne: "Airbourne: Eastbourne International Airshow",
   clacton: "Clacton Airshow",
   southport: "Southport Air Show",
-  ayr: "The International Ayr Show, Festival of Flight"
+  ayr: "The International Ayr Show, Festival of Flight",
+  headcorn: "Headcorn International Airshow"
 };
 const CATEGORIES = ["food", "art", "models", "clothing", "kit", "family"];
 const PLANS = {
   free: { name: "Static Display", photos: 2, shows: 3, offers: false },
   flypast: { name: "Flypast", photos: 6, shows: 999, offers: true },
-  headliner: { name: "Headliner", photos: 6, shows: 999, offers: true }
+  headliner: { name: "Headliner", photos: 6, shows: 999, offers: true },
+  team: { name: "Display Team", photos: 6, shows: 999, offers: true },
+  finale: { name: "Finale", photos: 6, shows: 999, offers: true }
 };
+const TOP_PLANS = ["headliner", "team", "finale"];
 const SHOW_STATUS = ["booked", "applied", "hoping", "cancelled"];
 const TAGS = {
   pay: ["Cash", "Card", "Contactless", "Apple Pay and Google Pay"],
@@ -114,7 +121,8 @@ function firstDay(text) {
 }
 
 async function findOne(collection, field, value) {
-  const res = await wixData.query(collection).eq(field, value).limit(1).find(OPTS);
+  // consistentRead: the newest copy, so saving a listing can't undo a plan that was paid for a moment ago
+  const res = await wixData.query(collection).eq(field, value).limit(1).find(Object.assign({ consistentRead: true }, OPTS));
   return res.items[0] || null;
 }
 
@@ -201,7 +209,7 @@ function publicCard(t, shows) {
     photos,
     offer: plan.offers ? t.offer || "" : "",
     plan: t.plan || "free",
-    headliner: t.plan === "headliner",
+    headliner: TOP_PLANS.includes(t.plan),
     founding: !!t.founding,
     shows: shows
       .filter((s) => s.traderId === t._id && (s.status === "booked" || s.status === "cancelled"))
@@ -266,7 +274,7 @@ function listingFromInput(input) {
 }
 
 function showFromInput(s) {
-  const showId = clean(s && s.showId, 40);
+  const showId = fixShowId(clean(s && s.showId, 40));
   if (!SHOWS[showId]) fail("Please choose an airshow from the list.");
   const dates = clean(s.dates, 60);
   if (!dates) fail(`Please add the dates you will trade at ${SHOWS[showId]}.`);
@@ -289,7 +297,7 @@ export const getDirectory = webMethod(Permissions.Anyone, () => wrap(async () =>
 // Traders at this show: the block on each feature show page (traders-block.js) reads this through the public
 // feed in http-functions.js. Only live listings booked (or marked cancelled) for that show, each trimmed by publicCard.
 export async function getShowTraders(showId) {
-  const id = clean(showId, 40);
+  const id = fixShowId(clean(showId, 40));
   if (!SHOWS[id]) return { show: id, traders: [] };
   const booked = await wixData.query(C.shows).eq("showId", id).hasSome("status", ["booked", "cancelled"]).limit(500).find(OPTS);
   const ids = [...new Set(booked.items.map((s) => s.traderId))];
@@ -308,12 +316,13 @@ export async function getShowTraders(showId) {
 
 export const submitListing = webMethod(Permissions.Anyone, (input) => wrap(async () => {
   const i = input || {};
+  if (i.trap) fail("That did not send. Please email me at contactus@ukairshowguide.co.uk instead.");
   const listing = listingFromInput(i);
   const email = cleanEmail(i.email);
   if (!email) fail("Please add a contact email so I can let you know when you are live.");
   const shows = (Array.isArray(i.shows) ? i.shows : []).filter((s) => s && s.showId).slice(0, 20).map(showFromInput);
   if (!shows.length) fail("Please add at least one airshow you will be at.");
-  const plan = ["founding", "free", "flypast", "headliner"].includes(i.plan) ? i.plan : "free";
+  const plan = ["founding", "free", "flypast", ...TOP_PLANS].includes(i.plan) ? i.plan : "free";
 
   const already = await wixData.query(C.traders).eq("contactEmail", email).count(OPTS);
   if (already >= MAX_SIGNUPS_PER_EMAIL) fail("You have already sent a listing with this email. Log in to your Trader Hub to change it, or message me.");
@@ -337,6 +346,7 @@ export const submitListing = webMethod(Permissions.Anyone, (input) => wrap(async
     submittedDate: new Date()
   }), OPTS);
   for (const s of shows) await wixData.insert(C.shows, Object.assign(s, { traderId: trader._id }), OPTS);
+  await Promise.all([sendEmail("traderReceived", trader), sendEmail("traderAlert", trader)]);
   return { sent: true, name: trader.title, founding: plan === "founding" };
 }));
 
@@ -345,25 +355,30 @@ export const submitListing = webMethod(Permissions.Anyone, (input) => wrap(async
 export const getMyTrader = webMethod(Permissions.Anyone, () => wrap(async () => {
   const m = await getMemberOrNull();
   if (!m) return { loggedIn: false };
-  const t = await myTrader(m);
+  let t = await myTrader(m);
   const firstName = (m.contactDetails && m.contactDetails.firstName) || (m.profile && m.profile.nickname) || "";
   if (!t) return { loggedIn: true, trader: null, firstName, email: memberEmail(m) };
+  const payment = await traderPayment(t);
+  if (payment && payment.status === "paid") t = (await findOne(C.traders, "_id", t._id)) || t;
   const shows = await showsFor([t._id]);
   const taken = await foundingTaken();
-  return { loggedIn: true, firstName, email: memberEmail(m), trader: editView(t, shows), founding: { taken, total: FOUNDING_PLACES } };
+  const toPay = payment && payment.status === "open" ? { name: payment.itemName, amount: payment.amount, url: payment.linkUrl } : null;
+  return { loggedIn: true, firstName, email: memberEmail(m), trader: editView(t, shows), payment: toPay, founding: { taken, total: FOUNDING_PLACES } };
 }));
 
 // Listing changes wait for Jack. A listing that has never been approved is changed directly.
 export const saveMyListing = webMethod(Permissions.SiteMember, (input) => wrap(async () => {
   const { trader } = await requireTrader();
   const listing = listingFromInput(input);
-  if (trader.status === "pending" || trader.status === "sentBack") {
+  const again = trader.status === "sentBack";
+  if (trader.status === "pending" || again) {
     Object.assign(trader, listing, { status: "pending", adminNote: "", submittedDate: new Date() });
   } else {
     trader.pending = Object.assign({}, trader.pending || {}, listing);
     trader.submittedDate = new Date();
   }
   const saved = await wixData.update(C.traders, trader, OPTS);
+  if (again) await sendEmail("traderAlert", saved, { round: new Date(saved.submittedDate).toISOString() });
   return editView(saved, await showsFor([saved._id]));
 }));
 
@@ -392,15 +407,17 @@ export const saveMyPhotos = webMethod(Permissions.SiteMember, (input) => wrap(as
   const logo = clean(i.logo || "", 400);
   const logoOk = !logo || /^(wix:image:\/\/|https:\/\/static\.wixstatic\.com\/)/.test(logo);
   if (!logoOk) fail("That logo could not be used. Please upload it again.");
-  if (trader.status === "pending" || trader.status === "sentBack") {
+  const again = trader.status === "sentBack";
+  if (trader.status === "pending" || again) {
     trader.photos = photos;
     trader.logo = logo;
-    if (trader.status === "sentBack") Object.assign(trader, { status: "pending", adminNote: "", submittedDate: new Date() });
+    if (again) Object.assign(trader, { status: "pending", adminNote: "", submittedDate: new Date() });
   } else {
     trader.pending = Object.assign({}, trader.pending || {}, { photos, logo });
     trader.submittedDate = new Date();
   }
   const saved = await wixData.update(C.traders, trader, OPTS);
+  if (again) await sendEmail("traderAlert", saved, { round: new Date(saved.submittedDate).toISOString() });
   return editView(saved, await showsFor([saved._id]));
 }));
 
@@ -486,12 +503,14 @@ export const approveTrader = webMethod(Permissions.Anyone, (input) => wrap(async
   const t = await findOne(C.traders, "_id", clean(input && input.id, 60));
   if (!t) fail("That trader could not be found.");
   let founding = false;
-  if (t.status === "pending") {
+  const isNew = t.status === "pending";
+  if (isNew) {
     t.status = "live";
     if (t.requestedPlan === "founding" && !t.founding) {
       if ((await foundingTaken()) < FOUNDING_PLACES) {
         t.founding = true;
         t.plan = "flypast";
+        t.planUntil = SEASON.end;
         founding = true;
       }
     }
@@ -503,7 +522,8 @@ export const approveTrader = webMethod(Permissions.Anyone, (input) => wrap(async
   t.adminNote = "";
   t.lastChecked = new Date();
   await wixData.update(C.traders, t, OPTS);
-  return { approved: true, name: t.title, founding, foundingTaken: await foundingTaken() };
+  const payment = isNew ? await traderWentLive(t) : "none";
+  return { approved: true, name: t.title, founding, payment, foundingTaken: await foundingTaken() };
 }));
 
 export const sendBackTrader = webMethod(Permissions.Anyone, (input) => wrap(async () => {
@@ -518,7 +538,8 @@ export const sendBackTrader = webMethod(Permissions.Anyone, (input) => wrap(asyn
   t.adminNote = note;
   t.lastChecked = new Date();
   await wixData.update(C.traders, t, OPTS);
-  return { sentBack: true, name: t.title };
+  const email = await sendEmail("traderSentBack", t, { round: t.lastChecked.toISOString() });
+  return { sentBack: true, name: t.title, email };
 }));
 
 export const setTraderStatus = webMethod(Permissions.Anyone, (input) => wrap(async () => {

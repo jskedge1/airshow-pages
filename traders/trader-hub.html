@@ -801,7 +801,9 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
   const PLAN_INFO = {
     free:{name:'Static Display',feat:['Your card in the directory','Logo and 2 photos','Up to 3 airshows']},
     flypast:{name:'Flypast',feat:['6 stall photos','Unlimited airshows','Show day offers','Where to find you on each show']},
-    headliner:{name:'Headliner',feat:['Everything in Flypast','Top of every show you attend','Mention in show week posts']}
+    headliner:{name:'Headliner',feat:['Everything in Flypast','Top of every show you attend','Mention in show week posts']},
+    team:{name:'Display Team',feat:['Everything in Headliner','Featured Partner advert in one show guide','Shown first in its section']},
+    finale:{name:'Finale',feat:['Everything in Display Team','Featured adverts in up to three show guides','One agreed social media promotion']}
   };
 
   /* ---------- talking to the Wix page code ---------- */
@@ -926,7 +928,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     return `<article class="card"${T.status==='paused'?' style="opacity:.55"':''}>
       <div class="strip" style="background:${c.col}"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="${c.col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${c.icon}</svg></span><span class="vert">${esc(c.name)}</span></div>
       <div class="cbody">
-        <div class="ctop"><div class="clogo">${lg?`<img src="${esc(imgUrl(lg))}" alt="">`:esc(initials(L.name))}</div><div><h4>${esc(L.name||'Your business name')}</h4><div class="town">${esc(L.town)}</div></div><div class="cbadges">${T.plan==='headliner'?'<span class="cb-head">Headliner</span>':''}${T.founding?'<span class="cb-found">Founding trader</span>':''}${(L.tags.about||[]).includes('Independent')?'<span class="cbadge" style="margin:0">Independent</span>':''}</div></div>
+        <div class="ctop"><div class="clogo">${lg?`<img src="${esc(imgUrl(lg))}" alt="">`:esc(initials(L.name))}</div><div><h4>${esc(L.name||'Your business name')}</h4><div class="town">${esc(L.town)}</div></div><div class="cbadges">${['headliner','team','finale'].includes(T.plan)?'<span class="cb-head">Headliner</span>':''}${T.founding?'<span class="cb-found">Founding trader</span>':''}${(L.tags.about||[]).includes('Independent')?'<span class="cbadge" style="margin:0">Independent</span>':''}</div></div>
         ${pics.length?`<div class="cphotos" style="${pics.length===1?'grid-template-columns:1fr':pics.length===2?'grid-template-columns:2fr 1fr':''}">${pics.map(p=>`<div style="background-image:url('${esc(imgUrl(p))}')"></div>`).join('')}</div>`:''}
         <p class="blurb">${esc(L.about||'A short line about what you sell.')}</p>
         ${tags.length?`<div class="tagsl">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
@@ -1108,7 +1110,9 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
       <div class="kv"><span>Airshows</span><span>${(T.shows||[]).filter(s=>s.status!=='cancelled').length} of ${T.limits.shows||'unlimited'}</span></div>
       ${T.requestedPlan&&T.requestedPlan!==id&&T.requestedPlan!=='founding'?`<div class="kv hl"><span>You asked for</span><span>${esc((PLAN_INFO[T.requestedPlan]||{}).name||T.requestedPlan)}</span></div>`:''}`;
     $('#planInfo').innerHTML=`<h3>What ${esc(p.name)} includes</h3><ul class="rules">${p.feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
-      <div class="note" style="margin-top:16px"><b>Paid plans.</b> Flypast (£19 a season), Headliner (£49 a season) and the £5 show boost open before the 2027 season. I will email you when they do. Nothing is charged without you choosing it.</div>`;
+      ${ME.payment?`<div class="note" style="margin-top:16px"><b>${esc(ME.payment.name)} is ready for you.</b> It costs £${esc(ME.payment.amount)} for the 2027 season and switches on once you have paid. Nothing renews by itself.<br><a class="btn btn-teal" style="margin-top:12px;color:var(--navy-d)" href="${esc(ME.payment.url)}" target="_blank" rel="noopener noreferrer">Pay £${esc(ME.payment.amount)}</a></div>`
+      :id!=='free'&&!T.founding?'<div class="note" style="margin-top:16px">Your plan runs until 31 October 2027. Nothing renews by itself, and nothing more will be charged.</div>'
+      :`<div class="note" style="margin-top:16px"><b>Paid plans.</b> Flypast (£19 a season), Headliner (£49 a season) and the £5 show boost open before the 2027 season. I will email you when they do. Nothing is charged without you choosing it.</div>`}`;
   }
   function account(){
     $('#accEmail').textContent=ME.email||'';
