@@ -1252,6 +1252,8 @@ test("a show removed before the sign up was finished is not put back either", as
   good(await traders.removeMyShow({ id: rows("TraderShows").find((s) => s.showId === "duxford")._id }));
   await runBusinessJobs();
   assert.ok(!rows("TraderShows").some((s) => s.showId === "duxford"));
+  // but the show that would not save the first time still goes in
+  assert.ok(rows("TraderShows").some((s) => s.showId === "cosford"));
   mock.restoreAll();
 });
 
@@ -1340,4 +1342,13 @@ test("the set up guide lists every field that is saved, with the right type", ()
     for (const [, fields, type] of part.matchAll(/^\| (.+?) \| (.+?) \|$/gm)) if (fields !== "Fields") fields.split(", ").forEach((f) => (listed[f] = type));
     assert.deepEqual(listed, fieldsSeen[name], name);
   }
+});
+
+test("if they paid by card as well as by bank transfer, Jack is told they may have paid twice", async () => {
+  await owing();
+  payLink("link-1");
+  bad(await byHand(), /paid twice/);
+  assert.equal(one("Traders").plan, "headliner");
+  assert.equal(payment().paidHow, "link");
+  bad(await byHand(), /paid twice/, "and again if the hourly job had noticed the card payment first");
 });

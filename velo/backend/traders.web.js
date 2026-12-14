@@ -479,7 +479,7 @@ export const removeMyShow = webMethod(Permissions.SiteMember, (input) => wrap(as
   const { trader } = await requireTrader();
   const row = await findOne(C.shows, "_id", clean(input && input.id, 60));
   if (!row || row.traderId !== trader._id) fail("That show could not be found.");
-  await claim("sign up finished", trader._id, { recordId: trader._id }); // so the hourly job never puts it back
+  await claim("show removed", row._id, { recordId: trader._id }); // so the hourly job never puts this one back
   await wixData.remove(C.shows, row._id, OPTS);
   return editView(trader, await showsFor([trader._id]));
 }));

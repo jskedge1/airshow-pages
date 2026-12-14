@@ -23,6 +23,7 @@ export async function finishSignUp(trader) {
     const show = Object.assign({}, s, { _id: fixedGuid("trader show", trader._id, n), traderId: trader._id, sortDate: s.sortDate ? new Date(s.sortDate) : null });
     const add = () => insertOnce(COLLECTION.shows, show);
     try {
+      if (await claimed("show removed", show._id)) continue; // they took it off themselves
       await add().catch(add);
     } catch (e) {
       console.error("A trader's show could not be saved", (e && e.message) || e);

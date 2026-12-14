@@ -294,15 +294,18 @@ export async function paidByHand(id, anyway) {
   return done || { why: "A payment link is being made right now. Please refresh the page and try again in a few minutes." };
 }
 
+// Jack only presses this when he has the money another way, so a card payment as well means they have paid twice.
+const PAID_BY_CARD = "They have already paid by card, so it is marked as paid by card. If you have their bank transfer as well, they have paid twice, so please refund one. Refresh the page to see it.";
+
 async function markByHand(id, anyway) {
   let row = await wixData.get(COLLECTION.payments, id, OPTS);
   if (!row) return { why: "That payment could not be found." };
-  if (row.status === "paid") return { row, why: "This has already been marked as paid." };
+  if (row.status === "paid") return { row, why: row.paidHow === "link" ? PAID_BY_CARD : "This has already been marked as paid." };
   const wasCheck = row.status === "check";
   let linkLeftOn = false;
   try {
     row = await checkPayment(row);
-    if (row.status === "paid") return { row, linkLeftOn };
+    if (row.status === "paid") return { row, why: PAID_BY_CARD };
     if (row.status === "check" && !wasCheck) return { row, why: "A payment has just come in on their link that needs checking. Please look at it in your Wix dashboard first." };
     for (const linkId of everyLink(row)) await switchOff(linkId, row.amount);
   } catch (e) {
