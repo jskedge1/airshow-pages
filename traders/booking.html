@@ -158,7 +158,7 @@ textarea{min-height:110px;resize:vertical}
 
   function agree(){
     put(`<h2>Read and agree</h2>${B.note?`<div class="note"><b>A note from Jack</b>${esc(B.note)}</div>`:''}
-      <p class="lead">These are the main points of advertising with UK Airshow Guide. Please read them, then type your name to agree.</p>
+      <p class="lead">These are the main points of advertising with The Big Guide to UK Airshows. Please read them, then type your name to agree.</p>
       <ul class="terms">${B.terms.map(t=>`<li><b>${esc(t[0])}</b>${esc(t[1])}</li>`).join('')}</ul>
       <form id="f" novalidate><div><label for="name">Your full name</label><input type="text" id="name" maxlength="100" autocomplete="name"></div>
       <label class="tick"><input type="checkbox" id="ok"><span>I agree to the main points above for ${esc(B.business)}, and to pay ${gbp(B.amount)} for ${esc(B.package)}.</span></label>
@@ -214,7 +214,7 @@ textarea{min-height:110px;resize:vertical}
   const sent=()=>{const a=B.artwork;return a?`<div class="sent"><div class="pics">${a.images.map((u,i)=>`<div><img src="${esc(pic(u))}" alt="Picture ${i+1}"></div>`).join('')}</div><h3>${esc(a.headline)}</h3><p>${esc(a.description)}</p><p>${esc(a.link)}</p></div>`:''};
   function checking(){put(`<h2>I have your artwork</h2><p class="lead">I will check it and email you, either to say it is approved or to ask for a change.</p>${sent()}`)}
   function approved(){put(`<h2>Your advert is approved</h2><p class="lead">Thank you. Your advert runs for the season, ${esc(B.season)}, and is always marked as an advertisement.</p><p class="lead">To change something, reply to any of my emails.</p>${sent()}`)}
-  function ended(){put(`<h2>The season has ended</h2><p class="lead">Thank you for advertising with UK Airshow Guide. Nothing renews by itself. To book again, reply to any of my emails.</p>`)}
+  function ended(){put(`<h2>The season has ended</h2><p class="lead">Thank you for advertising with The Big Guide to UK Airshows. Nothing renews by itself. To book again, reply to any of my emails.</p>`)}
 
   call('booking').then(b=>{B=b;draw()}).catch(err=>{$('#boot').innerHTML=`<h2>This page did not open</h2><p class="lead">${esc(err.message)}</p>`});
   // coming back from the payment tab: look once, quietly

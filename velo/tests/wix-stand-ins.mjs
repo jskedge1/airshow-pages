@@ -25,6 +25,12 @@ const copy = (x) => structuredClone(x);
 const table = (name) => (world.tables[name] = world.tables[name] || new Map());
 const num = (v) => (v instanceof Date ? v.getTime() : v);
 
+// every field any test has saved, so the set up guide can be checked against it
+export const fieldsSeen = {};
+const noteFields = (name, item) => Object.entries(item).forEach(([k, v]) => {
+  if (v !== undefined && v !== null && !k.startsWith("_")) (fieldsSeen[name] = fieldsSeen[name] || {})[k] = Array.isArray(v) ? "Array" : v instanceof Date ? "Date and time" : { string: "Text", number: "Number", boolean: "Boolean", object: "Object" }[typeof v];
+});
+
 function checkOpts(o) {
   // every collection is admin only, so forgetting suppressAuth would break on the real site
   if (!o || o.suppressAuth !== true) throw new Error("WDE0027: permission denied, suppressAuth is missing");
@@ -67,6 +73,7 @@ export const wixData = {
     const _id = item._id || `id-${++world.seq}`;
     if (table(name).has(_id)) throw new Error("WDE0074: An item with _id already exists");
     const row = Object.assign({}, copy(item), { _id, _createdDate: new Date(), _updatedDate: new Date() });
+    noteFields(name, item);
     table(name).set(_id, row);
     return copy(row);
   },
@@ -74,6 +81,7 @@ export const wixData = {
     checkOpts(o);
     if (!table(name).has(item._id)) throw new Error("WDE0073: item does not exist");
     const row = Object.assign({}, copy(item), { _updatedDate: new Date() });
+    noteFields(name, item);
     table(name).set(item._id, row);
     return copy(row);
   },

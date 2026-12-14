@@ -297,7 +297,7 @@ fields, plus `pending` for changes waiting for Jack, `status` pending, live, sen
 (one item per trader per airshow; changes go live straight away). A listing sent before the trader makes an account is
 linked the first time they log in with the same email. Photos upload to the Media folder /traders/<slug>.
 Opened on their own (not inside Wix) the three pages show example data so the design can be checked.
-Phase 2: Wix Pricing Plans (plans set up but switched off until Jack says go), show day updates, offers, messages and emails.
+Phase 2 (emails, paid plans, advert bookings, reminders) is built but not live yet: see `velo/BUSINESS-SIGNUP.md`.
 
 Wix editor setup for the traders pages (done 25 Oct 2026, saved, not published):
 - /airshow-traders, /trader-hub and /trader-admin are hidden from the menu. /trader-admin is set to site members only.
@@ -313,7 +313,7 @@ above the drop downs: `<ukag-show-traders data-show="cosford" data-name="The RAF
 drink first and Headliners leading, in a sideways rail (arrows and swipe) so the page height stays the same however many
 traders join. Data comes from the public feed `https://www.ukairshowguide.co.uk/_functions/showTraders?show=<id>`
 (`velo/backend/http-functions.js`, which calls `getShowTraders` in `traders.web.js`). Show ids match the backend SHOWS list
-(gransden.html uses little-gransden; Headcorn has no traders list yet). If the feed can't be reached or nobody has listed the
+(gransden.html uses little-gransden). If the feed can't be reached or nobody has listed the
 show, a short "first traders are on their way" note shows instead. Add `?tdemo=1` to a page address to check the layout with
 example traders; visitors never see those.
 

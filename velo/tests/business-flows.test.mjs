@@ -3,7 +3,7 @@
 import { beforeEach, test, mock } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { payLink, reset, world } from "./wix-stand-ins.mjs";
+import { fieldsSeen, payLink, reset, world } from "./wix-stand-ins.mjs";
 
 const traders = await import("backend/traders.web");
 const biz = await import("backend/business.web");
@@ -573,6 +573,7 @@ test("unpaid: reminders on day 3 and day 7, once each, then Jack is told and it 
     await runBusinessJobs();
     await runBusinessJobs();
     sent.push(mailTo(STALL.email, "A reminder about").length);
+    assert.equal(mailTo(JACK, "No reply yet").length, d < 7 ? 0 : 1, `Jack hears on day 7, not day ${d}`);
   }
   assert.deepEqual(sent, [0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2]);
   assert.equal(mailTo(JACK, "No reply yet").length, 1);
@@ -679,4 +680,15 @@ test("founding traders from before this job also go back to free after the seaso
   goTo(Date.UTC(2027, 10, 2));
   await runBusinessJobs();
   assert.deepEqual(rows("Traders").map((t) => t.plan), ["free", "headliner"]);
+});
+
+// Keep this one last: it looks at everything the tests above saved.
+test("the set up guide lists every field that is saved, with the right type", () => {
+  const guide = readFileSync(new URL("../BUSINESS-SIGNUP.md", import.meta.url), "utf8");
+  for (const name of ["AdvertBookings", "BusinessPayments", "BusinessEmails"]) {
+    const part = guide.slice(guide.indexOf(`**${name}**`)).split("\n\n")[1];
+    const listed = {};
+    for (const [, fields, type] of part.matchAll(/^\| (.+?) \| (.+?) \|$/gm)) if (fields !== "Fields") fields.split(", ").forEach((f) => (listed[f] = type));
+    assert.deepEqual(listed, fieldsSeen[name], name);
+  }
 });
