@@ -108,6 +108,7 @@ search engines. One HTML embed with ID `html1`, set to Website address `https://
 
 - **Limits:** 190 automatic emails a month (Wix gives 200), of which the public forms can use 120, and 30 a day. One address gets at most 3 form emails a day. Anything held back is listed in trader admin with a Send again button. A sign up is always saved, even if its email fails.
 - **Money:** prices are in `business-core.js` and nowhere else on the server. If the amount received is different, nothing switches on and Jack is told.
+- **Refunds:** refund in the Wix dashboard, then set the trader's `plan` to free by hand and leave `planUntil` as it is, so the hourly job knows you meant it.
 - **Private links:** only a scrambled copy of the code is saved, so nobody can look a link up. Sending an email again makes a new link.
 - **Next season:** change `SEASON`, the prices and `TERMS_VERSION` at the top of `business-core.js`. The founding price of £12 starts by itself in 2028.
 - **Wording:** the main points on the booking page are copied from advertise-with-us.html. A test fails if they stop matching.

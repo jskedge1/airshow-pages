@@ -91,6 +91,7 @@ export async function sendEmail(kind, record, options) {
   const { payment = null, round = "1", again = null } = options || {};
   const spec = EMAILS[kind];
   let row = again;
+  let gone = false;
   try {
     const context = { record, payment };
     if (!spec.ok(context)) {
@@ -101,21 +102,7 @@ export async function sendEmail(kind, record, options) {
     const blocked = again || !toEmail ? "" : await whyBlocked(toEmail, !!spec.toJack, !!spec.public);
     if (!row) {
       try {
-        row = await wixData.insert(COLLECTION.emails, {
-          _id: fixedGuid("email", kind, record._id, round),
-          title: `${spec.label}: ${record.business || record.title || ""}`,
-          kind,
-          recordType: record.reference && record.stage ? "advert" : "trader",
-          recordId: record._id,
-          paymentId: payment ? payment._id : "",
-          round: String(round),
-          toEmail,
-          toJack: !!spec.toJack,
-          fromPublic: !!spec.public,
-          status: blocked ? "held" : "sending",
-          error: blocked,
-          tries: blocked ? 0 : 1
-        }, OPTS);
+        row = await wixData.insert(COLLECTION.emails, emailRow(kind, record, payment, round, { toEmail, status: blocked ? "held" : "sending", error: blocked, tries: blocked ? 0 : 1 }), OPTS);
       } catch (e) {
         const there = await wixData.get(COLLECTION.emails, fixedGuid("email", kind, record._id, round), OPTS);
         if (there) return "already";
@@ -128,18 +115,37 @@ export async function sendEmail(kind, record, options) {
     if (!toEmail) throw new Error("There is no email address to send to.");
     if (spec.link) context.link = await bookingLink(record);
     await transmit({ mail: buildEmail(kind, context), toEmail, replyTo: spec.toJack ? cleanEmail(record.contactEmail) || PUBLIC_EMAIL : PUBLIC_EMAIL, key: `${row._id}|${row.tries}` });
+    gone = true;
     await wixData.update(COLLECTION.emails, Object.assign(row, { status: "sent", error: "", sentDate: new Date() }), OPTS);
     return "sent";
   } catch (e) {
     const reason = errorText(e);
     console.error(`Business email ${kind} failed`, reason);
     try {
-      if (row) await wixData.update(COLLECTION.emails, Object.assign(row, { status: "failed", error: reason }), OPTS);
+      if (gone) await wixData.update(COLLECTION.emails, Object.assign(row, { status: "sent", error: "", sentDate: new Date() }), OPTS);
+      else if (row) await wixData.update(COLLECTION.emails, Object.assign(row, { status: "failed", error: reason }), OPTS);
+      // it failed before it was written down, so write it down now or nobody would know
+      else await wixData.insert(COLLECTION.emails, emailRow(kind, record, payment, round, { toEmail: "", status: "failed", error: reason, tries: 0 }), OPTS);
     } catch (x) {
       console.error("Business email row could not be saved", errorText(x));
     }
-    return "failed";
+    return gone ? "sent" : "failed";
   }
+}
+
+function emailRow(kind, record, payment, round, rest) {
+  const spec = EMAILS[kind];
+  return Object.assign({
+    _id: fixedGuid("email", kind, record._id, round),
+    title: `${spec.label}: ${record.business || record.title || ""}`,
+    kind,
+    recordType: record.reference && record.stage ? "advert" : "trader",
+    recordId: record._id,
+    paymentId: payment ? payment._id : "",
+    round: String(round),
+    toJack: !!spec.toJack,
+    fromPublic: !!spec.public
+  }, rest);
 }
 
 // The admin button: build the email again from how things stand now, and send it.

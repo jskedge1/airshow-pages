@@ -64,7 +64,37 @@ export async function askForPayment(type, record) {
   return (await paymentsOpen()) ? makeLink(row) : row;
 }
 
-async function makeLink(row) {
+// Two presses at once must not make two links, or a payment on the first would never be noticed. Whoever saves
+// the lock row first makes the link. The lock row goes again as soon as the link is saved.
+async function lockLink(row) {
+  const _id = fixedGuid("link lock", row._id, (row.links || 0) + 1);
+  try {
+    await wixData.insert(COLLECTION.payments, { _id, title: "Link lock", recordType: "lock", recordId: row._id, status: "lock" }, OPTS);
+    return _id;
+  } catch (e) {
+    const there = await wixData.get(COLLECTION.payments, _id, OPTS);
+    if (!there) throw e;
+    if (Date.now() - new Date(there._createdDate).getTime() < 3e5) return "";
+    // five minutes old, so whatever made it stopped half way. Clear it and let the next press try.
+    await wixData.remove(COLLECTION.payments, _id, OPTS);
+    return "";
+  }
+}
+
+async function makeLink(old) {
+  const lock = await lockLink(old);
+  if (!lock) return (await wixData.get(COLLECTION.payments, old._id, OPTS)) || old;
+  try {
+    const row = (await wixData.get(COLLECTION.payments, old._id, OPTS)) || old;
+    // somebody else made one, or it was paid, while this press was waiting
+    const movedOn = (row.links || 0) !== (old.links || 0) || row.status === "paid" || row.status === "settling";
+    return movedOn ? row : await createLink(row);
+  } finally {
+    await wixData.remove(COLLECTION.payments, lock, OPTS).catch(() => {});
+  }
+}
+
+async function createLink(row) {
   if (seasonOver(new Date())) return saveRow(row, { status: "waiting", error: `The ${SEASON.year} season is over, so no link was made.` });
   try {
     const payload = paymentPayload({ itemName: row.itemName, amount: row.amount, reference: row.reference, now: new Date() });
@@ -85,7 +115,9 @@ async function saveRow(row, changes) {
 
 // Asks Wix about one payment link and acts on the answer. Safe to call as often as you like.
 export async function checkPayment(row) {
-  if (!row || !row.linkId || row.status === "paid" || row.status === "check") return row;
+  if (!row || row.status === "paid" || row.status === "check") return row;
+  if (row.status === "settling") return settle(row, row.paidHow); // it stopped half way last time, so finish it
+  if (!row.linkId) return row;
   const link = await auth.elevate(paymentLinks.getPaymentLink)(row.linkId);
   const found = readPaymentLink(link, row.amount);
   if (found.paid && found.matches) return settle(row, "link");
@@ -105,22 +137,39 @@ async function recordFor(row) {
   return wixData.get(row.recordType === "advert" ? COLLECTION.adverts : COLLECTION.traders, row.recordId, OPTS);
 }
 
-// The payment is in. Switch on what it was for, say thank you, then mark the row paid. In that order, so if
-// anything stops half way the next check finishes the job. Each step does nothing the second time round.
-async function settle(row, how) {
+// Switches on what a payment was for. Returns the record, or null if it isn't ready for a payment.
+async function switchOn(row) {
   const record = await recordFor(row);
-  if (!record) return saveRow(row, { status: "check", error: "Paid, but the listing or booking has gone." });
-  const now = new Date();
-  if (row.recordType === "advert") {
-    const stage = nextStage(record.stage, "pay");
-    if (stage) await wixData.update(COLLECTION.adverts, Object.assign(record, { stage, paidDate: now }), OPTS);
-  } else {
-    await wixData.update(COLLECTION.traders, Object.assign(record, { plan: row.item, planUntil: SEASON.end }), OPTS);
+  if (!record) return null;
+  if (row.recordType === "trader") return wixData.update(COLLECTION.traders, Object.assign(record, { plan: row.item, planUntil: SEASON.end }), OPTS);
+  if (["paid", "artwork", "changes", "approved", "ended"].includes(record.stage)) return record;
+  const stage = nextStage(record.stage, "pay");
+  return stage ? wixData.update(COLLECTION.adverts, Object.assign(record, { stage, paidDate: row.paidDate }), OPTS) : null;
+}
+
+// The payment is in. Write that down, switch on what it was for, say thank you, then mark the row paid. If anything
+// stops half way the row stays at "settling" and the hourly job finishes it. Each step does nothing the second time.
+async function settle(found, how) {
+  let row = await saveRow(found, { status: "settling", paidDate: found.paidDate || new Date(), paidHow: how, error: "" });
+  const record = await switchOn(row);
+  if (!record) {
+    row = await saveRow(row, { status: "check", error: "The money is in, but the listing or booking is not at the payment step." });
+    const there = await recordFor(row);
+    if (there) await sendEmail("paymentCheck", there, { payment: row });
+    return row;
   }
-  Object.assign(row, { status: "paid", paidDate: now, paidHow: how, error: "" });
+  row.status = "paid";
   const kind = row.recordType === "advert" ? "advertPaid" : "traderPaid";
   await Promise.all([sendEmail(kind, record, { payment: row }), sendEmail(`${kind}Alert`, record, { payment: row })]);
   return saveRow(row, {});
+}
+
+// A save that started just before a payment came in can write the old plan or stage back. The payment row is the
+// proof, so put it right. A plan Jack changed himself still has its end date, so that is left alone.
+export async function repairPaid(row) {
+  if (row.status !== "paid" || row.season !== SEASON.year || seasonOver(new Date())) return;
+  const record = await recordFor(row);
+  if (record && (row.recordType === "advert" ? record.stage === "agreed" : record.plan === "free" && !record.planUntil)) await switchOn(row);
 }
 
 /* ---------- traders ---------- */
@@ -142,7 +191,8 @@ export async function traderWentLive(trader) {
 export async function traderPayment(trader) {
   try {
     const row = await findPayment("trader", trader._id);
-    return row && row.status === "open" ? await checkPayment(row) : row;
+    if (row && row.status === "paid") await repairPaid(row);
+    return row ? await checkPayment(row) : row;
   } catch (e) {
     console.error("Trader payment could not be checked", (e && e.message) || e);
     return null;
@@ -156,11 +206,12 @@ export async function sendLink(id) {
   let row = await wixData.get(COLLECTION.payments, id, OPTS);
   if (!row) return { why: "That payment could not be found." };
   if (!(await paymentsOpen())) return { row, why: "Payments are not open yet. Tick paymentsOpen in BusinessSettings first." };
-  if (row.status !== "paid" && row.status !== "check" && row.linkId) row = await checkPayment(row);
+  row = await checkPayment(row);
   if (row.status === "paid") return { row, why: "This has been paid." };
   if (row.status === "check") return { row, why: "A payment came in that does not match. Please check it in your Wix dashboard first." };
   if (row.status !== "open") row = await makeLink(row);
-  if (row.status !== "open") return { row, why: `The link could not be made. ${row.error}` };
+  if (row.status === "failed") return { row, why: `The link could not be made. ${row.error}` };
+  if (row.status !== "open") return { row, why: row.error || "That link is being made already. Please try again in five minutes if it does not show." };
   const record = await recordFor(row);
   if (!record) return { row, why: "The listing or booking has gone." };
   const sends = (row.sends || 0) + 1;
@@ -175,7 +226,7 @@ export async function paidByHand(id) {
   if (!row) return { why: "That payment could not be found." };
   if (row.status === "paid") return { row, why: "This has already been marked as paid." };
   let linkLeftOn = false;
-  if (row.linkId && row.status !== "check") {
+  if (row.linkId && row.status !== "check" && row.status !== "settling") {
     try {
       row = await checkPayment(row);
       if (row.status === "paid") return { row, linkLeftOn };

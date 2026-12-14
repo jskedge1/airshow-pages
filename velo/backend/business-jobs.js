@@ -6,13 +6,15 @@
 import wixData from "wix-data";
 import { SEASON, artworkReminderDue, nextStage, reminderDue, seasonNoticeDue, seasonOver } from "backend/business-core";
 import { COLLECTION, OPTS, sendEmail } from "backend/business-mail";
-import { askForPayment, checkPayment, findPayment } from "backend/business-pay";
+import { askForPayment, checkPayment, findPayment, repairPaid } from "backend/business-pay";
 
-// One problem record must not stop the rest.
-async function each(name, items, fn) {
+// One problem record must not stop the rest. Each is read again just before its turn, because somebody may have
+// changed it since the list was made, and saving an old copy would undo that.
+async function each(name, collection, items, fn) {
   for (const item of items) {
     try {
-      await fn(item);
+      const now = await wixData.get(collection, item._id, OPTS);
+      if (now) await fn(now);
     } catch (e) {
       console.error(`Business job, ${name} ${item._id}`, (e && e.message) || e);
     }
@@ -20,14 +22,15 @@ async function each(name, items, fn) {
 }
 
 async function rows(collection, field, values) {
-  const res = await wixData.query(collection).hasSome(field, values).limit(500).find(OPTS);
+  const res = await wixData.query(collection).hasSome(field, values).limit(1000).find(OPTS);
   return res.items;
 }
 
 async function payments(now) {
-  await each("payment", await rows(COLLECTION.payments, "status", ["open"]), async (found) => {
-    const row = await checkPayment(found);
-    if (row.status !== "open") return;
+  await each("payment", COLLECTION.payments, await rows(COLLECTION.payments, "status", ["open", "settling"]), async (found) => {
+    if ((await checkPayment(found)).status !== "open") return;
+    const row = await wixData.get(COLLECTION.payments, found._id, OPTS); // again, as asking Wix takes a moment
+    if (!row || row.status !== "open") return;
     const due = reminderDue({ since: row.askedDate, count: row.remindCount, lastDate: row.remindDate }, now);
     if (!due) return;
     const isAdvert = row.recordType === "advert";
@@ -37,10 +40,12 @@ async function payments(now) {
     await sendEmail(isAdvert ? "advertPayReminder" : "traderPayReminder", record, { payment: row, round: `${row.links} ${due}` });
     if (due === "last") await sendEmail("remindersStopped", record, { payment: row, round: `pay ${row.links}` });
   });
+  const recent = await wixData.query(COLLECTION.payments).eq("status", "paid").ge("paidDate", new Date(now.getTime() - 2 * 864e5)).limit(1000).find(OPTS);
+  await each("paid", COLLECTION.payments, recent.items, repairPaid);
 }
 
 async function adverts(now) {
-  await each("advert", await rows(COLLECTION.adverts, "stage", ["accepted", "agreed", "paid", "approved"]), async (b) => {
+  await each("advert", COLLECTION.adverts, await rows(COLLECTION.adverts, "stage", ["accepted", "agreed", "paid", "approved"]), async (b) => {
     if (b.stage === "accepted") {
       const due = reminderDue({ since: b.acceptedDate, count: b.agreeRemindCount, lastDate: b.agreeRemindDate }, now);
       if (!due) return;
@@ -64,7 +69,7 @@ async function adverts(now) {
 }
 
 async function traders(now) {
-  await each("trader", await rows(COLLECTION.traders, "plan", ["flypast", "headliner", "team", "finale"]), async (t) => {
+  await each("trader", COLLECTION.traders, await rows(COLLECTION.traders, "plan", ["flypast", "headliner", "team", "finale"]), async (t) => {
     // founding traders from before this job have no end date saved. A plan Jack set by hand with no date is left alone.
     const until = t.planUntil || (t.founding ? SEASON.end : "");
     if (!until) return;

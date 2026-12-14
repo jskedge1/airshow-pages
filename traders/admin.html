@@ -532,8 +532,8 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
     const needNote=()=>{if(note())return true;$('#aNote').focus();toast('Please write a short note first.');return false};
     const on=(s,f)=>{const el=$(s);if(el)el.onclick=()=>f(el)};
     on('#aNo',el=>needNote()&&act(el,'declineAdvert',{id:b.id,note:note()},r=>`<b>${esc(r.business)} declined.</b>${mailed(r)}`));
-    on('#aYes',el=>act(el,'approveArtwork',{id:b.id},r=>`<b>${esc(r.business)} approved.</b>${mailed(r)}`));
-    on('#aBack',el=>needNote()&&act(el,'askForChanges',{id:b.id,note:note()},r=>`<b>Sent back to ${esc(r.business)}.</b>${mailed(r)}`));
+    on('#aYes',el=>act(el,'approveArtwork',{id:b.id,round:b.artworkRound},r=>`<b>${esc(r.business)} approved.</b>${mailed(r)}`));
+    on('#aBack',el=>needNote()&&act(el,'askForChanges',{id:b.id,round:b.artworkRound,note:note()},r=>`<b>Sent back to ${esc(r.business)}.</b>${mailed(r)}`));
     const form=$('#accept');if(!form)return;
     const fit=()=>{const p=B.packages.find(x=>x.id===$('#aPack').value);$('#aAmountBox').hidden=!(p&&!p.price);$('#aMax').textContent=p?(p.guides===1?'Choose one guide':`Choose up to ${p.guides} guides`):'Guides'};
     $('#aPack').onchange=fit;fit();
@@ -544,13 +544,13 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
   $('#alist').addEventListener('click',pickAd);$('#alist').addEventListener('keydown',e=>{if(e.key==='Enter')pickAd(e)});
 
   function renderMoney(){
-    const SAY={waiting:B.paymentsOpen?'Not sent their link yet':'Waiting for payments to open',failed:'The link could not be made',expired:'The link has run out',open:'Link sent, not paid yet',check:'Please check this one in your Wix dashboard'};
+    const SAY={waiting:B.paymentsOpen?'Not sent their link yet':'Waiting for payments to open',failed:'The link could not be made',expired:'The link has run out',open:'Link sent, not paid yet',check:'Please check this one in your Wix dashboard',settling:'Paid, the site is finishing it off'};
     const owed=B.payments.filter(p=>p.status!=='paid'),paid=B.payments.filter(p=>p.status==='paid');
     // traders approved before payments were built have nothing in the list yet
     const early=A.traders.filter(t=>PAID[t.requestedPlan]&&t.plan==='free'&&!t.founding&&(t.status==='live'||t.status==='paused')&&!B.payments.some(p=>p.recordId===t.id));
     const n=owed.filter(p=>['failed','check','expired'].includes(p.status)).length+B.emails.length+(B.paymentsOpen?owed.filter(p=>p.status==='waiting').length:0);
     $('#bM').textContent=n;$('#bM').hidden=!n;
-    const send=p=>B.paymentsOpen&&p.status!=='check'?`<button class="btn btn-teal btn-sm" type="button" data-do="link">${p.status==='open'?'Send the link again':'Send payment link'}</button>`:'';
+    const send=p=>B.paymentsOpen&&p.status!=='check'&&p.status!=='settling'?`<button class="btn btn-teal btn-sm" type="button" data-do="link">${p.status==='open'?'Send the link again':'Send payment link'}</button>`:'';
     $('#money').innerHTML=`<div class="money-note${B.paymentsOpen?' on':''}">${B.paymentsOpen?'<b>Payments are open.</b> New payment links are made and emailed for you.':'<b>Payments are not open yet.</b> Businesses are told you will send payment details. To open them, tick paymentsOpen in the BusinessSettings collection. The ones waiting below can then be sent their link.'}</div>
       <div class="owed"><h3>Waiting to be paid</h3>${owed.map(p=>`<div class="orow" data-id="${esc(p.id)}" data-name="${esc(p.title)}, ${gbp(p.amount)}"><div><b>${esc(p.title)}, ${gbp(p.amount)}</b><small${['failed','check'].includes(p.status)?' class="why"':''}>${SAY[p.status]||esc(p.status)}${p.error?'. '+esc(p.error):''}${p.askedDate?'. Asked '+fmt(p.askedDate):''}. ${esc(p.reference)}</small></div>${send(p)}<button class="btn btn-out btn-sm" type="button" data-do="hand">Paid another way</button></div>`).join('')}${early.map(t=>`<div class="orow" data-trader="${esc(t.id)}"><div><b>${esc(t.name)}: ${PLAN[t.requestedPlan]}, ${gbp(PAID[t.requestedPlan])}</b><small>Asked for this plan before payments were set up</small></div>${send({status:'waiting'})}</div>`).join('')}${owed.length+early.length?'':'<div class="orow"><div>Nobody owes anything.</div></div>'}</div>
       <div class="owed"><h3>Emails that did not go</h3>${B.emails.map(m=>`<div class="orow" data-id="${esc(m.id)}"><div><b>${esc(m.title)}</b><small>To ${m.toJack?'you':esc(m.toEmail)}, ${fmt(m.date)}</small><small class="why">${esc(m.error||'')}</small></div><button class="btn btn-teal btn-sm" type="button" data-do="mail">Send again</button></div>`).join('')||'<div class="orow"><div>Every email has gone.</div></div>'}<div class="orow"><div><small>${B.emailsSent} automatic ${B.emailsSent===1?'email':'emails'} sent this month. The free Wix allowance is 200.</small></div></div></div>

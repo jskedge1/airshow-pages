@@ -10,7 +10,7 @@ import { currentMember } from "wix-members-backend";
 import { mediaManager } from "wix-media-backend";
 import { GUIDES, MAX_IMAGES, MAX_UPLOADS, PACKAGES, PUBLIC_EMAIL, SEASON, STAGE_NAMES, TERMS, TERMS_VERSION, UNSURE, checkAccept, checkAdvert, checkArtwork, checkImage, clean, cleanLine, cleanReference, fixedGuid, makeReference, nextStage, tokenMatches } from "backend/business-core";
 import { COLLECTION, OPTS, emailProblems, emailsThisMonth, sendAgain, sendEmail } from "backend/business-mail";
-import { askForPayment, checkPayment, findPayment, paidByHand, paymentsOpen, sendLink } from "backend/business-pay";
+import { askForPayment, checkPayment, findPayment, paidByHand, paymentsOpen, repairPaid, sendLink } from "backend/business-pay";
 
 const ADMIN_ROLE_ID = "00000000-0000-0000-0000-000000000001";
 const MAX_OPEN_PER_EMAIL = 3;
@@ -129,6 +129,7 @@ export const getBooking = webMethod(Permissions.Anyone, (input) => wrap(async ()
     } catch (e) {
       console.error("Payment could not be checked", (e && e.message) || e);
     }
+    if (payment && payment.status === "paid") await repairPaid(payment);
     if (payment && payment.status === "paid") booking = await wixData.get(COLLECTION.adverts, booking._id, OPTS);
   }
   return bookingView(booking, payment);
@@ -189,7 +190,7 @@ function adminAdvert(b) {
     requestedPackage: b.requestedPackage || "", requestedGuides: b.requestedGuides || [],
     stage: b.stage, stageName: STAGE_NAMES[b.stage] || b.stage, package: b.package || "", guides: b.guides || [], amount: b.amount || 0, note: b.note || "",
     declineNote: b.declineNote || "", agreedName: b.agreedName || "", agreedDate: b.agreedDate || null, termsVersion: b.termsVersion || "",
-    paidDate: b.paidDate || null, artwork: b.artwork || null, artworkNote: b.artworkNote || "", submittedDate: b.submittedDate || b._createdDate
+    paidDate: b.paidDate || null, artwork: b.artwork || null, artworkNote: b.artworkNote || "", artworkRound: b.artworkRound || 0, submittedDate: b.submittedDate || b._createdDate
   };
 }
 
@@ -197,7 +198,7 @@ export const getAdverts = webMethod(Permissions.Anyone, () => wrap(async () => {
   if (!(await isAdmin())) return { admin: false };
   const [adverts, payments, emails, emailsSent, open] = await Promise.all([
     wixData.query(COLLECTION.adverts).descending("_createdDate").limit(500).find(OPTS),
-    wixData.query(COLLECTION.payments).descending("_createdDate").limit(500).find(OPTS),
+    wixData.query(COLLECTION.payments).hasSome("recordType", ["trader", "advert"]).descending("_createdDate").limit(500).find(OPTS),
     emailProblems(),
     emailsThisMonth(),
     paymentsOpen()
@@ -241,9 +242,15 @@ export const declineAdvert = adminMethod(async (i) => {
   return { business: saved.business, email };
 });
 
+// Jack must be looking at the newest artwork, not an old tab
+function sameArtwork(booking, input) {
+  if (Number(input.round) !== booking.artworkRound) fail("They have sent newer artwork since you opened this. Please refresh the page and look again.");
+}
+
 export const approveArtwork = adminMethod(async (i) => {
   const booking = await adminBooking(i.id);
   const stage = step(booking, "approve", "There is no new artwork to approve on that booking.");
+  sameArtwork(booking, i);
   const saved = await save(booking, { stage, approvedDate: new Date(), artworkNote: "" });
   const email = await sendEmail("advertApproved", saved);
   return { business: saved.business, email };
@@ -252,6 +259,7 @@ export const approveArtwork = adminMethod(async (i) => {
 export const askForChanges = adminMethod(async (i) => {
   const booking = await adminBooking(i.id);
   const stage = step(booking, "askForChanges", "There is no new artwork to send back on that booking.");
+  sameArtwork(booking, i);
   const artworkNote = clean(i.note, 500);
   if (!artworkNote) fail("Please write a short note to say what to change.");
   const saved = await save(booking, { stage, artworkNote });

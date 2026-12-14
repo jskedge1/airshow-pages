@@ -90,7 +90,8 @@ function cleanUrl(value) {
 }
 
 function cleanEmail(value) {
-  const v = clean(value, 120).toLowerCase();
+  const v = clean(value, 1000).toLowerCase();
+  if (v.length > 120) return ""; // refused, not shortened: a shortened address could be somebody else's
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? v : "";
 }
 

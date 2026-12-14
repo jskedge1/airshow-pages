@@ -13,6 +13,7 @@ export function reset() {
     tables: {}, seq: 0,
     emails: [], emailFails: null, emailKeys: new Map(),
     links: new Map(), linkFails: null,
+    before: null, afterLinkCheck: null,
     uploads: [],
     secrets: { businessAlertEmail: "jack.private@example.com" },
     member: null, admin: false
@@ -70,6 +71,7 @@ export const wixData = {
   },
   async insert(name, item, o) {
     checkOpts(o);
+    if (world.before) await world.before(name, item);
     const _id = item._id || `id-${++world.seq}`;
     if (table(name).has(_id)) throw new Error("WDE0074: An item with _id already exists");
     const row = Object.assign({}, copy(item), { _id, _createdDate: new Date(), _updatedDate: new Date() });
@@ -79,6 +81,7 @@ export const wixData = {
   },
   async update(name, item, o) {
     checkOpts(o);
+    if (world.before) await world.before(name, item);
     if (!table(name).has(item._id)) throw new Error("WDE0073: item does not exist");
     const row = Object.assign({}, copy(item), { _updatedDate: new Date() });
     noteFields(name, item);
@@ -134,7 +137,9 @@ export const paymentLinks = {
     const l = world.links.get(id);
     if (!l) throw new Error("PAYMENT_LINK_NOT_FOUND");
     if (l.status === "ACTIVE" && l.expirationDate < new Date()) l.status = "EXPIRED";
-    return copy(l);
+    const answer = copy(l);
+    if (world.afterLinkCheck) await world.afterLinkCheck();
+    return answer;
   },
   async deactivatePaymentLink(id) {
     world.links.get(id).status = "INACTIVE";

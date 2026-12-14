@@ -76,13 +76,6 @@ async function paidBooking() {
   good(await biz.getBooking(privateLink()));
   assert.equal(stage(), "paid");
 }
-async function approvedBooking() {
-  await paidBooking();
-  const link = privateLink();
-  const { url } = good(await biz.uploadArtwork({ ...link, dataUrl: JPG }));
-  good(await biz.sendArtwork({ ...link, images: [url], headline: "Rooms near the show", description: "Made up rooms.", link: "https://windsock.example/book" }));
-  good(await asJack(() => biz.approveArtwork({ id: one("AdvertBookings")._id })));
-}
 
 /* ---------- traders ---------- */
 
@@ -307,12 +300,13 @@ test("an advert goes all the way from enquiry to approved", async () => {
   assert.equal(stage(), "artwork");
   assert.equal(one("AdvertBookings").artwork.link, "windsock.example/book?x=1");
   const id = one("AdvertBookings")._id;
-  bad(await asJack(() => biz.askForChanges({ id, note: "" })), /short note/);
-  good(await asJack(() => biz.askForChanges({ id, note: "A wider picture please." })));
+  bad(await asJack(() => biz.askForChanges({ id, round: 1, note: "" })), /short note/);
+  good(await asJack(() => biz.askForChanges({ id, round: 1, note: "A wider picture please." })));
   assert.equal(good(await biz.getBooking(privateLink())).artworkNote, "A wider picture please.");
   good(await biz.sendArtwork({ ...privateLink(), images: [url], headline: "Rooms", description: "Made up.", link: "windsock.example" }));
   assert.equal(mailTo(JACK, "Artwork to check").length, 2);
-  good(await asJack(() => biz.approveArtwork({ id })));
+  bad(await asJack(() => biz.approveArtwork({ id, round: 1 })), /newer artwork/); // an old tab
+  good(await asJack(() => biz.approveArtwork({ id, round: 2 })));
   assert.equal(stage(), "approved");
   assert.match(mailTo(HOTEL.email, "Your advert is approved")[0].text, /1 March to 31 October 2027/);
 });
@@ -638,7 +632,7 @@ test("season end: one notice 30 days before, then plans go back to free and nobo
   await runBusinessJobs();
   good(await signUp({ plan: "founding", name: "Founder Fudge", email: "fudge@x.example" }));
   good(await approve(rows("Traders").find((t) => t.requestedPlan === "founding")._id));
-  await approvedBookingLater();
+  await approvedBooking();
   const links = world.links.size;
 
   goTo(Date.UTC(2027, 8, 30, 12));
@@ -663,7 +657,7 @@ test("season end: one notice 30 days before, then plans go back to free and nobo
   assert.equal(world.links.size, links, "no new payment links");
 });
 
-async function approvedBookingLater() {
+async function approvedBooking() {
   good(await enquire());
   good(await accept());
   good(await agree());
@@ -672,7 +666,7 @@ async function approvedBookingLater() {
   const link = privateLink();
   const { url } = good(await biz.uploadArtwork({ ...link, dataUrl: JPG }));
   good(await biz.sendArtwork({ ...link, images: [url], headline: "Rooms", description: "Made up.", link: "windsock.example" }));
-  good(await asJack(() => biz.approveArtwork({ id: one("AdvertBookings")._id })));
+  good(await asJack(() => biz.approveArtwork({ id: one("AdvertBookings")._id, round: 1 })));
 }
 
 test("founding traders from before this job also go back to free after the season", async () => {
@@ -680,6 +674,109 @@ test("founding traders from before this job also go back to free after the seaso
   goTo(Date.UTC(2027, 10, 2));
   await runBusinessJobs();
   assert.deepEqual(rows("Traders").map((t) => t.plan), ["free", "headliner"]);
+});
+
+/* ---------- two things at the same moment, and stopping half way ---------- */
+
+// runs something just before the next save to a table, the way another person's click could land in between
+const justBefore = (name, test, fn) => {
+  world.before = async (table, item) => {
+    if (table !== name || !test(item)) return;
+    world.before = null;
+    await fn();
+  };
+};
+
+test("pressing send link in two tabs makes one link", async () => {
+  good(await signUp({ plan: "headliner" }));
+  good(await approve());
+  openPayments();
+  const id = one("BusinessPayments")._id;
+  await asJack(() => Promise.all([biz.sendPaymentLink({ id }), biz.sendPaymentLink({ id })]));
+  assert.equal(world.links.size, 1);
+  assert.equal(one("BusinessPayments").linkId, "link-1");
+});
+
+test("a payment that stops half way is finished by the next job, without a second thank you", async () => {
+  mock.method(console, "error", () => {});
+  openPayments();
+  good(await enquire());
+  good(await accept());
+  good(await agree());
+  world.before = async (table, item) => {
+    if (table === "BusinessPayments" && item.status === "paid") throw new Error("Wix is down");
+  };
+  const id = one("BusinessPayments")._id;
+  assert.equal((await asJack(() => biz.markPaidByHand({ id }))).ok, false);
+  assert.equal(one("BusinessPayments").status, "settling");
+  world.before = null;
+  await runBusinessJobs();
+  assert.deepEqual([one("BusinessPayments").status, one("BusinessPayments").paidHow, stage()], ["paid", "hand", "paid"]);
+  assert.equal(mailTo(HOTEL.email, "Thank you for paying").length, 1);
+  mock.restoreAll();
+});
+
+test("a trader saving their listing as the payment lands still ends up on the plan they paid for", async () => {
+  openPayments();
+  good(await signUp({ plan: "headliner" }));
+  good(await approve());
+  world.member = { _id: "m1", loginEmail: STALL.email };
+  good(await traders.getMyTrader());
+  justBefore("Traders", (t) => t.pending, async () => {
+    payLink("link-1");
+    await runBusinessJobs();
+    assert.equal(one("Traders").plan, "headliner");
+  });
+  good(await traders.saveMyListing({ ...STALL, about: "Now with peas." }));
+  assert.equal(one("Traders").plan, "free", "the old copy won");
+  await runBusinessJobs();
+  assert.equal(one("Traders").plan, "headliner");
+  assert.equal(one("Traders").pending.about, "Now with peas.");
+});
+
+test("a plan Jack takes off by hand after a refund stays off", async () => {
+  openPayments();
+  good(await signUp({ plan: "headliner" }));
+  good(await approve());
+  payLink("link-1");
+  await runBusinessJobs();
+  one("Traders").plan = "free";
+  await runBusinessJobs();
+  assert.equal(one("Traders").plan, "free");
+});
+
+test("no reminder goes out if the bank transfer was marked while the job was running", async () => {
+  openPayments();
+  good(await signUp({ plan: "headliner" }));
+  good(await approve());
+  later(3);
+  const id = one("BusinessPayments")._id;
+  world.afterLinkCheck = async () => {
+    world.afterLinkCheck = null;
+    good(await asJack(() => biz.markPaidByHand({ id })));
+  };
+  await runBusinessJobs();
+  assert.equal(one("BusinessPayments").status, "paid");
+  assert.equal(mailTo(STALL.email, "A reminder about").length, 0);
+});
+
+test("a very long email address is refused, never shortened to somebody else's", async () => {
+  const long = `${"a".repeat(60)}@${"b".repeat(90)}.com.au`;
+  bad(await enquire({ email: long }), /email address/);
+  bad(await signUp({ email: long }), /contact email/);
+});
+
+test("if an email can't even be written down at first, Jack still sees it", async () => {
+  mock.method(console, "error", () => {});
+  good(await enquire());
+  justBefore("BusinessEmails", () => true, async () => {
+    throw new Error("Wix is busy");
+  });
+  assert.equal(good(await accept()).email, "failed");
+  const waiting = good(await asJack(() => biz.getAdverts())).emails;
+  assert.equal(waiting.length, 1);
+  assert.equal(good(await asJack(() => biz.resendEmail({ id: waiting[0].id }))).email, "sent");
+  mock.restoreAll();
 });
 
 // Keep this one last: it looks at everything the tests above saved.

@@ -114,7 +114,9 @@ export function cleanLine(value, max) {
 }
 
 export function cleanEmail(value) {
-  const v = cleanLine(value, 120).toLowerCase();
+  // a long address is refused, never shortened: a shortened one could belong to somebody else
+  const v = cleanLine(value, 1000).toLowerCase();
+  if (v.length > 150) return "";
   return /^[^\s@<>,;:"'()\\]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(v) ? v : "";
 }
 
