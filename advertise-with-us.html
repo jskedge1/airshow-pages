@@ -960,7 +960,7 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
     </div>
     <dl class="stats" aria-label="Key details">
       <div><dt>Season</dt><dd>Mar to Oct 2027</dd></div>
-      <div><dt>Show guides</dt><dd>12</dd></div>
+      <div><dt>Show guides</dt><dd>13</dd></div>
       <div class="hl"><dt>Trader listing</dt><dd>From free</dd></div>
       <div><dt>Advert packages</dt><dd>From £49</dd></div>
       <div><dt>Every advert</dt><dd>Labelled</dd></div>
@@ -1086,7 +1086,7 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
         <h3>Founding places left for 2027</h3>
         <p>The first 25 traders to join get Flypast free for the whole 2027 season. After that, you keep a founding price of £12 a season for as long as you stay, instead of £19.</p>
         <div class="places" id="places" aria-hidden="true"></div>
-        <div class="places-l"><span id="placesTaken">0 taken</span><span id="placesLeft2">25 left</span></div>
+        <div class="places-l"><span id="placesTaken"></span><span id="placesLeft2">25 left</span></div>
         <ul>
           <li>Flypast free from March to October 2027</li>
           <li>£12 a season from 2028, locked in for good</li>
@@ -1729,7 +1729,7 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
     document.getElementById('places').innerHTML=Array.from({length:25},(_,i)=>`<i class="${i<TAKEN?'t':''}"></i>`).join('');
     document.getElementById('placesLeft').textContent=25-TAKEN;
     document.getElementById('kPlaces').textContent=25-TAKEN;
-    document.getElementById('placesTaken').textContent=TAKEN+' taken';
+    document.getElementById('placesTaken').textContent=TAKEN?TAKEN+' taken':'';
     document.getElementById('placesLeft2').textContent=(25-TAKEN)+' left';
     const opt=document.querySelector('#fPlan option[value="founding"]');
     if(opt&&TAKEN>=25){opt.disabled=true;opt.textContent='Founding trader: all 25 places taken';if(document.getElementById('fPlan').value==='founding')document.getElementById('fPlan').value='free';}
