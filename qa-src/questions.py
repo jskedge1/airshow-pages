@@ -198,7 +198,7 @@ GROUPS = [
                 "I've written a guide on packing so you get through the gate quicker.",
             ], ('Airshow security and bag searches', '/airshow-security')),
             ('banned', 'What am I not allowed to bring?', [
-                "Drones are banned at every show I cover, and barbecues are a no at most, even disposables. Glass, gazebos, large cool boxes and wagons are limited at some.",
+                "Drones are banned at every show I cover, and no show allows barbecues, even disposables. Glass, gazebos, large cool boxes and wagons are limited at some.",
                 "Each show publishes its own list in the ticket terms.",
             ], ('Safety and show rules', '/first-airshow-safety')),
             ('dogs', 'Can I bring my dog?', [
@@ -220,7 +220,7 @@ GROUPS = [
         'guide': ('Food and drink at airshows', '/foodanddrinkatairshows'),
         'qs': [
             ('picnic', 'Can I take my own food and drink?', [
-                "Usually, yes. A lot of people take a picnic and it saves a fair bit. Some shows limit glass and alcohol, so check before you pack.",
+                "Yes. Every show in my guide lets you bring your own food, and it's one of the cheapest ways to eat on the day. Some shows limit glass and alcohol, so check before you pack.",
             ], ('Food and drink at airshows', '/foodanddrinkatairshows')),
             ('food-prices', 'What is the food like, and is it expensive?', [
                 "You'll find burgers, chips, hog roasts, coffee vans and ice cream. Prices are higher than in town, and the queues are longest from midday.",
