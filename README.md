@@ -449,7 +449,7 @@ The backend (velo/backend/traders.web.js) only takes the plans free, founding, f
 
 ## Planning guides reading order (27 Nov 2026)
 
-One reading path, shown on the hub's planning line and on every guide's stop label and previous/next bar:
+One reading path, shown on the hub's planning line and on every guide's step label and previous/next bar. Since 14 Dec 2026 the path uses the word step, not stop ("Step 05 of 15", "Previous step", "Next step", the hub's "Step 01" labels). Bus and train pages still say stop, because there it means a bus stop:
 
 - Start here: 01 Planning your first airshow
 - Plan: 02 Which show, 03 UK airshow calendar, 04 Airshows on a budget, 05 Where to stay, 06 Getting there, 07 Public transport, 08 What to pack, 09 The night before
