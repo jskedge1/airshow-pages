@@ -69,7 +69,7 @@ function cleanLink(value) {
 }
 
 /* older names for a show, so a tick saved under the old name still counts */
-const SHOW_ALIAS = { "Wales Air Show": "Wales National Airshow", "Wales Airshow": "Wales National Airshow" };
+const SHOW_ALIAS = { "Wales Air Show": "Wales National Airshow", "Wales Airshow": "Wales National Airshow", "RAF Cosford Air Show": "The RAF Air Show" };
 const showName = (s) => SHOW_ALIAS[s] || s;
 
 function pick(list, allowed, max) {
