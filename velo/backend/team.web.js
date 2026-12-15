@@ -18,7 +18,7 @@ import { triggeredEmails, contacts } from "wix-crm-backend";
 //   newWork:   to Jack when a volunteer sends work. Variables: name, kind, title, show, link
 //   welcome:   to the volunteer when Jack switches them on. Variables: firstName, hubLink
 //   message:   to the volunteer when Jack saves a note with "Email it too" ticked. Variables: firstName, text
-const EMAILS = { newSignup: "", newWork: "", welcome: "", message: "" };
+const EMAILS = { newSignup: "Vds2QrP", newWork: "Vds2l3O", welcome: "Vds329p", message: "Vds3Szf" };
 const JACK_EMAIL = "contactus@ukairshowguide.co.uk";
 const HUB_LINK = "https://www.ukairshowguide.co.uk/volunteer-hub";
 
@@ -174,6 +174,7 @@ function vars(o) {
     const v = o[k];
     out[k] = clean(Array.isArray(v) ? v.join(", ") : String(v == null ? "" : v), 1500) || "None given";
   });
+  out.SITE_URL = "https://www.ukairshowguide.co.uk"; // the templates' "Check out my website" link
   return out;
 }
 
