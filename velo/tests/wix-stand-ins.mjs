@@ -44,6 +44,7 @@ function query(name) {
     eq: (f, v) => (tests.push((r) => num(r[f]) === num(v)), q),
     ne: (f, v) => (tests.push((r) => num(r[f]) !== num(v)), q),
     ge: (f, v) => (tests.push((r) => num(r[f]) >= num(v)), q),
+    gt: (f, v) => (tests.push((r) => num(r[f]) > num(v)), q),
     hasSome: (f, vs) => (tests.push((r) => (Array.isArray(r[f]) ? r[f] : [r[f]]).some((x) => vs.includes(x))), q),
     ascending: (...f) => ((order = [f, 1]), q),
     descending: (...f) => ((order = [f, -1]), q),
@@ -90,6 +91,13 @@ export const wixData = {
     noteFields(name, item);
     table(name).set(_id, row);
     return copy(row);
+  },
+  async bulkInsert(name, items, o) {
+    checkOpts(o);
+    if (items.length > 1000) throw new Error("WDE0092: bulkInsert takes up to 1000 items");
+    const inserted = [];
+    for (const item of items) inserted.push((await wixData.insert(name, item, o))._id);
+    return { inserted: inserted.length, insertedItemIds: inserted, errors: [] };
   },
   async update(name, item, o) {
     checkOpts(o);

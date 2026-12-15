@@ -32,7 +32,9 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 | Airshow traders directory, the visitor side: trader finder, tips and a link to the trader plans (Wix page /airshow-traders, page code velo/page-code/airshow-traders.js; new layout live 30 Oct 2026, shown by the header element since 30 Oct 2026, so it grows with the page; messages go through #airshowAuto) | https://jskedge1.github.io/airshow-pages/traders/directory.html |
 | Trader Hub, trader log in and dashboard (Wix page /trader-hub, page code velo/page-code/trader-hub.js) | https://jskedge1.github.io/airshow-pages/traders/trader-hub.html |
 | Trader admin, Jack only (Wix page /trader-admin, members only, page code velo/page-code/trader-admin.js) | https://jskedge1.github.io/airshow-pages/traders/admin.html |
-| Admin board, Jack only (Wix page /site-admin, members only, page code velo/page-code/site-admin.js) | https://jskedge1.github.io/airshow-pages/admin/board.html |
+| Site Admin HQ, Jack only (Wix page /site-admin, members only, page code velo/page-code/site-admin.js; backend velo/backend/hq.web.js) | https://jskedge1.github.io/airshow-pages/admin/hq.html |
+| Admin board, Jack only (Wix page /site-admin?view=board, members only, page code velo/page-code/site-admin.js) | https://jskedge1.github.io/airshow-pages/admin/board.html |
+| Command Centre, Jack only (Wix page /site-admin?view=command, members only, page code velo/page-code/site-admin.js) | https://jskedge1.github.io/airshow-pages/admin/command.html |
 | Privacy, cookies and terms (Wix page /policies, linked from the footer). Six policies in one tabbed page in the original Our Policies design (banner photos in policies-img/), built from the text files in policies-src/ by tools-policies.py. The same text is in the CMS collection "UK Air Show Guide Policy's" for the /ourpolicys list page, so change both. | https://jskedge1.github.io/airshow-pages/policies.html |
 | Train to Clacton, Greater Anglia train route page (Wix page /train-to-clacton, hidden from the menu; opened by the "Train route details" button in the Clacton page's By train topic; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/clacton.html |
 | Clacton by Road, road map and car park page (Wix page /clacton-by-road, hidden from the menu; opened by the "Road map and car parks" button in the Clacton page's Driving to Clacton topic; built in a Claude session from the Clacton by-road preview) | https://jskedge1.github.io/airshow-pages/road-routes/clacton.html |
@@ -404,7 +406,7 @@ Jack's Wix steps (nothing here is live until these are done and the site is publ
 
 `admin/board.html` is Jack's admin board in the Departures Board design: Departures (plans), Arrivals (sign ups),
 Flight Records (weekly log), Hangar (ideas) and Gate Checks (pages), with the live UK clock, site status and
-Publish and Take offline buttons. It shows on the Wix page /site-admin (hidden from the menu, members only) and talks
+Publish and Take offline buttons. It shows on the Wix page /site-admin?view=board (hidden from the menu, members only) and talks
 to `velo/backend/admin.web.js` through the page code `velo/page-code/site-admin.js` (postMessage, source `ukag-admin`).
 Every request checks the Admin role. Opened on its own the page shows example data only.
 
@@ -591,10 +593,28 @@ Traders (founding places, queue with Approve and Send back, plans, stalls, shows
 reported items with Hide and Keep), All pages (every live page with desktop, phone and tablet checks, plus every
 page in `admin/unpublished.json`), Plans and log, and Controls (publish, take offline, timed checks, links).
 The site is at the Wix 100 page limit, so it shares the hidden, members only Wix page /site-admin with the Departures Board:
-/site-admin opens the Command Centre and /site-admin?view=board opens the board. The page code `velo/page-code/site-admin.js`
+/site-admin?view=command opens the Command Centre and /site-admin?view=board opens the board (since 15 Dec 2026 plain /site-admin opens the Site Admin HQ below). The page code `velo/page-code/site-admin.js`
 points the embed html1 at the right file and routes messages (source `ukag-command` or `ukag-admin`) to `velo/backend/command.web.js`.
 Plans, log, checks, ideas and publishing reuse `admin.web.js`; trader approvals reuse `traders.web.js`.
 Traffic needs the `ukagApiKey` secret with Site Analytics read access. Opened on its own, the page shows a snapshot.
+
+## Site Admin HQ (15 Dec 2026)
+
+`admin/hq.html` is Jack's one admin page for the whole site, in the UK Airshow Guide design. Tabs: Home (everything
+waiting for Jack, sign ups, visits, newest members and forum posts), Members (every member, sign ups each week, which
+parts each member uses), Messages (contact inbox, reported chats, message one member, notice to a group), Emails
+(business emails that failed, stuck or were held, with Send again; volunteer emails), Forum (moderation queue, threads,
+block and unblock, photos), Volunteers (the Team Admin, same ids as before), Traders (applications, advert bookings,
+payments, every trader), Airshow Hub (programme photos waiting, trips, groups, crowd reports), Pages (editors, Wix
+links, publishing, page checks, Not Live Yet) and Board (plans, ideas, log).
+It shows on the hidden, members only Wix page /site-admin. The page code `velo/page-code/site-admin.js` points html1
+at `admin/hq.html` and routes its messages (source `ukag-hq`, plus `ukag-team` for the Volunteers tab) to
+`velo/backend/hq.web.js` and the existing web modules (command, admin, traders, business, team, forum).
+Every hq.web.js call checks the member is logged in and is the site admin (Admin role, or the login email saved as the
+Wix secret `adminLoginEmail`; no email is written in the code). Scripts: `admin/hq.js` draws the page and
+`admin/hq-demo.js` answers with made up example people when the page is opened outside Wix. Tests:
+`velo/tests/hq.test.mjs`. Add `#members`, `#forum` and so on to the address to open a tab.
+Before pasting site-admin.js into Wix, check the live forum.web.js exports reportedChats, clearChatReport and sendMessage.
 
 ## London stations on every train page (3 Nov 2026)
 

@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site Admin | The Big Guide to UK Airshows</title>
+<meta name="robots" content="noindex">
+<!-- Site Admin HQ: Jack's one admin home on the hidden members only Wix page /site-admin (box html1).
+     Page code velo/page-code/site-admin.js relays this page's requests (source 'ukag-hq') to the backend,
+     and the Volunteers tab's requests (source 'ukag-team', from team-api.js) to backend/team.web.js.
+     Opened anywhere else it shows made up example data from hq-demo.js and team-demo.js. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@800&display=swap">
+<style>
+:root{
+  --navy:#13293C;--navy2:#0E2131;--teal:#32B4AF;--tealtext:#0E5F5B;--red:#D74949;--purple:#6950A1;--blue:#1D63B7;--sky:#00A6E2;--green:#2BA84A;--coach:#C2255C;
+  --ink:#0B1722;--soft:#41586B;--line:#DCE3E8;--pale:#F2F4F5;
+  --c:"Barlow Condensed","Barlow",Arial,sans-serif;--b:"Barlow","Segoe UI",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+body{font:400 17px/1.55 var(--b);color:var(--ink);background:#fff}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font-family:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+[hidden]{display:none!important}
+.in{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* ===== shared bits, as Team Admin ===== */
+.tag{display:inline-block;background:var(--purple);color:#fff;font:600 15px var(--b);padding:6px 12px;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:700 17px var(--b);padding:12px 18px;background:var(--teal);color:#fff;border:2px solid var(--teal);cursor:pointer;transition:transform .3s var(--ease),background .3s,border-color .3s,color .3s}
+.btn:hover{transform:translateY(-2px);background:var(--blue);border-color:var(--blue)}
+.btn.line{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn.line:hover{background:var(--navy);color:#fff}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn.navy{background:var(--navy);border-color:var(--navy)}
+.btn.small{font-size:15px;padding:7px 12px}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.btn .ar{transition:transform .3s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.st{font:800 clamp(32px,4vw,46px)/1 var(--c);color:var(--red);text-transform:uppercase;margin:0 0 10px;padding-left:16px;border-left:6px solid var(--red);letter-spacing:.005em}
+.st-p{color:var(--soft);max-width:66ch;margin:0 0 26px 22px}
+.h3{font:800 26px/1 var(--c);text-transform:uppercase;color:var(--navy);margin:0 0 12px}
+.rows{display:grid;gap:4px}
+.rows div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;background:rgba(255,255,255,.07);padding:9px 12px;font-size:16px}
+.rows span{color:#8FDCD8;font-weight:500}
+.rows b{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.rows div.hl{background:var(--red)}
+.rows div.hl span{color:#fff}
+.glass{background:var(--navy2);border-top:4px solid var(--teal);box-shadow:0 18px 40px rgba(0,0,0,.28);padding:20px}
+.glass h2{font:800 24px/1 var(--c);color:var(--teal);text-transform:uppercase;margin:0 0 12px;letter-spacing:.01em}
+.pill{display:inline-block;font:600 14px var(--b);padding:3px 10px;color:#fff;background:var(--pc,var(--purple));white-space:nowrap}
+.ptag{display:inline-block;font:500 14px var(--b);padding:2px 8px;color:#fff;background:var(--purple);margin:2px 4px 2px 0;white-space:nowrap}
+.demo{background:var(--purple);color:#fff;font:500 15px var(--b);padding:9px 16px;text-align:center}
+.demo b{font-weight:700}
+.demo button{margin-left:10px;background:#fff;color:var(--purple);border:0;font:700 14px var(--b);padding:4px 10px;cursor:pointer}
+.empty{background:var(--pale);padding:26px;text-align:center;color:var(--soft)}
+.loading{padding:22px;color:var(--soft);background:var(--pale)}
+.oops{background:#FBEAEA;border-left:4px solid var(--red);color:#7A2020;padding:14px 16px}
+.oops button{margin-left:10px;border:1px solid #7A2020;background:#fff;color:#7A2020;font:600 14px var(--b);padding:4px 10px;cursor:pointer}
+.mute{color:var(--soft)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ===== header ===== */
+.hd{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hd-photo{position:absolute;inset:0;background:url(../join-img/hero-a400m.webp) 78% 30%/cover no-repeat;animation:drift 22s var(--ease) both}
+.hd-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#13293C 0%,rgba(19,41,60,.95) 36%,rgba(19,41,60,.6) 64%,rgba(19,41,60,.2) 100%),linear-gradient(0deg,#13293C 0%,rgba(19,41,60,0) 42%)}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hd .in{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:44px;align-items:end;padding-top:86px;padding-bottom:40px}
+.hd h1{font:800 clamp(50px,7.4vw,92px)/.9 var(--c);letter-spacing:.005em;text-transform:uppercase;margin:0 0 14px}
+.hd h1 span{color:var(--teal)}
+.sub{font:700 clamp(17px,1.8vw,21px)/1.25 var(--b);color:var(--teal);text-transform:uppercase;letter-spacing:.02em;margin:0 0 18px}
+.intro{max-width:56ch;color:#DCE6EE;margin:0 0 14px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.links a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font:600 15px var(--b);padding:9px 14px;background:rgba(255,255,255,.08);border-left:4px solid var(--lc,var(--teal));transition:background .3s,padding .35s var(--ease)}
+.links a:hover{background:rgba(255,255,255,.16);padding-right:20px}
+.hd .rule{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--teal)}
+
+/* ===== main tab bar ===== */
+.tabbar{position:sticky;top:0;z-index:30;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.tabbar .in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabbar .in::-webkit-scrollbar{display:none}
+.tabbar button{flex:none;border:0;background:transparent;color:#fff;font:600 16px var(--b);padding:14px 15px;cursor:pointer;transition:padding .4s ease,background-color .4s ease}
+.tabbar button:hover,.tabbar button[aria-selected=true]{background:var(--teal);padding-left:24px;padding-right:24px}
+.tabbar em,.subtabs em{font-style:normal;display:inline-block;min-width:20px;margin-left:6px;background:var(--red);color:#fff;font-size:13px;padding:0 6px;text-align:center}
+.panel{padding:54px 0 70px;animation:pin .5s var(--ease)}
+@keyframes pin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ===== layout helpers ===== */
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:start}
+.cols.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stack{display:grid;gap:24px}
+.box{background:#fff;border:1px solid var(--line);border-top:5px solid var(--bc,var(--teal));padding:22px 22px 20px;box-shadow:0 10px 26px rgba(19,41,60,.06)}
+.box>p.lead{margin:-4px 0 14px;color:var(--soft);font-size:16px}
+.dark{background:var(--navy);color:#fff;border-top:4px solid var(--teal);padding:22px}
+.dark .h3{color:var(--teal)}
+.dark p{color:#B9C9D6;font-size:16px;margin:0 0 12px}
+.dark a{color:#8FDCD8}
+.paleband{background:var(--pale);padding:22px}
+.gap{margin-top:26px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:24px}
+.tile{background:var(--pale);border-top:4px solid var(--tc,var(--teal));padding:14px 16px}
+.tile b{display:block;font:800 38px/1 var(--c);color:var(--navy);font-variant-numeric:tabular-nums}
+.tile span{font-size:15px;color:var(--soft)}
+.tile.hot{background:#FBEAEA;--tc:var(--red)}
+.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;gap:12px;align-items:center;font-size:16px}
+.bar i{display:block;height:14px;background:var(--pale);position:relative}
+.bar i s{position:absolute;left:0;top:0;bottom:0;background:var(--teal);text-decoration:none}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.weeks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:120px;margin-top:8px}
+.weeks div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px;color:var(--soft)}
+.weeks div s{display:block;width:100%;background:var(--teal);min-height:2px;text-decoration:none}
+.weeks div b{font:600 14px var(--b);color:var(--navy);margin-bottom:2px}
+.filt{display:flex;flex-wrap:wrap;gap:6px}
+.filt button{border:1px solid #C9D3DA;background:#fff;color:var(--navy);font:600 15px var(--b);padding:7px 12px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.filt button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.bar-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.search{flex:1 1 260px;max-width:420px}
+.inp,select.inp,textarea.inp{width:100%;font:400 17px/1.5 var(--b);color:var(--ink);background:#F7F9FA;border:0;border-bottom:2px solid #B9C5CE;padding:10px 12px;transition:border-color .3s,background .3s;border-radius:0}
+.inp:focus{outline:0;border-bottom-color:var(--teal);background:#fff}
+textarea.inp{min-height:110px;resize:vertical}
+.fld{margin-bottom:14px}
+.fld>label{display:block;font:700 16px var(--b);color:var(--navy);margin-bottom:6px}
+.fld small{font-weight:500;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.line-list{list-style:none;margin:0;padding:0}
+.line-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.line-list li:first-child{border-top:0}
+.line-list b{display:block;font:600 16px/1.3 var(--b);color:var(--navy)}
+.line-list small{display:block;color:var(--soft);font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.acts button,.ab{border:1px solid #C9D3DA;background:#fff;color:var(--navy);font:600 14px var(--b);padding:6px 10px;cursor:pointer;text-decoration:none;display:inline-block;transition:background .3s,color .3s,border-color .3s}
+.acts button:hover,.ab:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.acts button.go,.ab.go{background:var(--teal);border-color:var(--teal);color:#fff}
+.acts button.go:hover,.ab.go:hover{background:var(--blue);border-color:var(--blue)}
+.acts button.no:hover{background:var(--red);border-color:var(--red)}
+.acts button.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.acts button:disabled{opacity:.5;cursor:default}
+
+/* ===== home ===== */
+.want{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-left:6px solid var(--wc,var(--teal));padding:12px 16px;margin-bottom:8px;transition:transform .35s var(--ease),box-shadow .35s}
+.want:hover{transform:translateX(4px);box-shadow:0 12px 26px rgba(19,41,60,.1)}
+.want{cursor:pointer}
+.want:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.want>i{font:700 24px var(--b);font-style:normal;color:var(--wc,var(--teal));padding:0 6px;transition:transform .35s var(--ease)}
+.want:hover>i{transform:translateX(4px)}
+.lbl{display:none}
+.want .n{font:800 44px/1 var(--c);color:var(--wc,var(--navy));text-align:center;font-variant-numeric:tabular-nums}
+.want b{display:block;font:700 17px/1.3 var(--b);color:var(--navy)}
+.want span{display:block;font-size:15px;color:var(--soft)}
+.clear{background:var(--pale);padding:14px 16px;color:var(--soft);font-size:16px;margin-top:12px}
+.clear b{color:var(--tealtext)}
+
+/* ===== cards for lists ===== */
+.card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--cc,var(--teal));padding:14px 16px;margin-bottom:10px;box-shadow:0 6px 16px rgba(19,41,60,.05)}
+.card .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline;margin-bottom:4px}
+.card h4{margin:0;font:700 18px/1.3 var(--b);color:var(--navy)}
+.card .meta{font-size:15px;color:var(--soft);margin:0}
+.card .txt{font-size:16px;color:#26394A;background:var(--pale);padding:10px 12px;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}
+.card .acts{margin-top:10px}
+.card .why{font-size:15px;color:#7A2020;margin:6px 0 0}
+.card textarea.inp{min-height:80px;margin-top:8px;font-size:16px}
+.compose{margin-top:10px;background:var(--pale);padding:12px}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;background:#fff;font-size:16px}
+.tbl th{text-align:left;font:700 15px var(--b);color:var(--navy);border-bottom:2px solid var(--navy);padding:8px 10px;white-space:nowrap}
+.tbl td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+.tbl td.num{white-space:nowrap}
+.tbl .nm{font-weight:600;color:var(--navy)}
+.tbl small{display:block;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+
+/* photos */
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.thumb{background:#fff;border:1px solid var(--line)}
+.thumb .ph{aspect-ratio:3/2;background:var(--navy);overflow:hidden}
+.thumb .ph img{width:100%;height:100%;object-fit:cover}
+.thumb .tb{padding:8px 10px}
+.thumb b{display:block;font:600 15px/1.3 var(--b);color:var(--navy);overflow-wrap:anywhere}
+.thumb small{display:block;font-size:14px;color:var(--soft)}
+.thumb.off{opacity:.55}
+.upl{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px}
+.upl .ph{aspect-ratio:3/4;background:var(--navy);overflow:hidden}
+.upl .ph img{width:100%;height:100%;object-fit:cover}
+
+/* editors and links */
+.ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ed a{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-top:5px solid var(--ec,var(--teal));padding:18px;transition:transform .35s var(--ease),box-shadow .35s}
+.ed a:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(19,41,60,.12)}
+.ed a b{display:block;font:800 24px/1 var(--c);text-transform:uppercase;color:var(--navy);margin-bottom:6px}
+.ed a span{display:block;font-size:15px;color:var(--soft)}
+.ed a em{display:inline-block;font-style:normal;margin-top:10px;font:700 15px var(--b);color:var(--tealtext)}
+.dev{border:1px solid #C9D3DA;background:#fff;font:600 13px var(--b);padding:4px 8px;cursor:pointer;color:var(--navy)}
+.dev.clear{background:#E7F6EE;border-color:var(--green);color:#15502A;margin:0}
+.dev.check{background:#FBEAEA;border-color:var(--red);color:#7A2020}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--navy);color:#fff;border-bottom:4px solid var(--teal);padding:12px 18px;font:600 16px var(--b);z-index:60;transition:opacity .35s,transform .35s var(--ease);pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.foot{background:var(--navy2);color:#9FB3C3;font-size:15px;padding:18px 0}
+.foot p{margin:0}
+
+/* ===== the Volunteers tab: Team Admin's own styles (team-admin.html), so team-admin.js looks the same here ===== */
+.subtabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--navy);margin:26px 0 24px}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs button{flex:none;border:0;background:transparent;color:var(--navy);font:600 16px var(--b);padding:11px 14px;cursor:pointer;transition:background .3s,color .3s}
+.subtabs button:hover{background:var(--pale)}
+.subtabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.team-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:start}
+.signups{background:var(--pale);padding:22px}
+.su-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:16px}
+.su-top .h3{margin:0}
+.count{font-style:normal;display:inline-block;vertical-align:middle;min-width:34px;margin:-4px 0 0 8px;background:var(--red);color:#fff;font:800 22px/34px var(--c);padding:0 8px;text-align:center}
+.count.zero{background:#41586B}
+.mailstate{margin:0;max-width:62ch;font-size:15px;line-height:1.45;color:#2F2450;background:#F3F0FA;border-left:4px solid var(--purple);padding:8px 12px}
+.mailstate.ok{color:#0E4744;background:#EAF7F6;border-left-color:var(--teal)}
+.qtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}
+.qcard{display:grid;grid-template-columns:240px minmax(0,1fr) 220px;gap:0;background:#fff;border:1px solid var(--line);border-left:6px solid var(--sc);box-shadow:0 10px 26px rgba(19,41,60,.07);margin-bottom:14px}
+.qcard .pic{position:relative;min-height:170px;background:var(--navy) center/cover;display:grid;place-items:center}
+.qcard .pic svg{width:40px;height:40px;stroke:var(--teal);fill:none;stroke-width:1.8}
+.qcard .pic .n,.wk .pic .n{position:absolute;right:8px;bottom:8px;background:rgba(11,23,34,.75);color:#fff;font:600 13px var(--b);padding:2px 8px}
+.qcard .pic .play,.wk .pic .play{width:50px;height:50px;border-radius:50%;background:rgba(11,23,34,.75);display:grid;place-items:center}
+.qcard .pic .play svg,.wk .pic .play svg{width:20px;height:20px;fill:#fff;stroke:none}
+.qcard .bd{padding:16px 20px}
+.qcard .who{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.qcard .mono{width:34px;height:34px;background:var(--teal);color:var(--navy);font:800 18px var(--c);display:grid;place-items:center}
+.qcard .who b{font:700 16px var(--b);color:var(--navy)}
+.qcard .who small{color:var(--soft);font-size:14px}
+.qcard h4{font:800 26px/1 var(--c);text-transform:uppercase;color:var(--navy);margin:0 0 6px}
+.qcard .meta{font-size:15px;color:var(--soft);margin:0 0 8px}
+.qcard .txt{font-size:16px;color:#26394A;background:var(--pale);padding:10px 12px;margin:8px 0 0;white-space:pre-wrap}
+.qcard .lk{font-size:15px;color:var(--tealtext);word-break:break-all;margin:6px 0 0}
+.qcard .ok{font-size:14px;color:var(--tealtext);margin:8px 0 0}
+.qcard .act{background:var(--navy);color:#fff;padding:16px;display:flex;flex-direction:column;gap:8px}
+.qcard .act label{font:600 14px var(--b);color:#8FDCD8}
+.qcard .act select,.qcard .act textarea{width:100%;font:400 15px var(--b);border:0;padding:8px;background:#fff;color:var(--ink)}
+.qcard .act textarea{min-height:64px;resize:vertical}
+.qcard .act button{border:0;font:700 15px var(--b);padding:9px 12px;cursor:pointer;color:#fff;background:var(--teal);transition:background .3s}
+.qcard .act button:hover{background:var(--blue)}
+.qcard .act button.ch{background:var(--purple)}
+.qcard .act button.no{background:var(--red)}
+.qcard .act .hidebox{display:none;flex-direction:column;gap:8px}
+.qcard .act .hidebox.on{display:flex}
+.vols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vc{background:#fff;border:1px solid var(--line);border-top:5px solid var(--vc,var(--teal));padding:20px;box-shadow:0 8px 22px rgba(19,41,60,.06)}
+.vc .top{display:flex;gap:14px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.vc .mono{flex:none;width:58px;height:58px;background:var(--vc,var(--teal));color:#fff;font:800 30px var(--c);display:grid;place-items:center}
+.vc h4{font:800 28px/1 var(--c);text-transform:uppercase;color:var(--navy);margin:0 0 4px}
+.vc .r{font-size:15px;color:var(--tealtext)}
+.vc .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px 0}
+.vc .nums div{background:var(--pale);padding:8px 10px}
+.vc .nums b{display:block;font:800 26px/1 var(--c);color:var(--navy)}
+.vc .nums span{font-size:14px;color:var(--soft)}
+.vc p{margin:6px 0 0;font-size:15px;color:#33424F}
+.vc p a{color:var(--tealtext);font-weight:600;word-break:break-all}
+.vc .ap{background:#F3F0FA;border-left:4px solid var(--purple);padding:10px 12px;font-size:15px;color:#2F2450;margin-top:10px}
+.vc .acts{margin-top:14px}
+.reqgrid,.notegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;box-shadow:0 26px 50px -30px rgba(19,41,60,.55)}
+.form{background:#fff;border:1px solid var(--line);border-right:0;padding:26px 28px;border-top:5px solid var(--tc,var(--teal))}
+.form h3{font:800 28px/1 var(--c);text-transform:uppercase;color:var(--navy);margin:0 0 6px}
+.form>p{margin:0 0 18px;color:var(--soft)}
+.err{display:none;background:#FBEAEA;border-left:4px solid var(--red);color:#7A2020;padding:10px 12px;font-size:15px;margin-bottom:12px}
+.err.on{display:block}
+.saved{display:none;margin-top:12px;font:600 15px var(--b);color:var(--tealtext)}
+.saved.on{display:block}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:#26394A;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--teal);margin-top:3px;flex:none}
+.credit,.reqlist{background:var(--navy);color:#fff;padding:26px}
+.credit h3,.reqlist h3{font:800 24px/1 var(--c);text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+.credit>p,.reqlist>p{color:#B9C9D6;font-size:16px;margin:0 0 14px}
+.note{background:var(--purple);color:#fff;padding:24px 26px}
+.note h3{font:800 28px/1 var(--c);text-transform:uppercase;margin:0 0 10px;color:#fff}
+.note p{margin:0 0 10px;color:rgba(255,255,255,.93)}
+.note .sig{font:800 20px/1 var(--c);text-transform:uppercase;margin-top:14px}
+.rq{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;background:rgba(255,255,255,.07);border-left:4px solid var(--wc);padding:12px;margin-bottom:6px}
+.rq .wi{width:40px;height:40px;border-radius:50%;background:var(--wc);display:grid;place-items:center}
+.rq .wi svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
+.rq b{display:block;font:700 16px/1.3 var(--b)}
+.rq span{display:block;font-size:14px;color:#B9C9D6}
+.rq button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:600 14px var(--b);padding:6px 10px;cursor:pointer}
+.rq button:hover{background:var(--red);border-color:var(--red)}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wk{background:#fff;border:1px solid var(--line);border-top:5px solid var(--sc);box-shadow:0 8px 22px rgba(19,41,60,.06);display:flex;flex-direction:column}
+.wk .pic{position:relative;aspect-ratio:16/9;background:var(--navy) center/cover;display:grid;place-items:center}
+.wk .pic.txt svg{width:42px;height:42px;stroke:var(--teal);fill:none;stroke-width:1.8}
+.wk .bd{padding:16px 16px 14px;flex:1;display:flex;flex-direction:column}
+.wk .top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.wk .kind{font:600 14px var(--b);color:var(--tealtext)}
+.wk h4{font:700 18px/1.3 var(--b);color:var(--navy);margin:0 0 4px}
+.wk .meta{font-size:15px;color:var(--soft);margin:0}
+.wk .msg{margin-top:10px;border-left:4px solid var(--red);background:#FBEAEA;padding:8px 10px;font-size:15px;color:#5A2020}
+.wk .msg.ok{border-color:var(--teal);background:#EAF7F6;color:#0E4744}
+.wk .acts{margin-top:auto;padding-top:12px}
+.logl{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line)}
+.logl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:16px}
+.logl li:last-child{border-bottom:0}
+.logl time{color:var(--soft);font:600 14px var(--b);font-variant-numeric:tabular-nums}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px}
+.flow a{display:block;text-decoration:none;color:#fff;padding:18px 18px 20px}
+.flow a:nth-child(1){background:var(--teal)}.flow a:nth-child(2){background:var(--purple)}.flow a:nth-child(3){background:var(--navy)}.flow a:nth-child(4){background:var(--red)}
+.flow small{display:inline-block;background:rgba(0,0,0,.2);font:600 14px var(--b);padding:3px 9px;margin-bottom:10px}
+.flow b{display:block;font:800 24px/1 var(--c);text-transform:uppercase;margin-bottom:6px}
+.flow span{font-size:15px;color:rgba(255,255,255,.9)}
+.flow a.here{box-shadow:inset 0 -6px 0 #fff}
+
+@media(max-width:1000px){
+  .hd .in{grid-template-columns:minmax(0,1fr);padding-top:120px}
+  .glass{max-width:520px}
+  .cols,.cols.even,.team-top{grid-template-columns:minmax(0,1fr)}
+  .ed{grid-template-columns:minmax(0,1fr)}
+  .qcard{grid-template-columns:200px minmax(0,1fr)}
+  .qcard .act{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:flex-end}
+  .qcard .act .hidebox.on{width:100%}
+  .vols{grid-template-columns:minmax(0,1fr)}
+  .reqgrid,.notegrid{grid-template-columns:minmax(0,1fr)}
+  .form{border-right:1px solid var(--line)}
+  .works{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .in{padding:0 16px}
+  .hd .in{padding-top:96px;padding-bottom:28px;gap:24px}
+  .hd-photo::after{background:linear-gradient(0deg,#13293C 0%,rgba(19,41,60,.93) 55%,rgba(19,41,60,.35) 100%)}
+  .st-p{margin-left:0}
+  .panel{padding-top:36px}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .box,.dark,.paleband,.signups{padding:16px}
+  .form{padding:20px 16px}
+  .credit,.reqlist{padding:20px 16px}
+  .want{grid-template-columns:52px minmax(0,1fr)}
+  .want .n{font-size:36px}
+  .want>i{display:none}
+  .tbl.stackable .lbl{display:inline;color:var(--soft)}
+  .bar{grid-template-columns:110px minmax(0,1fr) 44px;font-size:15px}
+  .tiles.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .upl{grid-template-columns:minmax(0,1fr)}
+  .upl .ph{aspect-ratio:4/3}
+  .qcard{grid-template-columns:minmax(0,1fr)}
+  .qcard .pic{min-height:170px}
+  .qcard .act{flex-direction:column;align-items:stretch}
+  .works{grid-template-columns:minmax(0,1fr)}
+  .logl li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .rq{grid-template-columns:36px minmax(0,1fr)}
+  .rq button{grid-column:1/-1}
+  .tabbar button{padding:12px;font-size:15px}
+  .tbl.stackable thead{display:none}
+  .tbl.stackable tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+  .tbl.stackable td{display:block;border:0;padding:3px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .hd-photo,.panel{animation:none}
+  .btn,.want,.ed a,.tabbar button,.toast,.links a{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar"><b>Preview with example data.</b> The people here are made up. On the live site this page opens only for my admin account. <button type="button" id="resetDemo">Start the example again</button></div>
+
+<p class="loading in" id="hqBoot" role="status">Loading the site admin</p>
+
+<section class="hd" id="hqLocked" hidden>
+  <div class="hd-photo" role="img" aria-label="An A400M Atlas banking overhead against a pale blue sky"></div>
+  <div class="in" style="grid-template-columns:minmax(0,1fr) minmax(0,.8fr)">
+    <div><span class="tag">Admin only</span><h1>Site <span>Admin</span></h1><p class="intro" id="hqLockMsg">Log in with my admin account to open the site admin.</p></div>
+    <aside class="glass"><h2>Admin Log In</h2><p style="color:#DCE6EE;margin:0 0 14px">One log in for the forum, the Airshow Hub, the volunteer team, traders and everything else.</p><button class="btn" type="button" id="hqLogin">Log in <span class="ar" aria-hidden="true">→</span></button></aside>
+  </div>
+  <div class="rule"></div>
+</section>
+
+<div id="hqApp" hidden>
+<header class="hd">
+  <div class="hd-photo" role="img" aria-label="An A400M Atlas banking overhead against a pale blue sky"></div>
+  <div class="in">
+    <div>
+      <span class="tag">Admin only</span>
+      <h1>Site <span>Admin</span></h1>
+      <p class="sub" id="hqHello">Everything on the guide that needs me</p>
+      <p class="intro">The forum, the Airshow Hub, the volunteer team, traders, messages and pages, all in one place. What I change here shows on the site straight away.</p>
+      <nav class="links" aria-label="Quick links">
+        <a href="https://www.ukairshowguide.co.uk" target="_blank" rel="noopener" style="--lc:#32B4AF">The live site</a>
+        <a href="https://mail.google.com/" target="_blank" rel="noopener" style="--lc:#D74949">Gmail</a>
+        <a id="dashLink" href="https://manage.wix.com/dashboard/073f6961-6a1c-4313-a30e-a850cc8c3512/home" target="_blank" rel="noopener" style="--lc:#6950A1">Wix dashboard</a>
+      </nav>
+    </div>
+    <aside class="glass" aria-label="The site at a glance">
+      <h2>At A Glance</h2>
+      <div class="rows" id="hqStats"></div>
+    </aside>
+  </div>
+  <div class="rule"></div>
+</header>
+
+<nav class="tabbar" aria-label="Site admin sections">
+  <div class="in" role="tablist" id="hqTabs">
+    <button role="tab" data-t="home" aria-selected="true">Home <em id="d-home" hidden></em></button>
+    <button role="tab" data-t="members" aria-selected="false">Members</button>
+    <button role="tab" data-t="messages" aria-selected="false">Messages <em id="d-messages" hidden></em></button>
+    <button role="tab" data-t="emails" aria-selected="false">Emails <em id="d-emails" hidden></em></button>
+    <button role="tab" data-t="forum" aria-selected="false">Forum <em id="d-forum" hidden></em></button>
+    <button role="tab" data-t="team" aria-selected="false">Volunteers <em id="d-team" hidden></em></button>
+    <button role="tab" data-t="traders" aria-selected="false">Traders <em id="d-traders" hidden></em></button>
+    <button role="tab" data-t="hub" aria-selected="false">Airshow Hub <em id="d-hub" hidden></em></button>
+    <button role="tab" data-t="pages" aria-selected="false">Pages</button>
+    <button role="tab" data-t="board" aria-selected="false">Board</button>
+  </div>
+</nav>
+
+<main>
+  <!-- HOME -->
+  <section class="panel" id="t-home" role="tabpanel">
+    <div class="in">
+      <h2 class="st">Waiting For Me</h2>
+      <p class="st-p">Everything across the site that needs a look, biggest jobs first. Tap one to open its tab.</p>
+      <div class="cols">
+        <div id="homeWant"><p class="loading">Checking the site</p></div>
+        <div class="stack">
+          <aside class="dark"><h3 class="h3">Sign Ups</h3><div class="rows" id="homeSignups"></div></aside>
+          <aside class="dark" style="border-top-color:var(--purple)"><h3 class="h3">Visits</h3><div id="homeVisits"><p>Loading</p></div></aside>
+        </div>
+      </div>
+      <div class="cols even gap">
+        <div class="box"><h3 class="h3">Newest Members</h3><ul class="line-list" id="homeNewest"><li class="mute">Loading</li></ul></div>
+        <div class="box" style="--bc:var(--purple)"><h3 class="h3">Latest In The Forum</h3><ul class="line-list" id="homeForum"><li class="mute">Loading</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERS -->
+  <section class="panel" id="t-members" role="tabpanel" hidden>
+    <div class="in">
+      <h2 class="st">Members And Sign Ups</h2>
+      <p class="st-p">Everyone with an account on the guide, and which parts of the site they use. One Wix account covers every part.</p>
+      <div id="memTop"><p class="loading">Loading members</p></div>
+      <div class="box gap" style="--bc:var(--navy)">
+        <div class="bar-top"><h3 class="h3" style="margin:0">Every Member</h3><input class="inp search" id="memSearch" type="search" placeholder="Search by name or email" aria-label="Search members"></div>
+        <div class="filt" id="memFilt" style="margin-bottom:14px"></div>
+        <div id="memList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MESSAGES -->
+  <section class="panel" id="t-messages" role="tabpanel" hidden>
+    <div class="in">
+      <h2 class="st">Messages</h2>
+      <p class="st-p">Contact form messages, a private message to one member, and notices to a whole group. Replies to the contact form go from my own email.</p>
+      <div class="cols">
+        <div>
+          <div class="bar-top"><h3 class="h3" style="margin:0">Contact Inbox</h3><div class="filt" id="inFilt"><button type="button" data-f="waiting" aria-pressed="true">Waiting for a reply</button><button type="button" data-f="replied" aria-pressed="false">Replied</button><button type="button" data-f="all" aria-pressed="false">All</button></div></div>
+          <div id="inbox"><p class="loading">Loading messages</p></div>
+        </div>
+        <div class="stack">
+          <form class="box" id="dmForm" novalidate>
+            <h3 class="h3">Message One Member</h3>
+            <p class="lead">It arrives in their Messages, from my account.</p>
+            <div class="fld"><label for="dmFind">Who to</label><input class="inp" id="dmFind" type="search" placeholder="Type a name" autocomplete="off"><div id="dmPick" class="acts" style="margin-top:8px"></div></div>
+            <div class="fld"><label for="dmText">Message</label><textarea class="inp" id="dmText" maxlength="1000"></textarea></div>
+            <button class="btn" type="submit">Send the message</button>
+          </form>
+          <form class="box" id="ntForm" novalidate style="--bc:var(--purple)">
+            <h3 class="h3">Notice To A Group</h3>
+            <p class="lead">Shows under the bell in My Airshow Hub and My Profile.</p>
+            <div class="fld"><label for="ntWho">Who is it for?</label><select class="inp" id="ntWho"><option value="all">Every member</option><option value="hub">Airshow Hub users</option><option value="forum">Forum members</option><option value="volunteers">Volunteers</option><option value="traders">Traders</option></select></div>
+            <div class="fld"><label for="ntHead">Heading</label><input class="inp" id="ntHead" maxlength="80"></div>
+            <div class="fld"><label for="ntBody">A line or two <small>up to 300 letters</small></label><textarea class="inp" id="ntBody" maxlength="300" style="min-height:80px"></textarea></div>
+            <div class="fld"><label for="ntLink">Link <small>optional, https:// or a page like /airshow-news</small></label><input class="inp" id="ntLink" maxlength="200"></div>
+            <button class="btn" type="submit" id="ntSend" style="background:var(--purple);border-color:var(--purple)">Check who it goes to</button>
+          </form>
+        </div>
+      </div>
+      <div class="gap">
+        <h3 class="h3">Reported Member Chats</h3>
+        <div id="chatReports"><p class="loading">Loading</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMAILS -->
+  <section class="panel" id="t-emails" role="tabpanel" hidden>
+    <div class="in">
+      <h2 class="st">Emails</h2>
+      <p class="st-p">Every email the site has sent for traders and advert bookings, what failed, and the volunteer emails.</p>
+      <div class="cols even">
+        <div class="dark"><h3 class="h3">Gmail</h3><p>The site can't read my Gmail, so this opens it in a new tab.</p><a class="btn" href="https://mail.google.com/" target="_blank" rel="noopener">Open Gmail <span class="ar" aria-hidden="true">→</span></a></div>
+        <div class="dark" style="border-top-color:var(--purple)"><h3 class="h3">Wix Inbox</h3><p>Chats and form messages that come in through Wix itself.</p><a class="btn" style="background:var(--purple);border-color:var(--purple)" href="https://manage.wix.com/dashboard/073f6961-6a1c-4313-a30e-a850cc8c3512/inbox" target="_blank" rel="noopener">Open the Wix Inbox <span class="ar" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="gap" id="mailTiles"></div>
+      <div class="box" style="--bc:var(--navy)">
+        <div class="bar-top"><h3 class="h3" style="margin:0">Business Emails</h3><div class="filt" id="mailFilt"><button type="button" data-f="needs" aria-pressed="true">Need me</button><button type="button" data-f="sent" aria-pressed="false">Sent</button><button type="button" data-f="all" aria-pressed="false">All</button></div></div>
+        <div id="mailList"><p class="loading">Loading emails</p></div>
+      </div>
+      <div class="box gap" style="--bc:var(--purple)"><h3 class="h3">Volunteer Emails</h3><div id="teamMail"><p class="loading">Loading</p></div></div>
+    </div>
+  </section>
+
+  <!-- FORUM -->
+  <section class="panel" id="t-forum" role="tabpanel" hidden>
+    <div class="in">
+      <h2 class="st">Forum</h2>
+      <p class="st-p">Reports, held posts and group ideas first, then the newest threads and photos, and forum bans.</p>
+      <div id="fmTiles"></div>
+      <div class="box" style="--bc:var(--red)"><h3 class="h3">Waiting For Me</h3><div id="fmQueue"><p class="loading">Loading</p></div></div>
+      <div class="cols gap">
+        <div class="box"><h3 class="h3">Newest Threads</h3><div id="fmThreads"><p class="loading">Loading</p></div></div>
+        <div class="box" style="--bc:var(--navy)">
+          <h3 class="h3">Forum Members</h3>
+          <input class="inp" id="fmFind" type="search" placeholder="Find a member" aria-label="Find a forum member" style="margin-bottom:10px">
+          <div class="filt" id="fmBlockFilt" style="margin-bottom:8px"><button type="button" data-f="all" aria-pressed="true">Everyone</button><button type="button" data-f="blocked" aria-pressed="false">Blocked</button></div>
+          <div id="fmPeople"><p class="loading">Loading</p></div>
+        </div>
+      </div>
+      <div class="box gap" style="--bc:var(--purple)"><h3 class="h3">Newest Photos</h3><div id="fmPhotos"><p class="loading">Loading</p></div></div>
+    </div>
+  </section>
+
+  <!-- VOLUNTEERS: the Team Admin, run by team-admin.js with team-api.js. Keep these ids: team-admin.js needs them. -->
+  <section class="panel" id="t-team" role="tabpanel" hidden>
+    <div class="in">
+      <h2 class="st">Volunteer Team</h2>
+      <p class="st-p">The same Team Admin as the old page. What I decide here shows in that volunteer's hub straight away.</p>
+      <div id="locked" hidden><div class="oops"><span id="lockMsg">This page is for the site admin only.</span> <button type="button" id="lockBtn">Log in</button></div></div>
+      <div id="adminView" hidden>
+        <div class="team-top">
+          <div class="signups">
+            <div class="su-top"><h3 class="h3">New Sign Ups <em class="count" id="suCount">0</em></h3></div>
+            <p class="mailstate" id="mailState"></p>
+            <div class="vols" id="suList" style="margin-top:14px"></div>
+          </div>
+          <aside class="dark"><h3 class="h3">The Team</h3><div class="rows" id="stats"></div></aside>
+        </div>
+        <div class="subtabs" role="tablist" id="tabbar" aria-label="Volunteer team sections">
+          <button role="tab" data-p="queue" aria-selected="true">Waiting for me <em id="qDot" hidden>0</em></button>
+          <button role="tab" data-p="team" aria-selected="false">Volunteers <em id="vDot" hidden>0</em></button>
+          <button role="tab" data-p="requests" aria-selected="false">Requests</button>
+          <button role="tab" data-p="notes" aria-selected="false">Notes to the team</button>
+          <button role="tab" data-p="live" aria-selected="false">Live work</button>
+          <button role="tab" data-p="activity" aria-selected="false">Activity</button>
+        </div>
+        <div id="p-queue">
+          <div class="qtop"><div class="filt" id="qFilt"></div><div class="filt" id="qWho"></div></div>
+          <div id="queue"></div>
+        </div>
+        <div id="p-team" hidden><div class="vols" id="vols"></div></div>
+        <div id="p-requests" hidden>
+          <div class="reqgrid">
+            <form class="form" id="reqForm" novalidate style="--tc:#32B4AF">
+              <h3>Ask The Team</h3>
+              <p>Keep it short and say which section it is for.</p>
+              <div class="err" id="rErr" role="alert"></div>
+              <div class="fld"><label for="rT">What do you need?</label><input class="inp" id="rT" maxlength="70" placeholder="For example, Southport seafront at low tide"></div>
+              <div class="two">
+                <div class="fld"><label for="rShow">Which show?</label><select class="inp" id="rShow"></select></div>
+                <div class="fld"><label for="rK">What kind?</label><select class="inp" id="rK"></select></div>
+              </div>
+              <div class="fld"><label for="rS">A line of detail</label><input class="inp" id="rS" maxlength="140" placeholder="For example, for the Getting there section"></div>
+              <button class="btn" type="submit">Add to the list <span class="ar" aria-hidden="true">→</span></button>
+            </form>
+            <aside class="reqlist"><h3>On The List Now</h3><p>The top one also shows as their next request.</p><div id="reqList"></div></aside>
+          </div>
+        </div>
+        <div id="p-notes" hidden>
+          <div class="notegrid">
+            <form class="form" id="noteForm" novalidate style="--tc:#6950A1">
+              <h3>Write A Note</h3>
+              <p>Signed from me. Leave it empty and save to clear it.</p>
+              <div class="fld"><label for="nWho">Who is it for?</label><select class="inp" id="nWho"></select></div>
+              <div class="fld"><label for="nText">My note</label><textarea class="inp" id="nText" maxlength="600"></textarea></div>
+              <label class="ck" style="margin-bottom:6px"><input type="checkbox" id="nEmail" checked><span>Email it too</span></label>
+              <p class="mailstate" id="nMailState" style="margin:0 0 16px" hidden>The note email is not set up yet, so ticking this does nothing for now.</p>
+              <button class="btn" type="submit">Save the note</button>
+              <span class="saved" id="nSaved" role="status">Saved. It shows in the Volunteer Hub now.</span>
+            </form>
+            <aside class="credit"><h3>How It Looks To Them</h3><p>This is the purple box at the top of their overview.</p><div class="note"><h3>A Note From Me</h3><div id="nPrev"></div><div class="sig">Jack</div></div></aside>
+          </div>
+        </div>
+        <div id="p-live" hidden><div class="works" id="liveList"></div></div>
+        <div id="p-activity" hidden><ol class="logl" id="log"></ol></div>
+        <div class="flow">
+          <a href="https://www.ukairshowguide.co.uk/join-the-team" target="_blank" rel="noopener"><small>Public</small><b>Join The Team</b><span>Roles, how it works and the Join the team button</span></a>
+          <a href="https://www.ukairshowguide.co.uk/volunteer-hub" target="_blank" rel="noopener"><small>Volunteers</small><b>Volunteer Hub</b><span>They log in, send work and see where it is</span></a>
+          <a href="#p-queue" class="here"><small>Me</small><b>Team Admin</b><span>I check it, put it live and keep them posted</span></a>
+          <a href="https://www.ukairshowguide.co.uk/team-admin" target="_blank" rel="noopener"><small>Me</small><b>Old Team Admin</b><span>The same queue on its own page</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRADERS -->
+  <section class="panel" id="t-traders" role="tabpanel" hidden>
+    <div class="in">
+      <h2 class="st">Traders And Business</h2>
+      <p class="st-p">Trader applications and changes, advert bookings, payments and the live trader list.</p>
+      <div id="trTiles"></div>
+      <div class="filt" id="trSeg" style="margin-bottom:18px"><button type="button" data-s="apps" aria-pressed="true">Applications</button><button type="button" data-s="ads" aria-pressed="false">Advert bookings</button><button type="button" data-s="money" aria-pressed="false">Payments</button><button type="button" data-s="list" aria-pressed="false">All traders</button></div>
+      <div id="tr-apps"><p class="loading">Loading</p></div>
+      <div id="tr-ads" hidden><p class="loading">Loading</p></div>
+      <div id="tr-money" hidden><p class="loading">Loading</p></div>
+      <div id="tr-list" hidden><p class="loading">Loading</p></div>
+    </div>
+  </section>
+
+  <!-- AIRSHOW HUB -->
+  <section class="panel" id="t-hub" role="tabpanel" hidden>
+    <div class="in">
+      <h2 class="st">Airshow Hub</h2>
+      <p class="st-p">Trips, groups and Show Day. Programme photos that failed the automatic check, or that members flagged, wait here for me.</p>
+      <div id="hubTiles"><p class="loading">Loading</p></div>
+      <div class="box" style="--bc:var(--red)"><h3 class="h3">Programme Photos Waiting</h3><div id="hubUploads"></div></div>
+      <div class="cols gap">
+        <div class="box"><h3 class="h3">Trips By Show</h3><div id="hubShows"></div></div>
+        <div class="box" style="--bc:var(--navy)"><h3 class="h3">Newest Trips</h3><ul class="line-list" id="hubTrips"></ul></div>
+      </div>
+      <div class="cols even gap">
+        <div class="box" style="--bc:var(--purple)"><h3 class="h3">Trip Groups</h3><ul class="line-list" id="hubGroups"></ul></div>
+        <div class="box" style="--bc:var(--sky)"><h3 class="h3">Crowd Reports</h3><ul class="line-list" id="hubCrowd"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGES -->
+  <section class="panel" id="t-pages" role="tabpanel" hidden>
+    <div class="in">
+      <h2 class="st">Pages And Editing</h2>
+      <p class="st-p">Every editor and admin page, publishing, and the page checks.</p>
+      <div class="ed" id="editors"></div>
+      <div class="cols gap">
+        <div class="box" style="--bc:var(--navy)"><h3 class="h3">Wix And Admin Pages</h3><ul class="line-list" id="adminLinks"></ul></div>
+        <div class="dark"><h3 class="h3">Publishing</h3><div id="publish"><p>Loading</p></div></div>
+      </div>
+      <div class="box gap">
+        <div class="bar-top"><h3 class="h3" style="margin:0">Page Checks</h3><input class="inp search" id="pgSearch" type="search" placeholder="Find a page" aria-label="Find a page"></div>
+        <p class="mute" style="margin:-4px 0 12px;font-size:15px">Tap Desktop, Phone or Tablet to move it on: Not checked, Clear, Check.</p>
+        <div id="pgList"><p class="loading">Loading</p></div>
+      </div>
+      <div class="box gap" style="--bc:var(--purple)"><h3 class="h3">Not Live Yet</h3><ul class="line-list" id="pgWaiting"></ul></div>
+    </div>
+  </section>
+
+  <!-- BOARD -->
+  <section class="panel" id="t-board" role="tabpanel" hidden>
+    <div class="in">
+      <h2 class="st">Board</h2>
+      <p class="st-p">My plans, the ideas hangar and the log, the same as the Departures Board.</p>
+      <div class="cols">
+        <div class="box"><h3 class="h3">Plans</h3><p class="lead">Tap a status to move a job on: Scheduled, Boarding, Delayed, Departed.</p><div id="bdPlans"><p class="loading">Loading</p></div>
+          <form id="planForm" class="compose" novalidate>
+            <div class="two"><div class="fld"><label for="plT">New job</label><input class="inp" id="plT" maxlength="90"></div><div class="fld"><label for="plDue">Due</label><select class="inp" id="plDue"><option>NOV</option><option>DEC</option><option>JAN</option><option>FEB</option><option>MAR</option><option>SPRING</option><option>WINTER</option><option selected>LATER</option></select></div></div>
+            <div class="two"><div class="fld"><label for="plD">Detail</label><input class="inp" id="plD" maxlength="200"></div><div class="fld"><label for="plG">Area</label><input class="inp" id="plG" maxlength="40"></div></div>
+            <button class="btn small" type="submit">Add the job</button>
+          </form>
+        </div>
+        <div class="stack">
+          <div class="box" style="--bc:var(--purple)"><h3 class="h3">Ideas Hangar</h3><div id="bdIdeas"></div>
+            <form id="ideaForm" class="compose" novalidate><div class="fld"><label for="idT">New idea</label><input class="inp" id="idT" maxlength="90"></div><div class="fld"><label for="idA">Area</label><input class="inp" id="idA" maxlength="40"></div><button class="btn small" type="submit" style="background:var(--purple);border-color:var(--purple)">Add the idea</button></form>
+          </div>
+        </div>
+      </div>
+      <div class="box gap" style="--bc:var(--navy)">
+        <h3 class="h3">Flight Records</h3>
+        <form id="logForm" class="compose" novalidate style="margin:0 0 14px">
+          <div class="two"><div class="fld"><label for="lgW">What changed</label><input class="inp" id="lgW" maxlength="200" placeholder="For example, Clacton train page updated with the winter times"></div>
+          <div class="two"><div class="fld"><label for="lgT">Type</label><select class="inp" id="lgT"><option>Updated</option><option>Changed</option><option>Added</option><option>Fixed</option><option>Searched</option><option>Published</option></select></div><div class="fld"><label for="lgA">Area</label><input class="inp" id="lgA" maxlength="40"></div></div></div>
+          <button class="btn small" type="submit" style="background:var(--navy);border-color:var(--navy)">Add to the log</button>
+        </form>
+        <ol class="logl" id="bdLog"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<div class="foot"><div class="in"><p>Site admin for The Big Guide to UK Airshows. Only my admin account can open it on the live site.</p></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../team-demo.js"></script>
+<script src="../team-api.js"></script>
+<script src="hq-demo.js"></script>
+<script src="hq.js"></script>
+<script src="../team-admin.js"></script>
+<!-- mobile-fit: keeps every part of the page inside the screen on phones and tablets. Same block in every page and template. -->
+<style id="mobile-fit">
+  img,video,iframe{max-width:100%}
+  h1,h2,h3,h4,p,li,dd,dt,td,th,a,button,figcaption,label{overflow-wrap:break-word}
+  .cols>*,.two>*,.line-list li>*,.card .top>*{min-width:0}
+  @media (max-width:440px){.tiles{grid-template-columns:1fr 1fr}.tile b{font-size:32px}.line-list li{grid-template-columns:minmax(0,1fr)}.line-list li>.ab,.line-list li>.acts,.line-list li>small{justify-self:start}}
+</style>
+<!-- mobile-fit -->
+</body>
+</html>
