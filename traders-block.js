@@ -143,9 +143,13 @@
       '</div><div class="where">' + where + '</div></article>';
   }
 
-  function sortList(list) {
+  // Within each type of stall: Headliners and above first, then traders boosted for this show, then the rest. The feed
+  // already has Headliners taking turns at the top, so anything else keeps the feed's order.
+  function sortList(list, show) {
+    var at = function (t) { return list.indexOf(t); };
+    var boosted = function (t) { return Number(!!show && Array.isArray(t.boosted) && t.boosted.indexOf(show) > -1); };
     return list.slice().sort(function (a, b) {
-      return (ORDER.indexOf(a.cat) - ORDER.indexOf(b.cat)) || (Number(!!b.headliner) - Number(!!a.headliner)) || String(a.name).localeCompare(String(b.name));
+      return (ORDER.indexOf(a.cat) - ORDER.indexOf(b.cat)) || (Number(!!b.headliner) - Number(!!a.headliner)) || (boosted(b) - boosted(a)) || (at(a) - at(b));
     });
   }
 
@@ -170,7 +174,7 @@
     }
     paint(list) {
       var loading = list === null;
-      var all = loading ? [] : sortList(list);
+      var all = loading ? [] : sortList(list, this.show);
       var food = all.filter(function (t) { return t.cat === 'food'; }).length;
       var others = all.length - food;
       var self = this;

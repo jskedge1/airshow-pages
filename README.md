@@ -529,21 +529,29 @@ Added 30 Oct 2026. Same template, in GWR greens (#1F8A5B, gold #C9A44C, dark #0E
 - Wix: page /train-to-riat, hidden from the menu, copy of Train to Clacton, one HTML embed set to the address above, 8100 tall on desktop and 15100 on mobile (tallest measured 8004 and 15018 on 30 Oct 2026). The RIAT page (`camping-layout/riat.html`) shows a "Train route details" button in the Train to Swindon and shuttle topic.
 - 30 Oct 2026 (evening): now covers every day of the week (Monday to Wednesday use the Thursday timetable; shuttles only run Friday to Sunday, other days say so) and three ways in, each its own file with a "Choose your way in" bar linking them: `riat.html` (Swindon Shuttle), `riat-cheltenham.html` (train to Cheltenham Spa, taxi to the racecourse, Cheltenham Park and Ride: hourly, Friday 07:30 and 08:30, weekend 06:45 to 09:45; back Friday 17:00 and 18:00, weekend 16:30 to 19:30; about 1 hour 30 minutes) and `riat-kemble.html` (train to Kemble, taxi to the free South Cerney Fast Track, buses Friday 07:00 to 18:15 and weekend 06:15 to 19:45; the 20 minute ride is an estimate). Built from `riat-cheltenham-cfg.json`/`-data.json` with `cheltenham-tools/`, and `riat-kemble-cfg.json`/`-data.json` with `kemble-tools/`. Template additions: shuttle times per day with their own frequency (`there`/`back` keyed by day, optional third value in minutes), a taxi leg (`pre`, drawn dotted on the map), configurable wording (`word`, `short`, `jump`, `getThere`, `getBack`, `legName`, `thereHead`, `daysText`, `offDay`), `ways` for the switch bar and `defaultDay`. The Wix box is now 8600 tall on desktop and 16400 on mobile (tallest is the Kemble planner, 8403 and 16194, after its taxi firms box was added on 30 Oct 2026; firms come from the RIAT page list, `bus.taxis` in its cfg).
 
-## Trader plans and advert prices (30 Oct 2026)
+## Trader plans and advert prices (updated 15 Dec 2026)
 
-One ladder, used on Advertise With Us and in the Trader Hub. Each trader plan from Headliner up includes the advert package at the same price.
+One ladder, used on Advertise With Us, the traders directory, the Trader Hub and My Profile. The backend price list is
+`velo/backend/business-core.js` (TRADER_PLANS and PACKAGES), and `velo/tests` checks it matches the page.
 
 | Trader plan | Price | Includes |
 |---|---|---|
 | Static Display | Free | Card in the directory |
 | Flypast | £19 a season (founding traders free for 2027, then £12 locked in) | Full directory card |
-| Headliner | £49 a season | Guide Listing advert in one show guide |
-| Display Team | £129 a season | Featured Partner advert in one show guide |
-| Finale | £249 a season | Regional Partner adverts in up to three show guides |
-| Show boost | £5 a show | Top of one show's trader list for the weekend |
+| Headliner | £49 a season | Guide Listing advert in one show guide; Headliners and above take turns in the top spots |
+| Display Team | £99 a season | Featured Partner advert in one show guide |
+| Finale | £249 a season | Featured adverts in every show guide for the shows they attend |
+| Show boost | £10 a show | Static Display and Flypast only: just below the Headliners on one show's list for the weekend. Arranged by email; add the show id to the trader's `boosts` field (Array) in the Traders collection, for example `["riat"]` |
 
-Advert packages for businesses off the airfield: Guide Listing £49 (was Business Listing), Featured Partner £129, Regional Partner £249, Main Website Partner from £699. Every advert is labelled as an advert.
-The backend (velo/backend/traders.web.js) only takes the plans free, founding, flypast and headliner from the sign up form; Display Team and Finale come through the enquiry form.
+Order on each show page: Headliner, Display Team and Finale first (their order changes each day), then traders boosted
+for that show, then everyone else A to Z.
+
+Packages for businesses off the airfield, each for 12 months from the day it goes live: Basic listing free (no payment or
+artwork, it goes straight to Approved and Jack adds it by hand), Guide Listing £29, or £49 on the major guides (RIAT, IWM
+Duxford, The RAF Air Show, Eastbourne, Wales and the photography guides: MAJOR_GUIDES), Featured Partner £99, Regional
+Partner £249, Main Website Partner by agreement (from £699, not shown on the page). Founding partners: the first 10 local
+businesses get half price for their first year; Jack ticks "Founding partner" when he accepts, and the booking saves
+`foundingPartner`. Every advert is labelled as an advert.
 
 ## Questions and answers page (30 Oct 2026)
 

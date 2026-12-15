@@ -47,6 +47,31 @@ const PLANS = {
   finale: { name: "Finale", photos: 6, shows: 999, offers: true }
 };
 const TOP_PLANS = ["headliner", "team", "finale"];
+
+// Headliners and above take turns at the top: their order changes each day, the same for every visitor that day.
+function turn(id, day) {
+  let h = 2166136261;
+  for (const ch of `${day}|${id}`) {
+    h ^= ch.charCodeAt(0);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+// Show boosts: Jack adds the show ids a trader has paid to boost (for example ["riat"]) to their "boosts" field.
+// Only for Static Display and Flypast. Headliners and above are already at the top.
+function boostsOf(t) {
+  if (TOP_PLANS.includes(t.plan)) return [];
+  return [...new Set((Array.isArray(t.boosts) ? t.boosts : []).map((x) => fixShowId(String(x))))].filter((id) => SHOWS[id]);
+}
+
+// Headliners and above first, taking turns, then traders boosted for this show, then everyone else A to Z.
+function cardOrder(showId) {
+  const day = new Date().toISOString().slice(0, 10);
+  const boosted = (c) => Number(!!showId && c.boosted.includes(showId));
+  return (a, b) => (Number(b.headliner) - Number(a.headliner)) || (a.headliner ? turn(a.id, day) - turn(b.id, day) : 0) ||
+    (boosted(b) - boosted(a)) || a.name.localeCompare(b.name);
+}
 const SHOW_STATUS = ["booked", "applied", "hoping", "cancelled"];
 const TAGS = {
   pay: ["Cash", "Card", "Contactless", "Apple Pay and Google Pay"],
@@ -228,6 +253,7 @@ function publicCard(t, shows) {
     offer: plan.offers ? t.offer || "" : "",
     plan: t.plan || "free",
     headliner: TOP_PLANS.includes(t.plan),
+    boosted: boostsOf(t),
     founding: !!t.founding,
     shows: shows
       .filter((s) => s.traderId === t._id && (s.status === "booked" || s.status === "cancelled"))
@@ -306,7 +332,7 @@ export const getDirectory = webMethod(Permissions.Anyone, () => wrap(async () =>
   const res = await wixData.query(C.traders).eq("status", "live").limit(500).find(OPTS);
   const shows = await showsFor(res.items.map((t) => t._id));
   const cards = res.items.map((t) => publicCard(t, shows));
-  cards.sort((a, b) => (Number(b.headliner) - Number(a.headliner)) || a.name.localeCompare(b.name));
+  cards.sort(cardOrder(""));
   const taken = await foundingTaken();
   const m = await getMemberOrNull();
   return { traders: cards, shows: SHOWS, founding: { taken, total: FOUNDING_PLACES }, loggedIn: !!m };
@@ -331,6 +357,7 @@ export async function getShowTraders(showId) {
     delete card.shows;
     traders.push(Object.assign(card, { dates: show.dates, pitch: show.pitch, cancelled: show.cancelled }));
   });
+  traders.sort(cardOrder(id));
   return { show: id, name: SHOWS[id], traders };
 }
 

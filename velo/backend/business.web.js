@@ -8,7 +8,7 @@ import { Permissions, webMethod } from "wix-web-module";
 import wixData from "wix-data";
 import { currentMember } from "wix-members-backend";
 import { mediaManager } from "wix-media-backend";
-import { GUIDES, MAX_IMAGES, MAX_UPLOADS, PACKAGES, PUBLIC_EMAIL, SEASON, STAGE_NAMES, TERMS, TERMS_VERSION, UNSURE, checkAccept, checkAdvert, checkArtwork, checkImage, clean, cleanLine, cleanReference, makeReference, nextStage } from "backend/business-core";
+import { ADVERT_TERM, FOUNDING_PARTNERS, GUIDES, MAJOR_GUIDES, MAX_IMAGES, MAX_UPLOADS, PACKAGES, PUBLIC_EMAIL, SEASON, STAGE_NAMES, TERMS, TERMS_VERSION, UNSURE, checkAccept, checkAdvert, checkArtwork, checkImage, clean, cleanLine, cleanReference, makeReference, nextStage } from "backend/business-core";
 import { emailProblems, emailsThisMonth, isBookingLink, sendAgain, sendEmail } from "backend/business-mail";
 import { askForPayment, checkPayment, findPayment, paidByHand, paymentsOpen, repairPaid, sendLink } from "backend/business-pay";
 import { recordId, saveOnce, tellAboutEnquiry } from "backend/business-signup";
@@ -130,7 +130,8 @@ function bookingView(b, payment) {
     guides: (b.guides || []).map((g) => GUIDES[g]).filter(Boolean),
     amount: b.amount || 0,
     note: b.note || "",
-    season: SEASON.text,
+    season: ADVERT_TERM,
+    foundingPartner: !!b.foundingPartner,
     terms: TERMS,
     termsVersion: b.termsVersion || TERMS_VERSION,
     agreedName: b.agreedName || "",
@@ -214,7 +215,7 @@ function adminAdvert(b) {
     id: b._id, reference: b.reference, business: b.business, contactName: b.contactName, contactEmail: b.contactEmail,
     phone: b.phone || "", website: b.website || "", category: b.category || "", message: b.message || "", confirmedTrader: !!b.confirmedTrader,
     requestedPackage: b.requestedPackage || "", requestedGuides: b.requestedGuides || [],
-    stage: b.stage, stageName: STAGE_NAMES[b.stage] || b.stage, package: b.package || "", guides: b.guides || [], amount: b.amount || 0, note: b.note || "",
+    stage: b.stage, stageName: STAGE_NAMES[b.stage] || b.stage, package: b.package || "", guides: b.guides || [], amount: b.amount || 0, note: b.note || "", foundingPartner: !!b.foundingPartner,
     declineNote: b.declineNote || "", agreedName: b.agreedName || "", agreedDate: b.agreedDate || null, termsVersion: b.termsVersion || "",
     paidDate: b.paidDate || null, artwork: b.artwork || null, artworkNote: b.artworkNote || "", artworkRound: b.artworkRound || 0, submittedDate: b.submittedDate || b._createdDate
   };
@@ -238,6 +239,8 @@ export const getAdverts = webMethod(Permissions.Anyone, () => wrap(async () => {
     emails,
     packages: Object.keys(PACKAGES).map((id) => Object.assign({ id }, PACKAGES[id])),
     guides: Object.keys(GUIDES).map((id) => ({ id, name: GUIDES[id] })),
+    majorGuides: MAJOR_GUIDES,
+    foundingPartners: { taken: adverts.items.filter((b) => b.foundingPartner && b.stage !== "declined").length, total: FOUNDING_PARTNERS },
     unsure: UNSURE
   };
 }));
@@ -254,6 +257,13 @@ export const acceptAdvert = webMethod(Permissions.Anyone, (input) => asAdmin(inp
   canStep(booking, "accept", answered);
   const chosen = checkAccept(i);
   if (chosen.error) fail(chosen.error);
+  // a free Basic listing has nothing to agree, pay or send: it goes straight in, and runs 12 months from today
+  if (chosen.package === "basic") {
+    const now = new Date();
+    const listed = await step(booking, "list", answered, Object.assign(chosen, { acceptedDate: now, approvedDate: now }));
+    const sent = await sendEmail("basicListed", listed);
+    return { business: listed.business, email: sent, free: true };
+  }
   const saved = await step(booking, "accept", answered, Object.assign(chosen, { acceptedDate: new Date() }));
   const email = await sendEmail("advertAccepted", saved);
   return { business: saved.business, email };

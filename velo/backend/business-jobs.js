@@ -4,7 +4,7 @@
 // It never charges anybody and never deletes anything.
 
 import wixData from "wix-data";
-import { SEASON, artworkReminderDue, nextStage, reminderDue, seasonNoticeDue, seasonOver } from "backend/business-core";
+import { SEASON, advertUntil, artworkReminderDue, nextStage, reminderDue, seasonNoticeDue, seasonOver } from "backend/business-core";
 import { emailWritten, sendEmail, sendOnce } from "backend/business-mail";
 import { askForPayment, askJackToCheck, checkPayment, checkSpareLinks, findPayment, linksToWatch, repairPaid } from "backend/business-pay";
 import { finishSignUp, tellAboutEnquiry } from "backend/business-signup";
@@ -69,13 +69,14 @@ async function adverts(now) {
       if (!(await findPayment("advert", b._id))) await askForPayment("advert", b);
     } else if (b.stage === "paid") {
       if (artworkReminderDue(b.paidDate, now)) await sendOnce("artworkReminder", b);
-    } else if (seasonOver(now, SEASON.end)) {
+    } else if (seasonOver(now, advertUntil(b))) {
+      // each advert runs for 12 months from the day it went live
       await change(COLLECTION.adverts, b._id, (fresh) => {
         const stage = nextStage(fresh.stage, "end");
         return stage ? { stage } : null;
       });
-    } else if (seasonNoticeDue(now, SEASON.end)) {
-      await sendOnce("advertSeasonEnding", b, String(SEASON.year));
+    } else if (seasonNoticeDue(now, advertUntil(b))) {
+      await sendOnce("advertSeasonEnding", b, advertUntil(b));
     }
   });
 }

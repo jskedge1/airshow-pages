@@ -30,8 +30,9 @@ export async function findPayment(type, recordId) {
 // What is owed always comes from the price list on the server and the record Jack approved, never from a page.
 function whatIsOwed(type, record) {
   if (type === "advert") {
-    const amount = packagePrice(record.package, record.amount);
-    return amount === null ? null : { item: record.package, itemName: PACKAGES[record.package].name, amount, reference: record.reference };
+    const amount = packagePrice(record.package, record.amount, { guides: record.guides, founding: record.foundingPartner === true });
+    // a free Basic listing has nothing to pay
+    return amount === null || amount <= 0 ? null : { item: record.package, itemName: PACKAGES[record.package].name, amount, reference: record.reference };
   }
   const amount = traderPrice(record.requestedPlan, { founding: record.founding });
   return amount === null ? null : { item: record.requestedPlan, itemName: TRADER_PLANS[record.requestedPlan].name, amount, reference: makeReference() };
@@ -116,10 +117,12 @@ async function makeLink(old) {
 
 async function createLink(row) {
   const save = async (changes) => (await change(COLLECTION.payments, row._id, (now) => (finished(now) || !sameLink(now, row) ? null : changes))).row;
-  if (seasonOver(new Date())) return save({ status: "waiting", error: `The ${SEASON.year} season is over, so no link was made.` });
+  // adverts run for 12 months from going live, so only trader plans stop at the end of the season
+  const advert = row.recordType === "advert";
+  if (!advert && seasonOver(new Date())) return save({ status: "waiting", error: `The ${SEASON.year} season is over, so no link was made.` });
   let link = null;
   try {
-    const payload = paymentPayload({ itemName: row.itemName, amount: row.amount, reference: row.reference, now: new Date() });
+    const payload = paymentPayload({ itemName: row.itemName, amount: row.amount, reference: row.reference, now: new Date(), advert });
     link = await auth.elevate(paymentLinks.createPaymentLink)(payload);
     // The SDK gives the address as text. The REST docs show it one level deeper, so accept either.
     const url = link && link.links && (typeof link.links.url === "string" ? link.links.url : link.links.url && link.links.url.url);
