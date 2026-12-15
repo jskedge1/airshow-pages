@@ -184,7 +184,7 @@ def travel(p, dux, live):
              "Give yourself 10 to 20 minutes from the car parks to the showground.",
              "I would advise arriving as the gates open, as this has worked for me in the past.",
              "If you want a front row seat, I would head to the crowd line first and set up your chairs or blanket before doing anything else.",
-             "Gate 4, off the A464, only lets cars in for part of the morning. The organiser gives 07:00 to 10:00 on one page and 08:00 to 10:30 on another, so I would aim to arrive between 08:00 and 10:00. It opens for leaving at about 18:00, once the flying has finished. If you need to leave earlier, use Gate 2, as the one way system usually reverses at around 13:00."]
+             "Gate 4, off the A464, only lets cars in from about 08:00 until about 10:30, so I would aim to be there by 10:00. It opens for leaving at about 18:00, once the flying has finished. If you need to leave earlier, use Gate 2, as the one way system usually reverses at around 13:00."]
     for t in lines:
         assert t in p.orig, t
     arrive = """
@@ -567,7 +567,7 @@ FARES = """
 </div></div></div>
 """
 FARES_FACTS = ["&pound;50 in 2027, advance only", "Under 16s go free with a paying adult, but you do need to say how many children are coming when you book.",
-               "Parking on the airfield is included in the admission price.", "The souvenir programme was &pound;10 in 2026",
+               "Parking on the airfield is included in the admission price.", "The souvenir programme is &pound;10",
                "£25 a car and £35 a camper van", "£5 to walk in and £30 for a car or van",
                "These aren't official viewing areas, so you won't get the static park or the commentary.",
                "You can try booking advance tickets to Wolverhampton or Birmingham and a separate ticket on to Cosford, as it may be cheaper.",

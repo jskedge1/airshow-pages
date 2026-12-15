@@ -14,6 +14,7 @@ import json
 import re
 import math
 import pathlib
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "riat-camping-src" / "sites"
@@ -1746,7 +1747,62 @@ def build_home(live, ac_data=None):
 
 
 # ---------------------------------------------------------------- campsite page
+# ---------------------------------------------------------------- camping touches on campsite pages
+# Line drawings for the corner of each price card, one per kind of pitch, drawn in a 100 x 80 box.
+PITCH_ART = {
+    "tent": '<path d="M2 72H98"/><path d="M8 72L50 18L92 72"/><path d="M50 18V72M38 72L50 44L62 72"/><path d="M3 72L18 56M97 72L82 56"/>',
+    "glamping": '<path d="M2 72H98"/><path d="M8 72Q16 46 50 16Q84 46 92 72"/><path d="M50 16V5L63 9L50 13"/><path d="M41 72Q50 46 59 72"/><path d="M20 72L28 56M80 72L72 56"/>',
+    "van": '<path d="M2 72H98"/><path d="M8 62V30Q8 22 16 22H64L86 44V62Z"/><path d="M16 30H38V40H16ZM46 30H63L73 40H46Z"/><path d="M8 48H86"/><circle cx="27" cy="63" r="8"/><circle cx="69" cy="63" r="8"/>',
+    "caravan": '<path d="M2 72H98"/><rect x="6" y="26" width="72" height="38" rx="9"/><path d="M78 56H96"/><path d="M16 36H34V46H16ZM52 36H66V64"/><circle cx="38" cy="64" r="8"/>',
+}
+
+
+def pitch_art(kind):
+    return (f'<svg class="pic" viewBox="0 0 100 80" aria-hidden="true" focusable="false">{PITCH_ART.get(kind, PITCH_ART["tent"])}</svg>')
+
+
+def bunting_svg():
+    """One swag of bunting, 300 px wide, as a data URI that repeats along a strip."""
+    cols = ["#D74949", "#F2B233", "#32B4AF", "#00A6E2", "#6950A1", "#2BA84A"]
+    x1, y1, mx, my, x2, y2 = 0, 4, 150, 34, 300, 4
+    out = [f'<path d="M{x1} {y1}Q{mx} {my} {x2} {y2}" fill="none" stroke="#13293C" stroke-width="1.6"/>']
+    for i, col in enumerate(cols):
+        k = (i + .5) / len(cols)
+        x = (1 - k) ** 2 * x1 + 2 * (1 - k) * k * mx + k ** 2 * x2
+        y = (1 - k) ** 2 * y1 + 2 * (1 - k) * k * my + k ** 2 * y2
+        out.append(f'<path d="M{x - 13:.1f} {y - 1:.1f}L{x + 13:.1f} {y - 1:.1f}L{x:.1f} {y + 24:.1f}Z" fill="{col}"/>')
+    return "data:image/svg+xml," + urllib.parse.quote(f'<svg xmlns="http://www.w3.org/2000/svg" width="300" height="50" viewBox="0 0 300 50">{"".join(out)}</svg>')
+
+
+CAMPFIRE = ('<svg class="fire" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+            '<ellipse class="glow" cx="32" cy="54" rx="28" ry="7"/>'
+            '<path class="f1" d="M18 54Q12 36 24 24Q24 34 30 34Q26 18 36 8Q38 22 44 28Q52 38 46 54Z"/>'
+            '<path class="f2" d="M24 54Q20 42 30 34Q31 42 36 42Q36 34 40 30Q46 42 40 54Z"/>'
+            '<path class="logs" d="M10 58L54 50M10 50L54 58"/></svg>')
+
+TENT_MARK = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E"
+             "%3Cpath d='M12 3L1 21h9l2-5 2 5h9z'/%3E%3C/svg%3E")
+
 SITE_CSS = r"""
+/* camping touches: tent mark on the red kickers, bunting, a campsite skyline, pitch drawings, a campfire */
+.kick::before{content:"";display:inline-block;width:.78em;height:.78em;margin:0 .38em .08em 0;vertical-align:baseline;background:currentColor;-webkit-mask:url("TENT_MARK") center/contain no-repeat;mask:url("TENT_MARK") center/contain no-repeat}
+.has-bunting{position:relative}
+.bunting{position:absolute;top:0;left:0;right:0;height:50px;background:url('BUNTING') 0 0/300px 50px repeat-x;pointer-events:none;transform-origin:50% 0;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-.25deg)}to{transform:rotate(.25deg)}}
+.sky.camp{height:120px;background:#fff}
+.price{overflow:hidden}
+.prices .price{padding-bottom:100px}
+.price>*:not(.pic):not(.flag){position:relative}
+.price .pic{position:absolute;right:-6px;bottom:-4px;width:122px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.09;transition:opacity .4s,stroke .4s,transform .5s cubic-bezier(.22,.61,.36,1)}
+.price:hover .pic{opacity:.32;stroke:var(--teal);transform:translateX(-6px)}
+.bookpanel{background-color:var(--navy);background-image:radial-gradient(1.6px 1.6px at 24px 30px,rgba(255,255,255,.55),transparent 2px),radial-gradient(1.2px 1.2px at 120px 84px,rgba(255,255,255,.4),transparent 2px),radial-gradient(1.8px 1.8px at 190px 18px,rgba(255,255,255,.5),transparent 2px),radial-gradient(1.2px 1.2px at 70px 140px,rgba(255,255,255,.35),transparent 2px),radial-gradient(1.4px 1.4px at 210px 120px,rgba(255,255,255,.45),transparent 2px);background-size:240px 170px}
+.bookpanel .fire{width:58px;height:58px;margin-bottom:12px;overflow:visible}
+.fire .glow{fill:#F2B233;opacity:.18}
+.fire .f1{fill:#F2B233;transform-origin:32px 54px;animation:flick 1.6s ease-in-out infinite alternate}
+.fire .f2{fill:#D74949;transform-origin:32px 54px;animation:flick 1.1s ease-in-out infinite alternate-reverse}
+.fire .logs{stroke:#B98B56;stroke-width:5;stroke-linecap:round}
+@keyframes flick{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.94,1.06) skewX(2deg)}100%{transform:scale(1.03,.95) skewX(-2deg)}}
+@media (max-width:720px){.sky.camp{height:80px}.bunting{background-size:220px 37px;height:37px}.price .pic{width:100px}.prices .price{padding-bottom:86px}}
 .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
 .price{position:relative;background:var(--navy);color:#fff;padding:38px 32px 30px}
 .price .flag{position:absolute;top:0;right:0;background:var(--purple);color:#fff;font:700 16px/1 "Barlow",sans-serif;padding:7px 12px}
@@ -1825,6 +1881,7 @@ SITE_CSS = r"""
   .dates div:nth-child(even){border-left:1px solid var(--line)}
 }
 """
+SITE_CSS = SITE_CSS.replace("TENT_MARK", TENT_MARK).replace("BUNTING", bunting_svg())
 
 
 def build_site(s, live, ac_data=None):
@@ -1874,7 +1931,7 @@ def build_site(s, live, ac_data=None):
     for p in s.get("pitches", []):
         k = p.get("kind") if p.get("kind") in KINDS else "tent"
         price = f'<p class="big">{e(p.get("price"))}<small>{e(p.get("per"))}</small></p>' if p.get("price") else ""
-        price_html.append(f'<article class="price"><span class="flag">{e(KINDS[k])}</span><h3>{e(p.get("name"))}</h3>{price}'
+        price_html.append(f'<article class="price">{pitch_art(k)}<span class="flag">{e(KINDS[k])}</span><h3>{e(p.get("name"))}</h3>{price}'
                           f'{chev_list([p.get("size"), p.get("includes"), p.get("note")])}</article>')
     date_rows = [("Opens", dates.get("open")), ("Closes", dates.get("close")), ("Minimum stay", dates.get("minNights")),
                  ("Arrive", dates.get("arrive")), ("Leave", dates.get("leave"))]
@@ -1993,6 +2050,7 @@ def build_site(s, live, ac_data=None):
   </div>
 </section>
 
+<div class="sky camp">{camp_scene()}</div>
 <section class="sec tint" id="pitches" aria-label="Pitches and prices">
   <div class="wrap">
     {sec_head("Show week 2027", "Pitches And Prices", "Prices are as given by the campsite. I would check the latest when you book.")}
@@ -2001,7 +2059,8 @@ def build_site(s, live, ac_data=None):
   </div>
 </section>
 
-<section class="sec" id="facilities" aria-label="Facilities">
+<section class="sec has-bunting" id="facilities" aria-label="Facilities">
+  <div class="bunting" aria-hidden="true"></div>
   <div class="wrap">
     {sec_head("On site in show week", "Facilities And Good To Know")}
     <div class="facs">{"".join(groups) or "<p>Facility details coming soon.</p>"}</div>
@@ -2036,6 +2095,7 @@ def build_site(s, live, ac_data=None):
   <div class="formrow">
     <img src="{e(p2[0])}" alt="{e(p2[1])}" loading="lazy" decoding="async">
     <div class="bookpanel">
+      {CAMPFIRE}
       <h2>Book With {e(s["name"])}</h2>
       <p>You book direct with the campsite. The guide does not take bookings or payments.</p>
       {full}{acts_html}{offer}{terms}
@@ -2043,7 +2103,8 @@ def build_site(s, live, ac_data=None):
     <img src="{e(p3[0])}" alt="{e(p3[1])}" loading="lazy" decoding="async">
   </div>
 </section>
-<section class="sec tint" id="before" aria-label="Before you book">
+<section class="sec tint has-bunting" id="before" aria-label="Before you book">
+  <div class="bunting" aria-hidden="true"></div>
   <div class="wrap">
     {sec_head("Before you book", "Six Things I Would Check", "Show week is busy, so these are the things I would ask any campsite before paying.")}
     <div class="bcheck">
