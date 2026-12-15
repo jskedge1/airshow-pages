@@ -15,6 +15,8 @@ const HUB_BOX = '#html1';
 const SOURCE = 'ukag-team';
 const ROLE_KEYS = ['expert', 'photo', 'video', 'blog', 'social', 'tube', 'spot', 'org'];
 const SHOW_KEYS = ['riat', 'cosford', 'duxford', 'shuttleworth', 'gransden', 'eastbourne', 'clacton', 'wales', 'midlands', 'blackpool', 'southport', 'ayr', 'headcorn'];
+// the smaller shows (T.SMALL_SHOW_KEYS in team-demo.js), so a smaller show picked on the Join page is ticked too
+const SMALL_SHOW_KEYS = ['abingdon', 'battleproms', 'bristolballoon', 'capel', 'chatsworth', 'cromer', 'eastkirkby', 'elvington', 'englishriviera', 'falmouth', 'ggeorge', 'goodwoodfos', 'goodwoodrevival', 'henstridge', 'heveningham', 'icons', 'jersey', 'laarally', 'lancaster', 'odyssey', 'northcoates', 'popham', 'rochester', 'scarborough', 'sidmouth', 'sleap', 'stowmaries', 'stowwheels', 'swanage', 'sywell', 'victory', 'wallop', 'westonpark', 'weymouth', 'whitby', 'withernsea'];
 
 function keys(value, known) {
   return String(value || '').split(',').map((k) => k.trim()).filter((k, i, all) => known.includes(k) && all.indexOf(k) === i);
@@ -22,7 +24,7 @@ function keys(value, known) {
 
 function joinAsk() {
   const q = wixLocation.query || {};
-  return { join: q.join === '1', roles: keys(q.roles, ROLE_KEYS), shows: keys(q.shows, SHOW_KEYS) };
+  return { join: q.join === '1', roles: keys(q.roles, ROLE_KEYS), shows: keys(q.shows, SHOW_KEYS.concat(SMALL_SHOW_KEYS)) };
 }
 
 $w.onReady(function () {

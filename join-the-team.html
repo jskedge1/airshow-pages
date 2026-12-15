@@ -120,6 +120,35 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--purple);outline-off
 @keyframes pop{from{transform:scale(.8)}to{transform:none}}
 .shows .other{grid-column:span 3;display:flex;align-items:center;border-radius:4px;border:2px dashed #B8C6D0;padding:16px 20px;color:var(--soft);font-size:17px}
 .shows .other b{color:var(--navy);font-weight:600}
+/* smaller shows: a closed panel under the featured tiles, opened by its bar */
+.xshows{margin-top:10px}
+.xshows summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 18px;background:#fff;border:2px solid var(--navy);border-radius:4px;color:var(--navy);cursor:pointer;transition:background .3s,color .3s}
+.xshows summary::-webkit-details-marker{display:none}
+.xshows summary:hover{background:var(--grey)}
+.xshows summary:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.xshows[open] summary{background:var(--navy);color:#fff}
+.xshows[open] summary:hover{background:var(--navy2)}
+.xshows .xh{font:800 23px/1.1 var(--c);text-transform:uppercase;letter-spacing:.01em}
+.xshows .xh span{color:var(--soft);transition:color .3s}
+.xshows[open] .xh span{color:#B9C9D6}
+.xshows .xn{flex:none;background:var(--purple);color:#fff;font:600 15px/1 var(--b);padding:6px 9px}
+.xshows .xn[hidden]{display:none}
+.xshows .chev{flex:none;margin-left:auto;display:grid;place-items:center;width:28px;height:28px;transition:transform .4s var(--ease)}
+.xshows .chev svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.xshows[open] .chev{transform:rotate(180deg)}
+.xshows[open] .xin{animation:rise .5s var(--ease)}
+.xin{padding:18px 0 4px}
+.xin p{margin:0 0 14px;color:var(--soft);max-width:64ch}
+.minis{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mini{display:flex;align-items:center;gap:10px;width:100%;height:100%;min-height:54px;text-align:left;border:0;border-radius:4px;background:var(--grey);color:var(--navy);padding:10px 12px;font:600 16px/1.25 var(--b);cursor:pointer;box-shadow:0 0 0 2px transparent;transition:background .3s,color .3s,box-shadow .3s var(--ease)}
+.mini .bx{flex:none;width:20px;height:20px;border:2px solid #9AABB8;border-radius:3px;display:grid;place-items:center;transition:background .3s,border-color .3s}
+.mini .bx svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mini .bx path{stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .3s var(--ease) .06s}
+.mini:hover{background:#fff;box-shadow:0 0 0 2px var(--teal)}
+.mini[aria-pressed=true]{background:var(--navy);color:#fff}
+.mini[aria-pressed=true] .bx{background:var(--teal);border-color:var(--teal);animation:pop .28s var(--ease)}
+.mini[aria-pressed=true] .bx path{stroke-dashoffset:0}
+.mini[aria-pressed=true]:hover{background:var(--navy2)}
 
 /* you picked */
 .picked{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);padding:14px 16px;margin-top:18px}
@@ -315,6 +344,7 @@ picture.panel-shot img{width:100%}
   .care img{max-width:420px}
   .shows{grid-template-columns:repeat(3,minmax(0,1fr))}
   .shows .other{grid-column:span 2}
+  .minis{grid-template-columns:repeat(3,minmax(0,1fr))}
   .picker{grid-template-columns:minmax(0,1fr)}
   .opts{flex-direction:row;overflow-x:auto;overscroll-behavior-x:contain;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
   .opts::-webkit-scrollbar{display:none}
@@ -349,6 +379,11 @@ picture.panel-shot img{width:100%}
   .show{min-height:112px;padding:14px 12px 12px}
   .show b{font-size:21px}
   .show .tk{font-size:14px}
+  .xshows summary{padding:13px 14px;gap:10px}
+  .xshows .xh{font-size:20px}
+  .xshows .xn{font-size:14px;padding:5px 8px}
+  .minis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mini{gap:8px;padding:9px 10px;font-size:15px}
   .picked .btn{margin-left:0;width:100%;justify-content:center}
   .res{padding:22px 18px 24px}
   .rhead>div{min-width:0}
@@ -405,7 +440,7 @@ picture.panel-shot img{width:100%}
         <div><dt>Minimum commitment</dt><dd>None</dd></div>
         <div><dt>Your work</dt><dd>Stays yours</dd></div>
         <div><dt>Credit</dt><dd>Your name, every time</dd></div>
-        <div><dt>Shows we cover</dt><dd>13 featured shows</dd></div>
+        <div><dt>Shows we cover</dt><dd>13 featured plus smaller shows</dd></div>
         <div class="hl"><dt>Want to stop?</dt><dd>Just tell me</dd></div>
       </dl>
     </aside>
@@ -458,6 +493,50 @@ picture.panel-shot img{width:100%}
       <li><button type="button" class="show" data-show="headcorn" aria-pressed="false"><b>Headcorn Airshow</b><span class="tk"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="tt">Add this show</span></span></button></li>
       <li class="other"><span><b>Going somewhere else?</b> Tell me in your message when you ask to join.</span></li>
     </ul>
+    <details class="xshows rv" id="smaller-shows">
+      <summary><span class="xh">Smaller shows and local displays <span>(36)</span></span><span class="xn" data-small-n hidden></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+      <div class="xin">
+        <p>These are the smaller shows I'll be adding pages for. Pick any you go to.</p>
+        <ul class="minis" aria-label="Smaller shows">
+        <li><button type="button" class="mini" data-show="abingdon" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Abingdon (Air) Country Show</span></button></li>
+        <li><button type="button" class="mini" data-show="battleproms" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Battle Proms</span></button></li>
+        <li><button type="button" class="mini" data-show="bristolballoon" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Bristol International Balloon Fiesta</span></button></li>
+        <li><button type="button" class="mini" data-show="capel" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Capel Military Show</span></button></li>
+        <li><button type="button" class="mini" data-show="chatsworth" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Chatsworth Country Fair</span></button></li>
+        <li><button type="button" class="mini" data-show="cromer" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Cromer Carnival Air Displays</span></button></li>
+        <li><button type="button" class="mini" data-show="eastkirkby" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>East Kirkby Air Show</span></button></li>
+        <li><button type="button" class="mini" data-show="elvington" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Elvington Large Model Airshow</span></button></li>
+        <li><button type="button" class="mini" data-show="englishriviera" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>English Riviera Airshow</span></button></li>
+        <li><button type="button" class="mini" data-show="falmouth" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Falmouth Week air display</span></button></li>
+        <li><button type="button" class="mini" data-show="ggeorge" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>G-George 1940s Weekend</span></button></li>
+        <li><button type="button" class="mini" data-show="goodwoodfos" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Goodwood Festival of Speed</span></button></li>
+        <li><button type="button" class="mini" data-show="goodwoodrevival" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Goodwood Revival</span></button></li>
+        <li><button type="button" class="mini" data-show="henstridge" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Henstridge Wings &amp; Wheels</span></button></li>
+        <li><button type="button" class="mini" data-show="heveningham" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Heveningham Hall Country Fair &amp; Concours</span></button></li>
+        <li><button type="button" class="mini" data-show="icons" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Icons of the Sky</span></button></li>
+        <li><button type="button" class="mini" data-show="jersey" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Jersey International Air Display</span></button></li>
+        <li><button type="button" class="mini" data-show="laarally" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>LAA Rally</span></button></li>
+        <li><button type="button" class="mini" data-show="lancaster" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Lancaster &amp; Morecambe Armed Forces Weekend</span></button></li>
+        <li><button type="button" class="mini" data-show="odyssey" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Military Odyssey</span></button></li>
+        <li><button type="button" class="mini" data-show="northcoates" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>North Coates Wings &amp; Wheels</span></button></li>
+        <li><button type="button" class="mini" data-show="popham" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Popham Model Show</span></button></li>
+        <li><button type="button" class="mini" data-show="rochester" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Rochester Airport Airshow</span></button></li>
+        <li><button type="button" class="mini" data-show="scarborough" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Scarborough Armed Forces Day</span></button></li>
+        <li><button type="button" class="mini" data-show="sidmouth" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Sidmouth Regatta Airshow</span></button></li>
+        <li><button type="button" class="mini" data-show="sleap" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Sleap 1940s Weekender</span></button></li>
+        <li><button type="button" class="mini" data-show="stowmaries" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>The Stow Maries Air Show</span></button></li>
+        <li><button type="button" class="mini" data-show="stowwheels" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Stow Maries Wings and Wheels</span></button></li>
+        <li><button type="button" class="mini" data-show="swanage" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Swanage Carnival</span></button></li>
+        <li><button type="button" class="mini" data-show="sywell" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Sywell Classic: Pistons &amp; Props</span></button></li>
+        <li><button type="button" class="mini" data-show="victory" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>The Victory Show</span></button></li>
+        <li><button type="button" class="mini" data-show="wallop" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Wallop Wheels &amp; Wings</span></button></li>
+        <li><button type="button" class="mini" data-show="westonpark" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Weston Park Air International</span></button></li>
+        <li><button type="button" class="mini" data-show="weymouth" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Weymouth Air Festival</span></button></li>
+        <li><button type="button" class="mini" data-show="whitby" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Whitby Regatta</span></button></li>
+        <li><button type="button" class="mini" data-show="withernsea" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span>Withernsea Blue Light Weekend</span></button></li>
+        </ul>
+      </div>
+    </details>
     <div class="picked rv" data-picked aria-live="polite"></div>
   </div>
 </section>
@@ -731,6 +810,46 @@ picture.panel-shot img{width:100%}
     {k:'ayr',n:'International Ayr Show'},
     {k:'headcorn',n:'Headcorn Airshow'}
   ];
+  /* the smaller shows, alphabetical (T.SMALL_SHOW_KEYS in team-demo.js). They sit in the closed Smaller shows panel and go in the same shows= list */
+  var SMALL=[
+    {k:'abingdon',n:'Abingdon (Air) Country Show'},
+    {k:'battleproms',n:'Battle Proms'},
+    {k:'bristolballoon',n:'Bristol International Balloon Fiesta'},
+    {k:'capel',n:'Capel Military Show'},
+    {k:'chatsworth',n:'Chatsworth Country Fair'},
+    {k:'cromer',n:'Cromer Carnival Air Displays'},
+    {k:'eastkirkby',n:'East Kirkby Air Show'},
+    {k:'elvington',n:'Elvington Large Model Airshow'},
+    {k:'englishriviera',n:'English Riviera Airshow'},
+    {k:'falmouth',n:'Falmouth Week air display'},
+    {k:'ggeorge',n:'G-George 1940s Weekend'},
+    {k:'goodwoodfos',n:'Goodwood Festival of Speed'},
+    {k:'goodwoodrevival',n:'Goodwood Revival'},
+    {k:'henstridge',n:'Henstridge Wings & Wheels'},
+    {k:'heveningham',n:'Heveningham Hall Country Fair & Concours'},
+    {k:'icons',n:'Icons of the Sky'},
+    {k:'jersey',n:'Jersey International Air Display'},
+    {k:'laarally',n:'LAA Rally'},
+    {k:'lancaster',n:'Lancaster & Morecambe Armed Forces Weekend'},
+    {k:'odyssey',n:'Military Odyssey'},
+    {k:'northcoates',n:'North Coates Wings & Wheels'},
+    {k:'popham',n:'Popham Model Show'},
+    {k:'rochester',n:'Rochester Airport Airshow'},
+    {k:'scarborough',n:'Scarborough Armed Forces Day'},
+    {k:'sidmouth',n:'Sidmouth Regatta Airshow'},
+    {k:'sleap',n:'Sleap 1940s Weekender'},
+    {k:'stowmaries',n:'The Stow Maries Air Show'},
+    {k:'stowwheels',n:'Stow Maries Wings and Wheels'},
+    {k:'swanage',n:'Swanage Carnival'},
+    {k:'sywell',n:'Sywell Classic: Pistons & Props'},
+    {k:'victory',n:'The Victory Show'},
+    {k:'wallop',n:'Wallop Wheels & Wings'},
+    {k:'westonpark',n:'Weston Park Air International'},
+    {k:'weymouth',n:'Weymouth Air Festival'},
+    {k:'whitby',n:'Whitby Regatta'},
+    {k:'withernsea',n:'Withernsea Blue Light Weekend'}
+  ];
+  var ALL=SHOWS.concat(SMALL);
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function svg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';}
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -784,16 +903,16 @@ picture.panel-shot img{width:100%}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
 
   /* "I would like to do this" and the show tiles add to You picked, and every Join the team link carries them to the Volunteer Hub
-     as /volunteer-hub?join=1&roles=photo,video&shows=riat,duxford (keys match T.ROLE_KEYS and T.SHOW_KEYS in team-demo.js) */
+     as /volunteer-hub?join=1&roles=photo,video&shows=riat,duxford (keys match T.ROLE_KEYS, T.SHOW_KEYS and T.SMALL_SHOW_KEYS in team-demo.js) */
   var HUB='https://www.ukairshowguide.co.uk/volunteer-hub?join=1',chosen=[],shows=[];
   function order(list,keys){list.sort(function(a,b){return keys.indexOf(a)-keys.indexOf(b);});}
-  var RK=ROLES.map(function(r){return r.k;}),SK=SHOWS.map(function(s){return s.k;});
+  var RK=ROLES.map(function(r){return r.k;}),SK=ALL.map(function(s){return s.k;});
   function roleBtn(k){var on=chosen.indexOf(k)>=0;
     return '<button class="btn'+(on?' line':'')+'" type="button" data-role="'+k+'" aria-pressed="'+on+'">'+(on?'Picked. Tap to remove':'I would like to do this <span class="ar">→</span>')+'</button>';}
   function joinUrl(){return HUB+(chosen.length?'&roles='+chosen.join(','):'')+(shows.length?'&shows='+shows.join(','):'');}
   function chip(attr,k,n){return '<button type="button" class="pk" '+attr+'="'+k+'" aria-label="Remove '+esc(n)+'">'+esc(n)+' <span aria-hidden="true">×</span></button>';}
   function renderPicked(){
-    var rs=ROLES.filter(function(r){return chosen.indexOf(r.k)>=0;}),ss=SHOWS.filter(function(s){return shows.indexOf(s.k)>=0;});
+    var rs=ROLES.filter(function(r){return chosen.indexOf(r.k)>=0;}),ss=ALL.filter(function(s){return shows.indexOf(s.k)>=0;});
     var body=(rs.length||ss.length)?
       '<div class="row"><span class="pl">Shows</span>'+(ss.length?ss.map(function(s){return chip('data-unshow',s.k,s.n);}).join(''):'<span class="none">None yet</span>')+'</div>'+
       '<div class="row"><span class="pl">Roles</span>'+(rs.length?rs.map(function(r){return chip('data-unpick',r.k,r.n);}).join(''):'<span class="none">None yet</span>')+'</div>'
@@ -805,7 +924,10 @@ picture.panel-shot img{width:100%}
     [].forEach.call(document.querySelectorAll('[data-join]'),function(a){a.href=joinUrl();});
     btns.forEach(function(b,i){b.classList.toggle('chosen',chosen.indexOf(ROLES[i].k)>=0);});
     [].forEach.call(document.querySelectorAll('[data-show]'),function(b){var on=shows.indexOf(b.dataset.show)>=0;
-      b.setAttribute('aria-pressed',on?'true':'false');b.querySelector('.tt').textContent=on?'Picked':'Add this show';});
+      b.setAttribute('aria-pressed',on?'true':'false');var t=b.querySelector('.tt');if(t)t.textContent=on?'Picked':'Add this show';});
+    /* how many smaller shows are picked, on the Smaller shows bar, so they are not missed when it is closed */
+    var sn=SMALL.filter(function(s){return shows.indexOf(s.k)>=0;}).length;
+    [].forEach.call(document.querySelectorAll('[data-small-n]'),function(el){el.hidden=!sn;el.textContent=sn+' picked';});
   }
   function flip(list,k,keys){var n=list.indexOf(k);if(n>=0)list.splice(n,1);else list.push(k);order(list,keys);}
   function toggle(k){flip(chosen,k,RK);var b=res.querySelector('[data-role]');if(b)b.outerHTML=roleBtn(b.dataset.role);renderPicked();}

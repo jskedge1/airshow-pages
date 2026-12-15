@@ -131,7 +131,10 @@
   });
 
   /* ===== requests ===== */
-  $('rShow').innerHTML='<option value="">Choose a show</option>'+T.SHOWS.map(function(s){return '<option>'+esc(s)+'</option>';}).join('');
+  /* featured shows first, then the smaller shows (T.SMALL_SHOWS) in their own group */
+  function showOpts(list){return list.map(function(s){return '<option>'+esc(s)+'</option>';}).join('');}
+  $('rShow').innerHTML='<option value="">Choose a show</option>'+((T.SMALL_SHOWS||[]).length?
+    '<optgroup label="Featured shows">'+showOpts(T.SHOWS)+'</optgroup><optgroup label="Smaller shows">'+showOpts(T.SMALL_SHOWS)+'</optgroup>':showOpts(T.SHOWS));
   $('rK').innerHTML=Object.keys(T.KIND).map(function(k){return '<option value="'+k+'">'+T.KIND[k]+'</option>';}).join('');
   function renderReq(){
     $('reqList').innerHTML=D.requests.length?D.requests.map(function(r,i){return '<div class="rq" style="--wc:'+(COLOUR[r.k]||'#32B4AF')+'"><span class="wi">'+svg(r.k)+'</span><div><b>'+esc(r.t)+'</b><span>'+esc(r.show)+'. '+esc(r.s)+'</span></div><div style="display:flex;gap:6px">'+(i?'<button type="button" data-up="'+r.id+'" aria-label="Move up">↑</button>':'')+'<button type="button" data-done="'+r.id+'">Done</button></div></div>';}).join(''):'<p style="color:#B9C9D6;margin:0">Nothing on the list. Volunteers see a "send whatever you have" message.</p>';

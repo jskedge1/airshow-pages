@@ -29,6 +29,9 @@ const MAX_PHOTO_BYTES = 6 * 1024 * 1024;
 const MAX_SENDS_PER_DAY = 40;
 
 const SHOWS = ["Royal International Air Tattoo", "The RAF Air Show", "IWM Duxford Air Shows", "Shuttleworth Air Shows", "Little Gransden Air and Car Show", "Eastbourne Airshow", "Clacton Air Show", "Wales National Airshow", "Midlands Air Festival", "Blackpool Air Show", "Southport Air Show", "International Ayr Show", "Headcorn Airshow"];
+/* the smaller shows and local displays (T.SMALL_SHOWS in team-demo.js). Volunteers can pick these as well as the featured shows */
+const SMALL_SHOWS = ["Abingdon (Air) Country Show", "Battle Proms", "Bristol International Balloon Fiesta", "Capel Military Show", "Chatsworth Country Fair", "Cromer Carnival Air Displays", "East Kirkby Air Show", "Elvington Large Model Airshow", "English Riviera Airshow", "Falmouth Week air display", "G-George 1940s Weekend", "Goodwood Festival of Speed", "Goodwood Revival", "Henstridge Wings & Wheels", "Heveningham Hall Country Fair & Concours", "Icons of the Sky", "Jersey International Air Display", "LAA Rally", "Lancaster & Morecambe Armed Forces Weekend", "Military Odyssey", "North Coates Wings & Wheels", "Popham Model Show", "Rochester Airport Airshow", "Scarborough Armed Forces Day", "Sidmouth Regatta Airshow", "Sleap 1940s Weekender", "The Stow Maries Air Show", "Stow Maries Wings and Wheels", "Swanage Carnival", "Sywell Classic: Pistons & Props", "The Victory Show", "Wallop Wheels & Wings", "Weston Park Air International", "Weymouth Air Festival", "Whitby Regatta", "Withernsea Blue Light Weekend"];
+const ALL_SHOWS = SHOWS.concat(SMALL_SHOWS);
 const ROLES = ["Airshow expert", "Photographer", "Videographer", "Blogger or reviewer", "Social media helper", "YouTuber, vlogger or TikToker", "Plane spotting lead", "Organiser liaison"];
 const KINDS = { photo: "photos", video: "a video", review: "a review", tips: "show tips", arrivals: "an arrivals report", social: "a post idea" };
 const VOL_STATUS = ["waiting", "active", "paused"];
@@ -73,7 +76,7 @@ const SHOW_ALIAS = { "Wales Air Show": "Wales National Airshow", "Wales Airshow"
 const showName = (s) => SHOW_ALIAS[s] || s;
 
 function pick(list, allowed, max) {
-  const items = (Array.isArray(list) ? list : []).map((x) => (allowed === SHOWS ? showName(x) : x));
+  const items = (Array.isArray(list) ? list : []).map((x) => (allowed === SHOWS || allowed === ALL_SHOWS ? showName(x) : x));
   return items.filter((x) => allowed.includes(x)).filter((x, i, a) => a.indexOf(x) === i).slice(0, max || 20);
 }
 
@@ -307,7 +310,7 @@ export const applyToJoin = webMethod(Permissions.SiteMember, (input) => wrap(asy
   const rec = await myRecord(member);
   const data = {
     memberId: member._id, email: clean((member.loginEmail || ""), 120).toLowerCase(), name, first: name.split(" ")[0],
-    roles, shows: pick(i.shows, SHOWS), applied: clean(i.message, 1200)
+    roles, shows: pick(i.shows, ALL_SHOWS, ALL_SHOWS.length), applied: clean(i.message, 1200)
   };
   if (rec) {
     if (rec.status === "active" || rec.status === "paused") return meView(member);
@@ -343,7 +346,7 @@ export const sendTeamWork = webMethod(Permissions.SiteMember, (input) => wrap(as
   const kind = Object.keys(KINDS).includes(i.kind) ? i.kind : "";
   if (!kind) fail("Please pick what you are sending.");
   const title = clean(i.title, 90);
-  const show = SHOWS.includes(showName(i.show)) ? showName(i.show) : "";
+  const show = ALL_SHOWS.includes(showName(i.show)) ? showName(i.show) : "";
   if (!title || !show) fail("Please pick the show and give it a title.");
   const imgs = (Array.isArray(i.imgs) ? i.imgs : []).map((u) => clean(u, 400)).filter((u) => /^(wix:image:\/\/|https:\/\/static\.wixstatic\.com\/)/.test(u)).slice(0, 10);
   const link = cleanLink(i.link);
@@ -409,7 +412,7 @@ export const saveTeamProfile = webMethod(Permissions.SiteMember, (input) => wrap
   const i = input || {};
   const name = clean(i.name, 60);
   if (!name) fail("Please add the name you would like on your work.");
-  Object.assign(vol, { name, first: name.split(" ")[0], link: cleanLink(i.link), bio: clean(i.bio, 240), team: i.team !== false, roles: pick(i.roles, ROLES), shows: pick(i.shows, SHOWS) });
+  Object.assign(vol, { name, first: name.split(" ")[0], link: cleanLink(i.link), bio: clean(i.bio, 240), team: i.team !== false, roles: pick(i.roles, ROLES), shows: pick(i.shows, ALL_SHOWS, ALL_SHOWS.length) });
   await wixData.update(C.vols, vol, OPTS);
   await addLog(`${name} updated their profile`);
   return meView(member);
@@ -477,7 +480,7 @@ export const addTeamRequest = webMethod(Permissions.SiteMember, (input) => wrap(
   await requireAdmin();
   const i = input || {};
   const title = clean(i.t, 70);
-  const show = SHOWS.includes(showName(i.show)) ? showName(i.show) : "";
+  const show = ALL_SHOWS.includes(showName(i.show)) ? showName(i.show) : "";
   if (!title || !show) fail("Please say what you need and pick the show.");
   const last = await wixData.query(C.requests).descending("sort").limit(1).find(OPTS);
   const sort = last.items.length ? (last.items[0].sort || 0) + 10 : 10;

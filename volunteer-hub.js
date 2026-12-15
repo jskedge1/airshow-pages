@@ -45,6 +45,7 @@
     if(!D.loggedIn){show('out');return;}
     show('in');
     var st=D.status,joined=st==='active'||st==='paused';
+    $('inView').classList.toggle('pre',!joined);
     document.querySelector('.tabbar').hidden=!joined;
     $('p-join').hidden=joined;
     if(!joined){tabs.forEach(function(b){$('p-'+b.dataset.p).hidden=true;});renderJoin();renderHead();return;}
@@ -64,12 +65,19 @@
      On the live site the Wix page code reads the page address and sends it as joinAsk with the 'me' answer.
      In the preview, or before that page code is in, the hub reads its own address instead. */
   var JOIN=null,joinPrompted=false;
+  /* the 13 featured shows plus the smaller ones; team-demo.js may not have the smaller list yet */
+  function allShowKeys(){var m={},a=T.SHOW_KEYS||{},b=T.SMALL_SHOW_KEYS||{},k;for(k in a)m[k]=a[k];for(k in b)m[k]=b[k];return m;}
+  function smallShows(){return (T.SMALL_SHOWS||[]).filter(function(s,i,l){return T.SHOWS.indexOf(s)<0&&l.indexOf(s)===i;}).sort(function(x,y){return x.localeCompare(y,'en-GB');});}
+  function showOptions(){
+    var sm=smallShows();
+    return '<option value="">Choose a show</option><optgroup label="Featured shows">'+T.SHOWS.map(function(s){return '<option>'+esc(s)+'</option>';}).join('')+'</optgroup>'+(sm.length?'<optgroup label="Smaller shows">'+sm.map(function(s){return '<option>'+esc(s)+'</option>';}).join('')+'</optgroup>':'');
+  }
   function readJoin(view){
     if(JOIN)return;
     var j=view&&view.joinAsk;
     if(!j||(!j.join&&!(j.roles||[]).length&&!(j.shows||[]).length)){try{var q=new URLSearchParams(location.search);j={join:q.get('join')==='1',roles:(q.get('roles')||'').split(','),shows:(q.get('shows')||'').split(',')};}catch(e){j={join:false,roles:[],shows:[]};}}
     function names(keys,map){var out=[];(keys||[]).forEach(function(k){var n=map[String(k).trim()];if(n&&out.indexOf(n)<0)out.push(n);});return out;}
-    JOIN={join:!!j.join,roles:names(j.roles,T.ROLE_KEYS),shows:names(j.shows,T.SHOW_KEYS||{})};
+    JOIN={join:!!j.join,roles:names(j.roles,T.ROLE_KEYS),shows:names(j.shows,allShowKeys())};
   }
   function joinPrompt(){
     if(!JOIN||!JOIN.join||joinPrompted||D.loggedIn)return;
@@ -93,7 +101,7 @@
     if(waiting)$('jSummary').innerHTML='<b>You asked to help as</b> '+esc((v.roles||[]).join(', ')||'not said yet')+(v.shows&&v.shows.length?'<br><b>Your shows</b> '+esc(v.shows.join(', ')):'');
     if(!waiting&&!$('jRoles').children.length){
       $('jName').value=v.name||'';
-      chips($('jRoles'),T.ROLES,picked?JOIN.roles:(v.roles||[]));chips($('jShows'),T.SHOWS,pickedShows?JOIN.shows:(v.shows||[]));
+      chips($('jRoles'),T.ROLES,picked?JOIN.roles:(v.roles||[]));showChips($('jShows'),pickedShows?JOIN.shows:(v.shows||[]));
     }
   }
   $('joinForm').addEventListener('submit',function(e){e.preventDefault();
@@ -142,7 +150,7 @@
     var b=document.createElement('button');b.type='button';b.className='ty';b.setAttribute('role','tab');b.dataset.k=k;b.style.setProperty('--tc',COLOUR[k]);
     b.innerHTML='<span class="ring">'+svg(k)+'</span>'+esc(t.n)+'<small>'+esc(t.s)+'</small>';
     b.addEventListener('click',function(){pickType(k);});typeEl.appendChild(b);});
-  $('fShow').innerHTML='<option value="">Choose a show</option>'+T.SHOWS.map(function(s){return '<option>'+esc(s)+'</option>';}).join('');
+  $('fShow').innerHTML=showOptions();
   function pickType(k){
     cur=k;var t=TYPES[k];files=[];drawThumbs();
     [].forEach.call(typeEl.children,function(b){b.setAttribute('aria-selected',b.dataset.k===k?'true':'false');});
@@ -230,7 +238,18 @@
 
   /* ===== profile ===== */
   function chips(el,list,sel){el.innerHTML=list.map(function(v){return '<label class="chip"><input type="checkbox" value="'+esc(v)+'"'+(sel.indexOf(v)>=0?' checked':'')+'><span>'+esc(v)+'</span></label>';}).join('');}
-  function renderProfile(){var m=me();$('pName').value=m.name;$('pLink').value=m.link;$('pBio').value=m.bio;$('pTeam').checked=m.team!==false;chips($('pRoles'),T.ROLES,m.roles);chips($('pShows'),T.SHOWS,m.shows);credit();}
+  /* the featured shows as chips, then the smaller shows in a closed list (open if one is already ticked) */
+  function showChips(el,sel){
+    chips(el,T.SHOWS,sel);
+    var sm=smallShows();if(!sm.length)return;
+    var n=sm.filter(function(s){return sel.indexOf(s)>=0;}).length;
+    var d=document.createElement('details');d.className='more-shows';if(n)d.open=true;
+    d.innerHTML='<summary><span>Smaller shows</span><b class="cnt"'+(n?'':' hidden')+'>'+n+' picked</b></summary><div class="chips"></div>';
+    chips(d.querySelector('.chips'),sm,sel);
+    el.appendChild(d);
+    d.addEventListener('change',function(){var c=d.querySelectorAll('input:checked').length,b=d.querySelector('.cnt');b.hidden=!c;b.textContent=c+' picked';});
+  }
+  function renderProfile(){var m=me();$('pName').value=m.name;$('pLink').value=m.link;$('pBio').value=m.bio;$('pTeam').checked=m.team!==false;chips($('pRoles'),T.ROLES,m.roles);showChips($('pShows'),m.shows);credit();}
   function credit(){var n=$('pName').value.trim()||'Your name';$('cpCredit').textContent='© '+n;$('cpBy').textContent='Photo by '+n+($('pLink').value.trim()?', '+$('pLink').value.trim():'');$('cpBio').textContent=$('pBio').value.trim();}
   $('pfForm').addEventListener('input',function(){credit();$('pSaved').classList.remove('on');});
   $('pfForm').addEventListener('submit',function(e){e.preventDefault();
@@ -250,7 +269,7 @@
       '<form class="form wtform" novalidate data-wt style="--tc:#6950A1"><h3>Paste The Link</h3><p>It goes into My work, the same as anything else you send.</p><div class="err" role="alert"></div>'+
       '<div class="fld"><label for="wtLink'+x+'">Your WeTransfer link</label><input class="inp" id="wtLink'+x+'" name="link" maxlength="300" placeholder="https://we.tl/..." inputmode="url"></div>'+
       '<div class="two"><div class="fld"><span class="fl">What is in it?</span><div class="chips"><label class="chip"><input type="radio" name="kind" value="photo" checked><span>Photos</span></label><label class="chip"><input type="radio" name="kind" value="video"><span>Video</span></label></div></div>'+
-      '<div class="fld"><label for="wtShow'+x+'">Which show?</label><select class="inp" id="wtShow'+x+'" name="show"><option value="">Choose a show</option>'+T.SHOWS.map(function(s){return '<option>'+esc(s)+'</option>';}).join('')+'</select></div></div>'+
+      '<div class="fld"><label for="wtShow'+x+'">Which show?</label><select class="inp" id="wtShow'+x+'" name="show">'+showOptions()+'</select></div></div>'+
       '<div class="fld"><label for="wtTitle'+x+'">Give it a title <small>Optional</small></label><input class="inp" id="wtTitle'+x+'" name="title" maxlength="90" placeholder="For example, Saturday displays, full size"></div>'+
       '<label class="ck" style="margin-bottom:16px"><input type="checkbox" name="own"> These are my own photos or video</label>'+
       '<button class="btn" type="submit">Send the link to Jack <span class="ar">→</span></button><div class="sentok" role="status"></div></form></div>';
