@@ -259,7 +259,7 @@ body.compact .brand p{display:none}
     <div class="ph"><h2 id="up-title">Send Me The Flying Programme</h2><span class="tag purple">Members</span></div>
     <p style="margin:0;color:#C9D8E2;max-width:760px" id="up-intro">If you have the programme in your hand, I would be really grateful for a clear photo of the flying display times page sent here. I check each photo straight away for the airshow, the date and that you are at the show, and then it goes live for everyone heading there.</p>
     <div id="up-guest" hidden>
-      <div class="btns"><button class="btn primary" id="login-btn">Log In To Send A Programme</button><span class="mut">It is free to join.</span></div>
+      <div class="btns"><button class="btn primary" id="login-btn">Log In To Send A Programme</button><button class="btn ghost" data-login="signup">Join Free</button></div>
     </div>
     <div id="up-member" hidden>
       <div style="display:flex;flex-direction:column;gap:16px">
@@ -489,7 +489,7 @@ function buildBoard(){
     return;
   }
   if(MODE==='hub'&&!(st.member&&st.member.loggedIn)){
-    wrap.innerHTML=emptyCard('Log in to see your shows','Save a show to your trips and you will find its running order here on the day.','<button class="btn primary" data-login="1">Log In</button>');return;
+    wrap.innerHTML=emptyCard('Log in to see your shows','Save a show to your trips and you will find its running order here on the day.','<div class="btns"><button class="btn primary" data-login="1">Log In</button><button class="btn ghost" data-login="signup">Join Free</button></div>');return;
   }
   if(MODE==='hub'&&!visibleShows().length){
     wrap.innerHTML=emptyCard('No saved shows yet','Add a show to My Trips and its flying display running order shows up here once it is published.');return;
@@ -653,7 +653,7 @@ function renderReports(){
       '<button class="btn ghost" style="min-height:40px;margin-top:auto" data-confirm="'+esc(r.id)+'" '+(done||!(st.member&&st.member.loggedIn)?'disabled':'')+'>'+(done?'Thanks · ':'Still true · ')+(r.confirms||0)+'</button></div>';
   }).join(''):'<p class="mut" style="margin:0">No reports in the last 45 minutes. On show day, you will see members post car park, toilet and queue updates here.</p>';
   var f=$('#report-form');if(!f)return;
-  if(!(st.member&&st.member.loggedIn)){f.innerHTML='<div class="btns"><button class="btn ghost" data-login="1">Log In To Post A Report</button></div>';return;}
+  if(!(st.member&&st.member.loggedIn)){f.innerHTML='<div class="btns"><button class="btn ghost" data-login="1">Log In To Post A Report</button><button class="btn ghost" data-login="signup">Join Free</button></div>';return;}
   if(f.dataset.built)return;
   f.dataset.built='1';
   f.innerHTML='<div class="inline-form">'+
@@ -834,7 +834,7 @@ document.addEventListener('click',function(e){
   if(b.dataset.ph!=null){st.photoIdx[st.show]=+b.dataset.ph;buildBoard();return;}
   if(b.dataset.flag){b.disabled=true;call('reportPhoto',{id:b.dataset.flag}).then(function(r){b.textContent=r&&r.hidden?'Thanks, it is off the board until I check it.':'Thanks, I will take a look.';if(r&&r.hidden)setTimeout(load,1500);}).catch(function(err){b.disabled=false;b.textContent=(err&&err.message)||'That did not send. Please try again.';});return;}
   if(b.id==='cta-upload'){var up=$('#upload');if(up&&!up.hidden){up.scrollIntoView({behavior:'smooth',block:'start'});var fi=$('#prog-file');if(fi)setTimeout(function(){fi.click();},350);}return;}
-  if(b.dataset.login||b.id==='login-btn'){call('login').then(load).catch(function(){});return;}
+  if(b.dataset.login||b.id==='login-btn'){call('login',{mode:b.dataset.login==='signup'?'signup':'login'},600000).then(load).catch(function(){});return;}
   switch(b.id){
     case 'mode-test':st.clock='test';st.clockChosen=true;renderClock();tick();break;
     case 'mode-live':st.clock='live';st.clockChosen=true;st.playing=false;clearInterval(playTimer);renderClock();tick();break;

@@ -190,6 +190,7 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
 .checks{display:flex;flex-direction:column;gap:10px;margin:6px 0 20px}
 .checks label{display:flex;gap:10px;align-items:start;font-size:15px;cursor:pointer}
 .checks input{accent-color:var(--teal);width:18px;height:18px;margin-top:3px;flex:none}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .formmsg{display:none;margin-top:16px;background:var(--navy);color:#fff;padding:16px 18px;border-left:6px solid var(--teal)}
 .formmsg b{color:var(--teal)}
 .formmsg.show{display:block;animation:rise .5s var(--ease)}
@@ -788,6 +789,8 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
 .ao .o-check input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--navy)}
 .ao .o-form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
 .ao .o-small{font-size:14px;line-height:1.5;color:var(--navy);margin:14px 0 0}
+.ao .o-small.o-said{background:var(--white);border-left:6px solid var(--teal);padding:14px 16px;font-size:16px}
+.ao .o-small.o-bad{background:var(--white);border-left:6px solid var(--red);padding:14px 16px;font-size:16px}
 .ao .o-result{display:none;margin-top:22px;background:var(--white);border-left:6px solid var(--teal);padding:20px}
 .ao .o-result.o-show{display:block}
 .ao .o-result h3{color:var(--navy);font-weight:700;font-size:19px;margin-bottom:6px}
@@ -1142,12 +1145,13 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
           <div class="show-rows" id="rows"></div>
           <button class="add" type="button" id="addRow">+ Add another airshow</button>
         </div>
-        <div class="field"><label for="fPlan">Your plan</label><select id="fPlan"><option value="founding">Founding trader: Flypast free for 2027</option><option value="free">Static Display: free</option><option value="flypast">Flypast: £19 a season</option><option value="headliner">Headliner: £49 a season</option></select></div>
+        <div class="field"><label for="fPlan">Your plan</label><select id="fPlan"><option value="founding">Founding trader: Flypast free for 2027</option><option value="free">Static Display: free</option><option value="flypast">Flypast: £19 a season</option><option value="headliner">Headliner: £49 a season</option><option value="team">Display Team: £129 a season</option><option value="finale">Finale: £249 a season</option></select></div>
         <div class="row2"><div class="field"><label for="fContact">Your name</label><input id="fContact" maxlength="60" autocomplete="name" placeholder="e.g. Sam Whitlock"></div><div class="field"><label for="fEmail">Contact email <i>(not shown on the site)</i></label><input id="fEmail" type="email" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div></div>
         <div class="checks">
           <label><input type="checkbox" id="cIndep" checked> I am an independent or family run business</label>
           <label><input type="checkbox" id="cOk"> I am happy for The Big Guide to UK Airshows to share my listing on Facebook and Instagram</label>
         </div>
+        <div class="trap" aria-hidden="true"><label>Leave this box empty <input id="fTrap" tabindex="-1" autocomplete="off"></label></div>
         <button class="btn btn-teal" type="submit">Send my listing <span class="arr">→</span></button>
         <div class="formmsg" id="msg" role="status"></div>
       </form>
@@ -1292,10 +1296,10 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
     </div>
     <div class="o-steps o-reveal">
       <div class="o-step"><span class="o-icon-round" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14"/><path d="M8 10h8M8 14h5"/></svg></span><h3>Choose a package</h3><p>Pick the option that suits your business and the shows you want.</p></div>
-      <div class="o-step"><span class="o-icon-round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></span><h3>Send your details</h3><p>Use the form below or email us about your business.</p></div>
-      <div class="o-step"><span class="o-icon-round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><h3>Agree your placement</h3><p>We check suitability and space, then agree dates and artwork.</p></div>
-      <div class="o-step"><span class="o-icon-round" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12"/><path d="M3 10h18"/></svg></span><h3>Confirm and pay</h3><p>You receive written terms and an invoice or secure payment link.</p></div>
-      <div class="o-step o-go"><span class="o-thumb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10v11H3V10z"/><path d="M7 10l4-7c1.7 0 2.6 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7.5A2.6 2.6 0 0 1 17.2 21H7"/></svg></span><h3>Go live</h3><p>Your labelled advert is published for the agreed season.</p></div>
+      <div class="o-step"><span class="o-icon-round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></span><h3>Send your details</h3><p>Use the form below to tell me about your business.</p></div>
+      <div class="o-step"><span class="o-icon-round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><h3>Agree your placement</h3><p>I check that it suits the guides and that there is space, then email you to confirm the package and price.</p></div>
+      <div class="o-step"><span class="o-icon-round" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12"/><path d="M3 10h18"/></svg></span><h3>Confirm and pay</h3><p>You get your own booking page. Read and agree the main points there, then pay.</p></div>
+      <div class="o-step o-go"><span class="o-thumb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10v11H3V10z"/><path d="M7 10l4-7c1.7 0 2.6 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7.5A2.6 2.6 0 0 1 17.2 21H7"/></svg></span><h3>Go live</h3><p>Send me your artwork. Once I approve it, your labelled advert is published for the agreed season.</p></div>
     </div>
   </div>
 </section>
@@ -1306,7 +1310,7 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
   <div class="o-wrap">
     <div class="o-reveal">
       <h2 class="o-title">Make an enquiry</h2>
-      <p class="o-intro">Tell us about your business and where you would like to appear. We will reply with availability, a suggested package and the next steps.</p>
+      <p class="o-intro">Tell me about your business and where you would like to appear. I will reply with availability, a suggested package and the next steps.</p>
     </div>
     <div class="o-enq-grid">
       <div class="o-form-box o-reveal">
@@ -1342,34 +1346,36 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
             </div>
             <div class="o-field o-full"><span class="o-lab" id="shows-label">Which airshow guides interest you?</span>
               <div class="o-chips" role="group" aria-labelledby="shows-label" id="chips">
-                <button type="button" class="o-chip" aria-pressed="false">Royal International Air Tattoo</button>
-                <button type="button" class="o-chip" aria-pressed="false">RAF Cosford</button>
-                <button type="button" class="o-chip" aria-pressed="false">Headcorn</button>
-                <button type="button" class="o-chip" aria-pressed="false">IWM Duxford</button>
-                <button type="button" class="o-chip" aria-pressed="false">Shuttleworth</button>
-                <button type="button" class="o-chip" aria-pressed="false">Midlands Air Festival</button>
-                <button type="button" class="o-chip" aria-pressed="false">Wales Airshow</button>
-                <button type="button" class="o-chip" aria-pressed="false">Eastbourne</button>
-                <button type="button" class="o-chip" aria-pressed="false">Clacton</button>
-                <button type="button" class="o-chip" aria-pressed="false">Little Gransden</button>
-                <button type="button" class="o-chip" aria-pressed="false">Blackpool</button>
-                <button type="button" class="o-chip" aria-pressed="false">Southport</button>
-                <button type="button" class="o-chip" aria-pressed="false">Ayr</button>
-                <button type="button" class="o-chip" aria-pressed="false">Photography guides</button>
+                <button type="button" class="o-chip" data-guide="riat" aria-pressed="false">Royal International Air Tattoo</button>
+                <button type="button" class="o-chip" data-guide="cosford" aria-pressed="false">RAF Cosford</button>
+                <button type="button" class="o-chip" data-guide="headcorn" aria-pressed="false">Headcorn</button>
+                <button type="button" class="o-chip" data-guide="duxford" aria-pressed="false">IWM Duxford</button>
+                <button type="button" class="o-chip" data-guide="shuttleworth" aria-pressed="false">Shuttleworth</button>
+                <button type="button" class="o-chip" data-guide="midlands" aria-pressed="false">Midlands Air Festival</button>
+                <button type="button" class="o-chip" data-guide="wales" aria-pressed="false">Wales Airshow</button>
+                <button type="button" class="o-chip" data-guide="eastbourne" aria-pressed="false">Eastbourne</button>
+                <button type="button" class="o-chip" data-guide="clacton" aria-pressed="false">Clacton</button>
+                <button type="button" class="o-chip" data-guide="little-gransden" aria-pressed="false">Little Gransden</button>
+                <button type="button" class="o-chip" data-guide="blackpool" aria-pressed="false">Blackpool</button>
+                <button type="button" class="o-chip" data-guide="southport" aria-pressed="false">Southport</button>
+                <button type="button" class="o-chip" data-guide="ayr" aria-pressed="false">Ayr</button>
+                <button type="button" class="o-chip" data-guide="photography" aria-pressed="false">Photography guides</button>
               </div>
             </div>
             <div class="o-field o-full"><label for="message">Tell us about your business</label><textarea id="message" name="message" required maxlength="2000" placeholder="What you offer, how far you are from the show, and what you would like to promote."></textarea></div>
             <div class="o-field o-full"><label class="o-check"><input type="checkbox" id="trader" name="trader"> I am a trader and my attendance at the show is confirmed by the organiser</label></div>
             <div class="o-field o-full"><label class="o-check"><input type="checkbox" id="agree" name="agree" required> I understand adverts are subject to approval, available space and an advertiser agreement</label></div>
           </div>
+          <div class="trap" aria-hidden="true"><label>Leave this box empty <input id="adTrap" tabindex="-1" autocomplete="off"></label></div>
           <div class="o-form-actions">
-            <button class="o-btn o-btn-teal" type="submit">Prepare my enquiry email</button>
+            <button class="o-btn o-btn-teal" type="submit">Send my enquiry</button>
           </div>
-          <p class="o-small" id="formmsg" role="alert">This opens your own email app with your enquiry written out, ready to send to us. Nothing is stored on this page.</p>
+          <p class="o-small" id="formmsg" role="status">Your enquiry comes straight to me. I keep your details so I can reply and set up your advert.</p>
           <div class="o-result" id="result">
-            <h3>Your enquiry is ready</h3>
-            <p>If your email app did not open, copy the message below and send it to contactus@ukairshowguide.co.uk.</p>
+            <h3>Email it to me instead</h3>
+            <p>Your enquiry is written out below. Open it in your email app, or copy it and send it to contactus@ukairshowguide.co.uk.</p>
             <pre id="preview"></pre>
+            <a class="o-btn o-btn-navy" id="mailit" href="mailto:contactus@ukairshowguide.co.uk" target="_top">Open my email app</a>
             <button class="o-btn o-btn-navy" type="button" id="copy">Copy message</button>
           </div>
         </form>
@@ -1473,7 +1479,7 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
     {id:'headcorn', name:'Headcorn International Airshow', short:'Headcorn', m:1, when:'Late June'},
     {id:'wales', name:'Wales Airshow', short:'Wales', m:2, when:'July'},
     {id:'riat', name:'Royal International Air Tattoo', short:'RIAT', m:2, when:'July'},
-    {id:'gransden', name:'Little Gransden Air & Car Show', short:'Little Gransden', m:3, when:'August'},
+    {id:'little-gransden', name:'Little Gransden Air & Car Show', short:'Little Gransden', m:3, when:'August'},
     {id:'blackpool', name:'Blackpool Air Show', short:'Blackpool', m:3, when:'August'},
     {id:'eastbourne', name:'Airbourne: Eastbourne International Airshow', short:'Eastbourne', m:3, when:'August'},
     {id:'clacton', name:'Clacton Airshow', short:'Clacton', m:3, when:'August'},
@@ -1496,7 +1502,7 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
     {name:'Hangar Brew Co.', town:'Saffron Walden, Cambridgeshire', cat:'food', indep:true, featured:true,
      blurb:'Speciality coffee and hot chocolate from a converted 1970s Citroën van. We open the hatch before the gates do, so early arrivals get the first cup.',
      offer:'Free refill if you bring your own cup', web:'hangarbrew.co.uk',
-     stops:[['duxford','Sat 22 to Sun 23 May'],['shuttleworth','Sun 6 Jun'],['riat','Fri 16 to Sun 18 Jul'],['gransden','Sun 29 Aug'],['duxford','Sat 11 to Sun 12 Sep']]},
+     stops:[['duxford','Sat 22 to Sun 23 May'],['shuttleworth','Sun 6 Jun'],['riat','Fri 16 to Sun 18 Jul'],['little-gransden','Sun 29 Aug'],['duxford','Sat 11 to Sun 12 Sep']]},
     {name:'Contrail Prints', town:'Cirencester, Gloucestershire', cat:'art', indep:true, isNew:true,
      blurb:'Limited run giclée prints of display teams and Cold War jets, painted in the studio and signed. Each one comes rolled in a tube, ready for the walk back to the car.',
      web:'contrailprints.co.uk', stops:[['riat','Fri 16 to Sun 18 Jul'],['cosford','Sun 13 Jun'],['wales','Sat 3 to Sun 4 Jul']]},
@@ -1516,7 +1522,7 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
      stops:[['riat','Fri 16 to Sun 18 Jul'],['cosford','Sun 13 Jun'],['wales','Sat 3 to Sun 4 Jul'],['duxford','Sat 22 to Sun 23 May']]},
     {name:'Little Aviators', town:'Bedford, Bedfordshire', cat:'family', indep:true, isNew:true,
      blurb:'Face painting, pilot wings and a cardboard cockpit for photos. A good stop for younger children while the grown ups wait for the next flypast.',
-     web:'facebook.com/littleaviatorsuk', stops:[['shuttleworth','Sun 6 Jun'],['gransden','Sun 29 Aug'],['shuttleworth','Sun 3 Oct']]},
+     web:'facebook.com/littleaviatorsuk', stops:[['shuttleworth','Sun 6 Jun'],['little-gransden','Sun 29 Aug'],['shuttleworth','Sun 3 Oct']]},
     {name:'Prop and Shutter Hire', town:'Norwich, Norfolk', cat:'kit', indep:true,
      blurb:'Hire a long lens for the day and return it before you leave. Collect from the stall from opening and we will help you set it up for the first display.',
      offer:'£10 off any lens hire booked online first', web:'propandshutter.co.uk',
@@ -1539,7 +1545,21 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
   const IN_WIX = window.parent !== window && (/ukairshowguide|wix|filesusr/i.test(HOST) || /ukairshowguide|wixsite|wixstudio|wix\.com/i.test(location.hostname));
   const SITE = 'https://www.ukairshowguide.co.uk/';
   const pendingCalls = {}; let seq = 0;
-  function call(action, payload, wait){
+  // Each filled in form gets one random id and keeps it however often it is sent, so a second try after a slow answer
+  // finds the first one instead of making another. Changing an answer, or a form that has gone, starts a new id.
+  const forms = {};
+  function withId(action, p){
+    const answers=JSON.stringify(p);
+    if(!forms[action]||forms[action].answers!==answers) forms[action]={answers,id:[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('')};
+    return Object.assign({submission:forms[action].id},p);
+  }
+  async function call(action, payload, wait){
+    if(action!=='submit'&&action!=='advert') return ask(action, payload, wait);
+    const r=await ask(action, withId(action, payload), wait);
+    delete forms[action];
+    return r;
+  }
+  function ask(action, payload, wait){
   if(!IN_WIX) return demo(action, payload||{});
     return new Promise((resolve,reject)=>{
       const id='t'+(++seq); pendingCalls[id]={resolve,reject};
@@ -1547,11 +1567,12 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
       const send=()=>{try{window.parent.postMessage(msg,'*')}catch(e){}};
       send();
       // the site's page code can start a moment after this page, so ask again until it answers
-      // (never for a sign up, so a listing is only ever sent once)
-      if(action!=='submit'){let n=0;const t=setInterval(()=>{if(!pendingCalls[id]||++n>8){clearInterval(t);return}send()},2000)}
-      setTimeout(()=>{if(pendingCalls[id]){delete pendingCalls[id];reject(new Error('The page could not reach the site. Please refresh and try again.'))}},wait||20000);
+      // (never for a sign up or an enquiry: those go again only when somebody presses the button)
+      if(action!=='submit'&&action!=='advert'){let n=0;const t=setInterval(()=>{if(!pendingCalls[id]||++n>8){clearInterval(t);return}send()},2000)}
+      setTimeout(()=>{if(pendingCalls[id]){delete pendingCalls[id];reject(action==='submit'||action==='advert'?Object.assign(new Error('The site has not answered yet. Please press send again. It will only be saved once.'),{slow:true}):new Error('The page could not reach the site. Please refresh and try again.'))}},wait||20000);
     });
   }
+  window.ukagCall=call; // the advert form further down uses this too
   window.addEventListener('message',e=>{
     const m=e.data; if(!m||m.source!=='ukag-traders')return;
     if(m.event==='refresh'){load();return}
@@ -1562,6 +1583,7 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
     return new Promise(res=>setTimeout(()=>{
       if(action==='directory') res({traders:DEMO_TRADERS.map(t=>({name:t.name,town:t.town,cat:t.cat,about:t.blurb,offer:t.offer||'',web:t.web,headliner:!!t.featured,founding:false,tags:{about:t.indep?['Independent']:[]},photos:[],logo:'',shows:t.stops.map(s=>({showId:s[0],dates:s[1]}))})),founding:{taken:8,total:25}});
       else if(action==='submit') res({sent:true,name:p.name,founding:p.plan==='founding'});
+      else if(action==='advert') res({sent:true,demo:true,reference:'UKAG-2027-DEMO',business:p.business});
       else res({});
     },300));
   }
@@ -1705,13 +1727,12 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
 
 
   // ---------- Pricing ----------
-  const ADV='#enquire';
   const PLANS=[
     {id:'free',lvl:1,tag:'Directory',name:'Static Display',price:'Free',per:'',line:'A simple card so visitors can find you.',feat:['Your card in the directory','Logo and 2 photos','Up to 3 airshows','Show day status updates'],btn:'List for free',href:'#list'},
-    {id:'flypast',lvl:2,tag:'Directory',name:'Flypast',price:'£19',per:'a season',line:'Everything most traders need to stand out.',feat:['6 stall photos and unlimited airshows','Show day offers','Your pitch pinned on the show map','Visitor stats and 3 staff logins'],btn:'Choose Flypast',href:'#list',note:'Free for founding traders',pick:'Recommended'},
-    {id:'headliner',lvl:3,tag:'Directory and advert',name:'Headliner',price:'£49',per:'a season',line:'Top of the list at every show you attend.',feat:['Everything in Flypast','Guide Listing advert in one show guide','A mention in my show week posts','Trader of the week, once a season'],btn:'Choose Headliner',href:'#list'},
-    {id:'team',lvl:4,tag:'Directory and advert',name:'Display Team',price:'£129',per:'a season',line:'A big featured advert where people plan their day.',feat:['Everything in Headliner','Featured Partner advert in one show guide','Main photo, highlights and an order or book button','Shown first in its section'],btn:'Enquire',href:ADV},
-    {id:'finale',lvl:5,tag:'Up to three show guides',name:'Finale',price:'£249',per:'a season',line:'For traders who work the whole circuit.',feat:['Everything in Display Team','Featured adverts in up to three show guides','One agreed social media promotion','A basic summary of how it went'],btn:'Enquire',href:ADV}
+    {id:'flypast',lvl:2,tag:'Directory',name:'Flypast',price:'£19',per:'a season',line:'Everything most traders need to stand out.',feat:['6 stall photos and unlimited airshows','Show day offers','Your pitch pinned on the show map','Visitor stats and 3 staff logins'],btn:'Choose Flypast',href:'#list',plan:'flypast',note:'Free for founding traders',pick:'Recommended'},
+    {id:'headliner',lvl:3,tag:'Directory and advert',name:'Headliner',price:'£49',per:'a season',line:'Top of the list at every show you attend.',feat:['Everything in Flypast','Guide Listing advert in one show guide','A mention in my show week posts','Trader of the week, once a season'],btn:'Choose Headliner',href:'#list',plan:'headliner'},
+    {id:'team',lvl:4,tag:'Directory and advert',name:'Display Team',price:'£129',per:'a season',line:'A big featured advert where people plan their day.',feat:['Everything in Headliner','Featured Partner advert in one show guide','Main photo, highlights and an order or book button','Shown first in its section'],btn:'Choose Display Team',href:'#list',plan:'team'},
+    {id:'finale',lvl:5,tag:'Up to three show guides',name:'Finale',price:'£249',per:'a season',line:'For traders who work the whole circuit.',feat:['Everything in Display Team','Featured adverts in up to three show guides','One agreed social media promotion','A basic summary of how it went'],btn:'Choose Finale',href:'#list',plan:'finale'}
   ];
   document.getElementById('tickets').innerHTML=PLANS.map(p=>`<article class="rung r${p.lvl}">
     <span class="tg">${p.tag}</span>
@@ -1719,8 +1740,12 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
     <div class="price">${p.price}${p.per?`<small>${p.per}</small>`:''}</div>
     <p class="tline">${p.line}</p>
     <ul class="tfeat">${p.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
-    <div class="tact">${p.pick?`<span class="pick">${p.pick}</span>`:''}<a class="rbtn${p.href==='#enquire'?' choose':''}" href="${p.href}"${p.href==='#enquire'?` data-package="${p.name}"`:''}>${p.btn} <span aria-hidden="true">→</span></a>${p.note?`<small>${p.note}</small>`:''}</div>
+    <div class="tact">${p.pick?`<span class="pick">${p.pick}</span>`:''}<a class="rbtn" href="${p.href}"${p.plan?` data-plan="${p.plan}"`:''}>${p.btn} <span aria-hidden="true">→</span></a>${p.note?`<small>${p.note}</small>`:''}</div>
   </article>`).join('');
+  // a plan button fills in the plan on the form. Flypast is free while founding places are left, so keep that choice.
+  document.getElementById('tickets').addEventListener('click',e=>{const a=e.target.closest('[data-plan]');if(!a)return;
+    const sel=document.getElementById('fPlan'),founding=sel.querySelector('option[value="founding"]');
+    sel.value=a.dataset.plan==='flypast'&&!founding.disabled?'founding':a.dataset.plan});
   const ROWS=[['Your card in the directory',1,1,1,1,1],['Stall photos','2','6','6','6','6'],['Airshows on your card','Up to 3','Unlimited','Unlimited','Unlimited','Unlimited'],['Show day status updates',1,1,1,1,1],['Show day offers',0,1,1,1,1],['Pitch pinned on the show map',0,1,1,1,1],['Visitor stats',0,1,1,1,1],['Staff logins',0,'Up to 3','Unlimited','Unlimited','Unlimited'],['Featured at the top of show pages',0,0,1,1,1],['Show week social media mention',0,0,1,1,1],['Trader of the week feature',0,0,'Once a season','Once a season','Once a season'],['Changes checked first',0,0,1,1,1],['Advert in the show guides',0,0,'Guide Listing, one guide','Featured, one guide','Featured, up to three guides'],['Agreed social media promotion',0,0,0,0,1],['Summary of how your advert did',0,0,0,0,1]];
   const cell=v=>v===1?'<td class="y">✓</td>':v===0?'<td class="n">Not included</td>':`<td>${v}</td>`;
   document.getElementById('ctable').innerHTML=`<colgroup><col><col><col class="pop"><col><col><col></colgroup><thead><tr><th>Feature</th>${PLANS.map(p=>`<th>${p.name}<br><small>${p.price}</small></th>`).join('')}</tr></thead><tbody>${ROWS.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(cell).join('')}</tr>`).join('')}</tbody>`;
@@ -1780,10 +1805,10 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
     const btn=e.target.querySelector('button[type=submit]');sending=true;btn.disabled=true;btn.style.opacity=.7;
     const tags={about:document.getElementById('cIndep').checked?['Independent']:[]};
     try{
-      const r=await call('submit',{name:v('fName'),town:v('fTown'),cat:fCat.value,web:v('fWeb'),about:v('fBlurb'),offer:v('fOffer'),shows:showRows,contactName:v('fContact'),email:v('fEmail'),plan:document.getElementById('fPlan').value,tags});
+      const r=await call('submit',{name:v('fName'),town:v('fTown'),cat:fCat.value,web:v('fWeb'),about:v('fBlurb'),offer:v('fOffer'),shows:showRows,contactName:v('fContact'),email:v('fEmail'),plan:document.getElementById('fPlan').value,tags,trap:v('fTrap')});
       show(`<b>Thank you, ${esc(r.name)}.</b> Your listing has come to me to check, and I will email you within a few days${r.founding?' to confirm your founding trader place':''}. Once you are live, create your <a href="${SITE}trader-hub" target="_top" style="color:#32B4AF">Trader Hub</a> account with the same email to manage your listing.`);
       e.target.reset();rows.innerHTML='';addRow('','');addRow('','');live();
-    }catch(err){show(`<b>That did not send.</b> ${esc(err.message)}`)}
+    }catch(err){show(`<b>${err.slow?'Not sure that sent.':'That did not send.'}</b> ${esc(err.message)}`)}
     finally{sending=false;btn.disabled=false;btn.style.opacity=''}
   });
 
@@ -1851,31 +1876,39 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
   // Show chips
   document.querySelectorAll('.o-chip').forEach(function(c){c.addEventListener('click',function(){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');});});
 
-  // Enquiry email
-  var form=document.getElementById('adform'),msg=document.getElementById('formmsg');
+  // Advert enquiry: goes to the site, with the visitor's own email app as the way round if it can't be sent
+  var form=document.getElementById('adform'),msg=document.getElementById('formmsg'),result=document.getElementById('result'),sending=false;
   function v(id){return document.getElementById(id).value.trim();}
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var missing=[];
-    [['business','business name'],['person','your name'],['email','email address'],['category','type of business'],['package','package'],['message','a few words about your business']].forEach(function(f){if(!v(f[0]))missing.push(f[1]);});
-    var em=v('email');if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))missing.push('a valid email address');
-    if(!document.getElementById('agree').checked)missing.push('the approval box');
-    if(missing.length){msg.textContent='Please add '+missing.join(', ')+'.';msg.style.color='#DF3336';return;}
-    msg.style.color='';msg.textContent='This opens your own email app with your enquiry written out, ready to send to us. Nothing is stored on this page.';
-    var shows=[].map.call(document.querySelectorAll('.o-chip[aria-pressed="true"]'),function(c){return c.textContent;});
+  function say(text,bad){msg.textContent=text;msg.className='o-small'+(bad?' o-bad':' o-said');}
+  function picked(){return [].slice.call(form.querySelectorAll('.o-chip[aria-pressed="true"]'));}
+  function writeOut(){
     var body=['Advertising enquiry for the 2027 season','',
-      'Business: '+v('business'),'Contact: '+v('person'),'Email: '+em,
+      'Business: '+v('business'),'Contact: '+v('person'),'Email: '+v('email'),
       'Phone: '+(v('phone')||'Not given'),'Website: '+(v('website')||'Not given'),
       'Type of business: '+v('category'),'Package: '+v('package'),
-      'Airshow guides: '+(shows.length?shows.join(', '):'Not chosen yet'),
+      'Airshow guides: '+(picked().map(function(c){return c.textContent;}).join(', ')||'Not chosen yet'),
       'Confirmed trader: '+(document.getElementById('trader').checked?'Yes':'No'),
       '','About the business:',v('message')].join('\n');
     document.getElementById('preview').textContent=body;
-    document.getElementById('result').classList.add('o-show');
-    var url='mailto:contactus@ukairshowguide.co.uk?subject='+encodeURIComponent('Advertising enquiry: '+v('business'))+'&body='+encodeURIComponent(body);
-    var a=document.createElement('a');a.href=url;a.target='_top';document.body.appendChild(a);
-    try{a.click();}catch(err){try{window.open(url,'_blank');}catch(e2){}}
-    a.remove();
+    document.getElementById('mailit').href='mailto:contactus@ukairshowguide.co.uk?subject='+encodeURIComponent('Advertising enquiry: '+v('business'))+'&body='+encodeURIComponent(body);
+    result.classList.add('o-show');
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(sending)return;
+    var missing=[];
+    [['business','business name'],['person','your name'],['email','email address'],['category','type of business'],['package','package'],['message','a few words about your business']].forEach(function(f){if(!v(f[0]))missing.push(f[1]);});
+    if(v('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')))missing.push('a valid email address');
+    if(!document.getElementById('agree').checked)missing.push('the approval box');
+    if(missing.length){say('Please add '+missing.join(', ')+'.',true);return;}
+    var btn=form.querySelector('button[type=submit]');sending=true;btn.disabled=true;result.classList.remove('o-show');say('Sending your enquiry.');
+    window.ukagCall('advert',{business:v('business'),person:v('person'),email:v('email'),phone:v('phone'),website:v('website'),category:v('category'),package:v('package'),
+      guides:picked().map(function(c){return c.dataset.guide;}),message:v('message'),trader:document.getElementById('trader').checked,agree:true,trap:v('adTrap')},30000).then(function(r){
+      say((r.demo?'Example only, nothing was sent. On the live site you would see: ':'')+'Thank you, '+r.business+'. I have your enquiry and will email you back. Your reference is '+r.reference+'.');
+      form.reset();picked().forEach(function(c){c.setAttribute('aria-pressed','false');});
+    }).catch(function(err){
+      say((err.slow?'Not sure that sent. ':'That did not send. ')+err.message,true);writeOut();
+    }).then(function(){sending=false;btn.disabled=false;});
   });
   document.getElementById('copy').addEventListener('click',function(){
     var t=document.getElementById('preview').textContent,b=this;

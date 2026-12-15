@@ -3,6 +3,7 @@
 // and the header element (#airshowAuto) shows it as part of the page, so messages
 // go through that element instead of the box.
 import { getDirectory, submitListing } from 'backend/traders.web';
+import { submitAdvert } from 'backend/business.web';
 import { authentication } from 'wix-members-frontend';
 
 const AUTO = '#airshowAuto';
@@ -15,6 +16,7 @@ async function answer(m) {
     let res;
     if (m.action === 'directory') res = await getDirectory();
     else if (m.action === 'submit') res = await submitListing(p);
+    else if (m.action === 'advert') res = await submitAdvert(p);
     else if (m.action === 'login') {
       await authentication.promptLogin({ mode: 'login' });
       res = { ok: true, data: { loggedIn: true } };

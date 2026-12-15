@@ -1,0 +1,349 @@
+// Site Admin HQ (15 Dec 2026): velo/backend/hq.web.js with pretend Wix parts and made up people,
+// plus checks that admin/hq.js, admin/hq-demo.js and velo/page-code/site-admin.js agree on every action.
+// Run: node --test velo/tests/
+import { beforeEach, mock, test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+import { reset, world } from "./wix-stand-ins.mjs";
+
+const hq = await import("backend/hq.web");
+const repo = join(dirname(fileURLToPath(import.meta.url)), "../..");
+const DAY = 864e5;
+
+// the backend logs every refusal with console.error; the tests expect lots of them
+beforeEach(() => {
+  reset();
+  mock.method(console, "error", () => {});
+});
+
+const put = (name, list) => {
+  const t = (world.tables[name] = world.tables[name] || new Map());
+  list.forEach((r) => {
+    const when = r._createdDate || new Date();
+    const row = Object.assign({ _id: `${name}-${t.size + 1}`, _createdDate: when, _updatedDate: when }, r);
+    t.set(row._id, row);
+  });
+};
+const rows = (name) => [...(world.tables[name] || new Map()).values()];
+const good = (r) => {
+  assert.equal(r.ok, true, r.error);
+  return r.data;
+};
+const bad = (r, text) => {
+  assert.equal(r.ok, false, "it should have been refused");
+  assert.match(r.error, text);
+};
+const daysAgo = (n) => new Date(Date.now() - n * DAY);
+const asAdmin = () => {
+  world.member = { _id: "jack", loginEmail: "site.admin@example.com", firstName: "Jack", lastName: "Example" };
+  world.admin = true;
+};
+const asMember = (id = "m1") => {
+  world.member = { _id: id, loginEmail: `${id}@example.com`, firstName: "Pat" };
+  world.admin = false;
+};
+
+/* ---------- who can open it ---------- */
+
+test("the home check says who is looking, and tells a non admin nothing else", async () => {
+  assert.deepEqual(good(await hq.getAdminHome()), { loggedIn: false, admin: false });
+  asMember();
+  put("Members/PrivateMembersData", [{ _id: "m1", loginEmail: "m1@example.com" }]);
+  assert.deepEqual(good(await hq.getAdminHome()), { loggedIn: true, admin: false });
+  asAdmin();
+  const h = good(await hq.getAdminHome());
+  assert.equal(h.admin, true);
+  assert.equal(h.first, "Jack");
+});
+
+test("every other HQ read and action refuses anyone who is not the admin, and changes nothing", async () => {
+  put("ProgrammeUploads", [{ _id: "u1", status: "Held", title: "Running order" }]);
+  put("ForumProfiles", [{ _id: "fp1", memberId: "m2", title: "Sam" }]);
+  const before = JSON.stringify(world.tables);
+  const calls = Object.keys(hq).filter((k) => k !== "getAdminHome");
+  assert.equal(calls.length, 9);
+  for (const name of calls) {
+    world.member = null;
+    bad(await hq[name]({ id: "u1", a: "live", memberId: "m2", blocked: true, audience: "all", heading: "Hi", kind: "thread" }), /Please log in first/);
+    asMember();
+    bad(await hq[name]({ id: "u1", a: "live", memberId: "m2", blocked: true, audience: "all", heading: "Hi", kind: "thread" }), /site admin only/);
+  }
+  assert.equal(JSON.stringify(world.tables), before);
+});
+
+test("the admin log in email comes from the Wix secret, and is not written in any HQ file", async () => {
+  for (const f of ["velo/backend/hq.web.js", "admin/hq.html", "admin/hq.js", "velo/page-code/site-admin.js"]) {
+    const src = readFileSync(join(repo, f), "utf8");
+    assert.doesNotMatch(src, /[\w.+-]+@(?!example\.com)[\w-]+\.[\w.]+/, `${f} has an email address in it`);
+  }
+  world.member = { _id: "j2", loginEmail: "Jack.Admin@Example.com" };
+  world.admin = false;
+  assert.equal(good(await hq.getAdminHome()).admin, false, "no secret, no role: not admin");
+  world.secrets.adminLoginEmail = " jack.admin@example.com ";
+  assert.equal(good(await hq.getAdminHome()).admin, true, "the secret matches, whatever the capitals");
+  world.member = { _id: "j3", loginEmail: "" };
+  assert.equal(good(await hq.getAdminHome()).admin, false, "an empty email never matches");
+});
+
+/* ---------- home ---------- */
+
+test("home counts everything that needs me, and the sign ups", async () => {
+  asAdmin();
+  put("Members/PrivateMembersData", [{ _createdDate: daysAgo(0) }, { _createdDate: daysAgo(10) }, { _createdDate: daysAgo(90) }]);
+  put("ForumThreads", [{ reportCount: 2 }, { reportCount: 1, hidden: true }, { reportCount: 0 }]);
+  put("ForumPhotos", [{ reportCount: 1 }]);
+  put("ForumComments", [{ reportCount: 0 }]);
+  put("ForumGroups", [{ status: "suggested" }, { status: "active" }]);
+  put("ForumProfiles", [{ memberId: "a" }, { memberId: "b" }]);
+  put("TeamVolunteers", [{ status: "waiting" }, { status: "active" }, { status: "none" }]);
+  put("TeamWork", [{ status: "sent" }, { status: "live" }]);
+  put("Traders", [{ status: "pending" }, { status: "live", pending: { about: "New words" } }, { status: "live", pending: {} }]);
+  put("AdvertBookings", [{ stage: "new" }, { stage: "artwork" }, { stage: "paid" }]);
+  put("BusinessEmails", [{ status: "failed" }, { status: "held" }, { status: "sent" }]);
+  put("ProgrammeUploads", [{ status: "Held" }, { status: "Reported" }, { status: "Live" }]);
+  put("ContactMessages", [{ email: "a@example.com" }, { email: "b@example.com", repliedOn: new Date() }, { email: "" }]);
+  put("contactForm", [{ email: "old@example.com", _createdDate: daysAgo(80) }, { email: "c@example.com" }]);
+  const h = good(await hq.getAdminHome());
+  assert.deepEqual(h.attention, {
+    forumReports: 2, groupsWaiting: 1, volunteerSignups: 1, volunteerWork: 1, traderApplications: 1, traderChanges: 1,
+    advertBookings: 2, contactUnanswered: 2, emailsFailed: 2, uploadsWaiting: 2
+  });
+  assert.deepEqual(h.signups, { members: 3, week: 1, month: 2, profiles: 2, volunteers: 2, traders: 2, adverts: 3, tripGroups: 0 });
+});
+
+/* ---------- members ---------- */
+
+test("members show which parts of the site each one uses", async () => {
+  asAdmin();
+  put("Members/PrivateMembersData", [
+    { _id: "m1", firstName: "Amy", lastName: "Hart", loginEmail: "Amy.Hart@example.com", _createdDate: daysAgo(1) },
+    { _id: "m2", firstName: "Ben", loginEmail: "ben@example.com", _createdDate: daysAgo(3) },
+    { _id: "m3", nickname: "cara", loginEmail: "cara@example.com", _createdDate: daysAgo(20) },
+    { _id: "m4", firstName: "Dev", loginEmail: "dev@example.com", _createdDate: daysAgo(40) },
+    { _id: "m5", firstName: "Eve", loginEmail: "eve@example.com", _createdDate: daysAgo(60) }
+  ]);
+  put("MemberTrips", [{ memberId: "m1" }]);
+  put("MemberMustSee", [{ memberId: "m1" }]);
+  put("ForumProfiles", [{ memberId: "m2" }]);
+  put("ForumThreads", [{ authorId: "m2" }]);
+  put("TeamVolunteers", [{ memberId: "m3", status: "active" }, { memberId: "m4", status: "none" }]);
+  put("Traders", [{ memberId: "m5", status: "sentBack" }]);
+  put("AdvertBookings", [{ contactEmail: "amy.hart@example.com" }]);
+  put("TripGroups", [{ members: [{ memberId: "m3" }] }]);
+  put("contactForm", [{ email: "DEV@example.com" }]);
+  const m = good(await hq.getMembersAdmin());
+  assert.equal(m.total, 5);
+  assert.equal(m.weeks.length, 8);
+  assert.deepEqual(m.list.map((x) => x.id), ["m1", "m2", "m3", "m4", "m5"], "newest first");
+  const uses = Object.fromEntries(m.list.map((x) => [x.id, x.uses]));
+  assert.deepEqual(uses, { m1: ["hub", "adverts"], m2: ["forum", "posters"], m3: ["volunteers", "tripGroups"], m4: ["contact"], m5: [] });
+  assert.equal(m.none, 1);
+  assert.equal(m.list[0].name, "Amy Hart");
+  assert.equal(m.list[2].name, "cara");
+  assert.equal(m.areas.find((a) => a.key === "hub").members, 1);
+  assert.equal(m.areas.find((a) => a.key === "traders").members, 0, "a trader who was sent back is not counted");
+});
+
+/* ---------- notices ---------- */
+
+test("a group notice checks the count first, then goes to that group only, and is logged", async () => {
+  asAdmin();
+  put("MemberTrips", [{ memberId: "m1" }, { memberId: "m1" }]);
+  put("MemberHangar", [{ memberId: "m2" }]);
+  put("ForumProfiles", [{ memberId: "m3" }, { memberId: "m4", blocked: true }]);
+  const check = good(await hq.sendGroupNotice({ audience: "hub", check: true }));
+  assert.deepEqual(check, { audience: "hub", count: 2 });
+  assert.equal(rows("MemberUpdates").length, 0, "checking sends nothing");
+  const sent = good(await hq.sendGroupNotice({ audience: "hub", heading: "Cosford tickets", body: "On sale now", link: "/cosford" }));
+  assert.equal(sent.sent, 2);
+  const notes = rows("MemberUpdates");
+  assert.deepEqual(notes.map((n) => n.memberId).sort(), ["m1", "m2"]);
+  notes.forEach((n) => {
+    assert.equal(n.kind, "site");
+    assert.equal(n.read, false);
+    assert.equal(n.link, "/cosford");
+  });
+  assert.match(rows("AdminLog")[0].title, /Notice sent to 2 Airshow Hub users: Cosford tickets/);
+  assert.equal(rows("AdminLog")[0].source, "Site admin HQ");
+  assert.equal(good(await hq.sendGroupNotice({ audience: "forum", check: true })).count, 1, "blocked members are left out");
+});
+
+test("a notice refuses a missing heading, a bad link, an unknown group or an empty group", async () => {
+  asAdmin();
+  put("Members/PrivateMembersData", [{ _id: "m1" }]);
+  bad(await hq.sendGroupNotice({ audience: "everyone", heading: "Hi" }), /Pick who the notice is for/);
+  bad(await hq.sendGroupNotice({ audience: "all", heading: "  " }), /Give the notice a heading/);
+  bad(await hq.sendGroupNotice({ audience: "all", heading: "Hi", link: "javascript:alert(1)" }), /must start with https/);
+  bad(await hq.sendGroupNotice({ audience: "all", heading: "Hi", link: "http://example.com" }), /must start with https/);
+  bad(await hq.sendGroupNotice({ audience: "traders", heading: "Hi" }), /Nobody is in that group yet/);
+  assert.equal(rows("MemberUpdates").length, 0);
+});
+
+test("a notice to every member reaches past the first thousand, in batches", async () => {
+  asAdmin();
+  put("Members/PrivateMembersData", Array.from({ length: 1203 }, (_, i) => ({ _id: `m${i}` })));
+  assert.equal(good(await hq.sendGroupNotice({ audience: "all", heading: "Season dates" })).sent, 1203);
+  assert.equal(new Set(rows("MemberUpdates").map((n) => n.memberId)).size, 1203);
+});
+
+/* ---------- inbox and emails ---------- */
+
+test("the inbox joins both contact boxes, newest first, and counts what waits", async () => {
+  asAdmin();
+  put("ContactMessages", [{ _id: "c1", name: "Ruth", email: "ruth@example.com", message: "Parking?", _createdDate: daysAgo(2) }]);
+  put("contactForm", [
+    { _id: "f1", firstName: "Kev", lastName: "B", email: "kev@example.com", subject: "Adverts", body: "Price?", _createdDate: daysAgo(1) },
+    { _id: "f2", name: "No email", message: "Map broken", _createdDate: daysAgo(3) },
+    { _id: "f3", name: "Jo", email: "jo@example.com", repliedOn: new Date(), _createdDate: daysAgo(4) }
+  ]);
+  const r = good(await hq.getInbox());
+  assert.deepEqual(r.list.map((m) => [m.id, m.box]), [["f1", "contactForm"], ["c1", "contact"], ["f2", "contactForm"], ["f3", "contactForm"]]);
+  assert.equal(r.list[0].name, "Kev B");
+  assert.equal(r.list[0].topic, "Adverts");
+  assert.equal(r.list[0].message, "Price?");
+  assert.equal(r.waiting, 2, "replied and no email are not waiting");
+});
+
+test("the email log marks a send that never finished, and hides addresses of emails to me", async () => {
+  asAdmin();
+  put("BusinessEmails", [
+    { _id: "e1", title: "Stuck", status: "sending", toEmail: "a@example.com", _createdDate: new Date(Date.now() - 20 * 6e4) },
+    { _id: "e2", title: "Going now", status: "sending", toEmail: "b@example.com", _createdDate: new Date(Date.now() - 2 * 6e4) },
+    { _id: "e3", title: "Alert", status: "sent", toJack: true, toEmail: "private@example.com" },
+    { _id: "e4", title: "Broke", status: "failed", error: "No answer", toEmail: "c@example.com" }
+  ]);
+  const r = good(await hq.getEmailLog());
+  const by = Object.fromEntries(r.list.map((e) => [e.id, e]));
+  assert.equal(by.e1.status, "stuck");
+  assert.equal(by.e1.canRetry, true);
+  assert.match(by.e1.error, /did not finish/);
+  assert.equal(by.e2.status, "sending");
+  assert.equal(by.e2.canRetry, false);
+  assert.equal(by.e3.toEmail, "", "my own address is not shown");
+  assert.equal(by.e4.canRetry, true);
+  assert.deepEqual(r.counts, { sentMonth: 1, failed: 1, held: 0, sending: 2 });
+});
+
+/* ---------- forum ---------- */
+
+test("forum lists count only what is showing, and bring hidden items back", async () => {
+  asAdmin();
+  put("ForumThreads", [{ _id: "t1", title: "Hidden one", hidden: true, hiddenBy: "Admin" }, { _id: "t2", title: "Showing", reportCount: 1 }]);
+  put("ForumPhotos", [{ _id: "p1", title: "Spitfire", image: "wix:image://v1/abc.jpg/abc.jpg#originWidth=10" }]);
+  put("ForumProfiles", [{ memberId: "m1", title: "Amy", blocked: true }, { memberId: "m2", title: "Ben" }]);
+  const f = good(await hq.getForumAdmin());
+  assert.equal(f.counts.threads, 1);
+  assert.equal(f.counts.blocked, 1);
+  assert.equal(f.photos[0].url, "https://static.wixstatic.com/media/abc.jpg");
+  bad(await hq.restoreForumItem({ kind: "page", id: "t1" }), /Pick a post, photo or comment/);
+  bad(await hq.restoreForumItem({ kind: "thread", id: "nope" }), /That item has gone/);
+  assert.equal(good(await hq.restoreForumItem({ kind: "thread", id: "t1" })).hidden, false);
+  assert.equal(world.tables.ForumThreads.get("t1").hidden, false);
+  assert.match(rows("AdminLog").at(-1).title, /Forum thread shown again: Hidden one/);
+});
+
+test("a forum ban sets blocked on their profile, and I can't block myself", async () => {
+  asAdmin();
+  put("ForumProfiles", [{ _id: "fp1", memberId: "m2", title: "Ben" }, { _id: "fp2", memberId: "jack", title: "Jack" }]);
+  assert.deepEqual(good(await hq.setForumBlocked({ memberId: "m2", blocked: true })), { memberId: "m2", blocked: true });
+  assert.equal(world.tables.ForumProfiles.get("fp1").blocked, true);
+  assert.equal(good(await hq.setForumBlocked({ memberId: "m2", blocked: false })).blocked, false);
+  assert.equal(good(await hq.setForumBlocked({ memberId: "m2", blocked: "yes" })).blocked, false, "only true blocks");
+  bad(await hq.setForumBlocked({ memberId: "jack", blocked: true }), /can't block your own account/);
+  bad(await hq.setForumBlocked({ memberId: "m9", blocked: true }), /no forum profile yet/);
+  bad(await hq.setForumBlocked({}), /Pick a member/);
+});
+
+/* ---------- Airshow Hub ---------- */
+
+test("held and flagged programme photos wait for me, and put live or remove sets their status", async () => {
+  asAdmin();
+  put("ProgrammeUploads", [
+    { _id: "u1", status: "Held", title: "Page 2", photo: "wix:image://v1/run.jpg/run.jpg" },
+    { _id: "u2", status: "Reported", title: "Board", reports: 2 },
+    { _id: "u3", status: "Live", title: "Already live" }
+  ]);
+  const h = good(await hq.getHubAdmin());
+  assert.deepEqual(h.uploads.map((u) => u.id).sort(), ["u1", "u2"]);
+  assert.equal(h.uploads.find((u) => u.id === "u1").url, "https://static.wixstatic.com/media/run.jpg");
+  assert.equal(h.counts.uploadsWaiting, 2);
+  bad(await hq.decideUpload({ id: "u1", a: "publish" }), /Pick put live or remove/);
+  bad(await hq.decideUpload({ id: "gone", a: "live" }), /That photo has gone/);
+  assert.equal(good(await hq.decideUpload({ id: "u1", a: "live" })).status, "Live");
+  assert.equal(good(await hq.decideUpload({ id: "u2", a: "remove" })).status, "Removed");
+  assert.equal(world.tables.ProgrammeUploads.get("u2").status, "Removed");
+  assert.equal(rows("AdminLog").length, 2);
+});
+
+/* ---------- the screen, the example data and the page code agree ---------- */
+
+const read = (f) => readFileSync(join(repo, f), "utf8");
+
+function loadDemo() {
+  const store = new Map();
+  const win = { sessionStorage: { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) } };
+  win.window = win;
+  vm.runInNewContext(read("admin/hq-demo.js"), win);
+  return win.HQDEMO;
+}
+
+function hqActions() {
+  const src = read("admin/hq.js");
+  const names = new Set();
+  for (const m of src.matchAll(/(?<![.\w])call\('(\w+)'/g)) names.add(m[1]);
+  for (const m of src.matchAll(/\bact\(\w+,'(\w+)'/g)) names.add(m[1]);
+  return names;
+}
+
+test("every action the HQ screen asks for is on the site-admin list and in the example data", async () => {
+  const names = hqActions();
+  assert.ok(names.size >= 40, `found only ${names.size} actions`);
+  const page = read("velo/page-code/site-admin.js");
+  const block = page.slice(page.indexOf("const HQ = {"), page.indexOf("};", page.indexOf("const HQ = {")));
+  const allowed = new Set([...block.matchAll(/^\s+(\w+):/gm)].map((m) => m[1]));
+  const demo = loadDemo();
+  for (const n of names) {
+    assert.ok(allowed.has(n), `site-admin.js does not pass on "${n}"`);
+    const answer = await demo.answer(n, {}).then(() => "ok", (e) => e.message);
+    assert.notEqual(answer, "Unknown request.", `hq-demo.js does not answer "${n}"`);
+  }
+  for (const n of allowed) assert.ok(names.has(n) || n === "login", `site-admin.js passes on "${n}", which the HQ never asks for`);
+  assert.equal(await demo.answer("wipeEverything", {}).then(() => "ok", (e) => e.message), "Unknown request.");
+});
+
+test("the example data has made up people only", () => {
+  const src = read("admin/hq-demo.js");
+  const emails = [...src.matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g)].map((m) => m[0]);
+  emails.forEach((e) => assert.match(e, /@example\.com$/));
+  assert.doesNotMatch(src, /skedge/i);
+});
+
+test("the HQ escapes member text and only shows web pictures and links", () => {
+  const win = { document: { referrer: "", getElementById: () => null }, location: {} };
+  win.window = win;
+  win.parent = win;
+  vm.runInNewContext(read("admin/hq.js"), win);
+  const { esc, safeUrl, wixImage } = win.HQ;
+  assert.equal(win.HQ.LIVE, false, "a page on its own is the preview");
+  assert.equal(esc(`<img src=x onerror="alert('1')">`), "&lt;img src=x onerror=&quot;alert(&#39;1&#39;)&quot;&gt;");
+  assert.equal(esc(null), "");
+  assert.equal(safeUrl("javascript:alert(1)"), "");
+  assert.equal(safeUrl('https://example.com/a" onerror="x'), "");
+  assert.equal(safeUrl("data:image/png;base64,AAAA"), "");
+  assert.equal(safeUrl("https://static.wixstatic.com/media/a.jpg"), "https://static.wixstatic.com/media/a.jpg");
+  assert.equal(safeUrl("../forum-img/spitfire.webp"), "../forum-img/spitfire.webp");
+  assert.equal(wixImage("wix:image://v1/abc.jpg/abc.jpg#originWidth=1"), "https://static.wixstatic.com/media/abc.jpg");
+});
+
+test("the HQ page loads its scripts in the order the Volunteers tab needs", () => {
+  const html = read("admin/hq.html");
+  const order = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(order, ["../team-demo.js", "../team-api.js", "hq-demo.js", "hq.js", "../team-admin.js"]);
+  for (const id of ["locked", "lockMsg", "lockBtn", "adminView", "suList", "queue", "vols", "reqForm", "noteForm", "liveList", "log", "toast", "resetDemo"]) {
+    assert.match(html, new RegExp(`id="${id}"`), `team-admin.js needs #${id}`);
+  }
+  assert.match(html, /<!-- mobile-fit -->\s*<\/body>/);
+});

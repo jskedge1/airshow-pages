@@ -32,7 +32,9 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 | Airshow traders directory, the visitor side: trader finder, tips and a link to the trader plans (Wix page /airshow-traders, page code velo/page-code/airshow-traders.js; new layout live 30 Oct 2026, shown by the header element since 30 Oct 2026, so it grows with the page; messages go through #airshowAuto) | https://jskedge1.github.io/airshow-pages/traders/directory.html |
 | Trader Hub, trader log in and dashboard (Wix page /trader-hub, page code velo/page-code/trader-hub.js) | https://jskedge1.github.io/airshow-pages/traders/trader-hub.html |
 | Trader admin, Jack only (Wix page /trader-admin, members only, page code velo/page-code/trader-admin.js) | https://jskedge1.github.io/airshow-pages/traders/admin.html |
-| Admin board, Jack only (Wix page /site-admin, members only, page code velo/page-code/site-admin.js) | https://jskedge1.github.io/airshow-pages/admin/board.html |
+| Site Admin HQ, Jack only (Wix page /site-admin, members only, page code velo/page-code/site-admin.js; backend velo/backend/hq.web.js) | https://jskedge1.github.io/airshow-pages/admin/hq.html |
+| Admin board, Jack only (Wix page /site-admin?view=board, members only, page code velo/page-code/site-admin.js) | https://jskedge1.github.io/airshow-pages/admin/board.html |
+| Command Centre, Jack only (Wix page /site-admin?view=command, members only, page code velo/page-code/site-admin.js) | https://jskedge1.github.io/airshow-pages/admin/command.html |
 | Privacy, cookies and terms (Wix page /policies, linked from the footer). Six policies in one tabbed page in the original Our Policies design (banner photos in policies-img/), built from the text files in policies-src/ by tools-policies.py. The same text is in the CMS collection "UK Air Show Guide Policy's" for the /ourpolicys list page, so change both. | https://jskedge1.github.io/airshow-pages/policies.html |
 | Train to Clacton, Greater Anglia train route page (Wix page /train-to-clacton, hidden from the menu; opened by the "Train route details" button in the Clacton page's By train topic; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/clacton.html |
 | Clacton by Road, road map and car park page (Wix page /clacton-by-road, hidden from the menu; opened by the "Road map and car parks" button in the Clacton page's Driving to Clacton topic; built in a Claude session from the Clacton by-road preview) | https://jskedge1.github.io/airshow-pages/road-routes/clacton.html |
@@ -67,11 +69,11 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 | Plan From Your Door journey planner (7 Nov 2026), one shared script used by the Public Transport page (under the hero, with a show picker that follows the planner box) and the Getting There tab of all 12 feature show pages (`<div class="ukag-jp" data-show="clacton">`, placed above Choose a topic). Visitor types a town or postcode (postcodes.io, free, no key) and gets the likely trains, changes and companies to the show station, then the last leg, with links to National Rail for exact times, Google Maps for the bit from the front door, live departures, the train route page and the show guide. Also shows the lines into each show station and the changes from 14 big cities. Rail map, typical times and last legs live in STA, LINES and SHOWS at the top of the file; preview in previews/journey-planner/ | https://jskedge1.github.io/airshow-pages/journey-planner.js |
 | Bus route maps, every route by show (Wix page /bus-route made 30 Oct 2026, hidden from the menu, embed ID html12, page code velo/page-code/bus-route.js; live since 30 Oct 2026, 2800px tall on desktop and 4700px on phones) | https://jskedge1.github.io/airshow-pages/bus-routes/index.html |
 | Community, the Community section's own page: sign up and get involved intro, tabs (Every page, Sign up and plan, Chat and share, Watch and read, Help out, Traders and businesses, Contact) with photo tiles linking to all 14 Community pages, Start Simple Build Up steps, what a free account gets you and a Before You Join FAQ. `?tab=help` (or plan, chat, watch, biz, talk) opens a tab. Wix page /community made 3 Nov 2026 by copying Join The Team, embed comp-mw16b1zz1 by website address, path in AE_GH_PAGES. The "UK Airshow Guide header menu" custom code has ["Community Home","/community"] as the first Community item and its flag set to 1, so the Community tab opens /community (live 3 Nov 2026). The copied menu in bus-routes-src/header-block.html still has the old Community button | https://jskedge1.github.io/airshow-pages/community.html |
-| My Profile, one profile for the whole account with tabs: Overview, My Log Ins (every part of the site on the one Wix account, with signed up / not joined yet / waiting), My Airshow Hub, Airshow Forum, Volunteer Hub, Trader Hub and Settings, plus edit profile and photo (saved to the forum profile, so both always match). Wix page /my-profile made 3 Nov 2026 by copying Volunteer Hub, box html1 (1920 tall), page code velo/page-code/my-profile.js, backend velo/backend/profile.web.js (reads hub, forum, team and trader records, writes only through forum.web.js). Live 3 Nov 2026 and now the header log in: the account button (My Profile, or the member's name) opens /my-profile on desktop and phone, My Profile is first in its drop down, and the separate Airshow Forum header button (.fm, F1 COMMS) was removed; Airshow Forum moved into the Community drop down. search/header-search.js places its button before .acct when .fm is missing. Opened on its own it shows an example member | https://jskedge1.github.io/airshow-pages/my-profile.html |
+| My Profile, one profile for the whole account and the one log in for the site (see One log in, 15 Dec 2026). Tabs in this order: Airshow Hub, Airshow Forum, Become a volunteer (Volunteer Hub once joined), Become a trader (Trader Hub once listed), Settings, then Admin last, for admins only. A strip above the tabs shows each area as signed up / waiting / not joined yet, and the bell in the profile header opens notifications. Plus edit profile and photo (saved to the forum profile, so both always match). Wix page /my-profile made 3 Nov 2026 by copying Volunteer Hub, box html1 (1920 tall), page code velo/page-code/my-profile.js, backend velo/backend/profile.web.js (reads hub, forum, team and trader records, writes only through forum.web.js). Live 3 Nov 2026 and now the header log in: the account button (My Profile, or the member's name) opens /my-profile on desktop and phone, My Profile is first in its drop down, and the separate Airshow Forum header button (.fm, F1 COMMS) was removed; Airshow Forum moved into the Community drop down. search/header-search.js places its button before .acct when .fm is missing. Opened on its own it shows an example member | https://jskedge1.github.io/airshow-pages/my-profile.html |
 | Airshow Blog (3 Dec 2026): latest posts with topic filters and search, a post reader with links back to the guide and share buttons, social posts (Facebook, Instagram, YouTube) and Carry On Planning photo tiles. Posts written in the Wix Blog app load live (anonymous visitor token, same as Airshow News); the three posts and social cards in the page are the fallback. Built from the airshow-blog project (build.py writes this file and blog-img/). Wix page /blog: the Wix Blog app's own page, reused because of the 100 page limit, with the feed hidden and one HTML embed by website address in a normal box (fit-frame.js grows it, not in AE_GH_PAGES because the page uses #post- addresses). Page code velo/page-code/airshow-blog.js passes ?post= to the box. The page is still members only in Wix (checked 12 Dec 2026), so the /blog to /airshow-news redirect stays until its permissions are set to everyone. The example social cards were removed on 12 Dec 2026: with no posts in `SOCIAL` the section shows only the Follow The Guide links, so add real posts there (and in the airshow-blog project, or the next build brings the examples back). Under Community in the menu as Airshow Blog, and a tile in the Watch and read tab of /community | https://jskedge1.github.io/airshow-pages/airshow-blog.html |
 | Just Jane (3 Dec 2026): black and gold page on working with Bomber County Books and author Jessica Ingle-Wood, how the guide helps small independent aviation businesses, the story behind the novel and where the profits go. Photos in just-jane-img/, film and poster from small-business-img/. No Wix page of its own: the Wix Blog post "Just Jane" links to this address | https://jskedge1.github.io/airshow-pages/just-jane.html |
 | Supporting Small Businesses (3 Dec 2026): Just Jane novel and film, the Aviation Heritage section (Restoration Projects box opens the restoration preview, museum guide box shows as on its way until that guide exists), who the guide wants to work with and how it works. Boxes fade out then open in the same tab, like the hub's forum tab. Photos in small-business-img/ (full github.io addresses, as the page is shown through AE_GH_PAGES). Wix page /supporting-small-businesses made 4 Dec 2026 by copying Join The Team, embed html12 by website address, path in AE_GH_PAGES, live 4 Dec 2026. In the Community menu after Airshow Traders through its own custom code snippet "UK Airshow Guide header menu: Supporting Small Businesses link" (the main header menu snippet is at Wix's 15,000 character limit, so new menu items need their own snippet like this or the Meet Pip one). Also a tile in the Traders and businesses tab of /community, in the footer and in site search | https://jskedge1.github.io/airshow-pages/supporting-small-businesses.html |
-| Join The Team, the volunteer page: how it works, the eight roles, what you get back, a few things I ask and a message builder (Wix page /join-the-team, under Community in the menu; embed html1 by website address) | https://jskedge1.github.io/airshow-pages/join-the-team.html |
+| Join The Team, the volunteer page: the mission, Pick your show (13 featured shows, plus 36 smaller shows in a closed panel), What you could do (the eight roles), How it works (seven steps), We look after our volunteers with A few things I ask, Your own log in (screens of the Volunteer Hub) and Ready to join, with Join the team buttons that carry the shows and roles picked on the page (Wix page /join-the-team, under Community in the menu; embed html1 by website address) | https://jskedge1.github.io/airshow-pages/join-the-team.html |
 | Volunteer Hub, volunteer log in and dashboard (Wix page /volunteer-hub, under Community in the menu, page code velo/page-code/volunteer-hub.js) | https://jskedge1.github.io/airshow-pages/volunteer-hub.html |
 | Team Admin, Jack only (Wix page /team-admin, hidden from the menu but listed in the Community extra paths so the menu highlights, members only, page code velo/page-code/team-admin.js) | https://jskedge1.github.io/airshow-pages/team-admin.html |
 | How My Airshow Hub works and how to join (Wix page /how-my-airshow-hub-works, live 3 Nov 2026, copied from Join The Team, embed html12 by website address, path in AE_GH_PAGES, under Community in the menu as How The Hub Works; screens in join-img/) | https://jskedge1.github.io/airshow-pages/join-my-airshow-hub.html |
@@ -299,7 +301,7 @@ fields, plus `pending` for changes waiting for Jack, `status` pending, live, sen
 (one item per trader per airshow; changes go live straight away). A listing sent before the trader makes an account is
 linked the first time they log in with the same email. Photos upload to the Media folder /traders/<slug>.
 Opened on their own (not inside Wix) the three pages show example data so the design can be checked.
-Phase 2: Wix Pricing Plans (plans set up but switched off until Jack says go), show day updates, offers, messages and emails.
+Phase 2 (emails, paid plans, advert bookings, reminders) is built but not live yet: see `velo/BUSINESS-SIGNUP.md`.
 
 Wix editor setup for the traders pages (done 25 Oct 2026, saved, not published):
 - /airshow-traders, /trader-hub and /trader-admin are hidden from the menu. /trader-admin is set to site members only.
@@ -315,7 +317,7 @@ above the drop downs: `<ukag-show-traders data-show="cosford" data-name="The RAF
 drink first and Headliners leading, in a sideways rail (arrows and swipe) so the page height stays the same however many
 traders join. Data comes from the public feed `https://www.ukairshowguide.co.uk/_functions/showTraders?show=<id>`
 (`velo/backend/http-functions.js`, which calls `getShowTraders` in `traders.web.js`). Show ids match the backend SHOWS list
-(gransden.html uses little-gransden; Headcorn has no traders list yet). If the feed can't be reached or nobody has listed the
+(gransden.html uses little-gransden). If the feed can't be reached or nobody has listed the
 show, a short "first traders are on their way" note shows instead. Add `?tdemo=1` to a page address to check the layout with
 example traders; visitors never see those.
 
@@ -338,11 +340,109 @@ section taller than the embed. /team-admin is set to members only. Backend web m
 The site footer and site search do not list these pages yet: add Join The Team and Volunteer Hub to footer.html (About) and
 tools-search.py (Community) once the site has been published with the new pages.
 
+### One join route (15 Dec 2026)
+
+The route is now: Join the team page, sign up or log in, tick roles, Jack approves in Team Admin, welcome email, Volunteer Hub.
+- Join page: the hero button, the sticky Join the team link, the How it works button and the Ready to join section all link
+  (target _top) to `https://www.ukairshowguide.co.uk/volunteer-hub?join=1&roles=<keys>&shows=<keys>`. "I would like to do this"
+  on a role, or a tap on a show tile, adds or removes it in the You picked bar (under Pick your show, under the role picker and in
+  Ready to join), which feeds `roles` and `shows`. Role keys: expert, photo, video, blog,
+  social, tube, spot, org (`T.ROLE_KEYS` in team-demo.js turns them into role names). Ready to join shows the three steps; the old
+  message builder is gone and email is one line, "Rather email me? contactus@ukairshowguide.co.uk".
+- Shows (redesign, 15 Dec 2026): Pick your show on the Join page is a grid of the 13 featured shows. Picked shows go in the link as
+  `&shows=<keys>` beside `&roles=`, for example `/volunteer-hub?join=1&roles=photo,blog&shows=riat,duxford`. Show keys: riat,
+  cosford (The RAF Air Show), duxford, shuttleworth, gransden, eastbourne, clacton, wales, midlands, blackpool, southport, ayr,
+  headcorn (`T.SHOW_KEYS` in team-demo.js turns them into the show names the backend accepts). The You picked bar lists shows and
+  roles, and the hub ticks both in the Ask to join form.
+- Smaller shows (15 Dec 2026): under the featured tiles, a closed "Smaller shows and local displays (36)" panel (a `<details>`)
+  lists the 36 non featured shows from uk-airshow-calendar.html, alphabetical, names only until each gets a page. They go in the
+  same `&shows=` list by key (for example `shows=riat,popham`), and the panel's bar says how many smaller shows are picked ("1 picked") so they are not missed when it is closed. Names and keys are
+  `T.SMALL_SHOWS` and `T.SMALL_SHOW_KEYS` in team-demo.js; `T.SHOWS` and `T.SHOW_KEYS` stay the 13 featured. The same lists are in
+  velo/page-code/volunteer-hub.js (`SMALL_SHOW_KEYS`) and velo/backend/team.web.js (`SMALL_SHOWS`, accepted for profile, ask to join,
+  sent work and Jack's requests). Team Admin's request picker groups them under Featured shows and Smaller shows. When a smaller show
+  moves to featured or a new one is added, change the Join page (its tiles and `SMALL` list) and these three files.
+- Screens of the hub on the Join page (Your own log in): join-img/vhub-overview, vhub-send, vhub-wetransfer, vhub-profile and
+  vhub-work (.webp, 1200px or less), each with a -phone version (700px wide) that the page swaps in on phones. They were taken from
+  the volunteer-hub.html preview with the example volunteer Sam, with the purple preview banner and the Team admin button hidden.
+  Retake them if the hub changes. join-img/jack-care.webp is a 700px copy of team-img/jack.webp for the page.
+- URL params: the hub embed cannot see the Wix page address, so `velo/page-code/volunteer-hub.js` reads `wixLocation.query` and
+  adds `joinAsk: {join, roles, shows}` to the 'me', 'prompt' and 'login' answers (unknown keys are dropped). Outside Wix (or before that page code is pasted in)
+  volunteer-hub.js reads its own address instead, so `volunteer-hub.html?join=1&roles=photo,video&shows=riat` works in the preview.
+- Hub: with join=1 and nobody logged in, it picks the I'm new tab and opens the Wix sign up window straight away. Logged in with
+  no team record (status none), the Ask to join form opens with those roles and shows ticked. Status waiting shows "Thanks, you are on the
+  list" and says I will email them when they are switched on.
+- Profile: What I want to do (roles) at the top, then Shows I go to, then credit details, saved with the 'profile' action. Under
+  it, and under Send something, is the WeTransfer panel.
+- WeTransfer panel: Open WeTransfer (new tab), Copy email (copies contactus@ukairshowguide.co.uk, shows Copied, or shows the
+  address if the browser blocks copying), three short steps, and a box to paste the we.tl or wetransfer.com link. That goes in as
+  work through the 'send' action (kind photo or video, link, show, title). Free WeTransfer cannot fill in the address, so the
+  panel tells people to copy it.
+- Team Admin: New sign ups sits at the top of the page with a count, and lists everyone waiting with email, roles, shows, their
+  message and the date they applied. Approve is the 'vol' action with a: 'on'; Not now is a: 'later'. The note box has Email it
+  too, ticked by default. A line under New sign ups says honestly whether emails are set up (`emailsReady` and `emails` in the
+  admin answer).
+- Emails: Wix Triggered Emails from `wix-crm-backend`, IDs in the `EMAILS` constant at the top of team.web.js. An empty ID means
+  that email is skipped quietly; a failed email never stops the action and is written to TeamLog. Jack's alerts go to the contact
+  for contactus@ukairshowguide.co.uk (found with `contacts.queryContacts()`, or made with `contacts.createContact()`, both with
+  suppressAuth) by `triggeredEmails.emailContact()`. Volunteers get `triggeredEmails.emailMember()`.
+  - newSignup, to Jack when someone asks to join. Variables: name, email, roles, shows, message
+  - newWork, to Jack when work is sent. Variables: name, kind, title, show, link
+  - welcome, to the volunteer the first time Jack switches them on (not when a paused volunteer is switched back on).
+    Variables: firstName, hubLink (https://www.ukairshowguide.co.uk/volunteer-hub)
+  - message, to the volunteer when Jack saves a note with Email it too ticked; a note to everyone goes to every active
+    volunteer. Variables: firstName, text
+- The /volunteer-hub page code is already live (the browser console shows "Running the code for the Volunteer Hub page"), so it
+  only needs the updated file pasted over it.
+
+Jack's Wix steps (nothing here is live until these are done and the site is published):
+1. In the Wix dashboard, make four triggered emails (Marketing, Triggered Emails, or Developer Tools, Triggered Emails) named
+   newSignup, newWork, welcome and message, using the variables listed above. Publish each one.
+2. Copy each email's ID into `EMAILS` at the top of backend/team.web.js.
+3. Paste the updated velo/backend/team.web.js into backend/team.web.js.
+4. Paste velo/page-code/volunteer-hub.js into the /volunteer-hub page code and velo/page-code/team-admin.js into /team-admin.
+5. Push this repo so GitHub Pages has the new join-the-team.html, volunteer-hub.html, volunteer-hub.js, team-admin.html,
+   team-admin.js, team-api.js and team-demo.js, then publish the Wix site.
+6. Test with a spare account: Join the team, sign up, ask to join, Approve in Team Admin, check the welcome email arrives.
+
+## One log in (15 Dec 2026)
+
+Jack approved one log in for the whole site. Every log in or join button uses the one Wix member window, and people land on /my-profile.
+
+- Links from other pages: `/my-profile?tab=hub|forum|volunteer|trader|settings|admin&auth=login|signup`. The embed cannot see the
+  Wix address, so `velo/page-code/my-profile.js` reads `wixLocation.query`, adds the tab to its 'me' and 'login' answers as
+  `openTab`, and opens `authentication.promptLogin({ mode })` straight away when `auth` is set and nobody is logged in. After the
+  log in, `onLogin` makes the embed load the profile again. Opened on its own, my-profile.html reads `?tab=` from its own address.
+- The volunteer area's key is `team`, so `?tab=volunteer` opens it. Future member areas go after Become a trader in `TABS()`.
+  The Admin tab shows only when profile.web.js returns `forum.isAdmin` or `team.isAdmin`, and links to /site-admin,
+  /site-admin?view=board, /team-admin and /trader-admin.
+- Where the old tabs went: Overview and My Log Ins are the strip above the tabs; Notifications is the bell; Members and Messages
+  is inside the Forum tab; Airshow Passport and Next Show are inside the Airshow Hub tab; About Me and Contact Me are inside
+  Settings. Old `#overview`, `#logins`, `#msg`, `#passport`, `#contact` and `#notes` addresses still open the right place.
+- Not joined yet: Become a volunteer shows the sign up with roles and shows to pick (VROLES, VSHOWS, VSMALL, copied from
+  join-the-team.html, keys match team-demo.js), then goes to `/volunteer-hub?join=1&roles=..&shows=..`. Become a trader shows the
+  plans (TPLANS, copied from PLANS in advertise-with-us.html), then goes to `/advertise-with-us` (the form sits inside the embed, so a #list jump would not reach it). Change these in
+  my-profile.html too when the roles, shows or plans change.
+- These stay where they are, because people are in the middle of something, but use the same Wix window and offer Join free as
+  well as Log in: the hub guest block, Show Day Live (the mode now goes to the page code), the Volunteer Hub `?join=1` flow and the
+  Trader Hub (its own email and password form and its reset form are gone; the Account panel still sends a reset link).
+- Forum Join free and Log in links go to `/my-profile?tab=forum&auth=signup|login`. The old `community-forum?v=members` links
+  (footer, Questions and Answers) go to `/my-profile?tab=forum`; the forum never read `?v=`.
+
+Wix steps for Jack:
+1. /my-profile: replace the page code with velo/page-code/my-profile.js.
+2. /trader-hub: replace the page code with velo/page-code/trader-hub.js.
+3. Show Day: in the page code of every page with the board (velo/page-code/show-day-board.js) and in My Airshow Hub's page code
+   (velo/page-code/my-airshow-hub-showday.js), change the `promptLogin({ mode: 'login' })` line to the new one, so Join Free opens
+   the sign up side. Until then Join Free opens the log in side, which still has a sign up link.
+4. Header menu (custom code, at its limit): point any logged out Log in item at `/my-profile?auth=login` and any Join or Sign up
+   item at `/my-profile?auth=signup`. The account button already opens /my-profile.
+5. Push this repo so GitHub Pages has the new pages, then publish the Wix site and test with a spare account.
+
 ## Admin board (30 Oct 2026)
 
 `admin/board.html` is Jack's admin board in the Departures Board design: Departures (plans), Arrivals (sign ups),
 Flight Records (weekly log), Hangar (ideas) and Gate Checks (pages), with the live UK clock, site status and
-Publish and Take offline buttons. It shows on the Wix page /site-admin (hidden from the menu, members only) and talks
+Publish and Take offline buttons. It shows on the Wix page /site-admin?view=board (hidden from the menu, members only) and talks
 to `velo/backend/admin.web.js` through the page code `velo/page-code/site-admin.js` (postMessage, source `ukag-admin`).
 Every request checks the Admin role. Opened on its own the page shows example data only.
 
@@ -540,10 +640,28 @@ Traders (founding places, queue with Approve and Send back, plans, stalls, shows
 reported items with Hide and Keep), All pages (every live page with desktop, phone and tablet checks, plus every
 page in `admin/unpublished.json`), Plans and log, and Controls (publish, take offline, timed checks, links).
 The site is at the Wix 100 page limit, so it shares the hidden, members only Wix page /site-admin with the Departures Board:
-/site-admin opens the Command Centre and /site-admin?view=board opens the board. The page code `velo/page-code/site-admin.js`
+/site-admin?view=command opens the Command Centre and /site-admin?view=board opens the board (since 15 Dec 2026 plain /site-admin opens the Site Admin HQ below). The page code `velo/page-code/site-admin.js`
 points the embed html1 at the right file and routes messages (source `ukag-command` or `ukag-admin`) to `velo/backend/command.web.js`.
 Plans, log, checks, ideas and publishing reuse `admin.web.js`; trader approvals reuse `traders.web.js`.
 Traffic needs the `ukagApiKey` secret with Site Analytics read access. Opened on its own, the page shows a snapshot.
+
+## Site Admin HQ (15 Dec 2026)
+
+`admin/hq.html` is Jack's one admin page for the whole site, in the UK Airshow Guide design. Tabs: Home (everything
+waiting for Jack, sign ups, visits, newest members and forum posts), Members (every member, sign ups each week, which
+parts each member uses), Messages (contact inbox, reported chats, message one member, notice to a group), Emails
+(business emails that failed, stuck or were held, with Send again; volunteer emails), Forum (moderation queue, threads,
+block and unblock, photos), Volunteers (the Team Admin, same ids as before), Traders (applications, advert bookings,
+payments, every trader), Airshow Hub (programme photos waiting, trips, groups, crowd reports), Pages (editors, Wix
+links, publishing, page checks, Not Live Yet) and Board (plans, ideas, log).
+It shows on the hidden, members only Wix page /site-admin. The page code `velo/page-code/site-admin.js` points html1
+at `admin/hq.html` and routes its messages (source `ukag-hq`, plus `ukag-team` for the Volunteers tab) to
+`velo/backend/hq.web.js` and the existing web modules (command, admin, traders, business, team, forum).
+Every hq.web.js call checks the member is logged in and is the site admin (Admin role, or the login email saved as the
+Wix secret `adminLoginEmail`; no email is written in the code). Scripts: `admin/hq.js` draws the page and
+`admin/hq-demo.js` answers with made up example people when the page is opened outside Wix. Tests:
+`velo/tests/hq.test.mjs`. Add `#members`, `#forum` and so on to the address to open a tab.
+Before pasting site-admin.js into Wix, check the live forum.web.js exports reportedChats, clearChatReport and sendMessage.
 
 ## London stations on every train page (3 Nov 2026)
 

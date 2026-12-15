@@ -92,6 +92,8 @@ PAGES = [
     ('/how-the-forum-works', 'forum-how-it-works.html', COMMUNITY, 'How The Forum Works', 'Joining, finding your group, posting and the forum rules.', 'forum how it works join post reply rules photographers corner buddy kit swap'),
     ('/join-the-team', 'join-the-team.html', COMMUNITY, 'Join The Team', 'Volunteer as a photographer, writer, video maker or show expert.', 'volunteer join team help write photos contribute'),
     ('/volunteer-hub', 'volunteer-hub.html', COMMUNITY, 'Volunteer Hub', 'Log in to send your photos, videos and write ups.', 'volunteer hub log in send photos upload team'),
+    ('/my-profile', 'my-profile.html', COMMUNITY, 'My Profile', 'One log in for the hub, the forum, volunteering and trading.', 'profile account log in login sign up join settings password notifications messages members'),
+    ('/trader-hub', 'traders/trader-hub.html', COMMUNITY, 'Trader Hub', 'Traders log in here to look after their stall listing.', 'trader hub log in login stall listing business'),
 
     ('/', None, SITE, 'Home', 'The front page of the guide.', 'home start'),
     ('/meettheteam', None, SITE, 'Meet The Team', 'Who is behind the guide.', 'team about Jack'),
