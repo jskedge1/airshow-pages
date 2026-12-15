@@ -44,9 +44,10 @@
   $('qFilt').innerHTML=KF.map(function(f){return '<button type="button" data-f="'+f[0]+'" aria-pressed="'+(f[0]==='all')+'">'+f[1]+'</button>';}).join('');
   $('qFilt').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;qKind=b.dataset.f;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});renderQueue();});
   $('qWho').addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(!b)return;qWho=b.dataset.w;renderQueue();});
+  function safeImg(u){u=String(u||'');return /^(https:\/\/static\.wixstatic\.com\/|wix:image:\/\/)[\w\-.~\/%#=?&:,+]*$/.test(u)?u.replace(/'/g,'%27'):'';}
   function pic(w){
     var n=w.n>1?'<span class="n">'+w.n+' files</span>':'';
-    if(w.imgs&&w.imgs.length)return '<div class="pic" style="background-image:url('+w.imgs[0]+')">'+((w.k==='video'||w.video)?'<span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>':'')+n+'</div>';
+    if(w.imgs&&w.imgs.length)return '<div class="pic" style="background-image:url('+safeImg(w.imgs[0])+')">'+((w.k==='video'||w.video)?'<span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>':'')+n+'</div>';
     return '<div class="pic">'+svg(w.k)+n+'</div>';
   }
   function pageOptions(w){return T.PAGES.map(function(p){var v=p.indexOf('Show page')===0?short(w.show)+', '+p.replace('Show page, ',''):p;return '<option>'+esc(v)+'</option>';}).join('');}
@@ -163,7 +164,7 @@
   function renderLive(){
     var list=D.work.filter(function(w){return w.st==='live';}).sort(function(a,b){return b.id-a.id;});
     $('liveList').innerHTML=list.length?list.map(function(w){var v=vol(w.v);
-      var p=w.imgs&&w.imgs.length?'<div class="pic" style="background-image:url('+w.imgs[0]+')"></div>':'<div class="pic txt">'+svg(w.k)+'</div>';
+      var p=w.imgs&&w.imgs.length?'<div class="pic" style="background-image:url('+safeImg(w.imgs[0])+')"></div>':'<div class="pic txt">'+svg(w.k)+'</div>';
       return '<article class="wk" style="--sc:#0E5F5B">'+p+'<div class="bd"><div class="top"><span class="kind">'+T.KIND[w.k]+'</span><span class="pill" style="--pc:#0E5F5B">Live</span></div><h4>'+esc(w.title)+'</h4><p class="meta">'+esc(v.name)+', '+esc(w.show)+'</p><div class="msg ok">On '+esc(w.page||'the guide')+'</div><div class="acts"><button type="button" class="rm" data-down="'+w.id+'">Take it down</button></div></div></article>';}).join(''):'<div class="empty" style="grid-column:1/-1">Nothing live from the team yet.</div>';
   }
   $('liveList').addEventListener('click',function(e){var b=e.target.closest('[data-down]');if(!b)return;var w=find(b.dataset.down);if(!w)return;ask('decide',{id:w.id,a:'gone'},'Taken down. '+vol(w.v).first+' gets told');});

@@ -35,6 +35,7 @@
   /* ---------- talking to the site ---------- */
   var waiting={},seq=0;
   window.addEventListener('message',function(e){
+    if(e.source!==window.parent)return;
     var m=e.data;if(!m||m.source!==SOURCE)return;
     if(m.event==='refresh'){boot();return;}
     var p=waiting[m.id];if(!p)return;delete waiting[m.id];
@@ -227,7 +228,7 @@
   $('inbox').addEventListener('click',function(e){
     var r=e.target.closest('[data-reply]');if(!r)return;var m=S.inbox.list[+r.dataset.reply];if(!m){e.preventDefault();return;}
     r.href=replyLink(m);
-    setTimeout(function(){act(null,'replied',{id:m.id,box:m.box},'Email opened. Marked as replied',loadInbox);},400);
+    toast('Email opened. Tap Mark as replied once it has gone');
   });
   $('inFilt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;inF=b.dataset.f;filt(this,b);if(S.inbox)drawInbox();});
 
@@ -270,15 +271,17 @@
   $('ntForm').addEventListener('submit',function(e){
     e.preventDefault();var b=$('ntSend'),p={audience:$('ntWho').value,heading:$('ntHead').value.trim(),body:$('ntBody').value.trim(),link:$('ntLink').value.trim()};
     if(!p.heading){toast('Give the notice a heading first');$('ntHead').focus();return;}
-    if(p.link&&!/^https:\/\/\S+$/i.test(p.link)&&!/^\/[\w\-/?=&#.%]*$/.test(p.link)){toast('The link must start with https:// or with / for a page on the guide');$('ntLink').focus();return;}
+    if(p.link&&!/^https:\/\/\S+$/i.test(p.link)&&!/^\/(?!\/)[\w\-/?=&#.%]*$/.test(p.link)){toast('The link must start with https:// or with / for a page on the guide');$('ntLink').focus();return;}
     if(!ntArmed){
       b.disabled=true;
       call('groupNotice',{audience:p.audience,check:true}).then(function(r){b.disabled=false;
+        if($('ntWho').value!==p.audience)return;
         if(!r.count){toast('Nobody is in that group yet');return;}
-        ntArmed=r;b.textContent='Send to '+plural(r.count,'person','people');
+        ntArmed={audience:p.audience,count:r.count};b.textContent='Send to '+plural(r.count,'person','people');
       }).catch(function(err){b.disabled=false;toast(err.message);});
       return;
     }
+    if(ntArmed.audience!==p.audience){ntReset();toast('The group changed, check who it goes to again');return;}
     act(b,'groupNotice',p,function(r){return 'Notice sent to '+plural(r.sent,'person','people');},function(){b.disabled=false;$('ntHead').value=$('ntBody').value=$('ntLink').value='';ntReset();});
   });
 
@@ -442,7 +445,7 @@
         (link?'<a class="ab" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Their link</a>':'<small class="mute">'+esc(art.link||'')+'</small>')+
         (imgs.length?'<div class="thumbs" style="margin-top:10px">'+imgs.map(function(u){return '<div class="thumb"><div class="ph"><img src="'+esc(u)+'" alt="Advert artwork from '+esc(b.business)+'" loading="lazy"></div></div>';}).join('')+'</div>':'')+
         '<div class="fld" style="margin-top:10px"><label>What to change <small>only for Ask for changes</small></label><textarea class="inp" data-k="note" maxlength="500"></textarea></div>'+
-        '<div class="acts"><button type="button" class="go" data-do="approveArtwork" data-id="'+id+'" data-round="'+(b.artworkRound||0)+'">Approve the artwork</button><button type="button" data-do="askForChanges" data-id="'+id+'" data-round="'+(b.artworkRound||0)+'">Ask for changes</button></div></div>';
+        '<div class="acts"><button type="button" class="go" data-do="approveArtwork" data-id="'+id+'" data-round="'+(parseInt(b.artworkRound,10)||0)+'">Approve the artwork</button><button type="button" data-do="askForChanges" data-id="'+id+'" data-round="'+(parseInt(b.artworkRound,10)||0)+'">Ask for changes</button></div></div>';
     }else if(b.declineNote&&b.stage==='declined'){body='<p class="why">'+esc(b.declineNote)+'</p>';}
     return '<article class="card" style="--cc:'+(b.stage==='new'||b.stage==='artwork'?'var(--red)':'var(--purple)')+'">'+head+body+'</article>';
   }

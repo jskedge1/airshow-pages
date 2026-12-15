@@ -348,7 +348,7 @@ export const sendTeamWork = webMethod(Permissions.SiteMember, (input) => wrap(as
   const title = clean(i.title, 90);
   const show = ALL_SHOWS.includes(showName(i.show)) ? showName(i.show) : "";
   if (!title || !show) fail("Please pick the show and give it a title.");
-  const imgs = (Array.isArray(i.imgs) ? i.imgs : []).map((u) => clean(u, 400)).filter((u) => /^(wix:image:\/\/|https:\/\/static\.wixstatic\.com\/)/.test(u)).slice(0, 10);
+  const imgs = (Array.isArray(i.imgs) ? i.imgs : []).map((u) => clean(u, 400)).filter((u) => /^(wix:image:\/\/|https:\/\/static\.wixstatic\.com\/)[\w\-.~\/%#=?&:,+]*$/.test(u)).slice(0, 10);
   const link = cleanLink(i.link);
   const text = clean(i.text, 6000);
   if (kind === "photo" && !imgs.length && !link) fail("Please add a photo or a link.");

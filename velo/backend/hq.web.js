@@ -132,7 +132,7 @@ function clean(value, max) {
 function cleanLink(value) {
   const v = clean(value, 200);
   if (!v) return "";
-  if (/^https:\/\/[^\s"'<>]+$/i.test(v) || /^\/[\w\-/?=&#.%]*$/.test(v)) return v;
+  if (/^https:\/\/[^\s"'<>]+$/i.test(v) || /^\/(?!\/)[\w\-/?=&#.%]*$/.test(v)) return v;
   fail("The link must start with https:// or with / for a page on the guide.");
 }
 
@@ -366,7 +366,7 @@ export const getMembersAdmin = webMethod(Permissions.Anyone, () => wrap(async ()
     name: memberName(m),
     email: clean(m.loginEmail || "", 120),
     joined: m._createdDate || null,
-    lastLogin: m.lastLoginDate || null,
+    lastLogin: m.lastLogin || m.lastLoginDate || null,
     status: clean(m.status || "", 20),
     uses: usesOf(m, sets)
   }));
@@ -485,7 +485,7 @@ export const getForumAdmin = webMethod(Permissions.Anyone, () => wrap(async () =
     count(C.threads, (q) => q.ne("hidden", true)),
     count(C.photos, (q) => q.ne("hidden", true)),
     count(C.comments, (q) => q.ne("hidden", true)),
-    count(C.likes),
+    count(C.likes, (q) => q.eq("title", "like")),
     count(C.follows),
     find(C.threads, (q) => q.descending("_createdDate"), 60),
     find(C.photos, (q) => q.descending("_createdDate"), 24),

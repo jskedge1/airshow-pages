@@ -13,6 +13,7 @@
   var LIVE=window.parent!==window&&/ukairshowguide|wixsite|wixstudio|editorx|wix\.com|filesusr/i.test(host);
   var waiting={},seq=0,listeners=[];
   window.addEventListener('message',function(e){
+    if(e.source!==window.parent)return;
     var m=e.data;if(!m||m.source!==SOURCE)return;
     if(m.event){listeners.forEach(function(f){f(m.event);});return;}
     var p=waiting[m.id];if(!p)return;delete waiting[m.id];
