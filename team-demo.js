@@ -9,6 +9,8 @@
   var ROLES=['Airshow expert','Photographer','Videographer','Blogger or reviewer','Social media helper','YouTuber, vlogger or TikToker','Plane spotting lead','Organiser liaison'];
   /* the short keys the Join the team page puts in the link, /volunteer-hub?join=1&roles=photo,video */
   var ROLE_KEYS={expert:'Airshow expert',photo:'Photographer',video:'Videographer',blog:'Blogger or reviewer',social:'Social media helper',tube:'YouTuber, vlogger or TikToker',spot:'Plane spotting lead',org:'Organiser liaison'};
+  /* the short keys for the shows picked on the Join the team page, /volunteer-hub?join=1&roles=photo&shows=riat,duxford */
+  var SHOW_KEYS={riat:'Royal International Air Tattoo',cosford:'The RAF Air Show',duxford:'IWM Duxford Air Shows',shuttleworth:'Shuttleworth Air Shows',gransden:'Little Gransden Air and Car Show',eastbourne:'Eastbourne Airshow',clacton:'Clacton Air Show',wales:'Wales National Airshow',midlands:'Midlands Air Festival',blackpool:'Blackpool Air Show',southport:'Southport Air Show',ayr:'International Ayr Show',headcorn:'Headcorn Airshow'};
   var ST={sent:['Sent','#6950A1'],checking:['Checking','#1D63B7'],live:['Live','#0E5F5B'],change:['Change asked','#D74949'],removal:['Removal asked','#41586B'],no:['Not this time','#41586B'],gone:['Taken down','#41586B']};
   var KIND={photo:'Photos',video:'Video',review:'Review',tips:'Show tips',arrivals:'Arrivals report',social:'Post idea'};
   var ICON={
@@ -81,5 +83,5 @@
   function svg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON[k]||'')+'</svg>';}
   function fmt(d){if(!d)return '';var x=new Date(String(d).length===10?d+'T12:00:00':d);return isNaN(x)?'':x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
   function when(d){var x=new Date(d);if(isNaN(x))return '';return x.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+x.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
-  window.TEAM={KEY:KEY,IMG:IMG,SHOWS:SHOWS,ROLES:ROLES,ROLE_KEYS:ROLE_KEYS,ST:ST,KIND:KIND,ICON:ICON,PAGES:PAGES,load:load,save:save,reset:reset,log:log,thumb:thumb,esc:esc,svg:svg,fmt:fmt,when:when};
+  window.TEAM={KEY:KEY,IMG:IMG,SHOWS:SHOWS,ROLES:ROLES,ROLE_KEYS:ROLE_KEYS,SHOW_KEYS:SHOW_KEYS,ST:ST,KIND:KIND,ICON:ICON,PAGES:PAGES,load:load,save:save,reset:reset,log:log,thumb:thumb,esc:esc,svg:svg,fmt:fmt,when:when};
 })();

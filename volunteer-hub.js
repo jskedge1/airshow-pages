@@ -60,16 +60,16 @@
   }
   [].forEach.call(document.querySelectorAll('[data-login]'),function(b){b.addEventListener('click',startLogin);});
 
-  /* ===== from the Join the team button: /volunteer-hub?join=1&roles=photo,video =====
+  /* ===== from the Join the team button: /volunteer-hub?join=1&roles=photo,video&shows=riat,duxford =====
      On the live site the Wix page code reads the page address and sends it as joinAsk with the 'me' answer.
      In the preview, or before that page code is in, the hub reads its own address instead. */
   var JOIN=null,joinPrompted=false;
   function readJoin(view){
     if(JOIN)return;
     var j=view&&view.joinAsk;
-    if(!j||(!j.join&&!(j.roles||[]).length)){try{var q=new URLSearchParams(location.search);j={join:q.get('join')==='1',roles:(q.get('roles')||'').split(',')};}catch(e){j={join:false,roles:[]};}}
-    var names=[];(j.roles||[]).forEach(function(k){var n=T.ROLE_KEYS[String(k).trim()];if(n&&names.indexOf(n)<0)names.push(n);});
-    JOIN={join:!!j.join,roles:names};
+    if(!j||(!j.join&&!(j.roles||[]).length&&!(j.shows||[]).length)){try{var q=new URLSearchParams(location.search);j={join:q.get('join')==='1',roles:(q.get('roles')||'').split(','),shows:(q.get('shows')||'').split(',')};}catch(e){j={join:false,roles:[],shows:[]};}}
+    function names(keys,map){var out=[];(keys||[]).forEach(function(k){var n=map[String(k).trim()];if(n&&out.indexOf(n)<0)out.push(n);});return out;}
+    JOIN={join:!!j.join,roles:names(j.roles,T.ROLE_KEYS),shows:names(j.shows,T.SHOW_KEYS||{})};
   }
   function joinPrompt(){
     if(!JOIN||!JOIN.join||joinPrompted||D.loggedIn)return;
@@ -85,14 +85,15 @@
   function renderJoin(){
     var v=me()||{},waiting=D.status==='waiting';
     var picked=JOIN&&JOIN.roles.length&&!(v.roles&&v.roles.length);
+    var pickedShows=JOIN&&JOIN.shows.length&&!(v.shows&&v.shows.length);
     $('jTitle').textContent=waiting?'Thanks, You Are On The List':'Ask To Join The Team';
-    $('jIntro').textContent=waiting?'I will email you when you are switched on. Then this page opens up with everything in it, and there is nothing else you need to do until then.':(picked?'You are logged in. I have ticked the roles you picked on the Join the team page. Add the shows you go to and a line about you, then press Ask to join.':'You are logged in, but your account is not on the team yet. Tick what you would like to help with and I will switch you on.');
+    $('jIntro').textContent=waiting?'I will email you when you are switched on. Then this page opens up with everything in it, and there is nothing else you need to do until then.':(picked&&pickedShows?'You are logged in. I have ticked the roles and shows you picked on the Join the team page. Add a line about you, then press Ask to join.':picked?'You are logged in. I have ticked the roles you picked on the Join the team page. Add the shows you go to and a line about you, then press Ask to join.':pickedShows?'You are logged in. I have ticked the shows you picked on the Join the team page. Tick what you would like to help with, add a line about you, then press Ask to join.':'You are logged in, but your account is not on the team yet. Tick what you would like to help with and I will switch you on.');
     $('jFields').hidden=waiting;
     $('jSummary').hidden=!waiting;
     if(waiting)$('jSummary').innerHTML='<b>You asked to help as</b> '+esc((v.roles||[]).join(', ')||'not said yet')+(v.shows&&v.shows.length?'<br><b>Your shows</b> '+esc(v.shows.join(', ')):'');
     if(!waiting&&!$('jRoles').children.length){
       $('jName').value=v.name||'';
-      chips($('jRoles'),T.ROLES,picked?JOIN.roles:(v.roles||[]));chips($('jShows'),T.SHOWS,v.shows||[]);
+      chips($('jRoles'),T.ROLES,picked?JOIN.roles:(v.roles||[]));chips($('jShows'),T.SHOWS,pickedShows?JOIN.shows:(v.shows||[]));
     }
   }
   $('joinForm').addEventListener('submit',function(e){e.preventDefault();

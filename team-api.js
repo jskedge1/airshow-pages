@@ -4,7 +4,7 @@
    Opened anywhere else (GitHub, a Claude preview) it answers from the example data in team-demo.js, so the design can be checked.
    Both ways answer with the same shapes:
      me    -> {loggedIn, isAdmin, status: none|waiting|active|paused, meId, vols:{[meId]:vol}, work:[mine], requests, notes:{[meId], all}}
-     me    -> also joinAsk:{join, roles:[keys]} on the live site, added by the Wix page code from /volunteer-hub?join=1&roles=...
+     me    -> also joinAsk:{join, roles:[keys], shows:[keys]} on the live site, added by the Wix page code from /volunteer-hub?join=1&roles=...&shows=...
      admin -> {isAdmin, emailsReady, emails:{newSignup, newWork, welcome, message}, vols:{id:vol}, work:[all], requests, notes:{all, id}, log:[{at,t}]}
      vol and note answers also carry emailed: how many emails went out (always 0 in the example, which sends no email) */
 (function(){
