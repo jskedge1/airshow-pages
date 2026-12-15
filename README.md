@@ -648,7 +648,7 @@ Every hq.web.js call checks the member is logged in and is the site admin (Admin
 Wix secret `adminLoginEmail`; no email is written in the code). Scripts: `admin/hq.js` draws the page and
 `admin/hq-demo.js` answers with made up example people when the page is opened outside Wix. Tests:
 `velo/tests/hq.test.mjs`. Add `#members`, `#forum` and so on to the address to open a tab.
-Before pasting site-admin.js into Wix, check the live forum.web.js exports reportedChats, clearChatReport and sendMessage.
+From forum.web.js the page code imports only adminOverview and adminAction, the same two the forum page uses. Private messages to one member and reported chats are handled in hq.web.js (sendMemberMessage, getReportedChats, clearChatReported), writing MemberChats and MemberMessages the way the site's own messaging stores them: chatKey is the two member ids in order joined by |, the chat title is "Name and Name", each message title is "Name to Name".
 
 ## London stations on every train page (3 Nov 2026)
 
