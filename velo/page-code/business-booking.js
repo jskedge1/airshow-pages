@@ -10,10 +10,20 @@ import wixLocation from 'wix-location';
 const BOOKING_BOX = '#html1';
 const SOURCE = 'ukag-traders';
 
+// Some email apps copy the link with "&amp;" in place of "&", so "t" arrives as "amp;t".
+// Read the part either way.
+function fromLink(name) {
+  const query = wixLocation.query || {};
+  for (const k of Object.keys(query)) {
+    if (k.replace(/^(amp;)+/, '') === name) return String(query[k] || '').trim();
+  }
+  return '';
+}
+
 $w.onReady(function () {
   const box = $w(BOOKING_BOX);
   // The code stays here and goes only to the backend. The embedded page never sees it.
-  const key = { reference: String(wixLocation.query.b || ''), token: String(wixLocation.query.t || '') };
+  const key = { reference: fromLink('b'), token: fromLink('t') };
 
   box.onMessage(async (event) => {
     const m = event.data;
