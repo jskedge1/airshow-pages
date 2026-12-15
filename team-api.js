@@ -4,7 +4,9 @@
    Opened anywhere else (GitHub, a Claude preview) it answers from the example data in team-demo.js, so the design can be checked.
    Both ways answer with the same shapes:
      me    -> {loggedIn, isAdmin, status: none|waiting|active|paused, meId, vols:{[meId]:vol}, work:[mine], requests, notes:{[meId], all}}
-     admin -> {isAdmin, vols:{id:vol}, work:[all], requests, notes:{all, id}, log:[{at,t}]} */
+     me    -> also joinAsk:{join, roles:[keys]} on the live site, added by the Wix page code from /volunteer-hub?join=1&roles=...
+     admin -> {isAdmin, emailsReady, emails:{newSignup, newWork, welcome, message}, vols:{id:vol}, work:[all], requests, notes:{all, id}, log:[{at,t}]}
+     vol and note answers also carry emailed: how many emails went out (always 0 in the example, which sends no email) */
 (function(){
   var T=window.TEAM,SOURCE='ukag-team';
   var host='';try{host=document.referrer+' '+(location.ancestorOrigins?[].join.call(location.ancestorOrigins,' '):'');}catch(e){}
@@ -26,26 +28,33 @@
   }
 
   /* ---------- example data answers ---------- */
-  var ME='sam',demoIn=false;
+  /* the example volunteer: Sam, or Alex, a made up new person, after "I'm new" or the Join the team button */
+  var ME='sam',demoIn=false;try{ME=sessionStorage.getItem('ukagTeamPreviewMe')||'sam';}catch(e){}
+  function setMe(id){ME=id;try{sessionStorage.setItem('ukagTeamPreviewMe',id);}catch(e){}}
+  var NEW={id:'alex',name:'Alex Morgan',first:'Alex',link:'',bio:'',roles:[],shows:[],status:'none',team:true,email:'alex@example.com'};
   function copy(o){return JSON.parse(JSON.stringify(o));}
   function find(D,id){return D.work.filter(function(w){return String(w.id)===String(id);})[0];}
   function meView(D){
-    var v=D.vols[ME],vols={};vols[ME]=v;
+    var v=D.vols[ME],vols={};vols[ME]=v||(ME===NEW.id?NEW:undefined);
     var notes={all:D.notes.all||''};notes[ME]=D.notes[ME]||'';
     return copy({loggedIn:demoIn,isAdmin:true,status:v?v.status:'none',meId:ME,vols:vols,
       work:D.work.filter(function(w){return w.v===ME&&w.st!=='gone'&&w.st!=='no';}).sort(function(a,b){return b.id-a.id;}),
       requests:D.requests,notes:notes});
   }
-  function adminView(D){return copy({isAdmin:true,vols:D.vols,work:D.work,requests:D.requests,notes:D.notes,log:D.log});}
+  function adminView(D){return copy({isAdmin:true,emailsReady:false,emails:{newSignup:false,newWork:false,welcome:false,message:false},emailed:0,vols:D.vols,work:D.work,requests:D.requests,notes:D.notes,log:D.log});}
   function demo(action,p){
     p=p||{};var D=T.load(),v=D.vols[ME];
     function done(view){T.save(D);return Promise.resolve(view==='admin'?adminView(D):meView(D));}
     switch(action){
       case 'me':return Promise.resolve(meView(D));
-      case 'prompt':case 'login':demoIn=true;return Promise.resolve(meView(D));
+      case 'prompt':case 'login':demoIn=true;if(p.mode==='signup')setMe(NEW.id);v=D.vols[ME];return Promise.resolve(meView(D));
       case 'logout':demoIn=false;return Promise.resolve(meView(D));
-      case 'reset':D=T.reset();return Promise.resolve(meView(D));
-      case 'apply':v.status='waiting';v.applied=p.message||'';v.roles=p.roles||v.roles;v.shows=p.shows||v.shows;T.log(D,v.name+' asked to join the team');return done();
+      case 'reset':D=T.reset();setMe('sam');return Promise.resolve(meView(D));
+      case 'apply':
+        if(v&&(v.status==='active'||v.status==='paused'))return done();
+        if(!v){v=D.vols[ME]=copy(NEW);v.joined=new Date().toISOString().slice(0,10);}
+        if(p.name){v.name=p.name;v.first=String(p.name).split(' ')[0];}
+        v.status='waiting';v.applied=p.message||'';v.roles=p.roles||v.roles;v.shows=p.shows||v.shows;T.log(D,v.name+' asked to join the team');return done();
       case 'upload':return Promise.resolve({url:p.thumb||''});
       case 'send':
         if(!v||v.status!=='active')return Promise.reject(new Error('Your account is paused at the moment, so sending is switched off.'));

@@ -156,38 +156,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .tray li:last-child{border-bottom:0}
 .tray li span{display:block;font-weight:400;color:#41586B;font-size:15px;margin-top:2px}
 
-/* ===== get in touch: message builder ===== */
+/* ===== how to join: three steps and the button ===== */
 .touch{padding:84px 0 60px}
-.tgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:0;align-items:stretch;box-shadow:0 26px 50px -30px rgba(19,41,60,.55)}
-.form{background:#fff;border:1px solid var(--line);border-right:0;padding:30px 32px}
-.form h3{font:800 30px/1 var(--c);text-transform:uppercase;color:var(--navy);margin:0 0 6px}
-.form>p{margin:0 0 20px;color:var(--soft)}
-.fld{margin-bottom:18px}
-.fld>label,.fld>.fl{display:block;font:700 16px var(--b);color:var(--navy);margin-bottom:6px}
-.fld>.fl small,.fld>label small{font-weight:500;color:var(--soft)}
-.fld input[type=text],.fld textarea{width:100%;font:400 17px/1.5 var(--b);color:var(--ink);background:#F7F9FA;border:0;border-bottom:2px solid #B9C5CE;padding:11px 12px;transition:border-color .3s,background .3s}
-.fld input[type=text]:focus,.fld textarea:focus{outline:0;border-bottom-color:var(--teal);background:#fff}
-.fld textarea{min-height:110px;resize:vertical}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{position:relative}
-.chip input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
-.chip span{display:inline-block;border:1px solid #C9D3DA;background:#fff;color:var(--navy);font:500 15px var(--b);padding:7px 12px;transition:background .3s,color .3s,border-color .3s}
-.chip input:hover+span{border-color:var(--teal)}
-.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
-.chip input:focus-visible+span{outline:3px solid var(--purple);outline-offset:2px}
-.fbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.note{font-size:15px;color:var(--soft);margin:12px 0 0}
-.done{display:none;margin-top:10px;font:600 15px var(--b);color:var(--tealtext)}
-.done.on{display:block}
-.prev{background:var(--navy);color:#fff;padding:30px 28px;display:flex;flex-direction:column}
-.prev h3{font:800 24px/1 var(--c);text-transform:uppercase;color:var(--teal);margin:0 0 6px}
-.prev>p{margin:0 0 14px;color:#B9C9D6;font-size:16px}
-.mailbox{flex:1;background:var(--navy2);border-top:4px solid var(--teal);padding:16px 18px;font:400 16px/1.55 var(--b);color:#E6EEF4;white-space:pre-wrap;word-break:break-word;min-height:220px}
-.mailbox .k{color:#8FDCD8;font-weight:600}
-.addr{margin-top:14px;display:flex;justify-content:space-between;gap:10px;background:rgba(255,255,255,.07);padding:10px 12px;font-size:16px}
-.addr span{color:#8FDCD8;font-weight:500}
-.addr a{font-weight:700;text-decoration:none;word-break:break-all}
-.addr a:hover{text-decoration:underline}
+.steps3{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;box-shadow:0 26px 50px -30px rgba(19,41,60,.55)}
+.steps3 li{background:var(--sc);color:#fff;padding:22px 22px 24px}
+.steps3 .n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--sc);font:800 22px/1 var(--c);margin-bottom:12px}
+.steps3 b{display:block;font:800 26px/1 var(--c);text-transform:uppercase;margin-bottom:6px;letter-spacing:.01em}
+.steps3 span{display:block;font-size:16px;color:rgba(255,255,255,.92)}
+.picked{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);padding:14px 16px}
+.roles .picked{margin-top:16px}
+.picked .pl{font:700 17px var(--b);color:var(--navy)}
+.picked .pk{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.pk button{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--navy);color:#fff;font:600 15px var(--b);padding:7px 10px 7px 12px;cursor:pointer;transition:background .3s}
+.pk button:hover{background:var(--red)}
+.pk button span{font-size:18px;line-height:1}
+.pk .none{color:var(--soft);font-size:16px}
+.picked .btn{margin-left:auto}
+.alt{margin:14px 0 0;color:var(--soft);font-size:16px}
+.alt a{color:var(--tealtext);font-weight:600}
 
 /* organisers */
 .org{padding:10px 0 70px}
@@ -226,8 +212,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .get:nth-child(4){margin-top:0}
   .trays{grid-template-columns:minmax(0,1fr)}
   .ask-top{grid-template-columns:minmax(0,1fr);gap:12px}
-  .tgrid{grid-template-columns:minmax(0,1fr)}
-  .form{border-right:1px solid var(--line)}
+  .steps3{grid-template-columns:minmax(0,1fr)}
   .signs{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:700px){
@@ -248,10 +233,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .cols{grid-template-columns:minmax(0,1fr)}
   .gets{grid-template-columns:minmax(0,1fr)}
   .get:nth-child(n){margin-top:0}
-  .form{padding:24px 18px}
-  .prev{padding:24px 18px}
+  .picked .btn{margin-left:0;width:100%;justify-content:center}
   .orgbox{grid-template-columns:minmax(0,1fr);gap:14px}
-  .addr{flex-direction:column;gap:2px}
   .jump a{padding:12px;font-size:15px}
   .jump a.cta{margin-left:0}
 }
@@ -259,7 +242,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   html{scroll-behavior:auto}
   .hd-photo,.res.swap{animation:none}
   .rv{opacity:1;transform:none;transition:none}
-  .btn,.sign,.mk,.lbox,.opt,.opt .ar,.get,.tray,.jump a,.chip span{transition:none}
+  .btn,.sign,.mk,.lbox,.opt,.opt .ar,.get,.tray,.jump a,.pk button{transition:none}
 }
 </style>
 </head>
@@ -273,9 +256,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       <h1>Join The <span>Team</span></h1>
       <p class="sub">Contribute when you can. Cover what you know.</p>
       <p class="intro">This guide started as just me. Now there are four of us, and every one does it in their spare time, around work and family. <b>If you go to airshows and you know a thing or two, there's room for you.</b></p>
-      <p class="intro">Here is how it works, the roles you can pick from, and how to get in touch.</p>
+      <p class="intro">Here is how it works, the roles you can pick from, and how to join.</p>
       <div class="acts">
-        <a class="btn" href="#touch">Get in touch <span class="ar">→</span></a>
+        <a class="btn" href="https://www.ukairshowguide.co.uk/volunteer-hub?join=1" target="_top" data-join>Join the team <span class="ar">→</span></a>
         <a class="btn ol" href="#roles">See the roles</a>
       </div>
       <p class="intro" style="margin-top:16px">Already on the team? <a href="https://www.ukairshowguide.co.uk/volunteer-hub" target="_top" style="color:#8FDCD8;font-weight:600">Log in to the Volunteer Hub</a> to send your work.</p>
@@ -301,7 +284,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <a href="#roles">The roles</a>
     <a href="#back">What you get</a>
     <a href="#ask">A few things I ask</a>
-    <a class="cta" href="#touch">Get in touch</a>
+    <a href="#touch">How to join</a>
+    <a class="cta" href="https://www.ukairshowguide.co.uk/volunteer-hub?join=1" target="_top" data-join>Join the team</a>
   </div>
 </nav>
 
@@ -311,7 +295,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <div class="route-top">
       <div>
         <h2 class="st rv">How It Works</h2>
-        <p class="st-p rv">From your first message to seeing your name on the site. There are no forms to fill in and no interview. Just a chat.</p>
+        <p class="st-p rv">From signing up to seeing your name on the site. There is no interview. Just a short sign up and a chat.</p>
       </div>
       <p class="motto rv">No rota. <span>No pressure.</span></p>
     </div>
@@ -319,7 +303,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     <ol class="route">
       <li class="leg rv" style="--lc:#D74949">
         <span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg></span>
-        <div class="lbox"><span class="lbl">Step 1</span><h3>Send Me A Message</h3><p>Tell me a bit about yourself, which shows you go to and what you'd like to help with. The message builder further down this page does most of the writing for you.</p></div>
+        <div class="lbox"><span class="lbl">Step 1</span><h3>Join On The Volunteer Hub</h3><p>Sign up or log in with the same account as My Airshow Hub and the forum, and tell me a bit about yourself. Any roles you pick on this page come with you.</p></div>
       </li>
       <li class="leg rv" style="--lc:#00A6E2">
         <span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
@@ -355,6 +339,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       <div class="opts" role="tablist" aria-label="Volunteer roles" id="opts"></div>
       <div class="res" id="res" role="tabpanel" aria-live="polite"></div>
     </div>
+    <div class="picked rv" data-picked aria-live="polite"></div>
   </div>
 </section>
 
@@ -412,32 +397,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 <section class="touch" id="touch">
   <div class="in">
-    <h2 class="st rv">Get In Touch</h2>
-    <p class="st-p rv">Fill in what you can and I'll turn it into a message. Nothing is sent from this page. It opens your own email, so you can read it over first.</p>
-
-    <div class="tgrid rv">
-      <form class="form" id="mb" novalidate>
-        <h3>Your Message</h3>
-        <p>Only your name is really needed. The rest helps me reply properly.</p>
-        <div class="fld"><label for="nm">Your name</label><input type="text" id="nm" autocomplete="name" maxlength="80" placeholder="First name is fine"></div>
-        <div class="fld"><span class="fl">What would you like to help with? <small>Pick any</small></span><div class="chips" id="roleChips"></div></div>
-        <div class="fld"><span class="fl">Which shows do you go to? <small>Pick any</small></span><div class="chips" id="showChips"></div></div>
-        <div class="fld"><label for="ab">A bit about you <small>Optional</small></label><textarea id="ab" maxlength="1200" placeholder="How long you've been going to airshows, what kit you use, anything you'd like me to know"></textarea></div>
-        <div class="fld"><label for="lk">Links to your work <small>Optional</small></label><input type="text" id="lk" maxlength="300" placeholder="Instagram, YouTube, Flickr or a website"></div>
-        <div class="fbtns">
-          <a class="btn" id="mailGo" href="mailto:contactus@ukairshowguide.co.uk" target="_top">Open in my email <span class="ar">→</span></a>
-          <button class="btn line" type="button" id="copyGo">Copy the message</button>
-        </div>
-        <p class="done" id="copied" role="status">Copied. Paste it into an email to contactus@ukairshowguide.co.uk.</p>
-        <p class="note">Rather use the <a href="https://www.ukairshowguide.co.uk/contact-us" target="_top">contact form</a>? That works just as well, the message ends up with me either way.</p>
-      </form>
-      <div class="prev">
-        <h3>What I Will See</h3>
-        <p>This updates as you type.</p>
-        <div class="mailbox" id="mailbox" aria-live="polite"></div>
-        <div class="addr"><span>Sent to</span><a href="mailto:contactus@ukairshowguide.co.uk" target="_top">contactus@ukairshowguide.co.uk</a></div>
-      </div>
-    </div>
+    <h2 class="st rv">How To Join</h2>
+    <p class="st-p rv">Press the button and you go to the Volunteer Hub. This is what happens from there.</p>
+    <ol class="steps3 rv">
+      <li style="--sc:#13293C"><span class="n" aria-hidden="true">1</span><b>Sign up or log in</b><span>The same log in as My Airshow Hub and the forum.</span></li>
+      <li style="--sc:#6950A1"><span class="n" aria-hidden="true">2</span><b>Tick what you want to do</b><span>The roles you picked on this page are ticked for you.</span></li>
+      <li style="--sc:#0E5F5B"><span class="n" aria-hidden="true">3</span><b>I switch you on</b><span>You get an email, and the Volunteer Hub opens up for you.</span></li>
+    </ol>
+    <div class="picked rv" data-picked></div>
+    <p class="alt rv">Rather email me? <a href="mailto:contactus@ukairshowguide.co.uk" target="_top">contactus@ukairshowguide.co.uk</a></p>
+    <p class="alt rv">Already on the team? <a href="https://www.ukairshowguide.co.uk/volunteer-hub" target="_top">Log in to the Volunteer Hub</a></p>
   </div>
 </section>
 
@@ -518,7 +487,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
      g:['You are confident talking to people','You are organised','You may already know people in the airshow world'],
      tip:'This works best if you already go to the shows you would look after.'}
   ];
-  var SHOWS=['Royal International Air Tattoo','RAF Cosford','IWM Duxford','Shuttleworth','Little Gransden','Eastbourne','Clacton','Wales Airshow','Midlands Air Festival','Blackpool','Southport','International Ayr Show','Headcorn'];
+  var SHOWS=['Royal International Air Tattoo','RAF Cosford','IWM Duxford','Shuttleworth','Little Gransden','Eastbourne','Clacton','Wales National Airshow','Midlands Air Festival','Blackpool','Southport','International Ayr Show','Headcorn'];
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function svg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';}
 
@@ -540,51 +509,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       '<div class="cols"><div class="col"><h4>What You Would Do</h4><ul>'+r.d.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>'+
       '<div class="col p"><h4>Good For You If</h4><ul>'+r.g.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div></div>'+
       '<div class="rtip"><b>My tip.</b> '+esc(r.tip)+'</div>'+
-      '<button class="btn" type="button" data-role="'+r.k+'">I would like to do this <span class="ar">→</span></button>';
+      roleBtn(r.k);
     if(anim){res.classList.remove('swap');void res.offsetWidth;res.classList.add('swap');}
-    res.querySelector('[data-role]').addEventListener('click',function(){
-      var c=document.querySelector('#roleChips input[value="'+r.n+'"]');if(c){c.checked=true;build();}
-      document.getElementById('touch').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-      setTimeout(function(){document.getElementById('nm').focus({preventScroll:true});},600);
-    });
+    cur=i;
     if(focus)btns[i].focus();
   }
-  pick(0,false,false);
 
-  /* message builder */
-  function chips(el,list,name){
-    list.forEach(function(v){var l=document.createElement('label');l.className='chip';l.innerHTML='<input type="checkbox" name="'+name+'" value="'+esc(v)+'"><span>'+esc(v)+'</span>';el.appendChild(l);});
+  /* "I would like to do this" adds the role to You picked, and the Join the team links carry it to the Volunteer Hub */
+  var HUB='https://www.ukairshowguide.co.uk/volunteer-hub?join=1',chosen=[],cur=0;
+  function roleBtn(k){var on=chosen.indexOf(k)>=0;
+    return '<button class="btn'+(on?' line':'')+'" type="button" data-role="'+k+'" aria-pressed="'+on+'">'+(on?'Picked. Tap to remove':'I would like to do this <span class="ar">→</span>')+'</button>';}
+  function joinUrl(){return HUB+(chosen.length?'&roles='+chosen.join(','):'');}
+  function renderPicked(){
+    var names=ROLES.filter(function(r){return chosen.indexOf(r.k)>=0;});
+    [].forEach.call(document.querySelectorAll('[data-picked]'),function(el){
+      el.innerHTML='<span class="pl">You picked</span><div class="pk">'+(names.length?names.map(function(r){return '<button type="button" data-unpick="'+r.k+'" aria-label="Remove '+esc(r.n)+'">'+esc(r.n)+' <span aria-hidden="true">×</span></button>';}).join(''):'<span class="none">Nothing yet. Tap a role above and press I would like to do this, or tick them when you sign up.</span>')+'</div>'+
+        '<a class="btn" href="'+joinUrl()+'" target="_top" data-join>Join the team <span class="ar">→</span></a>';
+    });
+    [].forEach.call(document.querySelectorAll('[data-join]'),function(a){a.href=joinUrl();});
   }
-  chips(document.getElementById('roleChips'),ROLES.map(function(r){return r.n;}),'role');
-  chips(document.getElementById('showChips'),SHOWS,'show');
-  var nm=document.getElementById('nm'),ab=document.getElementById('ab'),lk=document.getElementById('lk'),box=document.getElementById('mailbox'),go=document.getElementById('mailGo');
-  function vals(n){return [].slice.call(document.querySelectorAll('input[name='+n+']:checked')).map(function(x){return x.value;});}
-  function list(a){if(a.length<2)return a.join('');return a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
-  var subject='',body='';
-  function build(){
-    var name=nm.value.trim(),roles=vals('role'),shows=vals('show'),about=ab.value.trim(),links=lk.value.trim();
-    subject='Joining the team'+(roles.length?': '+roles.join(', '):'');
-    var lines=['Hi Jack,',''];
-    lines.push("I'd like to help with The Big Guide to UK Airshows.");
-    if(roles.length)lines.push('What I would like to do: '+list(roles)+'.');
-    if(shows.length)lines.push('The shows I go to are '+list(shows)+'.');
-    if(about){lines.push('');lines.push(about);}
-    if(links){lines.push('');lines.push('You can see my work here: '+links);}
-    lines.push('');lines.push('Thanks,');lines.push(name||'[Your name]');
-    body=lines.join('\n');
-    box.innerHTML='<span class="k">Subject:</span> '+esc(subject)+'\n\n'+esc(body);
-    go.href='mailto:contactus@ukairshowguide.co.uk?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-  }
-  document.getElementById('mb').addEventListener('input',build);
-  document.getElementById('mb').addEventListener('change',build);
-  build();
-  var cp=document.getElementById('copied');
-  document.getElementById('copyGo').addEventListener('click',function(){
-    var text='To: contactus@ukairshowguide.co.uk\nSubject: '+subject+'\n\n'+body;
-    function ok(){cp.classList.add('on');setTimeout(function(){cp.classList.remove('on');},5000);}
-    function old(){var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(t);}
-    try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok,old);}else old();}catch(e){old();}
+  function toggle(k){var n=chosen.indexOf(k);if(n>=0)chosen.splice(n,1);else chosen.push(k);
+    chosen.sort(function(a,b){return ROLES.findIndex(function(r){return r.k===a;})-ROLES.findIndex(function(r){return r.k===b;});});
+    var b=res.querySelector('[data-role]');if(b)b.outerHTML=roleBtn(b.dataset.role);renderPicked();}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-role]');if(b){toggle(b.dataset.role);var nb=res.querySelector('[data-role]');if(nb)nb.focus();return;}
+    var u=e.target.closest('[data-unpick]');if(u){toggle(u.dataset.unpick);}
   });
+  pick(0,false,false);renderPicked();
 
   /* reveal and jump bar */
   var rv=document.querySelectorAll('.rv');

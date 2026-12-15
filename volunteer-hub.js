@@ -40,7 +40,7 @@
   if(!API.LIVE)$('demo').hidden=false;
   function show(view){$('outView').hidden=view!=='out';$('inView').hidden=view!=='in';}
   function err(e){toast((e&&e.message)||'Something went wrong. Please try again.');}
-  function take(view){D=view;ME=view.meId||ME;route();}
+  function take(view){D=view;ME=view.meId||ME;readJoin(view);route();joinPrompt();}
   function route(){
     if(!D.loggedIn){show('out');return;}
     show('in');
@@ -54,10 +54,27 @@
     renderAll();
   }
   function boot(){return API.call('me').then(take).catch(err);}
-  [].forEach.call(document.querySelectorAll('[data-login]'),function(b){b.addEventListener('click',function(){
+  function startLogin(){
     if(busy)return;busy=true;
-    API.call('prompt',{mode:signup?'signup':'login'}).then(function(v){take(v);if(v.loggedIn)toast(API.LIVE?'Logged in':'Logged in as Sam, the example volunteer');}).catch(err).then(function(){busy=false;});
-  });});
+    API.call('prompt',{mode:signup?'signup':'login'}).then(function(v){take(v);if(v.loggedIn)toast(API.LIVE?'Logged in':(v.meId==='sam'?'Logged in as Sam, the example volunteer':(signup?'Signed up':'Logged in')+' as Alex, a made up new volunteer'));}).catch(err).then(function(){busy=false;});
+  }
+  [].forEach.call(document.querySelectorAll('[data-login]'),function(b){b.addEventListener('click',startLogin);});
+
+  /* ===== from the Join the team button: /volunteer-hub?join=1&roles=photo,video =====
+     On the live site the Wix page code reads the page address and sends it as joinAsk with the 'me' answer.
+     In the preview, or before that page code is in, the hub reads its own address instead. */
+  var JOIN=null,joinPrompted=false;
+  function readJoin(view){
+    if(JOIN)return;
+    var j=view&&view.joinAsk;
+    if(!j||(!j.join&&!(j.roles||[]).length)){try{var q=new URLSearchParams(location.search);j={join:q.get('join')==='1',roles:(q.get('roles')||'').split(',')};}catch(e){j={join:false,roles:[]};}}
+    var names=[];(j.roles||[]).forEach(function(k){var n=T.ROLE_KEYS[String(k).trim()];if(n&&names.indexOf(n)<0)names.push(n);});
+    JOIN={join:!!j.join,roles:names};
+  }
+  function joinPrompt(){
+    if(!JOIN||!JOIN.join||joinPrompted||D.loggedIn)return;
+    joinPrompted=true;$('tNew').click();startLogin();
+  }
   $('logout').addEventListener('click',function(){API.call('logout').then(function(v){take(v);toast('Logged out. Your work is saved for next time.');}).catch(err);});
   $('tNew').addEventListener('click',function(){signup=true;$('tNew').setAttribute('aria-selected','true');$('tLog').setAttribute('aria-selected','false');$('logText').textContent='Already have a My Airshow Hub or forum account? Use that. If not, sign up in the members window, then tell me what you would like to help with.';});
   $('tLog').addEventListener('click',function(){signup=false;$('tLog').setAttribute('aria-selected','true');$('tNew').setAttribute('aria-selected','false');$('logText').textContent='Use the same log in as My Airshow Hub and the forum. It opens the secure members window.';});
@@ -67,12 +84,15 @@
   /* ===== asking to join ===== */
   function renderJoin(){
     var v=me()||{},waiting=D.status==='waiting';
+    var picked=JOIN&&JOIN.roles.length&&!(v.roles&&v.roles.length);
     $('jTitle').textContent=waiting?'Thanks, You Are On The List':'Ask To Join The Team';
-    $('jIntro').textContent=waiting?'I have your message. Once we have had a quick chat I will switch your account on, and this page opens up with everything in it.':'You are logged in, but your account is not on the team yet. Tell me what you would like to help with and I will switch you on after a quick chat.';
+    $('jIntro').textContent=waiting?'I will email you when you are switched on. Then this page opens up with everything in it, and there is nothing else you need to do until then.':(picked?'You are logged in. I have ticked the roles you picked on the Join the team page. Add the shows you go to and a line about you, then press Ask to join.':'You are logged in, but your account is not on the team yet. Tick what you would like to help with and I will switch you on.');
     $('jFields').hidden=waiting;
+    $('jSummary').hidden=!waiting;
+    if(waiting)$('jSummary').innerHTML='<b>You asked to help as</b> '+esc((v.roles||[]).join(', ')||'not said yet')+(v.shows&&v.shows.length?'<br><b>Your shows</b> '+esc(v.shows.join(', ')):'');
     if(!waiting&&!$('jRoles').children.length){
       $('jName').value=v.name||'';
-      chips($('jRoles'),T.ROLES,v.roles||[]);chips($('jShows'),T.SHOWS,v.shows||[]);
+      chips($('jRoles'),T.ROLES,picked?JOIN.roles:(v.roles||[]));chips($('jShows'),T.SHOWS,v.shows||[]);
     }
   }
   $('joinForm').addEventListener('submit',function(e){e.preventDefault();
@@ -217,6 +237,47 @@
     API.call('profile',{name:n,link:$('pLink').value.trim(),bio:$('pBio').value.trim(),team:$('pTeam').checked,
       roles:[].map.call(document.querySelectorAll('#pRoles input:checked'),function(i){return i.value;}),
       shows:[].map.call(document.querySelectorAll('#pShows input:checked'),function(i){return i.value;})}).then(function(v){D=v;renderHead();$('pSaved').classList.add('on');}).catch(err);});
+
+  /* ===== big files by WeTransfer, in Send something and on My profile ===== */
+  var JACK_EMAIL='contactus@ukairshowguide.co.uk';
+  function wtHtml(x){
+    return '<div class="wt"><div class="wt-how"><h3>Send Big Files With WeTransfer</h3>'+
+      '<p>For full size photos and video files that are too big for the form. WeTransfer will not fill in my address for you, so copy it first.</p>'+
+      '<ol class="wt-steps"><li><b>Add your files</b> on WeTransfer.</li><li><b>Send them to</b> '+JACK_EMAIL+'</li><li><b>Paste the transfer link here</b> so I can match it to you.</li></ol>'+
+      '<div class="wt-btns"><a class="btn" href="https://wetransfer.com/" target="_blank" rel="noopener">Open WeTransfer <span class="ar">→</span></a><button class="btn ol" type="button" data-copy>Copy email</button></div>'+
+      '<p class="wt-addr" role="status"><span>'+JACK_EMAIL+'</span></p></div>'+
+      '<form class="form wtform" novalidate data-wt style="--tc:#6950A1"><h3>Paste The Link</h3><p>It goes into My work, the same as anything else you send.</p><div class="err" role="alert"></div>'+
+      '<div class="fld"><label for="wtLink'+x+'">Your WeTransfer link</label><input class="inp" id="wtLink'+x+'" name="link" maxlength="300" placeholder="https://we.tl/..." inputmode="url"></div>'+
+      '<div class="two"><div class="fld"><span class="fl">What is in it?</span><div class="chips"><label class="chip"><input type="radio" name="kind" value="photo" checked><span>Photos</span></label><label class="chip"><input type="radio" name="kind" value="video"><span>Video</span></label></div></div>'+
+      '<div class="fld"><label for="wtShow'+x+'">Which show?</label><select class="inp" id="wtShow'+x+'" name="show"><option value="">Choose a show</option>'+T.SHOWS.map(function(s){return '<option>'+esc(s)+'</option>';}).join('')+'</select></div></div>'+
+      '<div class="fld"><label for="wtTitle'+x+'">Give it a title <small>Optional</small></label><input class="inp" id="wtTitle'+x+'" name="title" maxlength="90" placeholder="For example, Saturday displays, full size"></div>'+
+      '<label class="ck" style="margin-bottom:16px"><input type="checkbox" name="own"> These are my own photos or video</label>'+
+      '<button class="btn" type="submit">Send the link to Jack <span class="ar">→</span></button><div class="sentok" role="status"></div></form></div>';
+  }
+  $('wtSend').innerHTML=wtHtml('S');$('wtProfile').innerHTML=wtHtml('P');
+  function copyText(text,ok,fail){
+    function old(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var done=false;try{done=document.execCommand('copy');}catch(e){}document.body.removeChild(t);if(done)ok();else fail();}
+    try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(ok,old);else old();}catch(e){old();}
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;
+    var addr=b.closest('.wt-how').querySelector('.wt-addr');
+    copyText(JACK_EMAIL,function(){b.textContent='Copied';b.classList.add('done');addr.classList.remove('bad');addr.firstChild.textContent=JACK_EMAIL;clearTimeout(b.t);b.t=setTimeout(function(){b.textContent='Copy email';b.classList.remove('done');},4000);},
+      function(){addr.classList.add('bad');addr.firstChild.textContent='Copy did not work here. The address is '+JACK_EMAIL;});
+  });
+  function wtLink(v){try{var h=new URL(/^https?:\/\//i.test(v)?v:'https://'+v).hostname.toLowerCase();return h==='we.tl'||h==='wetransfer.com'||/\.wetransfer\.com$/.test(h);}catch(e){return false;}}
+  document.addEventListener('submit',function(e){var f=e.target;if(!f.matches||!f.matches('[data-wt]'))return;e.preventDefault();
+    var link=f.elements.link.value.trim(),kind=f.querySelector('input[name=kind]:checked').value,show=f.elements.show.value,list=[];
+    var er=f.querySelector('.err'),ok=f.querySelector('.sentok');ok.classList.remove('on');
+    if(!link)list.push('paste your WeTransfer link');else if(!wtLink(link))list.push('check the link, it should start with we.tl or wetransfer.com');
+    if(!show)list.push('pick the show');
+    if(!f.elements.own.checked)list.push('tick the box to say they are yours');
+    if(list.length){er.textContent='Nearly there. Please '+list.join(', ')+'.';er.classList.add('on');return;}
+    er.classList.remove('on');
+    var btn=f.querySelector('button[type=submit]');btn.disabled=true;
+    API.call('send',{kind:kind,title:f.elements.title.value.trim()||(kind==='video'?'Video by WeTransfer':'Photos by WeTransfer'),show:show,day:'',imgs:[],n:0,text:'Sent by WeTransfer to '+JACK_EMAIL+'.',link:link,where:''}).then(function(v){
+      take(v);ok.innerHTML='<b>Sent.</b> Thanks '+esc(me().first)+'. I will match it to the files in my inbox, and it is in My work now.';ok.classList.add('on');f.reset();
+    }).catch(function(e2){er.textContent=(e2&&e2.message)||'That did not send. Please try again.';er.classList.add('on');}).then(function(){btn.disabled=false;});
+  });
 
   var profiled=false;
   function renderAll(){renderHead();renderOverview();renderWork();if(!profiled){renderProfile();profiled=true;}}

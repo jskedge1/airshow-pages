@@ -71,7 +71,7 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 | Airshow Blog (3 Dec 2026): latest posts with topic filters and search, a post reader with links back to the guide and share buttons, social posts (Facebook, Instagram, YouTube) and Carry On Planning photo tiles. Posts written in the Wix Blog app load live (anonymous visitor token, same as Airshow News); the three posts and social cards in the page are the fallback. Built from the airshow-blog project (build.py writes this file and blog-img/). Wix page /blog: the Wix Blog app's own page, reused because of the 100 page limit, with the feed hidden and one HTML embed by website address in a normal box (fit-frame.js grows it, not in AE_GH_PAGES because the page uses #post- addresses). Page code velo/page-code/airshow-blog.js passes ?post= to the box. The page is still members only in Wix (checked 12 Dec 2026), so the /blog to /airshow-news redirect stays until its permissions are set to everyone. The example social cards were removed on 12 Dec 2026: with no posts in `SOCIAL` the section shows only the Follow The Guide links, so add real posts there (and in the airshow-blog project, or the next build brings the examples back). Under Community in the menu as Airshow Blog, and a tile in the Watch and read tab of /community | https://jskedge1.github.io/airshow-pages/airshow-blog.html |
 | Just Jane (3 Dec 2026): black and gold page on working with Bomber County Books and author Jessica Ingle-Wood, how the guide helps small independent aviation businesses, the story behind the novel and where the profits go. Photos in just-jane-img/, film and poster from small-business-img/. No Wix page of its own: the Wix Blog post "Just Jane" links to this address | https://jskedge1.github.io/airshow-pages/just-jane.html |
 | Supporting Small Businesses (3 Dec 2026): Just Jane novel and film, the Aviation Heritage section (Restoration Projects box opens the restoration preview, museum guide box shows as on its way until that guide exists), who the guide wants to work with and how it works. Boxes fade out then open in the same tab, like the hub's forum tab. Photos in small-business-img/ (full github.io addresses, as the page is shown through AE_GH_PAGES). Wix page /supporting-small-businesses made 4 Dec 2026 by copying Join The Team, embed html12 by website address, path in AE_GH_PAGES, live 4 Dec 2026. In the Community menu after Airshow Traders through its own custom code snippet "UK Airshow Guide header menu: Supporting Small Businesses link" (the main header menu snippet is at Wix's 15,000 character limit, so new menu items need their own snippet like this or the Meet Pip one). Also a tile in the Traders and businesses tab of /community, in the footer and in site search | https://jskedge1.github.io/airshow-pages/supporting-small-businesses.html |
-| Join The Team, the volunteer page: how it works, the eight roles, what you get back, a few things I ask and a message builder (Wix page /join-the-team, under Community in the menu; embed html1 by website address) | https://jskedge1.github.io/airshow-pages/join-the-team.html |
+| Join The Team, the volunteer page: how it works, the eight roles, what you get back, a few things I ask and How to join, with a Join the team button that carries the roles picked on the page (Wix page /join-the-team, under Community in the menu; embed html1 by website address) | https://jskedge1.github.io/airshow-pages/join-the-team.html |
 | Volunteer Hub, volunteer log in and dashboard (Wix page /volunteer-hub, under Community in the menu, page code velo/page-code/volunteer-hub.js) | https://jskedge1.github.io/airshow-pages/volunteer-hub.html |
 | Team Admin, Jack only (Wix page /team-admin, hidden from the menu but listed in the Community extra paths so the menu highlights, members only, page code velo/page-code/team-admin.js) | https://jskedge1.github.io/airshow-pages/team-admin.html |
 | How My Airshow Hub works and how to join (Wix page /how-my-airshow-hub-works, live 3 Nov 2026, copied from Join The Team, embed html12 by website address, path in AE_GH_PAGES, under Community in the menu as How The Hub Works; screens in join-img/) | https://jskedge1.github.io/airshow-pages/join-my-airshow-hub.html |
@@ -335,6 +335,53 @@ Wix editor setup: each page has one HTML embed with ID html1 set to the address 
 section taller than the embed. /team-admin is set to members only. Backend web module team.web.js from velo/backend/team.web.js.
 The site footer and site search do not list these pages yet: add Join The Team and Volunteer Hub to footer.html (About) and
 tools-search.py (Community) once the site has been published with the new pages.
+
+### One join route (15 Dec 2026)
+
+The route is now: Join the team page, sign up or log in, tick roles, Jack approves in Team Admin, welcome email, Volunteer Hub.
+- Join page: the hero button, the sticky Join the team link and the How to join section all link (target _top) to
+  `https://www.ukairshowguide.co.uk/volunteer-hub?join=1&roles=<keys>`. "I would like to do this" on a role adds or removes it
+  in the You picked bar (under the role picker and in How to join), which feeds `roles`. Role keys: expert, photo, video, blog,
+  social, tube, spot, org (`T.ROLE_KEYS` in team-demo.js turns them into role names). How to join shows the three steps; the old
+  message builder is gone and email is one line, "Rather email me? contactus@ukairshowguide.co.uk".
+- URL params: the hub embed cannot see the Wix page address, so `velo/page-code/volunteer-hub.js` reads `wixLocation.query` and
+  adds `joinAsk: {join, roles}` to the 'me', 'prompt' and 'login' answers. Outside Wix (or before that page code is pasted in)
+  volunteer-hub.js reads its own address instead, so `volunteer-hub.html?join=1&roles=photo,video` works in the preview.
+- Hub: with join=1 and nobody logged in, it picks the I'm new tab and opens the Wix sign up window straight away. Logged in with
+  no team record (status none), the Ask to join form opens with those roles ticked. Status waiting shows "Thanks, you are on the
+  list" and says I will email them when they are switched on.
+- Profile: What I want to do (roles) at the top, then Shows I go to, then credit details, saved with the 'profile' action. Under
+  it, and under Send something, is the WeTransfer panel.
+- WeTransfer panel: Open WeTransfer (new tab), Copy email (copies contactus@ukairshowguide.co.uk, shows Copied, or shows the
+  address if the browser blocks copying), three short steps, and a box to paste the we.tl or wetransfer.com link. That goes in as
+  work through the 'send' action (kind photo or video, link, show, title). Free WeTransfer cannot fill in the address, so the
+  panel tells people to copy it.
+- Team Admin: New sign ups sits at the top of the page with a count, and lists everyone waiting with email, roles, shows, their
+  message and the date they applied. Approve is the 'vol' action with a: 'on'; Not now is a: 'later'. The note box has Email it
+  too, ticked by default. A line under New sign ups says honestly whether emails are set up (`emailsReady` and `emails` in the
+  admin answer).
+- Emails: Wix Triggered Emails from `wix-crm-backend`, IDs in the `EMAILS` constant at the top of team.web.js. An empty ID means
+  that email is skipped quietly; a failed email never stops the action and is written to TeamLog. Jack's alerts go to the contact
+  for contactus@ukairshowguide.co.uk (found with `contacts.queryContacts()`, or made with `contacts.createContact()`, both with
+  suppressAuth) by `triggeredEmails.emailContact()`. Volunteers get `triggeredEmails.emailMember()`.
+  - newSignup, to Jack when someone asks to join. Variables: name, email, roles, shows, message
+  - newWork, to Jack when work is sent. Variables: name, kind, title, show, link
+  - welcome, to the volunteer the first time Jack switches them on (not when a paused volunteer is switched back on).
+    Variables: firstName, hubLink (https://www.ukairshowguide.co.uk/volunteer-hub)
+  - message, to the volunteer when Jack saves a note with Email it too ticked; a note to everyone goes to every active
+    volunteer. Variables: firstName, text
+- The /volunteer-hub page code is already live (the browser console shows "Running the code for the Volunteer Hub page"), so it
+  only needs the updated file pasted over it.
+
+Jack's Wix steps (nothing here is live until these are done and the site is published):
+1. In the Wix dashboard, make four triggered emails (Marketing, Triggered Emails, or Developer Tools, Triggered Emails) named
+   newSignup, newWork, welcome and message, using the variables listed above. Publish each one.
+2. Copy each email's ID into `EMAILS` at the top of backend/team.web.js.
+3. Paste the updated velo/backend/team.web.js into backend/team.web.js.
+4. Paste velo/page-code/volunteer-hub.js into the /volunteer-hub page code and velo/page-code/team-admin.js into /team-admin.
+5. Push this repo so GitHub Pages has the new join-the-team.html, volunteer-hub.html, volunteer-hub.js, team-admin.html,
+   team-admin.js, team-api.js and team-demo.js, then publish the Wix site.
+6. Test with a spare account: Join the team, sign up, ask to join, Approve in Team Admin, check the welcome email arrives.
 
 ## Admin board (30 Oct 2026)
 

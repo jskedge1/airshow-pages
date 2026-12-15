@@ -240,6 +240,22 @@ textarea.inp{min-height:130px;resize:vertical}
 .cardprev .cb p{margin:8px 0 0;font-size:15px;color:#33424F}
 .saved{display:none;margin-top:12px;font:600 15px var(--b);color:var(--tealtext)}
 .saved.on{display:block}
+.jsum{margin:0 0 6px;background:#F3F0FA;border-left:4px solid var(--purple);padding:12px 14px;font-size:16px;color:#2F2450}
+
+/* big files by WeTransfer */
+.wt{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;margin-top:24px;box-shadow:0 26px 50px -30px rgba(19,41,60,.55)}
+.wt-how{background:var(--navy);color:#fff;padding:28px 26px;border-top:5px solid var(--purple)}
+.wt-how h3{font:800 28px/1 var(--c);text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.wt-how>p{margin:0 0 14px;color:#DCE6EE;font-size:16px}
+.wt-steps{list-style:none;counter-reset:wt;margin:0 0 18px;padding:0;display:grid;gap:6px}
+.wt-steps li{counter-increment:wt;position:relative;background:rgba(255,255,255,.06);padding:10px 12px 10px 48px;font-size:16px;line-height:1.4;color:#E6EEF4;word-break:break-word}
+.wt-steps li::before{content:counter(wt);position:absolute;left:10px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--purple);color:#fff;font:700 15px/26px var(--b);text-align:center}
+.wt-steps b{color:#fff}
+.wt-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn.done,.btn.done:hover{background:var(--green);border-color:var(--green);color:#fff;transform:none}
+.wt-how .wt-addr{margin:12px 0 0;font:600 16px var(--b);color:#8FDCD8;word-break:break-all}
+.wt-how .wt-addr.bad{color:#fff;background:rgba(215,73,73,.92);padding:8px 10px;word-break:normal}
+.wt .form{border-right:1px solid var(--line)}
 
 /* guidelines */
 .trays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
@@ -290,6 +306,7 @@ textarea.inp{min-height:130px;resize:vertical}
 .small p{margin:0}
 
 @media(max-width:1000px){
+  .wt{grid-template-columns:minmax(0,1fr)}
   .hd .in{grid-template-columns:minmax(0,1fr);padding-top:170px}
   .glass{max-width:480px}
   .ins:nth-child(n){grid-column:1/-1;margin-top:0}
@@ -314,7 +331,7 @@ textarea.inp{min-height:130px;resize:vertical}
   .types{grid-template-columns:repeat(2,minmax(0,1fr))}
   .two{grid-template-columns:minmax(0,1fr)}
   .form{padding:22px 18px}
-  .prev,.credit{padding:22px 18px}
+  .prev,.credit,.wt-how{padding:22px 18px}
   .works{grid-template-columns:minmax(0,1fr)}
   .want{grid-template-columns:40px minmax(0,1fr)}
   .want .btn{grid-column:1/-1}
@@ -422,6 +439,7 @@ textarea.inp{min-height:130px;resize:vertical}
         <form class="form" id="joinForm" novalidate style="--tc:#6950A1">
           <h3 id="jTitle">Ask To Join The Team</h3>
           <p id="jIntro">You are logged in, but your account isn't on the team yet. Tell me what you'd like to help with and I'll switch you on after a quick chat.</p>
+          <p class="jsum" id="jSummary" hidden></p>
           <div class="err" id="jErr" role="alert"></div>
           <div id="jFields">
             <div class="fld"><label for="jName">Your name</label><input class="inp" id="jName" maxlength="60" autocomplete="name"></div>
@@ -434,7 +452,7 @@ textarea.inp{min-height:130px;resize:vertical}
         </form>
         <aside class="prev">
           <h3>What Happens Next</h3>
-          <ul><li>I read your message, usually within a few days</li><li>We have a quick chat by email</li><li>I switch your account on and this page opens up</li></ul>
+          <ul><li>I read your sign up, usually within a few days</li><li>I switch your account on</li><li>You get an email from me and this page opens up</li></ul>
           <div class="tip"><b>Not sure yet?</b> Have a read of the <a href="https://www.ukairshowguide.co.uk/join-the-team" target="_top" style="color:#8FDCD8">Join the team page</a> first. There is no pressure and no minimum.</div>
         </aside>
       </div>
@@ -502,6 +520,7 @@ textarea.inp{min-height:130px;resize:vertical}
         </form>
         <aside class="prev" id="fSide"></aside>
       </div>
+      <div id="wtSend"></div>
     </div>
   </section>
 
@@ -524,17 +543,17 @@ textarea.inp{min-height:130px;resize:vertical}
   <section class="panel" id="p-profile" hidden>
     <div class="in">
       <h2 class="st">My Profile</h2>
-      <p class="st-p">This is how your name shows on the guide. Change it whenever you like.</p>
+      <p class="st-p">What you want to do, the shows you go to and how your name shows on the guide. Change it whenever you like.</p>
       <div class="pf">
         <form class="form" id="pfForm" novalidate>
           <h3>Your Details</h3>
           <p>Only your credit name and links are shown on the site. Your email stays private.</p>
+          <div class="fld"><span class="fl">What I want to do</span><div class="chips" id="pRoles"></div></div>
+          <div class="fld"><span class="fl">Shows I go to</span><div class="chips" id="pShows"></div></div>
           <div class="two">
             <div class="fld"><label for="pName">Credit name</label><input class="inp" id="pName" maxlength="60"></div>
             <div class="fld"><label for="pLink">Link people can follow <small>Optional</small></label><input class="inp" id="pLink" maxlength="200"></div>
           </div>
-          <div class="fld"><span class="fl">My roles</span><div class="chips" id="pRoles"></div></div>
-          <div class="fld"><span class="fl">Shows I go to</span><div class="chips" id="pShows"></div></div>
           <div class="fld"><label for="pBio">A line about you <small>Shown with your work if you like</small></label><textarea class="inp" id="pBio" maxlength="240" style="min-height:80px"></textarea></div>
           <div class="checks">
             <label class="ck"><input type="checkbox" id="pTeam" checked> Show me on the Meet the team page</label>
@@ -552,6 +571,7 @@ textarea.inp{min-height:130px;resize:vertical}
           </div>
         </aside>
       </div>
+      <div id="wtProfile"></div>
     </div>
   </section>
 

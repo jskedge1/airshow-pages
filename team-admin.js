@@ -97,12 +97,37 @@
         '<p><b>Shows:</b> '+esc(v.shows.join(', '))+'</p>'+(v.link?'<p><b>Credit link:</b> '+esc(v.link)+'</p>':'')+'<p><b>Since:</b> '+fmt(v.joined)+(v.team===false&&v.status!=='waiting'?'. Not shown on Meet the team':'')+'</p>'+
         '<div class="acts">'+acts+'</div></article>';}).join('');
   }
+  /* switching someone on also sends the welcome email when it is set up */
+  function switchOn(id){var v=D.vols[id];if(!v)return;var first=v.first,wasWaiting=v.status==='waiting';
+    ask('vol',{id:id,a:'on'}).then(function(r){if(!r){renderSignups();return;}
+      toast(first+' can use the Volunteer Hub now'+(!wasWaiting?'':(r.emailed?', and has a welcome email':(r.emails&&r.emails.welcome?'. The welcome email did not send, see Activity':'. The welcome email is not set up yet, so let them know yourself'))));});}
   $('vols').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;var v=D.vols[b.dataset.id],a=b.dataset.v;if(!v)return;
-    if(a==='on')ask('vol',{id:b.dataset.id,a:a},v.first+' can use the Volunteer Hub now');
+    if(a==='on')switchOn(b.dataset.id);
     if(a==='pause')ask('vol',{id:b.dataset.id,a:a},v.first+' is paused. Their live work stays up');
     if(a==='later')ask('vol',{id:b.dataset.id,a:a},'Taken off the list. Remember to reply to '+v.first);
     if(a==='see'){qWho=b.dataset.id;pickTab('queue',true);renderQueue();}
     if(a==='note'){pickTab('notes',true);$('nWho').value=b.dataset.id;loadNote();$('nText').focus();}
+  });
+
+  /* ===== new sign ups, at the top of the page ===== */
+  function renderSignups(){
+    var ids=Object.keys(D.vols).filter(function(k){return D.vols[k].status==='waiting';}).sort(function(a,b){return String(D.vols[b].joined).localeCompare(String(D.vols[a].joined));});
+    $('suCount').textContent=ids.length;$('suCount').classList.toggle('zero',!ids.length);
+    $('suList').innerHTML=ids.length?ids.map(function(k){var v=D.vols[k];
+      return '<article class="vc" style="--vc:#6950A1"><div class="top"><span class="mono">'+esc((v.first||v.name||'?')[0])+'</span><div><h4>'+esc(v.name)+'</h4><span class="r">'+esc((v.roles||[]).join(', ')||'No roles ticked')+'</span></div><span class="pill" style="--pc:#6950A1;margin-left:auto">Applied '+fmt(v.joined)+'</span></div>'+
+        '<p><b>Email:</b> '+(v.email?'<a href="mailto:'+esc(v.email)+'" target="_top">'+esc(v.email)+'</a>':'Not given')+'</p>'+
+        '<p><b>Shows:</b> '+esc((v.shows||[]).join(', ')||'None ticked')+'</p>'+
+        '<div class="ap"><b>Their message.</b> '+esc(v.applied||'No message.')+'</div>'+
+        '<div class="acts"><button type="button" class="go" data-su="on" data-id="'+esc(k)+'">Approve</button><button type="button" data-su="later" data-id="'+esc(k)+'">Not now</button></div></article>';}).join(''):'<div class="empty" style="grid-column:1/-1">Nobody waiting. New sign ups show here first.</div>';
+    var ready=!!D.emailsReady;
+    $('mailState').className='mailstate'+(ready?' ok':'');
+    $('mailState').textContent=ready?'Emails are on. Approve sends a welcome email, and new sign ups and work are emailed to contactus@ukairshowguide.co.uk.':'Emails are not fully set up yet. Anything without a template ID in team.web.js is not emailed, so reply to people yourself for now.';
+    $('nMailState').hidden=!!(D.emails&&D.emails.message);
+  }
+  $('suList').addEventListener('click',function(e){var b=e.target.closest('[data-su]');if(!b)return;var v=D.vols[b.dataset.id];if(!v)return;
+    [].forEach.call(b.parentNode.querySelectorAll('button'),function(x){x.disabled=true;});
+    if(b.dataset.su==='on')switchOn(b.dataset.id);
+    if(b.dataset.su==='later')ask('vol',{id:b.dataset.id,a:'later'},'Not now for '+v.first+'. Remember to reply to them').then(function(r){if(!r)renderSignups();});
   });
 
   /* ===== requests ===== */
@@ -127,8 +152,9 @@
   function prevNote(){var who=$('nWho').value,own=who==='all'?'':$('nText').value.trim(),all=who==='all'?$('nText').value.trim():(D.notes.all||'');
     $('nPrev').innerHTML=(own?'<p>'+esc(own)+'</p>':'')+(all?'<p>'+(own?'<b>For everyone.</b> ':'')+esc(all)+'</p>':'')+(!own&&!all?'<p>No notes from me at the moment. Thanks for everything you send.</p>':'');}
   $('nWho').addEventListener('change',loadNote);$('nText').addEventListener('input',function(){prevNote();$('nSaved').classList.remove('on');});
-  $('noteForm').addEventListener('submit',function(e){e.preventDefault();var who=$('nWho').value;
-    ask('note',{who:who,text:$('nText').value.trim()}).then(function(v){if(v){$('nWho').value=who;$('nSaved').classList.add('on');}});});
+  $('noteForm').addEventListener('submit',function(e){e.preventDefault();var who=$('nWho').value,text=$('nText').value.trim(),mail=$('nEmail').checked;
+    ask('note',{who:who,text:text,email:mail}).then(function(v){if(v){$('nWho').value=who;$('nSaved').classList.add('on');
+      if(text&&mail)toast(v.emailed?'Saved and emailed to '+v.emailed+(v.emailed===1?' person':' people'):(v.emails&&v.emails.message?'Saved. No email went out, see Activity':'Saved. The note email is not set up yet, so it only shows in the hub'));}});});
 
   /* ===== live work and activity ===== */
   function renderLive(){
@@ -140,7 +166,7 @@
   $('liveList').addEventListener('click',function(e){var b=e.target.closest('[data-down]');if(!b)return;var w=find(b.dataset.down);if(!w)return;ask('decide',{id:w.id,a:'gone'},'Taken down. '+vol(w.v).first+' gets told');});
   function renderLog(){$('log').innerHTML=D.log.map(function(l){return '<li><time>'+T.when(l.at)+'</time><span>'+esc(l.t)+'</span></li>';}).join('')||'<li>Nothing yet.</li>';}
 
-  function render(){renderHead();renderQueue();renderVols();renderReq();fillWho();renderLive();renderLog();}
+  function render(){renderHead();renderSignups();renderQueue();renderVols();renderReq();fillWho();renderLive();renderLog();}
   /* in the example, things the volunteer does in another tab arrive here straight away */
   window.addEventListener('storage',function(e){if(e.key===T.KEY)ask('admin',{},'Something new from the team');});
   API.on(function(ev){if(ev==='refresh')boot();});
