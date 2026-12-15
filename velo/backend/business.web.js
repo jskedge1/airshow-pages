@@ -44,9 +44,9 @@ async function isAdmin() {
 }
 
 // Wix only offers a backend function to pages when its export is written as
-// "export const name = webMethod(...)" directly, so each admin export below
-// spells out webMethod and wraps its body with asAdmin.
-const asAdmin = (fn) => (input) => wrap(async () => {
+// "export const name = webMethod(Permissions.X, (input) => ...)" with the
+// function written in place, so each admin export below spells that out.
+const asAdmin = (input, fn) => wrap(async () => {
   if (!(await isAdmin())) fail("This page is for the site admin only.");
   return fn(input || {});
 });
@@ -248,7 +248,7 @@ async function adminBooking(id) {
   return b;
 }
 
-export const acceptAdvert = webMethod(Permissions.Anyone, asAdmin(async (i) => {
+export const acceptAdvert = webMethod(Permissions.Anyone, (input) => asAdmin(input, async (i) => {
   const booking = await adminBooking(i.id);
   const answered = "That booking has already been answered.";
   canStep(booking, "accept", answered);
@@ -259,7 +259,7 @@ export const acceptAdvert = webMethod(Permissions.Anyone, asAdmin(async (i) => {
   return { business: saved.business, email };
 }));
 
-export const declineAdvert = webMethod(Permissions.Anyone, asAdmin(async (i) => {
+export const declineAdvert = webMethod(Permissions.Anyone, (input) => asAdmin(input, async (i) => {
   const booking = await adminBooking(i.id);
   const tooFar = "That booking has gone too far to decline here. Please email them.";
   canStep(booking, "decline", tooFar);
@@ -275,7 +275,7 @@ function sameArtwork(booking, input) {
   if (Number(input.round) !== booking.artworkRound) fail("They have sent newer artwork since you opened this. Please refresh the page and look again.");
 }
 
-export const approveArtwork = webMethod(Permissions.Anyone, asAdmin(async (i) => {
+export const approveArtwork = webMethod(Permissions.Anyone, (input) => asAdmin(input, async (i) => {
   const booking = await adminBooking(i.id);
   const none = "There is no new artwork to approve on that booking.";
   canStep(booking, "approve", none);
@@ -287,7 +287,7 @@ export const approveArtwork = webMethod(Permissions.Anyone, asAdmin(async (i) =>
   return { business: saved.business, email };
 }));
 
-export const askForChanges = webMethod(Permissions.Anyone, asAdmin(async (i) => {
+export const askForChanges = webMethod(Permissions.Anyone, (input) => asAdmin(input, async (i) => {
   const booking = await adminBooking(i.id);
   const none = "There is no new artwork to send back on that booking.";
   canStep(booking, "askForChanges", none);
@@ -301,7 +301,7 @@ export const askForChanges = webMethod(Permissions.Anyone, asAdmin(async (i) => 
   return { business: saved.business, email };
 }));
 
-export const resendEmail = webMethod(Permissions.Anyone, asAdmin(async (i) => {
+export const resendEmail = webMethod(Permissions.Anyone, (input) => asAdmin(input, async (i) => {
   const id = clean(i.id, 60);
   if (!(await emailProblems()).some((e) => e.id === id)) fail("That email is not waiting to be sent again.");
   const { email, why } = await sendAgain(id, i.second === true);
@@ -311,7 +311,7 @@ export const resendEmail = webMethod(Permissions.Anyone, asAdmin(async (i) => {
 
 // id is a payment. recordType and recordId start one that never got going, for example a trader approved before
 // this was built, or a booking where the first try failed.
-export const sendPaymentLink = webMethod(Permissions.Anyone, asAdmin(async (i) => {
+export const sendPaymentLink = webMethod(Permissions.Anyone, (input) => asAdmin(input, async (i) => {
   let id = clean(i.id, 60);
   if (!id && i.recordId) {
     const type = i.recordType === "advert" ? "advert" : "trader";
@@ -326,7 +326,7 @@ export const sendPaymentLink = webMethod(Permissions.Anyone, asAdmin(async (i) =
   return { title: row.title, email };
 }));
 
-export const markPaidByHand = webMethod(Permissions.Anyone, asAdmin(async (i) => {
+export const markPaidByHand = webMethod(Permissions.Anyone, (input) => asAdmin(input, async (i) => {
   const { row, linkLeftOn, stuck, why } = await paidByHand(clean(i.id, 60) || "none", i.anyway === true);
   if (why) fail(why);
   if (stuck) return { title: row.title, status: row.status, stuck, message: "Their card link could not be checked or switched off, so nothing has been marked as paid. Try again in a few minutes, or switch the link off in your Wix dashboard first. If you mark it as paid anyway, they could still pay by card as well." };

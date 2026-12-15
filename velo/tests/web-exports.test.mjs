@@ -1,5 +1,6 @@
 // Wix only lets page code call a backend function when the .web.js file
-// exports it as "export const name = webMethod(...)" written out in full.
+// exports it as "export const name = webMethod(Permissions.X, (input) => ...)"
+// with the function written in place.
 // This checks every function the page code imports from backend/*.web.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -19,7 +20,7 @@ test("every backend function a page imports is a direct webMethod export", () =>
       if (!existsSync(path)) continue; // some backend files live only in Wix
       const backend = readFileSync(path, "utf8");
       for (const name of m[1].split(",").map((s) => s.trim()).filter(Boolean)) {
-        const ok = new RegExp(`^export const ${name} = webMethod\\(`, "m").test(backend);
+        const ok = new RegExp(`^export const ${name} = webMethod\\(Permissions\\.\\w+, (async )?\\([\\w, ]*\\) =>`, "m").test(backend);
         if (!ok) missing.push(`${file} imports ${name} from ${m[2]}`);
       }
     }
