@@ -33,7 +33,7 @@ $w.onReady(function () {
       } else if (m.action === 'upload') {
         reply.data = await submitProgramme(m.payload);
       } else if (m.action === 'login') {
-        await authentication.promptLogin({ mode: 'login' });
+        await authentication.promptLogin({ mode: (m.payload && m.payload.mode) === 'signup' ? 'signup' : 'login' });
         reply.data = { ok: true };
       } else {
         throw new Error('Unknown request.');

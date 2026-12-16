@@ -22,7 +22,7 @@ hubBox.onMessage(async (event) => {
     else if (m.action === 'report') reply.data = await addCrowdReport(p);
     else if (m.action === 'confirm') reply.data = await confirmCrowdReport(p.id);
     else if (m.action === 'upload') reply.data = await submitProgramme(p);
-    else if (m.action === 'login') { await authentication.promptLogin({ mode: 'login' }); reply.data = { ok: true }; }
+    else if (m.action === 'login') { await authentication.promptLogin({ mode: p.mode === 'signup' ? 'signup' : 'login' }); reply.data = { ok: true }; }
     else throw new Error('Unknown request.');
   } catch (err) {
     reply.ok = false;

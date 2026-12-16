@@ -351,6 +351,16 @@ textarea.inp{min-height:130px;resize:vertical}
 .qcard .act .hidebox{display:none;flex-direction:column;gap:8px}
 .qcard .act .hidebox.on{display:flex}
 .vols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.signups{background:var(--pale);padding:44px 0 40px}
+.su-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+.su-top .st{margin:0}
+.st .count{font-style:normal;display:inline-block;vertical-align:middle;min-width:40px;margin:-6px 0 0 10px;background:var(--red);color:#fff;font:800 26px/40px var(--c);padding:0 10px;text-align:center}
+.st .count.zero{background:#41586B}
+.mailstate{margin:0;max-width:62ch;font-size:15px;line-height:1.45;color:#2F2450;background:#F3F0FA;border-left:4px solid var(--purple);padding:8px 12px}
+.mailstate.ok{color:#0E4744;background:#EAF7F6;border-left-color:var(--teal)}
+.vc p a{color:var(--tealtext);font-weight:600;word-break:break-all}
+.signups .vc .top{flex-wrap:wrap}
+.signups .vc .acts button:disabled{opacity:.5;cursor:default}
 .vc{background:#fff;border:1px solid var(--line);border-top:5px solid var(--vc,var(--teal));padding:20px;box-shadow:0 8px 22px rgba(19,41,60,.06);transition:transform .4s var(--ease),box-shadow .4s}
 .vc:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(19,41,60,.13)}
 .vc .top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
@@ -447,6 +457,16 @@ textarea.inp{min-height:130px;resize:vertical}
   <div class="teal-rule"></div>
 </header>
 
+<section class="signups" id="signups" aria-labelledby="suH">
+  <div class="in">
+    <div class="su-top">
+      <h2 class="st" id="suH">New Sign Ups <em class="count" id="suCount">0</em></h2>
+      <p class="mailstate" id="mailState"></p>
+    </div>
+    <div class="vols" id="suList"></div>
+  </div>
+</section>
+
 <nav class="tabbar" aria-label="Team admin sections">
   <div class="in" role="tablist" id="tabbar">
     <button role="tab" data-p="queue" aria-selected="true">Waiting for you <em id="qDot" hidden>0</em></button>
@@ -515,6 +535,8 @@ textarea.inp{min-height:130px;resize:vertical}
           <p>Signed from you. Leave it empty and save to clear it.</p>
           <div class="fld"><label for="nWho">Who is it for?</label><select class="inp" id="nWho"></select></div>
           <div class="fld"><label for="nText">Your note</label><textarea class="inp" id="nText" maxlength="600"></textarea></div>
+          <label class="ck" style="margin-bottom:6px"><input type="checkbox" id="nEmail" checked><span>Email it too<br><small style="color:#41586B;font-size:15px">To everyone active, or to the one person you picked</small></span></label>
+          <p class="mailstate" id="nMailState" style="margin:0 0 16px" hidden>The note email is not set up yet, so ticking this does nothing for now.</p>
           <button class="btn" type="submit">Save the note</button>
           <span class="saved" id="nSaved" role="status">Saved. It shows in the Volunteer Hub now.</span>
         </form>
@@ -548,7 +570,7 @@ textarea.inp{min-height:130px;resize:vertical}
       <h2 class="st">How It All Links Up</h2>
       <p class="st-p">The four pages, in the order a volunteer meets them.</p>
       <div class="flow">
-        <a href="https://www.ukairshowguide.co.uk/join-the-team" target="_top"><small>Public</small><b>Join The Team</b><span>Roles, how it works and the message builder</span></a>
+        <a href="https://www.ukairshowguide.co.uk/join-the-team" target="_top"><small>Public</small><b>Join The Team</b><span>Roles, how it works and the Join the team button</span></a>
         <a href="https://www.ukairshowguide.co.uk/volunteer-hub" target="_top"><small>Volunteers</small><b>Volunteer Hub</b><span>They log in, send work and see where it is</span></a>
         <a href="#p-queue" class="here"><small>You</small><b>Team Admin</b><span>You check it, put it live and keep them posted</span></a>
         <a href="https://www.ukairshowguide.co.uk/site-admin" target="_top"><small>You</small><b>Command Centre</b><span>The rest of the site, checks and publishing</span></a>

@@ -5,12 +5,14 @@ import json, re, sys, os
 here = os.path.dirname(os.path.abspath(__file__)); os.chdir(here)
 sys.argv, shows = ['x'], sys.argv[1:]
 from build_hubs import HUBN, OPCODE
+sys.path.insert(0, os.path.join(here, '..'))
+from pack_data import read_data, write_data  # the page's DATA is packed
 import patch_cfg  # noqa: colours (runs nothing for no shows)
 COLORS = patch_cfg.COLORS; word = patch_cfg.word; when = patch_cfg.when
 SH = json.load(open('shows.json'))
 for show in shows:
     f = f'../../train-routes/{show}.html'; s = open(f).read()
-    i0 = s.index('var DATA=') + 9; D, n = json.JSONDecoder().raw_decode(s[i0:])
+    D, i0, i1 = read_data(s)
     uk = [h for h in D['hubs'] if h.get('group') == 'uk']
     m = re.search(r"var OPCOL = (\{.*?\});\n", s); add = []
     if m:
@@ -29,7 +31,7 @@ for show in shows:
         for hs in D.get('byDay', []):
             for h in hs:
                 if h['name'] in cols and h.get('group') == 'uk': h['color'] = cols[h['name']]
-        s = s[:i0] + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + s[i0 + n:]
+        s = write_data(s, D, i0, i1)  # packed again (pack_data.py)
         s = s.replace("""(h.group ? ' style="--op1:#6A2C91"' : '')""", """(h.color ? ' style="--op1:' + h.color + '"' : h.group ? ' style="--op1:#6A2C91"' : '')""", 1)
     m = re.search(r"var OPS = \[(.*?)\];", s); ops = re.findall(r"'([A-Z]{2})'", m.group(1))
     allc = sorted({c for c in OPCODE.values()} | set(ops), key=lambda c: (c not in ops, c))

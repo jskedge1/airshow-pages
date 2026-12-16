@@ -237,6 +237,29 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
 .links{display:flex;gap:12px;flex-wrap:wrap}
 .links a{color:var(--navy);font-weight:600}
 .btn[disabled]{opacity:.6;pointer-events:none}
+#p-adverts .btn-teal,#p-money .btn-teal,#p-adverts .chip.on{color:var(--navy-d)}
+.drow div{overflow-wrap:anywhere}
+.decide{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:14px;max-width:620px}
+.decide label,.decide legend{font-weight:700;color:var(--navy)}
+.decide fieldset{border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+.decide fieldset label{display:flex;gap:9px;align-items:center;min-height:34px;font-weight:500;color:var(--ink)}
+.decide input[type=checkbox]{accent-color:var(--teal-d);width:18px;height:18px;flex:none}
+.decide textarea{width:100%;min-height:80px;border:1px solid var(--grey-l);padding:10px;background:#fff}
+.decide .acts{margin-top:0}
+.art{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.art a{flex:1 1 200px;max-width:320px}
+.art img{display:block;width:100%;height:auto}
+.owed{background:#fff;border:1px solid var(--line);margin-bottom:24px}
+.owed h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;color:var(--navy);font-size:22px;padding:16px 18px 12px}
+.orow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:13px 18px;border-top:1px solid var(--line)}
+.orow>div:first-child{flex:1 1 280px;min-width:0;overflow-wrap:anywhere}
+.orow b{color:var(--navy)}
+.orow small{display:block;color:var(--muted);font-size:14px}
+.orow .why{color:#A92F2F}
+.orow .stuck{flex:1 1 100%;margin:0;padding:12px 14px;border-left:4px solid var(--red);background:#FBEFEC;color:var(--navy);font-size:15.5px}
+.orow .stuck .btn{display:block;margin-top:10px}
+.money-note{background:#fff;border-left:6px solid var(--purple);padding:14px 18px;margin-bottom:24px;max-width:860px}
+.money-note.on{border-left-color:var(--teal)}
 </style>
 <!-- seo: matches the Wix page on ukairshowguide.co.uk -->
 <meta name="robots" content="noindex, nofollow">
@@ -271,6 +294,8 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
     <nav class="tabs" id="tabs">
       <a href="#queue" data-t="queue">Approval queue <span class="badge" id="bQ">0</span></a>
       <a href="#traders" data-t="traders">All traders</a>
+      <a href="#adverts" data-t="adverts">Adverts <span class="badge" id="bA" hidden>0</span></a>
+      <a href="#money" data-t="money">Payments and emails <span class="badge" id="bM" hidden>0</span></a>
     </nav>
   </div>
 </header>
@@ -296,12 +321,32 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
     <div class="summary" id="summary"></div>
     <div class="tools">
       <input class="inp" id="tq" type="search" placeholder="Search traders or towns">
-      <select class="inp" id="tplan"><option value="">All plans</option><option value="free">Static Display</option><option value="flypast">Flypast</option><option value="headliner">Headliner</option></select>
+      <select class="inp" id="tplan"><option value="">All plans</option><option value="free">Static Display</option><option value="flypast">Flypast</option><option value="headliner">Headliner</option><option value="team">Display Team</option><option value="finale">Finale</option></select>
       <select class="inp" id="tstat"><option value="">Any status</option><option value="live">Live</option><option value="pending">Waiting to check</option><option value="sentBack">Sent back</option><option value="paused">Paused</option></select>
     </div>
     <div class="tblwrap"><table class="tbl"><thead><tr>
       <th><button type="button" data-k="name">Trader</button></th><th>Plan</th><th>Status</th><th><button type="button" data-k="shows">Shows</button></th><th><button type="button" data-k="checked">Last checked</button></th><th></th>
     </tr></thead><tbody id="tbody"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="p-adverts">
+    <div class="ptitle"><h2>Adverts</h2><p>Enquiries from the advertising form, from first message to approved artwork. Once you approve the artwork, adding the advert to the guide pages is still done by hand.</p></div>
+    <div class="queue">
+      <div class="box">
+        <div style="padding:14px 16px 0"><div class="qfilters" id="af">
+          <button class="chip on" data-f="todo" type="button">Needs you</button>
+          <button class="chip" data-f="wait" type="button">Waiting on them</button>
+          <button class="chip" data-f="all" type="button">All</button>
+        </div></div>
+        <ul class="qlist" id="alist"></ul>
+      </div>
+      <div class="box detail" id="adetail"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-money">
+    <div class="ptitle"><h2>Payments and emails</h2><p>Who owes what, and any email that did not go. The site checks for new payments every hour, and whenever a trader opens their hub or an advertiser opens their booking page.</p></div>
+    <div id="money"></div>
   </section>
 </main>
 </div>
@@ -316,7 +361,8 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
   const COL={food:'#D74949',art:'#6950A1',models:'#32B4AF',clothing:'#13293C',kit:'#1E3A34',family:'#0E5F5B'};
   const CATNAME={food:'Food and drink',art:'Art and prints',models:'Models and toys',clothing:'Clothing and patches',kit:'Camera and show kit',family:'Family fun'};
   const FIELD={title:'Business name',town:'Town',category:'Type of stall',about:'About',website:'Website',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',tags:'Tags',logo:'Logo',photos:'Photos',offer:'Show day offer'};
-  const PLAN={free:'Static Display',flypast:'Flypast',headliner:'Headliner'};
+  const PLAN={free:'Static Display',flypast:'Flypast',headliner:'Headliner',team:'Display Team',finale:'Finale'};
+  const PAID={flypast:19,headliner:49,team:99,finale:249};
 
   /* ---------- talking to the Wix page code ---------- */
   const IN_WIX=window.parent!==window;
@@ -333,14 +379,44 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
     if(m.ok)p.resolve(m.data);else p.reject(new Error(m.error||'Something went wrong.'));});
   const DEMO={admin:true,founding:{taken:8,total:25},queue:[],traders:[
     {id:'d1',name:'Spitfire Scoops',town:'Aylsham, Norfolk',cat:'food',about:'Handmade ice cream from our Norfolk dairy, served from a 1950s Bedford van.',web:'spitfirescoops.co.uk',instagram:'',facebook:'',tiktok:'',tags:{pay:['Card'],diet:[],about:['Independent']},logo:'',photos:[],contactName:'Ruth Kemp',contactEmail:'ruth@spitfirescoops.co.uk',hasAccount:false,plan:'free',requestedPlan:'founding',founding:false,status:'pending',isNew:true,changes:[],submittedDate:new Date(Date.now()-3*864e5).toISOString(),lastChecked:null,shows:[{name:'IWM Duxford Air Shows',dates:'Sat 22 to Sun 23 May',status:'booked'}]},
-    {id:'d2',name:'Hangar Brew Co.',town:'Saffron Walden',cat:'food',about:'Speciality coffee.',web:'hangarbrew.co.uk',tags:{pay:[],diet:[],about:[]},photos:[],contactName:'Sam Whitlock',contactEmail:'sam@hangarbrew.co.uk',hasAccount:true,plan:'flypast',requestedPlan:'founding',founding:true,status:'live',isNew:false,changes:[{field:'about',was:'Speciality coffee.',now:'Speciality coffee and hot chocolate from a converted 1970s Citroën van.'},{field:'town',was:'Saffron Walden',now:'Saffron Walden, Cambridgeshire'}],submittedDate:new Date().toISOString(),lastChecked:new Date(Date.now()-4*864e5).toISOString(),shows:[{name:'Royal International Air Tattoo',dates:'Fri 16 to Sun 18 Jul',status:'booked'}]}
+    {id:'d2',name:'Hangar Brew Co.',town:'Saffron Walden',cat:'food',about:'Speciality coffee.',web:'hangarbrew.co.uk',tags:{pay:[],diet:[],about:[]},photos:[],contactName:'Sam Whitlock',contactEmail:'sam@hangarbrew.co.uk',hasAccount:true,plan:'flypast',requestedPlan:'founding',founding:true,status:'live',isNew:false,changes:[{field:'about',was:'Speciality coffee.',now:'Speciality coffee and hot chocolate from a converted 1970s Citroën van.'},{field:'town',was:'Saffron Walden',now:'Saffron Walden, Cambridgeshire'}],submittedDate:new Date().toISOString(),lastChecked:new Date(Date.now()-4*864e5).toISOString(),shows:[{name:'Royal International Air Tattoo',dates:'Fri 16 to Sun 18 Jul',status:'booked'}]},
+    {id:'d3',name:'Concord Rum',town:'Filton, Bristol',cat:'food',about:'Small batch white, golden and spiced rums, distilled near the old Concorde factory. Try a taster at the bar, or take a bottle home. Over 18s only, and we ask for ID.',web:'',instagram:'',facebook:'',tiktok:'',tags:{pay:['Card','Contactless','Apple Pay and Google Pay'],diet:[],about:['Independent']},logo:'example-img/rum-logo.webp',photos:['example-img/rum-1.webp','example-img/rum-2.webp','example-img/rum-3.webp'],contactName:'Alex Example',contactEmail:'alex@concordrum.example',hasAccount:true,plan:'headliner',requestedPlan:'headliner',founding:false,status:'live',isNew:false,changes:[{field:'photos',was:[],now:['https://jskedge1.github.io/airshow-pages/traders/example-img/rum-1.webp','https://jskedge1.github.io/airshow-pages/traders/example-img/rum-2.webp','https://jskedge1.github.io/airshow-pages/traders/example-img/rum-3.webp']},{field:'logo',was:'No logo yet',now:'Logo added'},{field:'offer',was:'',now:'Free taster with any bottle bought'}],submittedDate:new Date(Date.now()-864e5).toISOString(),lastChecked:new Date(Date.now()-3*864e5).toISOString(),shows:[{name:'IWM Duxford Air Shows',dates:'Sat 22 to Sun 23 May',status:'booked',pitch:'Trade village, opposite the Land Warfare hall'},{name:'IWM Duxford Air Shows',dates:'Sat 11 to Sun 12 Sep',status:'booked',pitch:'Trade village, opposite the Land Warfare hall'}]},
+    {id:'d4',name:'Jets Coffee',town:'Duxford, Cambridgeshire',cat:'food',about:'Speciality coffee, bacon rolls and proper hot chocolate from our navy and yellow trailer, five minutes up the road from the airfield. Beans roasted in Cambridge.',web:'',instagram:'',facebook:'',tiktok:'',tags:{pay:['Card','Contactless'],diet:['Vegetarian','Dairy free'],about:['Independent','Local to the show']},logo:'example-img/jets-logo.webp',photos:['example-img/jets-1.webp','example-img/jets-2.webp','example-img/jets-3.webp'],contactName:'Sam Example',contactEmail:'sam@jetscoffee.example',hasAccount:true,plan:'flypast',requestedPlan:'flypast',founding:false,status:'live',isNew:false,changes:[{field:'photos',was:[],now:['https://jskedge1.github.io/airshow-pages/traders/example-img/jets-1.webp','https://jskedge1.github.io/airshow-pages/traders/example-img/jets-2.webp','https://jskedge1.github.io/airshow-pages/traders/example-img/jets-3.webp']},{field:'logo',was:'No logo yet',now:'Logo added'},{field:'offer',was:'',now:'Show your Big Guide page for 50p off any coffee'}],submittedDate:new Date(Date.now()-864e5).toISOString(),lastChecked:new Date(Date.now()-3*864e5).toISOString(),shows:[{name:'IWM Duxford Air Shows',dates:'Sat 22 to Sun 23 May',status:'booked',pitch:'Food village, next to the main entrance'},{name:'IWM Duxford Air Shows',dates:'Sat 11 to Sun 12 Sep',status:'booked',pitch:'Food village, next to the main entrance'}]}
   ]};
   DEMO.queue=DEMO.traders.filter(t=>t.isNew||t.changes.length);
   function demo(action,p){return new Promise(res=>setTimeout(()=>{
     if(action==='approve'||action==='sendBack'){const t=DEMO.traders.find(x=>x.id===p.id);let nf=false;if(action==='approve'){if(t.isNew){t.status='live';if(t.requestedPlan==='founding'&&!t.founding){t.founding=true;t.plan='flypast';DEMO.founding.taken++;nf=true}}t.isNew=false;t.changes=[];t.lastChecked=new Date().toISOString()}else{if(t.isNew)t.status='sentBack';t.isNew=false;t.changes=[]}DEMO.queue=DEMO.traders.filter(t=>t.isNew||t.changes.length);return res({name:t.name,founding:nf,foundingTaken:DEMO.founding.taken})}
     if(action==='checked'){const t=DEMO.traders.find(x=>x.id===p.id);t.lastChecked=new Date().toISOString();return res({})}
     if(action==='status'){const t=DEMO.traders.find(x=>x.id===p.id);t.status=p.status;return res({})}
+    if(action==='adverts')return res(JSON.parse(JSON.stringify(DEMOB)));
+    const ad=DEMOB.adverts.find(x=>x.id===p.id),pay=DEMOB.payments.find(x=>x.id===p.id);
+    const go=(s,n)=>{ad.stage=s;ad.stageName=n;return res({business:ad.business,email:'sent'})};
+    if(action==='acceptAdvert'){const pk=DEMOB.packages.find(x=>x.id===p.package)||{};if(p.package==='basic'){Object.assign(ad,{package:'basic',guides:p.guides,amount:0,note:p.note});return go('approved','Approved')}let amt=p.amount||(pk.major&&p.guides.some(g=>DEMOB.majorGuides.includes(g))?pk.major:pk.price)||29;const fnd=!!p.founding&&p.package!=='main';if(fnd)amt=Math.round(amt*50)/100;Object.assign(ad,{package:p.package||'listing',guides:p.guides,amount:amt,foundingPartner:fnd,note:p.note});return go('accepted','Waiting for them to agree')}
+    if(action==='declineAdvert'){ad.declineNote=p.note;return go('declined','Declined')}
+    if(action==='approveArtwork')return go('approved','Approved');
+    if(action==='askForChanges'){ad.artworkNote=p.note;return go('changes','Waiting for new artwork')}
+    if(action==='resendEmail'){DEMOB.emails=DEMOB.emails.filter(x=>x.id!==p.id);return res({email:'sent'})}
+    if(action==='markPaidByHand'&&p.id==='p1'&&!p.anyway)return res({title:pay.title,status:'open',stuck:true,message:'Their card link could not be checked or switched off, so nothing has been marked as paid. Try again in a few minutes, or switch the link off in your Wix dashboard first. If you mark it as paid anyway, they could still pay by card as well.'});
+    if(action==='markPaidByHand'){Object.assign(pay,{status:'paid',paidHow:'hand',paidDate:new Date().toISOString(),error:''});return res({title:pay.title})}
+    if(action==='sendPaymentLink'){if(pay)pay.status='open';return res({title:pay?pay.title:'Example',email:'sent'})}
     res(JSON.parse(JSON.stringify(DEMO)));},300))}
+  const daysAgo=n=>new Date(Date.now()-n*864e5).toISOString();
+  const DEMOAD=(x)=>Object.assign({phone:'',website:'',confirmedTrader:false,requestedGuides:[],package:'',guides:[],amount:0,note:'',declineNote:'',agreedName:'',agreedDate:null,termsVersion:'',paidDate:null,artwork:null,artworkNote:''},x);
+  const DEMOPIC='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="800" height="500" fill="#13293C"/><text x="400" y="265" fill="#fff" font-family="Arial" font-size="38" text-anchor="middle">Example artwork</text></svg>');
+  const DEMOB={admin:true,paymentsOpen:true,emailsSent:23,unsure:'Not sure yet',
+    majorGuides:['riat','duxford','cosford','eastbourne','wales','photography'],foundingPartners:{taken:3,total:10},
+    packages:[{id:'basic',name:'Basic listing',price:0,guides:1},{id:'listing',name:'Guide Listing',price:29,major:49,guides:1},{id:'featured',name:'Featured Partner',price:99,guides:1},{id:'regional',name:'Regional Partner',price:249,guides:3},{id:'main',name:'Main Website Partner',from:699,guides:14}],
+    guides:[['riat','Royal International Air Tattoo'],['cosford','RAF Cosford'],['headcorn','Headcorn'],['duxford','IWM Duxford'],['shuttleworth','Shuttleworth'],['midlands','Midlands Air Festival'],['wales','Wales Airshow'],['eastbourne','Eastbourne'],['clacton','Clacton'],['little-gransden','Little Gransden'],['blackpool','Blackpool'],['southport','Southport'],['ayr','Ayr'],['photography','Photography guides']].map(g=>({id:g[0],name:g[1]})),
+    adverts:[
+      DEMOAD({id:'a1',reference:'UKAG-2027-EX4A',business:'The Example Inn',contactName:'Bea Example',contactEmail:'bea@example.com',phone:'01234 567890',website:'example.com',category:'Hotel, B&B or guest house',message:'Twelve rooms, ten minutes from the showground. Made up for this example.',requestedPackage:'unsure',requestedGuides:['headcorn'],stage:'new',stageName:'New',submittedDate:daysAgo(1)}),
+      DEMOAD({id:'a2',reference:'UKAG-2027-EX7B',business:'Example Camera Hire',contactName:'Cal Example',contactEmail:'cal@example.com',website:'example.com',category:'Photography or video equipment',message:'Long lens hire by the day. Made up for this example.',requestedPackage:'featured',requestedGuides:['photography'],package:'featured',guides:['photography'],amount:129,agreedName:'Cal Example',agreedDate:daysAgo(6),termsVersion:'2027 version 1',paidDate:daysAgo(5),artwork:{images:[DEMOPIC,DEMOPIC],headline:'Hire a long lens for the weekend',description:'Collect on Friday, bring it back on Monday.',link:'example.com/hire'},stage:'artwork',stageName:'Artwork to check',submittedDate:daysAgo(9)}),
+      DEMOAD({id:'a3',reference:'UKAG-2027-EX9C',business:'Example Coaches',contactName:'Dee Example',contactEmail:'dee@example.com',category:'Parking or transport',message:'Day trips by coach. Made up for this example.',requestedPackage:'regional',requestedGuides:['riat','cosford'],package:'regional',guides:['riat','cosford'],amount:249,agreedName:'Dee Example',agreedDate:daysAgo(2),termsVersion:'2027 version 1',stage:'agreed',stageName:'Waiting for payment',submittedDate:daysAgo(4)})],
+    payments:[
+      {id:'p1',title:'Example Coaches: Regional Partner',recordType:'advert',recordId:'a3',amount:249,reference:'UKAG-2027-EX9C',status:'open',error:'',askedDate:daysAgo(2)},
+      {id:'p2',title:'Example Patches: Flypast',recordType:'trader',recordId:'x1',amount:19,reference:'UKAG-2027-EX2D',status:'waiting',error:''},
+      {id:'p3',title:'Example Camera Hire: Featured Partner',recordType:'advert',recordId:'a2',amount:99,reference:'UKAG-2027-EX7B',status:'paid',error:'',paidHow:'link',paidDate:daysAgo(5)}],
+    emails:[{id:'m1',title:'Reminder to pay: Example Coaches',toEmail:'dee@example.com',toJack:false,status:'failed',error:'The monthly email allowance has been used up.',date:daysAgo(0)},
+      {id:'m2',title:'Enquiry received: Example Camera Hire',toEmail:'sam@example.com',toJack:false,status:'failed',error:'Wix did not answer.',date:daysAgo(1),sameUntil:daysAgo(0.9)}]};
 
   /* ---------- load ---------- */
   let A=null, qf='all', sel=null;
@@ -351,7 +427,7 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
       if(!A.admin){$('#app').hidden=true;$('#denied').hidden=false;return}
       $('#denied').hidden=true;$('#app').hidden=false;
       if(!A.queue.find(q=>q.id===sel))sel=A.queue[0]&&A.queue[0].id;
-      renderQ();renderTraders();counts();
+      renderQ();renderTraders();counts();loadBusiness();
     }catch(err){$('#boot').textContent=err.message}
   }
   $('#adminLogin').addEventListener('click',async()=>{try{A=await call('login');load()}catch(e){}});
@@ -359,7 +435,7 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
   const fmt=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'Not yet';
   const ago=d=>{const days=Math.floor((Date.now()-new Date(d))/864e5);return days<=0?'Today':days===1?'Yesterday':days+' days'};
   const initial=n=>(n||'?').replace(/[^A-Za-z]/g,'').charAt(0)||'?';
-  const planTag=t=>t.founding?'<span class="t t-found">Founding trader</span>':t.plan==='headliner'?'<span class="t t-head">Headliner</span>':t.plan==='flypast'?'<span class="t t-fly">Flypast</span>':'<span class="t t-free">Static Display</span>';
+  const planTag=t=>t.founding?'<span class="t t-found">Founding trader</span>':['headliner','team','finale'].includes(t.plan)?`<span class="t t-head">${PLAN[t.plan]}</span>`:t.plan==='flypast'?'<span class="t t-fly">Flypast</span>':'<span class="t t-free">Static Display</span>';
   const show=v=>{if(Array.isArray(v)){return v.length&&String(v[0]).startsWith('wix:image')||String(v[0]||'').startsWith('http')?v.map(u=>`<img src="${esc(imgUrl(u))}" alt="">`).join(''):esc(v.join(', ')||'None')}if(v&&typeof v==='object'){return esc(Object.values(v).flat().join(', ')||'None')}if(typeof v==='string'&&(v.startsWith('wix:image')||v.startsWith('data:image')))return `<img src="${esc(imgUrl(v))}" alt="">`;return esc(v||'None')};
 
   function renderQ(){
@@ -370,7 +446,7 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
     if(!q){d.innerHTML='<div class="done"><p>Pick something from the list to check it.</p></div>';return}
     let body='';
     if(q.isNew){
-      const rows=[['Type of stall',CATNAME[q.cat]||q.cat],['About',q.about],['Website',q.web],['Social',[q.instagram,q.facebook,q.tiktok].filter(Boolean).join(', ')],['Tags',Object.values(q.tags||{}).flat().join(', ')],['Airshows',q.shows.map(s=>`${s.name}, ${s.dates} (${s.status})`).join('. ')],['Plan asked for',q.requestedPlan==='founding'?`Founding trader (${A.founding.taken} of 25 taken)`:PLAN[q.requestedPlan]||'Static Display'],['Contact',`${q.contactName?q.contactName+', ':''}${q.contactEmail}`],['Account',q.hasAccount?'Has a Trader Hub account':'No account yet']];
+      const rows=[['Type of stall',CATNAME[q.cat]||q.cat],['About',q.about],['Website',q.web],['Social',[q.instagram,q.facebook,q.tiktok].filter(Boolean).join(', ')],['Tags',Object.values(q.tags||{}).flat().join(', ')],['Airshows',q.shows.map(s=>`${s.name}, ${s.dates} (${s.status})`).join('. ')],['Plan asked for',q.requestedPlan==='founding'?`Founding trader (${A.founding.taken} of 25 taken)`:PAID[q.requestedPlan]?`${PLAN[q.requestedPlan]}, £${PAID[q.requestedPlan]}. Starts on Static Display until they pay`:'Static Display'],['Contact',`${q.contactName?q.contactName+', ':''}${q.contactEmail}`],['Account',q.hasAccount?'Has a Trader Hub account':'No account yet']];
       body=`<div class="diff">${rows.map(r=>`<div class="drow single"><div class="f">${esc(r[0])}</div><div>${esc(r[1]||'None')}</div></div>`).join('')}</div>`;
       if(q.photos.length||q.logo)body+=`<div class="photos">${q.photos.map((p,i)=>`<div style="background-image:url('${esc(imgUrl(p))}')">${i===0?'<span>Cover</span>':''}</div>`).join('')}${q.logo?`<div style="background:#fff center/contain no-repeat url('${esc(imgUrl(q.logo))}');border:1px solid #DCE1E4"><span>Logo</span></div>`:''}</div>`;
     }else{
@@ -382,12 +458,12 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
       <div class="acts"><button class="btn btn-teal" type="button" id="approve">${q.isNew?'Approve and put live':'Approve changes'}</button><button class="btn btn-out" type="button" id="back" style="border-color:var(--red);color:var(--red)">Send back</button>${q.web?`<a class="btn btn-out" href="https://${esc(q.web.replace(/^https?:\/\//,''))}" target="_blank" rel="noopener">Open their website</a>`:''}</div>
       <div class="sendback" id="sb" hidden><b style="color:var(--navy)">Tell ${esc(q.name)} what to change</b>
         <div class="reasons" style="margin-top:8px">${['Could you send a photo of your stall from the front?','Please add a working website or social page.','Please check your dates for this show.','Could you shorten your about line a little?'].map(r=>`<button class="chip" type="button">${r}</button>`).join('')}</div>
-        <textarea id="sbText" placeholder="Write a short note. They see it in their Trader Hub."></textarea>
+        <textarea id="sbText" placeholder="Write a short note. It is emailed to them and shown in their Trader Hub."></textarea>
         <button class="btn btn-red btn-sm" type="button" id="sbSend">Send back with this note</button></div>`;
-    $('#approve').onclick=async e=>{e.target.disabled=true;try{const r=await call('approve',{id:q.id});toast(`<b>${esc(r.name)} ${q.isNew?'is live':'changes are live'}.</b>${r.founding?` Founding place ${r.foundingTaken||''} of 25 taken.`:''}`);await load()}catch(err){toast(esc(err.message));e.target.disabled=false}};
+    $('#approve').onclick=async e=>{e.target.disabled=true;try{const r=await call('approve',{id:q.id});toast(`<b>${esc(r.name)} ${q.isNew?'is live':'changes are live'}.</b>${r.founding?` Founding place ${r.foundingTaken||''} of 25 taken.`:''}${PAYSAY[r.payment]||''}`);await load()}catch(err){toast(esc(err.message));e.target.disabled=false}};
     $('#back').onclick=()=>{$('#sb').hidden=!$('#sb').hidden};
     $$('#sb .chip').forEach(c=>c.onclick=()=>{$('#sbText').value=($('#sbText').value?$('#sbText').value+' ':'')+c.textContent});
-    $('#sbSend').onclick=async e=>{const note=$('#sbText').value.trim();if(!note){$('#sbText').focus();return}e.target.disabled=true;try{await call('sendBack',{id:q.id,note});toast(`<b>Sent back to ${esc(q.name)}.</b> They see your note in their Trader Hub.`);await load()}catch(err){toast(esc(err.message));e.target.disabled=false}};
+    $('#sbSend').onclick=async e=>{const note=$('#sbText').value.trim();if(!note){$('#sbText').focus();return}e.target.disabled=true;try{const r=await call('sendBack',{id:q.id,note});toast(`<b>Sent back to ${esc(q.name)}.</b>${mailed(r)}`);await load()}catch(err){toast(esc(err.message));e.target.disabled=false}};
   }
   $('#qlist').addEventListener('click',e=>{const li=e.target.closest('.qi');if(!li)return;sel=li.dataset.id;renderQ()});
   $('#qlist').addEventListener('keydown',e=>{if(e.key==='Enter'){const li=e.target.closest('.qi');if(li){sel=li.dataset.id;renderQ()}}});
@@ -404,7 +480,7 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
     const paid=TR.filter(t=>t.plan!=='free');
     $('#summary').innerHTML=`<div class="sum"><b>${TR.length}</b><span>Traders</span><small>${TR.filter(t=>t.status==='live').length} live right now</small></div>
       <div class="sum p"><b>${A.founding.taken} of 25</b><span>Founding places</span><div class="slots">${Array.from({length:25},(_,i)=>`<i class="${i<A.founding.taken?'t':''}"></i>`).join('')}</div></div>
-      <div class="sum n"><b>${paid.length}</b><span>On Flypast or Headliner</span><small>Paid plans open in Phase 2</small></div>
+      <div class="sum n"><b>${paid.length}</b><span>On Flypast or above</span><small>${paid.filter(t=>t.founding).length} of them founding traders</small></div>
       <div class="sum r"><b>${A.queue.length}</b><span>Waiting to check</span><small>${A.queue.filter(x=>x.isNew).length} new, ${A.queue.filter(x=>!x.isNew).length} changes</small></div>`;
   }
   ['#tq','#tplan','#tstat'].forEach(s=>$(s).addEventListener('input',renderTraders));
@@ -418,6 +494,89 @@ main{max-width:1320px;margin:0 auto;padding:32px 28px 70px}
     const h=new Date().getHours();const g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
     const n=A.queue.length;$('#hello').textContent=n?`${g}, Jack. You have ${n} ${n===1?'listing':'listings'} to check.`:`${g}, Jack. Nothing waiting, everything is up to date.`;
   }
+  /* ---------- adverts, payments and emails (backend/business.web.js) ---------- */
+  // Loaded on their own, so the approval queue still works if this part has a problem.
+  let B=null,adf='todo',adsel=null;
+  const PAYSAY={open:' Their payment link has been made and emailed.',waiting:' Their payment is waiting until payments are open.',failed:' Their payment link could not be made. See Payments and emails.'};
+  const mailed=r=>r&&r.email==='sent'?' They have been emailed.':r&&r.email==='already'?' That email had already gone.':' <b>The email did not go.</b> See Payments and emails.';
+  const gbp=n=>'£'+(Number(n)%1?Number(n).toFixed(2):Number(n));
+  const mine=b=>b.stage==='new'||b.stage==='artwork';
+  const waiting=b=>['accepted','agreed','paid','changes'].includes(b.stage);
+  const link=u=>`<a href="https://${esc(String(u).replace(/^https?:\/\//,''))}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>`;
+  async function loadBusiness(){
+    try{const x=await call('adverts');if(!x.admin)return;B=x;
+      const list=B.adverts.filter(inList);if(!list.find(b=>b.id===adsel))adsel=list[0]&&list[0].id;
+      renderAds();renderMoney();
+    }catch(err){B=null;const m=`<div class="done"><p>${esc(err.message)}</p></div>`;$('#alist').innerHTML='';$('#adetail').innerHTML=m;$('#money').innerHTML=m}
+  }
+  const inList=b=>adf==='all'||(adf==='todo'?mine(b):waiting(b));
+  const pack=id=>{if(id==='founding')return 'Founding partner, package to agree';const p=B.packages.find(x=>x.id===id);return p?p.name:B.unsure};
+  const packPrice=p=>p.from?'from '+gbp(p.from):p.price===0?'free':gbp(p.price)+(p.major?', or '+gbp(p.major)+' on major guides':'');
+  const guideNames=ids=>ids.map(i=>(B.guides.find(g=>g.id===i)||{}).name).filter(Boolean).join(', ');
+  const rowsOf=rows=>`<div class="diff">${rows.filter(r=>r[1]).map(r=>`<div class="drow single"><div class="f">${esc(r[0])}</div><div>${r[2]?r[1]:esc(r[1])}</div></div>`).join('')}</div>`;
+  // runs one of Jack's buttons, says what happened, then reloads
+  const STUCK={}; // payments whose card link could not be switched off, and why
+  const secondCopy=m=>!!m.sameUntil&&new Date(m.sameUntil)<new Date();
+  async function act(btn,action,payload,say){btn.disabled=true;try{const r=await call(action,payload);toast(say(r));await load()}catch(err){toast(esc(err.message));btn.disabled=false}}
+
+  function renderAds(){
+    const n=B.adverts.filter(mine).length;$('#bA').textContent=n;$('#bA').hidden=!n;
+    $$('#af .chip').forEach(c=>c.classList.toggle('on',c.dataset.f===adf));
+    const list=B.adverts.filter(inList);
+    $('#alist').innerHTML=list.map(b=>`<li class="qi${b.id===adsel?' on':''}" data-id="${esc(b.id)}" tabindex="0"><span class="lg" style="background:#13293C">${esc(initial(b.business))}</span><div><b>${esc(b.business)}</b><small>${esc(b.reference)}</small><div class="meta"><span class="t ${mine(b)?'t-new':b.stage==='approved'?'t-live':'t-pause'}">${esc(b.stageName)}</span><span class="age">${ago(b.submittedDate)}</span></div></div></li>`).join('')||'<li style="padding:20px;color:#4E5D68">Nothing in this list.</li>';
+    const d=$('#adetail'),b=list.find(x=>x.id===adsel);
+    if(!b){d.innerHTML=`<div class="done"><h3>All clear</h3><p>${adf==='todo'?'No adverts need you right now.':'Nothing to show here.'}</p></div>`;return}
+    const art=b.artwork;
+    d.innerHTML=`<div class="dh"><div><h3>${esc(b.business)}</h3><div class="sub">${esc(b.reference)}, sent ${fmt(b.submittedDate)}</div></div><div class="tags"><span class="t ${mine(b)?'t-new':'t-pause'}">${esc(b.stageName)}</span></div></div>
+      ${rowsOf([['Contact',`${b.contactName}, ${b.contactEmail}${b.phone?', '+b.phone:''}`],['Type of business',b.category],['Website',b.website&&link(b.website),1],['About them',b.message],['Asked for',`${pack(b.requestedPackage)}${b.requestedGuides.length?': '+guideNames(b.requestedGuides):''}`],['Confirmed trader',b.confirmedTrader&&'They say yes'],
+        ['Agreed package',b.package&&`${pack(b.package)}, ${b.amount?gbp(b.amount):'free'}${b.foundingPartner?', founding partner half price':''}`],['Guides',b.package&&guideNames(b.guides)],['Your note',b.note],['Main points',b.agreedName&&`Agreed by ${b.agreedName} on ${fmt(b.agreedDate)} (${b.termsVersion})`],['Paid',b.paidDate&&fmt(b.paidDate)],['Why declined',b.declineNote],['Changes asked for',b.artworkNote]])}
+      ${art?rowsOf([['Headline',art.headline],['Description',art.description],['Link',link(art.link),1]])+`<div class="art">${art.images.map((u,i)=>`<a href="${esc(imgUrl(u))}" target="_blank" rel="noopener noreferrer"><img src="${esc(imgUrl(u))}" alt="Artwork ${i+1} from ${esc(b.business)}"></a>`).join('')}</div>`:''}
+      ${b.stage==='new'?`<form class="decide" id="accept"><div><label for="aPack">Package</label><select class="inp" id="aPack"><option value="">Choose the package</option>${B.packages.map(p=>`<option value="${p.id}"${p.id===b.requestedPackage?' selected':''}>${esc(p.name)}: ${packPrice(p)}</option>`).join('')}</select></div>
+        <div id="aAmountBox"><label for="aAmount">Amount in pounds</label><input class="inp" id="aAmount" type="number" min="699" step="0.01" inputmode="decimal"></div>
+        <label id="aFoundBox" style="display:flex;gap:8px;align-items:flex-start;font-weight:600"><input type="checkbox" id="aFound"${b.requestedPackage==='founding'?' checked':''}> <span>Founding partner, half price for the first year <small style="font-weight:400;display:block">${(B.foundingPartners||{taken:0}).taken} of ${(B.foundingPartners||{total:10}).total} places used. Not for Basic listing or Main Website Partner.</small></span></label>
+        <fieldset><legend id="aMax">Guides</legend>${B.guides.map(g=>`<label><input type="checkbox" value="${g.id}"${b.requestedGuides.includes(g.id)?' checked':''}>${esc(g.name)}</label>`).join('')}</fieldset>
+        <div><label for="aNote">A note for them. You can leave this empty if you accept</label><textarea id="aNote" maxlength="500"></textarea></div>
+        <div class="acts"><button class="btn btn-teal" type="submit">Accept and email them</button><button class="btn btn-out" type="button" id="aNo" style="border-color:var(--red);color:#A92F2F">Decline with this note</button></div></form>`:''}
+      ${b.stage==='artwork'?`<div class="decide"><div><label for="aNote">What should they change? Only needed if you ask for changes</label><textarea id="aNote" maxlength="500"></textarea></div><div class="acts"><button class="btn btn-teal" type="button" id="aYes">Approve the artwork</button><button class="btn btn-out" type="button" id="aBack">Ask for changes</button></div></div>`:''}
+      ${b.stage==='accepted'?`<div class="decide"><div><label for="aNote">Changed your mind? Say why and the booking is closed</label><textarea id="aNote" maxlength="500"></textarea></div><div class="acts"><button class="btn btn-out" type="button" id="aNo" style="border-color:var(--red);color:#A92F2F">Decline with this note</button></div></div>`:''}`;
+    const note=()=>$('#aNote').value.trim();
+    const needNote=()=>{if(note())return true;$('#aNote').focus();toast('Please write a short note first.');return false};
+    const on=(s,f)=>{const el=$(s);if(el)el.onclick=()=>f(el)};
+    on('#aNo',el=>needNote()&&act(el,'declineAdvert',{id:b.id,note:note()},r=>`<b>${esc(r.business)} declined.</b>${mailed(r)}`));
+    on('#aYes',el=>act(el,'approveArtwork',{id:b.id,round:b.artworkRound},r=>`<b>${esc(r.business)} approved.</b>${mailed(r)}`));
+    on('#aBack',el=>needNote()&&act(el,'askForChanges',{id:b.id,round:b.artworkRound,note:note()},r=>`<b>Sent back to ${esc(r.business)}.</b>${mailed(r)}`));
+    const form=$('#accept');if(!form)return;
+    const fit=()=>{const p=B.packages.find(x=>x.id===$('#aPack').value);$('#aAmountBox').hidden=!(p&&p.from);$('#aFoundBox').hidden=!!(p&&(p.id==='basic'||p.id==='main'));$('#aMax').textContent=p?(p.guides===1?'Choose one guide':`Choose up to ${p.guides} guides`):'Guides'};
+    $('#aPack').onchange=fit;fit();
+    form.onsubmit=e=>{e.preventDefault();act(form.querySelector('[type=submit]'),'acceptAdvert',{id:b.id,package:$('#aPack').value,guides:$$('#accept fieldset input:checked').map(x=>x.value),founding:$('#aFound').checked&&!$('#aFoundBox').hidden,amount:Number($('#aAmount').value)||0,note:note()},r=>r.free?`<b>${esc(r.business)} has a free listing.</b> Add them to the guide by hand.${mailed(r)}`:`<b>${esc(r.business)} accepted.</b>${mailed(r)}`)};
+  }
+  $('#af').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||!B)return;adf=c.dataset.f;const l=B.adverts.filter(inList);adsel=l[0]&&l[0].id;renderAds()});
+  const pickAd=e=>{const li=e.target.closest('.qi');if(!li)return;adsel=li.dataset.id;renderAds();if(innerWidth<1060)$('#adetail').scrollIntoView({behavior:'smooth',block:'start'})};
+  $('#alist').addEventListener('click',pickAd);$('#alist').addEventListener('keydown',e=>{if(e.key==='Enter')pickAd(e)});
+
+  function renderMoney(){
+    const SAY={waiting:B.paymentsOpen?'Not sent their link yet':'Waiting for payments to open',failed:'The link could not be made',expired:'The link has run out',open:'Link sent, not paid yet',check:'Please check this one in your Wix dashboard',settling:'Paid, the site is finishing it off'};
+    const owed=B.payments.filter(p=>p.status!=='paid'),paid=B.payments.filter(p=>p.status==='paid');
+    // traders approved before payments were built have nothing in the list yet
+    const early=A.traders.filter(t=>PAID[t.requestedPlan]&&t.plan==='free'&&!t.founding&&(t.status==='live'||t.status==='paused')&&!B.payments.some(p=>p.recordId===t.id));
+    const n=owed.filter(p=>['failed','check','expired'].includes(p.status)).length+B.emails.length+(B.paymentsOpen?owed.filter(p=>p.status==='waiting').length:0);
+    $('#bM').textContent=n;$('#bM').hidden=!n;
+    const send=p=>B.paymentsOpen&&p.status!=='check'&&p.status!=='settling'?`<button class="btn btn-teal btn-sm" type="button" data-do="link">${p.status==='open'?'Send the link again':'Send payment link'}</button>`:'';
+    $('#money').innerHTML=`<div class="money-note${B.paymentsOpen?' on':''}">${B.paymentsOpen?'<b>Payments are open.</b> New payment links are made and emailed for you.':'<b>Payments are not open yet.</b> Businesses are told you will send payment details. To open them, tick paymentsOpen in the BusinessSettings collection. The ones waiting below can then be sent their link.'}</div>
+      <div class="owed"><h3>Waiting to be paid</h3>${owed.map(p=>`<div class="orow" data-id="${esc(p.id)}" data-name="${esc(p.title)}, ${gbp(p.amount)}"><div><b>${esc(p.title)}, ${gbp(p.amount)}</b><small${['failed','check'].includes(p.status)?' class="why"':''}>${SAY[p.status]||esc(p.status)}${p.error?'. '+esc(p.error):''}${p.askedDate?'. Asked '+fmt(p.askedDate):''}. ${esc(p.reference)}</small></div>${send(p)}<button class="btn btn-out btn-sm" type="button" data-do="hand">${STUCK[p.id]?'Try again':'Paid another way'}</button>${STUCK[p.id]?`<p class="stuck">${esc(STUCK[p.id])} <button class="btn btn-out btn-sm" type="button" data-do="anyway">Mark paid anyway</button></p>`:''}</div>`).join('')}${early.map(t=>`<div class="orow" data-trader="${esc(t.id)}"><div><b>${esc(t.name)}: ${PLAN[t.requestedPlan]}, ${gbp(PAID[t.requestedPlan])}</b><small>Asked for this plan before payments were set up</small></div>${send({status:'waiting'})}</div>`).join('')}${owed.length+early.length?'':'<div class="orow"><div>Nobody owes anything.</div></div>'}</div>
+      <div class="owed"><h3>Emails that did not go</h3>${B.emails.map(m=>`<div class="orow" data-id="${esc(m.id)}"><div><b>${esc(m.title)}</b><small>To ${m.toJack?'you':esc(m.toEmail)}, ${fmt(m.date)}</small><small class="why">${esc(m.error||'')}</small></div><button class="btn btn-teal btn-sm" type="button" data-do="mail"${secondCopy(m)?' data-second="1">Send again, may be a second copy':'>Send again'}</button></div>`).join('')||'<div class="orow"><div>Every email has gone.</div></div>'}<div class="orow"><div><small>${B.emailsSent} automatic ${B.emailsSent===1?'email':'emails'} sent this month. The free Wix allowance is 200.</small></div></div></div>
+      <div class="owed"><h3>Paid</h3>${paid.map(p=>`<div class="orow"><div><b>${esc(p.title)}, ${gbp(p.amount)}</b><small>${fmt(p.paidDate)}, ${p.paidHow==='hand'?'marked by you':'by payment link'}. ${esc(p.reference)}</small></div></div>`).join('')||'<div class="orow"><div>Nothing paid yet.</div></div>'}</div>`;
+  }
+  $('#money').addEventListener('click',e=>{const b=e.target.closest('button[data-do]');if(!b)return;const row=b.closest('.orow'),id=row.dataset.id;
+    if(b.dataset.do==='mail')act(b,'resendEmail',{id,second:!!b.dataset.second},r=>r.email==='sent'?'<b>Sent.</b>':r.email==='dropped'?'That email is out of date now, so it was not sent.':'<b>It still did not go.</b> The reason is in the list.');
+    if(b.dataset.do==='link')act(b,'sendPaymentLink',id?{id}:{recordType:'trader',recordId:row.dataset.trader},r=>`<b>${esc(r.title)}.</b>${mailed(r)}`);
+    // two presses, because this switches their plan or advert on. If their card link won't switch off, nothing is marked
+    // and the row offers Mark paid anyway as a separate choice.
+    const anyway=b.dataset.do==='anyway';
+    if(anyway||b.dataset.do==='hand'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=anyway?'Press again to mark it paid':'Press again if the money is in';return}
+      act(b,'markPaidByHand',{id,anyway},r=>{delete STUCK[id];if(r.stuck){STUCK[id]=r.message;return '<b>Not marked as paid yet.</b> Their card link may still be on. The reason is in the list.'}
+        return `<b>${esc(r.title)} is paid.</b>${r.linkLeftOn?' Their card link may still be on. Please switch it off in your Wix dashboard.':''}`})}});
+
   function tab(t){if(!document.getElementById('p-'+t))t='queue';$$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t))}
   $('#tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();tab(a.dataset.t)});
   tab('queue');

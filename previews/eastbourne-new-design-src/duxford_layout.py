@@ -84,9 +84,9 @@ def apply(html):
                "<figcaption>Busy shingle beach and promenade on airshow day.</figcaption></figure>\n      </div>"), "overview photo")
 
     # ---------------------------------------------------------------- Getting there: the topic heading above the explorer
-    old = ('    <div class="wrap explore-grid">\n      <aside class="explore-side">\n        <h2>Choose a topic</h2>\n'
+    old = ('    <div class="wrap explore-grid">\n      <aside class="explore-side">\n        <h2>How to get to Eastbourne Airshow</h2>\n'
            '        <p>Pick a train, bus, road or parking option and I’ll show you the planning information and where it is on Google Maps.</p>\n')
-    new = ('    <div class="wrap">\n      <div class="explore-head reveal">\n        <h2>Choose a topic</h2>\n'
+    new = ('    <div class="wrap">\n      <div class="explore-head reveal">\n        <h2>How to get to Eastbourne Airshow</h2>\n'
            '        <p>Pick a train, bus, road or parking option and I’ll show you the planning information and where it is on Google Maps.</p>\n'
            '      </div>\n      <div class="explore-grid">\n      <aside class="explore-side">\n')
     html = one(html, old, new, "explore head")

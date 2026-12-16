@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const root = process.argv[2] || '.';
-const shows = ['riat', 'cosford', 'midlands', 'eastbourne', 'clacton', 'wales', 'duxford', 'shuttleworth', 'gransden', 'southport', 'blackpool', 'ayr'];
+const shows = ['riat', 'cosford', 'midlands', 'eastbourne', 'clacton', 'wales', 'duxford', 'shuttleworth', 'gransden', 'headcorn', 'southport', 'blackpool', 'ayr'];
 
 function matchEnd(h, i) {
   let depth = 0, inStr = null, esc = false;

@@ -9,20 +9,13 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 |---|---|
 | Royal International Air Tattoo, now The Big Guide to RIAT home page (Wix page /riat shows camping-layout/riat.html; riat.html is kept the same). Since 22 Nov 2026 both are built by `previews/big-guide-to-riat-src/golive.py`, so edit the build scripts, not these files. The old holding page is in backups/riat-holding-page-2026-11-22/ | https://jskedge1.github.io/airshow-pages/camping-layout/riat.html |
 | The Big Guide to RIAT pages (What we know, Still to come, Already booked?, Camping, Aircraft line-up), live since 22 Nov 2026, no Wix pages of their own yet so their tabs open these addresses | https://jskedge1.github.io/airshow-pages/big-guide-to-riat/ |
-| The RAF Air Show | https://jskedge1.github.io/airshow-pages/raf-cosford.html |
-| Eastbourne Airshow | https://jskedge1.github.io/airshow-pages/eastbourne.html |
-| Duxford Air Shows | https://jskedge1.github.io/airshow-pages/duxford.html |
-| Shuttleworth Air Shows | https://jskedge1.github.io/airshow-pages/shuttleworth.html |
-| Blackpool Air Show | https://jskedge1.github.io/airshow-pages/blackpool.html |
-| Southport Air Show | https://jskedge1.github.io/airshow-pages/southport.html |
-| International Ayr Show | https://jskedge1.github.io/airshow-pages/ayr.html |
-| Little Gransden Air & Car Show | https://jskedge1.github.io/airshow-pages/little-gransden.html |
 | Airshow Photography Hub (live on Wix since 19 Oct, photos in photography-hub-img/) | https://jskedge1.github.io/airshow-pages/photography-hub.html |
 | Airshow Photography Hub (previous version) | https://jskedge1.github.io/airshow-pages/airshow-photography-hub.html |
 | Camping at Airshows hub (live on Wix since 19 Oct, photos in camping-hub-img/) | https://jskedge1.github.io/airshow-pages/camping-hub.html |
 | RIAT camping home page: campsite tabs, cards, show maps for Boscombe Down and Fairford, and the "List your campsite" section (no Wix page yet, planned /riat-camping; built by riat-camping-src/build.py) | https://jskedge1.github.io/airshow-pages/riat-camping/index.html |
 | RIAT campsite pages, one per campsite (sample.html shows owners what a listing looks like) | https://jskedge1.github.io/airshow-pages/riat-camping/<slug>.html |
 | Show pages, camping style layout (live on Wix since 19 Oct) | https://jskedge1.github.io/airshow-pages/camping-layout/<show>.html |
+| Old copies of 12 show pages (raf-cosford, eastbourne, duxford, shuttleworth, blackpool, southport, ayr, little-gransden, clacton, headcorn, midlands-air-festival, wales-national-airshow): since 12 Dec 2026 these only send visitors to the current guide on ukairshowguide.co.uk. Do not put facts, prices or line-ups in them, edit camping-layout/<show>.html instead. The old pages are in git history | https://jskedge1.github.io/airshow-pages/<name>.html |
 | New to Aviation Photography | https://jskedge1.github.io/airshow-pages/new-to-aviation-photography.html |
 | Airshow News | https://jskedge1.github.io/airshow-pages/airshow-news.html |
 | UK Airshow Map (Find your Air Show page) | https://jskedge1.github.io/airshow-pages/airshow-map.html |
@@ -39,7 +32,9 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 | Airshow traders directory, the visitor side: trader finder, tips and a link to the trader plans (Wix page /airshow-traders, page code velo/page-code/airshow-traders.js; new layout live 30 Oct 2026, shown by the header element since 30 Oct 2026, so it grows with the page; messages go through #airshowAuto) | https://jskedge1.github.io/airshow-pages/traders/directory.html |
 | Trader Hub, trader log in and dashboard (Wix page /trader-hub, page code velo/page-code/trader-hub.js) | https://jskedge1.github.io/airshow-pages/traders/trader-hub.html |
 | Trader admin, Jack only (Wix page /trader-admin, members only, page code velo/page-code/trader-admin.js) | https://jskedge1.github.io/airshow-pages/traders/admin.html |
-| Admin board, Jack only (Wix page /site-admin, members only, page code velo/page-code/site-admin.js) | https://jskedge1.github.io/airshow-pages/admin/board.html |
+| Site Admin HQ, Jack only (Wix page /site-admin, members only, page code velo/page-code/site-admin.js; backend velo/backend/hq.web.js) | https://jskedge1.github.io/airshow-pages/admin/hq.html |
+| Admin board, Jack only (Wix page /site-admin?view=board, members only, page code velo/page-code/site-admin.js) | https://jskedge1.github.io/airshow-pages/admin/board.html |
+| Command Centre, Jack only (Wix page /site-admin?view=command, members only, page code velo/page-code/site-admin.js) | https://jskedge1.github.io/airshow-pages/admin/command.html |
 | Privacy, cookies and terms (Wix page /policies, linked from the footer). Six policies in one tabbed page in the original Our Policies design (banner photos in policies-img/), built from the text files in policies-src/ by tools-policies.py. The same text is in the CMS collection "UK Air Show Guide Policy's" for the /ourpolicys list page, so change both. | https://jskedge1.github.io/airshow-pages/policies.html |
 | Train to Clacton, Greater Anglia train route page (Wix page /train-to-clacton, hidden from the menu; opened by the "Train route details" button in the Clacton page's By train topic; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/clacton.html |
 | Clacton by Road, road map and car park page (Wix page /clacton-by-road, hidden from the menu; opened by the "Road map and car parks" button in the Clacton page's Driving to Clacton topic; built in a Claude session from the Clacton by-road preview) | https://jskedge1.github.io/airshow-pages/road-routes/clacton.html |
@@ -49,7 +44,7 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 | Train to Cambridge for IWM Duxford, Greater Anglia plus every train that gets to Cambridge, with the free Air Show shuttle (no Wix page yet; planned /train-to-duxford; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/duxford.html |
 | Train to Swansea, Transport for Wales and GWR train route page for the Wales National Airshow (Wix page /train-to-swansea, hidden from the menu; opened by the "Train route details" button in the Wales page's Train to Swansea topic; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/wales.html |
 | Train to Shuttleworth, Thameslink and Great Northern train route page to Biggleswade for the Shuttleworth air shows, seventeen stations including Gatwick, East Croydon, London Bridge, Blackfriars and Farringdon, plus Greater Anglia from Ipswich, Bury St Edmunds, Norwich and Stansted Airport (in GA red), with the 2027 Shuttleworth shuttle bus times built into each journey, in Thameslink pink (no Wix page yet: opened in a new tab by the "Train route details" button in the Shuttleworth page's train and shuttle bus topics, and by the "Train route and live times" link above its train times; built in a Claude session, not from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/shuttleworth.html |
-| Train to Headcorn, Southeastern train route page for the Headcorn International Airshow, twelve stations across London and Kent in Southeastern blues (no Wix page yet: opened in a new tab by the "Train route details" button in the Headcorn page's Headcorn station topic; built in a Claude session, not from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/headcorn.html |
+| Train to Headcorn, Southeastern train route page for the Headcorn International Airshow, twelve stations across London and Kent in Southeastern blues (no Wix page yet: opened in a new tab by the "Train route details" button in the Headcorn page's Headcorn station topic; built in a Claude session, not from train-routes-src/; since 16 Dec 2026 its timetable DATA is packed by `train-routes-src/pack_data.py`, 12.6 MB down to 4.0 MB and 1.5 MB down to 0.8 MB to download; to edit times, rebuild the page with the full DATA and run the script again) | https://jskedge1.github.io/airshow-pages/train-routes/headcorn.html |
 | Train to RIAT (Wix page /train-to-riat, hidden from the menu). Since 5 Nov 2026 a short retired notice: RIAT moves from RAF Fairford to MOD Boscombe Down from 2027, so the Swindon, Cheltenham and Kemble plans, bus 76 and bus 77 pages now say so and link to /riat. The old Fairford pages and their train-routes-src files are in backups/riat-fairford-routes-2026-11-05/. Build new route pages once the Boscombe Down travel plan is out | https://jskedge1.github.io/airshow-pages/train-routes/riat.html |
 | Airshow Questions and Answers (planning guide, Wix page /airshow-questions, added 30 Oct 2026; built from qa-src/) | https://jskedge1.github.io/airshow-pages/questions-and-answers.html |
 | Airshow Security and Bag Searches (planning guide, Wix page /airshow-security, photos in security-img/) | https://jskedge1.github.io/airshow-pages/airshow-security.html |
@@ -74,11 +69,11 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 | Plan From Your Door journey planner (7 Nov 2026), one shared script used by the Public Transport page (under the hero, with a show picker that follows the planner box) and the Getting There tab of all 12 feature show pages (`<div class="ukag-jp" data-show="clacton">`, placed above Choose a topic). Visitor types a town or postcode (postcodes.io, free, no key) and gets the likely trains, changes and companies to the show station, then the last leg, with links to National Rail for exact times, Google Maps for the bit from the front door, live departures, the train route page and the show guide. Also shows the lines into each show station and the changes from 14 big cities. Rail map, typical times and last legs live in STA, LINES and SHOWS at the top of the file; preview in previews/journey-planner/ | https://jskedge1.github.io/airshow-pages/journey-planner.js |
 | Bus route maps, every route by show (Wix page /bus-route made 30 Oct 2026, hidden from the menu, embed ID html12, page code velo/page-code/bus-route.js; live since 30 Oct 2026, 2800px tall on desktop and 4700px on phones) | https://jskedge1.github.io/airshow-pages/bus-routes/index.html |
 | Community, the Community section's own page: sign up and get involved intro, tabs (Every page, Sign up and plan, Chat and share, Watch and read, Help out, Traders and businesses, Contact) with photo tiles linking to all 14 Community pages, Start Simple Build Up steps, what a free account gets you and a Before You Join FAQ. `?tab=help` (or plan, chat, watch, biz, talk) opens a tab. Wix page /community made 3 Nov 2026 by copying Join The Team, embed comp-mw16b1zz1 by website address, path in AE_GH_PAGES. The "UK Airshow Guide header menu" custom code has ["Community Home","/community"] as the first Community item and its flag set to 1, so the Community tab opens /community (live 3 Nov 2026). The copied menu in bus-routes-src/header-block.html still has the old Community button | https://jskedge1.github.io/airshow-pages/community.html |
-| My Profile, one profile for the whole account with tabs: Overview, My Log Ins (every part of the site on the one Wix account, with signed up / not joined yet / waiting), My Airshow Hub, Airshow Forum, Volunteer Hub, Trader Hub and Settings, plus edit profile and photo (saved to the forum profile, so both always match). Wix page /my-profile made 3 Nov 2026 by copying Volunteer Hub, box html1 (1920 tall), page code velo/page-code/my-profile.js, backend velo/backend/profile.web.js (reads hub, forum, team and trader records, writes only through forum.web.js). Live 3 Nov 2026 and now the header log in: the account button (My Profile, or the member's name) opens /my-profile on desktop and phone, My Profile is first in its drop down, and the separate Airshow Forum header button (.fm, F1 COMMS) was removed; Airshow Forum moved into the Community drop down. search/header-search.js places its button before .acct when .fm is missing. Opened on its own it shows an example member | https://jskedge1.github.io/airshow-pages/my-profile.html |
-| Airshow Blog (3 Dec 2026): latest posts with topic filters and search, a post reader with links back to the guide and share buttons, social posts (Facebook, Instagram, YouTube) and Carry On Planning photo tiles. Posts written in the Wix Blog app load live (anonymous visitor token, same as Airshow News); the three posts and social cards in the page are the fallback. Built from the airshow-blog project (build.py writes this file and blog-img/). Wix page /blog: the Wix Blog app's own page, reused because of the 100 page limit, with the feed hidden and one HTML embed by website address in a normal box (fit-frame.js grows it, not in AE_GH_PAGES because the page uses #post- addresses). Page code velo/page-code/airshow-blog.js passes ?post= to the box. Remove the /blog to /airshow-news redirect once the page is published. Under Community in the menu as Airshow Blog, and a tile in the Watch and read tab of /community | https://jskedge1.github.io/airshow-pages/airshow-blog.html |
+| My Profile, one profile for the whole account and the one log in for the site (see One log in, 15 Dec 2026). Tabs in this order: Airshow Hub, Airshow Forum, Become a volunteer (Volunteer Hub once joined), Become a trader (Trader Hub once listed), Settings, then Admin last, for admins only. A strip above the tabs shows each area as signed up / waiting / not joined yet, and the bell in the profile header opens notifications. Plus edit profile and photo (saved to the forum profile, so both always match). Wix page /my-profile made 3 Nov 2026 by copying Volunteer Hub, box html1 (1920 tall), page code velo/page-code/my-profile.js, backend velo/backend/profile.web.js (reads hub, forum, team and trader records, writes only through forum.web.js). Live 3 Nov 2026 and now the header log in: the account button (My Profile, or the member's name) opens /my-profile on desktop and phone, My Profile is first in its drop down, and the separate Airshow Forum header button (.fm, F1 COMMS) was removed; Airshow Forum moved into the Community drop down. search/header-search.js places its button before .acct when .fm is missing. Opened on its own it shows an example member | https://jskedge1.github.io/airshow-pages/my-profile.html |
+| Airshow Blog (3 Dec 2026): latest posts with topic filters and search, a post reader with links back to the guide and share buttons, social posts (Facebook, Instagram, YouTube) and Carry On Planning photo tiles. Posts written in the Wix Blog app load live (anonymous visitor token, same as Airshow News); the three posts and social cards in the page are the fallback. Built from the airshow-blog project (build.py writes this file and blog-img/). Wix page /blog: the Wix Blog app's own page, reused because of the 100 page limit, with the feed hidden and one HTML embed by website address in a normal box (fit-frame.js grows it, not in AE_GH_PAGES because the page uses #post- addresses). Page code velo/page-code/airshow-blog.js passes ?post= to the box. The page is still members only in Wix (checked 12 Dec 2026), so the /blog to /airshow-news redirect stays until its permissions are set to everyone. The example social cards were removed on 12 Dec 2026: with no posts in `SOCIAL` the section shows only the Follow The Guide links, so add real posts there (and in the airshow-blog project, or the next build brings the examples back). Under Community in the menu as Airshow Blog, and a tile in the Watch and read tab of /community | https://jskedge1.github.io/airshow-pages/airshow-blog.html |
 | Just Jane (3 Dec 2026): black and gold page on working with Bomber County Books and author Jessica Ingle-Wood, how the guide helps small independent aviation businesses, the story behind the novel and where the profits go. Photos in just-jane-img/, film and poster from small-business-img/. No Wix page of its own: the Wix Blog post "Just Jane" links to this address | https://jskedge1.github.io/airshow-pages/just-jane.html |
-| Supporting Small Businesses (3 Dec 2026): Just Jane novel and film, the Aviation Heritage section (Restoration Projects box opens the restoration preview, museum guide box shows as on its way until that guide exists), who the guide wants to work with and how it works. Boxes fade out then open in the same tab, like the hub's forum tab. Photos in small-business-img/. Wix page /supporting-small-businesses, path in AE_GH_PAGES | https://jskedge1.github.io/airshow-pages/supporting-small-businesses.html |
-| Join The Team, the volunteer page: how it works, the eight roles, what you get back, a few things I ask and a message builder (Wix page /join-the-team, under Community in the menu; embed html1 by website address) | https://jskedge1.github.io/airshow-pages/join-the-team.html |
+| Supporting Small Businesses (3 Dec 2026): Just Jane novel and film, the Aviation Heritage section (Restoration Projects box opens the restoration preview, museum guide box shows as on its way until that guide exists), who the guide wants to work with and how it works. Boxes fade out then open in the same tab, like the hub's forum tab. Photos in small-business-img/ (full github.io addresses, as the page is shown through AE_GH_PAGES). Wix page /supporting-small-businesses made 4 Dec 2026 by copying Join The Team, embed html12 by website address, path in AE_GH_PAGES, live 4 Dec 2026. In the Community menu after Airshow Traders through its own custom code snippet "UK Airshow Guide header menu: Supporting Small Businesses link" (the main header menu snippet is at Wix's 15,000 character limit, so new menu items need their own snippet like this or the Meet Pip one). Also a tile in the Traders and businesses tab of /community, in the footer and in site search | https://jskedge1.github.io/airshow-pages/supporting-small-businesses.html |
+| Join The Team, the volunteer page: the mission, Pick your show (13 featured shows, plus 36 smaller shows in a closed panel), What you could do (the eight roles), How it works (seven steps), We look after our volunteers with A few things I ask, Your own log in (screens of the Volunteer Hub) and Ready to join, with Join the team buttons that carry the shows and roles picked on the page (Wix page /join-the-team, under Community in the menu; embed html1 by website address) | https://jskedge1.github.io/airshow-pages/join-the-team.html |
 | Volunteer Hub, volunteer log in and dashboard (Wix page /volunteer-hub, under Community in the menu, page code velo/page-code/volunteer-hub.js) | https://jskedge1.github.io/airshow-pages/volunteer-hub.html |
 | Team Admin, Jack only (Wix page /team-admin, hidden from the menu but listed in the Community extra paths so the menu highlights, members only, page code velo/page-code/team-admin.js) | https://jskedge1.github.io/airshow-pages/team-admin.html |
 | How My Airshow Hub works and how to join (Wix page /how-my-airshow-hub-works, live 3 Nov 2026, copied from Join The Team, embed html12 by website address, path in AE_GH_PAGES, under Community in the menu as How The Hub Works; screens in join-img/) | https://jskedge1.github.io/airshow-pages/join-my-airshow-hub.html |
@@ -128,18 +123,26 @@ Each task has one job, so no two tasks change the same thing.
 - Train to Eastbourne checks, 14:23 on the 12th, January to June 2027, then Mondays in July and August: the Eastbourne train page.
 - RIAT confirmed aircraft check, Thursdays 12:05 from February 2027: RIAT aircraft (AircraftParticipation rows with showSlug riat and the RIAT page's own list). The Morning show check never touches RIAT aircraft.
 
-Aircraft line-ups go live after every check (Jack, 20 Nov 2026). Whenever an aircraft check (the Morning show check's line-up job, weekly on Fridays and daily from March, or the Thursday RIAT check) adds, cancels or changes an aircraft, it publishes the Wix rows, updates the line-up built into the show page (the items in `var FALLBACK={type:"aircraftLineup",...}` in camping-layout/<show>.html, plus midlands-air-festival.html for Midlands, matched to each SW_SHOWS `event` by eventName), pushes to main, then opens the live GitHub Pages address to confirm the new aircraft are showing. The same applies when a line-up is updated by hand in a chat.
+Aircraft line-ups go live after every check (Jack, 20 Nov 2026). Whenever an aircraft check (the Morning show check's line-up job, weekly on Fridays and daily from March, or the Thursday RIAT check) adds, cancels or changes an aircraft, it publishes the Wix rows, updates the line-up built into the show page (the items in `var FALLBACK={type:"aircraftLineup",...}` in camping-layout/<show>.html, including camping-layout/midlands.html for Midlands, matched to each SW_SHOWS `event` by eventName), pushes to main, then opens the live GitHub Pages address to confirm the new aircraft are showing. The same applies when a line-up is updated by hand in a chat.
 Every task adds a row to AdminLog for each change. Pull with rebase before pushing, as several tasks push to this repository.
+
+## Driving or public transport box (13 Dec 2026)
+
+`travel-choice.js` draws the "Driving or public transport?" box: both are great options, with what is good about each, what to think about, a "Which one suits you?" picker and links on. Put `<ukag-travel-choice></ukag-travel-choice>` where it should go and load the script. It is a custom element with its own shadow DOM, so page styles can't reach it and it draws inside the `<airshow-page>` box the Wix site shows pages in (a plain `document.querySelector` does not see in there). `data-hide="guide"`, `"public"` or `"budget"` leaves out the link to the page it is on. `data-fold="1"` starts it as one bar that opens when tapped.
+It is on Airshows on a Budget (open, in Getting there for less), Getting there (open, above Park and ride), Public Transport (open, first thing in Good to know, added by `layouts-pt/pt.js`) and the Getting There section of the twelve feature show pages in `camping-layout/` (folded, above the travel notice). The script tag is the last line of each show page file. Edit the words in the `SIDES` and `PICKS` lists at the top of the script and every page follows.
+
+Airshows on a Budget (`airshows-on-a-budget.html`, Wix page /airshows-on-a-budget, shown from this repo) has the transport look since 13 Dec 2026: a line of six numbered stops as the jump bar with a "Your day" strip that follows the planner, a "Where the savings are" board, a planner that takes a car cost and a public transport fare and says which is cheaper for the group, and the box above.
+Do not rebuild `public-transport.html` with `public-transport-src/build.py` without checking first: the live page carries a type pass (12 Dec 2026) that the source does not, so small changes go into the page and `layouts-pt/pt.js` together.
 
 ## Train and bus times (29 Oct 2026)
 
 `transport-times.js` holds the train and bus timetable tables for every feature show page (camping-layout/<show>.html, both Midlands versions included). Each page loads it in its head and shows the tables inside the matching Getting There topic (the topic ids, such as `rail` or `bus-74`, are the keys). Edit only the `DATA` block: one entry per show, `checked` date, then per topic a list of tables `{title, rows:[[time, service, details]], note, source:[name, url]}`. No dashes in text, 24 hour times.
 Times come from official operator, Network Rail, Traveline and Bus Open Data (DfT) sources. The first set (29 Oct 2026) uses the timetables current now, so they are a guide only: summer 2027 shows fall in the May 2027 timetable, published around March 2027. The Wednesday "Weekly visitor facts check" scheduled task checks timings, tickets, costs, parking, taxis, trains and buses on the feature pages and refreshes these times, with a full timetable refresh every week from March 2027.
-Still to fill: nothing major. Full audit of every public transport detail on 29 Oct 2026 (stations, operators, routes, days, stops, links, times). Times still come from the May to December 2026 and December 2026 timetables; replace them with the May 2027 timetables when published. Unconfirmed items are listed in the weekly task report.
+Still to fill: nothing major. Full audit of every public transport detail on 29 Oct 2026 (stations, operators, routes, days, stops, links, times). Since 15 Dec 2026 the Network Rail, National Rail and Southeastern times come from the December 2026 timetable (13 December 2026 to 15 May 2027), while the Northern (Blackpool, Southport), Transport for Wales and Avanti times still come from the timetables that ended on 12 or 13 December 2026; replace them with the May 2027 timetables when published. Unconfirmed items are listed in the weekly task report.
 
 ## Bus route maps (30 Oct 2026)
 
-Every numbered bus on the feature show pages has its own route page in `bus-routes/<number>-<show>.html` (54 routes, Wales added on 30 Oct 2026), with the list of all of them in `bus-routes/index.html`. Each page shows the roads the bus takes on a map, every stop and the times for the show days, the stop closest to the show in red, how often it runs and the walk from the stop.
+Every numbered bus on the feature show pages has its own route page in `bus-routes/<number>-<show>.html` (52 running routes, plus notices for the two retired RIAT at Fairford buses, 76 and 77), with the list of all of them in `bus-routes/index.html`. Each page shows the roads the bus takes on a map, every stop and the times for the show days, the stop closest to the show in red, how often it runs and the walk from the stop.
 
 Bus touches on each page: a seat moquette panel behind the destination blind, a bus lane strip with a bus that drives across once, departure times as bus tickets, the stop list header as the bus's next stop display, and a bus stop flag on the stop to get off at. The blind shows where the picked direction is going and rolls over when the direction changes (towards the show it shows the show town, or the end of the line "via" the show when the show is partway along). The whole page wears its bus company's colours (`OPCOL` in build.py: colours only, no logos): `ui` takes the place of the site navy for headings, tabs, tickets, the timetable, the stop list and the advice box, `acc` takes the place of the amber buttons, and `op1` to `op3` colour the "Run by" badge, the livery stripe, the seat moquette, the bus in the bus lane strip and the line on the map. The destination blind and the next stop display stay amber, like the real thing, and the stop for the show stays red. The blind's "via" line cycles through the main towns each direction passes, taken from each stop's locality (`python3 stops_loc.py` saves them as raw/<id>.loc.json); `dirvia` in OVERRIDE sets them by hand (132 and X77). "Your stop for the show" shows a red bus stop sign with the stop name, the stop to press the bell after, the walk and when the picked bus gets there; the same red sign marks the stop on the map. Arrow buttons scroll the departure tickets, and a red "Next" tag marks the next bus after the time now when today is the picked day.
 "See every time" opens that day's full timetable for the picked direction at the main stops, laid out like the case at a bus stop, with the stop for the show in red.
@@ -296,7 +299,7 @@ fields, plus `pending` for changes waiting for Jack, `status` pending, live, sen
 (one item per trader per airshow; changes go live straight away). A listing sent before the trader makes an account is
 linked the first time they log in with the same email. Photos upload to the Media folder /traders/<slug>.
 Opened on their own (not inside Wix) the three pages show example data so the design can be checked.
-Phase 2: Wix Pricing Plans (plans set up but switched off until Jack says go), show day updates, offers, messages and emails.
+Phase 2 (emails, paid plans, advert bookings, reminders) is built but not live yet: see `velo/BUSINESS-SIGNUP.md`.
 
 Wix editor setup for the traders pages (done 25 Oct 2026, saved, not published):
 - /airshow-traders, /trader-hub and /trader-admin are hidden from the menu. /trader-admin is set to site members only.
@@ -312,7 +315,7 @@ above the drop downs: `<ukag-show-traders data-show="cosford" data-name="The RAF
 drink first and Headliners leading, in a sideways rail (arrows and swipe) so the page height stays the same however many
 traders join. Data comes from the public feed `https://www.ukairshowguide.co.uk/_functions/showTraders?show=<id>`
 (`velo/backend/http-functions.js`, which calls `getShowTraders` in `traders.web.js`). Show ids match the backend SHOWS list
-(gransden.html uses little-gransden; Headcorn has no traders list yet). If the feed can't be reached or nobody has listed the
+(gransden.html uses little-gransden). If the feed can't be reached or nobody has listed the
 show, a short "first traders are on their way" note shows instead. Add `?tdemo=1` to a page address to check the layout with
 example traders; visitors never see those.
 
@@ -335,11 +338,109 @@ section taller than the embed. /team-admin is set to members only. Backend web m
 The site footer and site search do not list these pages yet: add Join The Team and Volunteer Hub to footer.html (About) and
 tools-search.py (Community) once the site has been published with the new pages.
 
+### One join route (15 Dec 2026)
+
+The route is now: Join the team page, sign up or log in, tick roles, Jack approves in Team Admin, welcome email, Volunteer Hub.
+- Join page: the hero button, the sticky Join the team link, the How it works button and the Ready to join section all link
+  (target _top) to `https://www.ukairshowguide.co.uk/volunteer-hub?join=1&roles=<keys>&shows=<keys>`. "I would like to do this"
+  on a role, or a tap on a show tile, adds or removes it in the You picked bar (under Pick your show, under the role picker and in
+  Ready to join), which feeds `roles` and `shows`. Role keys: expert, photo, video, blog,
+  social, tube, spot, org (`T.ROLE_KEYS` in team-demo.js turns them into role names). Ready to join shows the three steps; the old
+  message builder is gone and email is one line, "Rather email me? contactus@ukairshowguide.co.uk".
+- Shows (redesign, 15 Dec 2026): Pick your show on the Join page is a grid of the 13 featured shows. Picked shows go in the link as
+  `&shows=<keys>` beside `&roles=`, for example `/volunteer-hub?join=1&roles=photo,blog&shows=riat,duxford`. Show keys: riat,
+  cosford (The RAF Air Show), duxford, shuttleworth, gransden, eastbourne, clacton, wales, midlands, blackpool, southport, ayr,
+  headcorn (`T.SHOW_KEYS` in team-demo.js turns them into the show names the backend accepts). The You picked bar lists shows and
+  roles, and the hub ticks both in the Ask to join form.
+- Smaller shows (15 Dec 2026): under the featured tiles, a closed "Smaller shows and local displays (36)" panel (a `<details>`)
+  lists the 36 non featured shows from uk-airshow-calendar.html, alphabetical, names only until each gets a page. They go in the
+  same `&shows=` list by key (for example `shows=riat,popham`), and the panel's bar says how many smaller shows are picked ("1 picked") so they are not missed when it is closed. Names and keys are
+  `T.SMALL_SHOWS` and `T.SMALL_SHOW_KEYS` in team-demo.js; `T.SHOWS` and `T.SHOW_KEYS` stay the 13 featured. The same lists are in
+  velo/page-code/volunteer-hub.js (`SMALL_SHOW_KEYS`) and velo/backend/team.web.js (`SMALL_SHOWS`, accepted for profile, ask to join,
+  sent work and Jack's requests). Team Admin's request picker groups them under Featured shows and Smaller shows. When a smaller show
+  moves to featured or a new one is added, change the Join page (its tiles and `SMALL` list) and these three files.
+- Screens of the hub on the Join page (Your own log in): join-img/vhub-overview, vhub-send, vhub-wetransfer, vhub-profile and
+  vhub-work (.webp, 1200px or less), each with a -phone version (700px wide) that the page swaps in on phones. They were taken from
+  the volunteer-hub.html preview with the example volunteer Sam, with the purple preview banner and the Team admin button hidden.
+  Retake them if the hub changes. join-img/jack-care.webp is a 700px copy of team-img/jack.webp for the page.
+- URL params: the hub embed cannot see the Wix page address, so `velo/page-code/volunteer-hub.js` reads `wixLocation.query` and
+  adds `joinAsk: {join, roles, shows}` to the 'me', 'prompt' and 'login' answers (unknown keys are dropped). Outside Wix (or before that page code is pasted in)
+  volunteer-hub.js reads its own address instead, so `volunteer-hub.html?join=1&roles=photo,video&shows=riat` works in the preview.
+- Hub: with join=1 and nobody logged in, it picks the I'm new tab and opens the Wix sign up window straight away. Logged in with
+  no team record (status none), the Ask to join form opens with those roles and shows ticked. Status waiting shows "Thanks, you are on the
+  list" and says I will email them when they are switched on.
+- Profile: What I want to do (roles) at the top, then Shows I go to, then credit details, saved with the 'profile' action. Under
+  it, and under Send something, is the WeTransfer panel.
+- WeTransfer panel: Open WeTransfer (new tab), Copy email (copies contactus@ukairshowguide.co.uk, shows Copied, or shows the
+  address if the browser blocks copying), three short steps, and a box to paste the we.tl or wetransfer.com link. That goes in as
+  work through the 'send' action (kind photo or video, link, show, title). Free WeTransfer cannot fill in the address, so the
+  panel tells people to copy it.
+- Team Admin: New sign ups sits at the top of the page with a count, and lists everyone waiting with email, roles, shows, their
+  message and the date they applied. Approve is the 'vol' action with a: 'on'; Not now is a: 'later'. The note box has Email it
+  too, ticked by default. A line under New sign ups says honestly whether emails are set up (`emailsReady` and `emails` in the
+  admin answer).
+- Emails: Wix Triggered Emails from `wix-crm-backend`, IDs in the `EMAILS` constant at the top of team.web.js. An empty ID means
+  that email is skipped quietly; a failed email never stops the action and is written to TeamLog. Jack's alerts go to the contact
+  for contactus@ukairshowguide.co.uk (found with `contacts.queryContacts()`, or made with `contacts.createContact()`, both with
+  suppressAuth) by `triggeredEmails.emailContact()`. Volunteers get `triggeredEmails.emailMember()`.
+  - newSignup, to Jack when someone asks to join. Variables: name, email, roles, shows, message
+  - newWork, to Jack when work is sent. Variables: name, kind, title, show, link
+  - welcome, to the volunteer the first time Jack switches them on (not when a paused volunteer is switched back on).
+    Variables: firstName, hubLink (https://www.ukairshowguide.co.uk/volunteer-hub)
+  - message, to the volunteer when Jack saves a note with Email it too ticked; a note to everyone goes to every active
+    volunteer. Variables: firstName, text
+- The /volunteer-hub page code is already live (the browser console shows "Running the code for the Volunteer Hub page"), so it
+  only needs the updated file pasted over it.
+
+Jack's Wix steps (nothing here is live until these are done and the site is published):
+1. In the Wix dashboard, make four triggered emails (Marketing, Triggered Emails, or Developer Tools, Triggered Emails) named
+   newSignup, newWork, welcome and message, using the variables listed above. Publish each one.
+2. Copy each email's ID into `EMAILS` at the top of backend/team.web.js.
+3. Paste the updated velo/backend/team.web.js into backend/team.web.js.
+4. Paste velo/page-code/volunteer-hub.js into the /volunteer-hub page code and velo/page-code/team-admin.js into /team-admin.
+5. Push this repo so GitHub Pages has the new join-the-team.html, volunteer-hub.html, volunteer-hub.js, team-admin.html,
+   team-admin.js, team-api.js and team-demo.js, then publish the Wix site.
+6. Test with a spare account: Join the team, sign up, ask to join, Approve in Team Admin, check the welcome email arrives.
+
+## One log in (15 Dec 2026)
+
+Jack approved one log in for the whole site. Every log in or join button uses the one Wix member window, and people land on /my-profile.
+
+- Links from other pages: `/my-profile?tab=hub|forum|volunteer|trader|settings|admin&auth=login|signup`. The embed cannot see the
+  Wix address, so `velo/page-code/my-profile.js` reads `wixLocation.query`, adds the tab to its 'me' and 'login' answers as
+  `openTab`, and opens `authentication.promptLogin({ mode })` straight away when `auth` is set and nobody is logged in. After the
+  log in, `onLogin` makes the embed load the profile again. Opened on its own, my-profile.html reads `?tab=` from its own address.
+- The volunteer area's key is `team`, so `?tab=volunteer` opens it. Future member areas go after Become a trader in `TABS()`.
+  The Admin tab shows only when profile.web.js returns `forum.isAdmin` or `team.isAdmin`, and links to /site-admin,
+  /site-admin?view=board, /team-admin and /trader-admin.
+- Where the old tabs went: Overview and My Log Ins are the strip above the tabs; Notifications is the bell; Members and Messages
+  is inside the Forum tab; Airshow Passport and Next Show are inside the Airshow Hub tab; About Me and Contact Me are inside
+  Settings. Old `#overview`, `#logins`, `#msg`, `#passport`, `#contact` and `#notes` addresses still open the right place.
+- Not joined yet: Become a volunteer shows the sign up with roles and shows to pick (VROLES, VSHOWS, VSMALL, copied from
+  join-the-team.html, keys match team-demo.js), then goes to `/volunteer-hub?join=1&roles=..&shows=..`. Become a trader shows the
+  plans (TPLANS, copied from PLANS in advertise-with-us.html), then goes to `/advertise-with-us` (the form sits inside the embed, so a #list jump would not reach it). Change these in
+  my-profile.html too when the roles, shows or plans change.
+- These stay where they are, because people are in the middle of something, but use the same Wix window and offer Join free as
+  well as Log in: the hub guest block, Show Day Live (the mode now goes to the page code), the Volunteer Hub `?join=1` flow and the
+  Trader Hub (its own email and password form and its reset form are gone; the Account panel still sends a reset link).
+- Forum Join free and Log in links go to `/my-profile?tab=forum&auth=signup|login`. The old `community-forum?v=members` links
+  (footer, Questions and Answers) go to `/my-profile?tab=forum`; the forum never read `?v=`.
+
+Wix steps for Jack:
+1. /my-profile: replace the page code with velo/page-code/my-profile.js.
+2. /trader-hub: replace the page code with velo/page-code/trader-hub.js.
+3. Show Day: in the page code of every page with the board (velo/page-code/show-day-board.js) and in My Airshow Hub's page code
+   (velo/page-code/my-airshow-hub-showday.js), change the `promptLogin({ mode: 'login' })` line to the new one, so Join Free opens
+   the sign up side. Until then Join Free opens the log in side, which still has a sign up link.
+4. Header menu (custom code, at its limit): point any logged out Log in item at `/my-profile?auth=login` and any Join or Sign up
+   item at `/my-profile?auth=signup`. The account button already opens /my-profile.
+5. Push this repo so GitHub Pages has the new pages, then publish the Wix site and test with a spare account.
+
 ## Admin board (30 Oct 2026)
 
 `admin/board.html` is Jack's admin board in the Departures Board design: Departures (plans), Arrivals (sign ups),
 Flight Records (weekly log), Hangar (ideas) and Gate Checks (pages), with the live UK clock, site status and
-Publish and Take offline buttons. It shows on the Wix page /site-admin (hidden from the menu, members only) and talks
+Publish and Take offline buttons. It shows on the Wix page /site-admin?view=board (hidden from the menu, members only) and talks
 to `velo/backend/admin.web.js` through the page code `velo/page-code/site-admin.js` (postMessage, source `ukag-admin`).
 Every request checks the Admin role. Opened on its own the page shows example data only.
 
@@ -388,7 +489,7 @@ Every page file that sits inside a Wix page carries the same title and descripti
 
 ## Redirects and tidy up (30 Oct 2026)
 
-Redirects set in Wix (SEO Redirects API, live straight away): /photography-equipment to /airshow-photography-hub (the old page no longer exists but the menu and footer still link to it), /inquiry-services-page to /contact-us and /project-4 to the home page (both leftover Wix template pages), /copy-of-template-page-6 (the removed Hampshire page) to /air-shows-guides, /blog (empty Wix blog) to /airshow-news, /ourpolicys to /policies, and /copy-of-template-page-7 plus /littlegrandsenairandchraityshow to /little-gransden-air-and-car-show. Delete a redirect in Wix (Marketing and SEO, URL Redirect Manager) to bring the old page back.
+Redirects set in Wix (SEO Redirects API, live straight away): /photography-equipment to /airshow-photography-hub?guide=kit (12 Dec 2026: opens the hub on its Camera and equipment guide; `?guide=` takes any guide key from `T` in photography-hub.html; the menu still links to the old address, the footer links straight to the new one), /inquiry-services-page to /contact-us and /project-4 to the home page (both leftover Wix template pages), /copy-of-template-page-6 (the removed Hampshire page) to /air-shows-guides, /blog to /airshow-news (keep it until the /blog page is open to everyone in Wix: on 12 Dec 2026 it was members only and showed visitors a Sign Up box), the 14 old gallery pages /photography to /photography-13 (each at `/air-show-photography` under its own address) to /airshow-photography-hub, /ourpolicys to /policies, and /copy-of-template-page-7 plus /littlegrandsenairandchraityshow to /little-gransden-air-and-car-show. Delete a redirect in Wix (Marketing and SEO, URL Redirect Manager) to bring the old page back.
 An empty HTML box (#html2) sat over the top of /visitorplanningguides; it was deleted in the editor.
 /bus-route was published on 30 Oct 2026 and WIX_PAGE in bus-routes.js is now 'bus-route', so the Show route details buttons open the route on the site.
 
@@ -428,21 +529,29 @@ Added 30 Oct 2026. Same template, in GWR greens (#1F8A5B, gold #C9A44C, dark #0E
 - Wix: page /train-to-riat, hidden from the menu, copy of Train to Clacton, one HTML embed set to the address above, 8100 tall on desktop and 15100 on mobile (tallest measured 8004 and 15018 on 30 Oct 2026). The RIAT page (`camping-layout/riat.html`) shows a "Train route details" button in the Train to Swindon and shuttle topic.
 - 30 Oct 2026 (evening): now covers every day of the week (Monday to Wednesday use the Thursday timetable; shuttles only run Friday to Sunday, other days say so) and three ways in, each its own file with a "Choose your way in" bar linking them: `riat.html` (Swindon Shuttle), `riat-cheltenham.html` (train to Cheltenham Spa, taxi to the racecourse, Cheltenham Park and Ride: hourly, Friday 07:30 and 08:30, weekend 06:45 to 09:45; back Friday 17:00 and 18:00, weekend 16:30 to 19:30; about 1 hour 30 minutes) and `riat-kemble.html` (train to Kemble, taxi to the free South Cerney Fast Track, buses Friday 07:00 to 18:15 and weekend 06:15 to 19:45; the 20 minute ride is an estimate). Built from `riat-cheltenham-cfg.json`/`-data.json` with `cheltenham-tools/`, and `riat-kemble-cfg.json`/`-data.json` with `kemble-tools/`. Template additions: shuttle times per day with their own frequency (`there`/`back` keyed by day, optional third value in minutes), a taxi leg (`pre`, drawn dotted on the map), configurable wording (`word`, `short`, `jump`, `getThere`, `getBack`, `legName`, `thereHead`, `daysText`, `offDay`), `ways` for the switch bar and `defaultDay`. The Wix box is now 8600 tall on desktop and 16400 on mobile (tallest is the Kemble planner, 8403 and 16194, after its taxi firms box was added on 30 Oct 2026; firms come from the RIAT page list, `bus.taxis` in its cfg).
 
-## Trader plans and advert prices (30 Oct 2026)
+## Trader plans and advert prices (updated 15 Dec 2026)
 
-One ladder, used on Advertise With Us and in the Trader Hub. Each trader plan from Headliner up includes the advert package at the same price.
+One ladder, used on Advertise With Us, the traders directory, the Trader Hub and My Profile. The backend price list is
+`velo/backend/business-core.js` (TRADER_PLANS and PACKAGES), and `velo/tests` checks it matches the page.
 
 | Trader plan | Price | Includes |
 |---|---|---|
 | Static Display | Free | Card in the directory |
 | Flypast | £19 a season (founding traders free for 2027, then £12 locked in) | Full directory card |
-| Headliner | £49 a season | Guide Listing advert in one show guide |
-| Display Team | £129 a season | Featured Partner advert in one show guide |
-| Finale | £249 a season | Regional Partner adverts in up to three show guides |
-| Show boost | £5 a show | Top of one show's trader list for the weekend |
+| Headliner | £49 a season | Guide Listing advert in one show guide; Headliners and above take turns in the top spots |
+| Display Team | £99 a season | Featured Partner advert in one show guide |
+| Finale | £249 a season | Featured adverts in every show guide for the shows they attend |
+| Show boost | £10 a show | Static Display and Flypast only: just below the Headliners on one show's list for the weekend. Arranged by email; add the show id to the trader's `boosts` field (Array) in the Traders collection, for example `["riat"]` |
 
-Advert packages for businesses off the airfield: Guide Listing £49 (was Business Listing), Featured Partner £129, Regional Partner £249, Main Website Partner from £699. Every advert is labelled as an advert.
-The backend (velo/backend/traders.web.js) only takes the plans free, founding, flypast and headliner from the sign up form; Display Team and Finale come through the enquiry form.
+Order on each show page: Headliner, Display Team and Finale first (their order changes each day), then traders boosted
+for that show, then everyone else A to Z.
+
+Packages for businesses off the airfield, each for 12 months from the day it goes live: Basic listing free (no payment or
+artwork, it goes straight to Approved and Jack adds it by hand), Guide Listing £29, or £49 on the major guides (RIAT, IWM
+Duxford, The RAF Air Show, Eastbourne, Wales and the photography guides: MAJOR_GUIDES), Featured Partner £99, Regional
+Partner £249, Main Website Partner by agreement (from £699, not shown on the page). Founding partners: the first 10 local
+businesses get half price for their first year; Jack ticks "Founding partner" when he accepts, and the booking saves
+`foundingPartner`. Every advert is labelled as an advert.
 
 ## Questions and answers page (30 Oct 2026)
 
@@ -526,10 +635,28 @@ Traders (founding places, queue with Approve and Send back, plans, stalls, shows
 reported items with Hide and Keep), All pages (every live page with desktop, phone and tablet checks, plus every
 page in `admin/unpublished.json`), Plans and log, and Controls (publish, take offline, timed checks, links).
 The site is at the Wix 100 page limit, so it shares the hidden, members only Wix page /site-admin with the Departures Board:
-/site-admin opens the Command Centre and /site-admin?view=board opens the board. The page code `velo/page-code/site-admin.js`
+/site-admin?view=command opens the Command Centre and /site-admin?view=board opens the board (since 15 Dec 2026 plain /site-admin opens the Site Admin HQ below). The page code `velo/page-code/site-admin.js`
 points the embed html1 at the right file and routes messages (source `ukag-command` or `ukag-admin`) to `velo/backend/command.web.js`.
 Plans, log, checks, ideas and publishing reuse `admin.web.js`; trader approvals reuse `traders.web.js`.
 Traffic needs the `ukagApiKey` secret with Site Analytics read access. Opened on its own, the page shows a snapshot.
+
+## Site Admin HQ (15 Dec 2026)
+
+`admin/hq.html` is Jack's one admin page for the whole site, in the UK Airshow Guide design. Tabs: Home (everything
+waiting for Jack, sign ups, visits, newest members and forum posts), Members (every member, sign ups each week, which
+parts each member uses), Messages (contact inbox, reported chats, message one member, notice to a group), Emails
+(business emails that failed, stuck or were held, with Send again; volunteer emails), Forum (moderation queue, threads,
+block and unblock, photos), Volunteers (the Team Admin, same ids as before), Traders (applications, advert bookings,
+payments, every trader), Airshow Hub (programme photos waiting, trips, groups, crowd reports), Pages (editors, Wix
+links, publishing, page checks, Not Live Yet) and Board (plans, ideas, log).
+It shows on the hidden, members only Wix page /site-admin. The page code `velo/page-code/site-admin.js` points html1
+at `admin/hq.html` and routes its messages (source `ukag-hq`, plus `ukag-team` for the Volunteers tab) to
+`velo/backend/hq.web.js` and the existing web modules (command, admin, traders, business, team, forum).
+Every hq.web.js call checks the member is logged in and is the site admin (Admin role, or the login email saved as the
+Wix secret `adminLoginEmail`; no email is written in the code). Scripts: `admin/hq.js` draws the page and
+`admin/hq-demo.js` answers with made up example people when the page is opened outside Wix. Tests:
+`velo/tests/hq.test.mjs`. Add `#members`, `#forum` and so on to the address to open a tab.
+From forum.web.js the page code imports only adminOverview and adminAction, the same two the forum page uses. Private messages to one member and reported chats are handled in hq.web.js (sendMemberMessage, getReportedChats, clearChatReported), writing MemberChats and MemberMessages the way the site's own messaging stores them: chatKey is the two member ids in order joined by |, the chat title is "Name and Name", each message title is "Name to Name".
 
 ## London stations on every train page (3 Nov 2026)
 
@@ -726,6 +853,7 @@ The official site confirmed Sunday 13 June 2027, tickets on sale from Friday 27 
 - Starting settings answer buttons (3 Dec 2026): in the Photography section's Shooting menu the six answers sat in one row beside the question, and only wrapped below 900px. The site lays tablets out 980px wide, so on iPads the words were squashed onto three lines, and onto two on desktop. From 901px the answers now sit three to a row (two for a two answer question) and from 761px two to a row, so every answer is on one line. Phones are unchanged. The rule is at the end of the Starting settings block in every `previews/<show>-new-design-src/new-design.css` and was added to the twelve `camping-layout/<show>.html` pages by hand in the same form, because a rebuild would also undo the edits made straight to those pages.
 - Ayr (3 Dec 2026): the Ayr build never ran `previews/wixsafe.py`, so the rebuild on 29 Nov put its rules back as `html.nz body ...` and the live Ayr page showed the old look inside the site. `previews/ayr-new-design-src/build.py` now runs it like the other eleven, and `camping-layout/ayr.html` was put through `wix_safe` as it stood. Quick check for any show page: `grep -c 'html.nz body' camping-layout/<show>.html` must be 0.
 - Pip's loading screen (`pip/pip-loader.js`) waits for the show page to be ready on the 13 show page addresses (up to 9 seconds) instead of hiding at 3 seconds.
+- Train page timetables are packed (16 Dec 2026): `train-routes-src/pack_data.py` stores repeated text and blocks in each page's `var DATA=` once, and a small function in front of it rebuilds exactly the same DATA when the page opens. All 12 train pages are packed (Headcorn 12.6 to 4.0 MB, Shuttleworth 10.2 to 3.4 MB, Eastbourne 11.6 to 5.8 MB, Midlands 10.3 to 5.4 MB; the rest roughly a third smaller). `build.py` packs every page it builds, so `<show>-data.json` stays plain JSON. Headcorn and Shuttleworth also drop `DATA.hubs`, a spare copy the page replaces with `byDay[0]` on load. Any tool that reads or changes a page's DATA must use `read_data()` and `write_data()` from `pack_data.py` (build_hubs.py, build_c2c.py and patch_embedded.py do), not `json.JSONDecoder().raw_decode` on the page.
 
 ## Command Center live sync (4 Dec 2026)
 Jack's private Command Center app reads this site live. After each change to main, `.github/workflows/command-center-sync.yml` runs `tools/command-center/sync.mjs`, which saves the pages, links, 2027 dates, recent changes and latest videos to the admin-only Wix collection CommandCenterLive. The workflow needs the repository secret WIX_API_KEY. See tools/command-center/README.md.

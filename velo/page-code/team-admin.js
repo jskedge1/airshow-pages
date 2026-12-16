@@ -4,6 +4,8 @@
 // The page has ONE HTML embed, set to Website address:
 //   https://jskedge1.github.io/airshow-pages/team-admin.html
 // Its ID must be html1 (click the embed, Properties panel). Change ADMIN_BOX below if it is different.
+// 15 Dec 2026: 'vol' with a: 'on' also sends the welcome email, and 'note' takes email: true to email it too.
+// Both answers carry emailsReady and emailed, worked out in backend/team.web.js. Nothing else changed here.
 import { getTeamAdmin, decideTeamWork, setVolunteer, addTeamRequest, finishTeamRequest, moveTeamRequestUp, saveTeamNote } from 'backend/team.web';
 import { authentication } from 'wix-members-frontend';
 

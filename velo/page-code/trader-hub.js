@@ -1,4 +1,4 @@
-// Page code for /trader-hub (trader log in and the Trader Hub dashboard).
+// Page code for /trader-hub (trader log in through the one Wix member window, and the Trader Hub dashboard).
 // The page has ONE HTML embed, set to Website address:
 //   https://jskedge1.github.io/airshow-pages/traders/trader-hub.html
 // Its ID must be html1 (click the embed, Properties panel). Change HUB_BOX below if it is different.
@@ -24,10 +24,6 @@ $w.onReady(function () {
       let res;
       switch (m.action) {
         case 'me': res = await getMyTrader(); break;
-        case 'login':
-          await authentication.login(String(p.email || ''), String(p.password || ''));
-          res = await getMyTrader();
-          break;
         case 'prompt':
           await authentication.promptLogin({ mode: p.mode === 'signup' ? 'signup' : 'login' });
           res = await getMyTrader();
@@ -53,8 +49,8 @@ $w.onReady(function () {
     } catch (err) {
       reply.ok = false;
       const msg = (err && err.message) || '';
-      reply.error = m.action === 'login'
-        ? 'That email and password did not match. Please try again, or reset your password.'
+      reply.error = m.action === 'prompt' && /cancel|closed/i.test(msg)
+        ? 'The log in window was closed. Tap Log in to try again.'
         : (msg || 'Something went wrong.');
     }
     box.postMessage(reply);

@@ -7,692 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&family=Caveat:wght@600;700&display=swap">
-<style>/* Body content */
-.stitle{font-weight:700;text-transform:uppercase;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:.02em;color:var(--red)}
-.sintro{margin-top:10px;font-size:17.5px;max-width:66ch;color:var(--muted)}
-.prose{max-width:70ch}
-.prose p{margin-top:14px}
-.prose p:first-child{margin-top:0}
-.prose b,.prose strong{color:var(--navy);font-weight:600}
-.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 48px;align-items:start;margin-top:22px}
-.two.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.ph{position:relative;overflow:hidden;background:var(--navy-deep)}
-.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.ph:hover img{transform:scale(1.03)}
-.ph.tall{aspect-ratio:4/3}.ph.wide{aspect-ratio:16/9}
-.cap{font-size:14.5px;color:var(--muted);margin-top:8px}
-.tip{margin-top:18px;background:var(--purple-wash);color:var(--ink);padding:14px 18px;border-left:4px solid var(--purple);font-size:16.5px;max-width:80ch}
-.tip b{color:var(--purple);font-weight:600}
-.warn{margin-top:18px;background:#FBECEC;color:var(--ink);padding:14px 18px;border-left:4px solid var(--red);font-size:16.5px;max-width:80ch}
-.warn b{color:var(--red);font-weight:600}
-.note{margin-top:18px;background:var(--teal-wash);padding:14px 18px;border-left:4px solid var(--teal);font-size:16.5px;max-width:80ch}
-.note b{color:var(--teal-dark);font-weight:600}
-
-/* Boxes grid */
-.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
-.boxes.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
-.boxes.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.box{background:var(--mist);padding:20px 20px 22px;transition:background .3s ease,transform .3s ease}
-.box:hover{background:var(--teal-wash);transform:translateY(-2px)}
-.box h3{font-weight:700;font-size:19px;line-height:1.2;color:var(--navy)}
-.box h3.cap{text-transform:uppercase;letter-spacing:.02em;font-size:17px}
-.box p{margin-top:8px;font-size:16px;color:#2C2C2C}
-.box .tag{margin-bottom:10px}
-.box.navy{background:var(--navy);color:#fff}
-.box.navy h3{color:#fff}
-.box.navy p{color:var(--pale)}
-.box.navy:hover{background:var(--navy-2)}
-.box.purple{background:var(--purple);color:#fff}
-.box.purple h3{color:#fff}.box.purple p{color:#EDE7F7}
-.box.purple:hover{background:#5B4590}
-.box ul{margin:10px 0 0;padding-left:18px;font-size:16px;color:#2C2C2C}
-.box.navy ul{color:var(--pale)}
-.box li{margin-top:4px}
-.tag{display:inline-block;font-weight:600;font-size:14px;line-height:18px;padding:4px 10px;background:var(--teal);color:#fff;white-space:nowrap}
-.tag.red{background:var(--red)}.tag.purple{background:var(--purple)}.tag.navy{background:var(--navy)}.tag.grey{background:#E3E9ED;color:var(--navy)}
-
-/* Label and value rows on navy */
-.rows{background:var(--navy);color:#fff;padding:6px;display:grid;gap:4px;margin-top:18px}
-.rows div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;background:rgba(255,255,255,.06);padding:11px 16px;font-size:16px}
-.rows dt,.rows .l{color:var(--teal);font-weight:600}
-.rows dd,.rows .v{margin:0;color:#fff}
-.rows div.hl{background:var(--red)}
-.rows div.hl .l{color:#fff}
-.rows h3{padding:12px 16px 4px;color:var(--teal);text-transform:uppercase;font-size:17px;letter-spacing:.03em}
-
-/* Pros and cons */
-.pc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.pc div{padding:18px 20px}
-.pc .pro{background:var(--teal-wash);border-top:4px solid var(--teal)}
-.pc .con{background:#FBECEC;border-top:4px solid var(--red)}
-.pc h4{font-weight:700;font-size:18px;color:var(--navy)}
-.pc ul{margin:10px 0 0;padding-left:18px;font-size:16px}
-.pc li{margin-top:5px}
-
-/* Steps */
-.steps{list-style:none;margin:18px 0 0;padding:0;counter-reset:s;display:grid;gap:6px}
-.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:16px 18px;background:var(--mist)}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:17px}
-.steps li.key::before{background:var(--purple)}
-.steps b{display:block;color:var(--navy);font-size:18px;font-weight:600}
-.steps p{margin-top:4px;color:#2C2C2C;font-size:16px}
-
-/* Timeline */
-.tl{list-style:none;padding:6px;margin:18px 0 0;display:grid;gap:4px;background:var(--navy)}
-.tl li{display:grid;grid-template-columns:130px minmax(0,1fr);background:rgba(255,255,255,.06)}
-.tl time{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-weight:700;font-size:17px;line-height:1.15;background:rgba(255,255,255,.06);color:#fff;transition:transform .3s ease}
-.tl li:hover time{transform:translateX(3px)}
-.tl li.key time{background:var(--purple)}
-.tl div{padding:12px 16px}
-.tl b{display:block;font-weight:600;font-size:18px;line-height:1.2;color:#fff}
-.tl p{color:var(--pale);font-size:15.5px;margin-top:2px}
-
-/* Checklists */
-.check{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:4px}
-.check li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;background:#fff;border:1px solid var(--line);padding:10px 14px;cursor:pointer;transition:background .25s ease}
-.check li:hover{background:var(--mist)}
-.check i{width:22px;height:22px;border:2px solid var(--navy);display:grid;place-items:center;margin-top:3px;font-style:normal;color:#fff;font-size:15px;font-weight:700}
-.check li.done i{background:var(--teal);border-color:var(--teal)}
-.check li.done i::before{content:"\2713"}
-.check li.done span{text-decoration:line-through;color:var(--muted)}
-.check b{display:block;font-weight:600;color:var(--navy)}
-.check small{display:block;color:var(--muted);font-size:14.5px;margin-top:1px}
-
-/* Inner tabs (pills) */
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.pills button{font:inherit;font-weight:600;font-size:15.5px;background:#fff;border:1px solid var(--line);color:var(--navy);padding:9px 14px;cursor:pointer;transition:background .25s ease,color .25s ease}
-.pills button:hover{background:var(--mist)}
-.pills button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
-.pane{display:none;margin-top:16px}
-.pane.on{display:block;animation:fadein .4s ease}
-
-/* Picker (start here) */
-.picker{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--navy);color:#fff;margin-top:22px}
-.opts{padding:24px;display:grid;gap:8px;align-content:start;background:var(--navy-deep)}
-.opts h3{font-weight:700;text-transform:uppercase;font-size:19px;letter-spacing:.03em;margin-bottom:6px}
-.opts button{font:inherit;text-align:left;background:var(--navy);color:#fff;border:0;border-left:3px solid transparent;padding:13px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;font-size:16.5px;transition:background .3s ease,border-color .3s ease,color .3s ease}
-.opts button small{display:block;font-weight:400;font-size:14.5px;color:var(--teal);margin-top:1px}
-.opts button .ar{color:var(--teal);transition:transform .3s ease}
-.opts button:hover .ar{transform:translateX(4px)}
-.opts button[aria-pressed="true"]{background:#fff;color:var(--navy);border-left-color:var(--teal)}
-.opts button[aria-pressed="true"] small{color:var(--teal-dark)}
-.result{padding:28px 30px 30px;min-width:0}
-.result .banner{margin-bottom:12px}
-.result h3{font-weight:700;text-transform:uppercase;font-size:clamp(22px,2.6vw,30px);line-height:1.1}
-.result h3 em{font-style:normal;color:var(--teal)}
-.result p{margin-top:12px;color:var(--pale);max-width:58ch}
-.reads{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.reads a{display:flex;align-items:stretch;background:rgba(255,255,255,.06);transition:background .3s ease}
-.reads a:hover{background:rgba(255,255,255,.12)}
-.reads b{display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--teal);color:#fff;min-width:56px;padding:8px;font-size:18px;line-height:1;font-weight:600}
-.reads b small{font-size:12px;font-weight:500;margin-top:3px}
-.reads span{padding:10px 14px;font-weight:500;font-size:15.5px;display:flex;align-items:center}
-.result .tip{background:#fff;margin-top:16px}
-
-/* Guide tiles (faded photo tiles) */
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
-.tile{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:240px;padding:20px 20px 16px;background:#fff;color:var(--ink);border:1px solid var(--line);overflow:hidden;transition:box-shadow .4s ease,transform .4s ease}
-.tile .bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.tile .bg img{width:100%;height:100%;object-fit:cover;opacity:.9;filter:saturate(.9);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
-.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.25) 30%,rgba(255,255,255,.94) 62%,#fff 100%)}
-.tile::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--teal);z-index:1;transition:width .55s cubic-bezier(.2,.7,.2,1)}
-.tile:hover,.tile:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(10,25,38,.14)}
-.tile:hover::before{width:100%}
-.tile:hover .bg img{transform:scale(1.07);opacity:1}
-.tile .num{position:absolute;left:14px;top:14px;z-index:2;background:var(--navy);color:#fff;font-weight:700;font-size:15px;padding:4px 9px}
-.tile h3{font-weight:600;font-size:19px;line-height:1.25;color:var(--navy)}
-.tile .where{display:block;margin-top:5px;color:var(--muted);font-size:15px;line-height:1.45}
-.tile .open{font-weight:500;font-size:15px;color:var(--teal-dark);display:inline-flex;gap:6px;align-items:center}
-.tile .open em{font-style:normal;transition:transform .35s ease}
-.tile:hover .open em{transform:translateX(4px)}
-
-/* Our view, next and previous, links, small print */
-.view{background:var(--navy);color:#fff;padding:36px 40px;margin-top:40px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px}
-.view h2{font-weight:700;text-transform:uppercase;font-size:clamp(24px,3vw,32px);color:var(--red);line-height:1.1}
-.view p{font-size:18px;color:var(--pale);max-width:70ch}
-.view p b{color:#fff;font-weight:600}
-.nextprev{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.nextprev a{background:var(--mist);padding:18px 20px;display:flex;flex-direction:column;gap:4px;transition:background .3s ease}
-.nextprev a:hover{background:var(--teal-wash)}
-.nextprev a small{color:var(--muted);font-size:14.5px}
-.nextprev a b{color:var(--navy);font-weight:600;font-size:18px}
-.nextprev a.next{text-align:right;align-items:flex-end}
-.links{background:var(--navy-deep);color:#fff;padding:26px 30px;margin-top:10px}
-.links h3{font-weight:700;text-transform:uppercase;font-size:18px;letter-spacing:.03em;margin-bottom:12px}
-.links ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.links a{display:inline-block;font-weight:600;font-size:15px;color:#fff;background:rgba(255,255,255,.1);padding:9px 14px;transition:background .3s ease,color .3s ease}
-.links a:hover{background:var(--teal)}
-.small{color:var(--muted);font-size:14.5px;padding:22px 0 60px;max-width:96ch}
-
-/* Page height helper */
-.hh{display:none;position:fixed;left:14px;bottom:14px;z-index:60;background:var(--purple);color:#fff;font-size:13px;padding:6px 10px}
-.rv{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s ease}
-.rv.pre{transform:translateY(12px);opacity:.001}
-
-@media (max-width:980px){.boxes,.tiles,.boxes.four{grid-template-columns:repeat(2,minmax(0,1fr))}.view{grid-template-columns:1fr}}
-@media (max-width:860px){
-  .cover .wrap,.two,.two.rev,.picker{grid-template-columns:minmax(0,1fr)}
-  .cover{min-height:0}.cover .wrap{padding-top:120px}
-  .infobox{justify-self:start}
-  .tabs a{min-height:46px;padding:0 10px;font-size:15px}
-  .tabs a:hover,.tabs a:focus-visible,.tabs a.on{padding-left:18px;padding-right:18px}
-  .sec > .bar{grid-template-columns:40px minmax(0,1fr);gap:12px}
-  .sec .ico{width:40px;height:40px}
-  .sec .tog{grid-column:2;justify-self:start}
-}
-@media (max-width:600px){
-  .boxes,.boxes.two-col,.boxes.four,.tiles,.reads,.pc,.nextprev{grid-template-columns:1fr}
-  .inner{padding-left:14px}
-  .view{padding:26px 20px}
-  .tl li{grid-template-columns:1fr}.tl time{justify-content:flex-start;padding:8px 16px}
-  .rows div{grid-template-columns:1fr}
-  .nextprev a.next{text-align:left;align-items:flex-start}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv.pre{transform:none;opacity:1}}
-/* Will it fly tool inside the weather page */
-#wif .result .tip{color:#fff}
-#wif .result h3{text-transform:uppercase}
-#wif .head .wrap,#wif .wifmain{padding-left:0;padding-right:0}
-#wif .head{padding-left:18px;padding-right:18px}
-
-:root{
-  --navy:#13293C;--navy-deep:#0E2131;--navy-2:#1C3850;--navy-line:#2A4256;
-  --teal:#32B4AF;--teal-dark:#0E5F5B;--teal-pale:#A9E3E0;--teal-wash:#E6F5F4;
-  --red:#D74949;--purple:#6950A1;--purple-wash:#EFEBF6;--rablue:#1C3F94;
-  --white:#FFFFFF;--ink:#0B1722;--muted:#33475A;--line:#CBD5DD;--pale:#DCE6EE;--mist:#F2F7F7;
-  --f:'Barlow',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--cond:'Barlow Condensed','Barlow',Arial Narrow,sans-serif;
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html,body{scrollbar-width:none;-ms-overflow-style:none}
-html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
-html{scroll-behavior:smooth;background:#fff}
-body{margin:0;background:#fff;color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.65;overflow-x:hidden}
-img{max-width:100%;display:block;pointer-events:none}
-a{color:inherit;text-decoration:none}
-h1,h2,h3,h4,p,ul,ol{margin:0}
-h1,h2,h3{text-wrap:balance}
-button{font-family:var(--f)}
-:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.hk{display:block;background:url("https://jskedge1.github.io/airshow-pages/first-airshow-img/6dc03edbab769868.webp") center/contain no-repeat}
-.topo{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='420' viewBox='0 0 520 420'%3E%3Cg fill='none' stroke='%2332B4AF' stroke-opacity='.12' stroke-width='1.2'%3E%3Cellipse cx='120' cy='140' rx='60' ry='34'/%3E%3Cellipse cx='120' cy='140' rx='95' ry='58'/%3E%3Cellipse cx='120' cy='140' rx='132' ry='84'/%3E%3Cellipse cx='400' cy='320' rx='48' ry='30'/%3E%3Cellipse cx='400' cy='320' rx='84' ry='56'/%3E%3Cellipse cx='400' cy='320' rx='122' ry='84'/%3E%3C/g%3E%3C/svg%3E")}
-
-/* smoke */
-.smk{position:absolute;left:50%;border-radius:6px;transform:translateX(-50%);z-index:1;filter:blur(3px)}
-.smk::after{content:"";position:absolute;left:-60%;right:-60%;top:12%;bottom:0;border-radius:20px;background:inherit;filter:blur(10px);opacity:.55}
-.smk.w{background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.55) 45%,rgba(255,255,255,0))}
-.smk.r{background:linear-gradient(rgba(215,73,73,.95),rgba(215,73,73,.55) 45%,rgba(215,73,73,0))}
-.smk.b{background:linear-gradient(rgba(28,63,148,.95),rgba(28,63,148,.55) 45%,rgba(28,63,148,0))}
-.smk.g{background:linear-gradient(rgba(185,196,205,.95),rgba(185,196,205,0))}
-.jet{position:absolute;transform:translateX(-50%)}
-.jet .hk{position:relative;z-index:2;width:100%;height:100%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
-
-/* header */
-.hd{position:relative;overflow:hidden;background:var(--navy);color:#fff;min-height:560px;display:flex;align-items:flex-end}
-.hd .bgimg{position:absolute;inset:0}
-.hd .bgimg img{width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:hz 9s ease-out both}
-@keyframes hz{from{transform:scale(1.07)}to{transform:scale(1)}}
-.hd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,41,60,.15) 0%,rgba(19,41,60,.45) 45%,rgba(19,41,60,.95) 100%);z-index:1}
-.hd .wrap{position:relative;z-index:4;width:100%;padding-top:150px;padding-bottom:36px}
-.hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px 56px;align-items:end}
-.crumb{display:flex;flex-wrap:wrap;gap:6px 10px;font-weight:500;font-size:15px;color:var(--pale);margin-bottom:16px}
-.crumb a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4);transition:color .25s}
-.crumb a:hover{color:#fff}
-.crumb b{color:var(--teal);font-weight:600}
-.banner{display:inline-block;background:var(--purple);color:#fff;font-weight:600;font-size:15px;padding:5px 12px}
-.chip{display:inline-block;background:rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:15px;padding:5px 12px;margin-left:8px}
-.hd h1{margin-top:14px;font-family:var(--cond);font-weight:800;font-size:clamp(46px,7vw,88px);line-height:.92;text-transform:capitalize;text-shadow:0 4px 30px rgba(0,0,0,.35)}
-.hd h1 span{color:var(--teal)}
-.hd .sub{margin-top:12px;color:var(--teal);font-weight:700;font-size:clamp(16px,1.8vw,19px);text-transform:uppercase;letter-spacing:.03em;line-height:1.3;max-width:52ch}
-.hd .lead{margin-top:12px;color:var(--pale);font-size:18px;max-width:54ch}
-.hd .lead b{color:#fff;font-weight:600}
-.byline{display:flex;align-items:center;gap:12px;margin-top:20px;font-weight:600;line-height:1.25}
-.byline .av{width:46px;height:46px;border-radius:50%;background:var(--purple);display:grid;place-items:center;font-weight:800;border:2px solid #fff;flex:none}
-.byline small{display:block;color:#8FDCD8;font-weight:500;font-size:15px}
-.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 20px;font-weight:600;font-size:16px;border:2px solid transparent;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .3s}
-.btn:hover{transform:translateY(-2px)}
-.btn.teal{background:var(--teal);color:#fff}.btn.teal:hover{background:#2AA29D}
-.btn.line{border-color:#fff;color:#fff}.btn.line:hover{background:#fff;color:var(--navy)}
-.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#C53E3E}
-.btn.navy{background:var(--navy);color:#fff}.btn.navy:hover{background:var(--navy-2)}
-.hd .in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.hd .in:nth-child(2){animation-delay:.1s}.hd .in:nth-child(3){animation-delay:.2s}.hd .in:nth-child(4){animation-delay:.3s}.hd .in:nth-child(5){animation-delay:.4s}.hd .in:nth-child(6){animation-delay:.5s}
-@keyframes rise{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
-.glass{background:rgba(14,33,49,.92);color:#fff;border-top:4px solid var(--teal);box-shadow:0 16px 44px rgba(0,0,0,.4);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);padding:18px 20px 16px;max-width:360px;justify-self:end;width:100%;animation:rise .9s .45s cubic-bezier(.2,.7,.2,1) both}
-.glass h3{color:var(--teal);font-weight:800;font-size:19px;text-transform:capitalize}
-.kv{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
-.kv li{display:flex;justify-content:space-between;gap:16px;padding:9px 12px;background:rgba(255,255,255,.06);font-size:16px}
-.kv .l{color:#8FDCD8;font-weight:500}
-.kv .v{font-weight:700;text-align:right}
-.kv li.hot{background:var(--red)}.kv li.hot .l{color:#fff}
-
-/* guide page header pair climbing */
-.pair{position:absolute;left:84%;bottom:0;width:0;z-index:2;animation:climb 11s cubic-bezier(.45,.05,.55,.95) infinite}
-@keyframes climb{0%{transform:translateY(200px)}100%{transform:translateY(-780px)}}
-.pair .jet{width:36px;height:44px}
-.pair .smk{top:40px;width:8px;height:520px}
-
-/* guide pages: synchro pair up both sides */
-.sidefly{position:relative;overflow:clip}
-.sidefly .syn .pr{position:sticky;top:0;left:0;width:60px;height:100vh;transform:none!important;overflow:hidden}
-.sidefly .syn .jet{left:50%;top:100%;animation:sideclimb 10s cubic-bezier(.42,0,.58,1) infinite}
-.sidefly .syn.rt .jet{animation-delay:-5s}
-.sidefly .syn .jet{width:40px;height:49px}.sidefly .syn .smk{top:44px;width:8px}
-@keyframes sideclimb{from{transform:translate(-50%,40px)}to{transform:translate(-50%,calc(-100vh - 1180px))}}
-
-@media (min-width:981px){.sidefly .ch .wrap{padding-left:max(88px,env(safe-area-inset-left,0px));padding-right:max(88px,env(safe-area-inset-right,0px))}}
-.sidefly .syn.l{left:max(18px,calc(50% - 680px))}.sidefly .syn.rt{right:max(18px,calc(50% - 680px))}
-
-/* chapter bar */
-.chap{background:var(--navy-deep);position:sticky;top:0;z-index:40;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.chap .in{display:flex;overflow-x:auto;scrollbar-width:none}
-.chap .in::-webkit-scrollbar{display:none}
-.chap a{position:relative;flex:none;display:flex;align-items:center;min-height:54px;padding:0 16px;font-weight:600;font-size:15px;color:#fff;white-space:nowrap;transition:color .3s}
-.chap a.hub{background:var(--purple);padding:0 18px}
-.chap a:not(.hub)::before,.chap a:not(.hub)::after{content:"";position:absolute;width:12px;height:12px;border:3px solid var(--teal);opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.22,1,.36,1)}
-.chap a:not(.hub)::before{left:4px;top:9px;border-right:0;border-bottom:0;transform:translate(-8px,-6px)}
-.chap a:not(.hub)::after{right:4px;bottom:9px;border-left:0;border-top:0;transform:translate(8px,6px)}
-.chap a:hover::before,.chap a:hover::after,.chap a.on::before,.chap a.on::after{opacity:1;transform:none}
-.chap a.on,.chap a:not(.hub):hover{color:var(--teal)}
-.prog{height:6px;background:var(--navy)}
-.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red) 0 34%,#fff 34% 67%,var(--rablue) 67%);transition:width .15s linear}
-
-/* chapters */
-.ch{padding:64px 0;background:#fff;scroll-margin-top:62px}
-.ch.alt{background:var(--mist)}
-.cg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
-.chh{border-left:4px solid var(--red);padding-left:18px;position:sticky;top:84px}
-.chh h2{font-family:var(--cond);font-weight:800;font-size:clamp(32px,3.2vw,44px);line-height:.95;color:var(--red);text-transform:capitalize;letter-spacing:.005em}
-.chh p{margin-top:12px;color:var(--muted);font-weight:500;font-size:16.5px;max-width:34ch}
-.chh .lv{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin-bottom:12px;color:var(--navy)}
-.chh .lv::before{content:"";width:14px;height:14px;background:var(--teal)}
-.ch:nth-of-type(3n+2) .chh .lv::before{background:var(--purple)}
-.bd{min-width:0;font-size:17.5px}
-.ch.full .cg{grid-template-columns:minmax(0,1fr);gap:26px}
-.ch.full .chh{position:static}
-.ch.full .chh p{max-width:70ch}
-
-/* content in the camping look */
-.stitle{font-family:var(--cond);font-weight:800;font-size:clamp(28px,3vw,38px);line-height:1;color:var(--red);text-transform:capitalize;border-left:4px solid var(--red);padding-left:14px}
-.sintro{color:var(--muted)}
-.box h3,.pc h4,.steps b,.tl b,.check b{text-transform:none}
-.box h3{font-family:var(--cond);font-weight:800;font-size:22px;line-height:1.05;text-transform:capitalize}
-.box{background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px rgba(19,41,60,.06)}
-.box:hover{background:#fff;box-shadow:0 14px 30px rgba(19,41,60,.14);transform:translateY(-3px)}
-.ch.alt .box{background:#fff}
-.box.navy,.box.navy:hover{background:var(--navy);border-color:var(--navy)}
-.box.purple,.box.purple:hover{background:var(--purple);border-color:var(--purple)}
-.tip{position:relative;background:#fff;border:0;padding:44px 24px 20px;margin:28px 0 8px;max-width:62ch;box-shadow:0 10px 26px rgba(19,41,60,.14);transform:rotate(-.6deg);color:var(--ink)}
-.tip::before{content:"";position:absolute;top:-10px;left:28px;width:92px;height:22px;background:rgba(105,80,161,.75);transform:rotate(-3deg)}
-.tip::after{content:"Jack's note";position:absolute;top:10px;left:24px;font-family:'Caveat',cursive;font-weight:700;font-size:28px;line-height:1;color:var(--purple)}
-.tip b{color:var(--navy)}
-.bd .tip:nth-of-type(even){transform:rotate(.5deg)}
-.result .tip,.result .tip:nth-of-type(even){transform:none;margin-top:16px;padding-top:44px;max-width:none}
-.warn,.note{border-left-width:5px}
-.ph{background:#fff;padding:10px;box-shadow:0 14px 34px rgba(19,41,60,.2);transform:rotate(.8deg)}
-.ph img{width:100%;height:100%;object-fit:cover}
-.ph:hover img{transform:none}
-.two > div:nth-child(2) .ph,.bd > .ph:nth-of-type(even){transform:rotate(-1deg)}
-.ph + .cap,.cap{font-family:'Caveat',cursive;font-weight:600;font-size:23px;line-height:1.15;color:var(--navy);margin-top:12px;padding-left:6px}
-.steps li{background:#fff;border:1px solid var(--line)}
-.ch.alt .steps li{background:#fff}
-.steps li::before{background:var(--navy);box-shadow:0 0 0 3px var(--teal) inset}
-.steps li.key::before{background:var(--purple);box-shadow:none}
-.check li{border:0;border-bottom:1px dashed #B9C9D3;background:transparent}
-.check li:hover{background:rgba(50,180,175,.06)}
-.check i{border-radius:50%;border-color:var(--teal)}
-.rows{box-shadow:0 14px 30px rgba(19,41,60,.16)}
-.pills button[aria-selected="true"]{background:var(--navy);border-color:var(--navy)}
-
-/* pickers with the HUD lock on */
-.picker{box-shadow:0 18px 40px rgba(19,41,60,.22)}
-.opts button{position:relative}
-.opts button::before,.opts button::after{content:"";position:absolute;width:12px;height:12px;border:3px solid var(--teal);opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.22,1,.36,1)}
-.opts button::before{left:5px;top:5px;border-right:0;border-bottom:0;transform:translate(-8px,-8px)}
-.opts button::after{right:5px;bottom:5px;border-left:0;border-top:0;transform:translate(8px,8px)}
-.opts button:hover::before,.opts button:hover::after,.opts button[aria-pressed="true"]::before,.opts button[aria-pressed="true"]::after{opacity:1;transform:none}
-.result h3{font-family:var(--cond);font-weight:800;font-size:clamp(28px,3vw,38px);text-transform:capitalize}
-
-#wif .tip::before,#wif .tip::after{content:none}
-#wif .tip,#wif .tip:nth-of-type(even){transform:none;box-shadow:none;margin:16px 0 0;padding:14px 18px;max-width:none}
-@media (min-width:861px){#wif .tool > div:nth-child(2){position:sticky;top:80px}}
-/* featured airshows list on the hub */
-.fleetlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px;margin-top:22px}
-.fg{min-width:0}
-.fg.wide{grid-column:1/-1}
-.fg h3{display:flex;align-items:center;gap:10px;font-family:var(--cond);font-weight:800;font-size:24px;line-height:1;color:var(--navy);text-transform:capitalize;margin-bottom:8px}
-.fg .sq{width:14px;height:14px;display:block}.sq.navy{background:var(--navy)}.sq.purple{background:var(--purple)}.sq.teal{background:var(--teal)}.sq.red{background:var(--red)}
-.fgnote{color:var(--muted);font-size:16px;margin:-2px 0 8px}
-.fg a{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;align-items:start;background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy);padding:14px 16px;margin-top:6px;overflow:hidden;transition:transform .3s,box-shadow .3s,padding .3s}
-.fg:nth-child(2) a{border-left-color:var(--purple)}.fg.wide a{border-left-color:var(--teal)}.fg.fest a{border-left-color:var(--red)}
-.fg a::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,var(--red) 0 34%,#DDE3E8 34% 67%,var(--rablue) 67%);transition:width .55s cubic-bezier(.22,1,.36,1)}
-.fg a:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(19,41,60,.14);padding-left:22px}
-.fg a:hover::after{width:100%}
-.fg a b{font-family:var(--cond);font-weight:800;font-size:22px;line-height:1.05;color:var(--navy)}
-.fg a span{grid-column:1;color:var(--muted);font-size:15.5px;line-height:1.45}
-.fg a em{font-style:normal;color:var(--red);font-weight:700;font-size:15px;margin-top:4px}
-.fg a em::after{content:" \2192";transition:margin .3s}.fg a:hover em::after{margin-left:6px}
-.fg a{grid-template-columns:150px minmax(0,1fr);column-gap:18px;padding:0 16px 0 0;min-height:112px}
-.fg a:hover{padding-left:0}
-.fg a .th{grid-column:1;grid-row:1/4;align-self:stretch;min-height:112px;background-size:cover;background-position:center;transition:transform .8s ease,filter .4s}
-.fg a:hover .th{filter:brightness(1.08)}
-.fg a b{grid-column:2;margin-top:14px}.fg a span{grid-column:2}.fg a em{grid-column:2;margin-bottom:14px}
-.fg a{border-left-width:5px}
-.fcols a{grid-template-columns:minmax(0,1fr);padding:0 0 0 0}
-.fcols a .th{grid-column:1;grid-row:auto;min-height:0;aspect-ratio:16/8}
-.fcols a b,.fcols a span,.fcols a em{grid-column:1;padding:0 16px}
-.fcols a b{margin-top:10px}
-.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
-.fcols.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}
-.fcols.two a{grid-template-columns:150px minmax(0,1fr)}
-.fcols.two a .th{grid-row:1/4;aspect-ratio:auto;min-height:112px}
-.fcols.two a b,.fcols.two a span,.fcols.two a em{grid-column:2;padding:0 16px 0 0}
-@media (max-width:860px){.fleetlist,.fcols,.fcols.two{grid-template-columns:1fr}.fg a{grid-template-columns:110px minmax(0,1fr)}.fcols a{grid-template-columns:110px minmax(0,1fr)}.fcols a .th{grid-row:1/4;aspect-ratio:auto;min-height:96px}.fcols a b,.fcols a span,.fcols a em{grid-column:2;padding:0}}
-
-/* guide pages: airfield signs (option C) */
-.sgbadge{display:inline-block;font:800 20px/1 var(--cond);color:#F2C230;background:#111;border:3px solid #F2C230;padding:7px 12px;letter-spacing:.04em}
-.nav-signs{background:#2A333B;position:relative;z-index:5;padding:18px 0 24px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.nav-signs::before,.nav-signs::after{content:"";position:absolute;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,#F2C230 0 40px,transparent 40px 62px)}
-.nav-signs::before{top:0}.nav-signs::after{bottom:0}
-.nav-signs .lights{position:absolute;left:0;right:0;bottom:10px;height:6px;background:radial-gradient(circle,#4FA3FF 0 3px,transparent 4px) 0 0/58px 6px repeat-x;opacity:.9}
-.sgrow{display:flex;flex-wrap:wrap;gap:10px}
-.sign{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:9px 14px;background:#F2C230;color:#111;font:800 19px/1 var(--cond);text-transform:uppercase;letter-spacing:.03em;border:3px solid #111;transition:transform .3s cubic-bezier(.22,1,.36,1)}
-.sign:hover{transform:translateY(-3px)}
-.sign:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.sign .sg-l{display:inline-grid;place-items:center;min-width:24px;height:24px;background:#111;color:#F2C230;font-size:17px;padding:0 4px}
-.sign i{font-style:normal;font-size:20px;display:none}
-.sign[data-rel="l"] .al,.sign[data-rel="r"] .ar,.sign.go i,.hubsign i{display:inline}
-.sign.on{background:#111;color:#F2C230;border-color:#F2C230;box-shadow:0 0 0 3px #111}
-.sign.on .sg-l{background:#F2C230;color:#111}
-.hubsign{background:#13293C;color:#fff;border-color:#fff}
-.sg-ch{display:none;padding:56px 0 64px;background:#fff}
-.sg-ch.on{display:block;animation:sgin .45s ease}
-.emb .sg-ch{display:block;animation:none}.emb .tabnav{position:relative}
-@keyframes sgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.sg-head{display:flex;align-items:flex-start;gap:16px}
-.th-signs .sg-code{flex:none;font:800 30px/1 var(--cond);background:#111;color:#F2C230;border:3px solid #F2C230;box-shadow:0 0 0 3px #111;padding:9px 14px;margin-top:4px}
-.sg-head h2{font-family:var(--cond);font-weight:800;font-size:clamp(36px,4vw,54px);line-height:.95;color:var(--red);text-transform:capitalize}
-.sg-head p{margin-top:8px;color:var(--muted);font-weight:500;font-size:17px}
-.hold{display:flex;margin:18px 0 26px}
-.th-signs .hold span{flex:1;height:8px;background:repeating-linear-gradient(90deg,#F2C230 0 18px,#2A333B 18px 30px)}
-.sg-next{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:40px;padding-top:22px;border-top:2px solid #13293C}
-.sg-next > span{font-weight:700;color:var(--navy)}
-/* content in the sign look */
-.th-signs .tip,.th-signs .bd .tip:nth-of-type(even){transform:none;box-shadow:none;background:#FFF7DC;border:3px solid #111;padding:52px 22px 18px;max-width:70ch}
-.th-signs .tip::before{content:"JACK\2019S NOTE";top:14px;left:20px;width:auto;height:auto;background:#111;color:#F2C230;font:800 17px/1 var(--cond);letter-spacing:.04em;padding:5px 10px;transform:none}
-.th-signs .tip::after{content:none}
-.th-signs .warn{background:#FFF7DC;border:3px solid #111;border-left:10px solid var(--red)}
-.th-signs .note{background:#EAF5F4;border:3px solid #13293C;border-left:10px solid var(--teal)}
-.th-signs .rows{background:#13293C;padding:0 0 6px;box-shadow:none}
-.th-signs .rows::before{content:"";display:block;height:16px;background:repeating-linear-gradient(90deg,#fff 0 14px,transparent 14px 24px);opacity:.9;margin-bottom:6px}
-.th-signs .rows h3{font-family:var(--cond);font-size:24px;letter-spacing:0;text-transform:capitalize;color:#fff}
-.th-signs .box{border:2px solid #13293C;box-shadow:none}
-.th-signs .box:hover{box-shadow:6px 6px 0 #F2C230;transform:translate(-2px,-2px)}
-.th-signs .box.navy,.th-signs .box.purple{border-color:#111}
-.th-signs .ph{transform:none;padding:0;box-shadow:none;border:3px solid #111}
-.th-signs .ph + .cap,.th-signs .cap{font-family:var(--f);font-size:15px;font-weight:600;color:var(--muted)}
-.th-signs .stitle{border-left:0;padding-left:0;display:flex;align-items:center;gap:10px}
-.th-signs .stitle::before{content:"";width:14px;height:28px;background:repeating-linear-gradient(#F2C230 0 7px,#111 7px 14px)}
-.th-signs .steps li::before{background:#111;color:#F2C230;box-shadow:none;border-radius:0}
-.th-signs .tl{background:#2A333B}
-.th-signs .pills button[aria-selected="true"]{background:#111;color:#F2C230;border-color:#111}
-@media (max-width:860px){.nav-signs{padding:14px 0 20px}.sign{font-size:17px;padding:8px 11px}.sg-head{gap:12px}.th-signs .sg-code{font-size:24px;padding:7px 11px}}
-
-
-/* shared tab bits for the themed guide pages */
-.tabnav{position:relative;z-index:5}
-.tabnav .lights{display:none}.nav-signs .lights{display:block}
-.tb:not(.sign){all:unset;box-sizing:border-box;cursor:pointer}
-.tb:focus-visible,.tbn:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
-.tbhub{display:inline-flex;align-items:center;font-weight:700;font-size:15px;color:#fff;background:var(--purple);padding:10px 14px;align-self:center}
-.sg-code{flex:none;display:grid;place-items:center;min-width:52px;height:52px;font:800 28px/1 var(--cond);background:var(--navy);color:#fff;margin-top:4px}
-.hold span{flex:1;height:4px;background:var(--teal)}
-.tbn{all:unset;box-sizing:border-box;cursor:pointer;font-weight:700;color:#fff;background:var(--red);padding:13px 18px;transition:transform .3s}
-.tbn:hover{transform:translateY(-2px)}
-
-/* which: departures board */
-.nav-departures{background:#0B1520;padding:22px 0}
-.nav-departures .sgrow{align-items:flex-start;gap:16px}
-.nav-departures .board{flex:1 1 640px;min-width:0;background:#111A22;border:2px solid #24323F;padding:6px 6px 8px}
-.nav-departures .bh{display:grid;grid-template-columns:76px minmax(0,1fr) 120px;gap:10px;padding:8px 10px;color:#F4D35E;font-weight:700;font-size:14px}
-.dep{display:grid;grid-template-columns:76px minmax(0,1fr) 120px;gap:10px;align-items:center;width:100%;padding:9px 10px;border-top:1px solid #24323F;transition:background .3s}
-.dep:hover{background:#18242F}
-.dep .dc,.dep .dt,.dep .ds{font:700 18px/1.1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:#F4D35E}
-.dep .dc{background:#1E2A35;padding:5px 6px;text-align:center}
-.dep .dt{color:#fff}
-.dep .ds::after{content:"On time";color:#8FDCD8}
-.dep.on{background:#F4D35E}.dep.on .dc{background:#111;color:#F4D35E}.dep.on .dt{color:#111}.dep.on .ds::after{content:"Boarding";color:#D74949}
-.dep.on .ds::after{animation:blink 1.2s steps(1) infinite}
-@keyframes blink{50%{opacity:.25}}
-.th-departures .sg-code{background:#111;color:#F4D35E;font-size:24px}
-.th-departures .hold span{height:0;border-top:3px dashed #B9C9D3;background:none}
-
-/* weather: cockpit switches */
-.nav-switches{background:linear-gradient(#232C34,#1A2128);padding:22px 0 18px;border-top:4px solid #0E1419;border-bottom:4px solid #0E1419}
-.nav-switches .sgrow{gap:8px;align-items:stretch}
-.sw{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:118px;padding:12px 10px;background:#2B353E;border:1px solid #3A4651;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.sw .led{width:10px;height:10px;border-radius:50%;background:#3E4A55}
-.sw.on .led{background:#32B4AF;box-shadow:0 0 10px #32B4AF}
-.sw .trk{position:relative;width:22px;height:40px;border-radius:12px;background:#11171C;border:2px solid #4A5662}
-.sw .trk i{position:absolute;left:1px;top:21px;width:16px;height:16px;border-radius:50%;background:linear-gradient(#E7ECEF,#9AA6B0);transition:top .35s cubic-bezier(.22,1,.36,1)}
-.sw.on .trk i,.sw:hover .trk i{top:1px}
-.sw .swt{font:700 15px/1.15 var(--f);color:#DCE6EE;text-align:center;max-width:16ch}
-.sw.on .swt{color:#fff}
-.th-switches .sg-code{border-radius:50%;background:#1A2128;color:#32B4AF;box-shadow:0 0 0 4px #4A5662,inset 0 0 0 2px #32B4AF}
-
-/* watch: ATC flight strips */
-.nav-strips{background:#C9D2D8;padding:20px 0;border-top:6px solid #8E9AA4}
-.nav-strips .sgrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:8px}
-.nav-strips .tbhub{justify-self:start}
-.strip{display:grid;grid-template-columns:44px minmax(0,1fr);background:#fff;border:1px solid #8E9AA4;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .3s}
-.strip .stc{display:grid;place-items:center;background:var(--teal);color:#fff;font:800 24px var(--cond)}
-.strip:nth-of-type(3n) .stc{background:var(--purple)}.strip:nth-of-type(3n+1) .stc{background:var(--navy)}
-.strip .stb{padding:9px 12px;min-width:0;border-left:3px solid #E1E7EB}
-.strip b{display:block;font:700 16px/1.2 var(--f);color:var(--navy)}
-.strip small{display:block;font-size:13.5px;color:var(--muted);line-height:1.3;margin-top:2px}
-.strip:hover{transform:translateX(6px)}
-.strip.on{transform:translateX(12px);box-shadow:-8px 0 0 #F4D35E;border-color:var(--navy)}
-.th-strips .sg-code{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:-8px 0 0 #F4D35E}
-
-/* on the day: running order timeline */
-.nav-timeline{background:#fff;padding:26px 0 18px;border-bottom:1px solid var(--line)}
-.nav-timeline .sgrow{flex-wrap:nowrap;align-items:center;gap:20px}
-.route{position:relative;flex:1;display:flex;justify-content:space-between;gap:6px;min-width:0}
-.route::before{content:"";position:absolute;left:18px;right:18px;top:17px;height:3px;background:repeating-linear-gradient(90deg,var(--navy) 0 10px,transparent 10px 16px)}
-.stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;min-width:0;text-align:center}
-.stop .dot{position:relative;width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid var(--navy);display:grid;place-items:center;transition:background .3s}
-.stop .dot .hk{width:26px;height:32px;opacity:0;transform:scale(.4) rotate(90deg);transition:opacity .3s,transform .45s cubic-bezier(.22,1,.36,1)}
-.stop.on .dot{background:var(--teal);border-color:var(--teal)}
-.stop.on .dot .hk{opacity:1;transform:scale(1) rotate(90deg)}
-.stop .spt{font-weight:700;font-size:15px;color:var(--navy);line-height:1.2}
-.stop.on .spt{color:var(--red)}
-.th-timeline .sg-code{border-radius:50%;background:var(--teal)}
-.th-timeline .hold span{height:3px;background:repeating-linear-gradient(90deg,var(--navy) 0 10px,transparent 10px 16px)}
-
-/* safety: pre-flight checklist */
-.nav-checklist{background:#F2F7F7;padding:22px 0;border-top:6px solid var(--navy)}
-.nav-checklist .sgrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:0 22px}
-.nav-checklist .tbhub{justify-self:start;margin-bottom:8px;grid-column:1/-1}
-.chkt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;padding:11px 8px;border-bottom:1px dashed #9FB3C0;transition:background .3s}
-.chkt:hover{background:#E3EEF0}
-.chkt .bx{width:22px;height:22px;border:2px solid var(--navy);background:#fff;margin-top:2px;position:relative}
-.chkt.seen .bx::after{content:"";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid var(--teal);border-width:0 3px 3px 0;transform:rotate(45deg)}
-.chkt b{display:block;font-weight:700;color:var(--navy);line-height:1.2}
-.chkt small{display:block;font-size:14px;color:var(--muted)}
-.chkt.on{background:var(--navy)}.chkt.on b{color:#fff}.chkt.on small{color:#8FDCD8}.chkt.on .bx{border-color:#32B4AF}
-.th-checklist .sg-code{background:#fff;color:var(--navy);border:3px solid var(--navy)}
-.th-checklist .warn{background:#2B1A12;color:#FFE1C2;border:0;border-left:0;box-shadow:inset 0 0 0 3px #F2A23A,0 0 18px rgba(242,162,58,.35)}
-.th-checklist .warn b{color:#F2A23A}
-
-/* pack: luggage tags */
-.nav-tags{background:#fff;padding:0 0 22px;border-bottom:1px solid var(--line)}
-.nav-tags::before{content:"";display:block;height:8px;background:linear-gradient(#9AA6B0,#6F7C87);margin-bottom:14px}
-.nav-tags .sgrow{gap:14px;align-items:flex-start}
-.ltag{position:relative;display:flex;flex-direction:column;gap:2px;padding:30px 16px 14px 18px;min-width:150px;max-width:220px;background:var(--navy);color:#fff;clip-path:polygon(14px 0,100% 0,100% 100%,0 100%,0 14px);transform:rotate(-2deg);transform-origin:50% 0;transition:transform .45s cubic-bezier(.22,1,.36,1),background .3s}
-.ltag:nth-of-type(even){transform:rotate(2deg)}
-.ltag:hover{transform:rotate(0) translateY(4px)}
-.ltag .hole{position:absolute;left:16px;top:10px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #C9D2D8}
-.ltag b{font:800 19px/1.1 var(--cond);text-transform:capitalize}
-.ltag small{font-weight:700;font-size:13px;color:#8FDCD8}
-.ltag.on{background:var(--purple);transform:rotate(0) translateY(8px)}
-.th-tags .sg-code{background:var(--purple);clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px)}
-
-/* stay: chart waypoints */
-.nav-waypoints{padding:26px 0 18px;border-bottom:1px solid var(--line);background:#F4F8F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='220' viewBox='0 0 520 220'%3E%3Cg fill='none' stroke='%237E9C73' stroke-opacity='.25' stroke-width='1'%3E%3Cellipse cx='120' cy='90' rx='90' ry='40'/%3E%3Cellipse cx='120' cy='90' rx='140' ry='66'/%3E%3Cellipse cx='420' cy='150' rx='70' ry='34'/%3E%3Cellipse cx='420' cy='150' rx='120' ry='60'/%3E%3C/g%3E%3C/svg%3E")}
-.nav-waypoints .sgrow{flex-wrap:nowrap;align-items:center;gap:20px}
-.nav-waypoints .route::before{background:repeating-linear-gradient(90deg,#B0287A 0 12px,transparent 12px 18px);top:16px}
-.wp{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;min-width:0;text-align:center}
-.wp .tri{position:relative;width:34px;height:30px;display:grid;place-items:center;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%);box-shadow:none;outline:0}
-.wp .tri::before{content:"";position:absolute;inset:0;background:#B0287A;clip-path:polygon(50% 0,100% 100%,0 100%,0 100%,7px calc(100% - 4px),calc(100% - 7px) calc(100% - 4px),50% 9px,7px calc(100% - 4px),0 100%)}
-.wp .tri .hk{position:relative;width:22px;height:27px;opacity:0;transition:opacity .3s}
-.wp.on .tri{background:#B0287A}.wp.on .tri .hk{opacity:1}
-.wp .wpt{font-weight:700;font-size:15px;color:var(--navy);line-height:1.2}
-.wp.on .wpt{color:#B0287A}
-.th-waypoints .sg-code{background:#B0287A;clip-path:polygon(50% 0,100% 100%,0 100%);min-width:56px;height:50px;padding-top:14px}
-.th-waypoints .hold span{height:3px;background:repeating-linear-gradient(90deg,#B0287A 0 12px,transparent 12px 18px)}
-
-@media (max-width:860px){
-  .nav-timeline .sgrow,.nav-waypoints .sgrow{flex-wrap:wrap}
-  .route{flex-wrap:wrap;justify-content:flex-start;gap:14px 10px}
-  .route::before{display:none}
-  .stop,.wp{flex:0 0 calc(50% - 6px)}
-  .nav-departures .bh,.dep{grid-template-columns:56px minmax(0,1fr) 92px}
-  .sw{min-width:96px}
-}
-/* our view, next and previous, links */
-.view{background:var(--navy);color:#fff;padding:36px 40px;margin-top:0;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px}
-.view h2{font-family:var(--cond);font-weight:800;font-size:clamp(32px,3.4vw,44px);color:var(--red);line-height:1;text-transform:capitalize}
-.view p{font-size:18px;color:var(--pale);max-width:70ch}
-.view p b{color:#fff;font-weight:600}
-.endwrap{padding:56px 0 0}
-.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin-top:14px}
-.pn a{position:relative;overflow:hidden;border:1px solid var(--line);background:#fff;padding:20px 80px 22px 22px;min-height:124px;transition:transform .3s,box-shadow .3s;display:block}
-.pn a:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(19,41,60,.18)}
-.pn a.nx{background:var(--navy);color:#fff;border-color:var(--navy)}
-.pn small{display:block;font-weight:600;color:var(--red);font-size:16px}
-.pn a.nx small{color:var(--teal)}
-.pn b{display:block;font-family:var(--cond);font-weight:800;font-size:28px;line-height:1.05;margin-top:4px;text-transform:capitalize;color:var(--navy)}
-.pn a.nx b{color:#fff}
-.pn span{display:block;margin-top:6px;color:var(--muted);font-size:16px}
-.pn a.nx span{color:var(--pale)}
-.pn .hk{position:absolute;right:24px;top:18px;width:36px;height:44px;transition:transform .6s cubic-bezier(.22,1,.36,1)}
-.pn a:hover .hk{transform:translateY(-7px)}
-.pn .trail{position:absolute;left:0;bottom:0;height:6px;width:0;background:linear-gradient(90deg,var(--red) 0 34%,#DDE3E8 34% 67%,var(--rablue) 67%);transition:width .55s cubic-bezier(.22,1,.36,1)}
-.pn a:hover .trail{width:100%}
-.links{background:var(--navy-deep);color:#fff;padding:26px 30px;margin-top:14px}
-.links h3{font-family:var(--cond);font-weight:800;font-size:26px;text-transform:capitalize;margin-bottom:12px;color:var(--teal)}
-.links ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.links a{display:inline-block;font-weight:600;font-size:15px;color:#fff;background:rgba(255,255,255,.1);padding:9px 14px;border-top:3px solid var(--teal);transition:background .3s,padding .3s}
-.links a:hover{background:var(--teal);padding-left:20px;padding-right:20px}
-.small{color:var(--muted);font-size:14.5px;padding:22px 0 70px;max-width:96ch}
-
-/* floating sections button */
-.secbtn{position:fixed;right:18px;bottom:18px;z-index:50}
-.secbtn>button{font:inherit;font-weight:600;font-size:15.5px;background:var(--navy);color:#fff;border:1px solid var(--navy-line);padding:11px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:background .3s}
-.secbtn>button:hover{background:var(--teal)}
-.secbtn>button i{display:block;width:15px;height:2px;background:currentColor;box-shadow:0 5px 0 currentColor,0 -5px 0 currentColor}
-.secmenu{position:absolute;right:0;bottom:calc(100% + 10px);width:270px;background:#fff;border-top:4px solid var(--teal);box-shadow:0 16px 36px rgba(10,25,38,.2);padding:6px 0;max-height:70vh;overflow:auto}
-.secmenu a{display:block;padding:9px 18px;font-weight:500;color:var(--navy);transition:background .25s,padding-left .3s,color .25s}
-.secmenu a:hover,.secmenu a.on{background:var(--teal);color:#fff;padding-left:26px}
-
-/* hub: slideshow of photos behind the formation */
-.slides{position:absolute;inset:0;overflow:hidden;background:var(--navy)}
-.sl{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;opacity:0;animation:slide 36s linear infinite}
-.sl:first-child{opacity:1}
-@keyframes slide{0%{opacity:0;transform:scale(1.08)}4%{opacity:1}17%{opacity:1}21%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
-
-/* hub: Red Arrows climb up the centre and fly the Vixen Break */
-.vix{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.vx-smoke path{fill:none;stroke-linecap:round}
-
-/* hub: big Red Arrows up the centre */
-.hub-hd{min-height:680px;text-align:center}
-.hub-hd::after{background:linear-gradient(180deg,rgba(19,41,60,.62) 0%,rgba(19,41,60,.55) 40%,rgba(19,41,60,.96) 100%)}
-.hub-hd .wrap{display:flex;flex-direction:column;align-items:center;padding-top:200px;padding-bottom:44px}
-.hub-hd h1{font-size:clamp(54px,9vw,116px);max-width:13ch;text-shadow:0 4px 34px rgba(0,0,0,.5)}
-.hub-hd .lead{max-width:58ch;font-size:19px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.hub-hd .sub{max-width:none;text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.hub-hd .crumb{justify-content:center}
-.hub-hd .btnrow{justify-content:center}
-.ra{position:absolute;left:50%;bottom:0;width:0;z-index:2;animation:raclimb 13s cubic-bezier(.42,0,.58,1) -4s infinite}
-@keyframes raclimb{0%{transform:translateY(420px)}100%{transform:translateY(-1260px)}}
-.ra .jet{width:62px;height:76px}
-.ra .smk{top:70px;width:13px;height:900px;opacity:.72}
-.hub-hd .wrap{z-index:4}
-.diamond{position:relative;overflow:hidden;padding:76px 0 90px}
-.syn{position:absolute;top:0;bottom:0;width:60px;pointer-events:none;z-index:0}
-.syn.l{left:14px}.syn.rt{right:14px}
-.syn .pr{position:absolute;left:50%;top:0;width:0;height:100%;transform:translateY(100%)}
-.syn .jet{width:30px;height:37px;top:0}
-.syn .smk{top:34px;width:6px;height:1100px;filter:blur(2px)}
-.dhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;padding:0 50px}
-.dhead p{margin:14px 0 0 18px;max-width:62ch;color:var(--muted)}
-.dhead .ph{width:420px;margin:0}
-.dia{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:38px;padding:0 50px}
-.g{position:relative;display:block;background:#fff;border:1px solid var(--line);padding:20px 80px 18px 22px;box-shadow:0 10px 24px rgba(19,41,60,.08);transition:transform .35s ease,box-shadow .35s ease;overflow:hidden;min-height:168px}
-.g:hover,.g:focus-visible{transform:translateY(-4px);box-shadow:0 16px 34px rgba(19,41,60,.18)}
-.g .hk{position:absolute;right:22px;top:14px;width:36px;height:44px;z-index:2;transition:transform .6s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 4px 5px rgba(19,41,60,.3))}
-.g:hover .hk,.g:focus-visible .hk{transform:translateY(-7px)}
-.g .tr{position:absolute;right:37px;top:54px;bottom:0;width:6px;display:flex;gap:2px;justify-content:center;transform:scaleY(.18);transform-origin:top;opacity:.55;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .4s}
-.g:hover .tr,.g:focus-visible .tr{transform:scaleY(1);opacity:1}
-.g .tr i{display:block;width:2px;height:100%;border-radius:2px}
-.g .tr i:nth-child(1){background:linear-gradient(var(--red),transparent)}.g .tr i:nth-child(2){background:linear-gradient(#B9C4CD,transparent)}.g .tr i:nth-child(3){background:linear-gradient(var(--rablue),transparent)}
-.g .trail{position:absolute;left:0;bottom:0;height:6px;width:0;background:linear-gradient(90deg,var(--red) 0 34%,#DDE3E8 34% 67%,var(--rablue) 67%);transition:width .55s cubic-bezier(.22,1,.36,1)}
-.g:hover .trail,.g:focus-visible .trail{width:100%}
-.g{padding-top:132px;min-height:270px}
-.g .gp{position:absolute;inset:0 0 auto;height:150px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent);pointer-events:none}
-.g .gp img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.22,1,.36,1)}
-.g:hover .gp img{transform:scale(1.06)}
-.g .tr{top:150px}
-.g .n{position:relative;z-index:1;font-weight:800;font-size:15px;color:#fff;background:var(--purple);padding:3px 9px;display:inline-block}
-.g b{display:block;font-family:var(--cond);font-weight:800;font-size:25px;line-height:1.02;color:var(--navy);margin-top:8px;text-transform:capitalize}
-.g .s{display:block;color:var(--muted);font-size:15px;margin-top:5px;line-height:1.45}
-.g em{display:inline-block;font-style:normal;color:var(--red);font-weight:700;margin-top:8px;font-size:15px}
-.g em::after{content:" \2192";transition:margin .3s}.g:hover em::after{margin-left:6px}
-.g{transition:transform .35s ease,box-shadow .35s ease,background .25s ease,border-color .25s ease}
-.g:hover{background:#FBE9E9;border-color:#D74949}
-.g:hover b{color:#D74949}
-.g:active,.g.picked,.g.picked:hover{background:#D74949;border-color:#D74949}
-.g:active b,.g:active .s,.g:active em,.g.picked b,.g.picked .s,.g.picked em,.g.picked:hover b{color:#fff}
-.g:active .n,.g.picked .n{background:#fff;color:#D74949}
-.g.picked .trail{background:#fff;width:100%}
-.g:active .hk,.g.picked .hk{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
-.r1{grid-column:3/5}.r2a{grid-column:2/4}.r2b{grid-column:4/6}.r3a{grid-column:1/3}.r3b{grid-column:3/5}.r3c{grid-column:5/7}.r4a{grid-column:2/4}.r4b{grid-column:4/6}.r5{grid-column:3/5}
-.keep{background:var(--mist);padding:60px 0 20px}
-.keep .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
-.kt{position:relative;display:block;background:#fff;border:1px solid var(--line);min-height:240px;overflow:hidden;transition:transform .35s,box-shadow .35s}
-.kt:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(19,41,60,.2)}
-.kt::before{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:var(--teal);transition:width .45s;z-index:3}
-.kt:hover::before{width:100%}
-.kt .im{position:absolute;inset:0 0 auto;height:66%;-webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
-.kt .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.kt:hover .im img{transform:scale(1.05)}
-.kt .tx{position:absolute;left:0;right:0;bottom:0;padding:14px 18px 16px}
-.kt b{display:block;font-family:var(--cond);font-weight:800;font-size:24px;line-height:1.05;color:var(--navy);text-transform:capitalize}
-.kt span{display:block;color:var(--red);font-weight:700;font-size:16px;margin-top:4px}
-.kt.pu{background:var(--purple);border-color:var(--purple)}
-.kt.pu .tx{top:0;display:flex;flex-direction:column;justify-content:flex-end}
-.kt.pu b,.kt.pu span{color:#fff}
-
-@media (max-width:980px){.dia{padding:0}.dhead{padding:0}.syn{display:none}}
-@media (max-width:860px){
-  .hgrid,.cg{grid-template-columns:minmax(0,1fr);gap:22px}
-  .chh{position:static}
-  .glass{justify-self:start}
-  .hd{min-height:0}.hd .wrap{padding-top:130px}
-  .hub-hd{min-height:620px}.hub-hd .wrap{padding-top:170px}
-  .ra .jet{width:40px;height:49px}.ra .smk{top:44px;width:9px}
-  .dia{grid-template-columns:1fr}.dia .g{grid-column:1!important}
-  .dhead{grid-template-columns:1fr}.dhead .ph{width:auto;max-width:420px}
-  .keep .grid,.pn{grid-template-columns:1fr}
-  .view{grid-template-columns:1fr;padding:28px 22px}
-  .pair{left:88%}
-  .ch{padding:46px 0}
-}
-@media (prefers-reduced-motion:reduce){.sl:not(:first-child){display:none}.sl:first-child{opacity:1!important}.sidefly .syn{display:none}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.ra{transform:translateY(-420px)}.pair{transform:translateY(-260px)}.rv.pre{transform:none;opacity:1}}
-</style>
 <!-- seo: matches the Wix page on ukairshowguide.co.uk -->
 <meta name="description" content="How the weather affects airshow flying, what cloud, wind and rain mean for the displays, and how to dress for a long day outdoors.">
 <link rel="canonical" href="https://www.ukairshowguide.co.uk/first-airshow-weather">
@@ -704,31 +18,242 @@ button{font-family:var(--f)}
 <meta property="og:image" content="https://static.wixstatic.com/media/a0546b_e9ac2e401b564c6083fb2a13997c3349~mv2.png">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
+<style id="guide-look">
+/* Planning guides: the shared look, matching the Duxford show page (12 Dec 2026).
+   Edit this file, then run: python3 guides-src/build.py */
+.g-page,.g-page *{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#fff}
+html,body{overflow-x:clip;scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+body{margin:0;background:#fff;color:#24323D;font-family:'Barlow',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:18px;line-height:1.6}
+.g-page{--navy:#13293C;--deep:#0E2131;--teal:#32B4AF;--tealtx:#0B6A66;--red:#D74949;--redtx:#BF3636;--purple:#6950A1;--sky:#00A6E2;--gold:#F2B23E;--line:#DCE4EA;--mist:#F2F5F8;--muted:#51606C}
+.g-page img{display:block;max-width:100%}
+.g-page h1,.g-page h2,.g-page h3,.g-page p,.g-page ul,.g-page ol{margin:0}
+.g-page a{color:var(--tealtx)}
+.g-page :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.g-wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+/* photo header */
+.g-head{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.g-head .g-photo{position:absolute;inset:0}
+.g-head .g-photo img{width:100%;height:100%;object-fit:cover}
+.g-head .g-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,33,49,.93) 0%,rgba(14,33,49,.8) 42%,rgba(14,33,49,.28) 100%)}
+.g-head .g-wrap{position:relative;padding-top:26px;padding-bottom:0}
+.g-crumb{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15.5px;color:#D3DEE7}
+.g-crumb a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;display:inline-flex;align-items:center;min-height:32px}
+.g-crumb b,.g-crumb span{display:inline-flex;align-items:center;font-weight:500}
+.g-stop{display:inline-block;margin-top:54px;background:var(--purple);color:#fff;font-weight:600;font-size:16px;line-height:1;padding:9px 12px}
+.g-page .g-head h1{font-size:clamp(38px,5.4vw,62px);line-height:1.06;font-weight:700;letter-spacing:-.01em;margin:16px 0 12px;max-width:16em}
+.g-sub{font-size:clamp(19px,2vw,23px);line-height:1.35;font-weight:600;max-width:30em;color:#fff}
+.g-page .g-lead{font-size:18px;max-width:38em;margin-top:14px;color:#E6EDF2}
+.g-lead b{color:#fff;font-weight:600}
+.g-facts{list-style:none;padding:0;margin:44px 0 0!important;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(14,33,49,.9)}
+.g-facts li{padding:18px 22px 22px;border-top:4px solid var(--teal)}
+.g-facts li:nth-child(2){border-color:var(--sky)}.g-facts li:nth-child(3){border-color:var(--gold)}.g-facts li:nth-child(4){border-color:var(--red)}
+.g-facts span{display:block;font-size:16px;color:#D3DEE7;line-height:1.35}
+.g-facts b{display:block;font-size:19px;line-height:1.3;font-weight:700;margin-top:3px;color:#fff}
+
+/* section tabs */
+.tabsbar{background:var(--navy);position:sticky;top:0;z-index:40}
+.tabsbar .tabs{display:flex;overflow-x:auto;scrollbar-width:none;max-width:1160px;margin:0 auto;padding:0 14px}
+.tabsbar .tabs::-webkit-scrollbar{display:none}
+.tabsbar .tabs a{flex:none;display:flex;align-items:center;min-height:54px;padding:0 14px;color:#fff;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap;box-shadow:inset 0 -4px 0 transparent;transition:box-shadow .25s ease,background .25s ease}
+.tabsbar .tabs a:hover{background:#1D3B55}
+.tabsbar .tabs a.on{box-shadow:inset 0 -4px 0 var(--teal)}
+.strip{border-bottom:1px solid var(--line)}
+.strip .g-wrap{display:flex;gap:22px;align-items:center;padding-top:6px;padding-bottom:6px}
+.strip button{font:600 16px/1 'Barlow',sans-serif;color:var(--navy);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.strip button:hover{color:var(--redtx)}
+.strip #seccount{margin-left:auto;color:var(--muted);font-size:16px}
+
+/* sections */
+.g-main{padding-top:30px;padding-bottom:10px}
+.sec{margin:0 0 22px;scroll-margin-top:70px}
+.sec .bar{width:100%;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;text-align:left;border:0;border-top:4px solid var(--teal);background:var(--navy);color:#fff;padding:18px 22px 19px;font-family:inherit;cursor:pointer;transition:background .25s ease}
+.sec:nth-of-type(4n+2) .bar{border-color:var(--sky)}.sec:nth-of-type(4n+3) .bar{border-color:var(--gold)}.sec:nth-of-type(4n+4) .bar{border-color:var(--red)}
+.sec .bar:hover{background:#1D3B55}
+.sec .bar .ico{display:none}
+.g-page .sec .bar h2{font-size:clamp(23px,2.6vw,29px);line-height:1.2;font-weight:700;color:#fff}
+.sec .bar p{font-size:17px;line-height:1.4;color:#D3DEE7;margin-top:3px}
+.sec .tog{display:grid;place-items:center;width:44px;height:44px;background:var(--teal);color:var(--deep);flex:none}
+.sec .tog i{font:700 26px/1 'Barlow',sans-serif}
+.sec .tog span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sec .body{display:none}
+.sec.open .body{display:block}
+.sec .inner{padding:30px 0 26px}
+.sec .foot{display:none}
+
+/* words and photos */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
+.two.rev>:first-child{order:2}
+.two.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.two:has(>:only-child){grid-template-columns:1fr}
+.prose p+p,.sintro+.sintro{margin-top:16px}
+.prose{max-width:42em}
+.sintro{max-width:46em;margin-bottom:22px!important}
+.prose b,.sintro b{color:var(--navy);font-weight:600}
+.g-page h3{font-size:22px;line-height:1.25;font-weight:700;color:var(--navy)}
+.prose h3{margin:24px 0 8px}
+.prose ul,.box ul,.pro ul,.con ul{padding-left:0;list-style:none}
+.prose li{position:relative;padding-left:22px;margin-top:8px}
+.prose li::before{content:"";position:absolute;left:2px;top:.66em;width:8px;height:8px;background:var(--teal)}
+.ph{overflow:hidden;background:var(--mist)}
+.ph img{width:100%;height:auto}
+.ph.tall{aspect-ratio:4/3}.ph.wide{aspect-ratio:16/9}
+.ph.tall img,.ph.wide img{height:100%;object-fit:cover}
+.ptpics{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 6px}
+.ptpics .ph{aspect-ratio:3/2}.ptpics .ph img{height:100%;object-fit:cover}
+.boxes,.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:26px 36px;margin-top:30px}
+.sintro+.boxes{margin-top:6px}
+.boxes.two-col,.pc{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+.box,.pro,.con{border-top:4px solid var(--navy);padding-top:14px;min-width:0}
+.box .tag{display:block;font-size:17px;font-weight:600;color:var(--tealtx);margin-bottom:2px}
+.box:has(.tag.teal),.pro{border-color:var(--teal)}
+.box:has(.tag.purple){border-color:var(--purple)}.box .tag.purple{color:var(--purple)}
+.box:has(.tag.red),.con{border-color:var(--red)}.box .tag.red{color:var(--redtx)}
+.box .tag.navy{color:var(--navy)}
+.box p,.box ul,.pro ul,.con ul{margin-top:8px}
+.box li,.pro li,.con li{position:relative;padding:7px 0 7px 26px;line-height:1.45}
+.box li::before,.pro li::before,.con li::before{content:"";position:absolute;left:3px;top:.95em;width:8px;height:8px;background:currentColor;opacity:.55}
+.pro li::before{left:4px;top:.82em;width:7px;height:12px;background:none;border:solid var(--tealtx);border-width:0 3px 3px 0;transform:rotate(40deg);opacity:1}
+.con li::before{top:1.05em;left:2px;width:13px;height:3px;background:var(--redtx);opacity:1}
+.tip,.hl,.note{background:var(--mist);padding:18px 22px;margin-top:28px;max-width:none;color:#24323D}
+.tip b,.hl b,.note b{color:var(--navy);font-weight:700}
+.rows{margin-top:26px;border-top:2px solid var(--navy)}
+.rows h3{padding-top:16px}
+.offnote{color:var(--muted);font-size:17px;margin:4px 0 10px!important}
+.rows>div{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:4px 28px;padding:14px 0;border-top:1px solid var(--line)}
+.rows .l{font-weight:700;color:var(--navy)}
+.steps,.tl{list-style:none;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 14px;padding:16px 0;border-top:1px solid var(--line)}
+.steps li:first-child,.tl li:first-child{border-top:0;padding-top:0}
+.steps li::before{counter-increment:s;content:counter(s);font-size:34px;line-height:1.05;font-weight:700;color:var(--redtx)}
+.steps li>:not(div){display:none}
+.steps b,.tl b{font-size:20px;line-height:1.3;color:var(--navy);font-weight:700}
+.steps p,.tl p{margin-top:3px!important;max-width:44em}
+.two .steps,.btnrow+.steps,.prose+.steps{margin-top:8px}
+.tl li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 24px;padding:15px 0;border-top:1px solid var(--line)}
+.tl time{font-weight:700;color:var(--redtx);font-size:19px;line-height:1.35}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pills button{font:600 17px/1.2 'Barlow',sans-serif;border:0;border-radius:4px;background:#E9EEF2;color:var(--navy);min-height:46px;padding:0 18px;cursor:pointer;transition:background .25s ease,transform .25s ease,box-shadow .25s ease}
+.pills button:hover{background:#fff;box-shadow:0 0 0 1px var(--navy);transform:translateY(-1px)}
+.pills button[aria-selected=true]{background:var(--navy);color:#fff;transform:none;box-shadow:none}
+.pane{display:none}.pane.on{display:block}
+.check{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:0 40px}
+.check li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line);cursor:pointer}
+.check li i{width:24px;height:24px;border:2px solid var(--navy);margin-top:2px;position:relative;background:#fff}
+.check li.done i{background:var(--navy)}
+.check li.done i::after{content:"";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(42deg)}
+.check li.done b{text-decoration:line-through;text-decoration-thickness:1px}
+.check b{display:block;color:var(--navy);font-weight:600;line-height:1.35}
+.check small{display:block;font-size:16.5px;line-height:1.45;color:var(--muted)}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.g-page .btn,.g-page .ptgo{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--redtx);color:#fff!important;border:0!important;font-weight:600;font-size:17px;text-decoration:none;transition:background .25s ease,transform .25s ease}
+.g-page .btn.line,.g-page .btn.navy{background:var(--navy)}
+.g-page .btn:hover,.g-page .ptgo:hover{background:#A52C2C;transform:translateY(-1px)}
+.g-page .btn.line:hover,.g-page .btn.navy:hover{background:#1D3B55}
+.g-page .ptgo{margin-top:18px;gap:14px;padding:12px 20px}
+.ptgo .pt-ic,.ptgo .pt-btn{display:none}.ptgo .pt-tx b{display:block;font-weight:700;font-size:19px;color:#fff}.ptgo .pt-tx{font-weight:400;font-size:16px;line-height:1.5;color:#fff}.ptgo small{display:block;font-size:16px;font-weight:400}
+
+/* closing view, keep reading */
+.view{background:var(--navy);color:#E6EDF2;margin:34px 0 0;padding:34px 36px 36px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px 36px}
+.g-page .view h2{font-size:29px;line-height:1.2;font-weight:700;color:#fff}
+.view p{font-size:19px;max-width:40em}.view b{color:#fff;font-weight:600}.view p+p{grid-column:2}.view a{color:#8FE0DC}
+.g-next{margin-top:44px}
+.g-page .g-next h2{font-size:clamp(26px,3vw,34px);line-height:1.2;font-weight:700;color:var(--navy);margin-bottom:18px}
+.g-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g-page .g-tile{position:relative;display:flex;align-items:flex-end;min-height:330px;overflow:hidden;color:#fff;text-decoration:none;background:var(--navy);transition:transform .35s ease,box-shadow .35s ease}
+.g-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.g-tile::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(180deg,rgba(14,33,49,0),rgba(14,33,49,.94) 68%)}
+.g-tile>span{position:relative;z-index:1;padding:20px 22px;display:block}
+.g-tile small{display:block;font-size:16.5px;line-height:1.35;color:#E6EDF2}
+.g-tile b{display:block;font-size:25px;line-height:1.2;font-weight:700;margin:2px 0 6px}
+.g-tile em{font-style:normal;font-weight:600;color:#6FD8D2}
+.g-tile:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(14,33,49,.22)}
+.g-tile:hover img{transform:scale(1.05)}
+.g-page .links{margin-top:34px;border-top:1px solid var(--line);padding-top:20px}
+.links ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0 26px;margin-top:4px}
+.links li a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--navy);text-underline-offset:4px;text-decoration-thickness:1px}
+.links li a:hover{color:var(--redtx)}
+.g-page .small{font-size:16px;line-height:1.5;color:var(--muted);max-width:60em;margin:16px 0 34px}
+.rv{transition:opacity .6s ease,transform .6s ease}.rv.pre{opacity:0;transform:translateY(14px)}
+
+@media (max-width:980px){
+ .g-facts{grid-template-columns:1fr 1fr}
+ .two,.two.rev{grid-template-columns:1fr;gap:24px}.two.rev>:first-child{order:0}
+ .g-tiles{grid-template-columns:1fr 1fr}.g-page .g-tile{min-height:280px}.g-tile:last-child{grid-column:1/-1}
+ .view{grid-template-columns:1fr}.view p+p{grid-column:1}
+}
+@media (max-width:640px){
+ .g-wrap{padding-left:18px;padding-right:18px}
+ .g-head .g-photo::after{background:linear-gradient(180deg,rgba(14,33,49,.62),rgba(14,33,49,.92) 55%)}
+ .g-stop{margin-top:34px}
+ .g-facts{margin-top:28px!important;margin-left:-18px!important;margin-right:-18px!important}
+ .g-facts li{padding:14px 16px 16px}.g-facts b{font-size:17.5px}
+ .tabsbar .tabs{padding:0 4px}
+ .strip #seccount{display:none}.strip .g-wrap{justify-content:space-between}
+ .sec .bar{margin:0 -18px;width:calc(100% + 36px);padding:15px 18px 16px;gap:12px}
+ .sec .inner{padding:22px 0 18px}
+ .ptpics,.g-tiles{grid-template-columns:1fr}.g-page .g-tile{min-height:240px}
+ .rows>div,.tl li{grid-template-columns:1fr}
+ .steps li{grid-template-columns:38px minmax(0,1fr);gap:0 8px}
+ .tip,.hl,.note{padding:16px 18px}
+ .view{margin-left:-18px;margin-right:-18px;padding:28px 18px 30px}
+}
+@media (prefers-reduced-motion:reduce){.g-page *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* weather guide only */
+.minima{margin-top:28px;border-top:2px solid var(--navy)}
+.minima .mh,.minima .mr{display:grid;grid-template-columns:minmax(0,1fr) 120px 110px;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.minima .mh{font-weight:700;color:var(--navy)}
+.minima b{display:block;color:var(--navy);font-weight:700}.minima small{display:block;font-size:16.5px;line-height:1.4;color:var(--muted)}
+.minima .n{font-size:21px;font-weight:700;color:var(--navy);white-space:nowrap}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:26px 30px;margin-top:36px}
+.team{border-top:4px solid var(--c,var(--navy));padding-top:14px}
+.team dl{margin:6px 0 0}.team dl div{padding:9px 0;border-bottom:1px solid var(--line)}
+.team dt{font-size:16.5px;line-height:1.35;color:var(--muted)}.team dd{margin:0;font-weight:600;color:var(--navy);line-height:1.4}
+.shapes .shape .sx{font-size:17px;line-height:1.5}
+.g-page .vgal figcaption{display:none}
+@media (max-width:640px){.minima .mh,.minima .mr{grid-template-columns:minmax(0,1fr) 74px 62px;gap:10px}.minima .n{font-size:18px}.minima .mh{font-size:16px;line-height:1.25}}
+.g-page #wif{font-family:inherit}
+.g-page #wif .title-red,.g-page #wif h2.title-red{color:var(--navy);font-size:27px;font-weight:700;line-height:1.2}
+.g-page #wif .photo-grid{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:16px}
+.g-page #wif .head h2,.g-page #wif .controls h2{font-weight:700}
+.g-page #wif .note{border:0;background:var(--mist)}
+.g-page #wif :is(p,small,label,button,output,span,div){letter-spacing:0}
+.g-page #wif .result h3,.g-page #wif .result .tip,.g-page #wif .result .tip b,.g-page #wif .result .tip span,.g-page #wif .pcard .top h3{color:#fff}
+.g-page #wif .result .tip{background:rgba(255,255,255,.08);border:0}
+.g-page #wif .result h3 span{color:#6FD8D2}
+.g-page #wif .grid.photo-grid{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
+.g-page #wif .keybox .row.hot .val{color:#FF9B94}
+.g-page .credit{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:#5A6873}
+</style>
 </head>
 <body class="sgp th-switches">
+<div class="g-page">
 <a id="top"></a>
 
-<header class="hd">
-  <div class="bgimg" aria-hidden="true"><img src="https://static.wixstatic.com/media/a0546b_1e05ca5a48c94b7fbbd0663e74650a3c~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_80,enc_jpg/x.jpg" alt=""></div>
-  <div class="wrap"><div class="hgrid">
-    <div>
-      <div class="crumb in"><a href="https://www.ukairshowguide.co.uk/" target="_top">Home</a><span>/</span><a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top">Planning guides</a><span>/</span><b>Weather and will it fly?</b></div>
-      <div class="in"><span class="banner">Stop 03 of 13</span><span class="chip">10 minute read</span></div>
-      <h1 class="in">Weather and <span>will it fly?</span></h1>
-      <p class="sub in">What really happens when the cloud comes in, and why you should still go</p>
-      <p class="lead in">The weather decides more about an airshow than anything else, but not in the way most people expect. <b>Shows go ahead in the rain. What changes is the shape of the flying.</b></p>
-      <div class="byline in"><span class="av" aria-hidden="true">JS</span><span>Written by Jack Skedge<small>Founder &amp; Managing Editor</small></span></div>
-    </div>
-    <aside class="glass" aria-label="Key details"><h3>Key details</h3><ul class="kv"><li><span class="l">Cancelled For Rain</span><span class="v">Very rarely</span></li><li><span class="l">Red Arrows Full Show</span><span class="v">Cloud above 5,500 ft</span></li><li><span class="l">Most Weather Dependent</span><span class="v">Warbird and vintage shows</span></li><li class="hot"><span class="l">Pack For</span><span class="v">Sun and rain, same day</span></li></ul></aside>
-  </div></div>
+<header class="g-head">
+<div class="g-photo" aria-hidden="true"><img src="https://static.wixstatic.com/media/a0546b_1e05ca5a48c94b7fbbd0663e74650a3c~mv2.jpg/v1/fill/w_1800,h_1000,al_c,q_80,enc_jpg/x.jpg" alt=""></div>
+<div class="g-wrap">
+<div class="g-crumb"><a href="https://www.ukairshowguide.co.uk/" target="_top">Home</a><span>/</span><a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top">Planning guides</a><span>/</span><b>Weather and will it fly?</b></div>
+<span class="g-stop">Stop 03 of 13</span>
+<h1>Weather and will it fly?</h1>
+<p class="g-sub">What really happens when the cloud comes in, and why you should still go</p>
+<p class="g-lead">The weather decides more about an airshow than anything else, but not in the way most people expect. <b>Shows go ahead in the rain. What changes is the shape of the flying.</b></p>
+<ul class="g-facts" aria-label="Key details"><li><span>Cancelled for rain</span><b>Very rarely</b></li><li><span>Red Arrows full show</span><b>Cloud above 5,500 ft</b></li><li><span>Most weather dependent</span><b>Warbird and vintage shows</b></li><li><span>Pack for</span><b>Sun and rain, same day</b></li></ul>
+</div>
 </header>
-<nav class="tabnav nav-switches" aria-label="Chapters on this page"><div class="wrap sgrow"><a class="tbhub" href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top">&larr; All 13 planning guides</a><button type="button" class="tb sw on" data-go="shape"><span class="led" aria-hidden="true"></span><span class="trk" aria-hidden="true"><i></i></span><span class="swt">Rain does not cancel a show, cloud shapes it</span></button><button type="button" class="tb sw" data-go="tool"><span class="led" aria-hidden="true"></span><span class="trk" aria-hidden="true"><i></i></span><span class="swt">Will it fly today?</span></button><button type="button" class="tb sw" data-go="limits"><span class="led" aria-hidden="true"></span><span class="trk" aria-hidden="true"><i></i></span><span class="swt">The limits the pilots work to</span></button><button type="button" class="tb sw" data-go="airfield"><span class="led" aria-hidden="true"></span><span class="trk" aria-hidden="true"><i></i></span><span class="swt">Why the airfield matters</span></button><button type="button" class="tb sw" data-go="warbirds"><span class="led" aria-hidden="true"></span><span class="trk" aria-hidden="true"><i></i></span><span class="swt">Shows built around warbirds</span></button><button type="button" class="tb sw" data-go="positives"><span class="led" aria-hidden="true"></span><span class="trk" aria-hidden="true"><i></i></span><span class="swt">The positives of poor weather</span></button></div><div class="lights" aria-hidden="true"></div></nav>
+<nav class="tabsbar" aria-label="Sections on this page"><div class="tabs"><a href="#shape">Rain and cloud</a><a href="#tool">Will it fly today?</a><a href="#limits">Pilot limits</a><a href="#airfield">The airfield</a><a href="#warbirds">Warbird shows</a><a href="#positives">Good side of grey days</a></div></nav>
+<div class="strip"><div class="g-wrap"><button type="button" id="openall">Open all sections</button><button type="button" id="closeall">Close all sections</button><span id="seccount"></span></div></div>
+<main class="g-wrap g-main">
 
-<div class="sidefly"><div class="syn l" aria-hidden="true"><div class="pr"><div class="jet"><div class="smk r"></div><i class="hk"></i></div></div></div><div class="syn rt" aria-hidden="true"><div class="pr"><div class="jet"><div class="smk b"></div><i class="hk"></i></div></div></div>
-<section class="ch sg-ch on" id="shape"><div class="wrap">
-  <div class="sg-head"><span class="sg-code" aria-hidden="true">A</span><div><h2>Rain does not cancel a show, cloud shapes it</h2><p>What to expect when the weather is poor</p></div></div>
-  <div class="hold" aria-hidden="true"><span></span></div>
-  <div class="bd sg-body">
+<section class="sec open" id="shape">
+<button class="bar" type="button" aria-expanded="true" aria-controls="shape-body">
+<span><h2>Rain does not cancel a show, cloud shapes it</h2><p>What to expect when the weather is poor</p></span>
+<span class="tog"><i>−</i><span>Close</span></span>
+</button>
+<div class="body" id="shape-body"><div class="inner">
 <style>
 .shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
 .shape{background:#13293C;color:#fff;display:flex;flex-direction:column}
@@ -759,21 +284,22 @@ button{font-family:var(--f)}
     <p>What changes is the shape of the flying. Every pilot and team has limits for how high the cloud is and how far they can see. With plenty of clear sky above you get the full show, with loops and vertical climbs. Lower down you get a rolling show, with everything kept under the cloud. Lower still you get a flat show of passes and formation changes. Below that, the jets stay on the ground and the organisers shuffle the programme around.</p>
     <p>So a grey day usually still has flying, just lower and closer. Some people actually prefer it, as the aircraft spend more time in front of you and less time at the top of a loop.</p>
   </div>
-  <div><div class="ph tall"><img src="https://static.wixstatic.com/media/a0546b_1e05ca5a48c94b7fbbd0663e74650a3c~mv2.jpg/v1/fill/w_900,h_675,al_c,q_78,enc_jpg/x.jpg" alt="A large military jet flying under a grey cloud base"></div><p class="cap">Low cloud does not stop the flying. It brings it down to where you can see it.</p></div>
+  <div><div class="ph tall"><img src="https://static.wixstatic.com/media/a0546b_1e05ca5a48c94b7fbbd0663e74650a3c~mv2.jpg/v1/fill/w_900,h_675,al_c,q_78,enc_jpg/x.jpg" alt="A large military jet flying under a grey cloud base"></div></div>
 </div>
 <div class="shapes">
   <div class="shape" style="--c:#32B4AF"><svg viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="sgfull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E97C9"/><stop offset="1" stop-color="#D8EAF5"/></linearGradient></defs><rect width="320" height="200" fill="url(#sgfull)"/><rect x="0" y="0" width="320" height="38" fill="#C9D0D6"/><ellipse cx="-10" cy="30" rx="30" ry="14" fill="#E8ECEF"/><ellipse cx="24" cy="25" rx="37" ry="19" fill="#E8ECEF"/><ellipse cx="58" cy="20" rx="44" ry="16" fill="#E8ECEF"/><ellipse cx="92" cy="30" rx="35" ry="21" fill="#E8ECEF"/><ellipse cx="126" cy="25" rx="42" ry="18" fill="#E8ECEF"/><ellipse cx="160" cy="20" rx="33" ry="15" fill="#E8ECEF"/><ellipse cx="194" cy="30" rx="40" ry="20" fill="#E8ECEF"/><ellipse cx="228" cy="25" rx="31" ry="17" fill="#E8ECEF"/><ellipse cx="262" cy="20" rx="38" ry="14" fill="#E8ECEF"/><ellipse cx="296" cy="30" rx="45" ry="19" fill="#E8ECEF"/><ellipse cx="330" cy="25" rx="36" ry="16" fill="#E8ECEF"/><rect x="0" y="34" width="320" height="6" fill="#8F9AA3" opacity=".8"/><line x1="0" x2="320" y1="41" y2="41" stroke="#D74949" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M -10 168 L 150 168 A 54 54 0 1 1 150 60 A 54 54 0 1 1 150 168 L 330 168" fill="none" stroke="#D74949" stroke-width="3.2" stroke-linecap="round" transform="translate(0,-5)" opacity=".9"/><path d="M -10 168 L 150 168 A 54 54 0 1 1 150 60 A 54 54 0 1 1 150 168 L 330 168" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" transform="translate(0,0)" opacity=".9"/><path d="M -10 168 L 150 168 A 54 54 0 1 1 150 60 A 54 54 0 1 1 150 168 L 330 168" fill="none" stroke="#1C3F94" stroke-width="3.2" stroke-linecap="round" transform="translate(0,5)" opacity=".9"/><rect x="0" y="184" width="320" height="16" fill="#5E7F48"/></svg><div class="sx"><b>Full show</b><span>Cloud above 5,500 ft</span><p>Loops, vertical breaks and the big formation shapes. This is the day everyone hopes for.</p></div></div>
   <div class="shape" style="--c:#6950A1"><svg viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="sgroll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E97C9"/><stop offset="1" stop-color="#D8EAF5"/></linearGradient></defs><rect width="320" height="200" fill="url(#sgroll)"/><rect x="0" y="0" width="320" height="78" fill="#C9D0D6"/><ellipse cx="-10" cy="70" rx="30" ry="14" fill="#E8ECEF"/><ellipse cx="24" cy="65" rx="37" ry="19" fill="#E8ECEF"/><ellipse cx="58" cy="60" rx="44" ry="16" fill="#E8ECEF"/><ellipse cx="92" cy="70" rx="35" ry="21" fill="#E8ECEF"/><ellipse cx="126" cy="65" rx="42" ry="18" fill="#E8ECEF"/><ellipse cx="160" cy="60" rx="33" ry="15" fill="#E8ECEF"/><ellipse cx="194" cy="70" rx="40" ry="20" fill="#E8ECEF"/><ellipse cx="228" cy="65" rx="31" ry="17" fill="#E8ECEF"/><ellipse cx="262" cy="60" rx="38" ry="14" fill="#E8ECEF"/><ellipse cx="296" cy="70" rx="45" ry="19" fill="#E8ECEF"/><ellipse cx="330" cy="65" rx="36" ry="16" fill="#E8ECEF"/><rect x="0" y="74" width="320" height="6" fill="#8F9AA3" opacity=".8"/><line x1="0" x2="320" y1="81" y2="81" stroke="#D74949" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M -10 168 C 70 168 100 112 160 106 C 220 112 250 168 330 168" fill="none" stroke="#D74949" stroke-width="3.2" stroke-linecap="round" transform="translate(0,-5)" opacity=".9"/><path d="M -10 168 C 70 168 100 112 160 106 C 220 112 250 168 330 168" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" transform="translate(0,0)" opacity=".9"/><path d="M -10 168 C 70 168 100 112 160 106 C 220 112 250 168 330 168" fill="none" stroke="#1C3F94" stroke-width="3.2" stroke-linecap="round" transform="translate(0,5)" opacity=".9"/><rect x="0" y="184" width="320" height="16" fill="#5E7F48"/></svg><div class="sx"><b>Rolling show</b><span>Cloud from 2,500 to 5,500 ft</span><p>The loops come out and wingovers and rolls go in. Still a full length display, just a lower one.</p></div></div>
   <div class="shape" style="--c:#4E5E6E"><svg viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="sgflat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E97C9"/><stop offset="1" stop-color="#D8EAF5"/></linearGradient></defs><rect width="320" height="200" fill="url(#sgflat)"/><rect x="0" y="0" width="320" height="118" fill="#C9D0D6"/><ellipse cx="-10" cy="110" rx="30" ry="14" fill="#E8ECEF"/><ellipse cx="24" cy="105" rx="37" ry="19" fill="#E8ECEF"/><ellipse cx="58" cy="100" rx="44" ry="16" fill="#E8ECEF"/><ellipse cx="92" cy="110" rx="35" ry="21" fill="#E8ECEF"/><ellipse cx="126" cy="105" rx="42" ry="18" fill="#E8ECEF"/><ellipse cx="160" cy="100" rx="33" ry="15" fill="#E8ECEF"/><ellipse cx="194" cy="110" rx="40" ry="20" fill="#E8ECEF"/><ellipse cx="228" cy="105" rx="31" ry="17" fill="#E8ECEF"/><ellipse cx="262" cy="100" rx="38" ry="14" fill="#E8ECEF"/><ellipse cx="296" cy="110" rx="45" ry="19" fill="#E8ECEF"/><ellipse cx="330" cy="105" rx="36" ry="16" fill="#E8ECEF"/><rect x="0" y="114" width="320" height="6" fill="#8F9AA3" opacity=".8"/><line x1="0" x2="320" y1="121" y2="121" stroke="#D74949" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M -10 160 L 330 160" fill="none" stroke="#D74949" stroke-width="3.2" stroke-linecap="round" transform="translate(0,-5)" opacity=".9"/><path d="M -10 160 L 330 160" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" transform="translate(0,0)" opacity=".9"/><path d="M -10 160 L 330 160" fill="none" stroke="#1C3F94" stroke-width="3.2" stroke-linecap="round" transform="translate(0,5)" opacity=".9"/><path d="M 330 140 L -10 140" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-dasharray="2 6" stroke-linecap="round" opacity=".8"/><rect x="0" y="184" width="320" height="16" fill="#5E7F48"/></svg><div class="sx"><b>Flat show</b><span>Cloud from 1,000 to 2,500 ft</span><p>Fast passes, crossovers and formation changes along the display line. Loud, close and great for photos.</p></div></div>
 </div>
-<div class="note"><b>In plain terms.</b> The heights on these cards are the ones the Red Arrows use, and most display teams work in a similar way. Pack for rain, come anyway and you will almost always see flying.</div>
-  </div>
-  <div class="sg-next"><span>Next</span><button type="button" class="tbn" data-go="tool">Will it fly today? &rarr;</button></div>
-</div></section>
-<section class="ch sg-ch" id="tool"><div class="wrap">
-  <div class="sg-head"><span class="sg-code" aria-hidden="true">B</span><div><h2>Will it fly today?</h2><p>Set the forecast and see what kind of display to expect</p></div></div>
-  <div class="hold" aria-hidden="true"><span></span></div>
-  <div class="bd sg-body">
+<div class="note"><b>In plain terms.</b> The heights on these cards are the ones the Red Arrows use. Other teams set their own. Pack for rain, come anyway and you will almost always see flying.</div>
+  </div></div>
+</section>
+<section class="sec open" id="tool">
+<button class="bar" type="button" aria-expanded="true" aria-controls="tool-body">
+<span><h2>Will it fly today?</h2><p>Set the forecast and see what kind of display to expect</p></span>
+<span class="tog"><i>−</i><span>Close</span></span>
+</button>
+<div class="body" id="tool-body"><div class="inner">
 <div id="wif">
 
 
@@ -806,12 +332,12 @@ button{font-family:var(--f)}
 #wif .head{background:var(--navy);color:var(--white)}
 #wif .head .wrap{padding-block:28px 30px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}
 #wif .banner{display:inline-block;background:var(--purple);color:var(--white);font-weight:600;font-size:15px;padding:6px 12px;margin-bottom:14px}
-#wif .head h1{font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1;letter-spacing:.01em;text-transform:uppercase}
+#wif .head h1{font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1;letter-spacing:0;text-transform:none}
 #wif .head h1 span{color:var(--teal)}
 #wif .head .intro{margin-top:14px;max-width:60ch;color:#D6DEE6;font-size:17px}
 #wif .head .intro b{color:var(--white)}
 #wif .keybox{background:var(--navy-deep);border-top:4px solid var(--teal);padding:16px 18px 18px}
-#wif .keybox h2{color:var(--teal);font-size:18px;font-weight:700;text-transform:uppercase;margin-bottom:10px}
+#wif .keybox h2{color:var(--teal);font-size:18px;font-weight:700;text-transform:none;margin-bottom:10px}
 #wif .keybox .row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid #1E3A52;font-variant-numeric:tabular-nums}
 #wif .keybox .row:first-of-type{border-top:0}
 #wif .keybox .lab{color:var(--teal-pale);font-weight:500}
@@ -820,7 +346,7 @@ button{font-family:var(--f)}
 #wif .tool{padding-block:30px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 26px;align-items:stretch}
 #wif .tool .viewer{grid-column:1 / -1;min-width:0}#wif .tool>*{min-width:0}
 #wif .tool .controls{margin-top:0}
-#wif .title-red{color:var(--red);font-weight:800;font-size:26px;text-transform:uppercase;letter-spacing:.01em}
+#wif .title-red{color:var(--red);font-weight:800;font-size:26px;text-transform:none;letter-spacing:0}
 #wif .muted{color:var(--grey);font-size:16px;margin-top:4px}
 #wif .skybox{margin-top:16px;border:1px solid var(--grey-light);background:var(--sky);position:relative}
 #wif .skybox svg{display:block;width:100%;height:auto}
@@ -831,7 +357,7 @@ button{font-family:var(--f)}
 #wif .legend i.red{border-top:3px solid var(--red)}
 #wif .legend i.cloud{width:22px;height:12px;border:0;background:var(--cloud)}
 #wif .controls{background:var(--grey-wash);border:1px solid var(--grey-light);padding:18px 18px 20px}
-#wif .controls h2{font-size:20px;font-weight:800;text-transform:uppercase;color:var(--navy)}
+#wif .controls h2{font-size:20px;font-weight:800;text-transform:none;color:var(--navy)}
 #wif .field{margin-top:16px}
 #wif .field label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:16px}
 #wif .field label output{font-weight:800;font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}
@@ -849,7 +375,7 @@ button{font-family:var(--f)}
 #wif .result .tag.full{background:var(--teal)}
 #wif .result .tag.flat{background:var(--purple)}
 #wif .result .tag.none{background:var(--red)}
-#wif .result h3{margin-top:10px;font-size:28px;font-weight:800;text-transform:uppercase;line-height:1.05}
+#wif .result h3{margin-top:10px;font-size:28px;font-weight:800;text-transform:none;line-height:1.05}
 #wif .result h3 span{color:var(--teal)}
 #wif .result p{margin-top:10px;color:#D6DEE6}
 #wif .result .tip{margin-top:14px;padding:12px 14px;background:var(--navy-deep);border-left:4px solid var(--purple)}
@@ -878,7 +404,7 @@ button{font-family:var(--f)}
 #wif .pcard{border:1px solid var(--grey-light);background:var(--white)}
 #wif .pcard .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);color:var(--white)}
 #wif .pcard.on .top{background:var(--teal)}
-#wif .pcard .top h3{font-size:17px;font-weight:700;text-transform:uppercase}
+#wif .pcard .top h3{font-size:17px;font-weight:700;text-transform:none}
 #wif .pcard .top span{font-size:13px;font-weight:700;background:var(--white);color:var(--navy);padding:3px 8px}
 #wif .pcard dl{margin:0;padding:6px 14px 12px;font-size:15px}
 #wif .pcard dl div{padding:8px 0;border-top:1px solid var(--grey-wash)}
@@ -900,8 +426,7 @@ button{font-family:var(--f)}
 <div class="head">
   <div class="wrap">
     <div>
-      <span class="banner">New planning tool</span>
-      <h1>Will it <span>fly today?</span></h1>
+      
       <p class="intro">Airshows do not get cancelled by rain, they get shaped by cloud. <b>Slide the cloud base down and watch the display change from a full show to a rolling show to a flat show, and see which aircraft are still likely to display.</b> Use the morning forecast for your show and you will know what to expect before the first engine starts.</p>
     </div>
     <aside class="keybox" aria-label="Current reading">
@@ -1056,7 +581,7 @@ button{font-family:var(--f)}
   </section>
 
   <div class="note"><b>I would suggest</b> checking the show's official Facebook page or X account from about 09:00 on the day. The Flying Display Director makes the call with each pilot, using the weather at height over the airfield, and it can change by the hour. The numbers here are a guide to help you plan, not the limits for any one show on the day.</div>
-  <p class="small">Cloud base here means the cloud ceiling: the height above the airfield of the lowest cloud covering more than half of the sky. Full, rolling and flat are the three shapes of a fast jet or formation display. A full show has loops and vertical manoeuvres, a rolling show keeps everything below the cloud with rolls and wingovers, and a flat show is passes and formation changes at low level. The legal minimum for any formation display is a 1,000 ft cloud ceiling with 5 km visibility, and a full aerobatic jet formation needs at least 1,500 ft before the team's own higher limits come in.</p>
+  <p class="small">Cloud base here means the cloud ceiling: the height above the airfield of the lowest cloud covering more than half of the sky. Full, rolling and flat are the three shapes of a fast jet or formation display. A full show has loops and vertical manoeuvres, a rolling show keeps everything below the cloud with rolls and wingovers, and a flat show is passes and formation changes at low level. The minimum in the rules for any formation display is a 1,000 ft cloud ceiling with 5 km visibility, and a full aerobatic jet formation needs at least 1,500 ft before the team's own higher limits come in.</p>
 </div>
 
 <script>
@@ -1070,11 +595,11 @@ button{font-family:var(--f)}
     {name:'Red Arrows',full:5500,roll:2500,flat:1000,vis:5,
      text:'The team flies a full looping display when the cloud base is above 5,500 ft, a rolling display between 2,500 and 5,500 ft, and a flat display below 2,500 ft, which they will fly down to a base of around 1,000 ft.'},
     {name:'Typhoon',full:5500,roll:2500,flat:1000,vis:5,
-     text:'The Typhoon Display Team has a full display plus a rolling and a flat sequence for poorer weather. It works down to a display height of 500 ft, with level turns at 300 ft and flypasts as low as 100 ft. The heights shown here are typical, as the team does not publish its cloud limits.'},
+     text:'The Typhoon Display Team has a full display plus a more limited one for bad weather, and works down to a display height of 500 ft. The cloud heights shown here are my estimate, as I have not found any published by the team.'},
     {name:'Spitfire and warbirds',full:3000,roll:0,flat:1000,vis:5,
      text:'Historic aircraft fly gentler shapes and need less height, so a 3,000 ft base usually gives you the full display with wingovers and loops. Wind matters more than cloud for these aircraft, which I cover further down the page.'},
     {name:'Chinook and helicopters',full:1500,roll:0,flat:500,vis:1.5,
-     text:'Helicopters have the lowest weather limits of anything at a show. The legal minimum for a solo helicopter flypast or role demo is a 500 ft cloud ceiling and 1,500 m visibility, so they often fly when the jets cannot.'},
+     text:'Helicopters have the lowest weather limits of anything at a show. The minimum in the rules for a solo helicopter flypast or role demo is a 500 ft cloud ceiling and 1,500 m visibility, so they often fly when the jets cannot.'},
     {name:'Transport aircraft',full:2500,roll:0,flat:1000,vis:5,
      text:'The A400M and C-17 fly a sweeping display of steep turns and low passes that fits under a 2,500 ft base. Under lower cloud they will usually still give you a flypast.'},
     {name:'Parachute display team',full:7000,roll:0,flat:2500,vis:5,labels:['Full show','','Low show'],
@@ -1142,7 +667,7 @@ button{font-family:var(--f)}
       text:'With the base below 2,500 ft the jets fly a flat show of passes, crossovers and formation changes along the display line. Loud and fast, and a great day for close up photos.',
       cam:'Fast aircraft low across the crowd line are the hardest to follow. Pick a point on the display line, pre focus there, and shoot in short bursts as they pass rather than holding the shutter down.'},
     none:{tag:'Display unlikely',title:'Fast jets are <span>unlikely to fly</span>',
-      text:'Visibility under 5 km or a cloud base below 1,000 ft is under the legal minimum for formation and aerobatic displays, so the jets will not fly their routines. Helicopters and some solo flypasts may still go ahead, and the static park, trade stalls and ground shows carry on.',
+      text:'Visibility under 5 km or a cloud base below 1,000 ft is under the minimum in the rules for formation and aerobatic displays, so the jets will not fly their routines. Helicopters and some solo flypasts may still go ahead, and the static park, trade stalls and ground shows carry on.',
       cam:'This would work well as a static park day. Overcast light is soft and even, which is ideal for close detail of cockpits, markings and crews without harsh shadows.'}
   };
 
@@ -1321,7 +846,7 @@ button{font-family:var(--f)}
       ['Settings','Panning is everything. 1/1000 as a minimum for the jets, 1/125 to 1/200 for the Chinook so the rotors blur, and pre focus on the display line point you plan to shoot.'],
       ['Watch for','Opposition passes. Pick one aircraft and stay on it rather than trying to catch the cross, then shoot a short burst as they meet.']]},
     {key:'none',name:'No fast jets',rows:[
-      ['Where the action is','On the ground. The static park, the RAF Village and the cockpits are open, and the crews have time to talk.'],
+      ['Where the action is','On the ground. The static park and the trade stands are open, and the crews have time to talk.'],
       ['Lens','A 24 to 70 mm or a standard zoom. Wide for whole aircraft on the static park, and something longer only if the helicopters get airborne.'],
       ['Settings','Soft overcast light is ideal for static detail. ISO 400 to 800, 1/250, and watch the white balance which goes cool under cloud.'],
       ['Watch for','Rain on lenses. Keep a cloth to hand and use the hangar displays as your dry spell. This may work well for you as a kit testing day.']]}
@@ -1356,22 +881,23 @@ button{font-family:var(--f)}
 </script>
 
 </div>
-  </div>
-  <div class="sg-next"><span>Next</span><button type="button" class="tbn" data-go="limits">The limits the pilots work to &rarr;</button></div>
-</div></section>
-<section class="ch sg-ch" id="limits"><div class="wrap">
-  <div class="sg-head"><span class="sg-code" aria-hidden="true">C</span><div><h2>The limits the pilots work to</h2><p>What the rules say, and what the teams add on top</p></div></div>
-  <div class="hold" aria-hidden="true"><span></span></div>
-  <div class="bd sg-body">
+  </div></div>
+</section>
+<section class="sec open" id="limits">
+<button class="bar" type="button" aria-expanded="true" aria-controls="limits-body">
+<span><h2>The limits the pilots work to</h2><p>What the rules say, and what the teams add on top</p></span>
+<span class="tog"><i>−</i><span>Close</span></span>
+</button>
+<div class="body" id="limits-body"><div class="inner">
 
 <div class="prose">
-  <p>Every flying display in the UK runs under rules set by the Civil Aviation Authority, and military teams such as the Red Arrows have their own rules on top. <b>There are minimum weather conditions that nobody can fly below, and each team and pilot then sets higher limits of their own.</b></p>
+  <p>Civilian flying displays in the UK run under rules set by the Civil Aviation Authority, and military aircraft and airfields have their own rules. Both use the same minimum heights. <b>There are minimum weather conditions that nobody can fly below, and each team and pilot then sets higher limits of their own.</b></p>
   <p>The number that matters most is the cloud ceiling. That is the height above the airfield of the lowest cloud that covers more than half of the sky. A few scattered clouds at 1,500 ft on an otherwise blue day do not count, so please do not panic if you see some low puffs on the drive in.</p>
   <p>The person who makes the call on the day is the Flying Display Director, working with each pilot. I would advise you not to write a display off just because it looks grey from the car park, as the decision is made on the weather at height and it can change by the hour.</p>
 </div>
 <div class="minima" role="table" aria-label="Minimum weather for a flying display">
-  <div class="mh" role="row"><span role="columnheader">The legal minimums</span><span role="columnheader">Cloud ceiling</span><span role="columnheader">Visibility</span></div>
-  <div class="mr" role="row"><span role="cell"><b>Jet formations, full aerobatics</b><small>The legal floor for a team like the Red Arrows, before their own limits</small></span><span class="n" role="cell">1,500 ft</span><span class="n" role="cell">5 km</span></div>
+  <div class="mh" role="row"><span role="columnheader">The minimums in the rules</span><span role="columnheader">Cloud ceiling</span><span role="columnheader">Visibility</span></div>
+  <div class="mr" role="row"><span role="cell"><b>Jet formations, full aerobatics</b><small>The lowest allowed for a team like the Red Arrows, before their own limits</small></span><span class="n" role="cell">1,500 ft</span><span class="n" role="cell">5 km</span></div>
   <div class="mr" role="row"><span role="cell"><b>Solo aircraft, full aerobatics</b><small>A solo jet or a Spitfire looping</small></span><span class="n" role="cell">1,000 ft</span><span class="n" role="cell">5 km</span></div>
   <div class="mr" role="row"><span role="cell"><b>Formations, flypasts and flat shows</b><small>Passes and formation changes</small></span><span class="n" role="cell">1,000 ft</span><span class="n" role="cell">5 km</span></div>
   <div class="mr" role="row"><span role="cell"><b>Solo flypasts and gentle displays</b><small>No aerobatics</small></span><span class="n" role="cell">500 ft</span><span class="n" role="cell">5 km</span></div>
@@ -1379,18 +905,19 @@ button{font-family:var(--f)}
 </div>
 <div class="teams">
   <div class="team" style="--c:#D74949"><h3>Red Arrows</h3><dl><div><dt>Full looping display</dt><dd>Cloud above 5,500 ft</dd></div><div><dt>Rolling display</dt><dd>2,500 to 5,500 ft</dd></div><div><dt>Flat display</dt><dd>Below 2,500 ft, down to about 1,000 ft</dd></div></dl></div>
-  <div class="team" style="--c:#32B4AF"><h3>RAF Typhoon</h3><dl><div><dt>Display shapes</dt><dd>Full, rolling and flat</dd></div><div><dt>Display height</dt><dd>Down to 500 ft</dd></div><div><dt>Level turns and flypasts</dt><dd>300 ft and 100 ft</dd></div></dl></div>
+  <div class="team" style="--c:#32B4AF"><h3>RAF Typhoon</h3><dl><div><dt>Display shapes</dt><dd>Full, plus a shorter bad weather version</dd></div><div><dt>Display height</dt><dd>Down to 500 ft</dd></div></dl></div>
   <div class="team" style="--c:#6950A1"><h3>RAF Falcons parachute team</h3><dl><div><dt>Full show exit</dt><dd>Above 7,000 ft</dd></div><div><dt>Low show</dt><dd>Drop from at least 2,500 ft</dd></div><div><dt>Wind</dt><dd>Checked before every jump</dd></div></dl></div>
   <div class="team" style="--c:#4E5E6E"><h3>Spitfires and warbirds</h3><dl><div><dt>Cloud for a loop</dt><dd>Around 3,000 ft</dd></div><div><dt>Crosswind limit</dt><dd>Often 10 to 15 knots</dd></div><div><dt>Heavy rain</dt><dd>Usually grounded</dd></div></dl></div>
 </div>
 <div class="tip"><b>I would suggest</b> looking at the cloud base and visibility on the forecast for the airfield, not the nearest town, and checking the show's own social pages from about 09:00 on the day. That is where the changes to the programme are posted first.</div>
-  </div>
-  <div class="sg-next"><span>Next</span><button type="button" class="tbn" data-go="airfield">Why the airfield matters &rarr;</button></div>
-</div></section>
-<section class="ch sg-ch" id="airfield"><div class="wrap">
-  <div class="sg-head"><span class="sg-code" aria-hidden="true">D</span><div><h2>Why the airfield matters</h2><p>Some sites make certain aircraft harder to display</p></div></div>
-  <div class="hold" aria-hidden="true"><span></span></div>
-  <div class="bd sg-body">
+  </div></div>
+</section>
+<section class="sec open" id="airfield">
+<button class="bar" type="button" aria-expanded="true" aria-controls="airfield-body">
+<span><h2>Why the airfield matters</h2><p>Some sites make certain aircraft harder to display</p></span>
+<span class="tog"><i>−</i><span>Close</span></span>
+</button>
+<div class="body" id="airfield-body"><div class="inner">
 
 <div class="prose">
   <p>Every airfield has its own quirks and they affect what you see. <b>Runway direction, the surface, the length and what is around the site all play a part.</b></p>
@@ -1403,30 +930,32 @@ button{font-family:var(--f)}
   <div class="box "><span class="tag navy">Wind</span><h3>Crosswinds</h3><p>Runway direction against the wind forecast tells you whether the warbirds will struggle. Each show page has the runway layout.</p></div>
   <div class="box "><span class="tag purple">Coast</span><h3>Sea fog and haze</h3><p>Seafront shows can lose the display line to fog or a hazy horizon while the town is clear. Check the coastal forecast, not just the town.</p></div>
 </div>
-  </div>
-  <div class="sg-next"><span>Next</span><button type="button" class="tbn" data-go="warbirds">Shows built around warbirds &rarr;</button></div>
-</div></section>
-<section class="ch sg-ch" id="warbirds"><div class="wrap">
-  <div class="sg-head"><span class="sg-code" aria-hidden="true">E</span><div><h2>Shows built around warbirds</h2><p>The best flying on a good day, the most fragile on a bad one</p></div></div>
-  <div class="hold" aria-hidden="true"><span></span></div>
-  <div class="bd sg-body">
+  </div></div>
+</section>
+<section class="sec open" id="warbirds">
+<button class="bar" type="button" aria-expanded="true" aria-controls="warbirds-body">
+<span><h2>Shows built around warbirds</h2><p>The best flying on a good day, the most fragile on a bad one</p></span>
+<span class="tog"><i>−</i><span>Close</span></span>
+</button>
+<div class="body" id="warbirds-body"><div class="inner">
 
 <div class="two rev">
-  <div><div class="ph tall"><img src="https://static.wixstatic.com/media/a0546b_1c291271f99e431899fd1214167a81b4~mv2.jpg/v1/fill/w_900,h_675,al_c,q_78,enc_jpg/x.jpg" alt="A Spitfire in invasion stripes banking against a grey sky"></div><p class="cap">Historic aircraft are the first to be affected by cloud, crosswind and heavy rain.</p></div>
+  <div><div class="ph tall"><img src="https://static.wixstatic.com/media/a0546b_1c291271f99e431899fd1214167a81b4~mv2.jpg/v1/fill/w_900,h_675,al_c,q_78,enc_jpg/x.jpg" alt="Three Second World War aircraft flying in a line against a grey sky"></div></div>
   <div class="prose">
     <p>Duxford, Shuttleworth and the other historic shows are built around warbirds and vintage aircraft. On a fine day there is nothing like it. <b>On a poor day these are the shows most likely to lose items from the programme,</b> because the aircraft are old, light and irreplaceable, and their pilots fly to tighter limits.</p>
     <p>Crosswinds are the main problem for landing, and many warbirds have a crosswind limit somewhere around 10 to 15 knots. Heavy rain is hard on fabric and wooden aircraft and on open cockpits. Low cloud takes away the height a loop needs. The organisers will juggle the programme, fly what can fly and hold back what cannot, so you will usually still see a show, just not quite the one in the programme.</p>
-    <p>Jets, helicopters and modern military aircraft are far more tolerant. Helicopters have the lowest weather limits of anything at a show, so a Chinook will often display in weather that keeps everything else on the ground.</p>
+    <p>Jets, helicopters and modern military aircraft are far more tolerant. Helicopters have the lowest weather limits of anything at a show, so a Chinook may still be able to display when the jets cannot.</p>
   </div>
 </div>
 <div class="tip"><b>I would suggest</b> that if you are travelling a long way for a particular warbird, you look at the forecast wind and cloud base a few days out, and keep a second show in mind. If you are going for the day out, go anyway. The ground show and the modern aircraft will carry it.</div>
-  </div>
-  <div class="sg-next"><span>Next</span><button type="button" class="tbn" data-go="positives">The positives of poor weather &rarr;</button></div>
-</div></section>
-<section class="ch sg-ch" id="positives"><div class="wrap">
-  <div class="sg-head"><span class="sg-code" aria-hidden="true">F</span><div><h2>The positives of poor weather</h2><p>Why some of my favourite photographs came on grey days</p></div></div>
-  <div class="hold" aria-hidden="true"><span></span></div>
-  <div class="bd sg-body">
+  </div></div>
+</section>
+<section class="sec open" id="positives">
+<button class="bar" type="button" aria-expanded="true" aria-controls="positives-body">
+<span><h2>The positives of poor weather</h2><p>Why some of my favourite photographs came on grey days</p></span>
+<span class="tog"><i>−</i><span>Close</span></span>
+</button>
+<div class="body" id="positives-body"><div class="inner">
 
 <div class="prose">
   <p>Grey days have an upside. <b>A rolling or flat show keeps the aircraft lower and closer,</b> so you see more of them and hear more of them. A damp, heavy sky pulls vapour off the wings of a fast jet in a turn, which is one of the best sights at any show. Soft light has no harsh shadows, and a dark cloud behind a bright aircraft makes it stand out.</p>
@@ -1442,11 +971,11 @@ button{font-family:var(--f)}
 @media (max-width:760px){.vgal{grid-template-columns:1fr 1fr}.vgal .v1{grid-column:span 2;grid-row:auto}}
 </style>
 <div class="vgal">
-  <figure class="v1"><img src="https://jskedge1.github.io/airshow-pages/first-airshow-img/weather-vap-typhoon.webp" alt="A Typhoon pulling hard with vapour streaming off its wings and the afterburners lit" loading="lazy"><figcaption>Typhoon at RIAT 2024. Damp air and a hard pull put vapour all over the wings.</figcaption></figure>
-  <figure class="v2"><img src="https://jskedge1.github.io/airshow-pages/first-airshow-img/weather-vap-f35.webp" alt="An F35 climbing with vapour wrapping its upper surfaces" loading="lazy"><figcaption>F35 at Cosford 2024 under a grey sky.</figcaption></figure>
-  <figure class="v3"><img src="https://jskedge1.github.io/airshow-pages/first-airshow-img/weather-vap-wings.webp" alt="A fast jet rolling inverted with vapour over its back" loading="lazy"><figcaption>Vapour over the back at RIAT 2024.</figcaption></figure>
-  <figure class="v4"><img src="https://jskedge1.github.io/airshow-pages/first-airshow-img/weather-cloud-jet.webp" alt="A Hornet climbing in front of a towering white cloud" loading="lazy"><figcaption>A bright cloud behind a climbing Hornet at RIAT 2024.</figcaption></figure>
-  <figure class="v5"><img src="https://jskedge1.github.io/airshow-pages/first-airshow-img/weather-cloud-b52.webp" alt="A B52 flying low under a heavy grey cloud base" loading="lazy"><figcaption>A B52 under a low cloud base at RIAT 2024.</figcaption></figure>
+  <figure class="v1"><img src="https://jskedge1.github.io/airshow-pages/first-airshow-img/weather-vap-typhoon.webp" alt="A Typhoon pulling hard with vapour streaming off its wings and the afterburners lit" loading="lazy"><figcaption>Damp air and a hard pull put vapour all over the wings.</figcaption></figure>
+  <figure class="v2"><img src="https://jskedge1.github.io/airshow-pages/first-airshow-img/weather-vap-f35.webp" alt="An F35 climbing with vapour wrapping its upper surfaces" loading="lazy"><figcaption>A grey sky is fine as long as the cloud is high enough.</figcaption></figure>
+  <figure class="v3"><img src="https://jskedge1.github.io/airshow-pages/first-airshow-img/weather-vap-wings.webp" alt="A fast jet rolling inverted with vapour over its back" loading="lazy"><figcaption>Damp days are the best ones for vapour over the back.</figcaption></figure>
+  <figure class="v4"><img src="https://jskedge1.github.io/airshow-pages/first-airshow-img/weather-cloud-jet.webp" alt="A Hornet climbing in front of a towering white cloud" loading="lazy"><figcaption>Bright white cloud makes a clean background.</figcaption></figure>
+  <figure class="v5"><img src="https://jskedge1.github.io/airshow-pages/first-airshow-img/weather-cloud-b52.webp" alt="A B52 flying low under a heavy grey cloud base" loading="lazy"><figcaption>A low cloud base still leaves room for a flypast.</figcaption></figure>
 </div>
 <style>.vgal figure{cursor:default}</style>
 <div class="boxes">
@@ -1455,164 +984,68 @@ button{font-family:var(--f)}
   <div class="box "><span class="tag purple">Bonus</span><h3>Thinner crowds</h3><p>Rain keeps some people at home. Easier parking, shorter queues and more room on the crowd line.</p></div>
 </div>
 <div class="btnrow"><a class="btn teal" href="https://www.ukairshowguide.co.uk/airshow-photography-hub" target="_top">Airshow Photography Hub</a></div>
-  </div>
-  <div class="sg-next"><span>Next</span><a class="tbn" href="#top">Back to the top &uarr;</a></div>
-</div></section></div>
+  </div></div>
+</section>
 
-<div class="wrap endwrap">
-<section class="view rv"><h2>Our View</h2><p>Check the forecast, then come anyway. <b>Bring a waterproof and a sun hat in the same bag,</b> because you will probably need both. The flying adapts to the sky and the ground show carries on regardless. The only day I would think twice about is a long trip for one particular vintage aircraft in a strong crosswind.</p></section>
-<div class="pn"><a href="https://www.ukairshowguide.co.uk/first-airshow-which-show" target="_top"><i class="hk" aria-hidden="true"></i><small>Previous stop</small><b>Which airshow suits you?</b><span>Military, historic or seaside</span><div class="trail" aria-hidden="true"></div></a><a class="nx" href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack" target="_top"><i class="hk" aria-hidden="true"></i><small>Next stop</small><b>What to pack</b><span>Top ten lists for every kind of show</span><div class="trail" aria-hidden="true"></div></a></div>
-<section class="links rv"><h3>Useful Links</h3><ul>
+
+<section class="view rv"><h2>My view</h2><p>Check the forecast, then come anyway. <b>Bring a waterproof and a sun hat in the same bag,</b> because you will probably need both. The flying adapts to the sky and the ground show carries on regardless. The only day I would think twice about is a long trip for one particular vintage aircraft in a strong crosswind.</p></section>
+<section class="g-next"><h2>Keep reading</h2><div class="g-tiles"><a class="g-tile" href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack" target="_top"><img src="https://static.wixstatic.com/media/a0546b_1151667041d0440c8aa24e7dde623691~mv2.jpeg/v1/fill/w_900,h_700,al_c,q_80,enc_jpg/x.jpg" alt="" loading="lazy"><span><small>Next stop</small><b>What to pack</b><small>Top ten lists for every kind of show</small><em>Read more &rarr;</em></span></a><a class="g-tile" href="https://www.ukairshowguide.co.uk/first-airshow-which-show" target="_top"><img src="https://static.wixstatic.com/media/a0546b_6318c6cacde542729bf34a45d822fd5e~mv2.jpg/v1/fill/w_900,h_700,al_c,q_80,enc_jpg/x.jpg" alt="" loading="lazy"><span><small>Previous stop</small><b>Which airshow suits you?</b><small>Military, historic or seaside</small><em>Read more &rarr;</em></span></a><a class="g-tile" href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top"><img src="https://static.wixstatic.com/media/a0546b_927a8c5ccba741f88fa74f4429ee5f3b~mv2.jpg/v1/fill/w_900,h_700,al_c,q_80,enc_jpg/x.jpg" alt="" loading="lazy"><span><small>Every stop</small><b>All 13 planning guides</b><small>The whole day, stop by stop</small><em>Read more &rarr;</em></span></a></div></section>
+<section class="links rv"><h3>Useful links</h3><ul>
 <li><a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top">Planning guides</a></li>
 <li><a href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Find your airshow</a></li>
 <li><a href="https://www.ukairshowguide.co.uk/uk-airshow-calendar" target="_top">UK airshow calendar</a></li>
 <li><a href="https://www.ukairshowguide.co.uk/airshow-photography-hub" target="_top">Airshow Photography Hub</a></li><li><a href="https://www.metoffice.gov.uk/" target="_top">Met Office forecasts</a></li>
 <li><a href="https://www.ukairshowguide.co.uk/" target="_top">The Big Guide to UK Airshows</a></li>
 </ul></section>
-<p class="small">Independent and unofficial. The Big Guide to UK Airshows is not affiliated with individual airshow organisers unless expressly stated. Arrangements, prices, aircraft, parking and facilities change from year to year, so please check the official airshow website before you travel.</p>
+<p class="small">The UK&rsquo;s independent airshow guide. The Big Guide to UK Airshows is not affiliated with individual airshow organisers unless expressly stated. Arrangements, prices, aircraft, parking and facilities change from year to year, so please check the official airshow website before you travel.</p>
+</main>
 </div>
-<div class="secbtn">
-  <div class="secmenu" id="secmenu" hidden><a href="#shape">Rain does not cancel a show, cloud shapes it</a><a href="#tool">Will it fly today?</a><a href="#limits">The limits the pilots work to</a><a href="#airfield">Why the airfield matters</a><a href="#warbirds">Shows built around warbirds</a><a href="#positives">The positives of poor weather</a><a href="#top">Top of the page</a></div>
-  <button type="button" id="secbtn" aria-expanded="false" aria-controls="secmenu"><i aria-hidden="true"></i>Sections</button>
-</div>
-<div class="hh" id="hh"></div>
+
+
 <script>
 (function(){
-  var bar=document.querySelector('.chap');
-  function off(){return (bar?bar.offsetHeight:0)+8;}
-  var chs=[].slice.call(document.querySelectorAll('.ch'));
-  var prog=document.querySelector('.prog i');
-  var links=document.querySelectorAll('.chap a[href^="#"], .secmenu a[href^="#"]');
-  function spy(){var y=window.scrollY+off()+80,cur=null;
-    chs.forEach(function(s){if(s.offsetTop<=y)cur=s.id;});
-    links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur);});
-    if(prog){var h=document.documentElement.scrollHeight-window.innerHeight;prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';}
-    syn();}
-  var syns=[].slice.call(document.querySelectorAll('.diamond .syn .pr'));
-  function syn(){syns.forEach(function(p){var box=p.parentNode.getBoundingClientRect(),vh=window.innerHeight;
-      var t=(vh-box.top)/(vh+box.height);t=Math.max(0,Math.min(1,t));p.style.transform='translateY('+((1-t)*100-30*t)+'%)';});}
-  function goTo(id,sub){var t=document.getElementById(sub)||document.getElementById(id);if(!t)return;var hc=t.closest&&t.closest('.sg-ch');if(hc&&!hc.classList.contains('on')&&typeof act==='function'){act(hc.id,false);}
-    window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-off(),behavior:'smooth'});}
-  var menu=document.getElementById('secmenu'),mbtn=document.getElementById('secbtn');
-  function closeMenu(){if(menu){menu.hidden=true;mbtn.setAttribute('aria-expanded','false');}}
-  if(mbtn)mbtn.addEventListener('click',function(){var open=menu.hidden;menu.hidden=!open;mbtn.setAttribute('aria-expanded',open?'true':'false');});
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href^="#"]');
-    if(!a){if(!e.target.closest('.secbtn'))closeMenu();return;}
-    var h=a.getAttribute('href').slice(1);e.preventDefault();closeMenu();
-    if(h==='top'||h===''){window.scrollTo({top:0,behavior:'smooth'});return;}
-    var p=h.split('/');goTo(p[0],p[1]);
-  });
-  window.addEventListener('scroll',spy,{passive:true});window.addEventListener('resize',spy);spy();
-  [].forEach.call(document.querySelectorAll('.pills'),function(p){var btns=p.querySelectorAll('button');var panes=p.parentNode.querySelectorAll(':scope > .pane');
-    btns.forEach(function(b,i){b.addEventListener('click',function(){btns.forEach(function(x,j){x.setAttribute('aria-selected',i===j?'true':'false');});panes.forEach(function(x,j){x.classList.toggle('on',i===j);});if(typeof window.__hh==='function')window.__hh();});});});
-  [].forEach.call(document.querySelectorAll('.check li'),function(li){li.addEventListener('click',function(){li.classList.toggle('done');});});
-  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var vh=window.innerHeight;var els=[].slice.call(document.querySelectorAll('.rv')).filter(function(el){return el.getBoundingClientRect().top>vh;});
-    els.forEach(function(el){el.classList.add('pre');});
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px'});
-    els.forEach(function(el){io.observe(el);});setTimeout(function(){els.forEach(function(el){el.classList.remove('pre');});},4000);}
-  var hh=document.getElementById('hh');
-  if(hh&&window.top===window.self&&!/wixsite|ukairshowguide/.test(location.hostname)&&!/claudeusercontent|claude\.ai/.test(location.hostname)){hh.style.display='block';window.__hh=function(){setTimeout(function(){hh.textContent='Page height '+document.documentElement.scrollHeight+'px';},80);};window.__hh();}
-
-  // Red Arrows sequence: Diamond Nine climb, Vixen Break, crossover, Concorde and Tornado banking left to right, Detonator, crossover
-  var vix=document.querySelector('.vix');
-  if(vix){
-    var NS='http://www.w3.org/2000/svg', sm=vix.querySelector('.vx-smoke'), jg=vix.querySelector('.vx-jets');
-    var COL={w:'rgba(255,255,255,.8)',r:'rgba(215,73,73,.82)',b:'rgba(28,63,148,.84)'};
-    var cx=640, T=640;
-    function mk(d,col){
-      var wide=document.createElementNS(NS,'path');wide.setAttribute('d',d);wide.setAttribute('stroke',col);wide.setAttribute('stroke-width','30');wide.setAttribute('filter','url(#vxb2)');
-      var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('stroke',col);p.setAttribute('stroke-width','12');p.setAttribute('filter','url(#vxb)');
-      sm.appendChild(wide);sm.appendChild(p);var L=p.getTotalLength();
-      [p,wide].forEach(function(e){e.style.strokeDasharray=L+' '+L;e.style.strokeDashoffset=L;e.style.opacity=0;});
-      var u=document.createElementNS(NS,'use');u.setAttribute('href','#vxh');u.setAttribute('width','58');u.setAttribute('height','70');u.setAttribute('x','-29');u.setAttribute('y','-35');u.style.opacity=0;
-      jg.appendChild(u);return {p:p,w:wide,u:u,L:L};
-    }
-    var DIA=[[0,0,'w'],[-62,58,'r'],[62,58,'b'],[-124,116,'r'],[0,116,'w'],[124,116,'b'],[-62,174,'r'],[62,174,'b'],[0,232,'w']];
-    // 1 + 2: climb then Vixen fan
-    var VA=[0,-30,30,-78,-9,78,-50,50,9], BY=232, vixJets=DIA.map(function(f,k){
-      var x=cx+f[0], by=BY+f[1], th=VA[k]*Math.PI/180, R=760, sx=Math.sin(th), cy=-Math.cos(th);
-      var ex=x+sx*R, ey=by+cy*R+(Math.abs(VA[k])>60?260:0);
-      return mk('M '+x+' '+(by+T)+' L '+x+' '+by+' C '+x+' '+(by-200)+' '+(x+sx*260)+' '+(by-260+Math.abs(sx)*120)+' '+ex+' '+ey,COL[f[2]]);
-    });
-    // 3 + 7: synchro crossovers
-    var x1=[mk('M -120 372 C 300 372 520 352 640 352 C 760 352 980 332 1400 332',COL.r),mk('M 1400 352 C 980 352 760 372 640 372 C 520 372 300 392 -120 392',COL.b)];
-    var x2=[mk('M -120 300 C 300 300 520 320 640 330 C 760 340 980 360 1400 360',COL.b),mk('M 1400 300 C 980 300 760 320 640 330 C 520 340 300 360 -120 360',COL.r)];
-    // 4 + 5: a formation banks round from left to right; each jet's track is the centre track plus its offset turned with the heading
-    var BANK=function(t){var u=1-t;return {x:u*u*u*-260+3*u*u*t*160+3*u*t*t*1120+t*t*t*1540, y:u*u*u*600+3*u*u*t*90+3*u*t*t*90+t*t*t*600};};
-    function bank(P){
-      return P.map(function(q){
-        var d='', N=90;
-        for(var n=0;n<=N;n++){var t=n/N,a=BANK(t),b=BANK(Math.min(1,t+.01)),c0=BANK(Math.max(0,t-.01));
-          var h=Math.atan2(b.y-c0.y,b.x-c0.x), fx=Math.cos(h), fy=Math.sin(h), rx=-fy, ry=fx;
-          var px=a.x+rx*q[0]-fx*q[1], py=a.y+ry*q[0]-fy*q[1]; d+=(n?' L ':'M ')+px.toFixed(1)+' '+py.toFixed(1);}
-        return mk(d,COL[q[2]]);
-      });
-    }
-    var conc=bank([[0,0,'w'],[0,58,'w'],[0,116,'w'],[0,174,'w'],[-58,120,'r'],[58,120,'b'],[-116,160,'r'],[116,160,'b'],[0,232,'w']]);
-    var torn=bank([[0,0,'w'],[0,58,'w'],[0,116,'w'],[-60,78,'r'],[60,78,'b'],[-122,104,'r'],[122,104,'b'],[-46,186,'r'],[46,186,'b']]);
-    // 6: Detonator, the formation dives towards the crowd then bursts outwards in every direction
-    var DB=430, det=DIA.map(function(f,k){
-      var x=cx+f[0], by=DB-f[1], th=(k*40+20)*Math.PI/180, sx=Math.sin(th), cy=Math.cos(th);
-      return mk('M '+x+' '+(by-720)+' L '+x+' '+by+' C '+x+' '+(by+120)+' '+(x+sx*200)+' '+(by+cy*200)+' '+(x+sx*900)+' '+(by+cy*900),COL[f[2]]);
-    });
-    var CYC=34000, t0=null;
-    function ez(t){t=Math.max(0,Math.min(1,t));return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
-    function lin(t){return Math.max(0,Math.min(1,t));}
-    function put(j,d,show,fade){
-      d=Math.max(0,Math.min(j.L,d));var pt=j.p.getPointAtLength(d),a=j.p.getPointAtLength(Math.min(j.L,d+2)),b=j.p.getPointAtLength(Math.max(0,d-2));
-      j.u.setAttribute('transform','translate('+pt.x.toFixed(1)+','+pt.y.toFixed(1)+') rotate('+(Math.atan2(a.y-b.y,a.x-b.x)*180/Math.PI+90).toFixed(1)+')');
-      j.u.style.opacity=show&&d<j.L-4?1:0;
-      var off=(j.L-d).toFixed(1);j.p.style.strokeDashoffset=off;j.w.style.strokeDashoffset=off;
-      j.p.style.opacity=fade.toFixed(2);j.w.style.opacity=(.3*fade).toFixed(2);
-    }
-    function run(set,c,a,b,shape){ // shape(f,j) gives the distance along the track
-      var f=(c-a)/(b-a), fade=c<b?1:Math.max(0,1-(c-b)/.035), on=c>=a&&c<b;
-      set.forEach(function(j){put(j, c<a?0:shape(lin(f),j), on, c<a?0:fade);});
-    }
-    function two(f,j){return f<.47?T*ez(f/.47):T+(j.L-T)*ez((f-.47)/.53);}
-    function whole(f,j){return j.L*ez(f);}
-    function steady(f,j){return j.L*f;}
-    function vx(ts){
-      if(t0===null)t0=ts;var c=((ts-t0)%CYC)/CYC;
-      run(vixJets,c,.00,.22,two);      // Diamond Nine climb and Vixen Break
-      run(x1,c,.25,.34,whole);          // crossover
-      run(conc,c,.38,.55,steady);       // Concorde banks round left to right
-      run(torn,c,.58,.75,steady);       // Tornado banks round left to right
-      run(det,c,.78,.90,two);           // Detonator
-      run(x2,c,.92,.985,whole);         // crossover to finish
-      requestAnimationFrame(vx);
-    }
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){t0=-CYC*.2;vx(0);}else requestAnimationFrame(vx);
-  }
-
-  // Airfield sign tabs: one chapter at a time
-  var sgs=[].slice.call(document.querySelectorAll('.sg-ch')), signs=[].slice.call(document.querySelectorAll('.tabnav [data-go]'));
-  var EMB=/[?&]embed=1/.test(location.search);
-  if(EMB)document.documentElement.classList.add('emb');
-  function act(id,scroll){
-    var k=-1;sgs.forEach(function(c,n){var on=c.id===id;if(!EMB)c.classList.toggle('on',on);else c.classList.add('on');if(on)k=n;});
-    if(k<0)return false;
-    signs.forEach(function(b,n){b.classList.toggle('on',n===k);if(n===k)b.classList.add('seen');b.setAttribute('data-rel',n<k?'l':n>k?'r':'');b.setAttribute('aria-pressed',n===k?'true':'false');});
-    if(scroll){if(EMB){var tg=document.getElementById(id);if(tg)tg.scrollIntoView({behavior:'smooth',block:'start'});}else{var ap=document.querySelector('.tabnav');window.scrollTo({top:ap.getBoundingClientRect().top+window.scrollY-2,behavior:'smooth'});}}
-    if(typeof window.__hh==='function')window.__hh();
-    return true;
-  }
-  if(sgs.length){
-    document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){e.preventDefault();act(b.getAttribute('data-go'),true);}});
-    if(EMB)sgs.forEach(function(c){c.classList.add('on');});
-    act(sgs[0].id,false);
-  }
-
-  // Diamond Nine boxes: red on hover, solid red with white text once clicked (remembered for this visit)
-  var gs=[].slice.call(document.querySelectorAll('.dia .g'));
-  if(gs.length){
-    var KEY='fa-picked',last=null;try{last=sessionStorage.getItem(KEY);}catch(e){}
-    gs.forEach(function(g){var h=g.getAttribute('href');if(h===last)g.classList.add('picked');
-      g.addEventListener('click',function(){gs.forEach(function(x){x.classList.remove('picked');});g.classList.add('picked');try{sessionStorage.setItem(KEY,h);}catch(e){}});});
-  }
-  if(location.hash){var h=location.hash.slice(1).split('/');setTimeout(function(){goTo(h[0],h[1]);},250);}
+var bar=document.querySelector('.tabsbar');
+function off(){return (bar?bar.offsetHeight:0)+10;}
+var secs=[].slice.call(document.querySelectorAll('.sec'));
+var countEl=document.getElementById('seccount');
+function count(){var n=secs.filter(function(s){return s.classList.contains('open');}).length;if(countEl)countEl.textContent=n+' of '+secs.length+' sections open';
+[].forEach.call(document.querySelectorAll('.secmenu a'),function(a){var s=document.getElementById(a.getAttribute('href').slice(1));var em=a.querySelector('em');if(s&&em)em.textContent=s.classList.contains('open')?'Open':'';});
+if(typeof window.__hh==='function')window.__hh();}
+function setOpen(s,open){s.classList.toggle('open',open);var b=s.querySelector('.bar');b.setAttribute('aria-expanded',open?'true':'false');var t=s.querySelector('.tog');if(t){t.querySelector('i').textContent=open?'−':'+';t.querySelector('span').textContent=open?'Close':'Open';}count();}
+secs.forEach(function(s){var b=s.querySelector('.bar');b.addEventListener('click',function(){setOpen(s,!s.classList.contains('open'));});
+var c=s.querySelector('.closeme');if(c)c.addEventListener('click',function(){setOpen(s,false);window.scrollTo({top:s.getBoundingClientRect().top+window.scrollY-off(),behavior:'smooth'});});});
+var oa=document.getElementById('openall'),ca=document.getElementById('closeall');
+if(oa)oa.addEventListener('click',function(){secs.forEach(function(s){setOpen(s,true);});});
+if(ca)ca.addEventListener('click',function(){secs.forEach(function(s){setOpen(s,false);});});
+function goTo(id,sub){var s=document.getElementById(id);if(!s)return;if(s.classList.contains('sec'))setOpen(s,true);var target=sub?document.getElementById(sub):s;setTimeout(function(){window.scrollTo({top:(target||s).getBoundingClientRect().top+window.scrollY-off(),behavior:'smooth'});},30);}
+var menu=document.getElementById('secmenu'),mbtn=document.getElementById('secbtn');
+function closeMenu(){if(menu){menu.hidden=true;mbtn.setAttribute('aria-expanded','false');}}
+if(mbtn)mbtn.addEventListener('click',function(){var open=menu.hidden;menu.hidden=!open;mbtn.setAttribute('aria-expanded',open?'true':'false');});
+document.addEventListener('click',function(e){
+var a=e.target.closest('a[href^="#"]');
+if(!a){if(!e.target.closest('.secbtn'))closeMenu();return;}
+var h=a.getAttribute('href').slice(1);if(h==='top'){e.preventDefault();closeMenu();window.scrollTo({top:0,behavior:'smooth'});return;}
+var parts=h.split('/');var el=document.getElementById(parts[0]);if(!el)return;
+e.preventDefault();closeMenu();goTo(parts[0],parts[1]);
+});
+var tabs=document.querySelectorAll('.tabs a'),items=document.querySelectorAll('.secmenu a');
+function spy(){var cur=null,best=-1,y=window.scrollY+off()+60;
+secs.forEach(function(s){if(s.offsetTop<=y&&s.offsetTop>best){best=s.offsetTop;cur=s.id;}});
+tabs.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur);});
+items.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur);});}
+window.addEventListener('scroll',spy,{passive:true});spy();
+[].forEach.call(document.querySelectorAll('.pills'),function(p){var btns=p.querySelectorAll('button');var panes=p.parentNode.querySelectorAll(':scope > .pane');
+btns.forEach(function(b,i){b.addEventListener('click',function(){btns.forEach(function(x,j){x.setAttribute('aria-selected',i===j?'true':'false');});panes.forEach(function(x,j){x.classList.toggle('on',i===j);});if(typeof window.__hh==='function')window.__hh();});});});
+[].forEach.call(document.querySelectorAll('.check li'),function(li){li.addEventListener('click',function(){li.classList.toggle('done');});});
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+var vh=window.innerHeight;var els=[].slice.call(document.querySelectorAll('.rv')).filter(function(el){return el.getBoundingClientRect().top>vh;});
+els.forEach(function(el){el.classList.add('pre');});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(el){io.observe(el);});setTimeout(function(){els.forEach(function(el){el.classList.remove('pre');});},4000);}
+var hh=document.getElementById('hh');
+if(hh&&window.top===window.self&&!/wixsite|ukairshowguide/.test(location.hostname)){hh.style.display='block';window.__hh=function(){setTimeout(function(){hh.textContent='Page height '+document.documentElement.scrollHeight+'px';},80);};window.__hh();}
+if(location.hash){var h=location.hash.slice(1).split('/');if(document.getElementById(h[0]))setTimeout(function(){goTo(h[0],h[1]);},200);}
+count();
 })();
 </script>
 <script src="https://jskedge1.github.io/airshow-pages/back-tab.js" defer></script>
