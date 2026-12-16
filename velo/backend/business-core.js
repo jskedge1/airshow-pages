@@ -18,20 +18,32 @@ const DAY = 864e5;
 export const TRADER_PLANS = {
   flypast: { name: "Flypast", price: 19, advert: "" },
   headliner: { name: "Headliner", price: 49, advert: "a Guide Listing advert in one show guide" },
-  team: { name: "Display Team", price: 129, advert: "a Featured Partner advert in one show guide" },
-  finale: { name: "Finale", price: 249, advert: "featured adverts in up to three show guides" }
+  team: { name: "Display Team", price: 99, advert: "a Featured Partner advert in one show guide" },
+  finale: { name: "Finale", price: 249, advert: "featured adverts in every show guide for the shows you attend" }
 };
 const FOUNDING_PRICE = 12;
 const FOUNDING_PRICE_FROM = 2028;
 
-// Advert packages. from: Jack sets the amount himself, and it can't be lower than this.
+// Advert packages for 12 months from the day they go live. from: Jack sets the amount himself, and it can't be lower
+// than this. major: the price when the guide is one of MAJOR_GUIDES. Basic listing is free and skips payment and artwork.
 export const PACKAGES = {
-  listing: { name: "Guide Listing", price: 49, guides: 1 },
-  featured: { name: "Featured Partner", price: 129, guides: 1 },
+  basic: { name: "Basic listing", price: 0, guides: 1 },
+  listing: { name: "Guide Listing", price: 29, major: 49, guides: 1 },
+  featured: { name: "Featured Partner", price: 99, guides: 1 },
   regional: { name: "Regional Partner", price: 249, guides: 3 },
   main: { name: "Main Website Partner", from: 699, guides: 14 }
 };
+// The guides where a Guide Listing is £49 rather than £29, as on /advertise-with-us.
+export const MAJOR_GUIDES = ["riat", "duxford", "cosford", "eastbourne", "wales", "photography"];
+// Founding partners: the first 10 local businesses pay half price for their first year. Jack ticks it when he accepts.
+export const FOUNDING_PARTNERS = 10;
 export const UNSURE = "Not sure yet";
+// requestedPackage when someone asks for a founding partner place and the package is still to agree
+export const FOUNDING_ASK = "founding";
+// Names the enquiry form may send for the free listing and the founding place
+const ASKED = { "Basic listing (free)": "basic", "Founding partner (half price)": FOUNDING_ASK };
+export const ADVERT_MONTHS = 12;
+export const ADVERT_TERM = "12 months from the day your advert goes live";
 
 // Show ids match SHOWS in traders.web.js. Names match the buttons on the advert form.
 export const GUIDES = {
@@ -53,19 +65,21 @@ export const GUIDES = {
 
 export const BUSINESS_TYPES = [
   "Hotel, B&B or guest house", "Campsite or holiday park", "Café, restaurant or pub", "Local attraction or museum",
-  "Parking or transport", "Airshow trader or vendor", "Photography or video equipment", "Other"
+  "Parking or transport", "Photography or video equipment", "Other"
 ];
+// Traders now use the trader form, but an older copy of the page may still send this
+const OLD_TYPES = ["Airshow trader or vendor"];
 
 // The six points in "Advertising terms in brief" on /advertise-with-us, word for word.
 // If that section changes, change it here too and give it a new version.
-export const TERMS_VERSION = "2027 version 1";
+export const TERMS_VERSION = "2027 version 2";
 export const TERMS = [
-  ["Season and dates", "Packages run from 1 March to 31 October 2027 unless your agreement says otherwise."],
-  ["Approval", "All adverts are reviewed for suitability and relevance. We may decline an advert that does not fit the guides."],
+  ["Dates", "Local business packages run for 12 months from the day they go live. Trader plans run from 1 March to 31 October 2027. Your agreement will confirm your dates."],
+  ["Approval", "All listings and adverts are reviewed for suitability and relevance. I may decline one that does not fit the guides."],
   ["Your content", "You confirm that your text, images and logos are accurate and that you have the right to use them."],
-  ["Labelling", "Every paid placement is marked as an advertisement and kept apart from our independent advice."],
+  ["Labelling", "Every paid placement is marked as an advertisement and kept apart from my independent advice."],
   ["Payment", "Adverts go live once payment is received. Any VAT that applies will be shown on your invoice."],
-  ["No guarantees", "We provide the agreed space. We do not guarantee traffic, clicks, enquiries, bookings or sales."]
+  ["No guarantees", "I provide the agreed space. I don't guarantee traffic, clicks, enquiries, bookings or sales."]
 ];
 
 export function fixShowId(id) {
@@ -81,11 +95,17 @@ export function traderPrice(plan, options) {
   return p.price;
 }
 
-// What an advert costs. Fixed packages always use the table. Only Main Website Partner takes Jack's amount.
-export function packagePrice(id, jacksAmount) {
+// What an advert costs. Fixed packages always use the table: the major price when any of the guides is a major one,
+// and half price for a founding partner. Only Main Website Partner takes Jack's amount, never halved.
+export function packagePrice(id, jacksAmount, options) {
   const p = Object.prototype.hasOwnProperty.call(PACKAGES, id) ? PACKAGES[id] : null;
   if (!p) return null;
-  if (p.price) return p.price;
+  const o = options || {};
+  if (typeof p.price === "number") {
+    const major = p.major && (o.guides || []).some((g) => MAJOR_GUIDES.includes(g));
+    const full = major ? p.major : p.price;
+    return o.founding ? Math.round(full * 50) / 100 : full;
+  }
   const n = Number(jacksAmount);
   if (!Number.isFinite(n) || n < p.from || n > 20000) return null;
   return Math.round(n * 100) / 100;
@@ -148,7 +168,7 @@ export function checkAdvert(input) {
     contactEmail: cleanEmail(i.email),
     phone: cleanLine(i.phone, 30),
     website: cleanLine(i.website, 250),
-    category: BUSINESS_TYPES.includes(i.category) ? i.category : "",
+    category: BUSINESS_TYPES.includes(i.category) || OLD_TYPES.includes(i.category) ? i.category : "",
     requestedPackage: "",
     requestedGuides: cleanGuides(i.guides),
     message: clean(i.message, 2000),
@@ -156,7 +176,9 @@ export function checkAdvert(input) {
   };
   const asked = cleanLine(i.package, 40);
   if (asked === UNSURE) booking.requestedPackage = "unsure";
-  else booking.requestedPackage = Object.keys(PACKAGES).find((k) => PACKAGES[k].name === asked) || "";
+  else booking.requestedPackage = ASKED[asked] || Object.keys(PACKAGES).find((k) => PACKAGES[k].name === asked) || "";
+  // the page sends these two as "Not sure yet" plus wanted, so that an older copy of this code still takes them
+  if (booking.requestedPackage === "unsure" && (i.wanted === "basic" || i.wanted === FOUNDING_ASK)) booking.requestedPackage = i.wanted;
   if (!booking.business) return { error: "Please add your business name." };
   if (!booking.contactName) return { error: "Please add your name." };
   if (!booking.contactEmail) return { error: "Please add an email address I can reply to." };
@@ -181,9 +203,19 @@ export function checkAccept(input) {
   const guides = cleanGuides(i.guides);
   if (!guides.length) return { error: "Please choose at least one guide." };
   if (guides.length > p.guides) return { error: `${p.name} covers ${p.guides === 1 ? "one guide" : "up to " + p.guides + " guides"}. Please untick some.` };
-  const amount = packagePrice(id, i.amount);
+  const foundingPartner = i.founding === true && id !== "basic" && id !== "main";
+  const amount = packagePrice(id, i.amount, { guides, founding: foundingPartner });
   if (amount === null) return { error: `Please set the amount for ${p.name}, from ${pounds(p.from)}.` };
-  return { package: id, guides, amount, note: clean(i.note, 500) };
+  return { package: id, guides, amount, foundingPartner, note: clean(i.note, 500) };
+}
+
+// The last day of an advert: 12 months from the day it went live, less a day. Before that, or for an advert from
+// before this rule, the end of the 2027 season.
+export function advertUntil(r) {
+  const d = r && r.approvedDate ? new Date(r.approvedDate) : null;
+  if (!d || isNaN(d.getTime())) return SEASON.end;
+  const end = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + ADVERT_MONTHS, d.getUTCDate()) - DAY);
+  return end.toISOString().slice(0, 10);
 }
 
 export const MAX_FILE_BYTES = 4 * 1024 * 1024;
@@ -228,6 +260,7 @@ export function checkArtwork(input, uploaded) {
 // new > accepted > agreed > paid > artwork > approved > ended, with changes looping back to artwork.
 const MOVES = {
   accept: { from: ["new"], to: "accepted" },
+  list: { from: ["new"], to: "approved" },
   decline: { from: ["new", "accepted"], to: "declined" },
   agree: { from: ["accepted"], to: "agreed" },
   pay: { from: ["agreed"], to: "paid" },
@@ -291,17 +324,18 @@ export function fixedGuid(...parts) {
 
 /* ---------- payment links ---------- */
 
-export function paymentPayload({ itemName, amount, reference, now }) {
+// advert: a local business package, which runs for 12 months from going live rather than for the season
+export function paymentPayload({ itemName, amount, reference, now, advert }) {
   const month = new Date(now).getTime() + 30 * DAY;
   return {
     title: `UK Airshow Guide: ${itemName}`,
-    description: `One payment for the ${SEASON.year} season, ${SEASON.text}. Reference ${reference}.`,
+    description: advert ? `One payment for ${ADVERT_TERM}. Reference ${reference}.` : `One payment for the ${SEASON.year} season, ${SEASON.text}. Reference ${reference}.`,
     currency: "GBP",
     paymentsLimit: 1,
-    expirationDate: new Date(Math.min(month, seasonEnds(SEASON.end))),
+    expirationDate: new Date(advert ? month : Math.min(month, seasonEnds(SEASON.end))),
     type: "ECOM",
     ecomPaymentLink: {
-      lineItems: [{ type: "CUSTOM", customItem: { quantity: 1, name: `${itemName}, ${SEASON.year} season`, price: Number(amount).toFixed(2) } }]
+      lineItems: [{ type: "CUSTOM", customItem: { quantity: 1, name: advert ? `${itemName}, 12 months` : `${itemName}, ${SEASON.year} season`, price: Number(amount).toFixed(2) } }]
     }
   };
 }
@@ -411,7 +445,8 @@ const NO_RENEWAL = "This is one payment for the season. It does not renew by its
 const hi = (name) => `Hi ${safeName(name, "there")},`;
 const trader = (r) => safeName(r.title, "your business");
 const guideNames = (ids) => (ids || []).map((g) => GUIDES[g]).filter(Boolean).join(", ");
-const packageName = (id) => (PACKAGES[id] ? PACKAGES[id].name : UNSURE);
+const packageName = (id) => (PACKAGES[id] ? PACKAGES[id].name : id === FOUNDING_ASK ? "Founding partner, package to agree" : UNSURE);
+const advertPrice = (r) => `${pounds(r.amount)} for 12 months${r.foundingPartner ? ", founding partner half price" : ""}`;
 const planName = (id) => (TRADER_PLANS[id] ? TRADER_PLANS[id].name : id === "founding" ? "Founding trader, Flypast free for 2027" : "Static Display, free");
 const unpaid = (c) => !!c.payment && c.payment.status === "open" && !!c.payment.linkUrl;
 const noLongerTrading = (r) => r.status !== "live" && r.status !== "paused";
@@ -526,7 +561,8 @@ export const EMAILS = {
       subject: `I have your advertising enquiry, ${r.reference}`, title: "I have your enquiry",
       parts: [hi(r.contactName), `Thank you for asking about advertising ${safeName(r.business, "your business")} in the airshow guides. I will look at it and email you back.`,
         { facts: [["Your reference", r.reference], ["Package", packageName(r.requestedPackage)], ["Guides", guideNames(r.requestedGuides) || "Not chosen yet"]] },
-        "There is nothing to pay now. If your advert suits the guides, I will send you a private page where you can read the main points, agree them and pay.",
+        r.requestedPackage === "basic" ? "Basic listings are free, so there is nothing to pay. I will check your details and email you once your listing is in the guide."
+          : "There is nothing to pay now. If your advert suits the guides, I will send you a private page where you can read the main points, agree them and pay.",
         "If you did not send this, please ignore it or reply and I will remove it.", SIGN]
     })
   },
@@ -545,7 +581,7 @@ export const EMAILS = {
     make: ({ record: r, link }) => ({
       subject: `Your advert booking, ${r.reference}`, title: "I would like to run your advert",
       parts: [hi(r.contactName), `Good news. ${safeName(r.business, "Your business")} suits the guides and I have space for it.`,
-        { facts: [["Reference", r.reference], ["Package", packageName(r.package)], ["Guides", guideNames(r.guides)], ["Season", SEASON.text], ["Price", `${pounds(r.amount)} for the season`]] },
+        { facts: [["Reference", r.reference], ["Package", packageName(r.package)], ["Guides", guideNames(r.guides)], ["Runs for", ADVERT_TERM], ["Price", advertPrice(r)]] },
         r.note ? "A note from me:" : "", r.note ? { quote: r.note } : null,
         "The next step is your private booking page. Read the main points, tick to agree, then I will take you through payment and artwork.",
         { button: "Open your booking page", url: link }, "Please keep this email. The link is private to you.", SIGN]
@@ -575,7 +611,7 @@ export const EMAILS = {
     make: ({ record: r, payment: p, link }) => ({
       subject: `Thank you for agreeing, ${r.reference}`, title: "Payment is next",
       parts: [hi(r.contactName), `Thank you. ${safeName(r.agreedName, "You")} agreed the main points on ${dateText(r.agreedDate)}.`,
-        { facts: [["Reference", r.reference], ["Package", packageName(r.package)], ["Guides", guideNames(r.guides)], ["Price", `${pounds(r.amount)} for the season`], ["Points agreed", r.termsVersion]] },
+        { facts: [["Reference", r.reference], ["Package", packageName(r.package)], ["Guides", guideNames(r.guides)], ["Price", advertPrice(r)], ["Points agreed", r.termsVersion]] },
         unpaid({ payment: p }) ? "You can pay securely with the button below. Once your payment is in, your booking page asks for your artwork." : LATER,
         unpaid({ payment: p }) ? { button: `Pay ${pounds(p.amount)}`, url: p.linkUrl } : null, unpaid({ payment: p }) ? NO_RENEWAL : "",
         "The points you agreed:", { list: TERMS.map((t) => `${t[0]}. ${t[1]}`) }, { button: "Open your booking page", url: link }, SIGN]
@@ -637,18 +673,29 @@ export const EMAILS = {
     ok: (c) => c.record.stage === "approved",
     make: ({ record: r }) => ({
       subject: `Your advert is approved, ${r.reference}`, title: "Your advert is approved",
-      parts: [hi(r.contactName), `Your advert for ${safeName(r.business, "your business")} is approved. The season runs from ${SEASON.text}.`,
+      parts: [hi(r.contactName), `Your advert for ${safeName(r.business, "your business")} is approved. It runs for 12 months, until ${dateText(advertUntil(r))}.`,
         { facts: [["Package", packageName(r.package)], ["Guides", guideNames(r.guides)], ["Headline", r.artwork && r.artwork.headline]] },
         "I place each advert in the guides by hand. If anything changes at your end, reply to this email.", SIGN]
     })
   },
   advertSeasonEnding: {
-    about: "advert", label: "Season ending",
+    about: "advert", label: "Advert ending",
     ok: (c) => c.record.stage === "approved",
     make: ({ record: r }) => ({
-      subject: `Your 2027 advert ends on 31 October, ${r.reference}`, title: "Your advert ends on 31 October",
-      parts: [hi(r.contactName), `Your ${packageName(r.package)} advert for ${safeName(r.business, "your business")} ends on 31 October 2027.`,
-        "If you would like to advertise again next season, reply to this email and I will set it up with you. Nothing renews by itself and nothing will be charged.", SIGN]
+      subject: `Your advert ends on ${dateText(advertUntil(r))}, ${r.reference}`, title: `Your ${r.package === "basic" ? "listing" : "advert"} ends soon`,
+      parts: [hi(r.contactName), `Your ${packageName(r.package)} for ${safeName(r.business, "your business")} ends on ${dateText(advertUntil(r))}.`,
+        "If you would like to carry on, reply to this email and I will set it up with you. Nothing renews by itself and nothing will be charged.", SIGN]
+    })
+  },
+  basicListed: {
+    about: "advert", label: "Free listing added",
+    ok: (c) => c.record.stage === "approved" && c.record.package === "basic",
+    make: ({ record: r }) => ({
+      subject: `Your free listing, ${r.reference}`, title: "Your free listing is going in",
+      parts: [hi(r.contactName), `Good news. ${safeName(r.business, "Your business")} suits the guides, and I am adding your free Basic listing.`,
+        { facts: [["Reference", r.reference], ["Guide", guideNames(r.guides)], ["Runs until", dateText(advertUntil(r))], ["Price", "Free"]] },
+        r.note ? "A note from me:" : "", r.note ? { quote: r.note } : null,
+        "I add each listing to the guide by hand, using the details you sent. If anything changes at your end, or you would like a bigger advert, reply to this email.", SIGN]
     })
   },
 

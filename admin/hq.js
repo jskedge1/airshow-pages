@@ -424,16 +424,20 @@
       '<div class="acts"><button type="button" class="go" data-do="approveTrader" data-id="'+esc(x.id)+'">'+(x.isNew?'Approve':'Approve the changes')+'</button><button type="button" data-do="openBack" data-id="'+esc(x.id)+'">Send back</button></div>'+
       '<div hidden data-back="'+esc(x.id)+'"><label class="mute" style="display:block;font-size:15px;margin-top:10px">What should they change? This goes to them by email.<textarea class="inp" maxlength="500"></textarea></label><div class="acts" style="margin-top:8px"><button type="button" class="no" data-do="sendBack" data-id="'+esc(x.id)+'">Send it back</button></div></div></article>';
   }
+  // package names with their prices, and what someone asked for
+  function packLabel(p){return p.name+', '+(p.from?'from £'+p.from:p.price===0?'free':'£'+p.price+(p.major?' or £'+p.major+' on major guides':''));}
+  function askedName(a,id){return id==='founding'?'Founding partner, package to agree':((a.packages||[]).filter(function(p){return p.id===id;})[0]||{}).name||'';}
   function advertCard(b){
-    var a=S.adverts,pk=(a.packages||[]),gd=(a.guides||[]),art=b.artwork||null,id=esc(b.id);
+    var a=S.adverts,pk=(a.packages||[]),gd=(a.guides||[]),art=b.artwork||null,id=esc(b.id),fp=a.foundingPartners||{taken:0,total:10};
     var head='<div class="top"><h4>'+esc(b.business)+'</h4>'+pill(b.stageName||b.stage,b.stage==='new'||b.stage==='artwork'?'var(--red)':b.stage==='approved'?'var(--tealtext)':'var(--purple)')+'</div>'+
       '<p class="meta">'+esc(['Ref '+(b.reference||''),b.contactName,b.contactEmail,b.category,ago(b.submittedDate)].filter(Boolean).join(', '))+'</p>'+
-      '<p class="meta">'+esc(b.package?'Package: '+((pk.filter(function(p){return p.id===b.package;})[0]||{}).name||b.package)+', £'+b.amount:'Asked for: '+(((pk.filter(function(p){return p.id===b.requestedPackage;})[0]||{}).name)||b.requestedPackage||a.unsure||'Not sure yet'))+'</p>'+
+      '<p class="meta">'+esc(b.package?'Package: '+((pk.filter(function(p){return p.id===b.package;})[0]||{}).name||b.package)+', '+(b.amount?'£'+b.amount:'free')+(b.foundingPartner?', founding partner half price':''):'Asked for: '+(askedName(a,b.requestedPackage)||b.requestedPackage||a.unsure||'Not sure yet'))+'</p>'+
       (b.message?'<div class="txt">'+esc(b.message)+'</div>':'');
     var body='';
     if(b.stage==='new'){
-      body='<div class="compose" data-accept="'+id+'"><div class="two"><div class="fld"><label>Package</label><select class="inp" data-k="package">'+pk.map(function(p){return '<option value="'+esc(p.id)+'"'+(p.id===b.requestedPackage?' selected':'')+'>'+esc(p.name+(p.price?', £'+p.price:', from £'+p.from))+'</option>';}).join('')+'</select></div>'+
+      body='<div class="compose" data-accept="'+id+'"><div class="two"><div class="fld"><label>Package</label><select class="inp" data-k="package">'+pk.map(function(p){return '<option value="'+esc(p.id)+'"'+(p.id===b.requestedPackage?' selected':'')+'>'+esc(packLabel(p))+'</option>';}).join('')+'</select></div>'+
         '<div class="fld"><label>Amount, only for Main Website Partner</label><input class="inp" data-k="amount" inputmode="decimal" placeholder="From £699"></div></div>'+
+        '<div class="fld"><label class="ab" style="font-weight:500"><input type="checkbox" data-k="founding"'+(b.requestedPackage==='founding'?' checked':'')+'> Founding partner, half price for the first year <small>('+esc(fp.taken+' of '+fp.total+' places used')+'; not for Basic listing or Main Website Partner)</small></label></div>'+
         '<div class="fld"><label>Guides</label><div class="acts">'+gd.map(function(g){return '<label class="ab" style="font-weight:500"><input type="checkbox" value="'+esc(g.id)+'"'+((b.requestedGuides||[]).indexOf(g.id)>-1?' checked':'')+'> '+esc(g.name)+'</label>';}).join('')+'</div></div>'+
         '<div class="fld"><label>A note to them <small>needed to decline</small></label><textarea class="inp" data-k="note" maxlength="500"></textarea></div>'+
         '<div class="acts"><button type="button" class="go" data-do="acceptAdvert" data-id="'+id+'">Accept</button><button type="button" class="no" data-do="declineAdvert" data-id="'+id+'">Decline</button></div></div>';
@@ -563,8 +567,8 @@
     traderChecked:function(b){act(b,'traderChecked',{id:b.dataset.id},'Marked as checked',loadTraders);},
     acceptAdvert:function(b){
       var box=b.closest('[data-accept]'),pk=box.querySelector('[data-k=package]').value;
-      var guides=[].map.call(box.querySelectorAll('input[type=checkbox]:checked'),function(c){return c.value;});
-      act(b,'acceptAdvert',{id:b.dataset.id,package:pk,guides:guides,amount:box.querySelector('[data-k=amount]').value.replace(/[£,\s]/g,''),note:noteIn(box)},function(r){return 'Accepted. '+(r.business||'They')+' get an email';},loadTraders);
+      var guides=[].map.call(box.querySelectorAll('input[type=checkbox]:checked:not([data-k])'),function(c){return c.value;});
+      act(b,'acceptAdvert',{id:b.dataset.id,package:pk,guides:guides,founding:box.querySelector('[data-k=founding]').checked,amount:box.querySelector('[data-k=amount]').value.replace(/[£,\s]/g,''),note:noteIn(box)},function(r){return r.free?'Free listing added. Put it in the guide by hand. '+(r.business||'They')+' get an email':'Accepted. '+(r.business||'They')+' get an email';},loadTraders);
     },
     declineAdvert:function(b){var note=noteIn(b.closest('[data-accept]'));if(note.length<4){toast('Write a short note to say why');return;}if(!sure(b,'Tap again to decline'))return;
       act(b,'declineAdvert',{id:b.dataset.id,note:note},'Declined. They get an email',loadTraders);},

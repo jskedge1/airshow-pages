@@ -77,13 +77,13 @@
       ],
       adverts:[
         {id:'a1',reference:'K7PQ',business:'Harbour View B&B',contactName:'Megan Doyle',contactEmail:'megan.doyle@example.com',phone:'',website:'https://example.com',category:'Hotel, B&B or guest house',message:'Rooms 10 minutes from the seafront.',confirmedTrader:false,requestedPackage:'featured',requestedGuides:['eastbourne'],stage:'new',package:'',guides:[],amount:0,note:'',declineNote:'',artwork:null,artworkNote:'',artworkRound:0,submittedDate:ago(0,10)},
-        {id:'a2',reference:'M3TR',business:'Old Warden Camping',contactName:'Kev Barker',contactEmail:'kev.barker@example.com',phone:'',website:'',category:'Campsite or holiday park',message:'',confirmedTrader:false,requestedPackage:'listing',requestedGuides:['shuttleworth'],stage:'artwork',package:'listing',guides:['shuttleworth'],amount:49,note:'',declineNote:'',
+        {id:'a2',reference:'M3TR',business:'Old Warden Camping',contactName:'Kev Barker',contactEmail:'kev.barker@example.com',phone:'',website:'',category:'Campsite or holiday park',message:'',confirmedTrader:false,requestedPackage:'listing',requestedGuides:['shuttleworth'],stage:'artwork',package:'listing',guides:['shuttleworth'],amount:29,note:'',declineNote:'',
           artwork:{images:[],headline:'Pitches five minutes from the airfield',description:'Grass pitches, showers and an early breakfast van on show days.',link:'https://example.com'},artworkNote:'',artworkRound:1,submittedDate:ago(12)},
-        {id:'a3',reference:'B9WD',business:'Seaside Scooter Hire',contactName:'Lee Morgan',contactEmail:'lee.morgan@example.com',phone:'',website:'',category:'Parking or transport',message:'',confirmedTrader:false,requestedPackage:'listing',requestedGuides:['clacton'],stage:'agreed',package:'listing',guides:['clacton'],amount:49,note:'',declineNote:'',artwork:null,artworkNote:'',artworkRound:0,submittedDate:ago(20)}
+        {id:'a3',reference:'B9WD',business:'Seaside Scooter Hire',contactName:'Lee Morgan',contactEmail:'lee.morgan@example.com',phone:'',website:'',category:'Parking or transport',message:'',confirmedTrader:false,requestedPackage:'listing',requestedGuides:['clacton'],stage:'agreed',package:'listing',guides:['clacton'],amount:29,note:'',declineNote:'',artwork:null,artworkNote:'',artworkRound:0,submittedDate:ago(20)}
       ],
       payments:[
-        {id:'p1',title:'Old Warden Camping, Guide Listing',recordType:'advert',recordId:'a2',itemName:'Guide Listing',amount:49,reference:'M3TR',status:'paid',error:'',askedDate:ago(10),expires:null,paidDate:ago(9),paidHow:'card'},
-        {id:'p2',title:'Seaside Scooter Hire, Guide Listing',recordType:'advert',recordId:'a3',itemName:'Guide Listing',amount:49,reference:'B9WD',status:'waiting',error:'Payments are not open yet, so this is waiting for me.',askedDate:null,expires:null,paidDate:null,paidHow:''},
+        {id:'p1',title:'Old Warden Camping, Guide Listing',recordType:'advert',recordId:'a2',itemName:'Guide Listing',amount:29,reference:'M3TR',status:'paid',error:'',askedDate:ago(10),expires:null,paidDate:ago(9),paidHow:'card'},
+        {id:'p2',title:'Seaside Scooter Hire, Guide Listing',recordType:'advert',recordId:'a3',itemName:'Guide Listing',amount:29,reference:'B9WD',status:'waiting',error:'Payments are not open yet, so this is waiting for me.',askedDate:null,expires:null,paidDate:null,paidHow:''},
         {id:'p3',title:'Craig\'s Coffee Van, Flypast',recordType:'trader',recordId:'tr2',itemName:'Flypast',amount:0,reference:'C2FV',status:'paid',error:'',askedDate:ago(30),expires:null,paidDate:ago(30),paidHow:'founding place'}
       ],
       hub:{
@@ -256,15 +256,19 @@
       case 'adverts':
         return done({admin:true,paymentsOpen:false,emailsSent:3,adverts:D.adverts.map(function(b){var o=copy(b);o.stageName={new:'New',accepted:'Waiting for them to agree',agreed:'Waiting for payment',paid:'Waiting for artwork',artwork:'Artwork to check',changes:'Waiting for new artwork',approved:'Approved',declined:'Declined',ended:'Season ended'}[b.stage];return o;}),
           payments:D.payments,emails:[],
-          packages:[{id:'listing',name:'Guide Listing',price:49,guides:1},{id:'featured',name:'Featured Partner',price:129,guides:1},{id:'regional',name:'Regional Partner',price:249,guides:3},{id:'main',name:'Main Website Partner',from:699,guides:14}],
+          packages:[{id:'basic',name:'Basic listing',price:0,guides:1},{id:'listing',name:'Guide Listing',price:29,major:49,guides:1},{id:'featured',name:'Featured Partner',price:99,guides:1},{id:'regional',name:'Regional Partner',price:249,guides:3},{id:'main',name:'Main Website Partner',from:699,guides:14}],
           guides:[['riat','Royal International Air Tattoo'],['cosford','RAF Cosford'],['headcorn','Headcorn'],['duxford','IWM Duxford'],['shuttleworth','Shuttleworth'],['midlands','Midlands Air Festival'],['wales','Wales Airshow'],['eastbourne','Eastbourne'],['clacton','Clacton'],['little-gransden','Little Gransden'],['blackpool','Blackpool'],['southport','Southport'],['ayr','Ayr'],['photography','Photography guides']].map(function(g){return {id:g[0],name:g[1]};}),
+          foundingPartners:{taken:0,total:10},majorGuides:['riat','duxford','cosford','eastbourne','wales','photography'],
           unsure:'Not sure yet'});
       case 'acceptAdvert':
         out=byId(D.adverts,p.id);if(!out||out.stage!=='new')return no('That booking has already been answered.');
-        var pk={listing:[49,1],featured:[129,1],regional:[249,3],main:[0,14]}[p.package];if(!pk)return no('Please choose the package.');
+        var pk={basic:[0,1],listing:[29,1],featured:[99,1],regional:[249,3],main:[0,14]}[p.package];if(!pk)return no('Please choose the package.');
         if(!(p.guides||[]).length)return no('Please choose at least one guide.');if(p.guides.length>pk[1])return no('That package covers fewer guides. Please untick some.');
-        var amt=pk[0]||Number(p.amount);if(!pk[0]&&!(amt>=699))return no('Please set the amount for Main Website Partner, from £699.');
-        out.stage='accepted';out.package=p.package;out.guides=p.guides;out.amount=amt;out.note=p.note||'';return done({business:out.business,email:'sent'});
+        if(p.package==='basic'){out.stage='approved';out.package='basic';out.guides=p.guides;out.amount=0;return done({business:out.business,email:'sent',free:true});}
+        var major=['riat','duxford','cosford','eastbourne','wales','photography'],fnd=p.founding===true&&p.package!=='main';
+        var amt=p.package==='main'?Number(p.amount):(p.package==='listing'&&p.guides.some(function(g){return major.indexOf(g)>=0;})?49:pk[0]);if(p.package==='main'&&!(amt>=699))return no('Please set the amount for Main Website Partner, from £699.');
+        if(fnd)amt=Math.round(amt*50)/100;
+        out.stage='accepted';out.package=p.package;out.guides=p.guides;out.amount=amt;out.foundingPartner=fnd;out.note=p.note||'';return done({business:out.business,email:'sent'});
       case 'declineAdvert':
         out=byId(D.adverts,p.id);if(!out||['new','accepted'].indexOf(out.stage)<0)return no('That booking has gone too far to decline here. Please email them.');
         if(!String(p.note||'').trim())return no('Please write a short note to say why.');out.stage='declined';out.declineNote=p.note;return done({business:out.business,email:'sent'});

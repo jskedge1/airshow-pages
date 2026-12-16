@@ -2,6 +2,10 @@
    One file for the Public Transport page and every feature show page.
    Put <div class="ukag-jp" data-show="clacton"></div> where it should go and load this script.
    data-show="" (or "pick") shows a show picker. data-sync="fShow" follows another <select> on the page.
+   data-all="1" (Public Transport page only, Dec 2026) adds every station in Great Britain from
+   stations-all.js (loaded from this file's folder on first use): search by station name or code,
+   your three nearest stations with National Rail and live links, and a bus from your door block
+   (Traveline, Google Maps and the show's bus route pages). Without it the planner is unchanged.
 
    How it works: the visitor's town or postcode is found with postcodes.io (free, no key).
    The rail map below is the main lines and the lines into every featured show, with typical
@@ -107,7 +111,7 @@
     UNI: ['University (Birmingham)', 52.4511, -1.9365], RDC: ['Redditch', 52.3060, -1.9450],
     SUN: ['Sunderland', 54.9054, -1.3826], HPL: ['Hartlepool', 54.6863, -1.2069], SCA: ['Scarborough', 54.2798, -0.4059],
     MDE: ['Maidstone East', 51.2779, 0.5213], MIA: ['Manchester Airport', 53.3650, -2.2730],
-    SWF: ['South Woodham Ferrers', 51.6493, 0.6064], BUC: ['Burnham-on-Crouch', 51.6334, 0.8142], SMN: ['Southminster', 51.6607, 0.8350],
+    SWF: ['South Woodham Ferrers', 51.6493, 0.6064], BUU: ['Burnham-on-Crouch', 51.6334, 0.8142], SMN: ['Southminster', 51.6607, 0.8350],
     BTR: ['Braintree', 51.8754, 0.5568], MKT: ['Marks Tey', 51.8810, 0.7832], KEL: ['Kelvedon', 51.8406, 0.7026], SUY: ['Sudbury', 52.0362, 0.7357],
     WON: ['Walton-on-the-Naze', 51.8460, 1.2675], FRI: ['Frinton-on-Sea', 51.8380, 1.2433], HPQ: ['Harwich International', 51.9474, 1.2554], HWC: ['Harwich Town', 51.9441, 1.2866],
     FLX: ['Felixstowe', 51.9670, 1.3505], CMR: ['Cromer', 52.9302, 1.2928], SHM: ['Sheringham', 52.9413, 1.2097], NWA: ['North Walsham', 52.8170, 1.3843],
@@ -196,7 +200,7 @@
     ['Southeastern', 'Ashford to Ramsgate', [['AFK', 0], ['CBW', 18], ['RAM', 42]]],
     ['Southeastern', 'Victoria to Dover', [['VIC', 0], ['BMS', 15], ['CTM', 40], ['FAV', 60], ['CBE', 70], ['DVP', 92]]],
     ['London Northwestern Railway', 'Euston to Birmingham via Northampton', [['EUS', 0], ['MKC', 35], ['NMP', 55], ['RUG', 75], ['COV', 88], ['BHI', 98], ['BHM', 110]]],
-    ['Greater Anglia', 'Wickford to Southminster', [['WIC', 0], ['SWF', 8], ['BUC', 22], ['SMN', 28]]],
+    ['Greater Anglia', 'Wickford to Southminster', [['WIC', 0], ['SWF', 8], ['BUU', 22], ['SMN', 28]]],
     ['Greater Anglia', 'Liverpool Street to Braintree', [['LST', 0], ['SRA', 7], ['SNF', 25], ['CHM', 35], ['WTM', 45], ['BTR', 62]]],
     ['Greater Anglia', 'Liverpool Street to Colchester (stopping)', [['LST', 0], ['SRA', 7], ['SNF', 25], ['CHM', 37], ['WTM', 48], ['KEL', 55], ['MKT', 61], ['COL', 68]]],
     ['Greater Anglia', 'Marks Tey to Sudbury', [['MKT', 0], ['SUY', 19]]],
@@ -362,6 +366,70 @@
     x = Math.floor(x / 15) * 15; return ('0' + Math.floor(x / 60)).slice(-2) + ':' + ('0' + x % 60).slice(-2);
   }
 
+  /* ---------- every station in Great Britain (only for a box with data-all="1", the Public Transport page) ----------
+     stations-all.js sits next to this file and loads the first time someone uses the planner.
+     ALL is CRS: [name, lat, lon]; stations on the hand map keep their STA names. */
+  var BASE = (function () { try { var s = document.currentScript && document.currentScript.src; if (s) return s.replace(/[^\/]*$/, ''); } catch (e) {} return 'https://jskedge1.github.io/airshow-pages/'; })();
+  var ALL = null, ALLP = null;
+  function loadAll() {
+    if (ALL) return Promise.resolve(ALL);
+    if (ALLP) return ALLP;
+    ALLP = new Promise(function (res) {
+      function parse() {
+        var a = {};
+        String(window.UKAG_STA_ALL || '').split(';').forEach(function (r) { var f = r.split('|'); if (f.length === 4) a[f[0]] = [STA[f[0]] ? STA[f[0]][0] : f[1], +f[2], +f[3]]; });
+        Object.keys(STA).forEach(function (c) { if (!a[c]) a[c] = STA[c]; });
+        ALL = a; return a;
+      }
+      if (window.UKAG_STA_ALL) return res(parse());
+      var s = document.createElement('script'); s.src = BASE + 'stations-all.js'; s.async = true;
+      s.onload = function () { res(window.UKAG_STA_ALL ? parse() : null); if (!ALL) ALLP = null; };
+      s.onerror = function () { ALLP = null; res(null); };
+      document.head.appendChild(s);
+    });
+    return ALLP;
+  }
+  function nearestAll(lat, lon, n) {
+    return Object.keys(ALL).map(function (c) { return [c, miles(lat, lon, ALL[c][1], ALL[c][2])]; })
+      .sort(function (a, b) { return a[1] - b[1]; }).slice(0, n);
+  }
+  function normName(s) { return String(s).toLowerCase().replace(/&/g, ' and ').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  /* stations whose name or code matches what someone typed, best first */
+  function matchAll(t, n) {
+    var T = String(t).trim().toUpperCase(), w = normName(t); if (!ALL || w.length < 3) return [];
+    var hits = [];
+    Object.keys(ALL).forEach(function (c) {
+      var nm = normName(ALL[c][0]), k = c === T ? 0 : nm === w ? 1 : nm.indexOf(w) === 0 ? 2 : nm.indexOf(w) >= 0 ? 3 : -1;
+      if (k >= 0) hits.push([k, nm.length, c]);
+    });
+    return hits.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).slice(0, n).map(function (h) { return h[2]; });
+  }
+  /* the day to put in National Rail and Traveline links. Both only load times about 12 weeks ahead,
+     so a later show day (or no date) uses the next same weekday instead, worked out in the browser on the day */
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function p2(n) { return ('0' + n).slice(-2); }
+  function showDay(v) {
+    var now = new Date(); now.setHours(12, 0, 0, 0);
+    var d = /^\d{4}-\d\d-\d\d$/.test(v || '') ? new Date(v + 'T12:00:00') : null;
+    var wd = d && !isNaN(d) ? d.getDay() : 6;
+    if (d && (isNaN(d) || d < now - 864e5 / 2)) d = null;
+    if (d && Math.round((d - now) / 864e5) <= 84) return { iso: v, typ: false };
+    var x = new Date(now.getTime());
+    do { x.setDate(x.getDate() + 1); } while (x.getDay() !== wd || /^(12-25|12-26|01-01)$/.test(p2(x.getMonth() + 1) + '-' + p2(x.getDate())));
+    return { iso: x.getFullYear() + '-' + p2(x.getMonth() + 1) + '-' + p2(x.getDate()), typ: true, none: !d, txt: DAYS[x.getDay()] + ' ' + x.getDate() + ' ' + MONTHS[x.getMonth()] };
+  }
+  function nrArrive(o, d, iso, hhmm) {
+    var p = iso.split('-'), t = hhmm.split(':');
+    return 'https://www.nationalrail.co.uk/journey-planner/?type=single&origin=' + o + '&destination=' + d + '&adults=1&extraTime=0&leavingType=arriving&leavingDate=' + p[2] + p[1] + p[0].slice(2) + '&leavingHour=' + t[0] + '&leavingMin=' + t[1] + '#O';
+  }
+  function traveline(on, olat, olon, dn, dlat, dlon, iso, hhmm) {
+    var e = encodeURIComponent;
+    return 'https://www.traveline.info/directions?origin%5Bname%5D=' + e(on) + '&origin%5Blocation%5D%5Blat%5D=' + (+olat).toFixed(4) + '&origin%5Blocation%5D%5Blon%5D=' + (+olon).toFixed(4)
+      + '&destination%5Bname%5D=' + e(dn) + '&destination%5Blocation%5D%5Blat%5D=' + (+dlat).toFixed(4) + '&destination%5Blocation%5D%5Blon%5D=' + (+dlon).toFixed(4)
+      + '&time%5Bwhen%5D=arrive&time%5Bdate%5D=' + iso + '&time%5Btime%5D=' + e(hhmm);
+  }
+
   /* best train link from a big station (or a group, like all the London terminals) to a show */
   var HUBC = {};
   function hubRoute(codes, show) {
@@ -499,6 +567,7 @@
     + '.ukag-jp .jq-rg button[aria-selected="true"]{background:var(--p);border-color:var(--p);color:#fff}'
     + '.ukag-jp .jq-hs{flex:0 1 300px;margin-bottom:8px;background:#fff}'
     + '.ukag-jp .jq-hubs{display:grid;gap:8px}'
+    + '@media(min-width:701px){.ukag-jp .jq-hub.jq-hub3.jq-hub3.jq-hub3{grid-template-columns:minmax(170px,230px) minmax(0,1fr) auto}.ukag-jp .jq-hub.jq-hub3.jq-hub3.jq-hub3>.jq-hc{grid-column:2;grid-row:1}.ukag-jp .jq-hub.jq-hub3.jq-hub3.jq-hub3>.jq-ht{grid-column:3;grid-row:1}.ukag-jp .jq-hub.jq-hub3.jq-hub3.jq-hub3>.jq-ha{grid-column:1/-1;grid-row:2;justify-content:flex-start}}'
     + '.ukag-jp .jq-hub{display:grid;grid-template-columns:170px 1fr 150px auto;gap:14px 18px;align-items:center;background:#fff;padding:14px 16px;border-left:5px solid var(--p);box-shadow:0 6px 16px -14px rgba(19,41,60,.7);transition:transform .25s,box-shadow .25s}'
     + '.ukag-jp .jq-hub:hover{transform:translateX(3px);box-shadow:0 10px 22px -14px rgba(19,41,60,.8)}'
     + '.ukag-jp .jq-hn b{display:block;font:800 21px/1.05 "Barlow Condensed",Barlow,sans-serif;text-transform:uppercase}.ukag-jp .jq-hub small{display:block;color:var(--s);font-size:14px;margin-top:3px}'
@@ -540,6 +609,13 @@
     + '@media(max-width:560px){.ukag-jp .jq-ha{flex-wrap:wrap}.ukag-jp .jq-lp{display:none}}'
     + '@media(max-width:900px){.ukag-jp form,.ukag-jp form.jq-noshow{grid-template-columns:1fr 1fr}.ukag-jp .jq-f-from{grid-column:1/-1}.ukag-jp .jq-go{grid-column:1/-1}}'
     + '@media(max-width:560px){.ukag-jp{padding:0 12px}.ukag-jp form,.ukag-jp form.jq-noshow{grid-template-columns:1fr}.ukag-jp .jq-acts a{width:100%;justify-content:space-between}.ukag-jp .jq-jp-h{grid-template-columns:40px 1fr;padding:18px}.ukag-jp .jq-jp-h .jq-ic{width:40px;height:40px}.ukag-jp .jq-jp-h h2{font-size:23px}.ukag-jp form,.ukag-jp .jq-out,.ukag-jp .jq-lines{padding-left:16px;padding-right:16px}.ukag-jp .jq-msg{padding:0 16px 16px}.ukag-jp table .jq-hm{display:none}}'
+    /* every station extras, Public Transport page only (data-all) */
+    + '.ukag-jp .jq-more{margin-top:26px}.ukag-jp .jq-more h3{margin:22px 0 4px;font:800 24px/1.1 "Barlow Condensed",Barlow,sans-serif;text-transform:uppercase;color:var(--r);padding-left:12px;border-left:4px solid var(--r)}.ukag-jp .jq-more h3:first-child{margin-top:0}'
+    + '.ukag-jp .jq-more>p{margin:6px 0 12px;color:#2C3E4C;font-size:15.5px;line-height:1.5}.ukag-jp .jq-more .jq-hubs{margin-bottom:6px}'
+    + '.ukag-jp .jq-ha a.jq-btn.jq-btn.jq-btn{background:var(--n);color:#fff;font-size:14.5px;padding:9px 13px;border-bottom:3px solid var(--t);transition:background .25s,transform .25s}.ukag-jp .jq-ha a.jq-btn.jq-btn.jq-btn:hover{color:#fff;background:#1D63B7;text-decoration:none;transform:translateY(-2px)}'
+    + '.ukag-jp .jq-own{margin:6px 0 14px}.ukag-jp .jq-own .jq-acts{margin:10px 0 0}'
+    + '.ukag-jp a.jq-chip{color:var(--n);text-decoration:none;font-weight:600;transition:transform .25s}.ukag-jp a.jq-chip:hover{transform:translateY(-2px)}'
+    + '@media(max-width:560px){.ukag-jp .jq-ha a.jq-btn{flex:1 1 100%;text-align:center}}'
     + '@media(prefers-reduced-motion:reduce){.ukag-jp *{transition:none!important;animation:none!important}}';
 
   var ICON = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="6" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2.5" fill="#D74949"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/></svg>';
@@ -553,7 +629,8 @@
   function mount(el) {
     var fixed = el.getAttribute('data-show'); if (fixed === 'pick') fixed = '';
     if (fixed && !SHOWS[fixed]) return;
-    var st = { show: fixed || ORDER[1], o: null, plans: null, sel: 0 };
+    var all = el.getAttribute('data-all') === '1';
+    var st ={ show: fixed || ORDER[1], o: null, plans: null, sel: 0 };
     try { var sv = JSON.parse(localStorage.getItem('ukagJP') || 'null'); if (sv) { st.saved = sv; } } catch (e) {}
     var today = new Date(); var iso = today.toISOString().slice(0, 10);
     var opts = ORDER.map(function (k) { return '<option value="' + k + '">' + esc(SHOWS[k].name) + '</option>'; }).join('');
@@ -574,12 +651,17 @@
     uid++;
     if (fS) fS.value = st.show;
     if (st.saved && st.saved.q) fF.value = st.saved.q;
-    var sync = el.getAttribute('data-sync') && document.getElementById(el.getAttribute('data-sync'));
+    var rn = el.getRootNode ? el.getRootNode() : document, sid = el.getAttribute('data-sync');
+    var sync = sid && ((rn.getElementById && rn.getElementById(sid)) || document.getElementById(sid));
     function setShow(k) { if (!SHOWS[k]) return; st.show = k; if (fS) fS.value = k; fT.value = SHOWS[k].time; drawLines(); if (st.o) go(true); else out.innerHTML = ''; }
     if (fS) fS.addEventListener('change', function () { setShow(fS.value); });
     if (sync && !fixed) { if (SHOWS[sync.value]) setShow(sync.value); sync.addEventListener('change', function () { setShow(sync.value); }); }
 
     function say(h) { msg.innerHTML = h; resize(); }
+    if (all) {
+      var warm = function () { loadAll(); };
+      fF.addEventListener('focus', warm); fF.addEventListener('input', warm);
+    }
     function find(text) {
       text = (text || '').trim(); if (!text) return Promise.reject('empty');
       var pc = text.replace(/\s+/g, '').toUpperCase();
@@ -601,12 +683,29 @@
         var p = r[0]; return { lat: p.latitude, lon: p.longitude, label: p.name_1 + (p.county_unitary ? ', ' + p.county_unitary : (p.region ? ', ' + p.region : '')) };
       }, function () { if (hit) return { lat: STA[hit][1], lon: STA[hit][2], label: STA[hit][0] }; throw 'net'; });
     }
-    function go(keep) {
+    /* data-all: the same search, plus any station in Great Britain by name or code */
+    function stationO(c) { return { lat: ALL[c][1], lon: ALL[c][2], label: ALL[c][0] + ' station', st: c }; }
+    function findAll(text, crs) {
+      return loadAll().then(function () {
+        var t = (text || '').trim();
+        if (ALL && crs && ALL[crs]) return stationO(crs);
+        if (ALL && /^[A-Z]{3}$/.test(t) && ALL[t]) return stationO(t);
+        var exact = ALL && matchAll(t, 1).filter(function (c) { return c === t.toUpperCase() || normName(ALL[c][0]) === normName(t); })[0];
+        return find(text).then(function (o) {
+          if (exact && normName(o.label.split(',')[0]) !== normName(t)) return stationO(exact);
+          return o;
+        }, function (e) {
+          if (e === 'empty' || !ALL) throw e;
+          var m = exact || matchAll(t, 1)[0]; if (m) return stationO(m); throw e;
+        });
+      });
+    }
+    function go(keep, crs) {
       var text = fF.value;
       if (keep && st.o) return draw();
       say('Finding ' + esc(text) + '…');
-      find(text).then(function (o) {
-        st.o = o; st.o.q = text; st.sel = 0;
+      (all ? findAll(text, crs) : find(text)).then(function (o) {
+        st.o = o; st.o.q = o.st ? o.label : text; st.sel = 0;
         try { localStorage.setItem('ukagJP', JSON.stringify({ q: text })); } catch (e) {}
         say(''); draw();
       }, function (e) {
@@ -617,19 +716,67 @@
     }
     function draw() {
       var S = SHOWS[st.show], o = st.o, P = plan(o.lat, o.lon, st.show);
-      if (!P.plans.length) { out.innerHTML = '<p class="jq-note">I couldn’t find a train route from there. The show page has buses, coaches and parking that may suit you better.</p>'; return resize(); }
-      var h = '';
+      if (all && !ALL) loadAll().then(function (a) { if (a && st.o === o) draw(); });
+      var X = all && ALL ? extras(S, o, P) : null;
+      if (!P.plans.length) {
+        if (X) { out.innerHTML = X.none + X.own + X.more; return resize(); }
+        out.innerHTML = '<p class="jq-note">I couldn’t find a train route from there. The show page has buses, coaches and parking that may suit you better.</p>'; return resize();
+      }
+      var h = X ? X.own : '';
       if (P.direct < 8) h += '<p class="jq-note">You are only about ' + Math.max(1, Math.round(P.direct)) + ' miles from the showground, so the local buses, Park and Ride or a taxi on the show page may well be easier than the train. I have still put the train option below.</p>';
       if (P.plans.length > 1) h += '<div class="jq-tabs" role="tablist">' + P.plans.map(function (p, i) {
         var ch = p.rail.legs.filter(function (l) { return !isLink(l.li); }).length - 1;
         return '<button type="button" role="tab" data-i="' + i + '" aria-selected="' + (i === st.sel) + '">Option ' + (i + 1) + '<small>About ' + hm(p.total) + ', ' + (ch < 1 ? 'no changes' : ch + (ch === 1 ? ' change' : ' changes')) + '</small></button>';
       }).join('') + '</div>';
       h += card(P.plans[st.sel] || P.plans[0], S, o);
+      if (X) h += X.more;
       out.innerHTML = h;
       [].forEach.call(out.querySelectorAll('.jq-tabs button'), function (b) { b.addEventListener('click', function () { st.sel = +b.getAttribute('data-i'); draw(); }); });
       var lvc = out.querySelector('.jq-lvc');
-      if (lvc) { fillLive(lvc, resize); clearInterval(st.lt); st.lt = setInterval(function () { if (!document.body.contains(lvc)) return clearInterval(st.lt); fillLive(lvc, resize); }, 60000); }
+      if (lvc) { fillLive(lvc, resize); clearInterval(st.lt); st.lt = setInterval(function () { if (!lvc.isConnected) return clearInterval(st.lt); fillLive(lvc, resize); }, 60000); }
       resize();
+    }
+    /* data-all: your own station, your three nearest stations and the bus from your door */
+    function dist(m) { return m < 0.95 ? 'Under a mile' : (m < 1.5 ? '1 mile' : (m < 10 ? m.toFixed(1).replace(/\.0$/, '') : Math.round(m)) + ' miles'); }
+    function extras(S, o, P) {
+      var a0 = S.arr[0], arrN = ALL[a0.c][0], tt = fT.value || S.time, at = minus(tt, a0.m), sd = showDay(fD.value);
+      var isArr = function (c) { return S.arr.some(function (a) { return a.c === c; }); };
+      var near = nearestAll(o.lat, o.lon, 3), mine = near[0], X = { none: '', own: '', more: '' }, ext = ' <span aria-hidden="true">↗</span>';
+      var oname = /^-?\d+(\.\d+)?,/.test(o.q || '') ? o.label : (o.q || o.label);
+      var dateLine = !sd.typ ? '' : sd.none ? ' Pick your date above for show day times. Until then my links open a typical ' + sd.txt + '.'
+        : ' Train and bus times only go online about 12 weeks before, so for now my links open a typical ' + sd.txt + ' to show you the route.';
+      if (!P.plans.length) X.none = '<p class="jq-note">' + (S.soon ? '<b>Please hold off booking for RIAT</b> until the new travel plan is out. ' : '') + 'You are a long way from the stations on my route map, so I can’t draw this one out for you. National Rail plans trains from every station, so I would start with the buttons below.</p>';
+      var pl = P.plans[st.sel] || P.plans[0];
+      if (mine && !isArr(mine[0]) && (!P.plans.length || (!STA[mine[0]] && pl.startMi - mine[1] > 1))) {
+        var mn = ALL[mine[0]][0];
+        var atSt = o.st === mine[0];
+        X.own = '<div class="jq-note jq-own">' + (atSt ? '' : '<b>Your nearest station is ' + esc(mn) + '</b>, ' + dist(mine[1]).toLowerCase() + ' from ' + esc(oname) + '. ')
+          + (pl && pl.start !== mine[0] ? (atSt ? '<b>' + esc(mn) + '</b> isn’t' : 'It isn’t') + ' on my route map yet, so the plan below starts from ' + esc(STA[pl.start][0]) + '. ' : '')
+          + 'For the exact trains from ' + esc(mn) + ' to ' + esc(arrN) + ', National Rail will plan the whole journey.' + (sd.typ ? '<br>' + dateLine.trim() : '')
+          + '<div class="jq-acts"><a href="' + nrArrive(mine[0], a0.c, sd.iso, at) + '" target="_blank" rel="noopener">Plan this train from ' + esc(mn) + ext + '</a></div></div>';
+      }
+      var rows = near.map(function (n) {
+        var c = n[0], nm = ALL[c][0], ar = isArr(c);
+        return '<div class="jq-hub jq-hub3"><div class="jq-hn"><b>' + esc(nm) + '</b><small>Station code ' + c + '</small></div>'
+          + '<div class="jq-hc"><small>' + (ar ? 'This is a station for ' + esc(S.name) + ', so you are nearly there.' : STA[c] ? 'On my route map too.' : 'Not on my route map yet. National Rail has the exact trains.') + '</small></div>'
+          + '<div class="jq-ht"><b>' + dist(n[1]) + '</b><small>from you</small></div>'
+          + '<div class="jq-ha">' + (ar ? '' : '<a class="jq-btn" href="' + nrArrive(c, a0.c, sd.iso, at) + '" target="_blank" rel="noopener" aria-label="Plan this train from ' + esc(nm) + ' on National Rail">Plan this train' + ext + '</a>')
+          + '<a href="' + live(c) + '" target="_blank" rel="noopener" aria-label="Live departures from ' + esc(nm) + '">Live departures' + ext + '</a>'
+          + '<a href="' + gmaps(o.q || o.label, nm + ' station') + '" target="_blank" rel="noopener" aria-label="Get to ' + esc(nm) + ' station on Google Maps">Get to this station' + ext + '</a></div></div>';
+      }).join('');
+      var BR = window.UKAG_BR && UKAG_BR.map && UKAG_BR.map[st.show], seenB = {}, chips = '';
+      if (BR) Object.keys(BR).forEach(function (k) { BR[k].forEach(function (b) {
+        if (seenB[b[0]]) return; seenB[b[0]] = 1;
+        chips += '<a class="jq-chip" style="--c:' + esc((b[2] && b[2].op1) || '#13293C') + '" href="' + (UKAG_BR.href ? UKAG_BR.href(b[1]) : SITE + 'bus-route?r=' + b[1]) + '" target="_top"><i></i><span>Bus ' + esc(b[0]) + '</span></a>';
+      }); });
+      X.more = '<div class="jq-more"><h3>Your nearest stations</h3><p>The three stations closest to ' + esc(oname) + '. Plan this train opens National Rail with the trains to ' + esc(arrN) + ', arriving by ' + at + ', so you have time for the last bit to the show.' + dateLine + '</p>'
+        + '<div class="jq-hubs">' + rows + '</div>'
+        + '<h3>Bus from my door</h3><p>Traveline has every bus in Great Britain. Tap below and it will plan the buses from ' + esc(oname) + ' to ' + esc(S.name) + ', arriving by ' + esc(tt) + '. Google Maps will mix the buses and trains for you.</p>'
+        + '<div class="jq-acts"><a href="' + traveline(oname, o.lat, o.lon, S.name, S.dest[0], S.dest[1], sd.iso, tt) + '" target="_blank" rel="noopener">Buses from my door on Traveline' + ext + '</a>'
+        + '<a class="jq-alt" href="' + gmaps(o.q || o.label, S.pc || S.dest.join(',')) + '" target="_blank" rel="noopener">Door to show on Google Maps' + ext + '</a></div>'
+        + (chips ? '<p>Near the show, I have route pages with maps, stops and times for these buses.</p><div class="jq-chips">' + chips + '</div>' : '')
+        + '</div>';
+      return X;
     }
     function card(p, S, o) {
       var trains = p.rail.legs.filter(function (l) { return !isLink(l.li); });
@@ -655,7 +802,7 @@
       h += step('#D74949', '#fff', SYM.plane, 'Arrive', esc(S.name), 'Try to arrive about an hour before the flying starts if you want a good spot on the crowd line. Visit the toilet before the displays begin, as the queues build quickly.', false);
       if (early) h += '</ol><p class="jq-note">This is a long journey to get there for ' + esc(fT.value) + '. I would think about travelling the day before and staying nearby, as the first trains of the day may not get you there in time. The show page has places to stay.</p><ol style="display:none">';
       h += '</ol><div class="jq-lvc"><h4><span class="jq-pulse"><i></i>Live</span>Live times for your trains today</h4><p>These come straight from the National Rail live boards and update every minute. They show today’s trains, so on show day open this page on the morning you travel.</p>' + liveHTML(p.rail.legs) + '</div><div class="jq-acts">'
-        + '<a href="' + nrLink(p.start, p.arr.c, fD.value, dep) + '" target="_blank" rel="noopener">Exact times and tickets <span aria-hidden="true">↗</span></a>'
+        + '<a href="' + nrLink(p.start, p.arr.c, all && fD.value ? showDay(fD.value).iso : fD.value, dep) + '" target="_blank" rel="noopener">Exact times and tickets <span aria-hidden="true">↗</span></a>'
         + '<a class="jq-alt" href="' + gmaps(o.q || o.label, sn + ' station') + '" target="_blank" rel="noopener">From my door to ' + esc(sn) + ' <span aria-hidden="true">↗</span></a>'
         + '<a class="jq-alt" href="' + live(p.start) + '" target="_blank" rel="noopener">Live departures, ' + esc(sn) + ' <span aria-hidden="true">↗</span></a>'
         + (S.train ? '<a class="jq-alt" href="' + SITE + S.train + '" target="_top">Train route page for this show <span aria-hidden="true">→</span></a>' : '')
@@ -705,6 +852,19 @@
           + '<div class="jq-ha">' + (legs.length ? '<button type="button" class="jq-lvb" aria-expanded="false"><i></i>Live times</button><a href="' + nrLink(b.from, b.a.c) + '" target="_blank" rel="noopener">Times <span aria-hidden="true">↗</span></a>' : '') + '<button type="button" data-st="' + esc(STA[b.from][0]) + '">Plan from here</button></div>'
           + (legs.length ? '<div class="jq-lvp" hidden>' + liveHTML(legs) + '</div>' : '') + '</div>';
       }
+      /* data-all: any other station in Great Britain that matches the search, in the same rows */
+      function allRows(t, list) {
+        var S = SHOWS[st.show], a0 = S.arr[0], got = {};
+        list.forEach(function (H) { H[1].forEach(function (c) { got[c] = 1; }); });
+        return matchAll(t, 8).filter(function (c) { return !got[c]; }).slice(0, list.length ? 3 : 5).map(function (c) {
+          var nm = ALL[c][0], ar = S.arr.some(function (a) { return a.c === c; });
+          return '<div class="jq-hub"><div class="jq-hn"><b>' + esc(nm) + '</b><small>Station code ' + c + '</small></div>'
+            + '<div class="jq-hc"><small>' + (ar ? 'This is a station for ' + esc(S.name) + '.' : STA[c] ? 'On my route map. Tap Plan from here and I will draw it out.' : 'Not on my route map yet. Times opens National Rail with the exact trains to ' + esc(ALL[a0.c][0]) + '.') + '</small></div>'
+            + '<div class="jq-ht"></div><div class="jq-ha">' + (ar ? '' : '<a href="' + nrLink(c, a0.c) + '" target="_blank" rel="noopener" aria-label="Train times from ' + esc(nm) + ' on National Rail">Times <span aria-hidden="true">↗</span></a>')
+            + '<button type="button" data-crs="' + c + '" data-st="' + esc(nm) + '">Plan from here</button></div></div>';
+        }).join('');
+      }
+      if (all) hs.addEventListener('focus', function () { loadAll(); });
       function drawHubs() {
         var t = (hs.value || '').trim().toLowerCase(), list = [];
         if (t) {
@@ -712,18 +872,22 @@
           HUBS.forEach(function (R) { R[1].forEach(function (H) { if (seen2[H[0]]) return; var m = H[0].toLowerCase().indexOf(t) >= 0 || H[1].some(function (c) { return STA[c][0].toLowerCase().indexOf(t) >= 0; }); if (m) { seen2[H[0]] = 1; list.push(H); } }); });
         } else list = HUBS[reg][1];
         var h = list.map(hubRow).join('');
+        if (all && t) {
+          if (ALL) h += allRows(t, list);
+          else loadAll().then(function (a) { if (a && (hs.value || '').trim().toLowerCase() === t) drawHubs(); });
+        }
         box.innerHTML = h || '<p class="jq-none">I haven’t got that station on the board yet. Type your town or postcode into the planner above and it will find your nearest big station for you.</p>';
         [].forEach.call(box.querySelectorAll('.jq-lvb'), function (bt) {
           bt.addEventListener('click', function () {
             var pn = bt.closest('.jq-hub').querySelector('.jq-lvp'), open = pn.hidden;
             pn.hidden = !open; bt.setAttribute('aria-expanded', open);
-            if (open) { fillLive(pn, resize); clearInterval(pn._t); pn._t = setInterval(function () { if (pn.hidden || !document.body.contains(pn)) return clearInterval(pn._t); fillLive(pn, resize); }, 60000); }
+            if (open) { fillLive(pn, resize); clearInterval(pn._t); pn._t = setInterval(function () { if (pn.hidden || !pn.isConnected) return clearInterval(pn._t); fillLive(pn, resize); }, 60000); }
             resize();
           });
         });
         [].forEach.call(box.querySelectorAll('button[data-st]'), function (bt) {
           bt.addEventListener('click', function () {
-            fF.value = bt.getAttribute('data-st'); st.sel = 0; go(false);
+            fF.value = bt.getAttribute('data-st'); st.sel = 0; go(false, bt.getAttribute('data-crs'));
             try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); }
           });
         });
@@ -764,15 +928,29 @@
   var uid = 0;
   function resize() { try { window.dispatchEvent(new Event('resize')); if (window.parent !== window) window.parent.postMessage({ type: 'ukag-height', h: document.documentElement.scrollHeight }, '*'); } catch (e) {} }
   function init() {
-    if (!document.getElementById('ukag-jp-css')) { var s = document.createElement('style'); s.id = 'ukag-jp-css'; s.textContent = CSS; document.head.appendChild(s); }
-    [].forEach.call(document.querySelectorAll('.ukag-jp:not([data-on])'), function (el) { el.setAttribute('data-on', '1'); mount(el); });
+    /* on the live site the page sits inside the airshow-page element's shadow root, which
+       document.querySelectorAll can't see, so look in there too and put the styles beside the box */
+    roots().forEach(function (r) {
+      var boxes = r.querySelectorAll('.ukag-jp:not([data-on])'); if (!boxes.length) return;
+      var doc = r.nodeType === 9;
+      if (!(doc ? r.getElementById('ukag-jp-css') : r.querySelector('#ukag-jp-css'))) { var s = document.createElement('style'); s.id = 'ukag-jp-css'; s.textContent = CSS; (doc ? r.head : r).appendChild(s); }
+      [].forEach.call(boxes, function (el) { el.setAttribute('data-on', '1'); mount(el); });
+    });
   }
+  function roots() {
+    var out = [document];
+    try { [].forEach.call(document.querySelectorAll('airshow-page'), function (h) { if (h.shadowRoot) out.push(h.shadowRoot); }); } catch (e) {}
+    return out;
+  }
+  function pending() { return roots().some(function (r) { return !!r.querySelector('.ukag-jp:not([data-on])'); }); }
   window.UKAG_JP = { init: init, route: route, plan: plan, hubRoute: hubRoute, HUBS: HUBS, STA: STA, LINES: LINES, SHOWS: SHOWS };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   /* the Wix page element can add the guide after this script has run, so watch for new boxes too */
   try {
-    var mo = new MutationObserver(function () { if (document.querySelector('.ukag-jp:not([data-on])')) init(); });
+    var mo = new MutationObserver(function () { if (pending()) init(); });
     mo.observe(document.documentElement, { childList: true, subtree: true });
-    setTimeout(function () { mo.disconnect(); }, 120000);
+    /* changes inside a shadow root don't reach that watcher, so check every second as well */
+    var poll = setInterval(function () { if (pending()) init(); }, 1000);
+    setTimeout(function () { mo.disconnect(); clearInterval(poll); }, 120000);
   } catch (e) {}
 })();

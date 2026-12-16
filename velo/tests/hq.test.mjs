@@ -64,7 +64,7 @@ test("every other HQ read and action refuses anyone who is not the admin, and ch
   put("ForumProfiles", [{ _id: "fp1", memberId: "m2", title: "Sam" }]);
   const before = JSON.stringify(world.tables);
   const calls = Object.keys(hq).filter((k) => k !== "getAdminHome");
-  assert.equal(calls.length, 9);
+  assert.equal(calls.length, 12);
   for (const name of calls) {
     world.member = null;
     bad(await hq[name]({ id: "u1", a: "live", memberId: "m2", blocked: true, audience: "all", heading: "Hi", kind: "thread" }), /Please log in first/);
@@ -346,4 +346,60 @@ test("the HQ page loads its scripts in the order the Volunteers tab needs", () =
     assert.match(html, new RegExp(`id="${id}"`), `team-admin.js needs #${id}`);
   }
   assert.match(html, /<!-- mobile-fit -->\s*<\/body>/);
+});
+
+/* ---------- private messages and reported chats ---------- */
+
+test("a message to one member lands in their chat with me, the way the site's own messaging stores it", async () => {
+  asAdmin();
+  const pat = "a1b2c3d4-0000-4000-8000-000000000001";
+  put("Members/PrivateMembersData", [{ _id: pat, firstName: "Pat", lastName: "Example" }]);
+  bad(await hq.sendMemberMessage({ memberId: pat, body: "" }), /Write the message first/);
+  bad(await hq.sendMemberMessage({ memberId: "not-a-member", body: "Hello" }), /Pick who the message goes to/);
+  bad(await hq.sendMemberMessage({ memberId: "a1b2c3d4-0000-4000-8000-000000000999", body: "Hello" }), /could not find that member/);
+  good(await hq.sendMemberMessage({ memberId: pat, body: "Hello Pat, thanks for helping at Duxford." }));
+  const key = ["jack", pat].sort().join("|");
+  let chats = rows("MemberChats");
+  assert.equal(chats.length, 1);
+  assert.equal(chats[0].chatKey, key);
+  assert.deepEqual(chats[0].memberIds, ["jack", pat].sort());
+  assert.deepEqual(chats[0].unreadFor, [pat]);
+  assert.equal(chats[0].lastFrom, "jack");
+  assert.equal(chats[0].reported, false);
+  assert.match(chats[0].title, /^(Jack Example and Pat Example|Pat Example and Jack Example)$/);
+  const msgs = rows("MemberMessages");
+  assert.equal(msgs.length, 1);
+  assert.equal(msgs[0].title, "Jack Example to Pat Example");
+  assert.equal(msgs[0].chatKey, key);
+  assert.equal(msgs[0].toId, pat);
+  assert.equal(msgs[0].read, false);
+  // a second message reuses the same chat and shows it again if Pat had hidden it
+  chats[0].hiddenFor = [pat];
+  good(await hq.sendMemberMessage({ memberId: pat, body: "One more thing." }));
+  chats = rows("MemberChats");
+  assert.equal(chats.length, 1);
+  assert.deepEqual(chats[0].hiddenFor, []);
+  assert.equal(chats[0].lastBody, "One more thing.");
+  assert.equal(rows("MemberMessages").length, 2);
+});
+
+test("reported chats list both people and the last messages, and Dealt with clears the report", async () => {
+  asAdmin();
+  const a = "a1b2c3d4-0000-4000-8000-00000000000a";
+  const b = "a1b2c3d4-0000-4000-8000-00000000000b";
+  put("Members/PrivateMembersData", [{ _id: a, firstName: "Isla" }, { _id: b, firstName: "Danny" }]);
+  put("MemberChats", [
+    { _id: "c1", chatKey: a + "|" + b, memberIds: [a, b], reported: true, title: "Isla and Danny" },
+    { _id: "c2", chatKey: "x|y", memberIds: ["x", "y"], reported: false, title: "Quiet chat" }
+  ]);
+  put("MemberMessages", [
+    { chatKey: a + "|" + b, fromId: a, toId: b, body: "Are you going to Cosford?" },
+    { chatKey: a + "|" + b, fromId: b, toId: a, body: "<b>Yes</b>" }
+  ]);
+  const list = good(await hq.getReportedChats());
+  assert.equal(list.length, 1);
+  assert.deepEqual(list[0].people.map((p) => p.name).sort(), ["Danny", "Isla"]);
+  assert.equal(list[0].messages.length, 2);
+  good(await hq.clearChatReported({ chatId: "c1" }));
+  assert.equal(good(await hq.getReportedChats()).length, 0);
 });

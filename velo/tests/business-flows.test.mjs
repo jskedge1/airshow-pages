@@ -87,6 +87,22 @@ test("headcorn, gransden and little-gransden are all accepted and stored under t
   assert.equal((await traders.getShowTraders("headcorn")).name, "Headcorn International Airshow");
 });
 
+test("on a show page Headliners come first, then traders boosted for that show, then everyone else", async () => {
+  const at = (id) => (rows("Traders").find((t) => t.title === id) || {})._id;
+  for (const name of ["Apple Stall", "Boosted Bakes", "Top Teas"]) {
+    good(await signUp({ name, email: `${name.split(" ")[0].toLowerCase()}@x.example`, shows: [{ showId: "duxford", dates: "Sat 22 May" }, { showId: "riat", dates: "Fri 16 Jul" }] }));
+    good(await approve(at(name)));
+  }
+  world.tables.Traders.get(at("Boosted Bakes")).boosts = ["duxford"];
+  world.tables.Traders.get(at("Top Teas")).plan = "headliner";
+  const names = async (show) => (await traders.getShowTraders(show)).traders.map((t) => t.name);
+  assert.deepEqual(await names("duxford"), ["Top Teas", "Boosted Bakes", "Apple Stall"]);
+  assert.deepEqual(await names("riat"), ["Top Teas", "Apple Stall", "Boosted Bakes"], "the boost is for Duxford only");
+  world.tables.Traders.get(at("Top Teas")).boosts = ["riat"];
+  world.tables.Traders.get(at("Top Teas")).plan = "headliner";
+  assert.deepEqual((await traders.getShowTraders("riat")).traders.find((t) => t.name === "Top Teas").boosted, [], "a Headliner needs no boost");
+});
+
 test("a show that does not exist is still refused", async () => {
   bad(await signUp({ shows: [{ showId: "nowhere", dates: "Sat 1 May" }] }), /choose an airshow/);
   assert.equal(rows("Traders").length, 0);
@@ -151,7 +167,7 @@ test("sent back: they get Jack's note, and Jack hears when they try again", asyn
   assert.equal(mailTo(JACK, "New trader to check").length, 2);
 });
 
-for (const [plan, name, price] of [["flypast", "Flypast", 19], ["headliner", "Headliner", 49], ["team", "Display Team", 129], ["finale", "Finale", 249]]) {
+for (const [plan, name, price] of [["flypast", "Flypast", 19], ["headliner", "Headliner", 49], ["team", "Display Team", 99], ["finale", "Finale", 249]]) {
   test(`paid plan ${name}: link emailed after approval, plan changes only once £${price} is paid`, async () => {
     openPayments();
     good(await signUp({ plan }));
@@ -282,7 +298,7 @@ test("an advert goes all the way from enquiry to approved", async () => {
   assert.match(mailTo(HOTEL.email, "Your advert booking")[0].text, /Happy to have you\./);
 
   let view = good(await biz.getBooking(privateLink()));
-  assert.deepEqual([view.stage, view.amount, view.payUrl], ["accepted", 49, ""]);
+  assert.deepEqual([view.stage, view.amount, view.payUrl], ["accepted", 29, ""], "Headcorn is not a major guide");
   view = good(await agree());
   assert.deepEqual([view.stage, view.payUrl], ["agreed", "https://pay.example/link-1"]);
   const b = one("AdvertBookings");
@@ -308,7 +324,7 @@ test("an advert goes all the way from enquiry to approved", async () => {
   bad(await asJack(() => biz.approveArtwork({ id, round: 1 })), /newer artwork/); // an old tab
   good(await asJack(() => biz.approveArtwork({ id, round: 2 })));
   assert.equal(stage(), "approved");
-  assert.match(mailTo(HOTEL.email, "Your advert is approved")[0].text, /1 March to 31 October 2027/);
+  assert.match(mailTo(HOTEL.email, "Your advert is approved")[0].text, /It runs for 12 months, until 9 January 2028\./);
 });
 
 test("every private link sent so far keeps working", async () => {
@@ -408,7 +424,36 @@ test("packages: guide limits, fixed prices and Jack's amount for the main partne
   bad(await accept({ package: "main", amount: "lots" }), /from £699/);
   good(await accept({ package: "featured", guides: ["gransden"], amount: 1 }));
   const b = one("AdvertBookings");
-  assert.deepEqual([b.package, b.amount, b.guides], ["featured", 129, ["little-gransden"]]);
+  assert.deepEqual([b.package, b.amount, b.guides], ["featured", 99, ["little-gransden"]]);
+});
+
+test("a Guide Listing on a major guide is £49, and a founding partner pays half", async () => {
+  openPayments();
+  good(await enquire({ package: "Not sure yet", wanted: "founding" }));
+  assert.equal(one("AdvertBookings").requestedPackage, "founding");
+  assert.match(mailTo(HOTEL.email, "I have your advertising enquiry")[0].text, /Founding partner, package to agree/);
+  good(await accept({ guides: ["riat"], founding: true }));
+  const b = one("AdvertBookings");
+  assert.deepEqual([b.package, b.amount, b.foundingPartner], ["listing", 24.5, true]);
+  assert.match(mailTo(HOTEL.email, "Your advert booking")[0].text, /£24\.50 for 12 months, founding partner half price/);
+  good(await agree());
+  const item = world.links.get("link-1").ecomPaymentLink.lineItems[0].customItem;
+  assert.deepEqual([item.price, item.name], ["24.50", "Guide Listing, 12 months"]);
+});
+
+test("a free Basic listing goes straight in, with nothing to agree or pay", async () => {
+  openPayments();
+  good(await enquire({ package: "Not sure yet", wanted: "basic" }));
+  assert.match(mailTo(HOTEL.email, "I have your advertising enquiry")[0].text, /Basic listings are free/);
+  const r = good(await accept({ package: "basic", guides: ["riat"], founding: true }));
+  assert.equal(r.free, true);
+  const b = one("AdvertBookings");
+  assert.deepEqual([b.stage, b.amount, b.foundingPartner], ["approved", 0, false]);
+  assert.equal(mailTo(HOTEL.email, "Your free listing").length, 1);
+  assert.match(mailTo(HOTEL.email, "Your free listing")[0].text, /Runs until/);
+  await runBusinessJobs();
+  assert.equal(world.links.size, 0, "no payment link");
+  assert.equal(rows("BusinessPayments").length, 0);
 });
 
 test("the main partner pays what Jack set", async () => {
@@ -644,7 +689,7 @@ test("season end: one notice 30 days before, then plans go back to free and nobo
   later(1);
   await runBusinessJobs();
   const notices = world.emails.filter((e) => /ends on 31 October/.test(e.subject));
-  assert.equal(notices.length, 3);
+  assert.equal(notices.length, 2, "the two traders; the advert runs 12 months from going live");
   for (const n of notices) assert.match(n.text, /Nothing renews by itself and nothing will be charged\./);
   assert.match(notices.find((n) => n.to === "fudge@x.example").text, /£12 a season for you from 2028/);
 
@@ -654,8 +699,29 @@ test("season end: one notice 30 days before, then plans go back to free and nobo
   goTo(Date.UTC(2027, 10, 1, 1));
   await runBusinessJobs();
   assert.deepEqual(rows("Traders").map((t) => [t.plan, t.status]), [["free", "live"], ["free", "live"]]);
-  assert.equal(stage(), "ended");
+  assert.equal(stage(), "approved", "the advert went live on 10 January 2027, so it runs to 9 January 2028");
   assert.equal(world.links.size, links, "no new payment links");
+});
+
+test("an advert ends 12 months after it went live, with one notice 30 days before", async () => {
+  openPayments();
+  await approvedBooking();
+  goTo(Date.UTC(2027, 11, 9, 12));
+  await runBusinessJobs();
+  assert.equal(world.emails.filter((e) => /Your advert ends on/.test(e.subject)).length, 0, "not yet");
+  goTo(Date.UTC(2027, 11, 10, 12));
+  await runBusinessJobs();
+  later(1);
+  await runBusinessJobs();
+  const notices = world.emails.filter((e) => /Your advert ends on 9 January 2028/.test(e.subject));
+  assert.equal(notices.length, 1);
+  assert.match(notices[0].text, /Nothing renews by itself and nothing will be charged\./);
+  goTo(Date.UTC(2028, 0, 9, 23));
+  await runBusinessJobs();
+  assert.equal(stage(), "approved", "still on for the last day");
+  goTo(Date.UTC(2028, 0, 10, 1));
+  await runBusinessJobs();
+  assert.equal(stage(), "ended");
 });
 
 async function approvedBooking() {

@@ -44,7 +44,7 @@ Set all five to **admin only for read, create, update and delete**. The field ID
 |---|---|
 | title, reference, stage, business, contactName, contactEmail, phone, website, category, requestedPackage, message, package, note, declineNote, agreedName, termsVersion, artworkNote | Text |
 | season, amount, artworkRound | Number |
-| confirmedTrader | Boolean |
+| confirmedTrader, foundingPartner | Boolean |
 | submittedDate, acceptedDate, agreedDate, paidDate, artworkDate, approvedDate | Date and time |
 | requestedGuides, guides, uploads | Array |
 | artwork | Object |

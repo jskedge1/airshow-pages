@@ -8,6 +8,8 @@ import xml.etree.ElementTree as ET
 here = os.path.dirname(os.path.abspath(__file__)); os.chdir(here)
 sys.path.append(os.path.join(here, '..', 'duxford-tools'))
 sys.path.insert(0, here)
+sys.path.insert(0, os.path.join(here, '..'))
+from pack_data import read_data, write_data  # Headcorn and Shuttleworth DATA is packed
 from parse2 import calls as parse_calls
 from scrape import leg_url  # noqa: E402  (scrape.py only runs its jobs when called directly)
 
@@ -63,8 +65,7 @@ POS = {}
 for f in glob.glob('../*-data.json'):
     for s in json.load(open(f))['stops']: POS.setdefault(s[0], (s[1], s[2]))
 for f in ['../../train-routes/headcorn.html', '../../train-routes/shuttleworth.html']:
-    t = open(f).read(); i = t.index('var DATA=') + 9
-    for s in json.JSONDecoder().raw_decode(t[i:])[0]['stops']: POS.setdefault(s[0], (s[1], s[2]))
+    for s in read_data(open(f).read())[0]['stops']: POS.setdefault(s[0], (s[1], s[2]))
 nodes = {}; adj = {}; OSMST = {}
 for f in glob.glob('osm/r*.xml'):
     r = ET.parse(f).getroot()
@@ -123,7 +124,7 @@ def load_segs(D):
         i, j = map(int, k.split('|')); SEGN.setdefault((D['stops'][i][0], D['stops'][j][0]), v)
 for f in glob.glob('../*-data.json'): load_segs(json.load(open(f)))
 for f in ['../../train-routes/headcorn.html', '../../train-routes/shuttleworth.html']:
-    t = open(f).read(); i = t.index('var DATA=') + 9; load_segs(json.JSONDecoder().raw_decode(t[i:])[0])
+    load_segs(read_data(open(f).read())[0])
 
 # ---------- journeys
 def leg_calls(g):
@@ -218,8 +219,7 @@ def opname(info, op):
 def build(show):
     cfg = SH[show]; embedded = show in ('headcorn', 'shuttleworth')
     if embedded:
-        page = open(f'../../train-routes/{show}.html').read(); i0 = page.index('var DATA=') + 9
-        D, n = json.JSONDecoder().raw_decode(page[i0:]); i1 = i0 + n
+        page = open(f'../../train-routes/{show}.html').read(); D, i0, i1 = read_data(page)
     else:
         D = json.load(open(f'../{show}-data.json'))
     D['hubs'] = [h for h in D['hubs'] if h.get('group') != 'c2c']
@@ -336,7 +336,7 @@ def build(show):
                         else: straight.append((a, b))
     # trips keep the stop list positions the template expects
     if embedded:
-        page = page[:i0] + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + page[i1:]
+        page = write_data(page, D, i0, i1)  # packed again (pack_data.py)
         open(f'../../train-routes/{show}.html', 'w').write(page)
     else:
         json.dump(D, open(f'../{show}-data.json', 'w'), ensure_ascii=False, separators=(',', ':'))

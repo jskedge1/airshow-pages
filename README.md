@@ -44,7 +44,7 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 | Train to Cambridge for IWM Duxford, Greater Anglia plus every train that gets to Cambridge, with the free Air Show shuttle (no Wix page yet; planned /train-to-duxford; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/duxford.html |
 | Train to Swansea, Transport for Wales and GWR train route page for the Wales National Airshow (Wix page /train-to-swansea, hidden from the menu; opened by the "Train route details" button in the Wales page's Train to Swansea topic; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/wales.html |
 | Train to Shuttleworth, Thameslink and Great Northern train route page to Biggleswade for the Shuttleworth air shows, seventeen stations including Gatwick, East Croydon, London Bridge, Blackfriars and Farringdon, plus Greater Anglia from Ipswich, Bury St Edmunds, Norwich and Stansted Airport (in GA red), with the 2027 Shuttleworth shuttle bus times built into each journey, in Thameslink pink (no Wix page yet: opened in a new tab by the "Train route details" button in the Shuttleworth page's train and shuttle bus topics, and by the "Train route and live times" link above its train times; built in a Claude session, not from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/shuttleworth.html |
-| Train to Headcorn, Southeastern train route page for the Headcorn International Airshow, twelve stations across London and Kent in Southeastern blues (no Wix page yet: opened in a new tab by the "Train route details" button in the Headcorn page's Headcorn station topic; built in a Claude session, not from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/headcorn.html |
+| Train to Headcorn, Southeastern train route page for the Headcorn International Airshow, twelve stations across London and Kent in Southeastern blues (no Wix page yet: opened in a new tab by the "Train route details" button in the Headcorn page's Headcorn station topic; built in a Claude session, not from train-routes-src/; since 16 Dec 2026 its timetable DATA is packed by `train-routes-src/pack_data.py`, 12.6 MB down to 4.0 MB and 1.5 MB down to 0.8 MB to download; to edit times, rebuild the page with the full DATA and run the script again) | https://jskedge1.github.io/airshow-pages/train-routes/headcorn.html |
 | Train to RIAT (Wix page /train-to-riat, hidden from the menu). Since 5 Nov 2026 a short retired notice: RIAT moves from RAF Fairford to MOD Boscombe Down from 2027, so the Swindon, Cheltenham and Kemble plans, bus 76 and bus 77 pages now say so and link to /riat. The old Fairford pages and their train-routes-src files are in backups/riat-fairford-routes-2026-11-05/. Build new route pages once the Boscombe Down travel plan is out | https://jskedge1.github.io/airshow-pages/train-routes/riat.html |
 | Airshow Questions and Answers (planning guide, Wix page /airshow-questions, added 30 Oct 2026; built from qa-src/) | https://jskedge1.github.io/airshow-pages/questions-and-answers.html |
 | Airshow Security and Bag Searches (planning guide, Wix page /airshow-security, photos in security-img/) | https://jskedge1.github.io/airshow-pages/airshow-security.html |
@@ -175,7 +175,7 @@ No page yet (no buses on any show day in the current timetable): 1 Blackpool, 18
 ## Seafront Information map and tides (27 Oct 2026)
 
 The six seafront show pages (camping-layout/eastbourne, clacton, southport, blackpool, ayr and wales) have the "Coastal command" block at the top of Seafront Information: the `<sf-command data-show="...">` element, defined by the `seafront-command` script at the end of each page. It holds its own styles inside a shadow root, so it can't clash with the page. It shows the satellite map (camping-layout/img/sf-map-<show>.webp, imagery © Esri, Maxar, Earthstar Geographics, credit kept in the map corner), Pick Your Pitch, the 2027 show day tide chart, the beach side view, the sea wall answer, springs or neaps, the beach facts and Jack's tip. It replaced the old Pick Your Pitch and Tides And The Beach tabs; the tabs below now start at Sea Mist And Wind.
-Show day tide times are worked out from a tide model checked against published tables, so they are approximate (about half an hour). Blackpool, Southport and Wales use expected dates until 2027 is confirmed: change the dates in the block's data and re-run the tide numbers when they are announced.
+Show day tide times are worked out from a tide model checked against published tables, so they are approximate (about half an hour). Southport uses expected dates until 2027 is confirmed (Blackpool moved to its confirmed dates, 7 and 8 August 2027, on 16 Dec 2026): change the dates in the block's data and re-run the tide numbers when they are announced.
 
 ## AI generated guide images
 
@@ -531,21 +531,29 @@ Added 30 Oct 2026. Same template, in GWR greens (#1F8A5B, gold #C9A44C, dark #0E
 - Wix: page /train-to-riat, hidden from the menu, copy of Train to Clacton, one HTML embed set to the address above, 8100 tall on desktop and 15100 on mobile (tallest measured 8004 and 15018 on 30 Oct 2026). The RIAT page (`camping-layout/riat.html`) shows a "Train route details" button in the Train to Swindon and shuttle topic.
 - 30 Oct 2026 (evening): now covers every day of the week (Monday to Wednesday use the Thursday timetable; shuttles only run Friday to Sunday, other days say so) and three ways in, each its own file with a "Choose your way in" bar linking them: `riat.html` (Swindon Shuttle), `riat-cheltenham.html` (train to Cheltenham Spa, taxi to the racecourse, Cheltenham Park and Ride: hourly, Friday 07:30 and 08:30, weekend 06:45 to 09:45; back Friday 17:00 and 18:00, weekend 16:30 to 19:30; about 1 hour 30 minutes) and `riat-kemble.html` (train to Kemble, taxi to the free South Cerney Fast Track, buses Friday 07:00 to 18:15 and weekend 06:15 to 19:45; the 20 minute ride is an estimate). Built from `riat-cheltenham-cfg.json`/`-data.json` with `cheltenham-tools/`, and `riat-kemble-cfg.json`/`-data.json` with `kemble-tools/`. Template additions: shuttle times per day with their own frequency (`there`/`back` keyed by day, optional third value in minutes), a taxi leg (`pre`, drawn dotted on the map), configurable wording (`word`, `short`, `jump`, `getThere`, `getBack`, `legName`, `thereHead`, `daysText`, `offDay`), `ways` for the switch bar and `defaultDay`. The Wix box is now 8600 tall on desktop and 16400 on mobile (tallest is the Kemble planner, 8403 and 16194, after its taxi firms box was added on 30 Oct 2026; firms come from the RIAT page list, `bus.taxis` in its cfg).
 
-## Trader plans and advert prices (30 Oct 2026)
+## Trader plans and advert prices (updated 15 Dec 2026)
 
-One ladder, used on Advertise With Us and in the Trader Hub. Each trader plan from Headliner up includes the advert package at the same price.
+One ladder, used on Advertise With Us, the traders directory, the Trader Hub and My Profile. The backend price list is
+`velo/backend/business-core.js` (TRADER_PLANS and PACKAGES), and `velo/tests` checks it matches the page.
 
 | Trader plan | Price | Includes |
 |---|---|---|
 | Static Display | Free | Card in the directory |
 | Flypast | £19 a season (founding traders free for 2027, then £12 locked in) | Full directory card |
-| Headliner | £49 a season | Guide Listing advert in one show guide |
-| Display Team | £129 a season | Featured Partner advert in one show guide |
-| Finale | £249 a season | Regional Partner adverts in up to three show guides |
-| Show boost | £5 a show | Top of one show's trader list for the weekend |
+| Headliner | £49 a season | Guide Listing advert in one show guide; Headliners and above take turns in the top spots |
+| Display Team | £99 a season | Featured Partner advert in one show guide |
+| Finale | £249 a season | Featured adverts in every show guide for the shows they attend |
+| Show boost | £10 a show | Static Display and Flypast only: just below the Headliners on one show's list for the weekend. Arranged by email; add the show id to the trader's `boosts` field (Array) in the Traders collection, for example `["riat"]` |
 
-Advert packages for businesses off the airfield: Guide Listing £49 (was Business Listing), Featured Partner £129, Regional Partner £249, Main Website Partner from £699. Every advert is labelled as an advert.
-The backend (velo/backend/traders.web.js) only takes the plans free, founding, flypast and headliner from the sign up form; Display Team and Finale come through the enquiry form.
+Order on each show page: Headliner, Display Team and Finale first (their order changes each day), then traders boosted
+for that show, then everyone else A to Z.
+
+Packages for businesses off the airfield, each for 12 months from the day it goes live: Basic listing free (no payment or
+artwork, it goes straight to Approved and Jack adds it by hand), Guide Listing £29, or £49 on the major guides (RIAT, IWM
+Duxford, The RAF Air Show, Eastbourne, Wales and the photography guides: MAJOR_GUIDES), Featured Partner £99, Regional
+Partner £249, Main Website Partner by agreement (from £699, not shown on the page). Founding partners: the first 10 local
+businesses get half price for their first year; Jack ticks "Founding partner" when he accepts, and the booking saves
+`foundingPartner`. Every advert is labelled as an advert.
 
 ## Planning guides reading order (27 Nov 2026)
 
@@ -661,7 +669,7 @@ Every hq.web.js call checks the member is logged in and is the site admin (Admin
 Wix secret `adminLoginEmail`; no email is written in the code). Scripts: `admin/hq.js` draws the page and
 `admin/hq-demo.js` answers with made up example people when the page is opened outside Wix. Tests:
 `velo/tests/hq.test.mjs`. Add `#members`, `#forum` and so on to the address to open a tab.
-Before pasting site-admin.js into Wix, check the live forum.web.js exports reportedChats, clearChatReport and sendMessage.
+From forum.web.js the page code imports only adminOverview and adminAction, the same two the forum page uses. Private messages to one member and reported chats are handled in hq.web.js (sendMemberMessage, getReportedChats, clearChatReported), writing MemberChats and MemberMessages the way the site's own messaging stores them: chatKey is the two member ids in order joined by |, the chat title is "Name and Name", each message title is "Name to Name".
 
 ## London stations on every train page (3 Nov 2026)
 
@@ -858,3 +866,4 @@ The official site confirmed Sunday 13 June 2027, tickets on sale from Friday 27 
 - Starting settings answer buttons (3 Dec 2026): in the Photography section's Shooting menu the six answers sat in one row beside the question, and only wrapped below 900px. The site lays tablets out 980px wide, so on iPads the words were squashed onto three lines, and onto two on desktop. From 901px the answers now sit three to a row (two for a two answer question) and from 761px two to a row, so every answer is on one line. Phones are unchanged. The rule is at the end of the Starting settings block in every `previews/<show>-new-design-src/new-design.css` and was added to the twelve `camping-layout/<show>.html` pages by hand in the same form, because a rebuild would also undo the edits made straight to those pages.
 - Ayr (3 Dec 2026): the Ayr build never ran `previews/wixsafe.py`, so the rebuild on 29 Nov put its rules back as `html.nz body ...` and the live Ayr page showed the old look inside the site. `previews/ayr-new-design-src/build.py` now runs it like the other eleven, and `camping-layout/ayr.html` was put through `wix_safe` as it stood. Quick check for any show page: `grep -c 'html.nz body' camping-layout/<show>.html` must be 0.
 - Pip's loading screen (`pip/pip-loader.js`) waits for the show page to be ready on the 13 show page addresses (up to 9 seconds) instead of hiding at 3 seconds.
+- Train page timetables are packed (16 Dec 2026): `train-routes-src/pack_data.py` stores repeated text and blocks in each page's `var DATA=` once, and a small function in front of it rebuilds exactly the same DATA when the page opens. All 12 train pages are packed (Headcorn 12.6 to 4.0 MB, Shuttleworth 10.2 to 3.4 MB, Eastbourne 11.6 to 5.8 MB, Midlands 10.3 to 5.4 MB; the rest roughly a third smaller). `build.py` packs every page it builds, so `<show>-data.json` stays plain JSON. Headcorn and Shuttleworth also drop `DATA.hubs`, a spare copy the page replaces with `byDay[0]` on load. Any tool that reads or changes a page's DATA must use `read_data()` and `write_data()` from `pack_data.py` (build_hubs.py, build_c2c.py and patch_embedded.py do), not `json.JSONDecoder().raw_decode` on the page.

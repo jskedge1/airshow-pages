@@ -50,6 +50,8 @@ const C = {
   contactForm: "contactForm",
   crowd: "CrowdReports",
   uploads: "ProgrammeUploads",
+  chats: "MemberChats",
+  messages: "MemberMessages",
   log: "AdminLog"
 };
 
@@ -610,4 +612,101 @@ export const decideUpload = webMethod(Permissions.Anyone, (input) => wrap(async 
   await wixData.update(C.uploads, Object.assign({}, item, { status, reviewedOn: new Date() }), OPTS);
   await addLog("Changed", "Show Day programme photo " + (status === "Live" ? "put live" : "removed") + ": " + clean(item.title || "", 80), "Show Day");
   return { id: item._id, status };
+}));
+
+/* ---------- member messages: private chats, as the site's own messaging stores them ---------- */
+// A chat is one MemberChats row per pair of members. chatKey is the two member ids in order, joined
+// by "|", memberIds holds the same two ids in the same order, and the title reads "Name and Name".
+// Each message is one MemberMessages row titled "Name to Name". unreadFor holds whoever has not read
+// it yet, sentBy everyone who has written in it, hiddenFor anyone who has hidden it from their list.
+
+const CHAT_BODY_MAX = 2000;
+
+async function nameById(id) {
+  const rows = await find(C.members, (q) => q.eq("_id", id), 1);
+  return rows.length ? memberName(rows[0]) : "";
+}
+
+function addId(list, id) {
+  const out = Array.isArray(list) ? list.slice() : [];
+  if (out.indexOf(id) === -1) out.push(id);
+  return out;
+}
+
+export const sendMemberMessage = webMethod(Permissions.Anyone, (input) => wrap(async () => {
+  const me = await requireAdmin();
+  const myId = me._id;
+  const toId = clean(input && input.memberId, 60);
+  const body = clean(input && input.body, CHAT_BODY_MAX);
+  if (!/^[0-9a-f-]{36}$/i.test(toId)) fail("Pick who the message goes to.");
+  if (toId === myId) fail("That is my own account.");
+  if (body.length < 2) fail("Write the message first.");
+  const theirName = await nameById(toId);
+  if (!theirName) fail("I could not find that member.");
+  const myName = memberName(me);
+  const pair = [myId, toId].sort();
+  const chatKey = pair.join("|");
+  const names = pair.map((id) => (id === myId ? myName : theirName));
+  const now = new Date();
+  const found = await wixData.query(C.chats).eq("chatKey", chatKey).limit(1).find(OPTS);
+  let chat = found.items[0];
+  if (chat) {
+    chat.lastBody = body;
+    chat.lastFrom = myId;
+    chat.lastAt = now;
+    chat.sentBy = addId(chat.sentBy, myId);
+    chat.unreadFor = addId(chat.unreadFor, toId);
+    chat.hiddenFor = (Array.isArray(chat.hiddenFor) ? chat.hiddenFor : []).filter((id) => id !== toId && id !== myId);
+    chat = await wixData.update(C.chats, chat, OPTS);
+  } else {
+    chat = await wixData.insert(C.chats, {
+      title: names.join(" and "),
+      chatKey,
+      memberIds: pair,
+      startedBy: myId,
+      sentBy: [myId],
+      unreadFor: [toId],
+      hiddenFor: [],
+      lastBody: body,
+      lastFrom: myId,
+      lastAt: now,
+      reported: false
+    }, OPTS);
+  }
+  await wixData.insert(C.messages, { title: myName + " to " + theirName, chatKey, fromId: myId, toId, body, read: false }, OPTS);
+  await addLog("Updated", "Sent a private message to " + theirName, "Members");
+  return { sent: true, chatId: chat._id };
+}));
+
+export const getReportedChats = webMethod(Permissions.Anyone, () => wrap(async () => {
+  await requireAdmin();
+  const chats = await find(C.chats, (q) => q.eq("reported", true).descending("_updatedDate"), 50);
+  const out = [];
+  for (const c of chats) {
+    const ids = Array.isArray(c.memberIds) ? c.memberIds : String(c.chatKey || "").split("|");
+    const people = await Promise.all(ids.map(async (id) => ({ id, name: (await nameById(id)) || "A member" })));
+    const nameOf = (id) => (people.find((p) => p.id === id) || {}).name || "A member";
+    const msgs = await find(C.messages, (q) => q.eq("chatKey", c.chatKey).descending("_createdDate"), 6);
+    out.push({
+      id: c._id,
+      people: people.map((p) => ({ name: p.name })),
+      reportedBy: "",
+      reason: "",
+      at: c._updatedDate || c.lastAt || null,
+      messages: msgs.reverse().map((m) => ({ from: nameOf(m.fromId), body: clean(m.body || "", 400) }))
+    });
+  }
+  return out;
+}));
+
+export const clearChatReported = webMethod(Permissions.Anyone, (input) => wrap(async () => {
+  await requireAdmin();
+  const id = clean(input && input.chatId, 60);
+  if (!id) fail("Which chat?");
+  const chat = await wixData.get(C.chats, id, OPTS);
+  if (!chat) fail("That chat has gone.");
+  chat.reported = false;
+  await wixData.update(C.chats, chat, OPTS);
+  await addLog("Updated", "Cleared a reported member chat", "Members");
+  return { cleared: true };
 }));

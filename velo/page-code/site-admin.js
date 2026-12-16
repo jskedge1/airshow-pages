@@ -12,8 +12,8 @@ import { getBoard, setPlanStatus, addPlan, addIdea, voteIdea, scheduleIdea, addL
 import { getAdmin, approveTrader, sendBackTrader, setTraderStatus, markChecked } from 'backend/traders.web';
 import { getAdverts, acceptAdvert, declineAdvert, approveArtwork, askForChanges, resendEmail, sendPaymentLink, markPaidByHand } from 'backend/business.web';
 import { getTeamAdmin, decideTeamWork, setVolunteer, addTeamRequest, finishTeamRequest, moveTeamRequestUp, saveTeamNote } from 'backend/team.web';
-import { adminOverview, adminAction, reportedChats, clearChatReport, sendMessage } from 'backend/forum.web';
-import { getAdminHome, getMembersAdmin, sendGroupNotice, getInbox, getEmailLog, getForumAdmin, restoreForumItem, setForumBlocked, getHubAdmin, decideUpload } from 'backend/hq.web';
+import { adminOverview, adminAction } from 'backend/forum.web';
+import { getAdminHome, getMembersAdmin, sendGroupNotice, getInbox, getEmailLog, getForumAdmin, restoreForumItem, setForumBlocked, getHubAdmin, decideUpload, sendMemberMessage, getReportedChats, clearChatReported } from 'backend/hq.web';
 import { authentication } from 'wix-members-frontend';
 import wixLocation from 'wix-location-frontend';
 
@@ -36,10 +36,10 @@ const HQ = {
   // messages
   inbox: () => getInbox(),
   replied: (p) => markReplied(p),
-  message: (p) => sendMessage(p),
+  message: (p) => sendMemberMessage(p),
   groupNotice: (p) => sendGroupNotice(p),
-  chatReports: () => reportedChats(),
-  clearChat: (p) => clearChatReport(p),
+  chatReports: () => getReportedChats(),
+  clearChat: (p) => clearChatReported(p),
   // emails
   emails: () => getEmailLog(),
   resendEmail: (p) => resendEmail(p),
