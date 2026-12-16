@@ -611,7 +611,7 @@
     /* every station extras, Public Transport page only (data-all) */
     + '.ukag-jp .jq-more{margin-top:26px}.ukag-jp .jq-more h3{margin:22px 0 4px;font:800 24px/1.1 "Barlow Condensed",Barlow,sans-serif;text-transform:uppercase;color:var(--r);padding-left:12px;border-left:4px solid var(--r)}.ukag-jp .jq-more h3:first-child{margin-top:0}'
     + '.ukag-jp .jq-more>p{margin:6px 0 12px;color:#2C3E4C;font-size:15.5px;line-height:1.5}.ukag-jp .jq-more .jq-hubs{margin-bottom:6px}'
-    + '.ukag-jp .jq-ha a.jq-btn,body.px .ukag-jp .jq-ha a.jq-btn{background:var(--n);color:#fff;font-size:14.5px;padding:9px 13px;border-bottom:3px solid var(--t);transition:background .25s,transform .25s}.ukag-jp .jq-ha a.jq-btn:hover,body.px .ukag-jp .jq-ha a.jq-btn:hover{color:#fff;background:#1D63B7;text-decoration:none;transform:translateY(-2px)}'
+    + '.ukag-jp .jq-ha a.jq-btn.jq-btn.jq-btn{background:var(--n);color:#fff;font-size:14.5px;padding:9px 13px;border-bottom:3px solid var(--t);transition:background .25s,transform .25s}.ukag-jp .jq-ha a.jq-btn.jq-btn.jq-btn:hover{color:#fff;background:#1D63B7;text-decoration:none;transform:translateY(-2px)}'
     + '.ukag-jp .jq-own{margin:6px 0 14px}.ukag-jp .jq-own .jq-acts{margin:10px 0 0}'
     + '.ukag-jp a.jq-chip{color:var(--n);text-decoration:none;font-weight:600;transition:transform .25s}.ukag-jp a.jq-chip:hover{transform:translateY(-2px)}'
     + '@media(max-width:560px){.ukag-jp .jq-ha a.jq-btn{flex:1 1 100%;text-align:center}}'
