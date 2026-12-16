@@ -567,6 +567,7 @@
     + '.ukag-jp .jq-rg button[aria-selected="true"]{background:var(--p);border-color:var(--p);color:#fff}'
     + '.ukag-jp .jq-hs{flex:0 1 300px;margin-bottom:8px;background:#fff}'
     + '.ukag-jp .jq-hubs{display:grid;gap:8px}'
+    + '@media(min-width:701px){.ukag-jp .jq-hub.jq-hub3.jq-hub3.jq-hub3{grid-template-columns:minmax(170px,230px) minmax(0,1fr) auto}.ukag-jp .jq-hub.jq-hub3.jq-hub3.jq-hub3>.jq-hc{grid-column:2;grid-row:1}.ukag-jp .jq-hub.jq-hub3.jq-hub3.jq-hub3>.jq-ht{grid-column:3;grid-row:1}.ukag-jp .jq-hub.jq-hub3.jq-hub3.jq-hub3>.jq-ha{grid-column:1/-1;grid-row:2;justify-content:flex-start}}'
     + '.ukag-jp .jq-hub{display:grid;grid-template-columns:170px 1fr 150px auto;gap:14px 18px;align-items:center;background:#fff;padding:14px 16px;border-left:5px solid var(--p);box-shadow:0 6px 16px -14px rgba(19,41,60,.7);transition:transform .25s,box-shadow .25s}'
     + '.ukag-jp .jq-hub:hover{transform:translateX(3px);box-shadow:0 10px 22px -14px rgba(19,41,60,.8)}'
     + '.ukag-jp .jq-hn b{display:block;font:800 21px/1.05 "Barlow Condensed",Barlow,sans-serif;text-transform:uppercase}.ukag-jp .jq-hub small{display:block;color:var(--s);font-size:14px;margin-top:3px}'
@@ -756,7 +757,7 @@
       }
       var rows = near.map(function (n) {
         var c = n[0], nm = ALL[c][0], ar = isArr(c);
-        return '<div class="jq-hub"><div class="jq-hn"><b>' + esc(nm) + '</b><small>Station code ' + c + '</small></div>'
+        return '<div class="jq-hub jq-hub3"><div class="jq-hn"><b>' + esc(nm) + '</b><small>Station code ' + c + '</small></div>'
           + '<div class="jq-hc"><small>' + (ar ? 'This is a station for ' + esc(S.name) + ', so you are nearly there.' : STA[c] ? 'On my route map too.' : 'Not on my route map yet. National Rail has the exact trains.') + '</small></div>'
           + '<div class="jq-ht"><b>' + dist(n[1]) + '</b><small>from you</small></div>'
           + '<div class="jq-ha">' + (ar ? '' : '<a class="jq-btn" href="' + nrArrive(c, a0.c, sd.iso, at) + '" target="_blank" rel="noopener" aria-label="Plan this train from ' + esc(nm) + ' on National Rail">Plan this train' + ext + '</a>')
