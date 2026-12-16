@@ -173,7 +173,7 @@ No page yet (no buses on any show day in the current timetable): 1 Blackpool, 18
 ## Seafront Information map and tides (27 Oct 2026)
 
 The six seafront show pages (camping-layout/eastbourne, clacton, southport, blackpool, ayr and wales) have the "Coastal command" block at the top of Seafront Information: the `<sf-command data-show="...">` element, defined by the `seafront-command` script at the end of each page. It holds its own styles inside a shadow root, so it can't clash with the page. It shows the satellite map (camping-layout/img/sf-map-<show>.webp, imagery © Esri, Maxar, Earthstar Geographics, credit kept in the map corner), Pick Your Pitch, the 2027 show day tide chart, the beach side view, the sea wall answer, springs or neaps, the beach facts and Jack's tip. It replaced the old Pick Your Pitch and Tides And The Beach tabs; the tabs below now start at Sea Mist And Wind.
-Show day tide times are worked out from a tide model checked against published tables, so they are approximate (about half an hour). Blackpool, Southport and Wales use expected dates until 2027 is confirmed: change the dates in the block's data and re-run the tide numbers when they are announced.
+Show day tide times are worked out from a tide model checked against published tables, so they are approximate (about half an hour). Southport uses expected dates until 2027 is confirmed (Blackpool moved to its confirmed dates, 7 and 8 August 2027, on 16 Dec 2026): change the dates in the block's data and re-run the tide numbers when they are announced.
 
 ## AI generated guide images
 
