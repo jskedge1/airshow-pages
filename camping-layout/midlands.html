@@ -15283,7 +15283,30 @@ window.LU_EXTRA = [
     '.demo{grid-column:1/-1;background:var(--purple);color:#fff;font-weight:600;font-size:14px;padding:8px 14px}' +
     '@media (max-width:900px){.wrap{grid-template-columns:1fr}.side{padding:24px 20px 22px}.side:after{left:20px;right:20px}.count{margin:14px 0 16px}.main{padding:18px 14px 20px}.card.head{flex-basis:340px;grid-template-columns:46px minmax(0,1fr);grid-template-rows:1fr auto}.card.head .where{grid-column:2;border-left:0;border-top:1px solid var(--line);background:#fff}}' +
     '@media (max-width:640px){.card,.card.head{flex-basis:84%}h2{font-size:30px}.card{grid-template-columns:38px minmax(0,1fr)}.card.head{grid-template-columns:38px minmax(0,1fr)}.ico{width:26px;height:26px}.body,.where{padding:14px}}' +
-    '@media (prefers-reduced-motion:reduce){.card{opacity:1;transform:none;transition:none}.card:hover{transform:none}.side a,.go{transition:none}}';
+    '@media (prefers-reduced-motion:reduce){.card{opacity:1;transform:none;transition:none}.card:hover{transform:none}.side a,.go{transition:none}}' +
+    /* Dec 2026: no outlines, the category as a small swatch, and the show day offer cut like a voucher */
+    '.wrap{border:0}.empty{border:0;border-left:4px solid var(--purple)}' +
+    '.chip,.chip:hover{border-color:transparent;background:#fff}.chip:hover{background:#E3E8EB}.chip[aria-pressed="true"],.chip[aria-pressed="true"]:hover{background:var(--teal);color:#fff}' +
+    '.card,.card.head{border:0;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}' +
+    '.card.head{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:1fr}' +
+    '.card:hover{box-shadow:none;transform:none}.strip{display:none}' +
+    '.body{padding:20px 22px 18px}.top{align-items:baseline}' +
+    'h3{font-family:"Barlow Condensed","Barlow",sans-serif;font-weight:700;font-size:26px;line-height:1.02;letter-spacing:0;text-transform:none}' +
+    '.card.head h3{font-size:30px}' +
+    '.flag{flex:none;font-weight:600;font-size:14px;color:var(--teal-ink)}.flag.hl{color:#B83A3A}.flag.fd{color:var(--purple)}' +
+    '.town{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:7px}' +
+    '.kind{display:inline-flex;align-items:center;gap:6px;color:#26343E;font-weight:600}.kind i{width:9px;height:9px;flex:none}' +
+    '.pics{margin-top:14px}' +
+    '.facts{margin:10px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}.facts span{display:block}' +
+    '.offer{display:inline-grid;grid-template-columns:auto minmax(0,auto);align-items:stretch;max-width:100%;margin:14px 0 0;padding:0;border:0;background:#F1EEF7;font-size:14.5px;line-height:1.35;' +
+      '-webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 97%,#000) 100% 0/51% 100% no-repeat;' +
+      'mask:radial-gradient(circle 7px at 0 50%,#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 97%,#000) 100% 0/51% 100% no-repeat}' +
+    '.offer b{display:flex;align-items:center;padding:10px 13px 10px 20px;font-size:14px;border-right:2px dashed rgba(105,80,161,.4);white-space:nowrap}' +
+    '.offer span{display:flex;align-items:center;padding:10px 20px 10px 13px}' +
+    '.where{grid-column:1;border-top:0;padding:0 22px 20px}.card.head .where{grid-column:2;border-left:0;background:#fff;padding:22px 22px 20px 4px}' +
+    '.go{border-bottom-color:var(--teal)}' +
+    '@media (max-width:640px){.card.head{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}.card.head .where{grid-column:1;border-top:0;padding:0 16px 16px}.body{padding:16px 16px 14px}.where{padding:0 16px 16px}' +
+      '.offer{display:grid;grid-template-columns:1fr}.offer b{border-right:0;border-bottom:2px dashed rgba(105,80,161,.4);padding:9px 18px 6px}.offer span{padding:6px 18px 10px}}';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
   function href(w) { return w ? (/^https?:\/\//.test(w) ? w : 'https://' + w) : ''; }
@@ -15293,22 +15316,22 @@ window.LU_EXTRA = [
   function cardHTML(t) {
     var c = CATS[t.cat] || CATS.food;
     var tags = t.tags || {};
-    var badge = t.headliner ? '<span class="badge hl">Headliner</span>' : t.founding ? '<span class="badge">Founding trader</span>' :
-      ((tags.about || []).indexOf('Independent') > -1 ? '<span class="badge ind">Independent</span>' : '');
+    var badge = t.headliner ? '<span class="flag hl">Headliner</span>' : t.founding ? '<span class="flag fd">Founding trader</span>' :
+      ((tags.about || []).indexOf('Independent') > -1 ? '<span class="flag">Independent</span>' : '');
     var pics = (t.photos || []).slice(0, 3);
-    var chips = (tags.diet || []).map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') +
-      (tags.pay || []).map(function (p) { return '<li class="pay">' + esc(p) + '</li>'; }).join('');
+    var facts = ((tags.diet || []).length ? '<span>' + esc(tags.diet.join(', ')) + '</span>' : '') +
+      ((tags.pay || []).length ? '<span>Payment: ' + esc(tags.pay.join(', ')) + '</span>' : '');
     var link = href(t.web);
     var where = '<dl><dt>Days</dt><dd' + (t.cancelled ? ' class="cx">Not attending this year' : '>' + esc(t.dates || 'Show days')) + '</dd>' +
       (t.pitch && !t.cancelled ? '<dt>Pitch</dt><dd>' + esc(t.pitch) + '</dd>' : '') + '</dl>' +
-      (link ? '<a class="go" href="' + esc(link) + '" target="_blank" rel="noopener">Visit their page <span>→</span></a>' : '');
+      (link ? '<a class="go" href="' + esc(link) + '" target="_blank" rel="noopener">Visit their website</a>' : '');
     return '<article class="card' + (t.headliner ? ' head' : '') + '" data-cat="' + esc(t.cat) + '">' +
-      '<div class="strip" style="background:' + c.col + '"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="' + c.col + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' + c.icon + '</svg></span><span class="vert">' + esc(c.name) + '</span></div>' +
-      '<div class="body"><div class="top"><div><h3>' + esc(t.name) + '</h3><div class="town">' + esc(t.town) + '</div></div>' + badge + '</div>' +
+      '<div class="body"><div class="top"><h3>' + esc(t.name) + '</h3>' + badge + '</div>' +
+      '<div class="town"><span class="kind"><i style="background:' + c.col + '"></i>' + esc(c.name) + '</span><span>' + esc(t.town) + '</span></div>' +
       (pics.length ? '<div class="pics">' + pics.map(function (u) { return '<img src="' + esc(imgUrl(u)) + '" alt="" loading="lazy" draggable="false">'; }).join('') + '</div>' : '') +
       '<p class="about">' + esc(t.about) + '</p>' +
-      (chips ? '<ul class="tags" aria-label="Dietary and payment options">' + chips + '</ul>' : '') +
-      (t.offer ? '<div class="offer"><b>Show day offer</b>' + esc(t.offer) + '</div>' : '') +
+      (facts ? '<p class="facts">' + facts + '</p>' : '') +
+      (t.offer ? '<div class="offer"><b>Show day offer</b><span>' + esc(t.offer) + '</span></div>' : '') +
       '</div><div class="where">' + where + '</div></article>';
   }
 
