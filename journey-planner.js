@@ -650,7 +650,8 @@
     uid++;
     if (fS) fS.value = st.show;
     if (st.saved && st.saved.q) fF.value = st.saved.q;
-    var sync = el.getAttribute('data-sync') && document.getElementById(el.getAttribute('data-sync'));
+    var rn = el.getRootNode ? el.getRootNode() : document, sid = el.getAttribute('data-sync');
+    var sync = sid && ((rn.getElementById && rn.getElementById(sid)) || document.getElementById(sid));
     function setShow(k) { if (!SHOWS[k]) return; st.show = k; if (fS) fS.value = k; fT.value = SHOWS[k].time; drawLines(); if (st.o) go(true); else out.innerHTML = ''; }
     if (fS) fS.addEventListener('change', function () { setShow(fS.value); });
     if (sync && !fixed) { if (SHOWS[sync.value]) setShow(sync.value); sync.addEventListener('change', function () { setShow(sync.value); }); }
@@ -731,7 +732,7 @@
       out.innerHTML = h;
       [].forEach.call(out.querySelectorAll('.jq-tabs button'), function (b) { b.addEventListener('click', function () { st.sel = +b.getAttribute('data-i'); draw(); }); });
       var lvc = out.querySelector('.jq-lvc');
-      if (lvc) { fillLive(lvc, resize); clearInterval(st.lt); st.lt = setInterval(function () { if (!document.body.contains(lvc)) return clearInterval(st.lt); fillLive(lvc, resize); }, 60000); }
+      if (lvc) { fillLive(lvc, resize); clearInterval(st.lt); st.lt = setInterval(function () { if (!lvc.isConnected) return clearInterval(st.lt); fillLive(lvc, resize); }, 60000); }
       resize();
     }
     /* data-all: your own station, your three nearest stations and the bus from your door */
@@ -879,7 +880,7 @@
           bt.addEventListener('click', function () {
             var pn = bt.closest('.jq-hub').querySelector('.jq-lvp'), open = pn.hidden;
             pn.hidden = !open; bt.setAttribute('aria-expanded', open);
-            if (open) { fillLive(pn, resize); clearInterval(pn._t); pn._t = setInterval(function () { if (pn.hidden || !document.body.contains(pn)) return clearInterval(pn._t); fillLive(pn, resize); }, 60000); }
+            if (open) { fillLive(pn, resize); clearInterval(pn._t); pn._t = setInterval(function () { if (pn.hidden || !pn.isConnected) return clearInterval(pn._t); fillLive(pn, resize); }, 60000); }
             resize();
           });
         });
@@ -926,15 +927,29 @@
   var uid = 0;
   function resize() { try { window.dispatchEvent(new Event('resize')); if (window.parent !== window) window.parent.postMessage({ type: 'ukag-height', h: document.documentElement.scrollHeight }, '*'); } catch (e) {} }
   function init() {
-    if (!document.getElementById('ukag-jp-css')) { var s = document.createElement('style'); s.id = 'ukag-jp-css'; s.textContent = CSS; document.head.appendChild(s); }
-    [].forEach.call(document.querySelectorAll('.ukag-jp:not([data-on])'), function (el) { el.setAttribute('data-on', '1'); mount(el); });
+    /* on the live site the page sits inside the airshow-page element's shadow root, which
+       document.querySelectorAll can't see, so look in there too and put the styles beside the box */
+    roots().forEach(function (r) {
+      var boxes = r.querySelectorAll('.ukag-jp:not([data-on])'); if (!boxes.length) return;
+      var doc = r.nodeType === 9;
+      if (!(doc ? r.getElementById('ukag-jp-css') : r.querySelector('#ukag-jp-css'))) { var s = document.createElement('style'); s.id = 'ukag-jp-css'; s.textContent = CSS; (doc ? r.head : r).appendChild(s); }
+      [].forEach.call(boxes, function (el) { el.setAttribute('data-on', '1'); mount(el); });
+    });
   }
+  function roots() {
+    var out = [document];
+    try { [].forEach.call(document.querySelectorAll('airshow-page'), function (h) { if (h.shadowRoot) out.push(h.shadowRoot); }); } catch (e) {}
+    return out;
+  }
+  function pending() { return roots().some(function (r) { return !!r.querySelector('.ukag-jp:not([data-on])'); }); }
   window.UKAG_JP = { init: init, route: route, plan: plan, hubRoute: hubRoute, HUBS: HUBS, STA: STA, LINES: LINES, SHOWS: SHOWS };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   /* the Wix page element can add the guide after this script has run, so watch for new boxes too */
   try {
-    var mo = new MutationObserver(function () { if (document.querySelector('.ukag-jp:not([data-on])')) init(); });
+    var mo = new MutationObserver(function () { if (pending()) init(); });
     mo.observe(document.documentElement, { childList: true, subtree: true });
-    setTimeout(function () { mo.disconnect(); }, 120000);
+    /* changes inside a shadow root don't reach that watcher, so check every second as well */
+    var poll = setInterval(function () { if (pending()) init(); }, 1000);
+    setTimeout(function () { mo.disconnect(); clearInterval(poll); }, 120000);
   } catch (e) {}
 })();
