@@ -124,7 +124,7 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
 .b-new{background:var(--purple)}
 .b-indep{background:var(--forest)}
 .body p.blurb{margin-top:12px;font-size:15.5px;color:#26343E}
-.pics{display:grid;grid-template-columns:2fr 1fr 1fr;gap:4px;margin-top:12px;height:90px}.pics img{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.pics{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:minmax(0,1fr);gap:4px;margin-top:12px;height:120px;overflow:hidden}.pics img{width:100%;height:100%;min-height:0;object-fit:cover;pointer-events:none;display:block}
 .offer{margin-top:12px;display:flex;gap:10px;align-items:baseline;font-size:14.5px;background:var(--teal-p);padding:9px 12px}
 .offer b{color:var(--teal-d);font-weight:700;flex:none}
 .where{padding:20px 22px;border-top:1px solid var(--line)}
@@ -776,6 +776,16 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
   const C = Object.fromEntries(CATS.map(c=>[c.id,c]));
 
   const DEMO_TRADERS = [
+    {name:'Concord Rum', town:'Filton, Bristol', cat:'food', indep:true, featured:true,
+     blurb:'Small batch white, golden and spiced rums, distilled near the old Concorde factory. Try a taster at the bar, or take a bottle home. Over 18s only, and we ask for ID.',
+     offer:'Free taster with any bottle bought', web:'',
+     photos:['example-img/rum-1.webp','example-img/rum-2.webp','example-img/rum-3.webp'], logo:'example-img/rum-logo.webp',
+     stops:[['duxford','Sat 22 to Sun 23 May'],['duxford','Sat 11 to Sun 12 Sep']]},
+    {name:'Jets Coffee', town:'Duxford, Cambridgeshire', cat:'food', indep:true, isNew:true,
+     blurb:'Speciality coffee, bacon rolls and proper hot chocolate from our navy and yellow trailer, five minutes up the road from the airfield. Beans roasted in Cambridge.',
+     offer:'Show your Big Guide page for 50p off any coffee', web:'',
+     photos:['example-img/jets-1.webp','example-img/jets-2.webp','example-img/jets-3.webp'], logo:'example-img/jets-logo.webp',
+     stops:[['duxford','Sat 22 to Sun 23 May'],['duxford','Sat 11 to Sun 12 Sep']]},
     {name:'Hangar Brew Co.', town:'Saffron Walden, Cambridgeshire', cat:'food', indep:true, featured:true,
      blurb:'Speciality coffee and hot chocolate from a converted 1970s Citroën van. We open the hatch before the gates do, so early arrivals get the first cup.',
      offer:'Free refill if you bring your own cup', web:'hangarbrew.co.uk',
@@ -843,13 +853,13 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
   });
   function demo(action, p){
     return new Promise(res=>setTimeout(()=>{
-      if(action==='directory') res({traders:DEMO_TRADERS.map(t=>({name:t.name,town:t.town,cat:t.cat,about:t.blurb,offer:t.offer||'',web:t.web,headliner:!!t.featured,founding:false,tags:{about:t.indep?['Independent']:[]},photos:[],logo:'',shows:t.stops.map(s=>({showId:s[0],dates:s[1]}))})),founding:{taken:8,total:25}});
+      if(action==='directory') res({traders:DEMO_TRADERS.map(t=>({name:t.name,town:t.town,cat:t.cat,about:t.blurb,offer:t.offer||'',web:t.web,headliner:!!t.featured,founding:false,isNew:!!t.isNew,tags:{about:t.indep?['Independent']:[]},photos:t.photos||[],logo:t.logo||'',shows:t.stops.map(s=>({showId:s[0],dates:s[1]}))})),founding:{taken:8,total:25}});
       else if(action==='submit') res({sent:true,name:p.name,founding:p.plan==='founding'});
       else res({});
     },300));
   }
   function fromCard(c){
-    return {name:c.name,town:c.town,cat:c.cat,blurb:c.about,offer:c.offer,web:c.web,featured:c.headliner,founding:c.founding,
+    return {name:c.name,town:c.town,cat:c.cat,blurb:c.about,offer:c.offer,web:c.web,featured:c.headliner,founding:c.founding,isNew:!!c.isNew,
       indep:((c.tags&&c.tags.about)||[]).includes('Independent'),logo:c.logo,photos:c.photos||[],
       stops:(c.shows||[]).map(s=>[s.showId,s.dates,!!s.cancelled,s.pitch||''])};
   }
@@ -886,7 +896,7 @@ select{width:100%;border:1px solid var(--grey-l);padding:11px 12px;background:#f
         ${pics.length?`<div class="pics">${pics.map(u=>`<img src="${esc(imgUrl(u))}" alt="" loading="lazy">`).join('')}</div>`:''}
         <p class="blurb">${esc(t.blurb||'A short line about what you sell and what makes your stall worth a visit.')}</p>
         ${t.offer?`<div class="offer"><b>Show day offer</b><span>${esc(t.offer)}</span></div>`:''}
-        <div class="links"><a href="${esc(href(t.web))}" target="_blank" rel="noopener">Visit their page <span>→</span></a></div>
+        ${t.web?`<div class="links"><a href="${esc(href(t.web))}" target="_blank" rel="noopener">Visit their page <span>→</span></a></div>`:''}
       </div>
       <div class="where">
         <h4>Find them at <span>${n} ${n===1?'show':'shows'}</span></h4>

@@ -15171,6 +15171,11 @@ window.LU_EXTRA = [
 
   // Example traders for checking the layout only (?tdemo=1). Fictional businesses.
   var DEMO = [
+    { name: 'Concord Rum', town: 'Filton, Bristol', cat: 'food', headliner: true, only: 'duxford',
+      about: 'Small batch white, golden and spiced rums, distilled near the old Concorde factory. Try a taster at the bar, or take a bottle home. Over 18s only, and we ask for ID.',
+      offer: 'Free taster with any bottle bought', web: '', dates: 'Sat 22 to Sun 23 May', pitch: 'Trade village, opposite the Land Warfare hall',
+      photos: ['https://jskedge1.github.io/airshow-pages/traders/example-img/rum-1.webp', 'https://jskedge1.github.io/airshow-pages/traders/example-img/rum-2.webp', 'https://jskedge1.github.io/airshow-pages/traders/example-img/rum-3.webp'],
+      tags: { pay: ['Card', 'Contactless', 'Apple Pay and Google Pay'], about: ['Independent'] } },
     { name: 'Hangar Brew Co.', town: 'Saffron Walden, Cambridgeshire', cat: 'food', headliner: true,
       about: 'Speciality coffee and hot chocolate from a converted 1970s Citroën van. We open the hatch before the gates do, so early arrivals get the first cup.',
       offer: 'Free refill if you bring your own cup', web: 'hangarbrew.co.uk', dates: 'Sat and Sun', pitch: 'Next to the main food village, by the flag line',
@@ -15179,6 +15184,11 @@ window.LU_EXTRA = [
       about: 'Locally reared beef burgers and halloumi wraps cooked over charcoal. Family run for twenty years.',
       web: 'instagram.com/flightlinegrill', dates: 'Sat and Sun', pitch: 'Food village, row B',
       tags: { diet: ['Vegetarian', 'Gluten free'], pay: ['Cash', 'Card'], about: ['Family run'] } },
+    { name: 'Jets Coffee', town: 'Duxford, Cambridgeshire', cat: 'food', only: 'duxford',
+      about: 'Speciality coffee, bacon rolls and proper hot chocolate from our navy and yellow trailer, five minutes up the road from the airfield. Beans roasted in Cambridge.',
+      offer: 'Show your Big Guide page for 50p off any coffee', web: '', dates: 'Sat 22 to Sun 23 May', pitch: 'Food village, next to the main entrance',
+      photos: ['https://jskedge1.github.io/airshow-pages/traders/example-img/jets-1.webp', 'https://jskedge1.github.io/airshow-pages/traders/example-img/jets-2.webp', 'https://jskedge1.github.io/airshow-pages/traders/example-img/jets-3.webp'],
+      tags: { diet: ['Vegetarian', 'Dairy free'], pay: ['Card', 'Contactless'], about: ['Independent', 'Local to the show'] } },
     { name: 'Tailwind Fudge Kitchen', town: 'Lytham St Annes, Lancashire', cat: 'food', founding: true,
       about: 'Handmade fudge in small batches, with a different flavour named after an aircraft at every show.',
       web: 'tailwindfudge.co.uk', dates: 'Sun only', pitch: '',
@@ -15291,9 +15301,13 @@ window.LU_EXTRA = [
       '</div><div class="where">' + where + '</div></article>';
   }
 
-  function sortList(list) {
+  // Within each type of stall: Headliners and above first, then traders boosted for this show, then the rest. The feed
+  // already has Headliners taking turns at the top, so anything else keeps the feed's order.
+  function sortList(list, show) {
+    var at = function (t) { return list.indexOf(t); };
+    var boosted = function (t) { return Number(!!show && Array.isArray(t.boosted) && t.boosted.indexOf(show) > -1); };
     return list.slice().sort(function (a, b) {
-      return (ORDER.indexOf(a.cat) - ORDER.indexOf(b.cat)) || (Number(!!b.headliner) - Number(!!a.headliner)) || String(a.name).localeCompare(String(b.name));
+      return (ORDER.indexOf(a.cat) - ORDER.indexOf(b.cat)) || (Number(!!b.headliner) - Number(!!a.headliner)) || (boosted(b) - boosted(a)) || (at(a) - at(b));
     });
   }
 
@@ -15310,7 +15324,7 @@ window.LU_EXTRA = [
     }
     load() {
       var self = this;
-      if (this.demo) { setTimeout(function () { self.paint(DEMO); }, 200); return; }
+      if (this.demo) { setTimeout(function () { self.paint(DEMO.filter(function (t) { return !t.only || t.only === self.show; })); }, 200); return; }
       fetch(FEED + encodeURIComponent(this.show), { mode: 'cors', credentials: 'omit' })
         .then(function (r) { if (!r.ok) throw new Error('feed'); return r.json(); })
         .then(function (d) { self.paint((d && d.traders) || []); })
@@ -15318,7 +15332,7 @@ window.LU_EXTRA = [
     }
     paint(list) {
       var loading = list === null;
-      var all = loading ? [] : sortList(list);
+      var all = loading ? [] : sortList(list, this.show);
       var food = all.filter(function (t) { return t.cat === 'food'; }).length;
       var others = all.length - food;
       var self = this;
