@@ -4051,6 +4051,19 @@ html.nz .nz-feat3 .h1x-card em.h1x-free{align-self:flex-start!important;display:
 .nz-facts p{margin:6px 0 0;font:600 17px/1.4 var(--nz-f);color:var(--nz-ink)}
 .nz-checked{margin:22px 0 0;font-size:14.5px;line-height:1.55;color:var(--nz-body)}
 .nz-checked b{color:var(--nz-ink)}
+/* intro redesigned: text first, a landscape photo on the right with the event count on its corner, facts as a plain ruled list */
+.nz-about{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:72px;align-items:center}
+.nz-abtx{order:1}
+.nz-abph{order:2;padding:0 0 28px 28px}
+.nz-abph img{aspect-ratio:5/4}
+.nz-stat{left:0;top:auto;bottom:0;width:auto;display:flex;align-items:center;gap:14px;text-align:left;padding:16px 22px 16px 18px}
+.nz-stat b{font-size:52px;line-height:1}
+.nz-stat span{margin-top:0;max-width:12ch;font-size:15px;line-height:1.3}
+.nz-facts{gap:0 32px;margin:26px 0 32px}
+.nz-facts>div{background:none;border-top-width:3px;padding:14px 0 18px}
+.nz-facts>div:hover{transform:none;background:none;box-shadow:none}
+@media (max-width:900px){.nz-about{grid-template-columns:1fr;gap:40px}.nz-abph{order:0;padding:0 0 22px 22px}}
+@media (max-width:520px){.nz-facts{grid-template-columns:1fr}.nz-stat b{font-size:42px}}
 
 /* the tickets notice: a dark panel */
 .nz-notice-slot{background:var(--nz-soft);padding:0}
@@ -4100,7 +4113,19 @@ body:not(.nzx):not(nzx) .nz-band .grp button:focus-visible{outline:3px solid var
 .nz-band-stats>div:hover{transform:translateY(-6px);background:rgba(255,255,255,.2)}
 .nz-band-stats b{display:block;font:700 46px/1 var(--nz-f);color:#fff}
 .nz-band-stats span{display:block;margin-top:8px;font:500 16px/1.3 var(--nz-f);color:#E6EDF1}
-body:not(.nzx):not(nzx) .fold-bar{display:none!important}
+/* the guide band as a slim intro bar rather than a header: no photo, label or number boxes */
+.nz-band::before,.nz-band-bg,.nz-band .nz-kick,.nz-band-stats{display:none!important}
+.nz-band{border-top:1px solid rgba(255,255,255,.14)}
+.nz-band-in{display:block;padding-top:30px;padding-bottom:30px}
+.nz-band-tx{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center}
+.nz-band-tx>*{grid-column:1}
+.nz-band .nz-h{font:700 24px/1.25 var(--nz-f);margin:0}
+.nz-band .nz-lede{margin:6px 0 0;font-size:15.5px;line-height:1.55;max-width:70ch}
+.nz-band .nz-btns{grid-column:2;grid-row:1/4;margin:0}
+body:not(.nzx):not(nzx) .nz-band .grp{gap:10px!important}
+body:not(.nzx):not(nzx) .nz-band .grp button{padding:12px 18px!important;font-size:15.5px!important}
+@media (max-width:760px){.nz-band-tx{grid-template-columns:1fr}.nz-band .nz-btns{grid-column:1;grid-row:auto;margin-top:16px}}
+
 
 /* the strip of section links (the page's own tab bar): navy, sits under the band, sticks to the top */
 body:not(.nzx):not(nzx) nav.tabbar{background:var(--nz-deep)!important;border:0!important;border-top:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important;transition:box-shadow .3s}
@@ -10536,39 +10561,97 @@ window.UKAG_TT={data:DATA,render:render};
 })();
 </script>
 
-<!-- nz: new design, top of the page. The text in here is filled from the page's own content by new-design.js -->
-<div class="nz-top"><div class="nz-wrap">
-  <div class="l">
-    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="nzWhere">Marine Drive, Southport</span></span>
-    <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg><span id="nzWhen">2027</span></span>
-    <span id="nzCheckedWrap" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg><span id="nzChecked"></span></span>
-  </div>
-  <div class="r"><a id="nzBack" href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Back to Featured Airshows <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
-</div></div>
+<!-- hx: header option, replaces the old top strip and photo header. Facts are read from #top by hx-js. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<style id="hx-css">
+#hx,#hx *{box-sizing:border-box}
+#hx{font-family:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#fff;background:#13293C;margin:0;line-height:1.4}
+#hx .hx-w{max-width:1188px;margin:0 auto;padding:0 24px}
+#hx a{color:#fff;text-decoration:none}
+#hx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#hx img{display:block;max-width:100%}
+#hx .hx-back{display:inline-flex;align-items:center;gap:10px;font:500 15px/1.2 "Barlow",sans-serif;color:#fff;transition:color .2s}
+#hx .hx-back svg{color:#32B4AF;transition:transform .3s}
+#hx .hx-back:hover{color:#8FDCD8}
+#hx .hx-back:hover svg{transform:translateX(4px)}
+#hx .hx-logo{display:block;flex:none}
+#hx .hx-logo img{height:58px;width:auto}
+#hx .hx-nav{display:flex;gap:2px;margin:0 0 0 auto;padding:0;list-style:none}
+#hx .hx-nav button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:#fff;font:500 16px/1.2 "Barlow",sans-serif;padding:12px 12px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
+#hx .hx-nav button:hover{color:#8FDCD8;border-bottom-color:#32B4AF}
+#hx .hx-btn{display:inline-flex;align-items:center;justify-content:center;background:#D74949;color:#fff;font:700 18px/1 "Barlow",sans-serif;padding:19px 32px;border:0;border-radius:0;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+#hx .hx-btn:hover{background:#fff;color:#13293C}
+#hx a:focus-visible,#hx button:focus-visible{outline:3px solid #8FDCD8;outline-offset:2px}
+#hx h1{margin:0;font:800 clamp(52px,7vw,92px)/.95 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase!important;letter-spacing:.01em!important;color:#fff!important}
+#hx .hx-intro{margin:18px 0 0;font:400 19px/1.5 "Barlow",sans-serif;color:#C9D6E0;max-width:36em}
+#hx .hx-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;margin:0;min-height:84px}
+#hx .hx-facts>div{border-top:3px solid #32B4AF;padding-top:14px}
+#hx .hx-facts dt{margin:0 0 6px;font:600 15px/1.2 "Barlow",sans-serif;color:#8FDCD8}
+#hx .hx-facts dd{margin:0;font:500 18px/1.35 "Barlow",sans-serif;color:#fff}
+#hx .hx-fade{animation:hxFade .7s ease-out both}
+@keyframes hxFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#hx .hx-fade{animation:none}#hx *{transition:none!important}}
+@media (max-width:760px){
+ #hx .hx-w{padding:0 18px}
+ #hx .hx-nav{display:none}
+ #hx .hx-logo img{height:48px}
+ #hx .hx-facts{grid-template-columns:1fr;gap:16px}
+ #hx .hx-intro{font-size:18px}
+ #hx .hx-btn{width:100%}
+}
 
-<header class="nz-hd" id="nzTop">
-  <img class="nz-hd-bg" id="nzHdBg" alt="" aria-hidden="true">
-  <div class="nz-wrap">
-    <nav class="nz-nav" aria-label="On this page">
-      <a class="nz-logo" href="https://www.ukairshowguide.co.uk/" target="_top"><img id="nzLogo" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/p-2f2add04914582.png" width="750" height="249" alt="UK Airshow Guide, by The Big Guide to UK Airshows" decoding="async"></a>
-      <ul>
-        <li><button type="button" data-nz-go="overview">Overview</button></li>
+#hx .hx-strip{background:#0E2131}
+#hx .hx-strip .hx-w{display:flex;align-items:center;min-height:44px}
+#hx .hx-bar .hx-w{display:flex;align-items:center;gap:24px;min-height:84px}
+#hx .hx-photo{margin:0;background:#0E2131}
+#hx .hx-photo img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 52%}
+#hx .hx-body{padding:44px 0 52px}
+#hx .hx-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:40px}
+@media (min-width:761px){#hx .hx-photo img{aspect-ratio:2.6/1;max-height:560px}}
+@media (max-width:760px){#hx .hx-body{padding:30px 0 36px}#hx .hx-head{flex-direction:column;align-items:stretch;gap:24px;margin-bottom:30px}}
+</style>
+<div id="hx" class="hx hx-a">
+  <div hidden aria-hidden="true">
+  <span id="nzWhere"></span><span id="nzWhen"></span><span id="nzCheckedWrap" hidden><span id="nzChecked"></span></span>
+  <div id="nzTags"></div><p id="nzCrumbs"></p><div id="nzFeat3"></div>
+</div>
+  <div class="hx-strip"><div class="hx-w"><a class="hx-back" id="nzBack" href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Back to Featured Airshows <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div>
+  <div class="hx-bar"><div class="hx-w">
+      <a class="hx-logo" href="https://www.ukairshowguide.co.uk/" target="_top"><img id="nzLogo" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/p-2f2add04914582.png" width="750" height="249" alt="UK Airshow Guide, by The Big Guide to UK Airshows" decoding="async"></a>
+      <ul class="hx-nav" aria-label="On this page">
         <li><button type="button" data-nz-go="travel">Getting there</button></li>
         <li><button type="button" data-nz-go="lineup">Aircraft line-up</button></li>
         <li><button type="button" data-nz-go="watch">Where to watch</button></li>
         <li><button type="button" data-nz-go="photo">Photography</button></li>
         <li><button type="button" data-nz-go="facilities">Food and facilities</button></li>
       </ul>
-      <button type="button" class="nz-btn red inv" data-nz-go="timeline">Plan your day</button>
-    </nav>
-    <div class="nz-ttl">
-      <div class="nz-tags" id="nzTags"></div>
-      <h1 id="nzTitle">Southport Air Show</h1>
-      <p class="nz-crumbs" id="nzCrumbs"></p>
+  </div></div>
+  <figure class="hx-photo"><img id="nzHdBg" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/p-510143e6da452a.webp" width="1600" height="900" alt="Battle of Britain Memorial Flight Dakota flanked by two Spitfires" fetchpriority="high"></figure>
+  <div class="hx-body"><div class="hx-w">
+    <div class="hx-head hx-fade">
+      <div><h1 id="nzTitle">Southport Air Show</h1><p class="hx-intro">My guide to planning a day at Southport, from getting there and parking to the best spots on the seafront.</p></div>
+      <button type="button" class="hx-btn" data-nz-go="timeline">Plan your day</button>
     </div>
-    <div class="nz-feat3" id="nzFeat3"></div>
-  </div>
-</header>
+    <dl class="hx-facts hx-fade" id="hxFacts"></dl>
+  </div></div>
+</div>
+<script id="hx-js">(function(){
+ var D=document;
+ function build(){
+  var box=D.getElementById('hxFacts'); if(!box||box.getAttribute('data-done'))return true;
+  var src=D.querySelectorAll('#top .cg-glass > div'); if(!src.length)return false;
+  [].forEach.call(src,function(d){
+   var s=d.querySelector('span'),b=d.querySelector('b'); if(!s||!b)return;
+   var k=s.textContent.trim(),v=b.textContent.trim();
+   if(/^20\d\d$/.test(k)){v=v+' '+k;k='Dates';}
+   var w=D.createElement('div'),dt=D.createElement('dt'),dd=D.createElement('dd');
+   dt.textContent=k;dd.textContent=v;w.appendChild(dt);w.appendChild(dd);box.appendChild(w);
+  });
+  box.setAttribute('data-done','1');return true;
+ }
+ function run(){if(!build())setTimeout(run,250);}
+ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
 
 <section class="nz-sec" id="nzAbout" aria-labelledby="nzAboutH">
   <div class="nz-wrap nz-about">
@@ -10585,28 +10668,13 @@ window.UKAG_TT={data:DATA,render:render};
         <button type="button" class="nz-btn red" data-nz-go="timeline">Plan your day</button>
         <button type="button" class="nz-btn nv" data-nz-go="lineup">Aircraft line-up</button>
       </div>
-      <p class="nz-checked" id="nzLast"></p>
+      <p class="nz-checked" id="nzLast" hidden style="display:none"></p>
     </div>
   </div>
 </section>
 
 <div class="nz-notice-slot" id="nzNoticeSlot"></div>
 
-<section class="nz-band" id="nzGuide" aria-labelledby="nzGuideH">
-  <img class="nz-band-bg" id="nzBandBg" alt="" aria-hidden="true">
-  <div class="nz-wrap nz-band-in">
-    <div class="nz-band-tx">
-      <span class="nz-kick">The full guide</span>
-      <h2 class="nz-h" id="nzGuideH">Everything you need for the day</h2>
-      <p class="nz-lede"><span id="nzCount">Twenty</span> sections, from getting there to where to stand. Open the ones you need, or pick one from the bar below to jump straight to it.</p>
-      <div class="nz-btns" id="nzFoldBtns"></div>
-    </div>
-    <div class="nz-band-stats">
-      <div><b id="nzStatSec">20</b><span>sections in this guide</span></div>
-      <div><b id="nzStatEv">2</b><span>days of flying in 2026</span></div>
-    </div>
-  </div>
-</section>
 
 <header class="cg-hero" id="top">
   <div class="cg-bg"><img class="photo" data-k="formation" alt=""></div>
@@ -11227,7 +11295,7 @@ window.UKAG_TT={data:DATA,render:render};
       <div><h2>Plan <span class="sky">your day</span></h2></div>
       <p>Answer five quick questions and I’ll put together a personal plan you can print or save. You can also check the live weather and tides, then compare it with my sample day.</p>
     </div>
-    <!-- sx-nb --><div class="ns-note"><b>The night before</b>I&rsquo;ve made a tick list for the evening before any airshow: tickets, travel, charging, the bag and the alarms. <a href="https://www.ukairshowguide.co.uk/night-before-an-airshow" target="_top">Open the night before checklist</a>, and you can print it or tick it off on your phone.</div><!-- /sx-nb -->
+    
 
     <div class="planner reveal" id="planner">
       <div class="pl-form">
@@ -18620,10 +18688,6 @@ if(!p||!s){if(++n<80)setTimeout(w,150);return;} if(!p.textContent.trim())p.textC
     /* the guide band: its photo, numbers, and the page's own open all and close all buttons */
     var bb = D.getElementById('nzBandBg');
     if (bb && !bb.getAttribute('src') && pic('invader')) bb.src = pic('invader');
-    var fbs = D.getElementById('nzFoldBtns'), grp = $('.fold-bar .grp');
-    if (fbs && grp && !fbs.children.length) { fbs.appendChild(grp); }
-    var nsec = $$('section.fold').length; if (nsec) D.getElementById('nzStatSec').textContent = nsec;
-    D.getElementById('nzStatEv').textContent = D.getElementById('nzStatN').textContent;
     /* Jack, 22 Nov 2026: one of his aircraft photos across the top of the Quick checker */
     var mc = D.getElementById('matchcheck');
     if (mc && !$('.nz-qc-ph', mc)) {
@@ -18641,7 +18705,7 @@ if(!p||!s){if(++n<80)setTimeout(w,150);return;} if(!p.textContent.trim())p.textC
     }
     /* how many sections */
     var n = $$('section.fold').length;
-    if (n && NUM[n]) D.getElementById('nzCount').textContent = NUM[n];
+    if (n && NUM[n] && D.getElementById('nzCount')) D.getElementById('nzCount').textContent = NUM[n];
     /* small print moves into the dark bar under the footer */
     var sp = $('footer.small-print .wrap'), ns = D.getElementById('nzSmall');
     if (sp && ns && !ns.children.length) { while (sp.firstChild) ns.appendChild(sp.firstChild); }
@@ -18910,3 +18974,147 @@ if(!p||!s){if(++n<80)setTimeout(w,150);return;} if(!p.textContent.trim())p.textC
 </script>
 <style id="mobfix">.more-link .m{margin-right:.28em}@media (max-width:600px){#overview#overview .jump.boxes .ovj-b{font-size:13px!important}}</style>
 <script src="https://jskedge1.github.io/airshow-pages/travel-choice.js" defer></script>
+<style id="jk-foldbar">
+/* Jack, 17 Dec 2026: open all / close all as a quiet, professional control row */
+html body:not(.nzx):not(nzx) .fold-bar{background:#fff!important;border:0!important;margin:0!important}
+html body:not(.nzx):not(nzx) .fold-bar .wrap{max-width:1140px!important;margin:0 auto!important;box-sizing:border-box!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:10px 24px!important;padding:28px 24px 14px!important;border-bottom:1px solid #D5DCE3!important}
+html body:not(.nzx):not(nzx) .fold-bar p#foldCount{display:block!important;margin:0!important;font:500 15px/1.4 Barlow,sans-serif!important;color:#5A6B7A!important}
+html body:not(.nzx):not(nzx) .fold-bar p#foldCount b{color:#13293C!important;font-weight:700!important}
+html body:not(.nzx):not(nzx) .fold-bar .grp{display:flex!important;gap:0!important;align-items:center!important}
+html body:not(.nzx):not(nzx) .fold-bar button{background:transparent!important;border:0!important;border-radius:0!important;padding:4px 0!important;margin:0!important;font:600 15px/1.4 Barlow,sans-serif!important;color:#13293C!important;text-decoration:underline!important;text-decoration-color:#32B4AF!important;text-decoration-thickness:2px!important;text-underline-offset:5px!important;cursor:pointer!important;transition:color .2s ease-out!important;width:auto!important;min-height:0!important;box-shadow:none!important}
+html body:not(.nzx):not(nzx) .fold-bar button:hover{color:#32B4AF!important;background:transparent!important}
+html body:not(.nzx):not(nzx) .fold-bar button + button{margin-left:22px!important;padding-left:22px!important;border-left:1px solid #D5DCE3!important}
+@media(max-width:640px){html body:not(.nzx):not(nzx) .fold-bar .wrap{padding:22px 16px 12px!important}html body:not(.nzx):not(nzx) .fold-bar p#foldCount{width:100%!important}}
+</style>
+<style id="jk-nofacts">/* Jack, 17 Dec 2026: header facts row removed, the same facts sit in the section below */
+#hx #hxFacts{display:none!important}
+#hx .hx-head{margin-bottom:0!important}</style>
+<script id="jk-nopostcard">/* Jack, 17 Dec 2026: Make a postcard section removed */
+(function(){
+  function kill(){
+    /* Jack, 17 Dec 2026: What you'll see section removed too */
+    ['postcard','whatyousee'].forEach(function(id){
+      ['#f-'+id,'#'+id,'#t-'+id].forEach(function(q){var e=document.querySelector(q); if(e) e.remove();});
+      [].slice.call(document.querySelectorAll('[data-goto="'+id+'"],[data-nz-go="'+id+'"],[aria-controls="'+id+'"],[aria-controls="fbody-'+id+'"],a[href="#'+id+'"]')).forEach(function(b){var li=b.closest('li'); (li||b).remove();});
+    });
+    fix();
+  }
+  function fix(){
+    var c=document.getElementById('foldCount'); if(!c) return;
+    var n=document.querySelectorAll('.folds > section.fold').length;
+    var o=document.querySelectorAll('.folds > section.fold.open').length; var h=c.innerHTML.replace(/\d+ of \d+/,o+' of '+n); if(h!==c.innerHTML) c.innerHTML=h;
+  }
+  function go(){ kill(); var c=document.getElementById('foldCount'); if(c) new MutationObserver(fix).observe(c,{childList:true,subtree:true,characterData:true}); setTimeout(kill,1500); setTimeout(kill,4000); }
+  if(document.readyState==='complete') go(); else window.addEventListener('load',go);
+})();
+</script>
+<style id="jk-hxslides">/* Jack, 17 Dec 2026: a few more of his photos in the header, fading one to the next */
+.hx-photo{position:relative;overflow:hidden}
+.hx-photo .hx-sl{position:absolute;inset:0;width:100%;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover;opacity:0;transition:opacity 1.2s ease-out}
+.hx-photo .hx-sl.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.hx-photo .hx-sl{transition:none}}
+</style>
+<script id="jk-hxslides-js">
+/* header photos: the page's own photos, fading one to the next (food and AI pictures left out) */
+(function(){
+  function ok(im){var s=im.getAttribute('src')||im.getAttribute('data-src')||'';return /^https?:/.test(s)&&!im.closest('#hx,.food-main,.fimg,.busfig,#facilities,.pk-card,.pk-ep,.lu-card,figure.ai');}
+  function go(){
+    var fig=document.querySelector('#hx .hx-photo'), base=document.getElementById('nzHdBg');
+    if(!fig||!base||fig.querySelector('.hx-sl')) return;
+    var seen={}; seen[base.getAttribute('src')]=1;
+    var pool=[].slice.call(document.querySelectorAll('img[data-pic]:not([data-dup]),img.photo')).filter(ok), slides=[];
+    pool.forEach(function(im){
+      if(slides.length>=4) return;
+      var src=im.getAttribute('src')||im.getAttribute('data-src'); if(seen[src]) return; seen[src]=1;
+      var n=document.createElement('img'); n.className='hx-sl'; n.alt=im.getAttribute('alt')||''; n.decoding='async'; n.src=src;
+      fig.appendChild(n); slides.push(n);
+    });
+    if(!slides.length) return;
+    var i=0, all=[null].concat(slides);
+    setInterval(function(){
+      if(document.hidden) return;
+      i=(i+1)%all.length;
+      slides.forEach(function(s){s.classList.toggle('on',s===all[i]);});
+    },5500);
+  }
+  if(document.readyState==='complete') setTimeout(go,300); else window.addEventListener('load',function(){setTimeout(go,300);});
+})();
+</script>
+<style id="jk-abfacts">/* Jack, 17 Dec 2026: the four intro facts, one calm style instead of four coloured lines */
+html body #nzAbout #nzFacts#nzFacts{border-top:2px solid #13293C!important;margin-top:28px!important;gap:0 32px!important}
+html body #nzAbout #nzFacts#nzFacts > div{border:0!important;border-image:none!important;box-shadow:none!important;background:none!important;border-bottom:1px solid #D5DCE3!important;padding:14px 0 16px!important}
+html body #nzAbout #nzFacts#nzFacts > div::before,html body #nzAbout #nzFacts#nzFacts > div::after{display:none!important}
+html body #nzAbout #nzFacts#nzFacts > div h3{color:#0E5F5B!important;font:700 15px/1.3 Barlow,sans-serif!important;letter-spacing:.02em!important;margin:0 0 5px!important;border:0!important;box-shadow:none!important}
+html body #nzAbout #nzFacts#nzFacts > div p{color:#13293C!important;font:600 17px/1.4 Barlow,sans-serif!important;margin:0!important}
+</style>
+<style id="jk-ovglance">/* Jack, 17 Dec 2026: shows at a glance, My view on white and one calm style for Key details */
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro{background:#fff!important;background-image:none!important;box-shadow:none!important;border:0!important;border-top:4px solid #6950A1!important;border-radius:0!important;padding-left:0!important;padding-right:0!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro p,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro h2,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro h3{color:#13293C!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro::before{color:#6950A1!important;background:none!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro figcaption{color:#4A5A66!important;background:none!important;text-shadow:none!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side{box-shadow:none!important;border:1px solid #D5DCE3!important;border-radius:0!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li{background:#fff!important;box-shadow:none!important;border:0!important;border-bottom:1px solid #E3E8ED!important;border-radius:0!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li:last-child{border-bottom:0!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li::before,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li::after{display:none!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li b{color:#4A5A66!important;font-weight:600!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li span{background:transparent!important;color:#13293C!important;font-weight:700!important;box-shadow:none!important;border-radius:0!important}
+</style>
+<style id="jk-foldboxes">/* Jack, 17 Dec 2026: the sections as photo boxes; an open section runs the full width */
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row dense!important;gap:20px!important;max-width:1188px!important;margin:0 auto!important;padding:28px 24px 80px!important;box-sizing:border-box!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold{margin:0!important;min-width:0!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold.open{grid-column:1/-1!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn{height:100%!important;padding:0!important;display:flex!important;flex-direction:column!important;background:#13293C!important;box-shadow:none!important;border:0!important;border-top:4px solid var(--fc,#32B4AF)!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto 1fr!important;gap:0 14px!important;padding:0 0 18px!important;max-width:none!important;margin:0!important;height:100%!important;align-items:start!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold .jk-ph{display:none}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .jk-ph{display:block!important;grid-column:1/-1!important;width:100%!important;aspect-ratio:16/10!important;object-fit:cover!important;margin:0 0 16px!important;transition:transform .5s ease-out!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn{overflow:hidden!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn:hover .jk-ph{transform:scale(1.03)!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-ic{display:none!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){padding-left:20px!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-x{margin-right:20px!important;align-self:start!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{font-size:22px!important;line-height:1.15!important;color:#fff!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{font-size:15px!important;line-height:1.4!important}
+@media(max-width:900px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
+@media(max-width:560px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:18px 14px 60px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:none!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{font-size:17px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .jk-ph{aspect-ratio:4/3!important;margin-bottom:10px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-columns:minmax(0,1fr)!important;padding-bottom:12px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){padding:0 12px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-x{display:none!important}}
+</style>
+<script id="jk-foldboxes-js">
+/* a photo on each section box: the first photo inside that section, otherwise one of the page's own photos not used yet */
+(function(){
+  function src(im){var s=im&&(im.getAttribute('src')||im.getAttribute('data-src'));return s&&/^https?:/.test(s)?s:null;}
+  function go(){
+    var folds=[].slice.call(document.querySelectorAll('.folds > section.fold')); if(!folds.length) return;
+    var used={}, pool=[].slice.call(document.querySelectorAll('img[data-pic]:not([data-dup]),img.photo,#top .cg-bg img')).map(src).filter(Boolean);
+    pool=pool.filter(function(s,i){return pool.indexOf(s)===i;});
+    folds.forEach(function(f){var x=f.querySelector('.jk-ph'); if(x) used[x.getAttribute('src')]=1;});
+    folds.forEach(function(f){
+      var w=f.querySelector('.fold-btn .wrap'); if(!w||w.querySelector('.jk-ph')) return;
+      var own=[].slice.call(f.querySelectorAll('img.photo,img[data-pic]')).map(src).filter(function(s){return s&&!used[s];})[0];
+      var s=own||pool.filter(function(p){return !used[p];})[0]||pool[folds.indexOf(f)%Math.max(1,pool.length)]; if(!s) return;
+      used[s]=1;
+      var n=document.createElement('img'); n.className='jk-ph'; n.alt=''; n.setAttribute('aria-hidden','true'); n.loading='lazy'; n.decoding='async'; n.src=s;
+      w.insertBefore(n,w.firstChild);
+    });
+  }
+  if(document.readyState==='complete') setTimeout(go,200); else window.addEventListener('load',function(){setTimeout(go,200);});
+  setTimeout(go,3000);
+})();
+</script>
+<style id="jk-notabbar">/* Jack, 17 Dec 2026: the section tab bar is removed, the photo boxes do that job */
+html body > nav.tabbar{display:none!important}</style>
+<style id="jk-nojump">/* Jack, 17 Dec 2026: the four jump tiles under the show list are removed */
+html body #overview > div:first-of-type > .jump.boxes{display:none!important}</style>
+<style id="jk-foldboxes-even">/* Jack, 17 Dec 2026: every photo box the same size */
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 92px!important;height:auto!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){overflow:hidden!important;max-height:92px!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t:has(+ .fold-d){-webkit-line-clamp:1!important}
+@media(max-width:900px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 96px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){max-height:96px!important}}
+@media(max-width:560px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 42px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){max-height:42px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t:has(+ .fold-d){-webkit-line-clamp:2!important}html html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:none!important}}
+@media(max-width:560px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open):not(#z1):not(#z2):not(#z3) .fold-btn .wrap .fold-d{display:none!important}}
+</style>
+<style id="jk-abphoto">/* Jack, 17 Dec 2026: the intro photo fills the height of the block beside it */
+@media(min-width:861px){html body #nzAbout#nzAbout .nz-abph{align-self:stretch!important;display:flex!important;flex-direction:column!important;height:auto!important}
+html body #nzAbout#nzAbout .nz-abph #nzAbImg{flex:1 1 auto!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important}
+html body #nzAbout#nzAbout .nz-abph .nz-stat{flex:0 0 auto!important}}
+</style>
