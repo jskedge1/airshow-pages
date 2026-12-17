@@ -11788,7 +11788,7 @@ wrap(Node.prototype,'appendChild',AP);wrap(Node.prototype,'insertBefore',IB);
 <rect x="168" y="38" width="19" height="13" fill="#6B5C49"/>
 <!-- display lines out to sea and the crowd line along the seafront -->
 <line x1="-560" y1="140" x2="900" y2="140" stroke="#13293C" stroke-width="1" stroke-dasharray="2 5" opacity="0.6"/>
-<line x1="-560" y1="130" x2="900" y2="130" stroke="#D74949" stroke-width="2.2" stroke-dasharray="8 6"/>
+<line id="planDisplay" x1="-560" y1="130" x2="900" y2="130" stroke="#D74949" stroke-width="2.2" stroke-dasharray="8 6"/>
 <line x1="-150" y1="-3" x2="168" y2="-3" stroke="#32B4AF" stroke-width="5" stroke-linecap="square"/>
 </g>
 <!-- flypast along the display line -->
@@ -11836,7 +11836,7 @@ wrap(Node.prototype,'appendChild',AP);wrap(Node.prototype,'insertBefore',IB);
 <g transform="translate(612 488)"><rect width="154" height="5" fill="#13293C"/><rect width="77" height="5" fill="#FFFFFF" stroke="#13293C" stroke-width="1"/><text y="-5" font-size="11" font-weight="600" fill="#13293C">0</text><text x="154" y="-5" font-size="11" font-weight="600" fill="#13293C" text-anchor="end">1 km</text></g>
 </g>
 </svg>
-<div class="sg-legend"><span><i style="background:#32B4AF"></i>Crowd line along the promenade</span><span><i style="background:repeating-linear-gradient(90deg,#D74949 0 6px,transparent 6px 10px)"></i>Display line, at least 230 m out</span><span><i style="background:#E39A1F"></i>Direction of the sun from the crowd line</span></div>
+<div class="sg-legend"><span><i style="background:#32B4AF"></i>Crowd line along the promenade</span><span><i id="planDispSw" style="background:repeating-linear-gradient(90deg,#D74949 0 6px,transparent 6px 10px)"></i>Display line, at least 230 m out</span><span><i style="background:#E39A1F"></i>Direction of the sun from the crowd line</span></div>
 </div>
 
 <!-- Crowd's eye view -->
@@ -11910,7 +11910,9 @@ wrap(Node.prototype,'appendChild',AP);wrap(Node.prototype,'insertBefore',IB);
 <!-- Times -->
 <div class="sg-sec">
 <div class="row"><h3>Direction of the sun through the day</h3><button type="button" class="sg-play" id="playBtn"><svg viewBox="0 0 14 14" aria-hidden="true"><path id="playIcon" d="M3 1.5 L12 7 L3 12.5 Z" fill="currentColor"/></svg><span id="playTxt">Play the day</span></button></div>
+<div class="sg-days" id="sgDays" role="group" aria-label="Choose a show day"></div>
 <div class="sg-times" id="sgTimes"></div>
+<input type="range" class="sg-slide" id="sgSlider" min="540" max="1080" step="5" value="720" aria-label="Time of day">
 <div class="sg-key">
 <div><span class="sw" style="background:#D74949"></span>Into the sun</div>
 <div><span class="sw" style="background:#6950A1"></span>Side light</div>
@@ -11927,18 +11929,40 @@ wrap(Node.prototype,'appendChild',AP);wrap(Node.prototype,'insertBefore',IB);
 </div>
 </div>
 
-<div class="sg-foot">I’ve worked out these sun positions for the Western Lawns on Eastbourne seafront in mid August. Flying times change each day, so I would check the official running order on the day. Cloud and sea haze will soften everything shown here. The seafront is redrawn as a guide, so please treat distances as approximate.</div>
+<div class="sg-foot">I’ve worked out these sun positions for the Western Lawns on Eastbourne seafront on <span id="sgFootDate">14 August 2027</span>. Flying times change each day, so I would check the official running order on the day. Cloud and sea haze will soften everything shown here. The seafront is redrawn as a guide, so please treat distances as approximate.</div>
 </div>
 
-<script>
+<script id="sg-engine">
 (function(){
   "use strict";
-  /* Settings */
-  var SHOW_DATE = {y:2027, m:8, d:14};
+  /* Sun guide, 17 Dec 2026: the same controls as Duxford (day choice, time slider, display line coloured by the light), worked out for this show */
+  var EVENTS = [
+    {y:2027,m:8,d:12,dow:'Thu',name:"Day 1",full:"Airbourne Thursday",from:10,to:18},
+    {y:2027,m:8,d:13,dow:'Fri',name:"Day 2",full:"Airbourne Friday",from:10,to:18},
+    {y:2027,m:8,d:14,dow:'Sat',name:"Day 3",full:"Airbourne Saturday",from:10,to:18},
+    {y:2027,m:8,d:15,dow:'Sun',name:"Day 4",full:"Airbourne Sunday",from:10,to:18}
+  ];
+  var MONTHS = ['','January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DEF = 2;
+  var DEFAULT_DATE = {y:EVENTS[DEF].y, m:EVENTS[DEF].m, d:EVENTS[DEF].d};
+  var SHOW_DATE = {y:DEFAULT_DATE.y, m:DEFAULT_DATE.m, d:DEFAULT_DATE.d};
+  var EVENT = EVENTS[DEF];
+  var VIEW = "looking out to sea from the Western Lawns";
+  /* UK clocks: BST from the last Sunday of March to the last Sunday of October, GMT otherwise */
+  function lastSunday(y,mon){return 31-new Date(Date.UTC(y,mon,31)).getUTCDay();}
+  function ukOffset(dt){
+    if(dt.m>3&&dt.m<10)return 60;
+    if(dt.m===3)return dt.d>=lastSunday(dt.y,2)?60:0;
+    if(dt.m===10)return dt.d<lastSunday(dt.y,9)?60:0;
+    return 0;
+  }
   var LAT = 50.7593, LON = 0.2786, FACING = 145;
   var YOU = {x:400, y:240}, PLAN_R = 150;          // aerial view: crowd line position and sun ring radius
   var POV = {cx:360, horizon:200, xPerDeg:4.5, yPerDeg:2.8}; // crowd's eye view projection
-  var HOURS = [9,10,11,12,13,14,15,16,17,18];
+  var TURN = 0;
+  var HOURS = [];
+  function setHours(ev){var f=ev.from,e=ev.to;HOURS=[];for(var h=f;h<=e;h++)HOURS.push(h);var sl=$('sgSlider');sl.min=f*60;sl.max=e*60;}
+  function H0(){return HOURS[0]*60;} function H1(){return HOURS[HOURS.length-1]*60;}
 
   var TIPS = {
     9:'The sun is ahead and to your left, out over the sea towards the pier. Aircraft running out to your right pick up the light, while anything over the pier end will be backlit.',
@@ -11955,16 +11979,18 @@ wrap(Node.prototype,'appendChild',AP);wrap(Node.prototype,'insertBefore',IB);
   var PTS = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
   var WORDS = {N:'north',NNE:'north north east',NE:'north east',ENE:'east north east',E:'east',ESE:'east south east',SE:'south east',SSE:'south south east',S:'south',SSW:'south south west',SW:'south west',WSW:'west south west',W:'west',WNW:'west north west',NW:'north west',NNW:'north north west'};
 
-  function $(id){return document.getElementById(id);}
+  var SPARE=document.createElement('div');
+  function $(id){return document.getElementById(id)||SPARE;}
   function set(el,a){for(var k in a)el.setAttribute(k,a[k]);}
   function rad(d){return d*Math.PI/180;} function deg(r){return r*180/Math.PI;}
   function pad(n){return (n<10?'0':'')+n;}
   function hhmm(min){var h=Math.floor(min/60),m=Math.round(min%60);if(m===60){h++;m=0;}return pad(h)+':'+pad(m);}
   function compass(az){return PTS[Math.round(az/22.5)%16];}
 
-  /* NOAA low precision sun position, BST = UTC+1 */
-  function sunAt(min){
-    var ms=Date.UTC(SHOW_DATE.y,SHOW_DATE.m-1,SHOW_DATE.d,0,0)+(min-60)*60000;
+  /* NOAA low precision sun position. Minutes are UK clock time on the chosen day, BST or GMT */
+  function sunAt(min,dt){
+    dt=dt||SHOW_DATE;
+    var ms=Date.UTC(dt.y,dt.m-1,dt.d,0,0)+(min-ukOffset(dt))*60000;
     var n=ms/86400000+2440587.5-2451545.0;
     var L=(280.460+0.9856474*n)%360, g=rad((357.528+0.9856003*n)%360);
     var lam=rad(L+1.915*Math.sin(g)+0.020*Math.sin(2*g)), eps=rad(23.439-0.0000004*n);
@@ -11975,71 +12001,127 @@ wrap(Node.prototype,'appendChild',AP);wrap(Node.prototype,'insertBefore',IB);
     var azD=(deg(az)+360)%360;
     return {az:azD, alt:deg(alt), rel:((azD-FACING+540)%360)-180};
   }
-  function verdict(rel){var a=Math.abs(rel);if(a<45)return{t:'Into the sun',bar:'#D74949',fg:'#FFFFFF'};if(a<=100)return{t:'Side light',bar:'#6950A1',fg:'#FFFFFF'};return{t:'Sun behind you',bar:'#32B4AF',fg:'#13293C'};}
-  function best(rel){if(rel<-15)return'Passes to your right, towards Holywell and Beachy Head';if(rel<=15)return'High topside passes; flat passes go dark underneath';if(rel<=100)return'Passes to your left, towards the pier';return'Most of the display line';}
-  function planPt(az){return {x:YOU.x+PLAN_R*Math.sin(rad(az)), y:YOU.y-PLAN_R*Math.cos(rad(az))};}
+  /* the same bands as the sun table below: into the sun up to 45 degrees, side light to 90, then behind you */
+  function verdict(rel,alt){if(alt!==undefined&&alt<=0)return{t:'After sunset',bar:'#13293C',fg:'#FFFFFF'};var a=Math.abs(rel);if(a<=45)return{t:'Into the sun',bar:'#D74949',fg:'#FFFFFF'};if(a<=90)return{t:'Side light',bar:'#6950A1',fg:'#FFFFFF'};return{t:'Sun behind you',bar:'#32B4AF',fg:'#13293C'};}
+  function best(rel,alt){if(alt!==undefined&&alt<=0)return 'Lit up aircraft against the afterglow';if(Math.abs(rel)>90)return'Most of the display line';if(rel<-15)return 'Passes to your right, towards Holywell and Beachy Head';if(rel<=15)return'High topside passes; flat passes go dark underneath';return 'Passes to your left, towards the pier';}
+  function ringPt(az,r){var a=az-TURN;return {x:YOU.x+r*Math.sin(rad(a)), y:YOU.y-r*Math.cos(rad(a))};}
+  function planPt(az){return ringPt(az,PLAN_R);}
   function povPt(s){return {x:POV.cx+s.rel*POV.xPerDeg, y:POV.horizon-Math.max(0,s.alt)*POV.yPerDeg};}
 
-  /* Best light, from the model */
-  (function(){
-    var start=null;
-    for(var m=9*60;m<=18*60;m++){if(Math.abs(sunAt(m).rel)>100){start=m;break;}}
-    $('bestV').textContent=start===null?'Not today':'From '+hhmm(Math.round(start/5)*5);
-  })();
+  /* Best light: when the sun is behind you during the day's hours */
+  function bestLight(){
+    var first=null,last=null;
+    for(var m=H0();m<=H1();m++){var s=sunAt(m);if(s.alt>0&&Math.abs(s.rel)>90){if(first===null)first=m;last=m;}}
+    var txt;
+    if(first===null)txt='Not today';
+    else if(first<=H0()&&last<H1())txt='Until '+hhmm(Math.floor(last/5)*5);
+    else txt='From '+hhmm(Math.round(first/5)*5);
+    $('bestV').textContent=txt;
+  }
 
-  /* Sun paths in both views */
-  (function(){
-    var plan=[],pov=[],dots=$('planDots'),hrs=$('planHours'),phr=$('povHours'),NS='http://www.w3.org/2000/svg';
-    for(var m=7*60;m<=20*60;m+=15){
-      var s=sunAt(m),p=planPt(s.az);plan.push(p.x.toFixed(1)+','+p.y.toFixed(1));
-      if(Math.abs(s.rel)<=82&&s.alt>0){var q=povPt(s);pov.push(q.x.toFixed(1)+','+q.y.toFixed(1));}
+  /* Sun paths in both views. Run again when the day changes. */
+  var NS='http://www.w3.org/2000/svg';
+  function clearNode(el){while(el.firstChild)el.removeChild(el.firstChild);}
+  function drawPaths(){
+    var plan=[],pov=[],dots=$('planDots'),hrs=$('planHours'),phr=$('povHours');
+    clearNode(hrs);clearNode(phr);clearNode(dots);
+    for(var m=6*60;m<=22*60;m+=15){
+      var s=sunAt(m);if(s.alt<-2)continue;var p=planPt(s.az);plan.push(p.x.toFixed(1)+','+p.y.toFixed(1));
+      if(m>=H0()&&m<=H1()&&Math.abs(s.rel)<=82&&s.alt>0){var q=povPt(s);pov.push(q.x.toFixed(1)+','+q.y.toFixed(1));}
     }
     $('planPath').setAttribute('points',plan.join(' '));
     $('povPath').setAttribute('points',pov.join(' '));
     HOURS.forEach(function(h){
-      var s=sunAt(h*60),p=planPt(s.az),c=document.createElementNS(NS,'circle');
+      var s=sunAt(h*60);if(s.alt<=0)return;var p=planPt(s.az),c=document.createElementNS(NS,'circle');
       set(c,{cx:p.x,cy:p.y,r:2.6});dots.appendChild(c);
-      if(h%3===0){var t=document.createElementNS(NS,'text'),lp={x:YOU.x+(PLAN_R+16)*Math.sin(rad(s.az)),y:YOU.y-(PLAN_R+16)*Math.cos(rad(s.az))};
+      if(h%3===0){var t=document.createElementNS(NS,'text'),lp=ringPt(s.az,PLAN_R+16);
         set(t,{x:lp.x,y:lp.y+4,'text-anchor':'middle'});t.textContent=pad(h)+':00';hrs.appendChild(t);}
-      if(h%2===0&&Math.abs(s.rel)<=78){var q=povPt(s),u=document.createElementNS(NS,'text');set(u,{x:q.x,y:q.y-12});u.textContent=pad(h)+':00';phr.appendChild(u);}
+      if(h%2===0&&Math.abs(s.rel)<=78){var q2=povPt(s),u=document.createElementNS(NS,'text');set(u,{x:q2.x,y:q2.y-12});u.textContent=pad(h)+':00';phr.appendChild(u);}
     });
-  })();
+  }
 
-  /* Time cells */
+  /* Time cells, rebuilt when the day changes */
   var wrap=$('sgTimes'),buttons={};
-  HOURS.forEach(function(h){
-    var s=sunAt(h*60),v=verdict(s.rel),b=document.createElement('button');
-    b.type='button';b.className='sg-cell';b.setAttribute('aria-pressed','false');
+  function paintCell(h){
+    var s=sunAt(h*60),v=verdict(s.rel,s.alt),b=buttons[h];
     b.setAttribute('aria-label',pad(h)+':00, '+v.t);
-    b.innerHTML='<span class="t">'+pad(h)+':00</span><svg viewBox="-12 -12 24 24" aria-hidden="true" style="transform:rotate('+Math.round(s.rel)+'deg)"><path d="M0 -10 L6 4 L0 1 L-6 4 Z" fill="currentColor"/></svg><span class="s">'+compass(s.az)+'</span><span class="s">'+Math.round(s.alt)+'° up</span><span class="bar" style="background:'+v.bar+'"></span>';
-    b.addEventListener('click',function(){stop();tweenTo(h*60);});
-    wrap.appendChild(b);buttons[h]=b;
+    b.innerHTML='<span class="t">'+pad(h)+':00</span><svg viewBox="-12 -12 24 24" aria-hidden="true" style="transform:rotate('+Math.round(s.rel)+'deg)"><path d="M0 -10 L6 4 L0 1 L-6 4 Z" fill="currentColor"/></svg><span class="s">'+compass(s.az)+'</span><span class="s">'+(s.alt>0?Math.round(s.alt)+'° up':'Set')+'</span><span class="bar" style="background:'+v.bar+'"></span>';
+  }
+  function buildCells(){
+    clearNode(wrap);buttons={};
+    wrap.style.setProperty('--sg-n',HOURS.length);wrap.style.setProperty('--sg-n2',Math.ceil(HOURS.length/2));
+    HOURS.forEach(function(h){
+      var b=document.createElement('button');
+      b.type='button';b.className='sg-cell';b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',function(){halt();tweenTo(h*60);});
+      wrap.appendChild(b);buttons[h]=b;paintCell(h);
+    });
+  }
+
+  /* Day choice: every 2027 show day */
+  var dayWrap=$('sgDays'),dayBtns=[];
+  dayWrap.style.setProperty('--sg-d',EVENTS.length);dayWrap.style.setProperty('--sg-d2',EVENTS.length<=4?EVENTS.length:Math.ceil(EVENTS.length/2));
+  if(EVENTS.length<2)dayWrap.hidden=true;
+  EVENTS.forEach(function(ev,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='sg-cell';b.setAttribute('aria-pressed',i===DEF?'true':'false');
+    b.setAttribute('aria-label',ev.dow+' '+ev.d+' '+MONTHS[ev.m]+', '+ev.name);
+    b.innerHTML='<span class="t">'+ev.dow+' '+ev.d+' '+MONTHS[ev.m].slice(0,3)+'</span><span class="s">'+ev.name+'</span>';
+    b.addEventListener('click',function(){setDay(i);});
+    dayWrap.appendChild(b);dayBtns.push(b);
   });
+  function setDay(i){
+    var ev=EVENTS[i];EVENT=ev;SHOW_DATE={y:ev.y,m:ev.m,d:ev.d};
+    dayBtns.forEach(function(x,k){x.setAttribute('aria-pressed',k===i?'true':'false');});
+    var dt=ev.d+' '+MONTHS[ev.m]+' '+ev.y;
+    setHours(ev);
+    var set1=null;for(var m=17*60;m<=22*60;m++){if(sunAt(m).alt<=0){set1=m;break;}}
+    $('strip').textContent='Worked out for '+ev.full+', '+dt+', '+VIEW+'.'+(EVENTS.length>1?' Pick another day above the times.':'')+' All times '+(ukOffset(SHOW_DATE)===60?'BST':'GMT')+'.'+(set1!==null&&set1<=H1()?' The sun sets at about '+hhmm(Math.round(set1/5)*5)+'.':'');
+    $('sgFootDate').textContent=dt;
+    buildCells();
+    bestLight();drawPaths();
+    render(Math.min(H1(),Math.max(H0(),current)));
+  }
+
+  /* The hour by hour notes were written for the first day shown. Use them when the sun is in about the same place, otherwise say it plainly. */
+  function tipFor(hour,min,s,v){
+    var d=sunAt(min,DEFAULT_DATE);
+    if(s.alt<=0)return 'The sun has set. The last displays fly in twilight, so raise the ISO and look for lights, smoke and pyrotechnics.';
+    if(TIPS[hour]&&Math.abs(d.az-s.az)<=12&&Math.abs(d.alt-s.alt)<=12)return TIPS[hour];
+    if(v.t==='Into the sun')return 'The sun is ahead of you, so expect backlit aircraft. Topside passes, vapour and smoke still work well.';
+    if(v.t==='Side light')return 'The sun is off to one side, so you get side light. Look at which side of each aircraft is lit before you choose your spot.';
+    return 'The sun is behind you, so the display line is front lit. This is the light for colour and smoke trails.';
+  }
 
   /* Draw one moment */
   var current=12*60;
   function render(min){
     current=min;
-    var s=sunAt(min),v=verdict(s.rel),p=planPt(s.az),hour=Math.min(18,Math.max(9,Math.round(min/60)));
+    var s=sunAt(min),v=verdict(s.rel,s.alt),p=planPt(s.az),hour=Math.min(H1()/60,Math.max(H0()/60,Math.round(min/60)));
     set($('planRay'),{x2:p.x,y2:p.y});set($('planGlow'),{cx:p.x,cy:p.y});set($('planSun'),{cx:p.x,cy:p.y});
     var inView=Math.abs(s.rel)<=80&&s.alt>0,q=povPt(s);
     set($('povSun'),{cx:inView?q.x:-60,cy:q.y});set($('povGlow'),{cx:inView?q.x:-60,cy:q.y});
     set($('povGlare'),{cx:q.x,opacity:(inView&&Math.abs(s.rel)<50&&s.alt<30)?0.75:0});
     var right=s.rel>0;
-    $('povBehind').setAttribute('opacity',inView?0:1);
+    $('povBehind').setAttribute('opacity',(inView||s.alt<=0)?0:1);
     $('behindText').textContent='Sun behind your '+(right?'right':'left')+' shoulder';
     set($('behindBox'),{x:right?470:8});set($('behindText'),{x:right?482:38});
     $('behindArrow').setAttribute('d',right?'M694 18 l10 7 l-10 7 Z':'M26 18 l-10 7 l10 7 Z');
     var lift=Math.min(1,Math.max(0,s.alt)/45);
-    $('skyTop').setAttribute('stop-color',lift>0.6?'#7CC4E4':'#86B6D6');
-    $('skyBot').setAttribute('stop-color',lift>0.6?'#E3F2F9':'#F6D7A8');
-    Object.keys(buttons).forEach(function(k){buttons[k].setAttribute('aria-pressed',(+k===hour)?'true':'false');});
+    $('skyTop').setAttribute('stop-color',s.alt<=0?'#4D6E91':lift>0.6?'#7CC4E4':'#86B6D6');
+    $('skyBot').setAttribute('stop-color',s.alt<=0?'#E9A97A':lift>0.6?'#E3F2F9':'#F6D7A8');
+    Object.keys(buttons).forEach(function(k){buttons[k].setAttribute('aria-pressed',(+k===hour&&min<=H1()+30)?'true':'false');});
     $('selLabel').textContent='Selected: '+hhmm(min)+', '+v.t.toLowerCase();
     $('pTime').textContent=hhmm(min);
     var tag=$('pTag');tag.textContent=v.t;tag.style.background=v.bar;tag.style.color=v.fg;
-    $('pSun').textContent='Bearing '+Math.round(s.az)+'°, '+WORDS[compass(s.az)]+', '+Math.round(s.alt)+'° above the horizon';
-    $('pBest').textContent=best(s.rel);
-    $('pTip').textContent=TIPS[hour];
+    $('pSun').textContent='Bearing '+Math.round(s.az)+'°, '+WORDS[compass(s.az)]+', '+(s.alt<=0?'just below the horizon':Math.round(s.alt)+'° above the horizon');
+    $('pBest').textContent=best(s.rel,s.alt);
+    $('pTip').textContent=tipFor(hour,min,s,v);
+    var dl=v.bar==='#32B4AF'?'#0E5F5B':v.bar==='#13293C'?'#13293C':v.bar;
+    $('planDisplay').setAttribute('stroke',v.bar);$('planDispLbl').setAttribute('fill',dl);
+    $('planDispSw').style.background='repeating-linear-gradient(90deg,'+v.bar+' 0 6px,transparent 6px 10px)';
+    $('sgSlider').value=Math.round(min/5)*5;
+
   }
 
   /* Smooth moves and play */
@@ -12053,25 +12135,29 @@ wrap(Node.prototype,'appendChild',AP);wrap(Node.prototype,'insertBefore',IB);
   }
   function setPlay(on){playing=on;$('playTxt').textContent=on?'Pause':'Play the day';$('playIcon').setAttribute('d',on?'M3 2 H6 V12 H3 Z M8 2 H11 V12 H8 Z':'M3 1.5 L12 7 L3 12.5 Z');}
   function stop(){if(playing){setPlay(false);if(anim)cancelAnimationFrame(anim);}}
+  function halt(){stop();if(anim)cancelAnimationFrame(anim);}
+  $('sgSlider').addEventListener('input',function(){halt();render(+this.value);});
   $('playBtn').addEventListener('click',function(){
     if(playing){stop();return;}
     if(anim)cancelAnimationFrame(anim);
-    if(current>=18*60)current=9*60;
+    if(current>=H1())current=H0();
     setPlay(true);
     var last=null;
     (function step(ts){
       if(!playing)return;
       if(last===null)last=ts;var dt=ts-last;last=ts;
-      var next=Math.min(18*60,current+dt/14000*540);render(next);
-      if(next>=18*60){setPlay(false);return;}
+      var next=Math.min(H1(),current+dt/14000*(H1()-H0()));render(next);
+      if(next>=H1()){setPlay(false);return;}
       anim=requestAnimationFrame(step);
     })(performance.now());
   });
 
+
   window.sgRender=render;
-  render(12*60);
+  setDay(DEF);
 })();
 </script>
+
     </div>
     <section class="ph-sec" id="phCreative" aria-label="Creative photography over the sea">
       <div class="sec-head reveal">
@@ -19638,15 +19724,15 @@ if(!p||!s){if(++n<80)setTimeout(w,150);return;} if(!p.textContent.trim())p.textC
 <script src="https://jskedge1.github.io/airshow-pages/travel-choice.js" defer></script>
 <style id="jk-foldbar">
 /* Jack, 17 Dec 2026: open all / close all as a quiet, professional control row */
-html body:not(.nzx):not(nzx) .fold-bar{background:#fff!important;border:0!important;margin:0!important}
-html body:not(.nzx):not(nzx) .fold-bar .wrap{max-width:1140px!important;margin:0 auto!important;box-sizing:border-box!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:10px 24px!important;padding:28px 24px 14px!important;border-bottom:1px solid #D5DCE3!important}
-html body:not(.nzx):not(nzx) .fold-bar p#foldCount{display:block!important;margin:0!important;font:500 15px/1.4 Barlow,sans-serif!important;color:#5A6B7A!important}
-html body:not(.nzx):not(nzx) .fold-bar p#foldCount b{color:#13293C!important;font-weight:700!important}
-html body:not(.nzx):not(nzx) .fold-bar .grp{display:flex!important;gap:0!important;align-items:center!important}
-html body:not(.nzx):not(nzx) .fold-bar button{background:transparent!important;border:0!important;border-radius:0!important;padding:4px 0!important;margin:0!important;font:600 15px/1.4 Barlow,sans-serif!important;color:#13293C!important;text-decoration:underline!important;text-decoration-color:#32B4AF!important;text-decoration-thickness:2px!important;text-underline-offset:5px!important;cursor:pointer!important;transition:color .2s ease-out!important;width:auto!important;min-height:0!important;box-shadow:none!important}
-html body:not(.nzx):not(nzx) .fold-bar button:hover{color:#32B4AF!important;background:transparent!important}
-html body:not(.nzx):not(nzx) .fold-bar button + button{margin-left:22px!important;padding-left:22px!important;border-left:1px solid #D5DCE3!important}
-@media(max-width:640px){html body:not(.nzx):not(nzx) .fold-bar .wrap{padding:22px 16px 12px!important}html body:not(.nzx):not(nzx) .fold-bar p#foldCount{width:100%!important}}
+body:not(nzx):not(.nzx):not(nzx) .fold-bar{background:#fff!important;border:0!important;margin:0!important}
+body:not(nzx):not(.nzx):not(nzx) .fold-bar .wrap{max-width:1140px!important;margin:0 auto!important;box-sizing:border-box!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:10px 24px!important;padding:28px 24px 14px!important;border-bottom:1px solid #D5DCE3!important}
+body:not(nzx):not(.nzx):not(nzx) .fold-bar p#foldCount{display:block!important;margin:0!important;font:500 15px/1.4 Barlow,sans-serif!important;color:#5A6B7A!important}
+body:not(nzx):not(.nzx):not(nzx) .fold-bar p#foldCount b{color:#13293C!important;font-weight:700!important}
+body:not(nzx):not(.nzx):not(nzx) .fold-bar .grp{display:flex!important;gap:0!important;align-items:center!important}
+body:not(nzx):not(.nzx):not(nzx) .fold-bar button{background:transparent!important;border:0!important;border-radius:0!important;padding:4px 0!important;margin:0!important;font:600 15px/1.4 Barlow,sans-serif!important;color:#13293C!important;text-decoration:underline!important;text-decoration-color:#32B4AF!important;text-decoration-thickness:2px!important;text-underline-offset:5px!important;cursor:pointer!important;transition:color .2s ease-out!important;width:auto!important;min-height:0!important;box-shadow:none!important}
+body:not(nzx):not(.nzx):not(nzx) .fold-bar button:hover{color:#32B4AF!important;background:transparent!important}
+body:not(nzx):not(.nzx):not(nzx) .fold-bar button + button{margin-left:22px!important;padding-left:22px!important;border-left:1px solid #D5DCE3!important}
+@media(max-width:640px){body:not(nzx):not(.nzx):not(nzx) .fold-bar .wrap{padding:22px 16px 12px!important}body:not(nzx):not(.nzx):not(nzx) .fold-bar p#foldCount{width:100%!important}}
 </style>
 <style id="jk-nofacts">/* Jack, 17 Dec 2026: header facts row removed, the same facts sit in the section below */
 #hx #hxFacts{display:none!important}
@@ -19703,46 +19789,46 @@ html body:not(.nzx):not(nzx) .fold-bar button + button{margin-left:22px!importan
 })();
 </script>
 <style id="jk-abfacts">/* Jack, 17 Dec 2026: the four intro facts, one calm style instead of four coloured lines */
-html body #nzAbout #nzFacts#nzFacts{border-top:2px solid #13293C!important;margin-top:28px!important;gap:0 32px!important}
-html body #nzAbout #nzFacts#nzFacts > div{border:0!important;border-image:none!important;box-shadow:none!important;background:none!important;border-bottom:1px solid #D5DCE3!important;padding:14px 0 16px!important}
-html body #nzAbout #nzFacts#nzFacts > div::before,html body #nzAbout #nzFacts#nzFacts > div::after{display:none!important}
-html body #nzAbout #nzFacts#nzFacts > div h3{color:#0E5F5B!important;font:700 15px/1.3 Barlow,sans-serif!important;letter-spacing:.02em!important;margin:0 0 5px!important;border:0!important;box-shadow:none!important}
-html body #nzAbout #nzFacts#nzFacts > div p{color:#13293C!important;font:600 17px/1.4 Barlow,sans-serif!important;margin:0!important}
+body:not(nzx) #nzAbout #nzFacts#nzFacts{border-top:2px solid #13293C!important;margin-top:28px!important;gap:0 32px!important}
+body:not(nzx) #nzAbout #nzFacts#nzFacts > div{border:0!important;border-image:none!important;box-shadow:none!important;background:none!important;border-bottom:1px solid #D5DCE3!important;padding:14px 0 16px!important}
+body:not(nzx) #nzAbout #nzFacts#nzFacts > div::before,body:not(nzx) #nzAbout #nzFacts#nzFacts > div::after{display:none!important}
+body:not(nzx) #nzAbout #nzFacts#nzFacts > div h3{color:#0E5F5B!important;font:700 15px/1.3 Barlow,sans-serif!important;letter-spacing:.02em!important;margin:0 0 5px!important;border:0!important;box-shadow:none!important}
+body:not(nzx) #nzAbout #nzFacts#nzFacts > div p{color:#13293C!important;font:600 17px/1.4 Barlow,sans-serif!important;margin:0!important}
 </style>
 <style id="jk-ovglance">/* Jack, 17 Dec 2026: shows at a glance, My view on white and one calm style for Key details */
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro{background:#fff!important;background-image:none!important;box-shadow:none!important;border:0!important;border-top:4px solid #6950A1!important;border-radius:0!important;padding-left:0!important;padding-right:0!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro p,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro h2,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro h3{color:#13293C!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro::before{color:#6950A1!important;background:none!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro figcaption{color:#4A5A66!important;background:none!important;text-shadow:none!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side{box-shadow:none!important;border:1px solid #D5DCE3!important;border-radius:0!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li{background:#fff!important;box-shadow:none!important;border:0!important;border-bottom:1px solid #E3E8ED!important;border-radius:0!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li:last-child{border-bottom:0!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li::before,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li::after{display:none!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li b{color:#4A5A66!important;font-weight:600!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li span{background:transparent!important;color:#13293C!important;font-weight:700!important;box-shadow:none!important;border-radius:0!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro{background:#fff!important;background-image:none!important;box-shadow:none!important;border:0!important;border-top:4px solid #6950A1!important;border-radius:0!important;padding-left:0!important;padding-right:0!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro,body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro p,body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro h2,body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro h3{color:#13293C!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro::before{color:#6950A1!important;background:none!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro figcaption{color:#4A5A66!important;background:none!important;text-shadow:none!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side{box-shadow:none!important;border:1px solid #D5DCE3!important;border-radius:0!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li{background:#fff!important;box-shadow:none!important;border:0!important;border-bottom:1px solid #E3E8ED!important;border-radius:0!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li:last-child{border-bottom:0!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li::before,body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li::after{display:none!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li b{color:#4A5A66!important;font-weight:600!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li span{background:transparent!important;color:#13293C!important;font-weight:700!important;box-shadow:none!important;border-radius:0!important}
 </style>
 <style id="jk-foldboxes">/* Jack, 17 Dec 2026: the sections as photo boxes; an open section runs the full width */
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row dense!important;gap:20px!important;max-width:1188px!important;margin:0 auto!important;padding:28px 24px 80px!important;box-sizing:border-box!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold{margin:0!important;min-width:0!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold.open{grid-column:1/-1!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn{height:100%!important;padding:0!important;display:flex!important;flex-direction:column!important;background:#13293C!important;box-shadow:none!important;border:0!important;border-top:4px solid var(--fc,#32B4AF)!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto 1fr!important;gap:0 14px!important;padding:0 0 18px!important;max-width:none!important;margin:0!important;height:100%!important;align-items:start!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold .jk-ph{display:none}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .jk-ph{display:block!important;grid-column:1/-1!important;width:100%!important;aspect-ratio:16/10!important;object-fit:cover!important;margin:0 0 16px!important;transition:transform .5s ease-out!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn{overflow:hidden!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn:hover .jk-ph{transform:scale(1.03)!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-ic{display:none!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){padding-left:20px!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-x{margin-right:20px!important;align-self:start!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{font-size:22px!important;line-height:1.15!important;color:#fff!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{font-size:15px!important;line-height:1.4!important}
-@media(max-width:900px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
-@media(max-width:560px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:18px 14px 60px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:none!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{font-size:17px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .jk-ph{aspect-ratio:4/3!important;margin-bottom:10px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-columns:minmax(0,1fr)!important;padding-bottom:12px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){padding:0 12px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-x{display:none!important}}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row dense!important;gap:20px!important;max-width:1188px!important;margin:0 auto!important;padding:28px 24px 80px!important;box-sizing:border-box!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold{margin:0!important;min-width:0!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold.open{grid-column:1/-1!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn{height:100%!important;padding:0!important;display:flex!important;flex-direction:column!important;background:#13293C!important;box-shadow:none!important;border:0!important;border-top:4px solid var(--fc,#32B4AF)!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto 1fr!important;gap:0 14px!important;padding:0 0 18px!important;max-width:none!important;margin:0!important;height:100%!important;align-items:start!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold .jk-ph{display:none}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .jk-ph{display:block!important;grid-column:1/-1!important;width:100%!important;aspect-ratio:16/10!important;object-fit:cover!important;margin:0 0 16px!important;transition:transform .5s ease-out!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn{overflow:hidden!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn:hover .jk-ph{transform:scale(1.03)!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-ic{display:none!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){padding-left:20px!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-x{margin-right:20px!important;align-self:start!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{font-size:22px!important;line-height:1.15!important;color:#fff!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{font-size:15px!important;line-height:1.4!important}
+@media(max-width:900px){body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
+@media(max-width:560px){body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:18px 14px 60px!important}body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:none!important}body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{font-size:17px!important}body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .jk-ph{aspect-ratio:4/3!important;margin-bottom:10px!important}body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-columns:minmax(0,1fr)!important;padding-bottom:12px!important}body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){padding:0 12px!important}body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-x{display:none!important}}
 </style>
 <style id="jk-foldboxes-credit">/* the photographer credit sits small on the photo's corner, so the box reads like Duxford's */
-html body .folds > section.fold:not(.open) .fold-btn .wrap{position:relative!important}
-html body .folds > section.fold:not(.open) .fold-btn .wrap > .cm-credit{position:absolute!important;top:8px!important;right:8px!important;left:auto!important;bottom:auto!important;margin:0!important;grid-column:auto!important;z-index:2}
-html body .folds > section.fold.open .fold-btn .wrap > .cm-credit{display:none!important}
+body:not(nzx) .folds > section.fold:not(.open) .fold-btn .wrap{position:relative!important}
+body:not(nzx) .folds > section.fold:not(.open) .fold-btn .wrap > .cm-credit{position:absolute!important;top:8px!important;right:8px!important;left:auto!important;bottom:auto!important;margin:0!important;grid-column:auto!important;z-index:2}
+body:not(nzx) .folds > section.fold.open .fold-btn .wrap > .cm-credit{display:none!important}
 </style>
 <script id="jk-foldboxes-js">
 /* a photo on each section box: the first photo inside that section, otherwise one of the page's own photos not used yet */
@@ -19770,21 +19856,229 @@ html body .folds > section.fold.open .fold-btn .wrap > .cm-credit{display:none!i
 })();
 </script>
 <style id="jk-notabbar">/* Jack, 17 Dec 2026: the section tab bar is removed, the photo boxes do that job */
-html body > nav.tabbar{display:none!important}</style>
+body:not(nzx) > nav.tabbar{display:none!important}</style>
 <style id="jk-nojump">/* Jack, 17 Dec 2026: the four jump tiles under the show list are removed */
-html body #overview > div:first-of-type > .jump.boxes{display:none!important}</style>
+body:not(nzx) #overview > div:first-of-type > .jump.boxes{display:none!important}</style>
 <style id="jk-foldboxes-even">/* Jack, 17 Dec 2026: every photo box the same size */
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 92px!important;height:auto!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){overflow:hidden!important;max-height:92px!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
-html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t:has(+ .fold-d){-webkit-line-clamp:1!important}
-@media(max-width:900px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 96px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){max-height:96px!important}}
-@media(max-width:560px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 42px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){max-height:42px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t:has(+ .fold-d){-webkit-line-clamp:2!important}html html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:none!important}}
-@media(max-width:560px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open):not(#z1):not(#z2):not(#z3) .fold-btn .wrap .fold-d{display:none!important}}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 92px!important;height:auto!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){overflow:hidden!important;max-height:92px!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t:has(+ .fold-d){-webkit-line-clamp:1!important}
+@media(max-width:900px){body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 96px!important}body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){max-height:96px!important}}
+@media(max-width:560px){body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 42px!important}body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){max-height:42px!important}body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t,body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t:has(+ .fold-d){-webkit-line-clamp:2!important}html body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:none!important}}
+@media(max-width:560px){body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open):not(#z1):not(#z2):not(#z3) .fold-btn .wrap .fold-d{display:none!important}}
 </style>
 <style id="jk-abphoto">/* Jack, 17 Dec 2026: the intro photo fills the height of the block beside it */
-@media(min-width:861px){html body #nzAbout#nzAbout .nz-abph{align-self:stretch!important;display:flex!important;flex-direction:column!important;height:auto!important}
-html body #nzAbout#nzAbout .nz-abph #nzAbImg{flex:1 1 auto!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important}
-html body #nzAbout#nzAbout .nz-abph .nz-stat{flex:0 0 auto!important}}
+@media(min-width:861px){body:not(nzx) #nzAbout#nzAbout .nz-abph{align-self:stretch!important;display:flex!important;flex-direction:column!important;height:auto!important}
+body:not(nzx) #nzAbout#nzAbout .nz-abph #nzAbImg{flex:1 1 auto!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important}
+body:not(nzx) #nzAbout#nzAbout .nz-abph .nz-stat{flex:0 0 auto!important}}
 </style>
+<script id="jk-foldtitles-js">
+/* Jack, 17 Dec 2026: every feature show page uses the same section box titles and subtitles */
+(function(){var M={"overview": ["Overview", "The show at a glance, key details and where to start"], "travel": ["Getting there & parking", "Roads, trains, buses, parking and accessible arrival"], "photo": ["Photography", "Sun guide, settings calculator, kit planner and checklists"], "lineup": ["Aircraft line-up", "Aircraft confirmed so far, by air force and display day"], "watch": ["Where to watch", "The best spots on the crowd line, compared"], "facilities": ["Food & facilities", "Food, toilets, accessibility and what you can bring"], "days": ["Pick your day", "Which day suits you, and what happens on each one"], "timeline": ["Plan your day", "Your day planner, the live weather and a sample timeline"], "dayruns": ["How the day runs", "From the gates opening to the drive home"], "stay": ["Where to stay", "Hotels, campsites and places to stay nearby"], "help": ["Help on show days", "What to do if something goes wrong, and quick answers"], "matchcheck": ["Quick checker", "Six questions, a match score and what to read next"], "kids": ["Kids' corner", "A spotting mission for children, and tips for a family day"], "scores": ["How it scores", "Crowds, food, facilities and value for money, rated"], "compare": ["How it compares", "This show next to three others, and my view"], "seafront": ["Seafront information", "Pick your pitch, the tides, sea mist, other ways to watch and your kit list"], "flights": ["Experience flights", "Fly yourself, on show day or another day"]};
+function go(){var n=0;Object.keys(M).forEach(function(id){var s=document.getElementById('f-'+id);if(!s)return;var b=s.querySelector('.fold-btn');if(!b)return;var t=b.querySelector('.fold-t');if(!t)return;n++;
+ if(t.textContent!==M[id][0])t.textContent=M[id][0];var d=b.querySelector('.fold-d');if(!d){d=document.createElement('span');d.className='fold-d';t.parentNode.insertBefore(d,t.nextSibling);}
+ if(d.textContent!==M[id][1])d.textContent=M[id][1];s.setAttribute('data-t',M[id][0]);s.setAttribute('data-d',M[id][1]);});return n;}
+var k=0;(function t(){go();if(++k<40)setTimeout(t,250);})();})();
+</script>
+<style id="sg-add-css">
+/* sun guide additions, 17 Dec 2026: day choice and time slider, the same look as Duxford */
+body:not(nzx) #phSun #sunGuide#sunGuide{max-width:none!important;width:100%!important}
+body:not(nzx) #sunGuide#sunGuide .sg-times{grid-template-columns:repeat(var(--sg-n,10),minmax(0,1fr))}
+body:not(nzx) #sunGuide#sunGuide .sg-days{display:grid;grid-template-columns:repeat(var(--sg-d,4),minmax(0,1fr));gap:4px;margin:0 0 8px}
+body:not(nzx) #sunGuide#sunGuide .sg-days[hidden]{display:none}
+body:not(nzx) #sunGuide#sunGuide .sg-days .sg-cell{min-height:0;padding:7px 2px 8px;gap:2px;justify-content:flex-start}
+body:not(nzx) #sunGuide#sunGuide .sg-days .sg-cell .t{font-size:13px;line-height:16px}
+body:not(nzx) #sunGuide#sunGuide .sg-days .sg-cell .s{font-size:11px;line-height:13px;text-align:center;padding:0 2px}
+body:not(nzx) #sunGuide#sunGuide .sg-slide{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;background:transparent;height:30px;width:90%;margin:6px 5% 0;padding:0;cursor:pointer}
+body:not(nzx) #sunGuide#sunGuide .sg-slide::-webkit-slider-runnable-track{height:4px;background:#C9D3DC;border:0}
+body:not(nzx) #sunGuide#sunGuide .sg-slide::-moz-range-track{height:4px;background:#C9D3DC;border:0}
+body:not(nzx) #sunGuide#sunGuide .sg-slide::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:22px;margin-top:-9px;background:var(--red,#D74949);border:0;border-radius:0}
+body:not(nzx) #sunGuide#sunGuide .sg-slide::-moz-range-thumb{width:14px;height:22px;background:var(--red,#D74949);border:0;border-radius:0}
+body:not(nzx) #sunGuide#sunGuide .sg-slide:focus-visible{outline:3px solid var(--purple,#6950A1);outline-offset:2px}
+@media (max-width:620px){
+body:not(nzx) #sunGuide#sunGuide .sg-times{grid-template-columns:repeat(var(--sg-n2,5),minmax(0,1fr))}
+body:not(nzx) #sunGuide#sunGuide .sg-days{grid-template-columns:repeat(var(--sg-d2,3),minmax(0,1fr))}
+body:not(nzx) #sunGuide#sunGuide .sg-days .sg-cell .t{font-size:15px}
+body:not(nzx) #sunGuide#sunGuide .sg-days .sg-cell .s{font-size:13px;line-height:15px}
+body:not(nzx) #sunGuide#sunGuide .sg-slide{width:100%;margin:6px 0 0;height:44px}
+}
+</style>
+<style id="jk-mobile-css">/* Jack, 17 Dec 2026: a cleaner look for phones only. Wider screens are not affected. */
+@media (max-width:620px){
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .hx-bar,body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .tp-bar,body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) #pageHeight,body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .nz-abph,body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) #foldCount,body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .cg-next{display:none!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) #nzAbout .nz-about{padding-top:0!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) #nzAbout{padding-top:28px!important;padding-bottom:28px!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) #nzFacts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:18px 0 0!important;border:0!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) #nzFacts > div{background:#F1F4F7!important;border:0!important;border-top:3px solid #32B4AF!important;padding:10px 12px 12px!important;margin:0!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) #nzFacts h3{font-size:12px!important;line-height:1.2!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#0E5F5B!important;margin:0 0 4px!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) #nzFacts p{font-size:14.5px!important;line-height:1.35!important;font-weight:700!important;color:#13293C!important;margin:0!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .nz-btns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-top:14px!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .nz-btns .nz-btn{width:100%!important;margin:0!important;padding:13px 8px!important;font-size:15px!important;min-height:48px!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .fold-bar{padding:0!important;border:0!important;background:transparent!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .fold-bar .wrap{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:10px!important;padding:26px 14px 0!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .fold-bar .wrap::before{content:"Your guide";font-size:24px;line-height:1.1;font-weight:800;color:#13293C;text-transform:uppercase;letter-spacing:.01em}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .fold-bar .grp{display:flex!important;gap:12px!important;margin:0!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .fold-bar .grp button{font-size:13px!important;padding:6px 0!important;min-height:0!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .fold-bar #closeAll{display:none!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .folds{display:flex!important;flex-direction:column!important;gap:8px!important;padding:12px 12px 44px!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .folds > section.fold:not(.open) .fold-btn{background:#fff!important;border:1px solid #DCE3EA!important;border-left:4px solid var(--fc,#32B4AF)!important;border-top:1px solid #DCE3EA!important;box-shadow:0 1px 2px rgba(19,41,60,.06)!important;height:auto!important;display:block!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .folds > section.fold:not(.open) .fold-btn .wrap{display:grid!important;grid-template-columns:minmax(0,1fr) 18px!important;grid-template-rows:auto auto!important;align-content:center!important;gap:0 12px!important;padding:10px 12px 10px 100px!important;min-height:84px!important;box-sizing:border-box!important;position:relative!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .folds > section.fold:not(.open) .jk-ph{position:absolute!important;grid-column:auto!important;grid-row:auto!important;left:0!important;top:0!important;bottom:0!important;width:88px!important;height:100%!important;aspect-ratio:auto!important;margin:0!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x):not(.cm-credit):not(.st-stop){grid-column:1!important;grid-row:1!important;padding:0!important;align-self:center!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .folds > section.fold:not(.open) .fold-t{font-size:16.5px!important;line-height:1.2!important;color:#13293C!important;display:block!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .folds > section.fold:not(.open) .fold-d{display:block!important;max-height:none!important;overflow:visible!important;white-space:normal!important;font-size:13px!important;line-height:1.35!important;color:#4F6275!important;margin-top:3px!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .folds > section.fold:not(.open) .cm-credit{position:static!important;grid-column:1!important;grid-row:2!important;align-self:start!important;justify-self:start!important;background:none!important;color:#8696A5!important;font-size:10.5px!important;line-height:1.3!important;padding:4px 0 0!important;margin:0!important;transform:none!important;box-shadow:none!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .folds > section.fold:not(.open) .fold-btn .wrap::after{content:"";grid-column:2;grid-row:1/3;align-self:center;width:9px;height:9px;border-right:2.5px solid #D74949;border-bottom:2.5px solid #D74949;transform:rotate(-45deg);justify-self:center}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .folds > section.fold:not(.open) .fold-x,body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .folds > section.fold:not(.open) .st-stop,body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .folds > section.fold:not(.open) .fold-ic{display:none!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .fold-end .wrap{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) .fold-end .wrap button{width:100%!important;margin:0!important;font-size:14px!important;padding:12px 6px!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) #overview#overview .ov-side ul li{display:block!important;text-align:left!important}
+body:not(nzx):not(#m0):not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6):not(#m7):not(#m8):not(#m9):not(#m10):not(#m11):not(#m12):not(#m13):not(#m14):not(#m15) #overview#overview .ov-side ul li span{display:block!important;text-align:left!important;margin:3px 0 0!important;padding:0!important}
+}
+</style>
+<script id="jk-mobile-js">
+(function(){
+  /* phones: start with every section closed, so the list of sections comes straight after the introduction */
+  if(!window.matchMedia||!matchMedia('(max-width:620px)').matches)return;
+  if(location.hash&&location.hash.length>1)return;
+  var tries=0;
+  (function run(){
+    var f=document.getElementById('f-overview');
+    if(!f){if(++tries<40)setTimeout(run,150);return;}
+    if(!f.classList.contains('open'))return;
+    f.classList.remove('open','settled');
+    var b=f.querySelector('.fold-btn'),l=f.querySelector('.fold-x span'),i=f.querySelector('.fold-in');
+    if(b)b.setAttribute('aria-expanded','false');if(l)l.textContent='Open';if(i)i.setAttribute('inert','');
+    var c=document.getElementById('foldCount');if(c&&c.querySelector('b'))c.querySelector('b').textContent=c.querySelector('b').textContent.replace(/^\d+/,'0');
+  })();
+})();
+</script>
+<style id="jk-soft-css">/* Jack, 17 Dec 2026: softer boxes and shorter text on phones only */
+@media (max-width:620px){
+body:not(nzx):not(#s0):not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8):not(#s9):not(#s10):not(#s11):not(#s12):not(#s13):not(#s14):not(#s15):not(#s16) .folds > section.fold.open > .fold-h .fold-btn{background:#F3F6F9!important;color:#13293C!important;border:1px solid #DCE3EA!important;border-top:4px solid var(--fc,#32B4AF)!important;box-shadow:none!important}
+body:not(nzx):not(#s0):not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8):not(#s9):not(#s10):not(#s11):not(#s12):not(#s13):not(#s14):not(#s15):not(#s16) .folds > section.fold.open > .fold-h .fold-t{color:#13293C!important}
+body:not(nzx):not(#s0):not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8):not(#s9):not(#s10):not(#s11):not(#s12):not(#s13):not(#s14):not(#s15):not(#s16) .folds > section.fold.open > .fold-h .fold-d{color:#4F6275!important}
+body:not(nzx):not(#s0):not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8):not(#s9):not(#s10):not(#s11):not(#s12):not(#s13):not(#s14):not(#s15):not(#s16) #overview#overview .ov-side ul li{display:block!important;padding:10px 16px!important;text-align:left!important}
+body:not(nzx):not(#s0):not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8):not(#s9):not(#s10):not(#s11):not(#s12):not(#s13):not(#s14):not(#s15):not(#s16) #overview#overview .ov-side ul li > b{display:block!important;padding:0!important;margin:0!important;font-size:13px!important;font-weight:600!important;color:#4F6275!important}
+body:not(nzx):not(#s0):not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8):not(#s9):not(#s10):not(#s11):not(#s12):not(#s13):not(#s14):not(#s15):not(#s16) #overview#overview .ov-side ul li > span{display:block!important;padding:0!important;margin:2px 0 0!important;font-weight:700!important;color:#13293C!important}
+.jk-more-h{display:none!important}
+.jk-clamp{display:-webkit-box!important;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden!important}
+.jk-more{display:inline-flex;align-items:center;gap:6px;margin:2px 0 14px;padding:8px 0;background:none;border:0;border-bottom:2px solid #32B4AF;color:#0E5F5B;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.jk-more::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.jk-more[aria-expanded="true"]::after{transform:rotate(-135deg) translateY(-2px)}
+}
+</style>
+<script id="jk-soft-js">
+(function(){
+  /* phones only: turn the dark navy boxes inside the sections into light ones, and fold long runs of text behind "Read more" */
+  if(!window.matchMedia||!matchMedia('(max-width:620px)').matches)return;
+  function rgb(c){var m=(c||'').match(/[\d.]+/g);if(!m)return null;return {r:+m[0],g:+m[1],b:+m[2],a:m[3]===undefined?1:+m[3]};}
+  function lum(o){return (0.2126*o.r+0.7152*o.g+0.0722*o.b)/255;}
+  function hsl(o){var r=o.r/255,g=o.g/255,b=o.b/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,s=0,l=(mx+mn)/2;
+    if(mx!==mn){var d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;}return {h:h,s:s,l:l};}
+  function darkOf(o){var x=hsl(o);if(x.s<.18)return lum(o)>.8?'#13293C':'#4F6275';return 'hsl('+Math.round(x.h)+','+Math.round(Math.min(.75,x.s)*100)+'%,'+(x.h>35&&x.h<70?26:30)+'%)';}
+  function solidDark(e){var c=rgb(getComputedStyle(e).backgroundColor);return c&&c.a>=.6&&lum(c)<.22;}
+  function covered(e,r){
+    if(/url\(/.test(getComputedStyle(e).backgroundImage))return true;
+    var media=e.querySelectorAll('img,picture,video,iframe,canvas,svg');
+    for(var i=0;i<media.length;i++){var m=media[i],q=m.getBoundingClientRect();
+      if(q.width*q.height>r.width*r.height*.45)return true;
+      var p=getComputedStyle(m).position;if((p==='absolute'||p==='fixed')&&q.width*q.height>r.width*r.height*.25)return true;}
+    return false;
+  }
+  function soften(box,nested){
+    box.setAttribute('data-jks','1');
+    box.style.setProperty('background',nested?'#FFFFFF':'#F3F6F9','important');
+    box.style.setProperty('box-shadow','none','important');
+    var cs=getComputedStyle(box);
+    ['Top','Right','Bottom','Left'].forEach(function(k){var w=parseFloat(cs['border'+k+'Width']);var c=rgb(cs['border'+k+'Color']);
+      if(w>0&&c&&(lum(c)<.22||hsl(c).s<.18))box.style.setProperty('border-'+k.toLowerCase()+'-color','#DCE3EA','important');});
+    if(!parseFloat(cs.borderTopWidth)&&!parseFloat(cs.borderLeftWidth))box.style.setProperty('border','1px solid #DCE3EA','important');
+    var all=[box].concat([].slice.call(box.querySelectorAll('*')));
+    all.forEach(function(el){
+      if(el.closest('svg')&&el.tagName.toLowerCase()!=='svg')return;
+      var a=el===box?box:el.parentElement;
+      while(a&&a!==box){var b=rgb(getComputedStyle(a).backgroundColor);if((b&&b.a>=.6&&!a.hasAttribute('data-jks'))||/url\(/.test(getComputedStyle(a).backgroundImage))return;a=a.parentElement;}
+      if(el!==box){var own=rgb(getComputedStyle(el).backgroundColor);if((own&&own.a>=.6)||/url\(/.test(getComputedStyle(el).backgroundImage))return;}
+      var s=getComputedStyle(el),c=rgb(s.color);
+      if(c&&lum(c)>.5)el.style.setProperty('color',darkOf(c),'important');
+      ['Top','Bottom','Left','Right'].forEach(function(k){var w=parseFloat(s['border'+k+'Width']),bc=rgb(s['border'+k+'Color']);
+        if(el!==box&&w>0&&bc&&lum(bc)>.5&&hsl(bc).s<.18)el.style.setProperty('border-'+k.toLowerCase()+'-color','#DCE3EA','important');});
+      var tag=el.tagName.toLowerCase();
+      if((tag==='input'||tag==='select'||tag==='textarea')){el.style.setProperty('background','#FFFFFF','important');el.style.setProperty('color','#13293C','important');el.style.setProperty('border-color','#C9D3DC','important');}
+    });
+  }
+  function r0(e){return e.getBoundingClientRect();}
+  function scanBoxes(root){
+    var list=[].slice.call(root.querySelectorAll('.fold-in *, #nzNoticeSlot *'));
+    list.forEach(function(e){
+      if(e.hasAttribute('data-jks')||e.closest('svg,#hx,.sf-command,sf-command'))return;
+      var tag=e.tagName.toLowerCase();if(/^(img|svg|video|iframe|canvas|picture|button|input|select|option|textarea)$/.test(tag))return;if(tag==='a'&&r0(e).height<60)return;
+      var r=e.getBoundingClientRect();if(r.width<100||r.height<56)return;
+      if(!solidDark(e))return;
+      if(covered(e,r))return;
+      var up=e.parentElement,nested=false;while(up){if(up.hasAttribute&&up.hasAttribute('data-jks')){nested=true;break;}up=up.parentElement;}
+      soften(e,nested);
+    });
+  }
+  function textLen(p){return (p.textContent||'').replace(/\s+/g,' ').trim().length;}
+  function readMore(root){
+    [].slice.call(root.querySelectorAll('.fold-in *')).forEach(function(box){
+      if(box.hasAttribute('data-jkm'))return;
+      var ps=[].slice.call(box.children).filter(function(c){return c.tagName==='P'&&!c.closest('form,label,figure,details,.sg,.wx')&&textLen(c)>0;});
+      if(ps.length<2)return;
+      var total=ps.reduce(function(n,p){return n+textLen(p);},0);if(total<520)return;
+      var keep=textLen(ps[0])<140?2:1;var hide=ps.slice(keep);if(!hide.length)return;
+      if(hide.reduce(function(n,p){return n+textLen(p);},0)<160)return;
+      box.setAttribute('data-jkm','1');
+      hide.forEach(function(p){p.classList.add('jk-more-h');});
+      var b=document.createElement('button');b.type='button';b.className='jk-more';b.setAttribute('aria-expanded','false');b.textContent='Read more';
+      hide[hide.length-1].parentNode.insertBefore(b,hide[hide.length-1].nextSibling);
+      b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')!=='true';hide.forEach(function(p){p.classList.toggle('jk-more-h',!open);});b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'Show less':'Read more';});
+    });
+  }
+  function clampLong(root){
+    [].slice.call(root.querySelectorAll('.fold-in p')).forEach(function(p){
+      if(p.hasAttribute('data-jkc')||p.classList.contains('jk-more-h')||p.closest('form,label,figure,details,table,.fold-end,.sg,.wx,[data-jkm] .jk-more-h'))return;
+      if(textLen(p)<420||p.getBoundingClientRect().width<200)return;
+      p.setAttribute('data-jkc','1');p.classList.add('jk-clamp');
+      if(p.scrollHeight<=p.clientHeight+4){p.classList.remove('jk-clamp');return;}
+      var b=document.createElement('button');b.type='button';b.className='jk-more';b.setAttribute('aria-expanded','false');b.textContent='Read more';
+      p.parentNode.insertBefore(b,p.nextSibling);
+      b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')!=='true';p.classList.toggle('jk-clamp',!open);b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'Show less':'Read more';});
+    });
+  }
+  function fixNarrow(root){
+    [].slice.call(root.querySelectorAll('.fold-in *')).forEach(function(g){
+      if(g.hasAttribute('data-jkn')||g.closest('svg,.sg,table,.sg-times,.sg-days'))return;
+      var cs=getComputedStyle(g),kids=[].slice.call(g.children).filter(function(c){return c.getBoundingClientRect().width>0;});
+      if(kids.length<2)return;
+      var isGrid=cs.display.indexOf('grid')>-1&&cs.gridTemplateColumns.split(' ').length>1;
+      var isFlex=cs.display.indexOf('flex')>-1&&cs.flexDirection.indexOf('row')===0;
+      if(!isGrid&&!isFlex)return;
+      var narrow=kids.some(function(c){return c.getBoundingClientRect().width<175&&textLen(c)>140;});
+      if(!narrow)return;
+      g.setAttribute('data-jkn','1');
+      if(isGrid)g.style.setProperty('grid-template-columns','minmax(0,1fr)','important');
+      else{g.style.setProperty('flex-direction','column','important');kids.forEach(function(c){c.style.setProperty('width','100%','important');c.style.setProperty('max-width','none','important');c.style.setProperty('flex','0 0 auto','important');});}
+      kids.forEach(function(c){c.style.setProperty('grid-column','auto','important');});
+    });
+  }
+  function traders(){
+    [].slice.call(document.querySelectorAll('ukag-show-traders')).forEach(function(t){
+      var r=t.shadowRoot;if(!r||r.getElementById('jk-tr'))return;
+      var st=document.createElement('style');st.id='jk-tr';
+      st.textContent='.side{background:#F3F6F9!important;color:#13293C!important;border-bottom:1px solid #DCE3EA}.side h2{color:#13293C!important}.side h2 em{color:#0E5F5B!important}.side p{color:#4F6275!important}.count{border-top-color:#DCE3EA!important}.count b{color:#13293C!important}.count span{color:#4F6275!important}.side a{color:#13293C!important}';
+      r.appendChild(st);
+    });
+  }
+  function run(){try{var f=[].slice.call(document.querySelectorAll('.folds > section.fold.open'));var slot=document.getElementById('nzNoticeSlot');
+    traders();f.forEach(function(x){fixNarrow(x);scanBoxes(x);readMore(x);clampLong(x);});if(slot)scanBoxes(slot.parentNode||slot);}catch(e){}}
+  var n=0;(function tick(){run();if(++n<12)setTimeout(tick,900);})();
+  var busy=false;window.addEventListener('scroll',function(){if(busy)return;busy=true;setTimeout(function(){busy=false;run();},700);},{passive:true});
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.fold-btn,[data-goto],[data-nz-go],#openAll')){setTimeout(run,450);setTimeout(run,1500);setTimeout(run,3500);}},true);
+})();
+</script>
+<script src="https://jskedge1.github.io/airshow-pages/section-links.js" defer></script>
