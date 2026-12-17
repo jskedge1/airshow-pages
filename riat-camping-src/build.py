@@ -1784,6 +1784,20 @@ TENT_MARK = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewB
              "%3Cpath d='M12 3L1 21h9l2-5 2 5h9z'/%3E%3C/svg%3E")
 
 SITE_CSS = r"""
+/* news panel: the guide working with this campsite */
+.partner{padding:72px 0}
+.pt{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:#fff;box-shadow:0 24px 48px -30px rgba(19,41,60,.55)}
+.pt-l{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:76px 32px 44px;text-align:center;
+ background-color:var(--navy);background-image:radial-gradient(1.6px 1.6px at 24px 30px,rgba(255,255,255,.5),transparent 2px),radial-gradient(1.2px 1.2px at 120px 84px,rgba(255,255,255,.4),transparent 2px),radial-gradient(1.8px 1.8px at 190px 18px,rgba(255,255,255,.45),transparent 2px),radial-gradient(1.4px 1.4px at 210px 120px,rgba(255,255,255,.4),transparent 2px);background-size:240px 170px}
+.pt-guide{width:min(250px,80%);height:auto}
+.pt-and{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--or);color:#fff;font:700 28px/1 "Barlow",sans-serif}
+.pt-camp{width:170px;height:170px;border-radius:50%;box-shadow:0 16px 34px -14px rgba(0,0,0,.6)}
+.pt-name{color:#fff;font-size:26px}
+.pt-yr{margin-top:6px;color:var(--teal);font:700 18px/1 "Barlow",sans-serif;letter-spacing:.14em}
+.pt-r{padding:56px clamp(24px,4.5vw,60px)}
+.pt-r .h{font-size:clamp(30px,3.6vw,42px)}
+.pt-r .btns{margin-top:28px}
+@media (max-width:900px){.pt{grid-template-columns:1fr}.pt-l{padding:64px 24px 36px}.pt-camp{width:130px;height:130px}.pt-r{padding:40px 24px 44px}}
 /* the campsite's own logo on the header photo, and its ratings under the about text */
 .ttl.has-side{position:relative;padding-right:230px}
 .camplogo{position:absolute;right:0;top:50%;width:190px;height:190px;margin-top:-95px;border-radius:50%;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);animation:rise .8s .25s both}
@@ -1932,6 +1946,18 @@ def build_site(s, live, ac_data=None):
                      f'<p><b>{e(b.get("title"))}</b>{e(b.get("text"))}</p></div>' for b in s.get("badges", []) if b.get("src"))
     badges = f'<div class="badges">{badges}</div>' if badges else ""
     lg = s.get("logo") or {}
+    pt = s.get("partner") or {}
+    partner = ""
+    if pt.get("title"):
+        camp_logo = (f'<img class="pt-camp" src="{e(lg["src"])}" alt="{e(lg.get("alt") or s["name"] + " logo")}" loading="lazy" decoding="async">'
+                     if lg.get("src") else f'<b class="pt-name">{e(s["name"])}</b>')
+        partner = (f'<section class="sec tint partner" id="news" aria-label="{e(pt["title"])}"><div class="wrap"><div class="pt">'
+                   f'<div class="pt-l" aria-hidden="true"><div class="bunting"></div><img class="pt-guide" src="{LOGO}" alt="" decoding="async">'
+                   f'<span class="pt-and">+</span>{camp_logo}<p class="pt-yr">RIAT 2027</p></div>'
+                   f'<div class="pt-r"><span class="kick">{e(pt.get("kick"))}</span><h2 class="h">{e(pt["title"])}</h2>'
+                   + "".join(f'<p class="lede">{e(x)}</p>' for x in pt.get("text", []) if x)
+                   + '<div class="btns"><a class="btn or" href="#book">Book your space</a><a class="btn nv" href="#pitches">See pitches and prices</a></div>'
+                   f'</div></div></div></section>')
     side = (f'<img class="camplogo" src="{e(lg["src"])}" alt="{e(lg.get("alt") or s["name"] + " logo")}" decoding="async">'
             if lg.get("src") else "")
     p0 = ph(0, ("field-sunny.jpg", "Pitches along the edge of a sunny camping field"))
@@ -2048,6 +2074,7 @@ def build_site(s, live, ac_data=None):
 {header(p0[0] if photos else IMG + "hero-flyby.jpg", nav, s["name"], [("RIAT", SITE + RIAT_WIX, "_top"), ("Camping", h, t), (s["name"], "", "")], tags=tagrow, button=("#book", "Book"), side=side)}
 {site_strip(live if s in live else live + [s], s["slug"])}
 <main>
+{partner}
 <section class="sec" id="about" aria-label="About the site">
   <div class="wrap about">
     <div class="ab-ph{"" if len(photos) > 1 else " one"}"><img class="p1" src="{e(p0[0])}" alt="{e(p0[1])}" decoding="async">
