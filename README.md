@@ -282,7 +282,7 @@ Pages that load it with `<script src="https://jskedge1.github.io/airshow-pages/m
 hubs, calendar and map pages, and since 18 Dec 2026 also the 12 feature show pages in camping-layout/ (added at the very end of each file:
 those files contain `</body>` inside scripts, so never add tags before the last `</body>`), home, news, blog, community, contact,
 policies, join the team, how the hub and forum work, meet the team, Meet Pip, supporting small businesses, Just Jane, advertise with us,
-YouTube and the traders directory. Not added to the forum, hub, profile, admin, show day, transport route pages or the RIAT build output.
+YouTube and the traders directory, and the transport route pages (every train route, every bus route, the bus route list and the road route page: `tools-transport-back.py` adds it, and both route builders call that, so rebuilt pages keep it). Not added to the forum, hub, profile, admin, show day or the RIAT build output. On every pass it also turns text dark again inside boxes it lightened if a page redraws that text, and it never uses a time or number as a fold heading.
 
 ## Show Day Live
 
