@@ -20082,10 +20082,18 @@ html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8
 @media(max-width:900px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
 @media(max-width:560px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:18px 14px 60px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:none!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{font-size:17px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .jk-ph{aspect-ratio:4/3!important;margin-bottom:10px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-columns:minmax(0,1fr)!important;padding-bottom:12px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){padding:0 12px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-x{display:none!important}}
 </style>
+<style id="jk-foldboxes-credit">/* the photographer credit sits small on the photo's corner, so the box reads like Duxford's */
+html body .folds > section.fold:not(.open) .fold-btn .wrap{position:relative!important}
+html body .folds > section.fold:not(.open) .fold-btn .wrap > .cm-credit{position:absolute!important;top:8px!important;right:8px!important;left:auto!important;bottom:auto!important;margin:0!important;grid-column:auto!important;z-index:2}
+html body .folds > section.fold.open .fold-btn .wrap > .cm-credit{display:none!important}
+</style>
 <script id="jk-foldboxes-js">
 /* a photo on each section box: the first photo inside that section, otherwise one of the page's own photos not used yet */
 (function(){
-  function src(im){var s=im&&(im.getAttribute('src')||im.getAttribute('data-src'));return s&&/^https?:/.test(s)?s:null;}
+  function src(im){var s=im&&(im.getAttribute('src')||im.getAttribute('data-src'));if(!s||!/^https?:/.test(s))return null;
+    /* aircraft and crowd photos only, like the Duxford boxes: no food, picnic or facilities pictures */
+    if(im.closest('section.fold[data-panel="facilities"],.food-main,.fimg,.busfig')||/eating|food|picnic|toilet|queue|stall|truck/i.test(im.alt||''))return null;
+    return s;}
   function go(){
     var folds=[].slice.call(document.querySelectorAll('.folds > section.fold')); if(!folds.length) return;
     var used={}, pool=[].slice.call(document.querySelectorAll('img[data-pic]:not([data-dup]),img.photo,#top .cg-bg img')).map(src).filter(Boolean);
