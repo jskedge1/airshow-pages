@@ -266,7 +266,7 @@ body{background:var(--paper)}
     <p class="sintro">All five starting points side by side. Tap a column and the camera's screens change to match, so you can see what yours should look like.</p>
     <div class="cmp"><table id="cmp"></table></div>
     <div class="note">
-      <p>Settings are a starting point. The light changes all day, so take a look at your pictures after the first display and adjust from there. I would keep ISO at 1200 or below so your pictures stay clean, and I wouldn't push the shutter speed faster than the aircraft needs.</p>
+      <p>Settings are a starting point. The light changes all day, so take a look at your pictures after the first display and adjust from there. I would keep ISO at 1250 or below so your pictures stay clean, and I wouldn't push the shutter speed faster than the aircraft needs.</p>
       <aside><b>Please note:</b> these are plain 3D models I've made for the guide. The buttons sit where they are on the real cameras, but the bodies are simplified and small details can differ. Menu names can change with firmware updates, so please check your own camera before the show.</aside>
     </div>
     <div class="foot plan-next"><span>Plan your visit:</span><a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top">All planning guides</a><a href="https://www.ukairshowguide.co.uk/first-airshow-where-to-watch" target="_top">Where to watch</a><a href="https://www.ukairshowguide.co.uk/first-airshow-weather" target="_top">Weather and will it fly?</a><a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack" target="_top">What to pack</a></div>
@@ -285,9 +285,9 @@ const PRESETS = [
   {id:'jets', name:'Fast jets, blue sky', scr:{mode:'S',sh:'1250',f:'8',iso:'320',af:'AF-C',area:'Zone',rel:'High',meter:'Matrix',ec:'+0.3'},
    text:'This is my starting point for Typhoons and F-35s on a bright day. A handy rule: double your focal length for the shutter speed, so 1/1250 covers most lenses up to 600mm. Go faster with a longer lens if you need to.',
    rows:[['Mode','Shutter priority, or M with Auto ISO'],['Shutter speed','1/1250'],['Aperture','Around f/8'],['ISO','Around 200 to 400'],['Focus','Continuous AF, a small zone'],['Burst','High speed, short bursts'],['Exposure','+0.3 to +0.7']]},
-  {id:'grey', name:'Fast jets, grey sky', scr:{mode:'S',sh:'1000',f:'5.6',iso:'1000',af:'AF-C',area:'Zone',rel:'High',meter:'Matrix',ec:'+0.7'},
+  {id:'grey', name:'Fast jets, grey sky', scr:{mode:'S',sh:'1000',f:'5.6',iso:'1250',af:'AF-C',area:'Zone',rel:'High',meter:'Matrix',ec:'+0.7'},
    text:'On a dull day there is a lot less light, so I would drop the shutter speed a little rather than push the ISO past my limit. 1/800 to 1/1000 still freezes a jet if you pan smoothly. Your lens will most likely be wide open, and a grey sky fools the meter, so add more plus.',
-   rows:[['Mode','Shutter priority, or M with Auto ISO'],['Shutter speed','1/800 to 1/1000'],['Aperture','Wide open, often f/5.6 to f/6.3'],['ISO','Up to 1000'],['Focus','Continuous AF, zone or wide'],['Burst','High speed, short bursts'],['Exposure','+0.7 to +1.0']]},
+   rows:[['Mode','Shutter priority, or M with Auto ISO'],['Shutter speed','1/800 to 1/1000'],['Aperture','Wide open, often f/5.6 to f/6.3'],['ISO','Up to 1250'],['Focus','Continuous AF, zone or wide'],['Burst','High speed, short bursts'],['Exposure','+0.7 to +1.0']]},
   {id:'props', name:'Warbirds and props', scr:{mode:'S',sh:'250',f:'13',iso:'100',af:'AF-C',area:'Zone',rel:'Low',meter:'Matrix',ec:'+0.3'},
    text:'Spitfires and Mustangs look far better with a blurred propeller. Start around 1/250 and work down to 1/125 or 1/160 for a full disc as your panning improves.',
    rows:[['Mode','Shutter priority'],['Shutter speed','1/250 to 1/320 to start'],['Aperture','f/11 to f/16 on a sunny day'],['ISO','100'],['Focus','Continuous AF, a small zone'],['Burst','Low speed, about 3 to 5 a second'],['Exposure','+0.3']]},
@@ -305,14 +305,14 @@ const TOUR_STEPS = [
   ['Set RAW', c=>/qual|raw|image quality/i.test(c.name+' '+c.id)],
   ['Set your card slots', c=>/card/i.test(c.name)],
   ['Pick shutter priority', c=>c.kind==='modedial' || /^mode\b|mode button|mode dial/i.test(c.name)],
-  ['Turn on Auto ISO, maximum 1000', c=>/\biso\b/i.test(c.name)],
+  ['Turn on Auto ISO, maximum 1250', c=>/\biso\b/i.test(c.name)],
   ['Set continuous AF and your focus area', c=>/focus mode|af mode|af\/mf|focus switch|af.?area|af area|af point|focus selector/i.test(c.name)],
   ['Focus with your thumb', c=>/af.?on|back button|ael|af-l/i.test(c.name)],
   ['Put your focus point near the centre', c=>c.kind==='joystick' || /joystick|multi.?controller|sub.?selector|focus lever/i.test(c.name)],
   ['Pick a burst speed', c=>/drive|release mode|burst|continuous|shooting mode/i.test(c.name)],
   ['Add a touch of plus for bright skies', c=>/exposure comp|\+\/-|compensation/i.test(c.name)]
 ];
-const TOURS = {"canon-90d": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["card", "Set your card slots"], ["modedial", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1000"], ["afop", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["joystick", "Put your focus point near the centre"], ["drive", "Pick a burst speed"], ["qcd", "Add a touch of plus for bright skies"]], "canon-r5-ii": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["card-door", "Set your card slots"], ["mode", "Pick shutter priority"], ["qcd2", "Turn on Auto ISO, maximum 1000"], ["af-point", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["multi", "Put your focus point near the centre"], ["q", "Pick a burst speed"], ["main-dial", "Add a touch of plus for bright skies"]], "canon-r7": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["card-door", "Set your card slots"], ["mode-dial", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1000"], ["focus-switch", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["multi", "Put your focus point near the centre"], ["q", "Pick a burst speed"], ["main-dial", "Add a touch of plus for bright skies"]], "nikon-d500": [["power", "Switch on and check the battery"], ["qual", "Set RAW"], ["cards", "Set your card slots"], ["mode", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1000"], ["afmode", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["subsel", "Put your focus point near the centre"], ["reldial", "Pick a burst speed"], ["ec", "Add a touch of plus for bright skies"]], "nikon-d7500": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["card", "Set your card slots"], ["modedial", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1000"], ["afmode", "Set continuous AF and your focus area"], ["aelafl", "Focus with your thumb"], ["multi", "Put your focus point near the centre"], ["releasedial", "Pick a burst speed"], ["ec", "Add a touch of plus for bright skies"]], "nikon-z6iii": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["carddoor", "Set your card slots"], ["modedial", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1000"], ["imenu", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["subselector", "Put your focus point near the centre"], ["drive", "Pick a burst speed"], ["ec", "Add a touch of plus for bright skies"]], "nikon-z8": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["carddoor", "Set your card slots"], ["mode", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1000"], ["focusmode", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["subselector", "Put your focus point near the centre"], ["drive", "Pick a burst speed"], ["ec", "Add a touch of plus for bright skies"]], "fujifilm-x-h2s": [["power", "Switch on and check the battery"], ["q", "Set RAW"], ["card-door", "Set your card slots"], ["mode-dial", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1000"], ["fn1", "Set continuous AF and your focus area"], ["af-on", "Focus with your thumb"], ["focus-stick", "Put your focus point near the centre"], ["drive", "Pick a burst speed"], ["rear-dial", "Add a touch of plus for bright skies"]], "om-1-ii": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["carddoor", "Set your card slots"], ["modedial", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1000"], ["afmeter", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["multi", "Put your focus point near the centre"], ["drive", "Pick a burst speed"], ["ec", "Add a touch of plus for bright skies"]], "panasonic-g9-ii": [["power", "Switch on and check the battery"], ["q", "Set RAW"], ["carddoor", "Set your card slots"], ["modedial", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1000"], ["afmode", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["joystick", "Put your focus point near the centre"], ["drivedial", "Pick a burst speed"], ["ec", "Add a touch of plus for bright skies"]], "sony-a6700": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["card-door", "Set your card slots"], ["mode-dial", "Pick shutter priority"], ["fn", "Turn on Auto ISO, maximum 1000"], ["c1", "Set continuous AF and your focus area"], ["af-on", "Focus with your thumb"], ["control-wheel", "Put your focus point near the centre"], ["c2", "Pick a burst speed"], ["rear-dial", "Add a touch of plus for bright skies"]]};
+const TOURS = {"canon-90d": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["card", "Set your card slots"], ["modedial", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1250"], ["afop", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["joystick", "Put your focus point near the centre"], ["drive", "Pick a burst speed"], ["qcd", "Add a touch of plus for bright skies"]], "canon-r5-ii": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["card-door", "Set your card slots"], ["mode", "Pick shutter priority"], ["qcd2", "Turn on Auto ISO, maximum 1600"], ["af-point", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["multi", "Put your focus point near the centre"], ["q", "Pick a burst speed"], ["qcd1", "Add a touch of plus for bright skies"]], "canon-r7": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["card-door", "Set your card slots"], ["mode-dial", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1600"], ["focus-switch", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["multi", "Put your focus point near the centre"], ["cross-keys", "Pick a burst speed"], ["qcd", "Add a touch of plus for bright skies"]], "nikon-d500": [["power", "Switch on and check the battery"], ["qual", "Set RAW"], ["cards", "Set your card slots"], ["mode", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1250"], ["afmode", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["subsel", "Put your focus point near the centre"], ["reldial", "Pick a burst speed"], ["ec", "Add a touch of plus for bright skies"]], "nikon-d7500": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["card", "Set your card slots"], ["modedial", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1250"], ["afmode", "Set continuous AF and your focus area"], ["aelafl", "Focus with your thumb"], ["multi", "Put your focus point near the centre"], ["releasedial", "Pick a burst speed"], ["ec", "Add a touch of plus for bright skies"]], "nikon-z6iii": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["carddoor", "Set your card slots"], ["modedial", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1250"], ["imenu", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["subselector", "Put your focus point near the centre"], ["drive", "Pick a burst speed"], ["ec", "Add a touch of plus for bright skies"]], "nikon-z8": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["carddoor", "Set your card slots"], ["mode", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1250"], ["focusmode", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["subselector", "Put your focus point near the centre"], ["drive", "Pick a burst speed"], ["ec", "Add a touch of plus for bright skies"]], "fujifilm-x-h2s": [["power", "Switch on and check the battery"], ["q", "Set RAW"], ["card-door", "Set your card slots"], ["mode-dial", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1250"], ["fn3", "Set continuous AF and your focus area"], ["af-on", "Focus with your thumb"], ["focus-stick", "Put your focus point near the centre"], ["drive", "Pick a burst speed"], ["rear-dial", "Add a touch of plus for bright skies"]], "om-1-ii": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["carddoor", "Set your card slots"], ["modedial", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1250"], ["afmeter", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["multi", "Put your focus point near the centre"], ["drive", "Pick a burst speed"], ["ec", "Add a touch of plus for bright skies"]], "panasonic-g9-ii": [["power", "Switch on and check the battery"], ["q", "Set RAW"], ["carddoor", "Set your card slots"], ["modedial", "Pick shutter priority"], ["iso", "Turn on Auto ISO, maximum 1250"], ["afmode", "Set continuous AF and your focus area"], ["afon", "Focus with your thumb"], ["joystick", "Put your focus point near the centre"], ["drivedial", "Pick a burst speed"], ["ec", "Add a touch of plus for bright skies"]], "sony-a6700": [["power", "Switch on and check the battery"], ["menu", "Set RAW"], ["card-door", "Set your card slots"], ["mode-dial", "Pick shutter priority"], ["fn", "Turn on Auto ISO, maximum 1250"], ["fn", "Set continuous AF and your focus area"], ["af-on", "Focus with your thumb"], ["control-wheel", "Put your focus point near the centre"], ["control-wheel", "Pick a burst speed"], ["control-wheel", "Add a touch of plus for bright skies"]]};
 function tourFor(controls, camId){
   if(camId && TOURS[camId]){ const ids=new Set(controls.map(c=>c.id)); const t=TOURS[camId].filter(([id])=>ids.has(id)); if(t.length>=6) return t; }
   const used = new Set(); const out=[];
@@ -327,7 +327,7 @@ CAMS.push({
   sensor: 'APS-C', crop: 1.6,
   facts: [
     ['Sensor', 'APS-C, 32.5 megapixels'],
-    ['Fastest burst', '10 frames a second through the viewfinder, 11 in Live View'],
+    ['Fastest burst', '10 frames a second through the viewfinder, 7 in Live View with Servo AF'],
     ['Lens reach', '1.6x on every lens'],
     ['Cards', 'One SD slot, UHS-II'],
     ['Used price', 'Around £700 for the body when I last checked'],
@@ -392,9 +392,9 @@ CAMS.push({
       face: 'top', u: 0.74, v: 0.72, label: 'ISO', r: 0.28, area: 'top', use: 1,
       how: "Press ISO, then turn the main dial to set ISO or AUTO.",
       what: "Sets the ISO speed. AUTO lets the camera pick ISO for you within the range you set in the menu.",
-      helps: "I run Auto ISO for the flying and cap it in the menu. On a grey day keep it to 1000 or below. The 90D is grainy above that and the detail in the airframe goes soft.",
-      rows: [['Blue sky jets', 'Auto, lands about 200 to 400'], ['Grey sky', 'Auto, up to 1000'], ['Static aircraft', '100 to 400']],
-      tip: "Go to the shooting menu, ISO speed settings, Auto range, and set Maximum to 1000. If 1000 isn't on the list, use 800."
+      helps: "I run Auto ISO for the flying and cap it in the menu. On a grey day keep it to around 1250. The 90D gets grainy above that and the detail in the airframe goes soft.",
+      rows: [['Blue sky jets', 'Auto, lands about 200 to 400'], ['Grey sky', 'Auto, up to 1250'], ['Static aircraft', '100 to 400']],
+      tip: "Go to the shooting menu, ISO speed settings, Auto range, and set Maximum to 1250. If the list only offers whole stops, use 1600."
     },
     {
       id: 'metering', name: 'Metering mode button', kind: 'button',
@@ -542,7 +542,7 @@ CAMS.push({
       id: 'battery', name: 'Battery compartment cover', kind: 'door', size: [3.2, 2.6],
       face: 'bottom', u: 0.82, v: 0.50, label: '', area: 'side', use: 2,
       what: "Takes the LP-E6N battery. Slide the lock to open.",
-      helps: "Battery life through a viewfinder is good, but a full show day with lots of bursts can still flatten one. Bring a spare."
+      helps: "Battery life through a viewfinder is good, but a full show day with lots of bursts can still flatten one. Bring at least two spares."
     },
     {
       id: 'tripod', name: 'Tripod socket', kind: 'socket',
@@ -650,9 +650,9 @@ CAMS.push({
       face: 'top', u: 0.86, v: 0.38, label: '', r: 1.1, area: 'top', use: 1,
       how: 'Turn it with your thumb. It sits round the MODE button.',
       what: 'Sets ISO when you turn it on its own. It also switches menu tabs.',
-      helps: 'Keep ISO at 1200 or below. I would set Auto ISO in the shooting menu under ISO speed settings, then Auto range, with 1000 as the top.',
-      rows: [['Blue sky jets', 'Auto ISO, lands around 200 to 400'], ['Grey sky jets', 'Up to 1000'], ['Static aircraft', '100 to 400']],
-      tip: 'ISO goes up in thirds, so 1000 is the last stop before 1200.'
+      helps: 'Keep ISO at 1600 or below. I would set Auto ISO in the shooting menu under ISO speed settings, then Auto range, with 1600 as the top.',
+      rows: [['Blue sky jets', 'Auto ISO, lands around 200 to 400'], ['Grey sky jets', 'Up to 1600'], ['Static aircraft', '100 to 400']],
+      tip: 'The Auto range limit moves in whole stops on this body, 800 then 1600, so 1600 is the nearest setting to the 1250 I suggest on other cameras.'
     },
     {
       id: 'lcd', name: 'LCD panel', kind: 'lcd',
@@ -831,7 +831,7 @@ CAMS.push({
       id: 'battery-door', name: 'Battery compartment cover', kind: 'door',
       face: 'bottom', u: 0.85, v: 0.55, label: '', size: [3.0, 2.4], area: 'side', use: 2,
       what: 'Holds the LP-E6P battery.',
-      helps: 'Bring spares. High speed shooting and the viewfinder use plenty of power over a full show day.',
+      helps: 'Bring at least two spares. High speed shooting and the viewfinder use plenty of power over a full show day.',
       rows: [['Full day', 'Two or three batteries']]
     },
     {
@@ -907,9 +907,9 @@ CAMS.push({
       face: 'top', u: 0.80, v: 0.45, label: 'ISO', r: 0.32, area: 'top', use: 1,
       how: 'Press it, then turn the main dial to set the ISO.',
       what: 'Sets the ISO speed, or Auto ISO.',
-      helps: 'I keep ISO no higher than 1200 for clean pictures. Set Auto ISO with a top limit of 1000 in the shooting menu under ISO speed settings, then Auto range.',
-      rows: [['Blue sky jets', 'Auto ISO, lands around 200 to 400'], ['Grey sky jets', 'Up to 1000'], ['Static aircraft', '100 to 400']],
-      tip: 'The R7 steps ISO in thirds, so 1000 is the top setting before you go past my limit of 1200.'
+      helps: 'I would keep ISO no higher than 1600 on this body. Set Auto ISO with a top limit of 1600 in the shooting menu under ISO speed settings, then Auto range.',
+      rows: [['Blue sky jets', 'Auto ISO, lands around 200 to 400'], ['Grey sky jets', 'Up to 1600'], ['Static aircraft', '100 to 400']],
+      tip: 'The R7 sets its Auto ISO limit in whole stops, 800 then 1600, so 1600 is the nearest setting to the 1250 I suggest on other cameras.'
     },
     {
       id: 'movie', name: 'Movie shooting button', kind: 'button', color: 'red',
@@ -996,7 +996,8 @@ CAMS.push({
       how: 'Press the middle to bring up the quick control screen, then use the cross keys to move round it.',
       what: 'Opens the quick control screen and confirms settings in menus.',
       helps: 'The quickest way to check drive mode, AF operation and shutter mode all on one screen before the display starts.',
-      rows: [['Before the display', 'Check drive mode and Servo AF']]
+      rows: [['Before the display', 'Check drive mode and Servo AF']],
+      tip: 'Leave shutter mode on Mechanical or Elec. 1st-curtain for props and rotors. The 30 a second electronic burst can bend propellers on this sensor.'
     },
     {
       id: 'erase', name: 'Erase button', kind: 'button',
@@ -1087,7 +1088,7 @@ CAMS.push({
       id: 'battery-door', name: 'Battery compartment cover', kind: 'door',
       face: 'bottom', u: 0.85, v: 0.55, label: '', size: [3.0, 2.4], area: 'side', use: 2,
       what: 'Holds the LP-E6NH battery.',
-      helps: 'Bring at least one spare. The electronic viewfinder uses power, and a full day of flying eats batteries.',
+      helps: 'Bring at least two spares. The electronic viewfinder uses power, and a full day of flying eats batteries.',
       rows: [['Full day', 'Two or three batteries']]
     },
     {
@@ -1154,7 +1155,7 @@ CAMS.push({
       what: 'The ON/OFF collar around the shutter button.',
       helps: 'Flick it on with your finger as you lift the camera. Leave it on between displays so you are ready for a surprise arrival.',
       rows: [['Changing lenses', 'Turn it off first']],
-      tip: 'The fast burst rates use battery. I would advise two spares for a full show day.'
+      tip: 'The fast burst rates use battery. I would advise at least two spares for a full show day.'
     },
     {
       id: 'movie', name: 'Movie recording button',
@@ -1174,8 +1175,8 @@ CAMS.push({
       area: 'top', use: 1,
       how: 'Press it and turn the rear command dial to choose a value or AUTO1, AUTO2 or AUTO3.',
       what: 'Sets the sensitivity. Standard range starts at ISO 160 on this camera.',
-      helps: 'I would suggest setting AUTO1 with a maximum of 1000. ISO steps in thirds here, 800 then 1000 then 1250, so 1000 keeps you under 1200.',
-      rows: [['Set the limit', 'SHOOTING SETTING, ISO, AUTO, MAX. SENSITIVITY 1000'], ['Blue sky jets', 'Auto lands around 200 to 400'], ['Grey sky jets', 'Up to 1000'], ['Static park', '160 to 400']]
+      helps: 'I would suggest setting AUTO1 with a maximum of 1250. ISO steps in thirds here, 800 then 1000 then 1250.',
+      rows: [['Set the limit', 'SHOOTING SETTING, ISO, AUTO, MAX. SENSITIVITY 1250'], ['Blue sky jets', 'Auto lands around 200 to 400'], ['Grey sky jets', 'Up to 1250'], ['Static park', '160 to 400']]
     },
     {
       id: 'wb', name: 'WB button',
@@ -1456,7 +1457,7 @@ CAMS.push({
       area: 'side', use: 2,
       what: 'Opens with the latch to the battery chamber.',
       helps: 'Swap batteries between displays rather than during one.',
-      rows: [['Spares', 'Two for a full day']]
+      rows: [['Spares', 'At least two for a full day']]
     },
     {
       id: 'tripod', name: 'Tripod mount',
@@ -1682,7 +1683,7 @@ CAMS.push({
      "Go a lot wider than for photos, especially in 4K"
     ]
    ],
-   "tip": "Video uses the battery quicker, so take a charged spare if you plan to film."
+   "tip": "Video uses the battery quicker, so take at least two charged spares if you plan to film."
   },
   {
    "id": "iso",
@@ -1704,7 +1705,7 @@ CAMS.push({
    "r": 0.4,
    "how": "Hold it and turn the main dial to set ISO. Turn the front dial to switch Auto ISO on or off.",
    "what": "Sets how sensitive the sensor is to light. Higher ISO lets you keep a fast shutter speed in dull light, at the cost of more noise.",
-   "helps": "I would advise Auto ISO with the maximum set to 1000. That keeps you under ISO 1200 so pictures stay clean, and the camera lifts the ISO for you when a cloud comes over.",
+   "helps": "I would advise Auto ISO with the maximum set to 1250, and the camera lifts the ISO for you when a cloud comes over.",
    "rows": [
     [
      "Sunny, fast jets",
@@ -1712,19 +1713,19 @@ CAMS.push({
     ],
     [
      "Grey sky, fast jets",
-     "Up to ISO 1000"
+     "Up to ISO 1250"
     ],
     [
      "Auto ISO maximum",
-     "1000"
+     "1250"
     ],
     [
      "Never go above",
-     "ISO 1200",
+     "ISO 1250",
      "hot"
     ]
    ],
-   "tip": "The D500 moves ISO in third of a stop steps, so 1000 is the nearest setting under 1200. You set the maximum in the Photo shooting menu under ISO sensitivity settings."
+   "tip": "The D500 moves ISO in third of a stop steps, so 1250 is the step after 1000. You set the maximum in the Photo shooting menu under ISO sensitivity settings."
   },
   {
    "id": "ec",
@@ -2881,11 +2882,11 @@ CAMS.push({
     2.8
    ],
    "what": "Takes an EN-EL15 battery, under the grip.",
-   "helps": "It is rated at around 1240 shots, but cold mornings and live view use it faster. I would advise carrying a charged spare.",
+   "helps": "It is rated at around 1240 shots, but cold mornings and live view use it faster. I would advise carrying at least two charged spares.",
    "rows": [
     [
-     "Spare",
-     "One charged spare"
+     "Spares",
+     "At least two charged spares"
     ],
     [
      "Battery grip",
@@ -3002,9 +3003,9 @@ CAMS.push({
       face: 'top', u: 0.83, v: 0.58, label: 'ISO', r: 0.3, area: 'top', use: 1,
       how: "Hold ISO and turn the main command dial. Hold ISO and the delete button together to format the card.",
       what: "Sets the ISO sensitivity.",
-      helps: "I use Auto ISO for the flying. On a grey day cap it at 1000 and no higher, as fine detail on the airframe starts to go above that.",
-      rows: [['Blue sky jets', 'Auto, lands about 200 to 400'], ['Grey sky', 'Auto, up to 1000'], ['Static aircraft', '100 to 400']],
-      tip: "In the photo shooting menu go to ISO sensitivity settings, turn on Auto ISO sensitivity control and set Maximum sensitivity to 1000."
+      helps: "I use Auto ISO for the flying. On a grey day cap it at 1250, as fine detail on the airframe starts to go above that.",
+      rows: [['Blue sky jets', 'Auto, lands about 200 to 400'], ['Grey sky', 'Auto, up to 1250'], ['Static aircraft', '100 to 400']],
+      tip: "In the photo shooting menu go to ISO sensitivity settings, turn on Auto ISO sensitivity control and set Maximum sensitivity to 1250."
     },
     {
       id: 'ec', name: 'Exposure compensation button', kind: 'button',
@@ -3156,7 +3157,7 @@ CAMS.push({
       id: 'battery', name: 'Battery-chamber cover', kind: 'door', size: [3.0, 2.6],
       face: 'bottom', u: 0.82, v: 0.50, label: '', area: 'side', use: 2,
       what: "Takes the EN-EL15a battery. Slide the latch to open.",
-      helps: "One battery goes a long way through a viewfinder, but I still bring a spare on a full show day."
+      helps: "One battery goes a long way through a viewfinder, but I would still take at least two spares on a full show day."
     },
     {
       id: 'tripod', name: 'Tripod socket', kind: 'socket',
@@ -3202,8 +3203,8 @@ CAMS.push({
       face: 'front', u: 0.80, v: 0.24, label: '', r: 0.22, area: 'front', use: 1,
       how: "Hold it and turn the main command dial for AF-S or AF-C. Turn the sub-command dial for the AF-area mode.",
       what: "The button in the middle of the focus-mode selector.",
-      helps: "AF-C for anything flying, AF-S for the static park. For jets on a clear sky, a dynamic area mode or group area holds on well. For a busy background I go back to single point.",
-      rows: [['Flying displays', 'AF-C, dynamic or group area'], ['Busy background', 'AF-C, single point'], ['Static aircraft', 'AF-S, single point']]
+      helps: "AF-C for anything flying, AF-S for the static park. For jets on a clear sky, single point or a small dynamic area holds on well. If busy cloud or trees start stealing focus, group area helps.",
+      rows: [['Flying displays', 'AF-C, single point or dynamic area'], ['Busy background', 'AF-C, group area'], ['Static aircraft', 'AF-S, single point']]
     },
     {
       id: 'lens', name: 'Lens', kind: 'lens',
@@ -3273,9 +3274,9 @@ CAMS.push({
       label: 'ISO', r: 0.30, area: 'top', use: 1,
       how: 'Hold it and turn the main command dial to change ISO. Hold it and turn the sub-command dial to turn Auto ISO on or off.',
       what: 'Sets how sensitive the sensor is to light.',
-      helps: 'I keep Auto ISO on at shows and set the maximum in the photo shooting menu, under ISO sensitivity settings. I set mine to 1000, because ISO moves in thirds and the next step, 1250, is higher than I like to go.',
-      rows: [['Blue sky jets', 'Auto ISO lands around 200 to 400'], ['Grey sky', 'Up to ISO 1000'], ['Static aircraft', 'ISO 100 to 400']],
-      tip: 'I would suggest never going over ISO 1200. This sensor stays clean at those settings, so keep the shutter speed you need.'
+      helps: 'I keep Auto ISO on at shows and set the maximum in the photo shooting menu, under ISO sensitivity settings. I would set it to 1250, the step after 1000, as ISO moves in thirds.',
+      rows: [['Blue sky jets', 'Auto ISO lands around 200 to 400'], ['Grey sky', 'Up to ISO 1250'], ['Static aircraft', 'ISO 100 to 400']],
+      tip: 'I would suggest not going over ISO 1250. This sensor stays clean at those settings, so keep the shutter speed you need.'
     },
     {
       id: 'ec', name: 'Exposure compensation button',
@@ -3426,7 +3427,7 @@ CAMS.push({
       label: 'i', r: 0.30, area: 'back', use: 1,
       how: 'Press it for a quick menu. You can change what is in it in Custom Settings, f1 Customize i menu.',
       what: 'Opens a quick menu of common settings, including focus mode.',
-      helps: 'There is no focus mode button on this body, so this is where I swap between AF-C and AF-S. I also keep AF/MF subject detection options here so I can pick Airplanes quickly.',
+      helps: 'There is no dedicated focus mode switch on this body, so Fn2 or this menu is where you swap between AF-C and AF-S. I also keep AF/MF subject detection options here so I can pick Airplanes quickly.',
       rows: [['Before the flying', 'Subject detection to Airplanes, focus to AF-C'], ['Static park', 'Focus to AF-S']]
     },
     {
@@ -3469,7 +3470,7 @@ CAMS.push({
       label: 'Fn1', r: 0.28, area: 'front', use: 2,
       how: 'Change what it does in Custom Settings, f2 Custom controls (shooting).',
       what: 'A button beside the lens mount you can set to do almost anything.',
-      helps: 'As there is no focus mode button, I would suggest giving this one Focus mode/AF-area mode. Then you hold it and turn the main command dial for AF-C or AF-S, or the sub-command dial for the AF-area mode, just like the bigger Nikons.',
+      helps: 'Out of the box Fn2 already does Focus mode/AF-area mode. If you would rather have it here, give Fn1 that role, then hold it and turn the main command dial for AF-C or AF-S, or the sub-command dial for the AF-area mode, just like the bigger Nikons.',
       rows: [['Idea', 'Set it to Focus mode/AF-area mode']]
     },
     {
@@ -3478,7 +3479,7 @@ CAMS.push({
       label: 'Fn2', r: 0.28, area: 'front', use: 2,
       how: 'Change what it does in Custom Settings, f2 Custom controls (shooting).',
       what: 'A second custom button just below Fn1.',
-      helps: 'This may work for you as Switch FX/DX. One press gives you the 1.5x crop when a jet stays far out, and another press puts you back to full frame.',
+      helps: 'Out of the box this is your Focus mode/AF-area mode button. If you move that job to Fn1, this one may work for you as Switch FX/DX. One press gives you the 1.5x crop when a jet stays far out, and another press puts you back to full frame.',
       rows: [['Idea', 'Set it to Switch FX/DX']]
     },
     {
@@ -3522,8 +3523,8 @@ CAMS.push({
       kind: 'door', face: 'bottom', u: 0.86, v: 0.50, size: [2.8, 3.4],
       label: '', area: 'side', use: 2,
       what: 'Holds the EN-EL15c battery. Open it with the latch.',
-      helps: 'Mirrorless cameras use the battery quickly with the viewfinder on all day. I would take two spares.',
-      rows: [['Full show day', 'Two spare batteries'], ['Cold day', 'Keep spares in an inside pocket']]
+      helps: 'Mirrorless cameras use the battery quickly with the viewfinder on all day. I would take at least two spares.',
+      rows: [['Full show day', 'At least two spare batteries'], ['Cold day', 'Keep spares in an inside pocket']]
     },
     {
       id: 'tripod', name: 'Tripod socket',
@@ -3588,7 +3589,7 @@ CAMS.push({
       what: 'Turns the camera on and off, and switches on the button backlights.',
       helps: 'The backlights are great at dusk shows and night shoots, when you are hunting for the ISO button in the dark.',
       rows: [['Night shoots', 'Flick past ON for the backlights']],
-      tip: 'Turn it off before you change lenses at a dusty airfield. The Z8 has a sensor shield that closes when it powers down, which helps keep dust off.'
+      tip: 'Turn it off before you change lenses at a dusty airfield. The Z8 has a sensor shield that can close when it powers down, but only once you set Sensor shield behavior at power off to Sensor shield closes in the setup menu.'
     },
     {
       id: 'rec', name: 'Video record button',
@@ -3604,9 +3605,9 @@ CAMS.push({
       label: 'ISO', r: 0.32, area: 'top', use: 1,
       how: 'Hold it and turn the main command dial to change ISO. Hold it and turn the sub-command dial to turn Auto ISO on or off.',
       what: 'Sets how sensitive the sensor is to light.',
-      helps: 'On airshow days I keep Auto ISO on and set the maximum in the photo shooting menu, under ISO sensitivity settings. I set mine to 1000, because ISO goes up in thirds and the next step, 1250, is higher than I like to go.',
-      rows: [['Blue sky jets', 'Auto ISO lands around 200 to 400'], ['Grey sky', 'Up to ISO 1000'], ['Static aircraft', 'ISO 100 to 400']],
-      tip: 'I would suggest never going over ISO 1200. Keep the shutter speed you need and accept a little more noise up to that point.'
+      helps: 'On airshow days I keep Auto ISO on and set the maximum in the photo shooting menu, under ISO sensitivity settings. I would set it to 1250, the step after 1000, as ISO goes up in thirds.',
+      rows: [['Blue sky jets', 'Auto ISO lands around 200 to 400'], ['Grey sky', 'Up to ISO 1250'], ['Static aircraft', 'ISO 100 to 400']],
+      tip: 'I would suggest not going over ISO 1250. Keep the shutter speed you need and accept a little more noise up to that point.'
     },
     {
       id: 'ec', name: 'Exposure compensation button',
@@ -3857,7 +3858,7 @@ CAMS.push({
       label: '', area: 'side', use: 2,
       what: 'Holds the EN-EL15c battery. Open it with the latch.',
       helps: 'The Z8 uses a smaller battery than you might expect for its size. I would take at least two spares for a full show day.',
-      rows: [['Full show day', 'Two spare batteries'], ['Cold day', 'Keep spares in an inside pocket']]
+      rows: [['Full show day', 'At least two spare batteries'], ['Cold day', 'Keep spares in an inside pocket']]
     },
     {
       id: 'tripod', name: 'Tripod socket',
@@ -4086,9 +4087,9 @@ CAMS.push({
       area: "back", use: 1,
       how: "Press it, then use left and right on the arrow pad or turn a dial to choose.",
       what: "Sets how sensitive the sensor is to light. In playback it rates pictures.",
-      helps: "On a Micro Four Thirds sensor this matters even more than on bigger cameras. Noise creeps in sooner, so keeping ISO at 1200 or under is the single biggest thing you can do for clean pictures. I would advise Auto ISO with the upper limit set to 1000.",
-      rows: [["Sunny, fast jets", "Around ISO 200 to 400"], ["Grey sky, fast jets", "Up to ISO 1000"], ["Auto ISO maximum", "1000"], ["Never go above", "ISO 1200"]],
-      tip: "Set the limit under MENU, the camera tab, 3. ISO/Noise Reduction, ISO-A Upper/Default. Check ISO Step in the same place is on 1/3 EV so 1000 is available."
+      helps: "On a Micro Four Thirds sensor this matters even more than on bigger cameras. Noise creeps in sooner, so keeping ISO at 1250 or under is the single biggest thing you can do for clean pictures. I would advise Auto ISO with the upper limit set to 1250.",
+      rows: [["Sunny, fast jets", "Around ISO 200 to 400"], ["Grey sky, fast jets", "Up to ISO 1250"], ["Auto ISO maximum", "1250"], ["Never go above", "ISO 1250"]],
+      tip: "Set the limit under MENU, the camera tab, 3. ISO/Noise Reduction, ISO-A Upper/Default. Check ISO Step in the same place is on 1/3 EV so 1250 is available. ISO 200 is the lowest standard setting on this body. L80 and L100 sit below it as extended settings, so where a preset says ISO 100, use 200 and close the aperture a little instead."
     },
     {
       id: "multi", name: "Multi selector", kind: "joystick",
@@ -4189,8 +4190,8 @@ CAMS.push({
       area: "side", use: 2,
       how: "Turn the battery compartment lock and open the cover.",
       what: "Holds the battery.",
-      helps: "Electronic shutter bursts and the big viewfinder use power, so I would carry at least one charged spare.",
-      rows: [["Full show day", "Two spare batteries"]]
+      helps: "Electronic shutter bursts and the big viewfinder use power, so I would carry at least two charged spares.",
+      rows: [["Full show day", "At least two spare batteries"]]
     },
     {
       id: "tripod", name: "Tripod socket", kind: "socket",
@@ -4240,11 +4241,11 @@ CAMS.push({
     },
     {
       id: "frontdial", name: "Front dial", kind: "wheel",
-      face: "top", u: 0.85, v: 0.88, r: 1.0, axis: "y",
+      face: "front", u: 0.13, v: 0.86, r: 0.75, axis: "y",
       area: "top", use: 1,
-      how: "Turn the ring around the shutter button with your index finger.",
+      how: "Turn the dial at the top front of the grip, just in front of the shutter button, with your index finger.",
       what: "The main dial under your finger. It changes shutter speed in S and aperture in A, and in M it works with the rear dial so one sets the shutter speed and the other the aperture.",
-      helps: "Sitting right round the shutter, it lets you drop the shutter speed for a prop without moving your finger far. Very handy when a Spitfire is already turning in.",
+      helps: "Sitting just in front of the shutter, it lets you drop the shutter speed for a prop without moving your finger far. Very handy when a Spitfire is already turning in.",
       rows: [["S mode", "Shutter speed"], ["A mode", "Aperture"]]
     },
     {
@@ -4301,8 +4302,8 @@ CAMS.push({
       area: "top", use: 1,
       how: "Press it, then turn the front or rear dial to choose.",
       what: "Sets how sensitive the sensor is to light.",
-      helps: "On a Micro Four Thirds sensor this matters even more than on bigger cameras. Noise shows up sooner, so keeping ISO at 1200 or under makes a big difference. I would advise Auto ISO with the upper limit set to 1000.",
-      rows: [["Sunny, fast jets", "Around ISO 200 to 400"], ["Grey sky, fast jets", "Up to ISO 1000"], ["Auto ISO maximum", "1000"], ["Never go above", "ISO 1200"]],
+      helps: "On a Micro Four Thirds sensor this matters even more than on bigger cameras. Noise shows up sooner, so keeping ISO at 1250 or under makes a big difference. I would advise Auto ISO with the upper limit set to 1250.",
+      rows: [["Sunny, fast jets", "Around ISO 200 to 400"], ["Grey sky, fast jets", "Up to ISO 1250"], ["Auto ISO maximum", "1250"], ["Never go above", "ISO 1250"]],
       tip: "Set the limit in the Photo menu under Image Quality, ISO Sensitivity (photo), ISO Auto Upper Limit Setting."
     },
     {
@@ -4322,7 +4323,7 @@ CAMS.push({
       what: "Starts and stops video recording.",
       helps: "Handy for a flypast or a warbird taxiing past the crowd. Following fast jets on video is hard work, so I would keep video for slower displays.",
       rows: [["Video", "Press to start and stop"], ["Lens", "Go wider than for photos"]],
-      tip: "Video eats battery, so carry a charged spare if you plan to film."
+      tip: "Video eats battery, so carry at least two charged spares if you plan to film."
     },
     {
       id: "shoe", name: "Hot shoe", kind: "shoe",
@@ -4510,8 +4511,8 @@ CAMS.push({
       area: "side", use: 2,
       how: "Slide the battery door release lever and open the door.",
       what: "Holds the battery.",
-      helps: "The viewfinder and electronic bursts use power, so I would carry at least one charged spare.",
-      rows: [["Full show day", "Two spare batteries"]]
+      helps: "The viewfinder and electronic bursts use power, so I would carry at least two charged spares.",
+      rows: [["Full show day", "At least two spare batteries"]]
     },
     {
       id: "tripod", name: "Tripod mount", kind: "socket",
@@ -4570,7 +4571,7 @@ CAMS.push({
       what: 'The ON/OFF collar around the shutter button turns the camera on and off.',
       helps: 'You can flick it on with your shooting finger as the camera comes up to your eye, so you never miss a surprise low pass.',
       rows: [['Between displays', 'Leave it on, it wakes quickly'], ['Changing lenses', 'Turn it off first']],
-      tip: 'This body has a small battery. I would advise carrying at least two spares, as a full show day with the viewfinder in use will drain one well before the finale.'
+      tip: 'This body takes Sony’s larger NP-FZ100 battery, but a full show day with the viewfinder in use can still drain it before the finale. I would advise carrying at least two spares.'
     },
     {
       id: 'front-dial', name: 'Front dial',
@@ -4654,8 +4655,8 @@ CAMS.push({
       area: 'back', use: 2,
       what: 'Opens the main menu.',
       helps: 'Do your setup at home or in the car park. The A6700 menu is long, and I would advise building a My Menu page with the few items you touch on show day.',
-      rows: [['Back button focus', 'Focus, AF/MF, AF w/ Shutter, Off'], ['Aircraft tracking', 'Focus, Subject Recognition, Recognition Target, Airplane'], ['Auto ISO limit', 'Exposure/Color, Exposure, ISO, ISO AUTO, then right on the wheel, ISO AUTO Maximum 1000']],
-      tip: 'ISO steps in thirds here, 800 then 1000 then 1250, so I would suggest 1000 as your Auto ISO maximum. That keeps you under 1200 all day.'
+      rows: [['Back button focus', 'Focus, AF/MF, AF w/ Shutter, Off'], ['Aircraft tracking', 'Focus, Subject Recognition, Recognition Target, Airplane'], ['Auto ISO limit', 'Exposure/Color, Exposure, ISO, ISO AUTO, then right on the wheel, ISO AUTO Maximum 1250']],
+      tip: 'ISO steps in thirds here, 800 then 1000 then 1250, so I would suggest 1250 as your Auto ISO maximum.'
     },
     {
       id: 'af-on', name: 'AF-ON button',
@@ -4802,7 +4803,7 @@ CAMS.push({
       area: 'side', use: 2,
       what: 'Opens to the battery. Slide the lock lever to release the battery.',
       helps: 'A battery swap is quick, but do it between displays so you do not miss a flypast.',
-      rows: [['Spares', 'Two or three for a full day']]
+      rows: [['Spares', 'At least two for a full day']]
     },
     {
       id: 'tripod', name: 'Tripod socket',
@@ -5387,7 +5388,7 @@ function setPreset(id, fromTable){
   if(mode!=='fly' && !fromTable) return;
   if(fromTable && mode!=='fly'){ setMode('fly'); return; }
   V.clearSel(); V.setView('back');
-  detail('<span class="rd">Starting settings</span>', p.name, `<p>${esc(p.text)}</p><div class="rows">${rowsHTML(p.rows)}</div><p class="ptip"><b>Remember:</b> keep ISO at 1200 or below so your pictures stay clean, and don't push the shutter speed faster than the aircraft needs.</p>`);
+  detail('<span class="rd">Starting settings</span>', p.name, `<p>${esc(p.text)}</p><div class="rows">${rowsHTML(p.rows)}</div><p class="ptip"><b>Remember:</b> keep ISO at 1250 or below so your pictures stay clean, and don't push the shutter speed faster than the aircraft needs.</p>`);
   $('#df').innerHTML=`<button class="go" id="seeMode">Where do I set the mode?</button>`; $('#seeMode').onclick=()=>{ const m=CONTROLS.find(c=>c.kind==='modedial')||CONTROLS.find(c=>/mode/i.test(c.name)); setMode('learn'); if(m) V.select(m.id); };
   renderFly();
 }
