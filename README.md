@@ -19,7 +19,7 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 | New to Aviation Photography | Moved to backups/old-photography-pages-2026-11-27/ on 27 Nov 2026 (not linked from anywhere; the hub frames camera-guides.html) |
 | Airshow News | https://jskedge1.github.io/airshow-pages/airshow-news.html |
 | UK Airshow Map (Find your Air Show page) | https://jskedge1.github.io/airshow-pages/airshow-map.html |
-| Find your Air Show (top HTML embed on /air-shows-guides, by website address since 30 Oct; photos in find-img/) | https://jskedge1.github.io/airshow-pages/find-your-airshow.html |
+| Find your Air Show (top HTML embed on /air-shows-guides, by website address since 30 Oct; photos in find-img/). Since 17 Dec 2026 the Clear Skies design, built by `previews/find-your-airshow-src/build.py`, so edit the source there and copy `previews/find-your-airshow/design-a-clear-skies.html` over this file; the previous design is in backups/find-your-airshow-2026-12-17/ | https://jskedge1.github.io/airshow-pages/find-your-airshow.html |
 | YouTube (Wix page /youtube; videos come from youtube/videos.json, refreshed every hour by .github/workflows/youtube.yml and tools-youtube.py. To move a video to another show or topic, edit it in videos.json and set "fixed": true) | https://jskedge1.github.io/airshow-pages/youtube.html |
 | Teleprompter (stand-alone tool, not on Wix and not in the site search; index.html, app.css and app.js, with lib/ holding PeerJS 1.5.4 and qrcode-generator 1.4.4: script editor with cues and formatting, scrolling words over the front camera, target time, voice follow, recording with a takes library kept on the device, phone remote through the PeerJS cloud service, Apple Watch remote through Shortcuts and ntfy.sh. On iPad or iPhone open it in Safari, then Share › Add to Home Screen; open it with #remote on the end to use a phone as the remote) | https://jskedge1.github.io/airshow-pages/teleprompter/ |
 | Site map footer (compact since 28 Nov 2026: UK Airshow Guide logo, contact and social on the left, the page list folded into six tabs; natural height 373px on desktop, up to 570px on iPad portrait, up to 711px on phones, so set the Wix footer embed to about 470 on desktop and 720 on mobile; the old full footer is in git history before 28 Nov) (goes in an HTML embed in the Wix footer, on every page; holds its own page list, so add new pages to it too; replaced the old About footer on 20 Oct 2026, whose pasted code stays at https://073f6961-6a1c-4313-a30e-a850cc8c3512.filesusr.com/html/a0546b_ef8a36c9e66a9c145f110a95db863b8a.html) | https://jskedge1.github.io/airshow-pages/footer.html |
@@ -258,6 +258,17 @@ and `lineupNews` (lines for the Line Up News strip). Members: the page code can 
 `{type:'fas-member', loggedIn, saved:[...], been:[...]}` and listen for `fas-save` / `fas-been` messages back.
 Since 30 Oct 2026 that embed loads this file by website address, so changes here go live on their own.
 The page code messages still reach it the same way.
+
+Clear Skies design (live 17 Dec 2026): Red Arrows photo header with four key facts as square navy blocks, a red, white and blue
+smoke-trail stripe, Line up news, the show type tabs, The season at a glance (one column per month from May to October
+on a runway line, with the Red Arrows flying over; scrolls sideways on phones), Make it a weekend, the show cards (three
+across, photo with countdown and gate, Save to my hub and Show on the radar, Open guide and Official website in the bottom
+bar) with Soonest / Nearest / A to Z sorting (remembered in `fya-sort`), Shows in range (radar) and Before you go.
+Square corners on purpose: Jack asked for no rounded, glassy "AI look". The same messages from the page code work as before.
+Source: `previews/find-your-airshow-src/` (`core.js` holds the data, `META` and the logic shared with the other two
+designs tried on the same day, `design-*.html` the looks, `live-data.json` the fallback show list copied from the
+Featured Air Shows collection on 17 Dec 2026). Run `python3 previews/find-your-airshow-src/build.py`, then copy the
+Clear Skies file over `find-your-airshow.html`.
 
 ## Show Day Live
 
