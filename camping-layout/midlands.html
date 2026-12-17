@@ -4336,6 +4336,19 @@ html.nz .nz-feat3 .h1x-card em.h1x-free{align-self:flex-start!important;display:
 .nz-facts p{margin:6px 0 0;font:600 17px/1.4 var(--nz-f);color:var(--nz-ink)}
 .nz-checked{margin:22px 0 0;font-size:14.5px;line-height:1.55;color:var(--nz-body)}
 .nz-checked b{color:var(--nz-ink)}
+/* intro redesigned: text first, a landscape photo on the right with the event count on its corner, facts as a plain ruled list */
+.nz-about{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:72px;align-items:center}
+.nz-abtx{order:1}
+.nz-abph{order:2;padding:0 0 28px 28px}
+.nz-abph img{aspect-ratio:5/4}
+.nz-stat{left:0;top:auto;bottom:0;width:auto;display:flex;align-items:center;gap:14px;text-align:left;padding:16px 22px 16px 18px}
+.nz-stat b{font-size:52px;line-height:1}
+.nz-stat span{margin-top:0;max-width:12ch;font-size:15px;line-height:1.3}
+.nz-facts{gap:0 32px;margin:26px 0 32px}
+.nz-facts>div{background:none;border-top-width:3px;padding:14px 0 18px}
+.nz-facts>div:hover{transform:none;background:none;box-shadow:none}
+@media (max-width:900px){.nz-about{grid-template-columns:1fr;gap:40px}.nz-abph{order:0;padding:0 0 22px 22px}}
+@media (max-width:520px){.nz-facts{grid-template-columns:1fr}.nz-stat b{font-size:42px}}
 
 /* the tickets notice: a dark panel */
 .nz-notice-slot{background:var(--nz-soft);padding:0}
@@ -4385,7 +4398,19 @@ body:not(.nzx):not(nzx) .nz-band .grp button:focus-visible{outline:3px solid var
 .nz-band-stats>div:hover{transform:translateY(-6px);background:rgba(255,255,255,.2)}
 .nz-band-stats b{display:block;font:700 46px/1 var(--nz-f);color:#fff}
 .nz-band-stats span{display:block;margin-top:8px;font:500 16px/1.3 var(--nz-f);color:#E6EDF1}
-body:not(.nzx):not(nzx) .fold-bar{display:none!important}
+/* the guide band as a slim intro bar rather than a header: no photo, label or number boxes */
+.nz-band::before,.nz-band-bg,.nz-band .nz-kick,.nz-band-stats{display:none!important}
+.nz-band{border-top:1px solid rgba(255,255,255,.14)}
+.nz-band-in{display:block;padding-top:30px;padding-bottom:30px}
+.nz-band-tx{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center}
+.nz-band-tx>*{grid-column:1}
+.nz-band .nz-h{font:700 24px/1.25 var(--nz-f);margin:0}
+.nz-band .nz-lede{margin:6px 0 0;font-size:15.5px;line-height:1.55;max-width:70ch}
+.nz-band .nz-btns{grid-column:2;grid-row:1/4;margin:0}
+body:not(.nzx):not(nzx) .nz-band .grp{gap:10px!important}
+body:not(.nzx):not(nzx) .nz-band .grp button{padding:12px 18px!important;font-size:15.5px!important}
+@media (max-width:760px){.nz-band-tx{grid-template-columns:1fr}.nz-band .nz-btns{grid-column:1;grid-row:auto;margin-top:16px}}
+
 
 /* the strip of section links (the page's own tab bar): navy, sits under the band, sticks to the top */
 body:not(.nzx):not(nzx) nav.tabbar{background:var(--nz-deep)!important;border:0!important;border-top:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important;transition:box-shadow .3s}
@@ -5512,7 +5537,7 @@ body:not(.nzx):not(nzx) main:not(#nz0):not(#nz1) #photo nav.ph-jump.nz-jtabs a .
 (function(){
 var DATA = {
  "cosford": {
-  "checked": "2026-10-29",
+  "checked": "2026-12-16",
   "rail": [
    {
     "title": "Getting there on show day",
@@ -5740,10 +5765,10 @@ var DATA = {
       "Transport for Wales, extra show day stop, at Cosford 11:52"
      ]
     ],
-    "note": "Avanti times from the timetable that ran from 17 May to 12 December 2026, Sunday trains to Wolverhampton are hourly and take about 2 hours 40 minutes. Cosford times from the 2026 show day timetable.",
+    "note": "Avanti times from the Network Rail timetable valid 13 December 2026 to 15 May 2027, Sunday trains to Wolverhampton are hourly and take about 2 hours 40 minutes. Cosford times from the 2026 show day timetable.",
     "source": [
-     "Avanti West Coast timetable book, 17 May to 12 December 2026",
-     "https://www.avantiwestcoast.co.uk/-/media/avanti-pdfs/avanti-timetables/2026/timetable-books/17-may---12-december-2026-timetable-book.pdf"
+     "Network Rail timetable, Table 64",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20064.pdf"
     ]
    },
    {
@@ -5780,10 +5805,10 @@ var DATA = {
       "Last train to London 22:32, arrives 01:04"
      ]
     ],
-    "note": "Avanti times from the timetable that ran from 17 May to 12 December 2026. Cosford times from the 2026 show day timetable. Allow for crowds on the platform at Cosford.",
+    "note": "Avanti times from the Network Rail timetable valid 13 December 2026 to 15 May 2027. Cosford times from the 2026 show day timetable. Allow for crowds on the platform at Cosford.",
     "source": [
-     "Avanti West Coast timetable book, 17 May to 12 December 2026",
-     "https://www.avantiwestcoast.co.uk/-/media/avanti-pdfs/avanti-timetables/2026/timetable-books/17-may---12-december-2026-timetable-book.pdf"
+     "Network Rail timetable, Table 64",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20064.pdf"
     ]
    }
   ],
@@ -6023,7 +6048,7 @@ var DATA = {
   ]
  },
  "duxford": {
-  "checked": "2026-11-15",
+  "checked": "2026-12-16",
   "bus-local": [
    {
     "title": "Bus 132 on Sundays and bank holidays",
@@ -6414,7 +6439,7 @@ var DATA = {
   ]
  },
  "shuttleworth": {
-  "checked": "2026-11-15",
+  "checked": "2026-12-01",
   "rail-shuttle": [
    {
     "title": "Saturday trains to catch the shuttle",
@@ -7051,7 +7076,7 @@ var DATA = {
   ]
  },
  "eastbourne": {
-  "checked": "2026-10-29",
+  "checked": "2026-12-16",
   "rail": [
    {
     "title": "Getting there, Thursday to Saturday",
@@ -7484,7 +7509,7 @@ var DATA = {
   ]
  },
  "clacton": {
-  "checked": "2026-10-29",
+  "checked": "2026-12-16",
   "rail": [
    {
     "title": "Getting there, Thursday and Friday",
@@ -7757,7 +7782,7 @@ var DATA = {
   ]
  },
  "southport": {
-  "checked": "2026-10-29",
+  "checked": "2026-12-16",
   "rail": [
    {
     "title": "Getting there from Liverpool",
@@ -7793,10 +7818,10 @@ var DATA = {
       "Liverpool Central at 02 and 32 past the hour, first 08:02 arriving 08:49"
      ]
     ],
-    "note": "From the Merseytravel Northern Line booklet valid from 17 May 2026. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. From Hunts Cross, change at Liverpool Central.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. From 6 February 2027 trains reach Southport about 3 minutes later than shown. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. From Hunts Cross, change at Liverpool Central.",
     "source": [
-     "Merseytravel Northern Line timetable booklet",
-     "https://www.merseytravel.gov.uk/timetables/rail/northern-line/"
+     "Network Rail timetable, Table 82",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20082.pdf"
     ]
    },
    {
@@ -7838,10 +7863,10 @@ var DATA = {
       "Arrives Liverpool Central 00:04"
      ]
     ],
-    "note": "From the Merseytravel Northern Line booklet valid from 17 May 2026. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. Change at Liverpool Central for Hunts Cross.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. From 6 February 2027 most trains leave Southport 3 minutes earlier than shown, so I would be on the platform in good time. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. Change at Liverpool Central for Hunts Cross.",
     "source": [
-     "Merseytravel Northern Line timetable booklet",
-     "https://www.merseytravel.gov.uk/timetables/rail/northern-line/"
+     "Network Rail timetable, Table 82",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20082.pdf"
     ]
    }
   ],
@@ -7885,10 +7910,10 @@ var DATA = {
       "One via Atherton and one via Bolton, about 1 hour 15 minutes"
      ]
     ],
-    "note": "From the Northern timetable that ran from 17 May to 12 December 2026. A new timetable began on 13 December 2026, so some times may have changed. The 2027 show will fall in the May 2027 timetable, so treat these as a guide.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show will fall in the May 2027 timetable, so treat these as a guide.",
     "source": [
-     "Northern timetable N14, Manchester to Southport",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N14/2026-05-17-to-2026-12-12-1775569236.pdf"
+     "Network Rail timetable, Table 101",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20101.pdf"
     ]
    },
    {
@@ -7902,7 +7927,7 @@ var DATA = {
      [
       "17:24",
       "Southport to Manchester Victoria",
-      "Via Atherton, arrives 18:49"
+      "Via Atherton, arrives 18:50"
      ],
      [
       "18:03",
@@ -7927,7 +7952,7 @@ var DATA = {
      [
       "22:25",
       "Last train to Manchester",
-      "Arrives Manchester Victoria 23:48"
+      "Arrives Manchester Victoria 23:50"
      ],
      [
       "23:10",
@@ -7935,10 +7960,10 @@ var DATA = {
       "Last train of the night, arrives 23:43"
      ]
     ],
-    "note": "From the Northern timetable that ran from 17 May to 12 December 2026. A new timetable began on 13 December 2026, so some times may have changed. The 2027 show will fall in the May 2027 timetable, so treat these as a guide.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show will fall in the May 2027 timetable, so treat these as a guide.",
     "source": [
-     "Northern timetable N14, Manchester to Southport",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N14/2026-05-17-to-2026-12-12-1775569236.pdf"
+     "Network Rail timetable, Table 101",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20101.pdf"
     ]
    },
    {
@@ -7985,10 +8010,10 @@ var DATA = {
       "Last train, arrives 23:26"
      ]
     ],
-    "note": "From the Northern timetable that ran from 17 May to 12 December 2026. A new timetable began on 13 December 2026, so some times may have changed. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. On Sundays the Bolton to Wigan Wallgate leg is shown as a bus in this timetable. The 2027 show is on Saturday 26 June, so I would check for engineering work before you travel.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. On Sundays the Bolton to Wigan Wallgate leg is shown as a bus in this timetable. The 2027 show is on Saturday 26 June, so I would check for engineering work before you travel.",
     "source": [
-     "Northern timetable N14, Manchester to Southport",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N14/2026-05-17-to-2026-12-12-1775569236.pdf"
+     "Network Rail timetable, Table 101",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20101.pdf"
     ]
    }
   ],
@@ -8281,7 +8306,7 @@ var DATA = {
       "Via Ormskirk, arrives 18:49, the last 37A on Saturdays"
      ]
     ],
-    "note": "From the current Lancashire County Council timetable, checked 29 October 2026. Summer 2027 times may change.",
+    "note": "The 375 and 385 times are from Arriva’s timetable that started on 8 November 2026, checked 16 December 2026. The X37 and 37A were last checked on 29 October 2026. Summer 2027 times may change.",
     "source": [
      "Lancashire County Council bus timetable, 375",
      "https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/bus-timetable-service/?service=LACO375"
@@ -8316,7 +8341,7 @@ var DATA = {
       "Do not run to Southport on Sundays"
      ]
     ],
-    "note": "From the current Lancashire County Council timetable, checked 29 October 2026. Summer 2027 times may change.",
+    "note": "From Arriva’s 375 timetable that started on 8 November 2026, checked 16 December 2026. Summer 2027 times may change.",
     "source": [
      "Lancashire County Council bus timetable, 375",
      "https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/bus-timetable-service/?service=LACO375"
@@ -8325,7 +8350,7 @@ var DATA = {
   ]
  },
  "blackpool": {
-  "checked": "2026-10-29",
+  "checked": "2026-12-16",
   "rail": [
    {
     "title": "Getting there on Saturday",
@@ -8361,10 +8386,10 @@ var DATA = {
       "About 25 minutes, e.g. 10:28 arriving 10:51"
      ]
     ],
-    "note": "From the Northern timetable that ran from 17 May to 12 December 2026. A new timetable began on 13 December 2026, so some times may have changed. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. Avanti West Coast has no direct trains from London Euston to Blackpool North on Saturdays, so change at Preston.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show, on 7 and 8 August, falls in the May 2027 timetable, so treat these as a guide. Avanti West Coast has no direct trains from London Euston to Blackpool North on Saturdays, so change at Preston.",
     "source": [
-     "Northern timetable N27, Blackpool North to Manchester",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N27/2026-05-17-to-2026-12-12-1775569905.pdf"
+     "Network Rail timetable, Table 102",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20102.pdf"
     ]
    },
    {
@@ -8411,10 +8436,10 @@ var DATA = {
       "Arrives 23:33"
      ]
     ],
-    "note": "From the Northern timetable that ran from 17 May to 12 December 2026. A new timetable began on 13 December 2026, so some times may have changed. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. After the show the station gets very busy, so a later train can be easier.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show, on 7 and 8 August, falls in the May 2027 timetable, so treat these as a guide. After the show the station gets very busy, so a later train can be easier.",
     "source": [
-     "Northern timetable N27, Blackpool North to Manchester",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N27/2026-05-17-to-2026-12-12-1775569905.pdf"
+     "Network Rail timetable, Table 102",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20102.pdf"
     ]
    },
    {
@@ -8466,10 +8491,10 @@ var DATA = {
       "Arrives 23:35"
      ]
     ],
-    "note": "From the Northern timetable that ran from 17 May to 12 December 2026. A new timetable began on 13 December 2026, so some times may have changed. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. Direct Sunday trains to Manchester are roughly hourly with some gaps; you can also change at Preston.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show, on 7 and 8 August, falls in the May 2027 timetable, so treat these as a guide. Direct Sunday trains to Manchester are roughly hourly with some gaps; you can also change at Preston.",
     "source": [
-     "Northern timetable N27, Blackpool North to Manchester",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N27/2026-05-17-to-2026-12-12-1775569905.pdf"
+     "Network Rail timetable, Table 102",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20102.pdf"
     ]
    }
   ],
@@ -8510,13 +8535,13 @@ var DATA = {
      [
       "23:29",
       "Last train to Preston",
-      "Arrives 00:06"
+      "Arrives 00:07"
      ]
     ],
-    "note": "From the Northern timetable that ran from 17 May to 12 December 2026. A new timetable began on 13 December 2026, so some times may have changed. The 2027 show will fall in the May 2027 timetable, so treat these as a guide.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show, on 7 and 8 August, falls in the May 2027 timetable, so treat these as a guide.",
     "source": [
-     "Northern timetable N13, Preston to Blackpool",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N13/2026-05-17-to-2026-12-12-1775569182.pdf"
+     "Network Rail timetable, Table 102",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20102.pdf"
     ]
    },
    {
@@ -8558,10 +8583,10 @@ var DATA = {
       "Arrives 21:57"
      ]
     ],
-    "note": "From the Northern timetable that ran from 17 May to 12 December 2026. A new timetable began on 13 December 2026, so some times may have changed. The 2027 show will fall in the May 2027 timetable, so treat these as a guide.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show, on 7 and 8 August, falls in the May 2027 timetable, so treat these as a guide.",
     "source": [
-     "Northern timetable N13, Preston to Blackpool",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N13/2026-05-17-to-2026-12-12-1775569182.pdf"
+     "Network Rail timetable, Table 102",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20102.pdf"
     ]
    }
   ],
@@ -8640,19 +8665,19 @@ var DATA = {
       "Arrives Abingdon Street 12:12, hourly"
      ],
      [
-      "19:27",
+      "19:34",
       "Last 61 to Preston",
-      "Arrives 20:35"
+      "Arrives 20:42"
      ],
      [
-      "18:55",
+      "19:00",
       "68, Market Street to Preston",
-      "Arrives 20:20"
+      "Arrives 20:25"
      ],
      [
-      "20:15",
+      "20:20",
       "Last 68 to Preston",
-      "Arrives 21:29"
+      "Arrives 21:34"
      ],
      [
       "20:15",
@@ -8665,7 +8690,7 @@ var DATA = {
       "Sundays, about 50 minutes to Market Street"
      ]
     ],
-    "note": "From the current Lancashire County Council timetable, checked 29 October 2026. Summer 2027 times may change.",
+    "note": "The 61 and 68 times are from the Stagecoach timetables that started in November 2026, checked 16 December 2026. The 42 is from the Lancashire County Council timetable, checked 29 October 2026. Summer 2027 times may change.",
     "source": [
      "Lancashire County Council bus timetable, 68",
      "https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/bus-timetable-service/?service=LADO068"
@@ -8704,7 +8729,7 @@ var DATA = {
   ]
  },
  "ayr": {
-  "checked": "2026-10-29",
+  "checked": "2026-12-16",
   "rail": [
    {
     "title": "Show Saturday in 2026",
@@ -9080,7 +9105,7 @@ var DATA = {
   ]
  },
  "wales": {
-  "checked": "2026-10-29",
+  "checked": "2026-12-16",
   "pr": [
    {
     "title": "Park and Ride in 2026",
@@ -9133,12 +9158,12 @@ var DATA = {
       "Transport for Wales, arrives 08:21"
      ],
      [
-      "08:51",
+      "08:53",
       "Cardiff Central to Swansea",
-      "Transport for Wales, arrives 09:59"
+      "Transport for Wales, arrives 10:01"
      ],
      [
-      "10:07",
+      "10:08",
       "Cardiff Central to Swansea",
       "Transport for Wales, arrives 11:03"
      ],
@@ -9158,10 +9183,10 @@ var DATA = {
       "Around three trains an hour from Cardiff, about 55 to 70 minutes; London about 2 hours 45 minutes, hourly"
      ]
     ],
-    "note": "From the Transport for Wales timetable that ran from 14 September to 13 December 2026, which includes the GWR trains. A new timetable has started since, so some times may have changed. The July 2027 show falls in the May 2027 timetable, so check nearer the time. In 2026 there was engineering work on the airshow weekend.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The July 2027 show falls in the May 2027 timetable, so check nearer the time. In 2026 there was engineering work on the airshow weekend.",
     "source": [
-     "Transport for Wales timetable: West Wales, Swansea and Cardiff",
-     "https://tfw.wales/sites/default/files/2026-09/7_West-Wales-Swansea-Cardiff_September-2026_V1.pdf"
+     "Network Rail timetable, Table 126",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Western%20Route/Table%20126.pdf"
     ]
    },
    {
@@ -9175,32 +9200,32 @@ var DATA = {
      [
       "17:29",
       "Swansea to Cardiff Central",
-      "Transport for Wales, arrives 18:38"
+      "Transport for Wales, arrives 18:36"
      ],
      [
-      "17:52",
+      "17:56",
       "Swansea to Cardiff Central",
-      "Transport for Wales, arrives 18:45"
+      "Transport for Wales, arrives 18:48"
      ],
      [
       "18:23",
       "Swansea to London Paddington",
-      "GWR, London 21:12"
+      "GWR, London 21:13"
      ],
      [
       "19:22",
       "Swansea to London Paddington",
-      "GWR, last direct train to London, arrives 22:14"
+      "GWR, last direct train to London, arrives 22:15"
      ],
      [
       "Then",
       "Two or three trains an hour to Cardiff",
-      "Including 20:22 GWR to Bristol Parkway, 20:47 and 21:33"
+      "Including 20:22 GWR to Bristol Parkway, 20:51 and 21:33"
      ],
      [
       "22:36",
       "Swansea to Cardiff Central",
-      "Last train east after the evening show, arrives 23:43"
+      "Last train east after the evening show, arrives 23:41"
      ],
      [
       "17:26",
@@ -9210,18 +9235,18 @@ var DATA = {
      [
       "Then",
       "Two or three an hour until about 19:00, then about hourly",
-      "Including 18:45, 19:46, 20:05, 20:52 and 22:06"
+      "Including 18:40, 19:46, 20:05, 20:54 and 22:15"
      ],
      [
-      "23:44",
+      "00:12",
       "Swansea to Carmarthen",
-      "Last train west, Llanelli 00:02, Carmarthen 00:33; also 22:40 and 23:07"
+      "Last train west, Llanelli 00:29, Carmarthen 01:00; also 22:40, 23:08 and 23:44"
      ]
     ],
-    "note": "From the Transport for Wales timetable that ran from 14 September to 13 December 2026, which includes the GWR trains. A new timetable has started since, so some times may have changed. The July 2027 show falls in the May 2027 timetable, so check nearer the time. After the evening show there is no train to London that night.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The July 2027 show falls in the May 2027 timetable, so check nearer the time. After the evening show there is no train to London that night.",
     "source": [
-     "Transport for Wales timetable: West Wales, Swansea and Cardiff",
-     "https://tfw.wales/sites/default/files/2026-09/7_West-Wales-Swansea-Cardiff_September-2026_V1.pdf"
+     "Network Rail timetable, Table 126",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Western%20Route/Table%20126.pdf"
     ]
    },
    {
@@ -9230,12 +9255,12 @@ var DATA = {
      [
       "08:33",
       "London Paddington to Swansea",
-      "GWR, arrives 11:22"
+      "GWR, arrives 11:21"
      ],
      [
       "08:04",
       "Cardiff Central to Swansea",
-      "Transport for Wales, arrives 09:03"
+      "Transport for Wales, arrives 09:04"
      ],
      [
       "09:53",
@@ -9243,14 +9268,14 @@ var DATA = {
       "Transport for Wales, arrives 10:59"
      ],
      [
-      "09:34",
+      "09:35",
       "Carmarthen to Swansea",
       "Transport for Wales, Llanelli 09:59, arrives 10:17"
      ],
      [
       "17:22",
       "Swansea to London Paddington",
-      "GWR, Cardiff 18:17, London 20:09"
+      "GWR, Cardiff 18:17, London 20:10"
      ],
      [
       "17:37",
@@ -9260,12 +9285,12 @@ var DATA = {
      [
       "18:23",
       "Swansea to London Paddington",
-      "GWR, London 21:14; also 19:24, London 22:14"
+      "GWR, London 21:15; also 19:24, London 22:15"
      ],
      [
       "20:20",
       "Swansea to London Paddington",
-      "GWR, last direct train to London, arrives 23:27"
+      "GWR, last direct train to London, arrives 23:25"
      ],
      [
       "23:27",
@@ -9278,10 +9303,10 @@ var DATA = {
       "Then 18:44, 19:14, 20:57, 21:19, 22:51 and last 23:34"
      ]
     ],
-    "note": "From the Transport for Wales timetable that ran from 14 September to 13 December 2026, which includes the GWR trains. A new timetable has started since, so some times may have changed. The July 2027 show falls in the May 2027 timetable, so check nearer the time. Sunday trains are less frequent, roughly hourly in each direction.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The July 2027 show falls in the May 2027 timetable, so check nearer the time. Sunday trains are less frequent, roughly hourly in each direction.",
     "source": [
-     "Transport for Wales timetable: West Wales, Swansea and Cardiff",
-     "https://tfw.wales/sites/default/files/2026-09/7_West-Wales-Swansea-Cardiff_September-2026_V1.pdf"
+     "Network Rail timetable, Table 126",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Western%20Route/Table%20126.pdf"
     ]
    }
   ],
@@ -9334,7 +9359,7 @@ var DATA = {
   ]
  },
  "headcorn": {
-  "checked": "2026-11-15",
+  "checked": "2026-12-16",
   "rail-headcorn": [
    {
     "title": "Getting there on Saturday",
@@ -10825,39 +10850,97 @@ function wrap(proto,name,orig){proto[name]=function(n){var out=orig.apply(this,a
  return out;};}
 wrap(Node.prototype,'appendChild',AP);wrap(Node.prototype,'insertBefore',IB);
 })();</script>
-<!-- nz: new design, top of the page. The text in here is filled from the page's own content by new-design.js -->
-<div class="nz-top"><div class="nz-wrap">
-  <div class="l">
-    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="nzWhere">Ragley Hall</span></span>
-    <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg><span id="nzWhen">June 2027</span></span>
-    <span id="nzCheckedWrap" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg><span id="nzChecked"></span></span>
-  </div>
-  <div class="r"><a id="nzBack" href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Back to Find your airshow <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
-</div></div>
+<!-- hx: header option, replaces the old top strip and photo header. Facts are read from #top by hx-js. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<style id="hx-css">
+#hx,#hx *{box-sizing:border-box}
+#hx{font-family:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#fff;background:#13293C;margin:0;line-height:1.4}
+#hx .hx-w{max-width:1188px;margin:0 auto;padding:0 24px}
+#hx a{color:#fff;text-decoration:none}
+#hx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#hx img{display:block;max-width:100%}
+#hx .hx-back{display:inline-flex;align-items:center;gap:10px;font:500 15px/1.2 "Barlow",sans-serif;color:#fff;transition:color .2s}
+#hx .hx-back svg{color:#32B4AF;transition:transform .3s}
+#hx .hx-back:hover{color:#8FDCD8}
+#hx .hx-back:hover svg{transform:translateX(4px)}
+#hx .hx-logo{display:block;flex:none}
+#hx .hx-logo img{height:58px;width:auto}
+#hx .hx-nav{display:flex;gap:2px;margin:0 0 0 auto;padding:0;list-style:none}
+#hx .hx-nav button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:#fff;font:500 16px/1.2 "Barlow",sans-serif;padding:12px 12px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
+#hx .hx-nav button:hover{color:#8FDCD8;border-bottom-color:#32B4AF}
+#hx .hx-btn{display:inline-flex;align-items:center;justify-content:center;background:#D74949;color:#fff;font:700 18px/1 "Barlow",sans-serif;padding:19px 32px;border:0;border-radius:0;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+#hx .hx-btn:hover{background:#fff;color:#13293C}
+#hx a:focus-visible,#hx button:focus-visible{outline:3px solid #8FDCD8;outline-offset:2px}
+#hx h1{margin:0;font:800 clamp(52px,7vw,92px)/.95 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase!important;letter-spacing:.01em!important;color:#fff!important}
+#hx .hx-intro{margin:18px 0 0;font:400 19px/1.5 "Barlow",sans-serif;color:#C9D6E0;max-width:36em}
+#hx .hx-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;margin:0;min-height:84px}
+#hx .hx-facts>div{border-top:3px solid #32B4AF;padding-top:14px}
+#hx .hx-facts dt{margin:0 0 6px;font:600 15px/1.2 "Barlow",sans-serif;color:#8FDCD8}
+#hx .hx-facts dd{margin:0;font:500 18px/1.35 "Barlow",sans-serif;color:#fff}
+#hx .hx-fade{animation:hxFade .7s ease-out both}
+@keyframes hxFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#hx .hx-fade{animation:none}#hx *{transition:none!important}}
+@media (max-width:760px){
+ #hx .hx-w{padding:0 18px}
+ #hx .hx-nav{display:none}
+ #hx .hx-logo img{height:48px}
+ #hx .hx-facts{grid-template-columns:1fr;gap:16px}
+ #hx .hx-intro{font-size:18px}
+ #hx .hx-btn{width:100%}
+}
 
-<header class="nz-hd" id="nzTop">
-  <img class="nz-hd-bg" id="nzHdBg" alt="" aria-hidden="true">
-  <div class="nz-wrap">
-    <nav class="nz-nav" aria-label="On this page">
-      <a class="nz-logo" href="https://www.ukairshowguide.co.uk/" target="_top"><img id="nzLogo" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/p-2f2add04914582.png" width="750" height="249" alt="UK Airshow Guide, by The Big Guide to UK Airshows" decoding="async"></a>
-      <ul>
-        <li><button type="button" data-nz-go="overview">Overview</button></li>
+#hx .hx-strip{background:#0E2131}
+#hx .hx-strip .hx-w{display:flex;align-items:center;min-height:44px}
+#hx .hx-bar .hx-w{display:flex;align-items:center;gap:24px;min-height:84px}
+#hx .hx-photo{margin:0;background:#0E2131}
+#hx .hx-photo img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 52%}
+#hx .hx-body{padding:44px 0 52px}
+#hx .hx-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:40px}
+@media (min-width:761px){#hx .hx-photo img{aspect-ratio:2.6/1;max-height:560px}}
+@media (max-width:760px){#hx .hx-body{padding:30px 0 36px}#hx .hx-head{flex-direction:column;align-items:stretch;gap:24px;margin-bottom:30px}}
+</style>
+<div id="hx" class="hx hx-a">
+  <div hidden aria-hidden="true">
+  <span id="nzWhere"></span><span id="nzWhen"></span><span id="nzCheckedWrap" hidden><span id="nzChecked"></span></span>
+  <div id="nzTags"></div><p id="nzCrumbs"></p><div id="nzFeat3"></div>
+</div>
+  <div class="hx-strip"><div class="hx-w"><a class="hx-back" id="nzBack" href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Back to Find your airshow <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div>
+  <div class="hx-bar"><div class="hx-w">
+      <a class="hx-logo" href="https://www.ukairshowguide.co.uk/" target="_top"><img id="nzLogo" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/p-2f2add04914582.png" width="750" height="249" alt="UK Airshow Guide, by The Big Guide to UK Airshows" decoding="async"></a>
+      <ul class="hx-nav" aria-label="On this page">
         <li><button type="button" data-nz-go="travel">Getting there</button></li>
         <li><button type="button" data-nz-go="lineup">Aircraft line-up</button></li>
         <li><button type="button" data-nz-go="watch">Where to watch</button></li>
         <li><button type="button" data-nz-go="photo">Photography</button></li>
         <li><button type="button" data-nz-go="facilities">Food and facilities</button></li>
       </ul>
-      <button type="button" class="nz-btn red inv" data-nz-go="timeline">Plan your day</button>
-    </nav>
-    <div class="nz-ttl">
-      <div class="nz-tags" id="nzTags"></div>
-      <h1 id="nzTitle">Midlands Air Festival</h1>
-      <p class="nz-crumbs" id="nzCrumbs"></p>
+  </div></div>
+  <figure class="hx-photo"><img id="nzHdBg" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/p-5ce3c961d0bef3.webp" width="1600" height="900" alt="The Red Arrows trailing red, white and blue smoke at Midlands Air Festival" fetchpriority="high"></figure>
+  <div class="hx-body"><div class="hx-w">
+    <div class="hx-head hx-fade">
+      <div><h1 id="nzTitle">Midlands Air Festival</h1><p class="hx-intro">My guide to planning a day at Ragley Hall, from getting there and parking to where to stand with a camera.</p></div>
+      <button type="button" class="hx-btn" data-nz-go="timeline">Plan your day</button>
     </div>
-    <div class="nz-feat3" id="nzFeat3"></div>
-  </div>
-</header>
+    <dl class="hx-facts hx-fade" id="hxFacts"></dl>
+  </div></div>
+</div>
+<script id="hx-js">(function(){
+ var D=document;
+ function build(){
+  var box=D.getElementById('hxFacts'); if(!box||box.getAttribute('data-done'))return true;
+  var src=D.querySelectorAll('#top .cg-glass > div'); if(!src.length)return false;
+  [].forEach.call(src,function(d){
+   var s=d.querySelector('span'),b=d.querySelector('b'); if(!s||!b)return;
+   var k=s.textContent.trim(),v=b.textContent.trim();
+   if(/^20\d\d$/.test(k)){v=v+' '+k;k='Dates';}
+   var w=D.createElement('div'),dt=D.createElement('dt'),dd=D.createElement('dd');
+   dt.textContent=k;dd.textContent=v;w.appendChild(dt);w.appendChild(dd);box.appendChild(w);
+  });
+  box.setAttribute('data-done','1');return true;
+ }
+ function run(){if(!build())setTimeout(run,250);}
+ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
 
 <section class="nz-sec" id="nzAbout" aria-labelledby="nzAboutH">
   <div class="nz-wrap nz-about">
@@ -10874,28 +10957,33 @@ wrap(Node.prototype,'appendChild',AP);wrap(Node.prototype,'insertBefore',IB);
         <button type="button" class="nz-btn red" data-nz-go="timeline">Plan your day</button>
         <button type="button" class="nz-btn nv" data-nz-go="lineup">Aircraft line-up</button>
       </div>
-      <p class="nz-checked" id="nzLast"></p>
+      <p class="nz-checked" id="nzLast" hidden style="display:none"></p>
     </div>
   </div>
 </section>
 
+<section class="jk-mafp" id="jkMafPartner" aria-labelledby="jkMafPartnerH"><style>
+.jk-mafp{background:var(--nz-soft,#F3F6F8);padding:72px 0;font-family:var(--nz-f,"Barlow",system-ui,sans-serif)}
+.jk-mafp .jk-w{max-width:1188px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.jk-mafp .jk-pt{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:#fff;box-shadow:0 24px 48px -30px rgba(19,41,60,.55)}
+.jk-mafp .jk-l{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:48px 32px;text-align:center;background-color:var(--nz-navy,#13293C);background-image:radial-gradient(1.6px 1.6px at 24px 30px,rgba(255,255,255,.5),transparent 2px),radial-gradient(1.2px 1.2px at 120px 84px,rgba(255,255,255,.4),transparent 2px),radial-gradient(1.8px 1.8px at 190px 18px,rgba(255,255,255,.45),transparent 2px),radial-gradient(1.4px 1.4px at 210px 120px,rgba(255,255,255,.4),transparent 2px);background-size:240px 170px}
+.jk-mafp .jk-guide{width:min(230px,75%);height:auto;display:block}
+.jk-mafp .jk-and{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--nz-red,#D74949);color:#fff;font:700 28px/1 var(--nz-f,"Barlow",sans-serif)}
+.jk-mafp .jk-plate{background:#fff;padding:18px 22px;width:min(400px,100%);box-sizing:border-box;box-shadow:0 16px 34px -14px rgba(0,0,0,.6)}
+.jk-mafp .jk-maf{width:100%;height:auto;display:block}
+.jk-mafp .jk-yr{color:var(--nz-teal,#32B4AF);font:700 18px/1 var(--nz-f,"Barlow",sans-serif);letter-spacing:.14em;margin:4px 0 0}
+.jk-mafp .jk-r{padding:52px clamp(24px,4.5vw,60px)}
+.jk-mafp .jk-k{display:block;font:700 clamp(22px,2.3vw,27px)/1.2 var(--nz-f,"Barlow",sans-serif);color:#BF3636}
+.jk-mafp h2{margin:6px 0 0;color:var(--nz-ink,#13293C);font:700 clamp(30px,3.6vw,42px)/1.1 var(--nz-f,"Barlow",sans-serif)}
+.jk-mafp p.jk-lede{margin:18px 0 0;max-width:62ch;color:var(--nz-body,#4A5A66);font-size:17px;line-height:1.6}
+.jk-mafp .jk-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.jk-mafp .jk-btn{display:inline-flex;align-items:center;justify-content:center;font:700 17px/1 var(--nz-f,"Barlow",sans-serif);padding:17px 28px;text-decoration:none;border:0;cursor:pointer;transition:background .2s,color .2s}
+.jk-mafp .jk-btn.or{background:var(--nz-red,#D74949);color:#fff}.jk-mafp .jk-btn.or:hover{background:var(--nz-navy,#13293C)}
+.jk-mafp .jk-btn.nv{background:var(--nz-navy,#13293C);color:#fff}.jk-mafp .jk-btn.nv:hover{background:var(--nz-red,#D74949)}
+@media (max-width:900px){.jk-mafp{padding:48px 0}.jk-mafp .jk-pt{grid-template-columns:minmax(0,1fr)}.jk-mafp .jk-l{padding:40px 20px 32px}.jk-mafp .jk-r{padding:36px 22px 40px}.jk-mafp .jk-w{padding:0 16px}}
+</style><div class="jk-w"><div class="jk-pt"><div class="jk-l"><img class="jk-guide" src="https://jskedge1.github.io/airshow-pages/brand/ukag-header-logo.png" alt="The Big Guide to UK Airshows" decoding="async"><span class="jk-and" aria-hidden="true">+</span><div class="jk-plate"><img class="jk-maf" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/midlands-air-festival-logo.png" alt="Midlands Air Festival logo: a red aircraft, the words Midlands Air Festival in blue, and a red and white hot air balloon" width="1203" height="253" loading="lazy" decoding="async"></div><p class="jk-yr">MIDLANDS AIR FESTIVAL 2027</p></div><div class="jk-r"><span class="jk-k">News for 2027</span><h2 id="jkMafPartnerH">We&rsquo;re Working With Midlands Air Festival</h2><p class="jk-lede">We&rsquo;re excited to announce that The Big Guide to UK Airshows is working with Midlands Air Festival, so we can bring you the latest news, line-up announcements and visitor information for 2027 as soon as it&rsquo;s confirmed.</p><p class="jk-lede">Where something hasn&rsquo;t been announced yet, this guide says we&rsquo;re waiting for official confirmation from the organiser, and I&rsquo;ll update it as soon as we hear.</p><div class="jk-btns"><a class="jk-btn or" href="https://www.midlandsairfestival.com/" target="_blank" rel="noopener">Official website</a><button type="button" class="jk-btn nv" data-goto="overview">Latest news</button></div></div></div></div></section>
 <div class="nz-notice-slot" id="nzNoticeSlot"></div>
 
-<section class="nz-band" id="nzGuide" aria-labelledby="nzGuideH">
-  <img class="nz-band-bg" id="nzBandBg" alt="" aria-hidden="true">
-  <div class="nz-wrap nz-band-in">
-    <div class="nz-band-tx">
-      <span class="nz-kick">The full guide</span>
-      <h2 class="nz-h" id="nzGuideH">Everything you need for the day</h2>
-      <p class="nz-lede"><span id="nzCount">Twenty</span> sections, from getting there to where to stand. Open the ones you need, or pick one from the bar below to jump straight to it.</p>
-      <div class="nz-btns" id="nzFoldBtns"></div>
-    </div>
-    <div class="nz-band-stats">
-      <div><b id="nzStatSec">20</b><span>sections in this guide</span></div>
-      <div><b id="nzStatEv">3</b><span>days in June 2027</span></div>
-    </div>
-  </div>
-</section>
 
 <script>window.PHOTO={};window.PHOTO_ALT={};
 /* photos are not clickable or expandable on show pages */
@@ -10927,11 +11015,11 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
       <div><span>Parking</span><b>Standard parking free</b></div>
       <button type="button" class="cg-go" data-goto="lineup">Aircraft line-up</button>
       <button type="button" class="cg-go alt" data-goto="timeline">Plan your day</button>
-    </div><!-- sx-checked --><p class="sx-checked"><b>Last checked</b> 3 November 2026. Where a time or price says 2026, it&rsquo;s from last year&rsquo;s show until the 2027 details are out.</p><!-- /sx-checked -->
+    </div><!-- sx-checked --><p class="sx-checked"><b>Last checked</b> 17 December 2026, against the official Midlands Air Festival website. Anything not yet announced for 2027 is marked as waiting for official confirmation from the organiser.</p><!-- /sx-checked -->
   </div>
 </header>
 
-<div class="notice purple"><div class="wrap"><span class="tag">2027 dates confirmed</span><span><b>Midlands Air Festival returns to Ragley Hall from Friday 4 to Sunday 6 June 2027.</b> The opening times are out. Friday is 11:30 to 23:00, and Saturday and Sunday are 05:30 to 21:30. The flying times and line up haven&rsquo;t been published yet, so where I give those, they&rsquo;re from earlier years and clearly marked. Tickets are advance only, so I would book before you travel. <button type="button" class="inline-link" data-goto="travel">See how parking works</button></span></div></div>
+<div class="notice purple"><div class="wrap"><span class="tag">2027 dates confirmed</span><span><b>Midlands Air Festival returns to Ragley Hall from Friday 4 to Sunday 6 June 2027.</b> The opening times are out. Friday is 11:30 to 23:00, and Saturday and Sunday are 05:30 to 21:30. Team Raven and the Hawker Fury FB.11 are the first aircraft confirmed on the official website. The flying times, the rest of the line-up and the ticket prices haven&rsquo;t been published yet, so we&rsquo;re waiting for official confirmation from the organiser. Tickets are advance only, so I would book before you travel. <button type="button" class="inline-link" data-goto="travel">See how parking works</button></span></div></div>
 
 <nav class="tabbar" aria-label="Midlands Air Festival guide"><span class="cg-read" id="cgRead" aria-hidden="true"></span>
   <div class="wrap">
@@ -10994,7 +11082,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
     <div class="cal reveal">
       <h3 class="cal-h">Three very different days</h3>
       <div class="cal-grid" id="calGrid"></div>
-      <p class="note cal-note">The gate times on these cards are the 2027 opening times. The flying times haven&rsquo;t been published yet, so those are from 2025 and I would check them nearer the festival.</p>
+      <p class="note cal-note">The gate times on these cards are the official 2027 opening times. The flying times and ticket prices haven&rsquo;t been published yet, so we&rsquo;re waiting for official confirmation from the organiser.</p>
     </div>
 
     <div class="jump boxes reveal">
@@ -11057,7 +11145,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
       var NEWS={
         show:"Midlands Air Festival",
         newsUrl:"https://www.midlandsairfestival.com/",
-        lastChecked:"",
+        lastChecked:"2026-12-17",
         newDays:21,
         showFirst:5,
         facebookPage:"https://www.facebook.com/midlandsairfestival",
@@ -11071,7 +11159,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
         items:[
           {date:"2026-11-20",cat:"lineup",title:"First 2027 aircraft confirmed",summary:"Team Raven and their RV-8s are flying on Friday, Saturday and Sunday, and the Hawker Fury FB.11 is flying on Saturday and Sunday. More acts are still to come, so I’ll add each one as it’s announced.",url:"https://www.midlandsairfestival.com/air-displays.html"},
           {date:"2026-11-03",cat:"visit",title:"2027 opening times published",summary:"The gates open at 11:30 on Friday 4 June and close at 23:00 after Nightfire. On Saturday and Sunday they open at 05:30 for the dawn balloons and close at 21:30. The flying times are still to come.",url:"https://www.midlandsairfestival.com/exhibitors.html"},
-          {date:"2026-10-29",cat:"show",title:"2027 ticket prices published",summary:"Tickets for 2027 are on sale through the official ticket shop. A one day adult ticket is £35.97, teenagers aged 13 to 15 are £17.97 and children 12 and under go free. Three days are £91.97 for adults, and camping starts at £134.97 for a tent pitch.",url:"https://ticketflex.io/tickets/midlands-air-festival-2027"},
+          {date:"2026-10-29",cat:"show",title:"2027 tickets on sale",summary:"Tickets for 2027 are on sale through the official ticket shop, linked from the festival website. The prices aren’t on the official website yet, so we’re waiting for official confirmation from the organiser.",url:"https://ticketflex.io/tickets/midlands-air-festival-2027"},
           {date:"2026-10-20",cat:"show",title:"2027 dates confirmed",summary:"Midlands Air Festival is back at Ragley Hall from Friday 4 to Sunday 6 June 2027. Tickets are advance only, so you can’t just pay on the gate, and the timings and line up are still to come.",url:"https://www.midlandsairfestival.com/"},
           {date:"2026-10-20",cat:"visit",title:"Balloon flights on sale for 2027",summary:"You can now book a shared or premium passenger balloon flight from the Ragley estate, across the four festival balloon sessions. Just remember you’ll need a festival ticket for the day you fly.",url:"https://skyhighballooning.co.uk/product-category/midlands/"},
           {date:"2026-10-20",cat:"visit",title:"Camping returns",summary:"On site camping is back for up to four nights, with tent, accessible and live in vehicle pitches. You can only camp if you have a 3 day ticket, though.",url:"https://www.midlandsairfestival.com/camping.html"}
@@ -11213,7 +11301,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
         <figure class="arrive-step arrive-photo"><img loading="lazy" decoding="async" class="photo" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/p-894ce310cd5f82.jpg" alt="A steward waving cars into rows on a grass car park while a family walks in with a trolley wagon"><figcaption><span class="arrive-n">2</span><b>Park on the grass.</b> The main car park is on grass, between about 250 metres and a kilometre from the event field. AI generated for a visual look.</figcaption></figure>
         <div class="arrive-step"><span class="arrive-n">3</span><h3>Early gates for the balloons</h3><p>In 2027 the gates open at 05:30 on the Saturday and Sunday for the dawn balloons, and at 11:30 on the Friday. On the Friday they close at 23:00, and on the Saturday and Sunday at 21:30.</p></div>
       </div>
-      <p class="note arrive-note">Coaches and motorhomes are both welcome for the day, but they can&rsquo;t stay overnight in the car park. If you want to stay over, I&rsquo;d book the campsite.</p>
+      <p class="note arrive-note">Coaches and motorhomes are both welcome for the day, but they can&rsquo;t stay overnight on the Ragley Hall Estate. If you want to stay over, I&rsquo;d book the campsite.</p>
     </div>
   </section>
 
@@ -11247,10 +11335,10 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
 <p class="nss-sub">Festival parking</p>
 <div class="nss-tiles">
 <div class="nss-tile" style="--c:#13293C"><i>P</i><span>Standard parking<b>Free</b></span></div>
-<div class="nss-tile" style="--c:#2BA84A"><i>P</i><span>Premium parking, a day<b>£9.97</b></span></div>
+<div class="nss-tile" style="--c:#2BA84A"><i>P</i><span>Premium parking, a day<b>To be confirmed</b></span></div>
 <div class="nss-tile" style="--c:#00A6E2"><i>P</i><span>Disabled parking<b>Free</b></span></div>
 </div>
-<p class="nss-small">Premium and disabled parking are both chosen when you book your tickets. Premium is a price per day. These are the 2027 prices, so I would check them again before you go.</p>
+<p class="nss-small">Premium and disabled parking are both chosen when you book your tickets. The 2027 premium parking price is waiting for official confirmation from the organiser.</p>
 </div>
 </div>
 </div>
@@ -11258,7 +11346,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
 <div class="nss-hd"><span class="nss-sq" style="background:#6950A1;color:#fff">%</span><div class="nss-bar"><b>Save money</b></div></div>
 <div class="nss-dl">
 <div class="nss-dr"><b>Standard parking <span>| Free</span></b><p>Standard parking is free and included with your ticket.</p></div>
-<div class="nss-dr"><b>Children 12 and under <span>| Free</span></b><p>For 2027, children 12 and under go free.</p></div>
+<div class="nss-dr"><b>Children&rsquo;s tickets <span>| To be confirmed</span></b><p>The 2027 children&rsquo;s prices are waiting for official confirmation from the organiser. Under 17s must be with a paying adult.</p></div>
 </div>
 </div>
 </div>
@@ -11324,10 +11412,10 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
 
 <h3 id="cdoTitle">Compare Driving Options</h3>
 <p class="cdo-intro">Standard parking at Ragley comes free with your ticket. This is how the three options compare for 2027, so you can see if premium is worth it for your group.</p>
-<div class="cdo-row"><span class="cdo-name">Premium parking<small>In the event field, own gate and lane</small></span><span class="cdo-track"><i style="--c:#2BA84A;--w:100%"></i></span><span class="cdo-cost">£9.97</span></div>
+<div class="cdo-row"><span class="cdo-name">Premium parking<small>In the event field, own gate and lane</small></span><span class="cdo-track"><i style="--c:#2BA84A;--w:100%"></i></span><span class="cdo-cost">TBC</span></div>
 <div class="cdo-row"><span class="cdo-name">Standard parking<small>On grass, 250 m to 1 km from the field</small></span><span class="cdo-track"><i style="--c:#32B4AF;--w:0%"></i></span><span class="cdo-cost">Free</span></div>
 <div class="cdo-row"><span class="cdo-name">Disabled parking<small>Opposite the event field, pass needed</small></span><span class="cdo-track"><i style="--c:#00A6E2;--w:0%"></i></span><span class="cdo-cost">Free</span></div>
-<p class="cdo-note">Premium and disabled parking are both chosen when you book your tickets. Premium is a price per day. These are the 2027 prices, so I would check them again before you go.</p>
+<p class="cdo-note">Premium and disabled parking are both chosen when you book your tickets. The 2027 premium parking price is waiting for official confirmation from the organiser.</p>
 <script>
 (function(){var s=document.getElementById('cdo');if(!s)return;
  if(!('IntersectionObserver' in window)){s.classList.add('in');return;}
@@ -11340,16 +11428,16 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
 
 <div class="cpk-head"><h3 id="cpkTitle">Car Parks at Ragley Hall</h3><p>However you arrive, you come in through the Ragley Hall main entrance. I would follow the yellow event signs rather than your sat nav, and try to get there about an hour before the gates open.</p></div>
 <div class="cpk-board" role="table" aria-label="Car parks and costs">
-<div class="cpk-th" role="row"><span></span><span role="columnheader">Car park</span><span role="columnheader">Cost in 2027</span></div>
+<div class="cpk-th" role="row"><span></span><span role="columnheader">Car park</span><span role="columnheader">Cost</span></div>
 <div class="cpk-r" role="row" style="--c:#2BA84A"><i></i><span class="cpk-n" role="cell">Standard parking, main car park</span><span class="cpk-v" role="cell">Free with your ticket, on grass</span></div>
-<div class="cpk-r" role="row" style="--c:#32B4AF"><i></i><span class="cpk-n" role="cell">Premium parking, in the event field</span><span class="cpk-v" role="cell">£9.97 a day, booked with your ticket</span></div>
+<div class="cpk-r" role="row" style="--c:#32B4AF"><i></i><span class="cpk-n" role="cell">Premium parking, in the event field</span><span class="cpk-v" role="cell">Price to be confirmed, booked with your ticket</span></div>
 <div class="cpk-r" role="row" style="--c:#00A6E2"><i></i><span class="cpk-n" role="cell">Disabled car park, opposite the event field</span><span class="cpk-v" role="cell">Free, choose the pass when you book</span></div>
 <div class="cpk-r" role="row" style="--c:#13293C"><i></i><span class="cpk-n" role="cell">Coaches and motorhomes</span><span class="cpk-v" role="cell">Welcome for the day, no overnight stays</span></div>
 <div class="cpk-r" role="row" style="--c:#6950A1;--bg:#FBF5E4"><i></i><span class="cpk-n" role="cell">Bikes</span><span class="cpk-v" role="cell">Lock up on the fence by the disabled parking</span></div>
 </div>
 <div class="cpk-grid">
 <div class="cpk-box"><h4>Gate Times</h4><p>They change a lot because of the dawn balloons.</p><div class="cpk-t"><div><span>Friday</span><b>11:30 to 23:00</b></div><div><span>Saturday</span><b>05:30 to 21:30</b></div><div><span>Sunday</span><b>05:30 to 21:30</b></div></div><small>These are the 2027 times.</small></div>
-<div class="cpk-box"><h4>Premium</h4><p>Its own entry gate and ticket lane.</p><div class="cpk-t"><div><span>Parking</span><b>In the event field</b></div><div><span>Cost</span><b>£9.97 a day</b></div><div><span>Book</span><b>With your ticket</b></div></div><small>Being parked in the event field makes it easier to drop back to the car through the day.</small></div>
+<div class="cpk-box"><h4>Premium</h4><p>Its own entry gate and ticket lane.</p><div class="cpk-t"><div><span>Parking</span><b>In the event field</b></div><div><span>Cost</span><b>To be confirmed</b></div><div><span>Book</span><b>With your ticket</b></div></div><small>Being parked in the event field makes it easier to drop back to the car through the day.</small></div>
 <div class="cpk-box"><h4>Walking In</h4><p>The main car park is on grass.</p><div class="cpk-t"><div><span>To the event field</span><b>250 m to 1 km</b></div><div><span>Entrance to the house</span><b>About 1.5 miles</b></div></div><small>On the Friday you'll walk back after dark, so I would bring a torch.</small></div>
 </div>
 </section></div>
@@ -11461,22 +11549,15 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
           <span class="st-year">2018</span>
           <div class="st-card">
             <h3>The First Festival</h3>
-            <p>The first Midlands Air Festival was held at Ragley in 2018, with a Friday evening Nightfire and two days of flying. On the Sunday, 72 hot air balloons took to the sky together.</p>
+            <p>The first Midlands Air Festival was held at Ragley in 2018, and the festival calls it a resounding success. The weather was perfect, well over 75 hot air balloons flew at every opportunity, there was a six hour air display each day, and the Friday evening Nightfire dazzled the crowd.</p>
             <figure class="pic st-pic"><img class="photo" data-k="formation" alt=""></figure>
-          </div>
-        </li>
-        <li class="st-item">
-          <span class="st-year">2021</span>
-          <div class="st-card">
-            <h3>Back After The Pandemic</h3>
-            <p>The pandemic pushed the festival into 4 to 6 June 2021, and all three days sold out.</p>
           </div>
         </li>
         <li class="st-item st-now">
           <span class="st-year">Today</span>
           <div class="st-card">
             <h3>Over A Hundred Balloons</h3>
-            <p>The festival has grown from a modest first year into one of the biggest dates in the calendar, with around a hundred balloons lifting off on the Friday evening in 2026 and a temporary runway in front of the crowd line. In 2027 it returns from Friday 4 to Sunday 6 June.</p>
+            <p>The festival grew out of a chance conversation between Trevor Graham, a CAA flying director and air display commentator, and balloon pilot James McDonald. It has grown in size and stature into a major event in the air display and ballooning calendar, with over 100 hot air balloons and more than 35 aircraft displaying. In 2027 it returns from Friday 4 to Sunday 6 June.</p>
             <p class="st-tip">The house itself is now kept for events and filming rather than everyday visits, so I would suggest enjoying the view of it across Capability Brown&rsquo;s parkland while you wait for the balloons.</p>
           </div>
         </li>
@@ -11581,7 +11662,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
 
 <section class="panel" id="days" role="tabpanel" aria-labelledby="t-days" hidden data-sx="1">
   <div class="wrap">
-<div class="panel-head reveal"><div><h2>Pick Your <span class="sky">Day</span></h2></div><p>Each day at Ragley feels different. Friday is an evening out with fire and fireworks. Saturday and Sunday start at dawn with the balloons and give you the long afternoon of flying. I would suggest thinking about how early your group is happy to get up, because that decides a lot.</p></div><div class="fl-facts"><div class="pu"><span>Friday 4 June</span><b>11:30 to 23:00</b></div><div><span>Saturday 5 June</span><b>05:30 to 21:30</b></div><div><span>Sunday 6 June</span><b>05:30 to 21:30</b></div><div><span>Tickets</span><b>Advance only</b></div></div><div class="wk-days"><div class="pu"><b>Friday, Nightfire</b><span>An afternoon air display, then a balloon mass ascent in the early evening. At dusk aerobatic aircraft fly with fireworks on their wings, then up to 15 balloons fire their burners to music before a giant firework finale.</span></div><div><b>Saturday</b><span>The gates open at 05:30 for the dawn mass ascent. Then the six hour air display, with warbirds, jets, helicopters, aerobatics and parachutists, and another chance for the balloons in the evening.</span></div><div><b>Sunday</b><span>The last planned dawn mass ascent, then the air display. In 2025 there was a special shapes balloon display on the Sunday evening.</span></div></div><div class="wk-tool sx-pick sw-tabs sw-pick"><div class="wk-q"><p class="pp-l">What do you most want to see?</p><div class="pp-opts xd-tt-tabs" data-sx-q="see"><button type="button" class="on" data-sx-score="fri:1 sat:2 sun:1">A bit of everything</button><button type="button" data-sx-score="fri:3">The fireworks and the Fireglow</button><button type="button" data-sx-score="sat:2 sun:2">The balloons at dawn</button><button type="button" data-sx-score="sat:2 sun:1">The afternoon flying</button></div></div><div class="wk-q"><p class="pp-l">Who&rsquo;s coming?</p><div class="pp-opts xd-tt-tabs" data-sx-q="who"><button type="button" class="on" data-sx-score="sat:1 sun:1">Young children</button><button type="button" data-sx-score="fri:2">Teenagers</button><button type="button" data-sx-score="fri:1 sat:1">Just adults</button></div></div><div class="wk-q"><p class="pp-l">How early can you get up?</p><div class="pp-opts xd-tt-tabs" data-sx-q="early"><button type="button" class="on" data-sx-score="sat:1 sun:1">A 5am start is fine</button><button type="button" data-sx-score="fri:2">I&rsquo;d rather not</button></div></div><div class="wk-q"><p class="pp-l">How are you getting there?</p><div class="pp-opts xd-tt-tabs" data-sx-q="how"><button type="button" class="on" data-sx-score="sat:1 sun:1">By car</button><button type="button" data-sx-score="fri:1 sat:2">Train and the 247 bus</button><button type="button" data-sx-score="sat:2 sun:1">Camping for the weekend</button></div></div><div class="wk-out" aria-live="polite"><div class="wk-day sx-res" data-sx-day="fri" hidden><h4>I Would Pick The Friday</h4><ol><li><span>Why</span>Nightfire is something few air shows offer. You get the afternoon flying, an evening mass ascent, aircraft firing fireworks at dusk, the Fireglow and a firework finale, all without a dawn alarm.</li><li><span>Good to know</span>It finishes late, with the gates closing at 23:00. There&rsquo;s some site lighting after the show, but I would bring a torch and sturdy shoes for the walk back on the grass.</li><li class="ev"><span>Getting there</span>The gates open at 11:30. If you&rsquo;re coming on the 247 bus, I would check the last bus time before you rely on it, as the fireworks finish late.</li></ol></div><div class="wk-day sx-res" data-sx-day="sat"><h4>I Would Pick The Saturday</h4><ol><li><span>Why</span>It&rsquo;s the fullest day. A dawn mass ascent, six hours of flying and another balloon chance in the evening, so if the morning is too windy you still have a second go.</li><li><span>Good to know</span>It&rsquo;s a long day from 05:30, and a June dawn can be chilly. I would pack layers, and remember you can leave and come back in with a hand stamp if the children need a nap in the car.</li><li class="ev"><span>Getting there</span>The 247 bus runs on a Saturday, but I would check the first bus time against the 05:30 gates. By car, I would aim to arrive about an hour before the gates.</li></ol></div><div class="wk-day sx-res" data-sx-day="sun" hidden><h4>I Would Pick The Sunday</h4><ol><li><span>Why</span>You get the last planned dawn mass ascent and a full afternoon of flying. This may work for you if Saturday is busy, or if you want the special shapes in the evening, as in 2025.</li><li><span>Good to know</span>It&rsquo;s the last chance for the balloons. If the weather says no on the Sunday, there&rsquo;s no next morning, so I would keep an eye on the forecast.</li><li class="ev"><span>Getting there</span>When I last checked the 247 bus had no Sunday service, so I would plan to drive or share a lift.</li></ol></div></div></div><div class="ns-note"><b>Jack&rsquo;s tip</b>The balloons depend completely on the weather, so I would give yourself more than one chance. If you can, a two or three day ticket covers you. Camping is only for 3 day ticket holders, so I&rsquo;d book both together.</div><div class="sp-links"><a href="https://www.midlandsairfestival.com/" target="_blank" rel="noopener"><b>Official site</b><span>Midlands Air Festival</span></a></div><p class="note sf-src">Opening times are for 2027. Flying and balloon times haven&rsquo;t been published yet, and everything in the air is weather permitting.</p>
+<div class="panel-head reveal"><div><h2>Pick Your <span class="sky">Day</span></h2></div><p>Each day at Ragley feels different. Friday is an evening out with fire and fireworks. Saturday and Sunday start at dawn with the balloons and give you the long afternoon of flying. I would suggest thinking about how early your group is happy to get up, because that decides a lot.</p></div><div class="fl-facts"><div class="pu"><span>Friday 4 June</span><b>11:30 to 23:00</b></div><div><span>Saturday 5 June</span><b>05:30 to 21:30</b></div><div><span>Sunday 6 June</span><b>05:30 to 21:30</b></div><div><span>Tickets</span><b>Advance only</b></div></div><div class="wk-days"><div class="pu"><b>Friday, Nightfire</b><span>An afternoon air display, then a balloon mass ascent in the early evening. At dusk aerobatic aircraft fly with fireworks on their wings, then up to 15 balloons fire their burners to music before a giant firework finale.</span></div><div><b>Saturday</b><span>The gates open at 05:30 for the dawn mass ascent. Then the six hour air display, with warbirds, jets, helicopters, aerobatics and parachutists, and another chance for the balloons in the evening.</span></div><div><b>Sunday</b><span>The last planned dawn mass ascent, then the air display.</span></div></div><div class="wk-tool sx-pick sw-tabs sw-pick"><div class="wk-q"><p class="pp-l">What do you most want to see?</p><div class="pp-opts xd-tt-tabs" data-sx-q="see"><button type="button" class="on" data-sx-score="fri:1 sat:2 sun:1">A bit of everything</button><button type="button" data-sx-score="fri:3">The fireworks and the Fireglow</button><button type="button" data-sx-score="sat:2 sun:2">The balloons at dawn</button><button type="button" data-sx-score="sat:2 sun:1">The afternoon flying</button></div></div><div class="wk-q"><p class="pp-l">Who&rsquo;s coming?</p><div class="pp-opts xd-tt-tabs" data-sx-q="who"><button type="button" class="on" data-sx-score="sat:1 sun:1">Young children</button><button type="button" data-sx-score="fri:2">Teenagers</button><button type="button" data-sx-score="fri:1 sat:1">Just adults</button></div></div><div class="wk-q"><p class="pp-l">How early can you get up?</p><div class="pp-opts xd-tt-tabs" data-sx-q="early"><button type="button" class="on" data-sx-score="sat:1 sun:1">A 5am start is fine</button><button type="button" data-sx-score="fri:2">I&rsquo;d rather not</button></div></div><div class="wk-q"><p class="pp-l">How are you getting there?</p><div class="pp-opts xd-tt-tabs" data-sx-q="how"><button type="button" class="on" data-sx-score="sat:1 sun:1">By car</button><button type="button" data-sx-score="fri:1 sat:2">Train and the 247 bus</button><button type="button" data-sx-score="sat:2 sun:1">Camping for the weekend</button></div></div><div class="wk-out" aria-live="polite"><div class="wk-day sx-res" data-sx-day="fri" hidden><h4>I Would Pick The Friday</h4><ol><li><span>Why</span>Nightfire is something few air shows offer. You get the afternoon flying, an evening mass ascent, aircraft firing fireworks at dusk, the Fireglow and a firework finale, all without a dawn alarm.</li><li><span>Good to know</span>It finishes late, with the gates closing at 23:00. There&rsquo;s some site lighting after the show, but I would bring a torch and sturdy shoes for the walk back on the grass.</li><li class="ev"><span>Getting there</span>The gates open at 11:30. If you&rsquo;re coming on the 247 bus, I would check the last bus time before you rely on it, as the fireworks finish late.</li></ol></div><div class="wk-day sx-res" data-sx-day="sat"><h4>I Would Pick The Saturday</h4><ol><li><span>Why</span>It&rsquo;s the fullest day. A dawn mass ascent, six hours of flying and another balloon chance in the evening, so if the morning is too windy you still have a second go.</li><li><span>Good to know</span>It&rsquo;s a long day from 05:30, and a June dawn can be chilly. I would pack layers, and remember you can leave and come back in with a hand stamp if the children need a nap in the car.</li><li class="ev"><span>Getting there</span>The 247 bus runs on a Saturday, but I would check the first bus time against the 05:30 gates. By car, I would aim to arrive about an hour before the gates.</li></ol></div><div class="wk-day sx-res" data-sx-day="sun" hidden><h4>I Would Pick The Sunday</h4><ol><li><span>Why</span>You get the last planned dawn mass ascent and a full afternoon of flying. This may work for you if Saturday is busy.</li><li><span>Good to know</span>It&rsquo;s the last chance for the balloons. If the weather says no on the Sunday, there&rsquo;s no next morning, so I would keep an eye on the forecast.</li><li class="ev"><span>Getting there</span>When I last checked the 247 bus had no Sunday service, so I would plan to drive or share a lift.</li></ol></div></div></div><div class="ns-note"><b>Jack&rsquo;s tip</b>The balloons depend completely on the weather, so I would give yourself more than one chance. If you can, a two or three day ticket covers you. Camping is only for 3 day ticket holders, so I&rsquo;d book both together.</div><div class="sp-links"><a href="https://www.midlandsairfestival.com/" target="_blank" rel="noopener"><b>Official site</b><span>Midlands Air Festival</span></a></div><p class="note sf-src">Opening times are for 2027. Flying and balloon times haven&rsquo;t been published yet, and everything in the air is weather permitting.</p>
   </div>
 
 </section>
@@ -11595,9 +11676,9 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
   <div class="wrap">
     <div class="panel-head reveal">
       <div><h2>Plan <span class="sky">your day</span></h2></div>
-      <p>The 2027 opening times are out, but the flying and balloon times haven&rsquo;t been published yet, so those parts of the plan below are based on how the festival ran in 2025. Answer five quick questions and you will get a personal plan you can print or save. You can also check the live weather and pack the ten things that I find make the day easier. Balloons only fly in calm weather, so please treat every balloon time as weather permitting.</p>
+      <p>The 2027 opening times are out, but the flying and balloon times haven&rsquo;t been published yet. We&rsquo;re waiting for official confirmation from the organiser, so for now those parts of the plan below are only a rough guide. Answer five quick questions and you will get a personal plan you can print or save. You can also check the live weather and pack the ten things that I find make the day easier. Balloons only fly in calm weather, so please treat every balloon time as weather permitting.</p>
     </div>
-    <!-- sx-nb --><div class="ns-note"><b>The night before</b>I&rsquo;ve made a tick list for the evening before any airshow: tickets, travel, charging, the bag and the alarms. <a href="https://www.ukairshowguide.co.uk/night-before-an-airshow" target="_top">Open the night before checklist</a>, and you can print it or tick it off on your phone.</div><!-- /sx-nb -->
+    
 
     <div class="planner reveal" id="planner">
       <div class="pl-form">
@@ -11656,7 +11737,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
 
     <div class="tl-head reveal">
       <div><h3 id="tlTitle">A sample day</h3></div>
-      <p class="note" style="max-width:46ch" id="tlNote">Based on how the festival ran in 2025. The 2027 times may be different, and the balloons are always weather permitting.</p>
+      <p class="note" style="max-width:46ch" id="tlNote">A rough guide only. The 2027 flying and balloon times are waiting for official confirmation from the organiser, and the balloons are always weather permitting.</p>
     </div>
     <div class="tl" id="tlList"></div>
 
@@ -11696,7 +11777,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
       <div class="hp-card"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg></i>
         <h4>Live Stream Scams</h4><p>There&rsquo;s no official live stream. Watch out for scam links on social media claiming to offer one, and please don&rsquo;t pay for or click on them.</p></div>
       <div class="hp-card"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9v.01M18 15v.01"/></svg></i>
-        <h4>Phone Signal</h4><p>Signal can be patchy with the crowds in the countryside, and there was nowhere to charge phones in 2026. I would suggest downloading your tickets before you leave home and bringing a power bank.</p></div>
+        <h4>Phone Signal</h4><p>Signal can be patchy with the crowds in the countryside. I would suggest downloading your tickets before you leave home and bringing a power bank.</p></div>
       <div class="hp-card"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg></i>
         <h4>Finding Your Car</h4><p>The car parks are big grass fields and they all look the same after dark. I always drop a pin on my phone&rsquo;s map when I park, and it saves a lot of wandering.</p></div>
     </div>
@@ -11708,10 +11789,10 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
       </div>
       <p class="hp-count" id="hpCount" aria-live="polite"></p>
       <div class="hp-list" id="hpList">
-        <details><summary><span>When is the 2027 festival?</span></summary><p>Friday 4 to Sunday 6 June 2027, at Ragley Hall near Alcester. In 2026 it ran from 29 to 31 May.</p></details>
+        <details><summary><span>When is the 2027 festival?</span></summary><p>Friday 4 to Sunday 6 June 2027, at Ragley Hall near Alcester.</p></details>
         <details><summary><span>What time should I get there?</span></summary><p>In 2027 the gates open at 05:30 on the Saturday and Sunday for the dawn balloons, closing at 21:30, and at 11:30 on the Friday, closing at 23:00. I would advise arriving about an hour before the gates open.</p></details>
         <details><summary><span>Can I buy tickets on the gate?</span></summary><p>No. Tickets are sold in advance only, so I would book before you travel.</p></details>
-        <details><summary><span>How much are tickets?</span></summary><p>For 2027 a one day adult ticket (16 and over) is &pound;35.97, teenagers (13 to 15) are &pound;17.97, and children 12 and under go free. Two days are &pound;64.97 for adults and &pound;32.47 for teenagers, and three days are &pound;91.97 and &pound;45.97. Premium parking is &pound;9.97 a day and the Slipstream Enclosure is &pound;50 a day.</p></details>
+        <details><summary><span>How much are tickets?</span></summary><p>The official website hasn&rsquo;t published the 2027 ticket prices yet, so we&rsquo;re waiting for official confirmation from the organiser. Tickets are advance only, through the festival&rsquo;s official ticket page.</p></details>
         <details><summary><span>Can I bring my dog?</span></summary><p>No. Dogs and other pets aren&rsquo;t allowed anywhere on site, including the car parks. Guide dogs are welcome, so please see the rules before you go.</p></details>
         <details><summary><span>Can I bring a gazebo?</span></summary><p>No, gazebos aren&rsquo;t allowed. Small pop up tents are fine, and I see plenty of families bring one.</p></details>
         <details><summary><span>Is there any seating?</span></summary><p>No, so I'd suggest you bring your own chairs or a blanket.</p></details>
@@ -11719,7 +11800,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
         <details><summary><span>Can I have a BBQ?</span></summary><p>No. BBQs and open fires aren&rsquo;t allowed.</p></details>
         <details><summary><span>Can I leave and come back?</span></summary><p>Yes. Just get your hand stamped on the way out.</p></details>
         <details><summary><span>Is parking free?</span></summary><p>Standard parking is free and included with your ticket. Premium parking is bought when you book. Disabled parking is free, but you choose it as a ticket. More in <button type="button" class="inlink" data-goto="travel">Getting There</button>.</p></details>
-        <details><summary><span>Are carer tickets available?</span></summary><p>Yes, for carers and companions over 16. You book them through a Nimbus Access Card, or a free Digital Access Pass you apply for first, so I would sort that out before you buy. If someone under 16 needs a professional carer, it's a good idea to contact the organisers.</p></details>
+        <details><summary><span>Are carer tickets available?</span></summary><p>Yes, for carers and companions over 16. The festival&rsquo;s ticketing page has the details. If someone under 16 needs a professional carer, it's a good idea to contact the organisers.</p></details>
         <details><summary><span>Is there a live stream?</span></summary><p>No. I'd watch out for scam links claiming to show it.</p></details>
         <details><summary><span>Will the balloons definitely fly?</span></summary><p>Not always. The balloons are weather permitting.</p></details>
         <details><summary><span>Can I fly in a balloon?</span></summary><p>Yes, passenger balloon flights are sold for the festival weekend. You will need a festival ticket for the day you fly. Take a look at <button type="button" class="inlink" data-goto="flights">Balloon Flights</button>.</p></details>
@@ -11740,8 +11821,8 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
     </div>
 
     <section class="ww reveal" id="wwMap" aria-label="Where to watch, on the map">
-      <div class="ww-head"><div><h3>Where to watch, <em>on the map</em></h3></div><p class="note">The crowd line sits on the bank below Ragley Hall, looking south over the temporary runway, so you can see the flying from nearly anywhere on it. Pick a spot and the map will show you roughly where it is.</p></div>
-      <div class="sw-tabs ww-tabs"><div class="xd-tt-tabs" role="tablist" aria-label="Viewing spots"><button type="button" role="tab" class="ww-in" id="ww-midlands-t0" aria-controls="ww-midlands-p0" aria-selected="true" tabindex="0"><span class="xd-tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.7 0-6.6 2.9-6.6 6.5 0 4.9 6.6 12.5 6.6 12.5s6.6-7.6 6.6-12.5c0-3.6-2.9-6.5-6.6-6.5z" fill="currentColor"/><circle cx="12" cy="9" r="2.5"/></svg></span>Front of the crowd line</button><button type="button" role="tab" class="ww-in" id="ww-midlands-t1" aria-controls="ww-midlands-p1" aria-selected="false" tabindex="-1"><span class="xd-tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.7 0-6.6 2.9-6.6 6.5 0 4.9 6.6 12.5 6.6 12.5s6.6-7.6 6.6-12.5c0-3.6-2.9-6.5-6.6-6.5z" fill="currentColor"/><circle cx="12" cy="9" r="2.5"/></svg></span>Up the bank, by the hall</button></div><div class="ww-panel ww-in" role="tabpanel" id="ww-midlands-p0" aria-labelledby="ww-midlands-t0"><div class="ww-txt"><h4>The front of the crowd line</h4><p class="ww-where">Inside the festival, at the bottom of the bank</p><p>In 2026 a temporary runway sat right in front of the crowd line, so some aircraft took off from the showground itself. Down at the front you&rsquo;re as close as you&rsquo;ll get to them.</p><p>I would get here early and save your pitch, then go and see the balloons and the trade stalls. There&rsquo;s no seating, so bring a low chair or a blanket.</p><ul class="ww-facts"><li><b>Suits</b>Children who love seeing aircraft close up</li><li><b>Sun</b>The display faces south, so you&rsquo;re looking towards the sun</li><li><b>Bring</b>A low chair or a blanket</li></ul><a class="ww-go" href="https://www.google.com/maps/search/?api=1&amp;query=52.197,-1.8958" target="_blank" rel="noopener"><span class="xd-tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.7 0-6.6 2.9-6.6 6.5 0 4.9 6.6 12.5 6.6 12.5s6.6-7.6 6.6-12.5c0-3.6-2.9-6.5-6.6-6.5z" fill="currentColor"/><circle cx="12" cy="9" r="2.5"/></svg></span><span>Open in Google Maps</span><i aria-hidden="true">&rarr;</i></a></div><div class="ww-map"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of The front of the crowd line" src="https://www.google.com/maps?q=52.197,-1.8958&amp;z=17&amp;output=embed" style="border:0;width:100%;aspect-ratio:16/10"></iframe></div></div><div class="ww-panel ww-in" role="tabpanel" id="ww-midlands-p1" aria-labelledby="ww-midlands-t1" hidden><div class="ww-txt"><h4>Higher up the bank, by the hall</h4><p class="ww-where">Inside the festival, on the slope below Ragley Hall</p><p>The bank works like a natural amphitheatre, and I have heard that the best overall view of the flying is from further back. You see the whole display line, and the hall makes a lovely backdrop.</p><p>It&rsquo;s a good spot for a picnic, and there&rsquo;s more room to spread out than at the front.</p><ul class="ww-facts"><li><b>Suits</b>Picnics, groups and anyone who wants room</li><li><b>View</b>The whole display line, above the crowd</li><li><b>Watch out</b>The slope can be slippery when it&rsquo;s wet</li></ul><a class="ww-go" href="https://www.google.com/maps/search/?api=1&amp;query=52.198,-1.8961" target="_blank" rel="noopener"><span class="xd-tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.7 0-6.6 2.9-6.6 6.5 0 4.9 6.6 12.5 6.6 12.5s6.6-7.6 6.6-12.5c0-3.6-2.9-6.5-6.6-6.5z" fill="currentColor"/><circle cx="12" cy="9" r="2.5"/></svg></span><span>Open in Google Maps</span><i aria-hidden="true">&rarr;</i></a></div><div class="ww-map"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Higher up the bank, by the hall" src="https://www.google.com/maps?q=52.198,-1.8961&amp;z=17&amp;output=embed" style="border:0;width:100%;aspect-ratio:16/10"></iframe></div></div></div>
+      <div class="ww-head"><div><h3>Where to watch, <em>on the map</em></h3></div><p class="note">The crowd line sits on the bank below Ragley Hall, looking south over the flying field, so you can see the flying from nearly anywhere on it. Pick a spot and the map will show you roughly where it is.</p></div>
+      <div class="sw-tabs ww-tabs"><div class="xd-tt-tabs" role="tablist" aria-label="Viewing spots"><button type="button" role="tab" class="ww-in" id="ww-midlands-t0" aria-controls="ww-midlands-p0" aria-selected="true" tabindex="0"><span class="xd-tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.7 0-6.6 2.9-6.6 6.5 0 4.9 6.6 12.5 6.6 12.5s6.6-7.6 6.6-12.5c0-3.6-2.9-6.5-6.6-6.5z" fill="currentColor"/><circle cx="12" cy="9" r="2.5"/></svg></span>Front of the crowd line</button><button type="button" role="tab" class="ww-in" id="ww-midlands-t1" aria-controls="ww-midlands-p1" aria-selected="false" tabindex="-1"><span class="xd-tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.7 0-6.6 2.9-6.6 6.5 0 4.9 6.6 12.5 6.6 12.5s6.6-7.6 6.6-12.5c0-3.6-2.9-6.5-6.6-6.5z" fill="currentColor"/><circle cx="12" cy="9" r="2.5"/></svg></span>Up the bank, by the hall</button></div><div class="ww-panel ww-in" role="tabpanel" id="ww-midlands-p0" aria-labelledby="ww-midlands-t0"><div class="ww-txt"><h4>The front of the crowd line</h4><p class="ww-where">Inside the festival, at the bottom of the bank</p><p>Down at the front you&rsquo;re as close as you&rsquo;ll get to the flying. The 2027 site layout is waiting for official confirmation from the organiser.</p><p>I would get here early and save your pitch, then go and see the balloons and the trade stalls. There&rsquo;s no seating, so bring a low chair or a blanket.</p><ul class="ww-facts"><li><b>Suits</b>Children who love seeing aircraft close up</li><li><b>Sun</b>The display faces south, so you&rsquo;re looking towards the sun</li><li><b>Bring</b>A low chair or a blanket</li></ul><a class="ww-go" href="https://www.google.com/maps/search/?api=1&amp;query=52.197,-1.8958" target="_blank" rel="noopener"><span class="xd-tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.7 0-6.6 2.9-6.6 6.5 0 4.9 6.6 12.5 6.6 12.5s6.6-7.6 6.6-12.5c0-3.6-2.9-6.5-6.6-6.5z" fill="currentColor"/><circle cx="12" cy="9" r="2.5"/></svg></span><span>Open in Google Maps</span><i aria-hidden="true">&rarr;</i></a></div><div class="ww-map"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of The front of the crowd line" src="https://www.google.com/maps?q=52.197,-1.8958&amp;z=17&amp;output=embed" style="border:0;width:100%;aspect-ratio:16/10"></iframe></div></div><div class="ww-panel ww-in" role="tabpanel" id="ww-midlands-p1" aria-labelledby="ww-midlands-t1" hidden><div class="ww-txt"><h4>Higher up the bank, by the hall</h4><p class="ww-where">Inside the festival, on the slope below Ragley Hall</p><p>The bank works like a natural amphitheatre, and I have heard that the best overall view of the flying is from further back. You see the whole display line, and the hall makes a lovely backdrop.</p><p>It&rsquo;s a good spot for a picnic, and there&rsquo;s more room to spread out than at the front.</p><ul class="ww-facts"><li><b>Suits</b>Picnics, groups and anyone who wants room</li><li><b>View</b>The whole display line, above the crowd</li><li><b>Watch out</b>The slope can be slippery when it&rsquo;s wet</li></ul><a class="ww-go" href="https://www.google.com/maps/search/?api=1&amp;query=52.198,-1.8961" target="_blank" rel="noopener"><span class="xd-tt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-3.7 0-6.6 2.9-6.6 6.5 0 4.9 6.6 12.5 6.6 12.5s6.6-7.6 6.6-12.5c0-3.6-2.9-6.5-6.6-6.5z" fill="currentColor"/><circle cx="12" cy="9" r="2.5"/></svg></span><span>Open in Google Maps</span><i aria-hidden="true">&rarr;</i></a></div><div class="ww-map"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Higher up the bank, by the hall" src="https://www.google.com/maps?q=52.198,-1.8961&amp;z=17&amp;output=embed" style="border:0;width:100%;aspect-ratio:16/10"></iframe></div></div></div>
       <p class="ww-note"><b>Thinking of watching from outside?</b> I don&rsquo;t know of a safe, legal spot outside Ragley Park to watch from, and the A435 and A46 are fast roads, so please don&rsquo;t stop on the verges or in field gateways. The 2027 site map isn&rsquo;t out yet, so I would check it when it&rsquo;s published.</p>
     </section>
 
@@ -12509,7 +12590,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
   <h3>For grown-ups</h3>
   <h4>Making The Day Easier</h4>
   <div class="pk-tips">
-    <div><b>Children 12 and under</b><p>For 2027, children aged 12 and under go free, and teenagers aged 13 to 15 are &pound;17.97 for one day.</p></div>
+    <div><b>Children&rsquo;s tickets</b><p>The 2027 children&rsquo;s prices are waiting for official confirmation from the organiser. Under 17s must be with a paying adult.</p></div>
     <div><b>Ear defenders</b><p>Jets and balloon burners can be loud, so I would advise ear defenders for babies and toddlers.</p></div>
     <div><b>Pick your balloon time</b><p>Dawn ascents are very early for little ones. I have found the Friday evening ascent is often the easier one with children.</p></div>
     <div><b>A torch for Nightfire</b><p>If you&rsquo;re staying for the Friday fireworks, a torch makes the walk back much easier, and children love carrying one.</p></div>
@@ -12547,12 +12628,12 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
       <article class="xf-card" data-tags="shared morning evening">
         <header><span class="xf-op">Sky High Ballooning</span><h3>Shared Flight</h3></header>
         <p>This is a seat in a shared passenger balloon, flying with the festival&rsquo;s mass ascent. The flight lasts around an hour, and after landing you help pack the balloon away before a glass of bubbles or orange juice and a lift back to Ragley. This might work well for your family if you want to share the experience.</p>
-        <dl><div><dt>Price</dt><dd>&pound;275 per person</dd></div><div><dt>Sessions</dt><dd>Fri evening, Sat morning and evening, Sun morning</dd></div></dl>
+        <dl><div><dt>Price</dt><dd>Waiting for official confirmation</dd></div><div><dt>Sessions</dt><dd>Fri evening, Sat morning and evening, Sun morning</dd></div></dl>
       </article>
       <article class="xf-card xf-hero" data-tags="private morning evening">
         <header><span class="xf-op">Sky High Ballooning</span><h3>Premium Flight</h3></header>
         <p>This is a balloon for just two or three of you, flying alongside more than a hundred other balloons. Again it's around an hour in the air, with a chilled drink after landing and a lift back to Ragley.</p>
-        <dl><div><dt>Price</dt><dd>&pound;850 to &pound;950 per flight</dd></div><div><dt>Group</dt><dd>2 or 3 people</dd></div></dl>
+        <dl><div><dt>Price</dt><dd>Waiting for official confirmation</dd></div><div><dt>Group</dt><dd>2 or 3 people</dd></div></dl>
       </article>
     </div>
     <p class="xf-empty" id="xfEmpty" hidden>Nothing matches that just now. You can try another option.</p>
@@ -12564,7 +12645,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
           <li><b>You need a festival ticket</b><span>Entry isn&rsquo;t included. You will need a valid festival ticket for the day you fly, and your festival order number when you book.</span></li>
           <li><b>Four sessions</b><span>Friday 4 June in the evening, Saturday 5 June morning and evening, and Sunday 6 June in the morning.</span></li>
           <li><b>Meeting details</b><span>You’ll be sent where and when to meet after you book.</span></li>
-          <li><b>The weather decides</b><span>If it isn&rsquo;t safe to fly, you can have a refund less a &pound;30 booking fee per passenger, or keep your flight and fly from another location at another time, so please see the rules before you book.</span></li>
+          <li><b>The weather decides</b><span>If it isn&rsquo;t safe to fly, the balloon company&rsquo;s own booking conditions apply, so please read them before you book.</span></li>
           <li><b>Ask about limits</b><span>I couldn&rsquo;t find age, height or weight limits listed, so I would advise asking before you book, especially for children.</span></li>
         </ul>
       </div>
@@ -12623,12 +12704,12 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
       <div><h2>Food, facilities <span class="sky">&amp; what to expect</span></h2></div>
       <p>There&rsquo;s a food village on site, and you&rsquo;re welcome to bring your own food and drink too, as long as there&rsquo;s no glass or cans. For the rules on chairs, gazebos, BBQs and dogs, take a look at <button type="button" class="inlink" data-goto="help">Help On Show Days</button>.</p>
     </div>
-    <!-- sx-gtk --><h3 class="sx-gtk-h">Good To Know</h3><p class="sx-gtk-p">The quick answers I get asked most about Midlands Air Festival. I last checked these on 3 November 2026, so I would still look at the show&rsquo;s own rules before you go.</p><div class="gtk2"><div class="g-key"><span class="g-yes"><i aria-hidden="true"></i>Yes</span><span class="g-check"><i aria-hidden="true"></i>Check first</span><span class="g-no"><i aria-hidden="true"></i>No</span><button type="button" class="g-all" data-open="0">Open all answers</button></div><div class="g-cols"><ol class="g-line"><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Pushchairs And Buggies</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find a rule on pushchairs. The site is a mix of tarmac roads and grass, and it&rsquo;s up to a kilometre from the main car park, so I would bring one with big wheels.</p></details></li><li class="g-no"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="g-q"><b>Dogs</b><em><span class="g-k">No</span>Not allowed</em></span><span class="g-x" aria-hidden="true"></span></summary><p>No dogs or other pets anywhere on site, including the car parks. Assistance dogs and guide dogs are welcome.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Your Own Food And Drink</b><em><span class="g-k">Yes</span>Allowed, no glass</em></span><span class="g-x" aria-hidden="true"></span></summary><p>You can bring your own food and drink, but glass bottles, glasses and cans aren&rsquo;t allowed, and nor are BBQs. Nothing I read bans alcohol as such, so if you bring some I would decant it into plastic.</p></details></li><li class="g-no"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="g-q"><b>Gazebos, Windbreaks And Chairs</b><em><span class="g-k">No</span>No gazebos</em></span><span class="g-x" aria-hidden="true"></span></summary><p>Chairs are fine and small pop up tents are allowed, but gazebos aren&rsquo;t, as they block other people&rsquo;s view. Poles are on the banned list too, so I would leave the windbreak at home.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Water Refill Points</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find any refill points listed for the festival field. I would bring a full bottle in plastic, plus a flask for the early start.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Changing Places Toilet</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>There are disabled toilets right around the site, including in the disabled car park, but a Changing Places toilet isn&rsquo;t mentioned. I would contact the festival before you book if you need one.</p></details></li></ol><ol class="g-line"><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Carers&rsquo; Tickets</b><em><span class="g-k">Yes</span>Available, over 16</em></span><span class="g-x" aria-hidden="true"></span></summary><p>Carer and companion tickets are booked through the Nimbus Access Card, or a free Digital Access Pass you can apply for. If someone under 16 needs a professional carer, I would contact the festival.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Hearing Support</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find anything on hearing loops or BSL. I would ask the festival before you go, and agree a meeting point in case you miss an announcement.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Quiet Area</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>There&rsquo;s no quiet or sensory space listed. The parkland is big, so I would pick a spot away from the families zone and the burners if someone needs calm.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Re-entry</b><em><span class="g-k">Yes</span>Allowed</em></span><span class="g-x" aria-hidden="true"></span></summary><p>You can leave and come back in. Just get your hand stamped on the way out.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>First Aid And Lost Children</b><em><span class="g-k">Check first</span>Ask a steward</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find where the first aid point is, so I would ask a steward when you arrive. Agree a meeting point and write your phone number on younger children&rsquo;s wrists.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>If It Rains</b><em><span class="g-k">Yes</span>All weather event</em></span><span class="g-x" aria-hidden="true"></span></summary><p>Unfortunately the weather on the day will be what it will be, so plan accordingly. If it&rsquo;s fresh, dress in layers to keep warm. The festival carries on, though the balloons only fly in calm air.</p></details></li></ol></div></div><!-- /sx-gtk -->
+    <!-- sx-gtk --><h3 class="sx-gtk-h">Good To Know</h3><p class="sx-gtk-p">The quick answers I get asked most about Midlands Air Festival. I last checked these on 17 December 2026, against the official website, so I would still look at the show&rsquo;s own rules before you go.</p><div class="gtk2"><div class="g-key"><span class="g-yes"><i aria-hidden="true"></i>Yes</span><span class="g-check"><i aria-hidden="true"></i>Check first</span><span class="g-no"><i aria-hidden="true"></i>No</span><button type="button" class="g-all" data-open="0">Open all answers</button></div><div class="g-cols"><ol class="g-line"><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Pushchairs And Buggies</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find a rule on pushchairs. The site is a mix of tarmac roads and grass, and it&rsquo;s up to a kilometre from the main car park, so I would bring one with big wheels.</p></details></li><li class="g-no"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="g-q"><b>Dogs</b><em><span class="g-k">No</span>Not allowed</em></span><span class="g-x" aria-hidden="true"></span></summary><p>No dogs or other pets anywhere on site, including the car parks. Assistance dogs and guide dogs are welcome.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Your Own Food And Drink</b><em><span class="g-k">Yes</span>Allowed, no glass</em></span><span class="g-x" aria-hidden="true"></span></summary><p>You can bring your own food and drink, but glass bottles, glasses and cans aren&rsquo;t allowed, and nor are BBQs. Nothing I read bans alcohol as such, so if you bring some I would decant it into plastic.</p></details></li><li class="g-no"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="g-q"><b>Gazebos, Windbreaks And Chairs</b><em><span class="g-k">No</span>No gazebos</em></span><span class="g-x" aria-hidden="true"></span></summary><p>Chairs are fine and small pop up tents are allowed, but gazebos aren&rsquo;t, as they block other people&rsquo;s view. Poles are on the banned list too, so I would leave the windbreak at home.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Water Refill Points</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find any refill points listed for the festival field. I would bring a full bottle in plastic, plus a flask for the early start.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Changing Places Toilet</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>There are disabled toilets right around the site, including in the disabled car park, but a Changing Places toilet isn&rsquo;t mentioned. I would contact the festival before you book if you need one.</p></details></li></ol><ol class="g-line"><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Carers&rsquo; Tickets</b><em><span class="g-k">Yes</span>Available, over 16</em></span><span class="g-x" aria-hidden="true"></span></summary><p>Carer and companion tickets are available for over 16s, and the festival&rsquo;s ticketing page has the details. If someone under 16 needs a professional carer, I would contact the festival.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Hearing Support</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find anything on hearing loops or BSL. I would ask the festival before you go, and agree a meeting point in case you miss an announcement.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Quiet Area</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>There&rsquo;s no quiet or sensory space listed. The parkland is big, so I would pick a spot away from the families zone and the burners if someone needs calm.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Re-entry</b><em><span class="g-k">Yes</span>Allowed</em></span><span class="g-x" aria-hidden="true"></span></summary><p>You can leave and come back in. Just get your hand stamped on the way out.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>First Aid And Lost Children</b><em><span class="g-k">Check first</span>Ask a steward</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find where the first aid point is, so I would ask a steward when you arrive. Agree a meeting point and write your phone number on younger children&rsquo;s wrists.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>If It Rains</b><em><span class="g-k">Yes</span>All weather event</em></span><span class="g-x" aria-hidden="true"></span></summary><p>Unfortunately the weather on the day will be what it will be, so plan accordingly. If it&rsquo;s fresh, dress in layers to keep warm. The festival carries on, though the balloons only fly in calm air.</p></details></li></ol></div></div><!-- /sx-gtk -->
     <div class="food reveal">
       <figure class="food-main"><img class="photo" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/p-7eb75898828c56.webp" alt="Families eating at picnic benches on the grass in front of a row of food vans and stalls"><figcaption>If you eat before the flying starts, you won&rsquo;t miss a thing. AI generated for a visual look.</figcaption></figure>
       <div class="food-text">
         <h3>Food &amp; drink</h3>
-        <p>There&rsquo;s a range of food and drink in the food village, so you won&rsquo;t go hungry. In 2026 there was a good choice for different diets, including vegetarian food, plus sweet treats like pick and mix and churros.</p>
+        <p>There&rsquo;s a range of food and drink in the food village, so you won&rsquo;t go hungry. The festival lists street food stalls, artisan producers, gourmet burgers, wood fired pizza, sweet treats and local specialities.</p>
         <ul class="food-list">
           <li><b>Food village.</b> You’ll find hot food, snacks and drinks around the site. Queues build at lunchtime, so I would suggest eating a little earlier or later.</li>
           <li><b>Bringing your own food.</b> Food and drink are allowed, so I think a picnic is a great way to save money, particularly for families. No BBQs or open fires, though, and no glass bottles, glasses or cans.</li>
@@ -12654,7 +12735,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
     <div class="acc reveal">
       <details open><summary>Accessibility</summary><div class="body">
         <p><b>Disabled parking.</b> A signed disabled car park sits directly opposite the main event field, with accessible toilets. I'd suggest you choose a disabled parking pass when you buy your ticket and display your Blue Badge on the day.</p>
-        <p><b>Carers.</b> Carer tickets are available for carers and companions over 16. You book them through a Nimbus Access Card, or a free Digital Access Pass you apply for first, so I would leave time for that before you buy. If someone under 16 needs a professional carer, it's a good idea to contact the organisers.</p>
+        <p><b>Carers.</b> Carer tickets are available for carers and companions over 16. The festival&rsquo;s ticketing page has the details. If someone under 16 needs a professional carer, it's a good idea to contact the organisers.</p>
         <p><b>The ground.</b> A mix of tarmac roads and grass, so it can be hard going in a wheelchair after rain. Please think about this when you plan.</p>
         <p><b>Guide dogs</b> are welcome. Other dogs aren&rsquo;t allowed anywhere on site, including the car parks.</p>
       </div></details>
@@ -12708,13 +12789,13 @@ document.querySelectorAll("img[data-k]").forEach(function(i){var o=document.quer
    Flying windows are approximate, from earlier festivals, as the 2027 flying times are not out yet. ===== */
 var SW_SHOWS=[
  {id:'fri',event:'Midlands Air Festival Friday',short:'Friday Nightfire',day:'Fri 4 Jun',date:'Friday 4 June 2027',iso:'2027-06-04',days:1,big:false,
-   gates:[690,1380],fly:[[780,1080]],price:'Advance only, adults £35.97, 12 and under free',out:[],back:[],
+   gates:[690,1380],fly:[[780,1080]],price:'Advance only, prices to be confirmed',out:[],back:[],
    extra:'This is Nightfire. You get an afternoon display, a balloon mass ascent, aircraft with fireworks at dusk, the balloon Fireglow and then a firework finale.',url:'https://www.midlandsairfestival.com/nightfire.html'},
  {id:'sat',event:'Midlands Air Festival Saturday',short:'Saturday',day:'Sat 5 Jun',date:'Saturday 5 June 2027',iso:'2027-06-05',days:1,big:false,
-   gates:[330,1290],fly:[[780,1080]],price:'Advance only, adults £35.97, 12 and under free',out:[],back:[],
+   gates:[330,1290],fly:[[780,1080]],price:'Advance only, prices to be confirmed',out:[],back:[],
    extra:'There’s an afternoon air display, with balloon mass ascents early in the morning and again in the evening, weather permitting.',url:'https://www.midlandsairfestival.com/'},
  {id:'sun',event:'Midlands Air Festival Sunday',short:'Sunday',day:'Sun 6 Jun',date:'Sunday 6 June 2027',iso:'2027-06-06',days:1,big:false,
-   gates:[330,1290],fly:[[780,1080]],price:'Advance only, adults £35.97, 12 and under free',out:[],back:[],
+   gates:[330,1290],fly:[[780,1080]],price:'Advance only, prices to be confirmed',out:[],back:[],
    extra:'Another afternoon of flying, and the last planned balloon mass ascent is on the Sunday morning, weather permitting.',url:'https://www.midlandsairfestival.com/'}
 ];
 
@@ -12770,7 +12851,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
   document.getElementById('calGrid').innerHTML=SW_SHOWS.map(function(s){
     var fly=s.fly.map(function(f){return swFmt(f[0])+' to '+swFmt(f[1]);}).join(', then ');
     return '<article class="cal-card"><header><small>'+esc(s.date)+'</small><h4>'+esc(s.short)+'</h4></header>'
-      +'<dl><div><dt>Gates open</dt><dd>'+swFmt(s.gates[0])+'</dd></div><div><dt>Flying</dt><dd>Afternoon, about '+fly+'</dd></div><div><dt>Tickets</dt><dd>'+esc(s.price)+'</dd></div></dl>'
+      +'<dl><div><dt>Gates open</dt><dd>'+swFmt(s.gates[0])+'</dd></div><div><dt>Flying</dt><dd>Afternoon, times to be confirmed</dd></div><div><dt>Tickets</dt><dd>'+esc(s.price)+'</dd></div></dl>'
       +'<p class="cal-extra">'+esc(s.extra)+'</p>'
       +'<div class="cal-go"><button type="button" class="btn small" data-lineup="'+s.id+'">Line-up</button><a class="btn small ghost" style="border-color:#fff" href="'+s.url+'" target="_blank" rel="noopener">Official page ↗</a></div></article>';
   }).join('');
@@ -12783,7 +12864,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
   /* match checker */
   var L={overview:'The festival at a glance',balloons:'The balloons',lineup:'Aircraft line-up',travel:'Getting there and parking',stay:'Where to stay',camping:'Camping at Ragley',timeline:'Plan your day',watch:'Where to watch',photo:'Photography',kids:'Kids’ Corner',flights:'Balloon flights',facilities:'Food and facilities'};
   var answers={
-    family:{tag:'Great fit',h:'The Friday evening <em>or a Saturday</em>',p:'Balloons are a brilliant way to get children excited, and there’s a families zone, stilt walkers and walkabout characters on the ground. For 2027, children 12 and under go free.',r:['kids','timeline','facilities'],t:'<strong>I would suggest</strong> the Friday evening ascent if a dawn start is too much for little ones, packing ear defenders, a picnic and a torch, and getting them close while the balloons fill up.'},
+    family:{tag:'Great fit',h:'The Friday evening <em>or a Saturday</em>',p:'Balloons are a brilliant way to get children excited, and there’s a families zone, stilt walkers and walkabout characters on the ground.',r:['kids','timeline','facilities'],t:'<strong>I would suggest</strong> the Friday evening ascent if a dawn start is too much for little ones, packing ear defenders, a picnic and a torch, and getting them close while the balloons fill up.'},
     enthusiast:{tag:'Good fit',h:'Saturday or Sunday <em>afternoon</em>',p:'The main flying is in the afternoon, with warbirds, jets, helicopters and aerobatics in a beautiful setting. The line up is smaller than the biggest military shows, so I’d check the 2027 list when it’s announced.',r:['lineup','watch','timeline','photo'],t:'<strong>I would advise</strong> getting to the front of the crowd line early to save your pitch, and keeping an eye on the line up tab for the 2027 aircraft.'},
     photographer:{tag:'Unmissable',h:'Stay for <em>the whole weekend</em>',p:'You get soft dawn light on the balloons, an afternoon of flying, then the Fireglow and fireworks on the Friday night. To be honest, I know of few festivals that give you that much variety with a camera.',r:['photo','watch'],t:'<strong>I would suggest</strong> a tripod for Nightfire, a wide lens for the mass ascents, and camping on site so the dawn balloons don’t mean a 4am alarm.'},
     quiet:{tag:'Great fit',h:'The mass <em>ascents</em>',p:'There are four mass ascents planned, from the Friday evening to the Sunday morning, all weather permitting. Up to a hundred balloons can lift off together, and it’s quite a sight.',r:['timeline','flights'],t:'<strong>I would advise</strong> giving yourself more than one chance, as the pilots decide on the day whether it’s safe to fly. A Saturday dawn and a Sunday dawn gives you two goes.'},
@@ -12906,7 +12987,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
       $("luEmpty").hidden=!none;
       if(none){
         $("luEmptyT").textContent=st.items.length?"Nothing in this filter yet":"No aircraft announced yet";
-        $("luEmptyP").textContent=st.items.length?"You can try another filter, or check back after the next announcement.":"The 2027 aircraft haven't been announced yet. I'll add every aircraft here as soon as it's confirmed, so you might want to check back nearer the festival. Until then, here's a flavour of what flew in 2025.";
+        $("luEmptyP").textContent=st.items.length?"You can try another filter, or check back after the next announcement.":"The 2027 aircraft haven't been announced yet. I'll add every aircraft here as soon as it's confirmed, so you might want to check back nearer the festival. We're waiting for official confirmation from the organiser.";
       }
     }
     function load(d){
@@ -12988,14 +13069,14 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
       place:'Ragley Hall, Alcester B49 5NJ',
       arrive:'You choose it when you book your festival tickets. I’d follow the yellow event signs and the stewards to the premium entry.',
       walk:'I have found being parked in the event field makes it much easier to drop back to the car for layers, food or kit through the day. This might work for your family.',
-      meta:[['Cost','£9.97 a day (2027)'],['Booking','With your ticket'],['Entry','Own gate and ticket lane']],off:SW_PARK,
+      meta:[['Cost','Price to be confirmed'],['Booking','With your ticket'],['Entry','Own gate and ticket lane']],off:SW_PARK,
       opt:['Parking · premium','Its own entry gate and ticket lane, with parking in the event field.']},
     {id:'park-blue',name:'Disabled parking',sub:'Pass chosen with your ticket',title:'Disabled and Blue Badge parking',
       text:'There’s a signed disabled car park directly opposite the main event field, with accessible toilets. You’ll need a disabled parking pass, which you choose when you buy your ticket, then just display your Blue Badge on the day.',
       place:'Ragley Hall, Alcester B49 5NJ',
       warn:'Disabled parking is free, but you need to choose it as a ticket when you book.',
       arrive:'The stewards will help you when you arrive. The ground is a mix of tarmac roads and grass.',
-      walk:'Carer tickets are available for carers and companions over 16, booked through a Nimbus Access Card or a free Digital Access Pass.',
+      walk:'Carer tickets are available for carers and companions over 16, and the festival’s ticketing page has the details.',
       meta:[['Cost','Free, pass needed'],['Bring','Your Blue Badge']],off:['Midlands Air Festival accessibility','https://www.midlandsairfestival.com/accessibility.html'],
       opt:['Accessible','A signed car park opposite the main event field, with accessible toilets.']},
     {g:'By road'},
@@ -13051,7 +13132,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
       opt:['On foot','About 1.5 miles from the main entrance to the house.']},
     {g:'Taxis'},
     {id:'taxi',name:'Taxis',sub:'Wheelchair accessible firms to book',title:'Taxis and wheelchair accessible cars',
-      text:'A taxi from Redditch or Stratford upon Avon station is the easiest way in on a Sunday, when the 247 bus doesn’t run. Both firms below have wheelchair accessible vehicles, and I would book them as early as you can, as there aren’t many to go round on festival weekend.',
+      text:'A taxi from Redditch or Stratford upon Avon station is the easiest way in on a Sunday, when the 247 bus doesn’t run. Both firms below have wheelchair accessible vehicles, and I would book them as early as you can, as there aren’t many to go round on festival weekend. The festival asks taxis to come in through the Public Parking entrance and head north.',
       place:'Redditch railway station',
       areasTitle:'Wheelchair accessible taxis (check before booking)',
       areas:[['Central Taxis Redditch, accessible cars and a minibus for four wheelchairs','<a href="tel:0152766666">01527 66666</a> · <a href="https://centraltaxisredditch.co.uk/" target="_blank" rel="noopener">centraltaxisredditch.co.uk</a>'],['Othello Taxis, Stratford upon Avon, accessible taxis','<a href="tel:01789336226">01789 336226</a> · book through the Othello Taxis app']],
@@ -13071,7 +13152,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
       walk:'The last 247 back passes Ragley at about 18:00, well before Nightfire. If you’re staying late, book a taxi back to Redditch and check the last train into Birmingham.',
       meta:[['Coach to','Birmingham Coach Station'],['Then','Train to Redditch, 247 bus']],off:['National Express','https://www.nationalexpress.com']},
     {id:'coach',name:'Coach groups',sub:'Welcome for the day',title:'Coming as a coach group',
-      text:'Coaches and motorhomes are both welcome for the day. They can’t stay overnight in the car park, though.',
+      text:'Coaches and motorhomes are both welcome for the day. They can’t stay overnight on the Ragley Hall Estate, though.',
       place:'Ragley Hall main entrance, Alcester',
       arrive:'If you’re organising a group, I would contact the festival before the day to ask where the coach should drop off and park.',
       walk:'I would agree a pick up time with your group, as phone signal can be poor in big crowds.',
@@ -13145,7 +13226,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
   /* ===== where to stay ===== */
   (function(){
     var STAY=[
-      {t:'site',name:'Camping at Ragley',town:'On the estate, Polo Field coppice',kind:'Campsite',url:'https://www.midlandsairfestival.com/camping.html'},
+      {t:'site',name:'Camping at Ragley',town:'On the estate, in front of Ragley Hall',kind:'Campsite',url:'https://www.midlandsairfestival.com/camping.html'},
       {t:'chain',name:'Travelodge Stratford Alcester',town:'The Stratford side of Alcester',kind:'Travelodge',url:'https://www.travelodge.co.uk/hotels/180/Stratford-Alcester-hotel'},
       {t:'chain',name:'Premier Inn',town:'Search around Stratford upon Avon',kind:'Premier Inn',url:'https://www.premierinn.com/gb/en/search.html?searchModel.searchTerm=Stratford-upon-Avon'},
       {t:'chain',name:'Holiday Inn',town:'Search around Stratford upon Avon',kind:'Holiday Inn',url:'https://www.ihg.com/holidayinn/hotels/gb/en/find-hotels/hotel/list?qDest=Stratford-upon-Avon'},
@@ -13176,7 +13257,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
       ['sun','Sun cream, a hat and sunglasses','There’s little shade in the parkland on a sunny afternoon.'],
       ['ears','Ear defenders for children','Jets and balloon burners can be loud for little ears.'],
       ['picnic','A picnic and a flask','You’re welcome to bring your own food and drink, but no glass, cans or BBQs, so please see the rules before you go.'],
-      ['power','A charged power bank','There was nowhere to charge phones in 2026, and I think you’ll want photos of the balloons.']
+      ['power','A charged power bank','It’s a long day, and I think you’ll want photos of the balloons.']
     ];
     var KEY='mafTopTen', ticks={};
     try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){ticks={};}
@@ -13221,11 +13302,11 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
         if(early) warn='The first 247 of the day leaves Redditch too late for the dawn balloons, so I would check the times before you plan around them.';
         if(last) warn=(warn?warn+' ':'')+'The current 247 timetable has no Sunday service, so please check before you travel.';
       } else {
-        steps.push([at-30,'Wake up on site','Camping is in the coppice area of the Polo Field, within walking distance of the festival. I’d suggest you wrap up warm and walk over.']);
+        steps.push([at-30,'Wake up on site','The festival campsite is in front of Ragley Hall, with standard tent camping in the coppice area of the Polo Field, all within walking distance of the festival. I’d suggest you wrap up warm and walk over.']);
         tips.push('Camping is only for people with 3 day festival tickets, so it’s a good idea to book both together.');
       }
       if(early){
-        steps.push([g+30,'Dawn balloons','In 2025 the dawn mass ascent was at around 06:00, weather permitting. I’d be near the launch field to watch them fill up on the grass.',true]);
+        steps.push([g+30,'Dawn balloons','The 2027 dawn ascent time is waiting for official confirmation from the organiser. I’d be near the launch field to watch them fill up on the grass.',true]);
         steps.push([g+150,'Save your pitch',SPOT_TIP[st.spot]]);
       } else {
         steps.push([at,'Save your pitch',SPOT_TIP[st.spot]]);
@@ -13235,7 +13316,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
       steps.push([lt,'Food and a toilet stop','I’d go before the air display starts, as the queues build quickly after that.']);
       steps.push([f0,'The air display','The main flying is in the afternoon, to about '+swFmt(f1)+'. If there’s a display you’re less keen on, you might want to use it as your toilet or food break.',true]);
       if(fri){
-        steps.push([1125,'Evening mass ascent','In 2025 the Friday mass ascent was at 18:45, weather permitting.',true]);
+        steps.push([1125,'Evening mass ascent','The 2027 time is waiting for official confirmation from the organiser, and it’s always weather permitting.',true]);
         steps.push([1260,'Nightfire','At dusk, aerobatic aircraft fly with fireworks on their wings. Once it’s dark you get the Fireglow, with up to 15 balloons firing their burners to music, and then a giant firework display.',true]);
         bring.push('A torch for the walk back');
       } else if(!last){
@@ -13246,7 +13327,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
       if(st.who==='adults'){tips.push('Commentary talks you through the balloons and pilots, and I find it makes it far easier to know what you’re looking at.');}
       tips.push('Just remember every balloon time is weather permitting. If the balloons can’t fly freely, the team will try a tethered or burner display instead.');
       if(st.step){
-        tips.push('I’d suggest you choose a disabled parking pass when you buy your ticket and display your Blue Badge on the day. Carer tickets are available for carers over 16, and you book them through a Nimbus Access Card or a free Digital Access Pass.');
+        tips.push('I’d suggest you choose a disabled parking pass when you buy your ticket and display your Blue Badge on the day. Carer tickets are available for carers over 16, and the festival’s ticketing page has the details.');
         warn=(warn?warn+' ':'')+'The ground is a mix of tarmac roads and grass, so it can be hard going after rain.';
       }
       steps.sort(function(a,b){return a[0]-b[0];});
@@ -13265,7 +13346,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
         +(p.warn?'<p class="pl-warn">'+p.warn+'</p>':'')
         +'<div class="pl-cols"><div><h4>Bring</h4><ul>'+p.bring.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div><div><h4>Good to know</h4><ul>'+p.tips.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div></div>'
         +'<div class="pl-actions"><button type="button" class="btn" id="plPrint">Print or save as PDF</button><button type="button" class="btn ghost" id="plCopy">Copy plan</button><span class="pl-copied" id="plCopied">Copied</span></div>'
-        +'<p class="pl-foot">Gate times are for 2027. The flying and balloon times are from the 2025 festival, as the 2027 ones haven’t been published yet, so it’s a good idea to check the official site nearer the day.</p>';
+        +'<p class="pl-foot">Gate times are for 2027. The flying and balloon times here are only a rough guide, as the 2027 ones haven’t been published yet. We’re waiting for official confirmation from the organiser.</p>';
       document.getElementById('plPrint').onclick=function(){var pp=document.getElementById('planPrint');if(!pp){pp=document.createElement('div');pp.id='planPrint';document.body.appendChild(pp);}pp.className='pl-result';pp.innerHTML=res.innerHTML;document.body.classList.add('print-plan');window.print();};
       document.getElementById('plCopy').onclick=function(){
         var strip=function(t){var d=document.createElement('div');d.innerHTML=t;return d.textContent;};
@@ -13283,17 +13364,17 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
       if(s.id==='fri'){
         document.getElementById('tlTitle').textContent='A sample Friday, Nightfire';
         rows=[[630,'Arrive','I would advise arriving about an hour before the gates open, and following the yellow event signs.'],
-          [690,'Gates open','The gates open at 11:30. I’d save your pitch, then explore. The balloons are tethered on the ground in the day.'],
+          [690,'Gates open','The gates open at 11:30. I’d save your pitch, then explore.'],
           [750,'Food and a toilet stop','That way you beat the queues before the flying starts.'],
           [780,'The air display','The afternoon flying. I would use a display you’re less keen on as a break.',true],
-          [1125,'Evening mass ascent','In 2025 it was at 18:45, weather permitting.',true],
+          [1125,'Evening mass ascent','Time waiting for official confirmation from the organiser.',true],
           [1260,'Dusk','Aerobatic aircraft carrying fireworks on their wings.'],
           [1290,'After dark','The Fireglow, with up to 15 balloons firing their burners to music, then a giant firework display.',true],
           [1320,'The walk back','Sturdy shoes and a torch for getting back to your car or tent in the dark.']];
       } else {
         document.getElementById('tlTitle').textContent='A sample '+s.short;
         rows=[[270,'Arrive, if you want the dawn balloons','The gates open at 05:30. I’d arrive about an hour before and wrap up warm, as it’s chilly at that time.'],
-          [360,'Dawn mass ascent','At around 06:00 in 2025, weather permitting.',true],
+          [360,'Dawn mass ascent','Time waiting for official confirmation from the organiser.',true],
           [480,'Save your pitch','If you want a front row spot for the air display, you might want to head there and put your chairs or blanket down.'],
           [600,'Explore','I would look round the trade stalls, the food village and the families zone, and see the special shape balloons up close.'],
           [720,'Toilet before the flying','I’d go before the air display starts, as the queues build quickly after that.'],
@@ -13406,10 +13487,10 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
       var rows=[['#FFC23A','Sunrise',swFmt(r5(rise))+', '+compass(sunAt(s.iso,rise).az)],
         ['#E39A1F','Morning golden hour',swFmt(r5(rise))+' to '+swFmt(r5(gm))]];
       var moments=[];
-      if(s.id!=='fri') moments.push([360,'Dawn ascent, about 06:00']);
+      if(s.id!=='fri') moments.push([360,'Early morning, 06:00']);
       moments.push([840,'Mid afternoon, 14:00']);
-      if(s.id==='fri') moments.push([1125,'Evening ascent, about 18:45']);
-      if(s.id==='sat') moments.push([1140,'Evening balloons, about 19:00']);
+      if(s.id==='fri') moments.push([1125,'Early evening, 18:45']);
+      if(s.id==='sat') moments.push([1140,'Evening, 19:00']);
       moments.forEach(function(x){
         var p=sunAt(s.iso,x[0]);
         rows.push(['#6950A1',x[1],'Sun to the '+compass(p.az)+', '+Math.round(p.alt)+'° up']);
@@ -13695,10 +13776,10 @@ var KIT={
     var SPOTS=[
       {id:'crowd',name:'The crowd line',badge:['Best for the air display',''],f:['families','photo'],near:0,photos:['formation','pitts'],cap:'The afternoon air display',
         text:'<b>I’d suggest you get to the front early</b> and save your pitch. The closer to the centre of the crowd line, <b>the better the commentary</b> and the more of each display you see.',
-        rows:[['When','Afternoon flying'],['Ground','Grass'],['Bring','A low chair or a blanket']],more:'In 2026 a temporary runway sat directly in front of the crowd line, so some aircraft flew from the showground itself. There’s no seating, and gazebos aren’t allowed, but small pop up tents are.'},
+        rows:[['When','Afternoon flying'],['Ground','Grass'],['Bring','A low chair or a blanket']],more:'Down at the front you’re as close as you’ll get to the flying. There’s no seating, and gazebos aren’t allowed, but small pop up tents are.'},
       {id:'launch',name:'The balloon launch field',badge:['Best for the mass ascents','teal'],f:['families','photo'],near:1,cap:'',
         text:'<b>Watching the balloons come to life on the ground is half the fun.</b> I’d recommend being near the launch field before the ascent time, rather than just looking up once they’ve gone.',
-        rows:[['When','Dawn and evening, weather permitting'],['Look for','Special shapes and the commentary'],['2025','Special shapes up close in the Cameron Arena']],more:'The 2027 site map isn’t out yet, so it’s a good idea to look for the launch field and any special shapes arena on it when it’s published.'},
+        rows:[['When','Dawn and evening, weather permitting'],['Look for','Special shapes and the commentary'],['Special shapes','Where to see them up close is still to be confirmed']],more:'The 2027 site map isn’t out yet, so it’s a good idea to look for the launch field and any special shapes arena on it when it’s published.'},
       {id:'nightfire',name:'Nightfire viewing',badge:['Friday after dark','warn'],f:['photo'],near:1,cap:'',
         text:'<b>I would pick your spot in daylight,</b> and note your route back to the car or tent. <b>It’s a very different place in the dark.</b>',
         rows:[['When','Friday, from dusk'],['See','Pyro aircraft, the Fireglow and fireworks'],['Bring','A torch and sturdy shoes']],more:'Up to 15 balloons fire their burners in time to music in the Fireglow, while other burners send flames around 20 metres into the sky. I have found a tripod helps a lot for photos.'},
@@ -13706,11 +13787,11 @@ var KIT={
         text:'<b>Premium parking is in the event field itself,</b> and it has its own entry gate and ticket lane too.',
         rows:[['Booking','With your ticket'],['Good for','Dropping back for layers and kit']],more:'It doesn’t give you a viewing area of its own, but I find having the car in the event field makes a long day, dawn balloons included, much easier.'},
       {id:'camp',name:'The campsite',badge:['No 4am alarm','teal'],f:['quiet','photo'],near:2,cap:'',
-        text:'<b>The campsite is in the coppice area of the Polo Field,</b> within walking distance of the festival. <b>You can wake up and walk over</b> for the dawn balloons.',
+        text:'<b>The campsite is in front of Ragley Hall,</b> with standard tent camping in the coppice area of the Polo Field, all within walking distance of the festival. <b>You can wake up and walk over</b> for the dawn balloons.',
         rows:[['Who','3 day ticket holders'],['Stay','Up to four nights']],more:'Balloons drift with the breeze after a mass ascent, so I’d keep looking up from the campsite as they float over the countryside.'},
       {id:'access',name:'Accessible viewing',badge:['Accessible','teal'],f:['stepfree','quiet'],near:1,cap:'',
         text:'<b>A signed disabled car park sits directly opposite the main event field,</b> with accessible toilets.',
-        rows:[['Pass','Chosen with your ticket'],['Bring','Your Blue Badge'],['Ground','Tarmac roads and grass']],more:'The stewards will help you when you arrive. Carer tickets are available for carers and companions over 16, booked through a Nimbus Access Card or a free Digital Access Pass.'}
+        rows:[['Pass','Chosen with your ticket'],['Bring','Your Blue Badge'],['Ground','Tarmac roads and grass']],more:'The stewards will help you when you arrive. Carer tickets are available for carers and companions over 16, and the festival’s ticketing page has the details.'}
     ];
     var IMGS=window.SW_IMGS||{};
     var st={f:'all',sort:'rec'}, box=document.getElementById('spotCards');
@@ -14658,7 +14739,7 @@ var KIT={
       if(m<ar){ T='Nightfire is tonight'; S='Tickets are advance only. I would follow the yellow event signs, and I would advise arriving about an hour before the gates open to save your pitch.'; NL='Gates open in'; N=span(g0-m); }
       else if(m<g0){ T='Time to head in'; S='Time to get parked and ready. Once you’re in, I’d save your pitch first, then go and explore.'; NL='Gates open in'; N=span(g0-m); }
       else if(m<f0){ T='The festival is open'; S='The balloons are on the ground in the daytime. You might want to save your pitch, look round the stalls and the food village, and visit the toilet before the flying.'; NL='Flying starts in about'; N=span(f0-m); }
-      else if(m<asc){ T='The afternoon flying'; S='I would use a display you’re less keen on as your toilet or food break. The evening mass ascent follows, weather permitting. In 2025 it was at 18:45.'; NL='Mass ascent in about'; N=span(asc-m); }
+      else if(m<asc){ T='The afternoon flying'; S='I would use a display you’re less keen on as your toilet or food break. The evening mass ascent follows, weather permitting.'; NL='Mass ascent in about'; N=span(asc-m); }
       else if(m<dark){ T='Balloons and fireworks to come'; S='Weather permitting, the mass ascent comes first, then aircraft with fireworks at dusk, the Fireglow and the firework finale. I’d suggest you have your torch ready.'; NL=''; N=''; }
       else { T='Nightfire'; S='Enjoy the Fireglow and the fireworks. It’s a good idea to take it slowly on the walk back in the dark, as sturdy shoes and a torch are a must.'; NL=''; N=''; }
     } else {
@@ -17473,11 +17554,11 @@ body.part .fold-body,body.part .fold-in{transition:none}
   </section>
 
   <!-- 4 what you'll see -->
-  <section class="fold" data-c="var(--red)" data-t="What you'll see" data-d="Flying and ground displays from the 2026 show, and how loud they are" id="f-see">
+  <section class="fold" data-c="var(--red)" data-t="What you'll see" data-d="Flying and ground displays the festival promises, and how loud they are" id="f-see">
     <div class="panel"><div class="wrap">
       <div class="panel-head">
         <h2>The flying and the ground</h2>
-        <p>The first 2027 aircraft are in, Team Raven on all three days and the Hawker Fury FB.11 on Saturday and Sunday. The rest of the line-up and the flying times haven't been published yet, so these are the kinds of things the festival is known for from earlier years.</p>
+        <p>The first 2027 aircraft are in, Team Raven on all three days and the Hawker Fury FB.11 on Saturday and Sunday. The rest of the line-up and the flying times haven't been published yet, so these are the kinds of things the festival says to expect. We're waiting for official confirmation from the organiser for the rest of the 2027 line-up.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter displays"></div>
       <div class="see" id="see"></div>
@@ -17490,7 +17571,7 @@ body.part .fold-body,body.part .fold-in{transition:none}
     <div class="panel"><div class="wrap">
       <div class="panel-head">
         <h2>How a Midlands Air Festival day runs</h2>
-        <p>Gate times are the 2027 opening times. The flying and balloon times are based on how the festival ran in 2025, and balloons always fly weather permitting.</p>
+        <p>Gate times are the official 2027 opening times. The flying and balloon times are waiting for official confirmation from the organiser, and balloons always fly weather permitting.</p>
       </div>
       <ol class="steps">
         <li style="--sc:#2BA84A"><span class="sn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="sx"><span>05:30</span><b>Gates open, Saturday and Sunday</b><p>For the dawn balloons. I would bring a flask and warm layers for the chilly start. Standard parking is free with your ticket.</p></div></li>
@@ -17537,7 +17618,7 @@ body.part .fold-body,body.part .fold-in{transition:none}
   </section>
   </div>
 
-  <p class="small wrap"><b>What's confirmed and what isn't.</b> Facts are from Midlands Air Festival and the other details on this guide, checked on 3 November 2026. The 2027 dates and opening times are out. On 20 November 2026 the official air displays page confirmed Team Raven and the Hawker Fury FB.11, but the flying times and the rest of the line-up hadn't been published yet. Balloons always fly weather permitting. The ratings and the match score are my own opinion.</p>
+  <p class="small wrap"><b>What's confirmed and what isn't.</b> Facts are from the official Midlands Air Festival website, checked on 17 December 2026. The 2027 dates and opening times are out, and the official air displays page has confirmed Team Raven and the Hawker Fury FB.11. The flying times, the rest of the line-up and the ticket prices are waiting for official confirmation from the organiser. Balloons always fly weather permitting. The ratings and the match score are my own opinion.</p>
 </div>
 
 <script>
@@ -17604,16 +17685,16 @@ body.part .fold-body,body.part .fold-in{transition:none}
   var LEVEL=["Not for you","Mixed","Check first","Good fit","Great fit"];
 
   /* quick checker. g = good reason, w = worth knowing, x = may not suit. r = sections to read next */
-  var QS=[{"id":"who","q":"Who's coming with you?","s":"So I can weigh up the festival for your group","a":[{"t":"Just me","s":0,"r":["see"]},{"t":"Friends","s":2,"r":["see"]},{"t":"Young children","s":8,"r":["day","score"],"g":"Balloons are a brilliant way to get children excited, and for 2027 children 12 and under go free.","w":"Bring ear defenders, and be ready for early starts or late nights."},{"t":"Teenagers","s":6,"r":["see"],"g":"The balloons and the Nightfire fireworks win over people who aren't that into aircraft."}]},{"id":"see","q":"What do you most want to see?","s":"The kind of flying you're here for","a":[{"t":"Fast jets and display teams","s":-4,"r":["see"],"g":"There have been jets and aerobatics in the afternoon display.","w":"Modern military varies, so I would check the 2027 line-up when it's announced."},{"t":"Historic warbirds","s":2,"r":["see"],"g":"There have been warbirds every year so far."},{"t":"Balloons","s":16,"r":["day"],"g":"Over 100 hot air balloons, plus special shapes, with four mass ascents planned from Friday evening to Sunday morning."},{"t":"A bit of everything","s":10,"r":["see"],"g":"Balloons at dawn and dusk, an afternoon air display and the Friday Nightfire."}]},{"id":"cam","q":"Are you bringing a camera?","s":"Phone, long lens or neither","a":[{"t":"No camera","s":0},{"t":"Just my phone","s":4,"g":"The balloons on the ground and the Fireglow are great for phone photos."},{"t":"Long lens","s":4,"r":["day"],"g":"Balloons, aircraft and fireworks in one weekend, in the grounds of Ragley Hall."}]},{"id":"crowd","q":"How do you feel about crowds?","s":"A relaxed festival feel","a":[{"t":"I love the buzz","s":2,"g":"The evening atmosphere is more festival than air show."},{"t":"Fine either way","s":2},{"t":"I'd rather it was calm","s":4,"g":"It's a relaxed, friendly festival in open parkland."}]},{"id":"go","q":"How will you get there?","s":"Car, train, camping or not sure yet","a":[{"t":"By car","s":4,"r":["travel"],"g":"Standard parking is free with your ticket, off the A435 and A46.","w":"It's up to a kilometre from the main car park, so I would arrive an hour before the gates."},{"t":"Train and bus","s":0,"r":["travel"],"w":"It's the 247 bus from Redditch station, so check the times around the early and late events."},{"t":"Camping on site","s":6,"r":["travel"],"g":"Camping on site comes with 3 day tickets, which makes the dawn balloons much easier."},{"t":"Not decided","s":0,"r":["travel"]}]},{"id":"acc","q":"Any access needs in your group?","s":"Mobility, noise or hidden disabilities","a":[{"t":"None","s":0},{"t":"Wheelchair or limited mobility","s":-2,"r":["travel"],"g":"There's disabled parking and accessible toilets.","w":"The site is a mix of tarmac roads and grass, and it's up to a kilometre from the main car park."},{"t":"Noise or hidden disability","s":0,"r":["see"],"w":"Bring ear defenders for the afternoon display and the fireworks."}]}];
+  var QS=[{"id":"who","q":"Who's coming with you?","s":"So I can weigh up the festival for your group","a":[{"t":"Just me","s":0,"r":["see"]},{"t":"Friends","s":2,"r":["see"]},{"t":"Young children","s":8,"r":["day","score"],"g":"Balloons are a brilliant way to get children excited, and there's a families zone for younger visitors.","w":"Bring ear defenders, and be ready for early starts or late nights."},{"t":"Teenagers","s":6,"r":["see"],"g":"The balloons and the Nightfire fireworks win over people who aren't that into aircraft."}]},{"id":"see","q":"What do you most want to see?","s":"The kind of flying you're here for","a":[{"t":"Fast jets and display teams","s":-4,"r":["see"],"g":"There have been jets and aerobatics in the afternoon display.","w":"Modern military varies, so I would check the 2027 line-up when it's announced."},{"t":"Historic warbirds","s":2,"r":["see"],"g":"The festival promises WW2 warbirds in the air display."},{"t":"Balloons","s":16,"r":["day"],"g":"Over 100 hot air balloons, plus special shapes, with four mass ascents planned from Friday evening to Sunday morning."},{"t":"A bit of everything","s":10,"r":["see"],"g":"Balloons at dawn and dusk, an afternoon air display and the Friday Nightfire."}]},{"id":"cam","q":"Are you bringing a camera?","s":"Phone, long lens or neither","a":[{"t":"No camera","s":0},{"t":"Just my phone","s":4,"g":"The balloons on the ground and the Fireglow are great for phone photos."},{"t":"Long lens","s":4,"r":["day"],"g":"Balloons, aircraft and fireworks in one weekend, in the grounds of Ragley Hall."}]},{"id":"crowd","q":"How do you feel about crowds?","s":"A relaxed festival feel","a":[{"t":"I love the buzz","s":2,"g":"The evening atmosphere is more festival than air show."},{"t":"Fine either way","s":2},{"t":"I'd rather it was calm","s":4,"g":"It's a relaxed, friendly festival in open parkland."}]},{"id":"go","q":"How will you get there?","s":"Car, train, camping or not sure yet","a":[{"t":"By car","s":4,"r":["travel"],"g":"Standard parking is free with your ticket, off the A435 and A46.","w":"It's up to a kilometre from the main car park, so I would arrive an hour before the gates."},{"t":"Train and bus","s":0,"r":["travel"],"w":"It's the 247 bus from Redditch station, so check the times around the early and late events."},{"t":"Camping on site","s":6,"r":["travel"],"g":"Camping on site comes with 3 day tickets, which makes the dawn balloons much easier."},{"t":"Not decided","s":0,"r":["travel"]}]},{"id":"acc","q":"Any access needs in your group?","s":"Mobility, noise or hidden disabilities","a":[{"t":"None","s":0},{"t":"Wheelchair or limited mobility","s":-2,"r":["travel"],"g":"There's disabled parking and accessible toilets.","w":"The site is a mix of tarmac roads and grass, and it's up to a kilometre from the main car park."},{"t":"Noise or hidden disability","s":0,"r":["see"],"w":"Bring ear defenders for the afternoon display and the fireworks."}]}];
 
   /* what you'll see. k = air or ground, e = excitement, n = noise, out of 5 */
-  var SEE=[{"t":"Balloon mass ascents","z":"#C2255C","k":"air","tag":"Balloons","e":5,"n":1,"p":"Over 100 hot air balloons. Four mass ascents are planned, from the Friday evening to the Sunday morning, weather permitting."},{"t":"Special shapes","z":"#C2255C","k":"air","tag":"Balloons","e":4,"n":1,"p":"Special shape balloons join the mass ascents. Children love to see them come to life on the grass."},{"t":"Warbirds","z":"#F2B233","k":"air","tag":"Historic","e":4,"n":3,"p":"There have been warbirds in the afternoon display every year so far."},{"t":"Jets and helicopters","z":"#D74949","k":"air","tag":"Modern","e":4,"n":4,"p":"Jets and helicopters have flown in earlier years. Check the 2027 line-up when it's announced."},{"t":"Aerobatics","z":"#1D63B7","k":"air","tag":"Aerobatic","e":4,"n":2,"p":"Aerobatics with smoke are a big part of the afternoon flying."},{"t":"Nightfire","z":"#C2255C","k":"air","tag":"Friday night","e":5,"n":3,"p":"Aerobatic aircraft carrying fireworks on their wings, up to 15 balloons firing their burners to music, and a giant firework finale."},{"t":"Families zone and food village","z":"#32B4AF","k":"ground","tag":"On the ground","e":2,"n":1,"p":"A families zone, stilt walkers and walkabout characters, and a food village. You can bring your own food, but no glass or cans."},{"t":"Ragley Hall","z":"#32B4AF","k":"ground","tag":"On the ground","e":2,"n":1,"p":"The festival is in the grounds of a grand country house near Alcester."}];
+  var SEE=[{"t":"Balloon mass ascents","z":"#C2255C","k":"air","tag":"Balloons","e":5,"n":1,"p":"Over 100 hot air balloons. Four mass ascents are planned, from the Friday evening to the Sunday morning, weather permitting."},{"t":"Special shapes","z":"#C2255C","k":"air","tag":"Balloons","e":4,"n":1,"p":"Special shape balloons join the mass ascents. Children love to see them come to life on the grass."},{"t":"Warbirds","z":"#F2B233","k":"air","tag":"Historic","e":4,"n":3,"p":"The festival promises WW2 warbirds in the air display. The Hawker Fury FB.11 is confirmed for Saturday and Sunday, and the rest of the 2027 line-up is waiting for official confirmation from the organiser."},{"t":"Jets and helicopters","z":"#D74949","k":"air","tag":"Modern","e":4,"n":4,"p":"Military jets and helicopters are part of the air display the festival describes. The rest of the 2027 line-up is waiting for official confirmation from the organiser."},{"t":"Aerobatics","z":"#1D63B7","k":"air","tag":"Aerobatic","e":4,"n":2,"p":"Aerobatics with smoke are a big part of the afternoon flying."},{"t":"Nightfire","z":"#C2255C","k":"air","tag":"Friday night","e":5,"n":3,"p":"Aerobatic aircraft carrying fireworks on their wings, up to 15 balloons firing their burners to music, and a giant firework finale."},{"t":"Families zone and food village","z":"#32B4AF","k":"ground","tag":"On the ground","e":2,"n":1,"p":"A families zone, stilt walkers and walkabout characters, and a food village. You can bring your own food, but no glass or cans."},{"t":"Ragley Hall","z":"#32B4AF","k":"ground","tag":"On the ground","e":2,"n":1,"p":"The festival is in the grounds of a grand country house near Alcester."}];
     var FILTERS=[{id:"all",t:"Everything",c:"#13293C"},{id:"air",t:"In the air",c:"#D74949"},{id:"ground",t:"On the ground",c:"#32B4AF"},{id:"quiet",t:"Quieter ones",c:"#2BA84A"}];
 
-  var SCORE=[{"t":"Balloons","sc":"#C2255C","ic":"people","r":5,"p":"Over 100 balloons and special shapes. If you've never seen a mass ascent, this is the place to do it.","tags":["Weather permitting","Dawn and dusk"]},{"t":"Flying displays","sc":"#D74949","ic":"plane","r":3,"p":"A good mix of warbirds, jets, helicopters and aerobatics, but a smaller line-up than the biggest military shows.","tags":["Afternoon display","2027 line-up to come"]},{"t":"Friday Nightfire","sc":"#6950A1","ic":"people","r":5,"p":"Balloons glowing to music, aircraft carrying fireworks and a firework finale.","tags":["Friday evening","Fireworks"]},{"t":"Getting there","sc":"#2BA84A","ic":"car","r":3,"p":"Free standard parking off the A435 and A46, the 247 bus from Redditch, or camping on site. The walk from the car park can be up to a kilometre.","tags":["Free parking","Camping"]},{"t":"Food and facilities","sc":"#F2B233","ic":"food","r":3,"p":"A food village and your own food welcome, but no glass, cans or gazebos, and no refill points listed.","tags":["Picnics welcome","No glass"]},{"t":"Value for money","sc":"#00A6E2","ic":"ticket","r":4,"p":"Advance tickets only, with children 12 and under free for 2027 and free standard parking.","tags":["12 and under free","Advance only"]}];
+  var SCORE=[{"t":"Balloons","sc":"#C2255C","ic":"people","r":5,"p":"Over 100 balloons and special shapes. If you've never seen a mass ascent, this is the place to do it.","tags":["Weather permitting","Dawn and dusk"]},{"t":"Flying displays","sc":"#D74949","ic":"plane","r":3,"p":"A good mix of warbirds, jets, helicopters and aerobatics, but a smaller line-up than the biggest military shows.","tags":["Afternoon display","2027 line-up to come"]},{"t":"Friday Nightfire","sc":"#6950A1","ic":"people","r":5,"p":"Balloons glowing to music, aircraft carrying fireworks and a firework finale.","tags":["Friday evening","Fireworks"]},{"t":"Getting there","sc":"#2BA84A","ic":"car","r":3,"p":"Free standard parking off the A435 and A46, the 247 bus from Redditch, or camping on site. The walk from the car park can be up to a kilometre.","tags":["Free parking","Camping"]},{"t":"Food and facilities","sc":"#F2B233","ic":"food","r":3,"p":"A food village and your own food welcome, but no glass, cans or gazebos, and no refill points listed.","tags":["Picnics welcome","No glass"]},{"t":"Value for money","sc":"#00A6E2","ic":"ticket","r":4,"p":"Advance tickets only, with free standard parking. The 2027 prices are waiting for official confirmation from the organiser.","tags":["Free parking","Advance only"]}];
 
     var CMP_HEADS=["Midlands Air Festival","Shuttleworth, Old Warden","IWM Duxford","RAF Cosford"];
-  var CMP=[["Best for","Balloons and an air display","Vintage aircraft and a relaxed day","Historic warbirds","Modern RAF jets on one busy day"],["Main flying","Warbirds, jets, helicopters and aerobatics","Edwardian machines to Second World War fighters","Second World War aircraft and big formations","RAF fast jets, Red Arrows, helicopters"],["Show days","Three days, Friday to Sunday","Seven shows, May to September","Seven events, May to October","One day, Sunday"],["Entry","Advance only, 12 and under free (2027)","From £35, under 18s free at most shows","From £51 at the Big Air Shows (2027)","£50 adult, under 16s free (2027)"],["Feel","Relaxed, festival feel","Relaxed, friendly","Friendly and nostalgic","Very busy, sells out"],["On the ground","100+ balloons, families zone, food village","The Collection's hangars, fun fair","Museum hangars included","Static park, RAF Museum next door"],["Best arrival","Car, an hour before the gates","Car, or train and shuttle","Car early, or train and free shuttle","Train, next to the airfield"]];
+  var CMP=[["Best for","Balloons and an air display","Vintage aircraft and a relaxed day","Historic warbirds","Modern RAF jets on one busy day"],["Main flying","Warbirds, jets, helicopters and aerobatics","Edwardian machines to Second World War fighters","Second World War aircraft and big formations","RAF fast jets, Red Arrows, helicopters"],["Show days","Three days, Friday to Sunday","Seven shows, May to September","Seven events, May to October","One day, Sunday"],["Entry","Advance only, 2027 prices to be confirmed","From £35, under 18s free at most shows","From £51 at the Big Air Shows (2027)","£50 adult, under 16s free (2027)"],["Feel","Relaxed, festival feel","Relaxed, friendly","Friendly and nostalgic","Very busy, sells out"],["On the ground","100+ balloons, families zone, food village","The Collection's hangars, fun fair","Museum hangars included","Static park, RAF Museum next door"],["Best arrival","Car, an hour before the gates","Car, or train and shuttle","Car early, or train and free shuttle","Train, next to the airfield"]];
     var READ={who:"Who it suits",see:"What you'll see",travel:"Getting there and parking",day:"How the day runs",score:"How it scores",cmp:"How it compares"};
   var PIC={};
   /* ---- end of per show content ---- */
@@ -18983,7 +19064,7 @@ t.parentNode.insertBefore(h,t);})();})();
 
 <script id="ind-js">
 (function(){
-  var D={overview:'The show at a glance',matchcheck:'Six quick questions to see if it suits you',travel:'Trains, buses, Park and Ride and parking',scores:'How Clacton rates for families and enthusiasts',compare:'How it stacks up against other seaside shows',lineup:'Confirmed aircraft and display teams',whatyousee:'What the flying looks like from the beach',stay:'Hotels and campsites nearby',days:'Thursday or Friday, which suits you',timeline:'Your day planner and the weather',dayruns:'How a show day runs, hour by hour',help:'First aid, lost children and stewards',ground:'Stalls, static aircraft and things to do',watch:'The best spots along the seafront',seafront:'The map, the tides and the beach',photo:'Sun guide and camera settings',kids:'Things the children will love',support:'How you can help keep the show free',postcard:'Make a postcard from your day',facilities:'Food, toilets and access'};
+  var D={overview:'The show at a glance',matchcheck:'Six quick questions to see if it suits you',travel:'Trains, the 247 bus and parking',scores:'How Midlands Air Festival rates for families and enthusiasts',compare:'How it stacks up against other shows',lineup:'Confirmed aircraft and display teams',whatyousee:'What the flying looks like from the crowd line',stay:'Hotels and campsites nearby',days:'Friday, Saturday or Sunday, which suits you',timeline:'Your day planner and the weather',dayruns:'How a show day runs, hour by hour',help:'First aid, lost children and stewards',ground:'Stalls, static aircraft and things to do',watch:'The best spots along the crowd line',seafront:'The map, the tides and the beach',photo:'Sun guide and camera settings',kids:'Things the children will love',support:'How you can help keep the show free',postcard:'Make a postcard from your day',facilities:'Food, toilets and access'};
   var C=['#13293C','#6950A1','#D74949','#32B4AF','#44AED6','#2BA84A','#C2255C'];
   var P={plane:'<path d="M2 14l8-2 4-8 2 1-2 7 7-1 2 2-19 5z"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',train:'<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 20l2-4M16 20l-2-4"/>',cal:'<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',bed:'<path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',cam:'<rect x="3" y="7" width="18" height="13"/><path d="M8 7l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v1"/>',heart:'<path d="M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>',food:'<path d="M4 11h16M5 11c0 5 3 8 7 8s7-3 7-8M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>',wave:'<path d="M2 14c3-3 5 3 8 0s5 3 8 0 3-1 4 0M2 19c3-3 5 3 8 0s5 3 8 0 3-1 4 0"/><circle cx="17" cy="6" r="3"/>',kid:'<circle cx="12" cy="6" r="3"/><path d="M12 9v7M8 12h8M9 21l3-5 3 5"/>',card:'<rect x="3" y="5" width="18" height="14"/><path d="M14 9h4v4h-4zM6 10h5M6 14h5"/>',check:'<path d="M4 12l5 5L20 6"/>',scale:'<path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',tent:'<path d="M3 20l9-15 9 15zM12 5v15"/>'};
   var IC={overview:'plane',matchcheck:'check',travel:'train',scores:'star',compare:'scale',lineup:'plane',whatyousee:'plane',stay:'bed',days:'cal',timeline:'clock',dayruns:'list',help:'help',ground:'tent',watch:'pin',seafront:'wave',photo:'cam',kids:'kid',support:'heart',postcard:'card',facilities:'food'};
@@ -19036,7 +19117,7 @@ t.parentNode.insertBefore(h,t);})();})();
     cards.innerHTML=
       '<button type="button" class="h1x-card" data-sec="timeline"><span class="h1x-ic">'+I.cal+'</span><h3>When to go</h3><b>'+esc(when)+'</b><span>Flying times and an hour by hour plan for the day.</span>'+(entry?'<em class="h1x-free" style="font-style:normal">Entry '+esc(entry)+'</em>':(tickets?'<em class="h1x-free" style="font-style:normal">'+esc(tickets)+'</em>':''))+'</button>'+
       '<button type="button" class="h1x-card dark" data-sec="watch"><span class="h1x-ic">'+I.pin+'</span><h3>Where to watch</h3><b>'+esc(ground)+'</b><span>The best spots along the crowd line and what you see from each.</span></button>'+
-      '<button type="button" class="h1x-card" data-sec="travel"><span class="h1x-ic">'+I.train+'</span><h3>Getting there</h3><b>'+esc(station)+'</b><span>Trains, buses, Park and Ride and parking.</span></button>';
+      '<button type="button" class="h1x-card" data-sec="travel"><span class="h1x-ic">'+I.train+'</span><h3>Getting there</h3><b>'+esc(station)+'</b><span>Trains, the 247 bus and parking.</span></button>';
     var wrapEl=bar.querySelector('.cg-glass').parentNode;
     wrapEl.insertBefore(cards,wrapEl.firstChild);
     cards.addEventListener('click',function(e){var b=e.target.closest('.h1x-card');if(!b)return;var id=b.getAttribute('data-sec');
@@ -19535,10 +19616,6 @@ if(!p||!s){if(++n<80)setTimeout(w,150);return;} if(!p.textContent.trim())p.textC
     /* the guide band: its photo, numbers, and the page's own open all and close all buttons */
     var bb = D.getElementById('nzBandBg');
     if (bb && !bb.getAttribute('src')) { var bp = $('img[data-pic="formation"]:not([data-dup])') || $('img[data-pic="b17"]:not([data-dup])'); if (bp && bp.getAttribute('src')) bb.src = bp.getAttribute('src'); }
-    var fbs = D.getElementById('nzFoldBtns'), grp = $('.fold-bar .grp');
-    if (fbs && grp && !fbs.children.length) { fbs.appendChild(grp); }
-    var nsec = $$('section.fold').length; if (nsec) D.getElementById('nzStatSec').textContent = nsec;
-    D.getElementById('nzStatEv').textContent = D.getElementById('nzStatN').textContent;
     /* Jack, 22 Nov 2026: one of his aircraft photos across the top of the Quick checker */
     var mc = D.getElementById('matchcheck');
     if (mc && !$('.nz-qc-ph', mc)) {
@@ -19558,7 +19635,7 @@ if(!p||!s){if(++n<80)setTimeout(w,150);return;} if(!p.textContent.trim())p.textC
     }
     /* how many sections */
     var n = $$('section.fold').length;
-    if (n && NUM[n]) D.getElementById('nzCount').textContent = NUM[n];
+    if (n && NUM[n] && D.getElementById('nzCount')) D.getElementById('nzCount').textContent = NUM[n];
     /* small print moves into the dark bar under the footer */
     var sp = $('footer.small-print .wrap'), ns = D.getElementById('nzSmall');
     if (sp && ns && !ns.children.length) { while (sp.firstChild) ns.appendChild(sp.firstChild); }
@@ -19827,3 +19904,155 @@ if(!p||!s){if(++n<80)setTimeout(w,150);return;} if(!p.textContent.trim())p.textC
 </script>
 <style id="mobfix">.more-link .m{margin-right:.28em}@media (max-width:600px){#overview#overview .jump.boxes .ovj-b{font-size:13px!important}}</style>
 <script src="https://jskedge1.github.io/airshow-pages/travel-choice.js" defer></script>
+<style id="jk-foldbar">
+/* Jack, 17 Dec 2026: open all / close all as a quiet, professional control row */
+html body:not(.nzx):not(nzx) .fold-bar{background:#fff!important;border:0!important;margin:0!important}
+html body:not(.nzx):not(nzx) .fold-bar .wrap{max-width:1140px!important;margin:0 auto!important;box-sizing:border-box!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:10px 24px!important;padding:28px 24px 14px!important;border-bottom:1px solid #D5DCE3!important}
+html body:not(.nzx):not(nzx) .fold-bar p#foldCount{display:block!important;margin:0!important;font:500 15px/1.4 Barlow,sans-serif!important;color:#5A6B7A!important}
+html body:not(.nzx):not(nzx) .fold-bar p#foldCount b{color:#13293C!important;font-weight:700!important}
+html body:not(.nzx):not(nzx) .fold-bar .grp{display:flex!important;gap:0!important;align-items:center!important}
+html body:not(.nzx):not(nzx) .fold-bar button{background:transparent!important;border:0!important;border-radius:0!important;padding:4px 0!important;margin:0!important;font:600 15px/1.4 Barlow,sans-serif!important;color:#13293C!important;text-decoration:underline!important;text-decoration-color:#32B4AF!important;text-decoration-thickness:2px!important;text-underline-offset:5px!important;cursor:pointer!important;transition:color .2s ease-out!important;width:auto!important;min-height:0!important;box-shadow:none!important}
+html body:not(.nzx):not(nzx) .fold-bar button:hover{color:#32B4AF!important;background:transparent!important}
+html body:not(.nzx):not(nzx) .fold-bar button + button{margin-left:22px!important;padding-left:22px!important;border-left:1px solid #D5DCE3!important}
+@media(max-width:640px){html body:not(.nzx):not(nzx) .fold-bar .wrap{padding:22px 16px 12px!important}html body:not(.nzx):not(nzx) .fold-bar p#foldCount{width:100%!important}}
+</style>
+<style id="jk-nofacts">/* Jack, 17 Dec 2026: header facts row removed, the same facts sit in the section below */
+#hx #hxFacts{display:none!important}
+#hx .hx-head{margin-bottom:0!important}</style>
+<script id="jk-nopostcard">/* Jack, 17 Dec 2026: Make a postcard section removed */
+(function(){
+  function kill(){
+    /* Jack, 17 Dec 2026: What you'll see section removed too */
+    ['postcard','whatyousee'].forEach(function(id){
+      ['#f-'+id,'#'+id,'#t-'+id].forEach(function(q){var e=document.querySelector(q); if(e) e.remove();});
+      [].slice.call(document.querySelectorAll('[data-goto="'+id+'"],[data-nz-go="'+id+'"],[aria-controls="'+id+'"],[aria-controls="fbody-'+id+'"],a[href="#'+id+'"]')).forEach(function(b){var li=b.closest('li'); (li||b).remove();});
+    });
+    fix();
+  }
+  function fix(){
+    var c=document.getElementById('foldCount'); if(!c) return;
+    var n=document.querySelectorAll('.folds > section.fold').length;
+    var o=document.querySelectorAll('.folds > section.fold.open').length; var h=c.innerHTML.replace(/\d+ of \d+/,o+' of '+n); if(h!==c.innerHTML) c.innerHTML=h;
+  }
+  function go(){ kill(); var c=document.getElementById('foldCount'); if(c) new MutationObserver(fix).observe(c,{childList:true,subtree:true,characterData:true}); setTimeout(kill,1500); setTimeout(kill,4000); }
+  if(document.readyState==='complete') go(); else window.addEventListener('load',go);
+})();
+</script>
+<style id="jk-hxslides">/* Jack, 17 Dec 2026: a few more of his photos in the header, fading one to the next */
+.hx-photo{position:relative;overflow:hidden}
+.hx-photo .hx-sl{position:absolute;inset:0;width:100%;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover;opacity:0;transition:opacity 1.2s ease-out}
+.hx-photo .hx-sl.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.hx-photo .hx-sl{transition:none}}
+</style>
+<script id="jk-hxslides-js">
+/* header photos: the page's own photos, fading one to the next (food and AI pictures left out) */
+(function(){
+  function ok(im){var s=im.getAttribute('src')||im.getAttribute('data-src')||'';return /^https?:/.test(s)&&!im.closest('#hx,.food-main,.fimg,.busfig,#facilities,.pk-card,.pk-ep,.lu-card,figure.ai');}
+  function go(){
+    var fig=document.querySelector('#hx .hx-photo'), base=document.getElementById('nzHdBg');
+    if(!fig||!base||fig.querySelector('.hx-sl')) return;
+    var seen={}; seen[base.getAttribute('src')]=1;
+    var pool=[].slice.call(document.querySelectorAll('img[data-pic]:not([data-dup]),img.photo')).filter(ok), slides=[];
+    pool.forEach(function(im){
+      if(slides.length>=4) return;
+      var src=im.getAttribute('src')||im.getAttribute('data-src'); if(seen[src]) return; seen[src]=1;
+      var n=document.createElement('img'); n.className='hx-sl'; n.alt=im.getAttribute('alt')||''; n.decoding='async'; n.src=src;
+      fig.appendChild(n); slides.push(n);
+    });
+    if(!slides.length) return;
+    var i=0, all=[null].concat(slides);
+    setInterval(function(){
+      if(document.hidden) return;
+      i=(i+1)%all.length;
+      slides.forEach(function(s){s.classList.toggle('on',s===all[i]);});
+    },5500);
+  }
+  if(document.readyState==='complete') setTimeout(go,300); else window.addEventListener('load',function(){setTimeout(go,300);});
+})();
+</script>
+<style id="jk-abfacts">/* Jack, 17 Dec 2026: the four intro facts, one calm style instead of four coloured lines */
+html body #nzAbout #nzFacts#nzFacts{border-top:2px solid #13293C!important;margin-top:28px!important;gap:0 32px!important}
+html body #nzAbout #nzFacts#nzFacts > div{border:0!important;border-image:none!important;box-shadow:none!important;background:none!important;border-bottom:1px solid #D5DCE3!important;padding:14px 0 16px!important}
+html body #nzAbout #nzFacts#nzFacts > div::before,html body #nzAbout #nzFacts#nzFacts > div::after{display:none!important}
+html body #nzAbout #nzFacts#nzFacts > div h3{color:#0E5F5B!important;font:700 15px/1.3 Barlow,sans-serif!important;letter-spacing:.02em!important;margin:0 0 5px!important;border:0!important;box-shadow:none!important}
+html body #nzAbout #nzFacts#nzFacts > div p{color:#13293C!important;font:600 17px/1.4 Barlow,sans-serif!important;margin:0!important}
+</style>
+<style id="jk-ovglance">/* Jack, 17 Dec 2026: shows at a glance, My view on white and one calm style for Key details */
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro{background:#fff!important;background-image:none!important;box-shadow:none!important;border:0!important;border-top:4px solid #6950A1!important;border-radius:0!important;padding-left:0!important;padding-right:0!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro p,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro h2,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro h3{color:#13293C!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro::before{color:#6950A1!important;background:none!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro figcaption{color:#4A5A66!important;background:none!important;text-shadow:none!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side{box-shadow:none!important;border:1px solid #D5DCE3!important;border-radius:0!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li{background:#fff!important;box-shadow:none!important;border:0!important;border-bottom:1px solid #E3E8ED!important;border-radius:0!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li:last-child{border-bottom:0!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li::before,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li::after{display:none!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li b{color:#4A5A66!important;font-weight:600!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li span{background:transparent!important;color:#13293C!important;font-weight:700!important;box-shadow:none!important;border-radius:0!important}
+</style>
+<style id="jk-foldboxes">/* Jack, 17 Dec 2026: the sections as photo boxes; an open section runs the full width */
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row dense!important;gap:20px!important;max-width:1188px!important;margin:0 auto!important;padding:28px 24px 80px!important;box-sizing:border-box!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold{margin:0!important;min-width:0!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold.open{grid-column:1/-1!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn{height:100%!important;padding:0!important;display:flex!important;flex-direction:column!important;background:#13293C!important;box-shadow:none!important;border:0!important;border-top:4px solid var(--fc,#32B4AF)!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto 1fr!important;gap:0 14px!important;padding:0 0 18px!important;max-width:none!important;margin:0!important;height:100%!important;align-items:start!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold .jk-ph{display:none}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .jk-ph{display:block!important;grid-column:1/-1!important;width:100%!important;aspect-ratio:16/10!important;object-fit:cover!important;margin:0 0 16px!important;transition:transform .5s ease-out!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn{overflow:hidden!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn:hover .jk-ph{transform:scale(1.03)!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-ic{display:none!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){padding-left:20px!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-x{margin-right:20px!important;align-self:start!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{font-size:22px!important;line-height:1.15!important;color:#fff!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{font-size:15px!important;line-height:1.4!important}
+@media(max-width:900px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
+@media(max-width:560px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:18px 14px 60px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:none!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{font-size:17px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .jk-ph{aspect-ratio:4/3!important;margin-bottom:10px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-columns:minmax(0,1fr)!important;padding-bottom:12px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){padding:0 12px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-x{display:none!important}}
+</style>
+<style id="jk-foldboxes-credit">/* the photographer credit sits small on the photo's corner, so the box reads like Duxford's */
+html body .folds > section.fold:not(.open) .fold-btn .wrap{position:relative!important}
+html body .folds > section.fold:not(.open) .fold-btn .wrap > .cm-credit{position:absolute!important;top:8px!important;right:8px!important;left:auto!important;bottom:auto!important;margin:0!important;grid-column:auto!important;z-index:2}
+html body .folds > section.fold.open .fold-btn .wrap > .cm-credit{display:none!important}
+</style>
+<script id="jk-foldboxes-js">
+/* a photo on each section box: the first photo inside that section, otherwise one of the page's own photos not used yet */
+(function(){
+  function src(im){var s=im&&(im.getAttribute('src')||im.getAttribute('data-src'));if(!s||!/^https?:/.test(s))return null;
+    /* aircraft and crowd photos only, like the Duxford boxes: no food, picnic or facilities pictures */
+    if(im.closest('section.fold[data-panel="facilities"],.food-main,.fimg,.busfig')||/eating|food|picnic|toilet|queue|stall|truck/i.test(im.alt||''))return null;
+    return s;}
+  function go(){
+    var folds=[].slice.call(document.querySelectorAll('.folds > section.fold')); if(!folds.length) return;
+    var used={}, pool=[].slice.call(document.querySelectorAll('img[data-pic]:not([data-dup]),img.photo,#top .cg-bg img')).map(src).filter(Boolean);
+    pool=pool.filter(function(s,i){return pool.indexOf(s)===i;});
+    folds.forEach(function(f){var x=f.querySelector('.jk-ph'); if(x) used[x.getAttribute('src')]=1;});
+    folds.forEach(function(f){
+      var w=f.querySelector('.fold-btn .wrap'); if(!w||w.querySelector('.jk-ph')) return;
+      var own=[].slice.call(f.querySelectorAll('img.photo,img[data-pic]')).map(src).filter(function(s){return s&&!used[s];})[0];
+      var s=own||pool.filter(function(p){return !used[p];})[0]||pool[folds.indexOf(f)%Math.max(1,pool.length)]; if(!s) return;
+      used[s]=1;
+      var n=document.createElement('img'); n.className='jk-ph'; n.alt=''; n.setAttribute('aria-hidden','true'); n.loading='lazy'; n.decoding='async'; n.src=s;
+      w.insertBefore(n,w.firstChild);
+    });
+  }
+  if(document.readyState==='complete') setTimeout(go,200); else window.addEventListener('load',function(){setTimeout(go,200);});
+  setTimeout(go,3000);
+})();
+</script>
+<style id="jk-notabbar">/* Jack, 17 Dec 2026: the section tab bar is removed, the photo boxes do that job */
+html body > nav.tabbar{display:none!important}</style>
+<style id="jk-nojump">/* Jack, 17 Dec 2026: the four jump tiles under the show list are removed */
+html body #overview > div:first-of-type > .jump.boxes{display:none!important}</style>
+<style id="jk-foldboxes-even">/* Jack, 17 Dec 2026: every photo box the same size */
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 92px!important;height:auto!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){overflow:hidden!important;max-height:92px!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t:has(+ .fold-d){-webkit-line-clamp:1!important}
+@media(max-width:900px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 96px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){max-height:96px!important}}
+@media(max-width:560px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 42px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){max-height:42px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t:has(+ .fold-d){-webkit-line-clamp:2!important}html html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:none!important}}
+@media(max-width:560px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open):not(#z1):not(#z2):not(#z3) .fold-btn .wrap .fold-d{display:none!important}}
+</style>
+<style id="jk-abphoto">/* Jack, 17 Dec 2026: the intro photo fills the height of the block beside it */
+@media(min-width:861px){html body #nzAbout#nzAbout .nz-abph{align-self:stretch!important;display:flex!important;flex-direction:column!important;height:auto!important}
+html body #nzAbout#nzAbout .nz-abph #nzAbImg{flex:1 1 auto!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important}
+html body #nzAbout#nzAbout .nz-abph .nz-stat{flex:0 0 auto!important}}
+</style>
