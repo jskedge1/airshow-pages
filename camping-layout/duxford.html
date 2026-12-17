@@ -4102,6 +4102,19 @@ html.nz .nz-feat3 .h1x-card em.h1x-free{align-self:flex-start!important;display:
 .nz-facts p{margin:6px 0 0;font:600 17px/1.4 var(--nz-f);color:var(--nz-ink)}
 .nz-checked{margin:22px 0 0;font-size:14.5px;line-height:1.55;color:var(--nz-body)}
 .nz-checked b{color:var(--nz-ink)}
+/* intro redesigned: text first, a landscape photo on the right with the event count on its corner, facts as a plain ruled list */
+.nz-about{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:72px;align-items:center}
+.nz-abtx{order:1}
+.nz-abph{order:2;padding:0 0 28px 28px}
+.nz-abph img{aspect-ratio:5/4}
+.nz-stat{left:0;top:auto;bottom:0;width:auto;display:flex;align-items:center;gap:14px;text-align:left;padding:16px 22px 16px 18px}
+.nz-stat b{font-size:52px;line-height:1}
+.nz-stat span{margin-top:0;max-width:12ch;font-size:15px;line-height:1.3}
+.nz-facts{gap:0 32px;margin:26px 0 32px}
+.nz-facts>div{background:none;border-top-width:3px;padding:14px 0 18px}
+.nz-facts>div:hover{transform:none;background:none;box-shadow:none}
+@media (max-width:900px){.nz-about{grid-template-columns:1fr;gap:40px}.nz-abph{order:0;padding:0 0 22px 22px}}
+@media (max-width:520px){.nz-facts{grid-template-columns:1fr}.nz-stat b{font-size:42px}}
 
 /* the tickets notice: a dark panel */
 .nz-notice-slot{background:var(--nz-soft);padding:0}
@@ -4151,7 +4164,19 @@ body:not(.nzx):not(nzx) .nz-band .grp button:focus-visible{outline:3px solid var
 .nz-band-stats>div:hover{transform:translateY(-6px);background:rgba(255,255,255,.2)}
 .nz-band-stats b{display:block;font:700 46px/1 var(--nz-f);color:#fff}
 .nz-band-stats span{display:block;margin-top:8px;font:500 16px/1.3 var(--nz-f);color:#E6EDF1}
-body:not(.nzx):not(nzx) .fold-bar{display:none!important}
+/* the guide band as a slim intro bar rather than a header: no photo, label or number boxes */
+.nz-band::before,.nz-band-bg,.nz-band .nz-kick,.nz-band-stats{display:none!important}
+.nz-band{border-top:1px solid rgba(255,255,255,.14)}
+.nz-band-in{display:block;padding-top:30px;padding-bottom:30px}
+.nz-band-tx{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center}
+.nz-band-tx>*{grid-column:1}
+.nz-band .nz-h{font:700 24px/1.25 var(--nz-f);margin:0}
+.nz-band .nz-lede{margin:6px 0 0;font-size:15.5px;line-height:1.55;max-width:70ch}
+.nz-band .nz-btns{grid-column:2;grid-row:1/4;margin:0}
+body:not(.nzx):not(nzx) .nz-band .grp{gap:10px!important}
+body:not(.nzx):not(nzx) .nz-band .grp button{padding:12px 18px!important;font-size:15.5px!important}
+@media (max-width:760px){.nz-band-tx{grid-template-columns:1fr}.nz-band .nz-btns{grid-column:1;grid-row:auto;margin-top:16px}}
+
 
 /* the strip of section links (the page's own tab bar): navy, sits under the band, sticks to the top */
 body:not(.nzx):not(nzx) nav.tabbar{background:var(--nz-deep)!important;border:0!important;border-top:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important;transition:box-shadow .3s}
@@ -10576,39 +10601,97 @@ function wrap(proto,name,orig){proto[name]=function(n){var out=orig.apply(this,a
  return out;};}
 wrap(Node.prototype,'appendChild',AP);wrap(Node.prototype,'insertBefore',IB);
 })();</script>
-<!-- nz: new design, top of the page. The text in here is filled from the page's own content by new-design.js -->
-<div class="nz-top"><div class="nz-wrap">
-  <div class="l">
-    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="nzWhere">IWM Duxford</span></span>
-    <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg><span id="nzWhen">2027</span></span>
-    <span id="nzCheckedWrap" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg><span id="nzChecked"></span></span>
-  </div>
-  <div class="r"><a id="nzBack" href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Back to Find your airshow <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
-</div></div>
+<!-- hx: header option, replaces the old top strip and photo header. Facts are read from #top by hx-js. -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<style id="hx-css">
+#hx,#hx *{box-sizing:border-box}
+#hx{font-family:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#fff;background:#13293C;margin:0;line-height:1.4}
+#hx .hx-w{max-width:1188px;margin:0 auto;padding:0 24px}
+#hx a{color:#fff;text-decoration:none}
+#hx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#hx img{display:block;max-width:100%}
+#hx .hx-back{display:inline-flex;align-items:center;gap:10px;font:500 15px/1.2 "Barlow",sans-serif;color:#fff;transition:color .2s}
+#hx .hx-back svg{color:#32B4AF;transition:transform .3s}
+#hx .hx-back:hover{color:#8FDCD8}
+#hx .hx-back:hover svg{transform:translateX(4px)}
+#hx .hx-logo{display:block;flex:none}
+#hx .hx-logo img{height:58px;width:auto}
+#hx .hx-nav{display:flex;gap:2px;margin:0 0 0 auto;padding:0;list-style:none}
+#hx .hx-nav button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:#fff;font:500 16px/1.2 "Barlow",sans-serif;padding:12px 12px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
+#hx .hx-nav button:hover{color:#8FDCD8;border-bottom-color:#32B4AF}
+#hx .hx-btn{display:inline-flex;align-items:center;justify-content:center;background:#D74949;color:#fff;font:700 18px/1 "Barlow",sans-serif;padding:19px 32px;border:0;border-radius:0;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+#hx .hx-btn:hover{background:#fff;color:#13293C}
+#hx a:focus-visible,#hx button:focus-visible{outline:3px solid #8FDCD8;outline-offset:2px}
+#hx h1{margin:0;font:800 clamp(52px,7vw,92px)/.95 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase!important;letter-spacing:.01em!important;color:#fff!important}
+#hx .hx-intro{margin:18px 0 0;font:400 19px/1.5 "Barlow",sans-serif;color:#C9D6E0;max-width:36em}
+#hx .hx-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;margin:0;min-height:84px}
+#hx .hx-facts>div{border-top:3px solid #32B4AF;padding-top:14px}
+#hx .hx-facts dt{margin:0 0 6px;font:600 15px/1.2 "Barlow",sans-serif;color:#8FDCD8}
+#hx .hx-facts dd{margin:0;font:500 18px/1.35 "Barlow",sans-serif;color:#fff}
+#hx .hx-fade{animation:hxFade .7s ease-out both}
+@keyframes hxFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#hx .hx-fade{animation:none}#hx *{transition:none!important}}
+@media (max-width:760px){
+ #hx .hx-w{padding:0 18px}
+ #hx .hx-nav{display:none}
+ #hx .hx-logo img{height:48px}
+ #hx .hx-facts{grid-template-columns:1fr;gap:16px}
+ #hx .hx-intro{font-size:18px}
+ #hx .hx-btn{width:100%}
+}
 
-<header class="nz-hd" id="nzTop">
-  <img class="nz-hd-bg" id="nzHdBg" alt="" aria-hidden="true">
-  <div class="nz-wrap">
-    <nav class="nz-nav" aria-label="On this page">
-      <a class="nz-logo" href="https://www.ukairshowguide.co.uk/" target="_top"><img id="nzLogo" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/p-2f2add04914582.png" width="750" height="249" alt="UK Airshow Guide, by The Big Guide to UK Airshows" decoding="async"></a>
-      <ul>
-        <li><button type="button" data-nz-go="overview">Overview</button></li>
+#hx .hx-strip{background:#0E2131}
+#hx .hx-strip .hx-w{display:flex;align-items:center;min-height:44px}
+#hx .hx-bar .hx-w{display:flex;align-items:center;gap:24px;min-height:84px}
+#hx .hx-photo{margin:0;background:#0E2131}
+#hx .hx-photo img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 52%}
+#hx .hx-body{padding:44px 0 52px}
+#hx .hx-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:40px}
+@media (min-width:761px){#hx .hx-photo img{aspect-ratio:2.6/1;max-height:560px}}
+@media (max-width:760px){#hx .hx-body{padding:30px 0 36px}#hx .hx-head{flex-direction:column;align-items:stretch;gap:24px;margin-bottom:30px}}
+</style>
+<div id="hx" class="hx hx-a">
+  <div hidden aria-hidden="true">
+  <span id="nzWhere"></span><span id="nzWhen"></span><span id="nzCheckedWrap" hidden><span id="nzChecked"></span></span>
+  <div id="nzTags"></div><p id="nzCrumbs"></p><div id="nzFeat3"></div>
+</div>
+  <div class="hx-strip"><div class="hx-w"><a class="hx-back" id="nzBack" href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Back to Find your airshow <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div>
+  <div class="hx-bar"><div class="hx-w">
+      <a class="hx-logo" href="https://www.ukairshowguide.co.uk/" target="_top"><img id="nzLogo" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/p-2f2add04914582.png" width="750" height="249" alt="UK Airshow Guide, by The Big Guide to UK Airshows" decoding="async"></a>
+      <ul class="hx-nav" aria-label="On this page">
         <li><button type="button" data-nz-go="travel">Getting there</button></li>
         <li><button type="button" data-nz-go="lineup">Aircraft line-up</button></li>
         <li><button type="button" data-nz-go="watch">Where to watch</button></li>
         <li><button type="button" data-nz-go="photo">Photography</button></li>
         <li><button type="button" data-nz-go="facilities">Food and facilities</button></li>
       </ul>
-      <button type="button" class="nz-btn red inv" data-nz-go="timeline">Plan your day</button>
-    </nav>
-    <div class="nz-ttl">
-      <div class="nz-tags" id="nzTags"></div>
-      <h1 id="nzTitle">Duxford Air Shows</h1>
-      <p class="nz-crumbs" id="nzCrumbs"></p>
+  </div></div>
+  <figure class="hx-photo"><img id="nzHdBg" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/e0c95ed4bee341b0.webp" width="1600" height="900" alt="A Hispano Buchón, a Spitfire and a P-51 Mustang flying together in formation at Duxford" fetchpriority="high"></figure>
+  <div class="hx-body"><div class="hx-w">
+    <div class="hx-head hx-fade">
+      <div><h1 id="nzTitle">Duxford Air Shows</h1><p class="hx-intro">My guide to planning a day at Duxford, from getting there and parking to where to stand with a camera.</p></div>
+      <button type="button" class="hx-btn" data-nz-go="timeline">Plan your day</button>
     </div>
-    <div class="nz-feat3" id="nzFeat3"></div>
-  </div>
-</header>
+    <dl class="hx-facts hx-fade" id="hxFacts"></dl>
+  </div></div>
+</div>
+<script id="hx-js">(function(){
+ var D=document;
+ function build(){
+  var box=D.getElementById('hxFacts'); if(!box||box.getAttribute('data-done'))return true;
+  var src=D.querySelectorAll('#top .cg-glass > div'); if(!src.length)return false;
+  [].forEach.call(src,function(d){
+   var s=d.querySelector('span'),b=d.querySelector('b'); if(!s||!b)return;
+   var k=s.textContent.trim(),v=b.textContent.trim();
+   if(/^20\d\d$/.test(k)){v=v+' '+k;k='Dates';}
+   var w=D.createElement('div'),dt=D.createElement('dt'),dd=D.createElement('dd');
+   dt.textContent=k;dd.textContent=v;w.appendChild(dt);w.appendChild(dd);box.appendChild(w);
+  });
+  box.setAttribute('data-done','1');return true;
+ }
+ function run(){if(!build())setTimeout(run,250);}
+ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
 
 <section class="nz-sec" id="nzAbout" aria-labelledby="nzAboutH">
   <div class="nz-wrap nz-about">
@@ -10625,28 +10708,13 @@ wrap(Node.prototype,'appendChild',AP);wrap(Node.prototype,'insertBefore',IB);
         <button type="button" class="nz-btn red" data-nz-go="timeline">Plan your day</button>
         <button type="button" class="nz-btn nv" data-nz-go="lineup">Aircraft line-up</button>
       </div>
-      <p class="nz-checked" id="nzLast"></p>
+      <p class="nz-checked" id="nzLast" hidden style="display:none"></p>
     </div>
   </div>
 </section>
 
 <div class="nz-notice-slot" id="nzNoticeSlot"></div>
 
-<section class="nz-band" id="nzGuide" aria-labelledby="nzGuideH">
-  <img class="nz-band-bg" id="nzBandBg" alt="" aria-hidden="true">
-  <div class="nz-wrap nz-band-in">
-    <div class="nz-band-tx">
-      <span class="nz-kick">The full guide</span>
-      <h2 class="nz-h" id="nzGuideH">Everything you need for the day</h2>
-      <p class="nz-lede"><span id="nzCount">Twenty</span> sections, from getting there to where to stand. Open the ones you need, or pick one from the bar below to jump straight to it.</p>
-      <div class="nz-btns" id="nzFoldBtns"></div>
-    </div>
-    <div class="nz-band-stats">
-      <div><b id="nzStatSec">20</b><span>sections in this guide</span></div>
-      <div><b id="nzStatEv">7</b><span>events in 2027</span></div>
-    </div>
-  </div>
-</section>
 
 <script>window.PHOTO={};window.PHOTO_ALT={};
 /* photos are not clickable or expandable on show pages */
@@ -10675,7 +10743,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
       <div><span>Where</span><b>IWM Duxford, CB22 4QR</b></div>
       <div class="hl"><span>2027</span><b>Seven events, May to October</b></div>
       <div><span>Tickets</span><b>Advance only, adults from &pound;51 at the Big Air Shows</b></div>
-      <div><span>Parking</span><b>Permit needed at the two big Air Shows</b></div>
+      <div><span>Parking</span><b>Permit needed at the Summer and Battle of Britain Air Shows</b></div>
       <button type="button" class="cg-go" data-goto="lineup">Aircraft line-up</button>
       <button type="button" class="cg-go alt" data-goto="timeline">Plan your day</button>
     </div><!-- sx-checked --><p class="sx-checked"><b>Last checked</b> 3 November 2026. Where a time or price says 2026, it&rsquo;s from last year&rsquo;s show until the 2027 details are out.</p><!-- /sx-checked -->
@@ -11284,7 +11352,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
       <div><h2>Plan <span class="sky">your day</span></h2></div>
       <p>If you answer five quick questions, I will put together a personal plan you can print or save. You can also check the live weather and pack the ten things that make the day easier.</p>
     </div>
-    <!-- sx-nb --><div class="ns-note"><b>The night before</b>I&rsquo;ve made a tick list for the evening before any airshow: tickets, travel, charging, the bag and the alarms. <a href="https://www.ukairshowguide.co.uk/night-before-an-airshow" target="_top">Open the night before checklist</a>, and you can print it or tick it off on your phone.</div><!-- /sx-nb -->
+    
 
     <div class="planner reveal" id="planner">
       <div class="pl-form">
@@ -11423,10 +11491,11 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
 
     <div class="fl-facts">
       <div><span>Cost</span><b>Included in your ticket</b></div>
-      <div><span>When</span><b>Mornings, closes around 12 noon</b></div>
+      <div><span>When</span><b>Air Show mornings, until about 12 noon</b></div>
       <div><span>Flying starts</span><b>From about 13:00</b></div>
       <div class="pu"><span>Surface</span><b>Level tarmac</b></div>
     </div>
+    <p class="jk-flwhen">IWM lists the Flightline Walk for the Summer Air Show and the Battle of Britain Air Show. At both it&rsquo;s included in your ticket, and the flightline gates are open until about 12 noon. It isn&rsquo;t listed for the Flying Days, the Flying Evening or the Flying Finale, so I wouldn&rsquo;t plan on it at those.</p>
 
     <div class="fl-grid">
       <div class="fl-text">
@@ -11673,11 +11742,13 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
 <g fill="#AEB6BE" stroke="#8B949E" stroke-width="0.8"><path d="M349.8 220.9 L356.6 231.9 L347.0 236.4 L341.6 225.3 Z"/><path d="M431.4 176.7 L416.4 178.9 L420.5 194.3 L434.1 189.9 Z"/><path d="M466.7 150.1 L487.1 156.8 L479.0 178.9 L459.9 172.2 Z"/><path d="M397.4 194.3 L387.8 198.8 L394.6 209.8 L404.2 205.4 Z"/><path d="M356.6 216.5 L366.1 212.0 L372.9 223.1 L363.4 229.7 Z"/><path d="M510.2 178.9 L502.1 181.1 L500.7 170.0 L506.2 165.6 Z"/><path d="M517.0 185.5 L518.4 189.9 L513.0 192.1 L511.6 185.5 Z"/><path d="M322.6 247.4 L315.8 251.8 L317.1 258.5 L322.6 265.1 L325.3 265.1 L334.8 249.6 Z"/><path d="M294.0 291.6 L298.1 298.3 L275.0 313.7 L270.9 307.1 Z"/><path d="M284.5 251.8 L294.0 240.8 L289.9 236.4 L281.8 247.4 Z"/><path d="M268.2 223.1 L277.7 234.1 L285.8 218.7 L280.4 212.0 Z"/><path d="M371.5 205.4 L359.3 212.0 L357.9 209.8 L370.2 203.2 Z"/><path d="M492.6 176.7 L499.4 174.4 L502.1 183.3 L493.9 183.3 Z"/><path d="M455.8 174.4 L459.9 176.7 L457.2 183.3 L451.8 178.9 Z"/><path d="M360.6 183.3 L368.8 178.9 L364.7 172.2 L357.9 178.9 Z"/><path d="M325.3 187.7 L332.1 183.3 L328.0 178.9 L321.2 183.3 Z"/><path d="M340.2 172.2 L348.4 170.0 L345.7 172.2 L338.9 172.2 Z"/></g>
 <!-- runway 06/24, 1,503 m tarmac: 06 painted at the south west end, 24 at the north east end by the M11 -->
 <g transform="translate(402.8 299.4) rotate(-32.07)"><rect x="-144.2" y="-4.6" width="288.5" height="9.1" fill="#4C5762"/><line x1="-128.2" y1="0" x2="128.2" y2="0" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="9 7"/><text x="-137.2" y="3" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle" transform="rotate(90 -137.2 0)">06</text><text x="137.2" y="3" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle" transform="rotate(-90 137.2 0)">24</text></g>
+<!-- take off direction for the runway in use, set by the switch under the plan -->
+<g id="planTakeoff" transform="translate(402.8 299.4) rotate(-32.07)" aria-hidden="true"><line id="toShaftC" y1="0" y2="0" stroke="#13293C" stroke-width="4.6"/><polygon id="toHeadC" fill="#13293C" stroke="#13293C" stroke-width="2.4" stroke-linejoin="miter"/><line id="toShaft" y1="0" y2="0" stroke="#FFFFFF" stroke-width="2"/><polygon id="toHead" fill="#FFFFFF"/></g>
 <!-- display line and crowd line -->
-<line x1="339.2" y1="371.8" x2="520.3" y2="258.9" stroke="#D74949" stroke-width="2.2" stroke-dasharray="8 6"/>
+<line id="planDisplay" x1="339.2" y1="371.8" x2="520.3" y2="258.9" stroke="#D74949" stroke-width="2.2" stroke-dasharray="8 6"/>
 <line x1="315.5" y1="306.6" x2="457.8" y2="217.4" stroke="#32B4AF" stroke-width="6" stroke-linecap="square"/>
-<!-- flypast along the display line -->
-<g transform="translate(470 290) rotate(-32.1)">
+<!-- flypast along the display line, turned round by the runway switch -->
+<g id="planFly" transform="translate(470 290) rotate(147.9)">
 <g class="fly train-plan">
 <!-- B-17 leads, then the A400M, four Typhoons in a box, the Red Arrows Diamond Nine last -->
 <use href="#b17Top"/>
@@ -11700,7 +11771,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
 <text transform="translate(212 222) rotate(-30)" text-anchor="middle" class="plan-small">A505</text>
 </g>
 <text transform="translate(452 290) rotate(-32.1)" font-size="11" font-weight="600" fill="#13293C" text-anchor="middle">Runway 06/24</text>
-<text transform="translate(470 326) rotate(-32.1)" font-size="11" font-weight="700" fill="#D74949" text-anchor="middle">Display line</text>
+<text id="planDispLbl" transform="translate(470 326) rotate(-32.1)" font-size="11" font-weight="700" fill="#D74949" text-anchor="middle">Display line</text>
 <text transform="translate(352 271) rotate(-32.1)" font-size="11" font-weight="700" fill="#0E5F5B" text-anchor="middle">Crowd line</text>
 <!-- sun path from the crowd line -->
 <polyline id="planPath" fill="none" stroke="#E39A1F" stroke-width="2" stroke-dasharray="4 4" points=""/>
@@ -11717,9 +11788,430 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
 <g transform="translate(650 488)"><rect width="99.4" height="5" fill="#13293C"/><rect width="49.7" height="5" fill="#FFFFFF" stroke="#13293C" stroke-width="1"/><text y="-5" font-size="11" font-weight="600" fill="#13293C">0</text><text x="99.4" y="-5" font-size="11" font-weight="600" fill="#13293C" text-anchor="end">500 m</text></g>
 </g>
 </svg>
-<div class="sg-legend"><span><i style="background:#32B4AF"></i>Crowd line</span><span><i style="background:repeating-linear-gradient(90deg,#D74949 0 6px,transparent 6px 10px)"></i>Display line, at least 230 m out</span><span><i style="background:#E39A1F"></i>Direction of the sun from the crowd line</span></div>
+<div class="sg-legend"><span><i style="background:#32B4AF"></i>Crowd line</span><span><i id="planDispSw" style="background:repeating-linear-gradient(90deg,#D74949 0 6px,transparent 6px 10px)"></i>Display line, at least 230 m out, coloured by the light</span><span><i style="background:#E39A1F"></i>Direction of the sun from the crowd line</span><span class="sg-rw" role="group" aria-label="Runway in use">Runway in use <button type="button" class="sg-cell" id="rw06" aria-pressed="false">06</button><button type="button" class="sg-cell" id="rw24" aria-pressed="true">24</button></span><span id="rwNote">Aircraft take off heading 238, towards the 06 end</span></div>
 </div>
 
+<!-- Wind -->
+<div class="sg-sec sg-wind" id="sgWind"><div class="row"><h3>Wind on the runway</h3><div class="note">Forecast model data for the airfield</div></div><div class="sg-wind-in"><p class="sg-wind-note">Aircraft take off and land into the wind, so the wind decides which runway they use. Check it on the day and set the runway switch on the aerial view above to match. This is forecast data for the airfield, not an official observation.</p><iframe id="sgWindFrame" title="Duxford runway wind" loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en-GB&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Duxford runway wind&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+*{box-sizing:border-box;border-radius:0}
+:root{--navy:#13293C;--deep:#0E2131;--teal:#32B4AF;--red:#D74949;--purple:#6950A1;--ink:#13293C;--mute:#4a5b6b;--line:#d5dce2;--bg:#fafafa}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:&#x27;Barlow&#x27;,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.4}
+.wrap{max-width:400px;margin:0 auto;padding:14px 12px 18px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:12px}
+h1{font-family:&#x27;Barlow Condensed&#x27;,&#x27;Barlow&#x27;,sans-serif;font-weight:800;text-transform:uppercase;font-size:32px;line-height:1;margin:0;color:var(--navy);letter-spacing:.01em}
+.tag{background:var(--purple);color:#fff;font-size:13.5px;font-weight:500;padding:2px 8px}
+h2{color:var(--red);font-size:17px;font-weight:600;margin:0 0 4px;line-height:1.2}
+.plan{background:var(--deep);padding:10px 10px 8px;margin-bottom:12px}
+.plan&gt;svg{display:block;width:100%;max-width:260px;height:auto;margin:0 auto}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:14px;color:#d9e3ea;margin-top:6px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.fade{animation:fade .6s ease-out both}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.readout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
+.codebox{flex:1 1 225px;min-width:0}
+.code{font-weight:600;font-size:24px;line-height:1.1;color:var(--navy);letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.codenote{display:block;font-size:13.5px;color:var(--mute);margin-top:3px}
+.sock{flex:0 0 104px;text-align:center;font-size:13.5px;color:var(--mute);line-height:1.2}
+.sock svg{display:block;width:84px;height:auto;margin:0 auto 4px}
+.now{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.big{font-family:&#x27;Barlow Condensed&#x27;,&#x27;Barlow&#x27;,sans-serif;font-weight:800;font-size:32px;line-height:1;color:var(--navy)}
+.big small{font-family:&#x27;Barlow&#x27;,sans-serif;font-weight:500;font-size:14px;color:var(--mute);margin-left:3px}
+.lbl{display:block;font-size:13.5px;color:var(--mute);margin-top:2px;line-height:1.2}
+.fav{background:var(--navy);color:#fff;padding:10px 12px;margin-bottom:10px}
+.fav strong{font-size:18px;font-weight:600}
+.fav span{display:block;color:#d9e3ea;font-size:14.5px}
+.xw{margin:0 0 10px;font-size:14.5px}
+.xwrow{display:flex;justify-content:space-between;gap:8px;color:var(--navy)}
+.track{height:8px;background:#dfe5ea;margin-top:4px}
+.track i{display:block;height:100%;background:var(--teal)}
+table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:15px}
+th,td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
+td.rw{font-weight:600;color:var(--navy);white-space:nowrap}
+.photo{margin:0 0 10px}
+.note{font-size:13.5px;color:var(--mute);margin:0}
+.note a{color:var(--navy)}
+.status{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px;color:var(--mute);margin-top:10px}
+.err{border-left:4px solid var(--red);background:#fff;padding:8px 12px;margin-bottom:12px;display:none}
+.err.show{display:block}
+button{font:inherit;font-weight:500;background:var(--navy);color:#fff;border:0;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--deep)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.skeleton{color:var(--mute)}
+@media (max-width:400px){.code{font-size:22px}.codebox{flex-basis:205px}.sock{flex-basis:96px}.sock svg{width:96px}}
+@media (max-width:340px){.big{font-size:28px}.now{gap:6px}.sock{display:flex;align-items:center;gap:8px;text-align:left;flex:1 1 100%}.sock svg{margin:0;width:84px}}
+@media (min-width:760px){
+.wrap{max-width:none;display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 28px;align-items:start;padding:16px 18px 18px}
+.wrap&gt;header{grid-column:1/-1}
+.plan{margin:0}
+.plan&gt;svg{max-width:280px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;header&gt;
+&lt;h1&gt;Duxford runway wind&lt;/h1&gt;
+&lt;span class=&quot;tag&quot;&gt;Forecast model data&lt;/span&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;plan fade&quot;&gt;
+&lt;svg id=&quot;plan&quot; viewBox=&quot;0 0 340 340&quot; role=&quot;img&quot; aria-labelledby=&quot;planTitle planDesc&quot;&gt;
+&lt;title id=&quot;planTitle&quot;&gt;Plan of the Duxford runways with the wind direction&lt;/title&gt;
+&lt;desc id=&quot;planDesc&quot;&gt;Loading wind data.&lt;/desc&gt;
+&lt;circle cx=&quot;170&quot; cy=&quot;170&quot; r=&quot;116&quot; fill=&quot;none&quot; stroke=&quot;#5d7488&quot; stroke-width=&quot;1.5&quot;/&gt;
+&lt;g id=&quot;ticks&quot; stroke=&quot;#5d7488&quot;&gt;&lt;/g&gt;
+&lt;g id=&quot;ringLabels&quot; font-family=&quot;Barlow,Helvetica,Arial,sans-serif&quot; text-anchor=&quot;middle&quot;&gt;&lt;/g&gt;
+&lt;!-- grass runway (north west side) and paved runway, both drawn at their true bearing --&gt;
+&lt;g id=&quot;rwys&quot;&gt;&lt;/g&gt;
+&lt;g id=&quot;rwyLabels&quot; font-family=&quot;&#x27;Barlow Condensed&#x27;,Barlow,Helvetica,Arial,sans-serif&quot; font-size=&quot;17&quot; font-weight=&quot;800&quot; fill=&quot;#ffffff&quot; text-anchor=&quot;middle&quot;&gt;&lt;/g&gt;
+&lt;g id=&quot;toArrow&quot; opacity=&quot;0&quot;&gt;
+&lt;g id=&quot;toRot&quot; transform=&quot;translate(170 170) rotate(0) translate(30 0)&quot;&gt;
+&lt;line x1=&quot;0&quot; y1=&quot;40&quot; x2=&quot;0&quot; y2=&quot;-30&quot; stroke=&quot;#D74949&quot; stroke-width=&quot;4&quot;/&gt;
+&lt;path d=&quot;M-8 -28 L0 -46 L8 -28 Z&quot; fill=&quot;#D74949&quot;/&gt;
+&lt;/g&gt;
+&lt;/g&gt;
+&lt;g id=&quot;windArrow&quot; opacity=&quot;0&quot;&gt;
+&lt;g id=&quot;windRot&quot; transform=&quot;translate(170 170) rotate(0)&quot;&gt;
+&lt;line x1=&quot;0&quot; y1=&quot;-127&quot; x2=&quot;0&quot; y2=&quot;-111&quot; stroke=&quot;#32B4AF&quot; stroke-width=&quot;6&quot;/&gt;
+&lt;path d=&quot;M-11 -112 L0 -90 L11 -112 Z&quot; fill=&quot;#32B4AF&quot;/&gt;
+&lt;/g&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;div class=&quot;key&quot;&gt;
+&lt;span&gt;&lt;svg width=&quot;26&quot; height=&quot;12&quot; viewBox=&quot;0 0 26 12&quot; aria-hidden=&quot;true&quot;&gt;&lt;line x1=&quot;1&quot; y1=&quot;6&quot; x2=&quot;14&quot; y2=&quot;6&quot; stroke=&quot;#32B4AF&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M13 1 L25 6 L13 11 Z&quot; fill=&quot;#32B4AF&quot;/&gt;&lt;/svg&gt;Wind from&lt;/span&gt;
+&lt;span&gt;&lt;svg width=&quot;26&quot; height=&quot;12&quot; viewBox=&quot;0 0 26 12&quot; aria-hidden=&quot;true&quot;&gt;&lt;line x1=&quot;1&quot; y1=&quot;6&quot; x2=&quot;14&quot; y2=&quot;6&quot; stroke=&quot;#D74949&quot; stroke-width=&quot;3&quot;/&gt;&lt;path d=&quot;M13 1 L25 6 L13 11 Z&quot; fill=&quot;#D74949&quot;/&gt;&lt;/svg&gt;&lt;span id=&quot;keyTo&quot;&gt;Take off direction&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div&gt;
+&lt;div class=&quot;err&quot; id=&quot;err&quot; role=&quot;status&quot;&gt;
+&lt;strong&gt;Wind data isn&#x27;t loading right now.&lt;/strong&gt;
+&lt;div id=&quot;errMsg&quot;&gt;&lt;/div&gt;
+&lt;div style=&quot;margin-top:8px&quot;&gt;&lt;button id=&quot;retry&quot; type=&quot;button&quot;&gt;Try again&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;out&quot; aria-live=&quot;polite&quot;&gt;
+&lt;p class=&quot;skeleton&quot;&gt;Loading the latest wind.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;p class=&quot;note&quot; style=&quot;margin-top:6px&quot;&gt;This is forecast model data for the airfield, not an official observation. The runway in use on the day is the display director&#x27;s call.
+Weather data by &lt;a href=&quot;https://open-meteo.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Open-Meteo.com&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+/* ---- Runway facts: UK AIP (NATS eAIP), AD 2 EGSU, AIRAC 12/2026 effective 26 Nov 2026 ----
+   AD 2.2 ARP: 520526N 0000753E. AD 2.12 true bearings below.
+   Paved 06R/24L asphalt 1448 x 32 m. Grass 06L/24R 1020 x 25 m. */
+const DUXFORD = {
+  lat: 52.0906, lon: 0.1314,
+  rwys: [
+    { name: &#x27;paved&#x27;, end1: &#x27;06R&#x27;, end2: &#x27;24L&#x27;, brg1: 58.02, brg2: 238.04, len: 1448 },
+    { name: &#x27;grass&#x27;, end1: &#x27;06L&#x27;, end2: &#x27;24R&#x27;, brg1: 58.02, brg2: 238.03, len: 1020 }
+  ]
+};
+/* The two runways differ by 0.01 degrees, so one pair of ends (06 and 24) is used for the maths. */
+const ENDS = [
+  { id: &#x27;06&#x27;, brg: 58.02 },
+  { id: &#x27;24&#x27;, brg: 238.04 }
+];
+const API = &#x27;https://api.open-meteo.com/v1/forecast?latitude=&#x27; + DUXFORD.lat + &#x27;&amp;longitude=&#x27; + DUXFORD.lon +
+  &#x27;&amp;current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&amp;wind_speed_unit=kn&amp;timezone=Europe%2FLondon&#x27;;
+
+const PTS = [&#x27;north&#x27;,&#x27;north north east&#x27;,&#x27;north east&#x27;,&#x27;east north east&#x27;,&#x27;east&#x27;,&#x27;east south east&#x27;,&#x27;south east&#x27;,&#x27;south south east&#x27;,&#x27;south&#x27;,&#x27;south south west&#x27;,&#x27;south west&#x27;,&#x27;west south west&#x27;,&#x27;west&#x27;,&#x27;west north west&#x27;,&#x27;north west&#x27;,&#x27;north north west&#x27;];
+const pointName = d =&gt; PTS[Math.round((((d % 360) + 360) % 360) / 22.5) % 16];
+const rad = d =&gt; d * Math.PI / 180;
+
+/* Wind from `dir` (true), speed `kn`, runway heading `brg` (true).
+   headwind = kn cos(delta); crosswind = kn sin(delta); delta positive = wind from the right of the nose. */
+function components(dir, kn, brg) {
+  const d = rad(dir - brg);
+  return { head: kn * Math.cos(d), cross: kn * Math.sin(d) };
+}
+
+/* Pilot style wind line made from the forecast numbers. Not a METAR. */
+const pad = (n, w) =&gt; String(Math.round(n)).padStart(w, &#x27;0&#x27;);
+function windCode(dir, spd, gust) {
+  let d = Math.round(dir) % 360; if (d === 0) d = 360;
+  const g = gust != null &amp;&amp; Math.round(gust) &gt; Math.round(spd) ? &#x27; G&#x27; + pad(gust, 2) : &#x27;&#x27;;
+  return &#x27;Wind &#x27; + pad(d, 3) + &#x27;/&#x27; + pad(spd, 2) + g + &#x27; KT&#x27;;
+}
+
+/* Windsock bands: hangs when calm, about fully out at 15 knots or more. */
+const SOCK = [
+  [3, 12, 0.55, &#x27;hanging limp&#x27;],
+  [6, 35, 0.7, &#x27;lifting a little&#x27;],
+  [10, 55, 0.85, &#x27;about half out&#x27;],
+  [15, 75, 0.95, &#x27;most of the way out&#x27;],
+  [Infinity, 90, 1, &#x27;fully out&#x27;]
+];
+function sockBand(s) {
+  for (const b of SOCK) if (s &lt; b[0]) return { lift: b[1], fill: b[2], word: b[3] };
+}
+/* Sock points the way the wind blows TO. Side view: 1 = towards the east side of the picture, -1 = west. */
+const sockSide = dir =&gt; (Math.sin(rad(dir + 180)) &gt;= 0 ? 1 : -1);
+
+const takeoffHeading = id =&gt; { const e = ENDS.find(x =&gt; x.id === id); return { brg: e.brg, txt: pad(e.brg, 3) }; };
+const crossShare = (cross, spd) =&gt; (spd &gt; 0 ? Math.min(1, Math.abs(cross) / spd) : 0);
+
+function selfTest() {
+  const r = [];
+  const t = (name, ok) =&gt; r.push((ok ? &#x27;PASS &#x27; : &#x27;FAIL &#x27;) + name);
+  const near = (a, b) =&gt; Math.abs(a - b) &lt; 0.01;
+  let c = components(58.02, 10, 58.02); t(&#x27;wind along 06 gives full headwind&#x27;, near(c.head, 10) &amp;&amp; near(c.cross, 0));
+  c = components(238.04, 10, 58.02);    t(&#x27;wind from 24 end gives full tailwind on 06&#x27;, near(c.head, -10));
+  c = components(148.02, 10, 58.02);    t(&#x27;90 degrees right gives full crosswind from the right&#x27;, near(c.head, 0) &amp;&amp; near(c.cross, 10));
+  c = components(328.02, 10, 58.02);    t(&#x27;90 degrees left gives crosswind from the left&#x27;, near(c.cross, -10));
+  c = components(238.04, 10, 238.04);  t(&#x27;wind along 24 gives full headwind on 24&#x27;, near(c.head, 10));
+  t(&#x27;compass 188 degrees is south&#x27;, pointName(188) === &#x27;south&#x27;);
+  t(&#x27;compass 238 degrees is west south west&#x27;, pointName(238) === &#x27;west south west&#x27;);
+  t(&#x27;wind code with gusts reads 186/09 G15&#x27;, windCode(186, 9, 15) === &#x27;Wind 186/09 G15 KT&#x27;);
+  t(&#x27;wind code leaves out gusts when there is no gust data&#x27;, windCode(5, 2, null) === &#x27;Wind 005/02 KT&#x27;);
+  t(&#x27;windsock hangs when calm and is fully out at 15 knots and above&#x27;, sockBand(2).lift &lt; 20 &amp;&amp; sockBand(15).lift === 90 &amp;&amp; sockBand(30).lift === 90 &amp;&amp; sockBand(8).lift &gt; sockBand(4).lift);
+  t(&#x27;windsock points the way the wind blows to&#x27;, sockSide(238) === 1 &amp;&amp; sockSide(58) === -1);
+  t(&#x27;take off heading is 238 on 24 and 058 on 06&#x27;, takeoffHeading(&#x27;24&#x27;).txt === &#x27;238&#x27; &amp;&amp; takeoffHeading(&#x27;06&#x27;).txt === &#x27;058&#x27;);
+  t(&#x27;crosswind share is all of the wind at 90 degrees and none along the runway&#x27;, near(crossShare(components(148.02, 10, 58.02).cross, 10), 1) &amp;&amp; near(crossShare(components(58.02, 10, 58.02).cross, 10), 0));
+  return r;
+}
+
+function pol(r, a) { return [170 + r * Math.sin(rad(a)), 170 - r * Math.cos(rad(a))]; }
+
+function drawStatic() {
+  const cx = 170, cy = 170, ticks = document.getElementById(&#x27;ticks&#x27;);
+  /* heading indicator ring: a tick every 10 degrees, longer every 30, numbers as on a heading indicator */
+  let s = &#x27;&#x27;, rl = &#x27;&#x27;;
+  for (let a = 0; a &lt; 360; a += 10) {
+    const major = a % 30 === 0, p1 = pol(116, a), p2 = pol(major ? 127 : 122, a);
+    s += &#x27;&lt;line stroke-width=&quot;&#x27; + (major ? 2 : 1.2) + &#x27;&quot; x1=&quot;&#x27; + p1[0].toFixed(1) + &#x27;&quot; y1=&quot;&#x27; + p1[1].toFixed(1) + &#x27;&quot; x2=&quot;&#x27; + p2[0].toFixed(1) + &#x27;&quot; y2=&quot;&#x27; + p2[1].toFixed(1) + &#x27;&quot;/&gt;&#x27;;
+    if (major) {
+      const card = { 0: &#x27;N&#x27;, 90: &#x27;E&#x27;, 180: &#x27;S&#x27;, 270: &#x27;W&#x27; }[a];
+      const p = pol(card ? 144 : 142, a);
+      rl += card
+        ? &#x27;&lt;text font-size=&quot;20&quot; font-weight=&quot;600&quot; fill=&quot;#ffffff&quot; x=&quot;&#x27; + p[0].toFixed(1) + &#x27;&quot; y=&quot;&#x27; + (p[1] + 7).toFixed(1) + &#x27;&quot;&gt;&#x27; + card + &#x27;&lt;/text&gt;&#x27;
+        : &#x27;&lt;text font-size=&quot;15&quot; font-weight=&quot;500&quot; fill=&quot;#c3d0da&quot; x=&quot;&#x27; + p[0].toFixed(1) + &#x27;&quot; y=&quot;&#x27; + (p[1] + 5).toFixed(1) + &#x27;&quot;&gt;&#x27; + pad(a / 10, 2) + &#x27;&lt;/text&gt;&#x27;;
+    }
+  }
+  ticks.innerHTML = s;
+  document.getElementById(&#x27;ringLabels&#x27;).innerHTML = rl;
+  /* offsets across the runway: grass sits on the left (north west) of the paved one, looking along 06 */
+  const scale = 120 / 1448, brg = 58.02;
+  const spec = [
+    { r: DUXFORD.rwys[1], off: -17, w: 10, fill: &#x27;#5f8f5a&#x27;, paved: false },
+    { r: DUXFORD.rwys[0], off: 9, w: 16, fill: &#x27;#7a8d9e&#x27;, paved: true }
+  ];
+  let g = &#x27;&#x27;, lab = &#x27;&#x27;;
+  spec.forEach(sp =&gt; {
+    const L = sp.r.len * scale;
+    g += &#x27;&lt;g transform=&quot;translate(170 170) rotate(&#x27; + brg + &#x27;) translate(&#x27; + sp.off + &#x27; 0)&quot;&gt;&#x27;;
+    g += &#x27;&lt;rect x=&quot;&#x27; + (-sp.w / 2) + &#x27;&quot; y=&quot;&#x27; + (-L / 2) + &#x27;&quot; width=&quot;&#x27; + sp.w + &#x27;&quot; height=&quot;&#x27; + L + &#x27;&quot; fill=&quot;&#x27; + sp.fill + &#x27;&quot;/&gt;&#x27;;
+    if (sp.paved) {
+      /* threshold piano keys at both ends and a dashed centreline between them */
+      [-L / 2 + 2, L / 2 - 9].forEach(y =&gt; {
+        [-6.8, -4.6, -2.4, 2.4, 4.6, 6.8].forEach(x =&gt; {
+          g += &#x27;&lt;rect x=&quot;&#x27; + (x - 0.75) + &#x27;&quot; y=&quot;&#x27; + y + &#x27;&quot; width=&quot;1.5&quot; height=&quot;7&quot; fill=&quot;#ffffff&quot;/&gt;&#x27;;
+        });
+      });
+      g += &#x27;&lt;line x1=&quot;0&quot; y1=&quot;&#x27; + (-L / 2 + 14) + &#x27;&quot; x2=&quot;0&quot; y2=&quot;&#x27; + (L / 2 - 14) + &#x27;&quot; stroke=&quot;#ffffff&quot; stroke-width=&quot;1.4&quot; stroke-dasharray=&quot;5 4&quot;/&gt;&#x27;;
+    }
+    g += &#x27;&lt;/g&gt;&#x27;;
+    /* end labels pushed beyond each end along the runway axis */
+    [[1, sp.r.end2, 1], [-1, sp.r.end1, -1]].forEach(e =&gt; {
+      const along = e[0] * (L / 2 + 14), across = sp.off;
+      const a = rad(brg);
+      const x = 170 + along * Math.sin(a) + across * Math.cos(a);
+      const y = 170 - along * Math.cos(a) + across * Math.sin(a);
+      lab += &#x27;&lt;text x=&quot;&#x27; + x.toFixed(1) + &#x27;&quot; y=&quot;&#x27; + (y + 5).toFixed(1) + &#x27;&quot;&gt;&#x27; + e[1] + &#x27;&lt;/text&gt;&#x27;;
+    });
+  });
+  document.getElementById(&#x27;rwys&#x27;).innerHTML = g;
+  document.getElementById(&#x27;rwyLabels&#x27;).innerHTML = lab;
+}
+
+let last = null;
+
+function fmtTime(iso) {
+  const [d, t] = iso.split(&#x27;T&#x27;);
+  const today = new Date().toLocaleDateString(&#x27;sv-SE&#x27;, { timeZone: &#x27;Europe/London&#x27; });
+  let out = t + &#x27; UK time&#x27;;
+  if (d !== today) {
+    const dt = new Date(d + &#x27;T12:00:00Z&#x27;);
+    out = dt.toLocaleDateString(&#x27;en-GB&#x27;, { day: &#x27;numeric&#x27;, month: &#x27;long&#x27;, timeZone: &#x27;UTC&#x27; }) + &#x27;, &#x27; + out;
+  }
+  return out;
+}
+const kn = v =&gt; Math.round(v);
+const esc = s =&gt; String(s);
+
+/* Windsock drawn side on: the pole is in the middle, the sock points east or west of the picture. */
+function sockSvg(dir, spd) {
+  /* Seen from above: the pole is in the middle, the sock points the way the wind blows to, and is shorter when it droops. */
+  const bnd = sockBand(spd), to = (dir + 180) % 360, len = 34 * (0.4 + 0.6 * bnd.lift / 90), segs = 5, segLen = len / segs;
+  const hw = x =&gt; (8 - 4 * (x / len)) * bnd.fill;
+  let p = &#x27;&#x27;;
+  for (let i = 0; i &lt; segs; i++) {
+    const x0 = i * segLen, x1 = (i + 1) * segLen;
+    p += &#x27;&lt;polygon points=&quot;&#x27; + [x0, -hw(x0), x1, -hw(x1), x1, hw(x1), x0, hw(x0)].map(v =&gt; +v.toFixed(2)).join(&#x27; &#x27;) +
+      &#x27;&quot; fill=&quot;&#x27; + (i % 2 ? &#x27;#ffffff&#x27; : &#x27;#D74949&#x27;) + &#x27;&quot; stroke=&quot;#13293C&quot; stroke-width=&quot;0.8&quot;/&gt;&#x27;;
+  }
+  const label = &#x27;Windsock seen from above, a visual guide only, not a reading. It points towards the &#x27; + pointName(to) + &#x27; and is &#x27; + bnd.word + &#x27; at &#x27; + kn(spd) + &#x27; knots.&#x27;;
+  return &#x27;&lt;svg viewBox=&quot;0 0 84 84&quot; role=&quot;img&quot; aria-label=&quot;&#x27; + label + &#x27;&quot;&gt;&#x27; +
+    &#x27;&lt;circle cx=&quot;42&quot; cy=&quot;42&quot; r=&quot;39&quot; fill=&quot;none&quot; stroke=&quot;#D5DCE3&quot; stroke-width=&quot;1.5&quot;/&gt;&#x27; +
+    &#x27;&lt;line x1=&quot;42&quot; y1=&quot;0&quot; x2=&quot;42&quot; y2=&quot;7&quot; stroke=&quot;#13293C&quot; stroke-width=&quot;2&quot;/&gt;&#x27; +
+    &#x27;&lt;g transform=&quot;translate(42 42) rotate(&#x27; + (to - 90) + &#x27;)&quot;&gt;&#x27; + p +
+    &#x27;&lt;line x1=&quot;0&quot; y1=&quot;-8&quot; x2=&quot;0&quot; y2=&quot;8&quot; stroke=&quot;#13293C&quot; stroke-width=&quot;2&quot;/&gt;&lt;/g&gt;&#x27; +
+    &#x27;&lt;circle cx=&quot;42&quot; cy=&quot;42&quot; r=&quot;3&quot; fill=&quot;#13293C&quot;/&gt;&lt;/svg&gt;&#x27;;
+}
+
+function render(w) {
+  const hadFocus = document.activeElement &amp;&amp; document.activeElement.id === &#x27;refresh&#x27;;
+  const dir = w.dir, spd = w.speed, gust = w.gust;
+  const rows = ENDS.map(e =&gt; {
+    const c = components(dir, spd, e.brg), cg = components(dir, Math.max(gust == null ? spd : gust, spd), e.brg);
+    return { id: e.id, head: c.head, cross: c.cross, crossGust: cg.cross, headGust: cg.head };
+  });
+  const light = spd &lt; 3;
+  const across = !light &amp;&amp; Math.max(rows[0].head, rows[1].head) &lt; 1;
+  const best = rows[0].head &gt;= rows[1].head ? rows[0] : rows[1];
+  const other = best === rows[0] ? rows[1] : rows[0];
+  const sideOf = x =&gt; (x &gt;= 0 ? &#x27;from the right&#x27; : &#x27;from the left&#x27;);
+  const favoured = !(light || across);
+  const toH = favoured ? takeoffHeading(best.id) : null;
+  const toWord = favoured ? pointName(toH.brg) : &#x27;&#x27;;
+
+  let favHtml;
+  if (light) {
+    favHtml = &#x27;&lt;strong&gt;Light wind, either end could be used&lt;/strong&gt;&lt;span&gt;Under 3 knots there is no clear headwind.&lt;/span&gt;&#x27;;
+  } else if (across) {
+    favHtml = &#x27;&lt;strong&gt;Wind straight across the runway&lt;/strong&gt;&lt;span&gt;Neither end has a headwind, so either end could be used.&lt;/span&gt;&#x27;;
+  } else {
+    favHtml = &#x27;&lt;strong&gt;Runway &#x27; + best.id + &#x27; is favoured&lt;/strong&gt;&lt;span&gt;It has the headwind: &#x27; + kn(best.head) + &#x27; knots, against &#x27; +
+      (other.head &gt;= 0 ? kn(other.head) + &#x27; knots&#x27; : kn(-other.head) + &#x27; knots of tailwind&#x27;) + &#x27; on &#x27; + other.id + &#x27;.&lt;/span&gt;&#x27; +
+      &#x27;&lt;span&gt;Take off heading &#x27; + toH.txt + &#x27;&amp;deg; true, toward the &#x27; + toWord + &#x27;.&lt;/span&gt;&#x27;;
+  }
+
+  let xwHtml = &#x27;&#x27;;
+  if (favoured) {
+    const share = crossShare(best.cross, spd);
+    const xv = Math.abs(best.cross) &lt; 0.5 ? &#x27;about 0&amp;nbsp;kn&#x27; : kn(Math.abs(best.cross)) + &#x27;&amp;nbsp;kn &#x27; + sideOf(best.cross);
+    xwHtml = &#x27;&lt;div class=&quot;xw&quot;&gt;&lt;div class=&quot;xwrow&quot;&gt;&lt;span&gt;Crosswind on runway &#x27; + best.id + &#x27;&lt;/span&gt;&lt;span&gt;&#x27; + xv + &#x27;&lt;/span&gt;&lt;/div&gt;&#x27; +
+      &#x27;&lt;div class=&quot;track&quot; aria-hidden=&quot;true&quot;&gt;&lt;i style=&quot;width:&#x27; + Math.round(share * 100) + &#x27;%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;
+  }
+
+  const tbody = rows.map(r =&gt; {
+    const h = r.head &gt;= 0 ? &#x27;Headwind &#x27; + kn(r.head) + &#x27;&amp;nbsp;kn&#x27; : &#x27;Tailwind &#x27; + kn(-r.head) + &#x27;&amp;nbsp;kn&#x27;;
+    const x = Math.abs(r.cross) &lt; 0.5 ? &#x27;crosswind about 0&amp;nbsp;kn&#x27; : &#x27;crosswind &#x27; + kn(Math.abs(r.cross)) + &#x27;&amp;nbsp;kn &#x27; + sideOf(r.cross);
+    return &#x27;&lt;tr&gt;&lt;td class=&quot;rw&quot;&gt;Runway &#x27; + r.id + &#x27;&lt;/td&gt;&lt;td&gt;&#x27; + h + &#x27;, &#x27; + x + &#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;;
+  }).join(&#x27;&#x27;);
+
+  const gustNote = gust != null &amp;&amp; gust &gt; spd + 0.5
+    ? &#x27;In the gusts the crosswind reaches &#x27; + kn(Math.abs(best.crossGust)) + &#x27; knots on runway &#x27; + best.id + &#x27;.&#x27; : &#x27;&#x27;;
+
+  let photo;
+  if (!favoured) {
+    photo = light ? &#x27;With so little wind I would not guess the runway. Check which end they use when you arrive.&#x27; : &#x27;With the wind straight across I would not guess the runway. Check which end they use when you arrive.&#x27;;
+  } else {
+    const fromWord = best.id === &#x27;24&#x27; ? &#x27;east north east&#x27; : &#x27;west south west&#x27;;
+    photo = &#x27;Aircraft take off and land into the wind. If runway &#x27; + best.id + &#x27; is in use, I would expect them to arrive from the &#x27; + fromWord + &#x27;.&#x27;;
+  }
+
+  document.getElementById(&#x27;out&#x27;).innerHTML =
+    &#x27;&lt;div class=&quot;fade cols&quot;&gt;&lt;div class=&quot;colA&quot;&gt;&#x27; +
+    &#x27;&lt;div class=&quot;readout&quot;&gt;&#x27; +
+      &#x27;&lt;div class=&quot;codebox&quot;&gt;&lt;div class=&quot;code&quot;&gt;&#x27; + windCode(dir, spd, gust) + &#x27;&lt;/div&gt;&#x27; +
+        &#x27;&lt;span class=&quot;codenote&quot;&gt;Made from the forecast data, not an official METAR.&lt;/span&gt;&lt;/div&gt;&#x27; +
+      &#x27;&lt;div class=&quot;sock&quot;&gt;&#x27; + sockSvg(dir, spd) + &#x27;Blows to the &#x27; + pointName(dir + 180) + &#x27;&lt;/div&gt;&#x27; +
+    &#x27;&lt;/div&gt;&#x27; +
+    &#x27;&lt;div class=&quot;now&quot;&gt;&#x27; +
+      &#x27;&lt;div&gt;&lt;span class=&quot;big&quot;&gt;&#x27; + String(Math.round(dir)).padStart(3, &#x27;0&#x27;) + &#x27;&amp;deg;&lt;/span&gt;&lt;span class=&quot;lbl&quot;&gt;Wind from the &#x27; + pointName(dir) + &#x27;&lt;/span&gt;&lt;/div&gt;&#x27; +
+      &#x27;&lt;div&gt;&lt;span class=&quot;big&quot;&gt;&#x27; + kn(spd) + &#x27;&lt;small&gt;kn&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;lbl&quot;&gt;Speed&lt;/span&gt;&lt;/div&gt;&#x27; +
+      (gust == null ? &#x27;&lt;div&gt;&lt;span class=&quot;big&quot; style=&quot;font-size:22px;line-height:32px&quot;&gt;No data&lt;/span&gt;&lt;span class=&quot;lbl&quot;&gt;Gusts&lt;/span&gt;&lt;/div&gt;&#x27; : &#x27;&lt;div&gt;&lt;span class=&quot;big&quot;&gt;&#x27; + kn(gust) + &#x27;&lt;small&gt;kn&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;lbl&quot;&gt;Gusts&lt;/span&gt;&lt;/div&gt;&#x27;) +
+    &#x27;&lt;/div&gt;&#x27; +
+    &#x27;&lt;div class=&quot;fav&quot;&gt;&#x27; + favHtml + &#x27;&lt;/div&gt;&#x27; +
+    xwHtml +
+    &#x27;&lt;/div&gt;&lt;div class=&quot;colB&quot;&gt;&#x27; +
+    &#x27;&lt;table aria-label=&quot;Wind components by runway&quot;&gt;&lt;tbody&gt;&#x27; + tbody + &#x27;&lt;/tbody&gt;&lt;/table&gt;&#x27; +
+    (gustNote ? &#x27;&lt;p class=&quot;note&quot; style=&quot;margin:-4px 0 10px&quot;&gt;&#x27; + gustNote + &#x27;&lt;/p&gt;&#x27; : &#x27;&#x27;) +
+    &#x27;&lt;h2&gt;Watching and photography&lt;/h2&gt;&#x27; +
+    &#x27;&lt;p class=&quot;photo&quot;&gt;&#x27; + photo + &#x27;&lt;/p&gt;&#x27; +
+    &#x27;&lt;div class=&quot;status&quot;&gt;&lt;span&gt;Reading for &#x27; + fmtTime(w.time) + &#x27;&lt;/span&gt;&lt;button id=&quot;refresh&quot; type=&quot;button&quot;&gt;Refresh&lt;/button&gt;&lt;/div&gt;&#x27; +
+    &#x27;&lt;/div&gt;&lt;/div&gt;&#x27;;
+  document.getElementById(&#x27;refresh&#x27;).addEventListener(&#x27;click&#x27;, load);
+  if (hadFocus) document.getElementById(&#x27;refresh&#x27;).focus();
+
+  const arrow = document.getElementById(&#x27;windArrow&#x27;);
+  document.getElementById(&#x27;windRot&#x27;).setAttribute(&#x27;transform&#x27;, &#x27;translate(170 170) rotate(&#x27; + dir + &#x27;)&#x27;);
+  arrow.setAttribute(&#x27;opacity&#x27;, &#x27;1&#x27;);
+
+  /* take off arrow beside the paved runway, on the side away from the grass, only when one end is favoured */
+  const to = document.getElementById(&#x27;toArrow&#x27;);
+  if (favoured) {
+    document.getElementById(&#x27;toRot&#x27;).setAttribute(&#x27;transform&#x27;, &#x27;translate(170 170) rotate(&#x27; + toH.brg + &#x27;) translate(&#x27; + (best.id === &#x27;06&#x27; ? 30 : -30) + &#x27; 0)&#x27;);
+    to.setAttribute(&#x27;opacity&#x27;, &#x27;1&#x27;);
+  } else {
+    to.setAttribute(&#x27;opacity&#x27;, &#x27;0&#x27;);
+  }
+  document.getElementById(&#x27;keyTo&#x27;).textContent = favoured ? &#x27;Take off direction&#x27; : &#x27;Take off: either end&#x27;;
+
+  document.getElementById(&#x27;planDesc&#x27;).textContent =
+    &#x27;Runway 06 and 24 run north east to south west inside a compass ring marked every 10 degrees. The teal arrow shows the wind coming from &#x27; +
+    Math.round(dir) + &#x27; degrees, the &#x27; + pointName(dir) + &#x27;, at &#x27; + kn(spd) + &#x27; knots. &#x27; +
+    (favoured
+      ? &#x27;The red arrow shows take off on runway &#x27; + best.id + &#x27;, heading &#x27; + toH.txt + &#x27; degrees, toward the &#x27; + toWord + &#x27;.&#x27;
+      : &#x27;There is no red take off arrow because either end could be used.&#x27;);
+}
+
+let reqId = 0;
+async function load() {
+  const my = ++reqId;
+  const err = document.getElementById(&#x27;err&#x27;);
+  try {
+    const ctl = new AbortController();
+    const to = setTimeout(() =&gt; ctl.abort(), 12000);
+    const res = await fetch(API, { signal: ctl.signal, cache: &#x27;no-store&#x27; });
+    if (!res.ok) { clearTimeout(to); throw new Error(&#x27;HTTP &#x27; + res.status); }
+    const j = await res.json();
+    clearTimeout(to);
+    if (my !== reqId) return;
+    const c = j.current;
+    if (!c || typeof c.wind_speed_10m !== &#x27;number&#x27; || typeof c.wind_direction_10m !== &#x27;number&#x27;) throw new Error(&#x27;No reading&#x27;);
+    last = { time: c.time, dir: c.wind_direction_10m, speed: c.wind_speed_10m, gust: typeof c.wind_gusts_10m === &#x27;number&#x27; ? c.wind_gusts_10m : null };
+    err.classList.remove(&#x27;show&#x27;);
+    render(last);
+  } catch (e) {
+    if (my !== reqId) return;
+    err.classList.add(&#x27;show&#x27;);
+    document.getElementById(&#x27;errMsg&#x27;).textContent = last
+      ? &#x27;I am showing the last reading, from &#x27; + fmtTime(last.time) + &#x27;.&#x27;
+      : &#x27;Please try again in a moment.&#x27;;
+    if (!last) document.getElementById(&#x27;out&#x27;).innerHTML = &#x27;&#x27;;
+  }
+}
+
+drawStatic();
+document.getElementById(&#x27;retry&#x27;).addEventListener(&#x27;click&#x27;, load);
+document.addEventListener(&#x27;visibilitychange&#x27;, () =&gt; { if (!document.hidden) load(); });
+setInterval(load, 15 * 60 * 1000);
+if (location.hash === &#x27;#test&#x27;) {
+  const r = selfTest(); console.log(r.join(&#x27;\n&#x27;));
+  const p = document.createElement(&#x27;pre&#x27;); p.id = &#x27;testResults&#x27;; p.style.whiteSpace = &#x27;pre-wrap&#x27;; p.textContent = r.join(&#x27;\n&#x27;); document.body.appendChild(p);
+}
+window.duxfordWindTest = selfTest;
+load();
+&lt;/script&gt;
+&lt;script&gt;(function(){function t(){parent.postMessage({sgWindH:Math.ceil(document.body.getBoundingClientRect().height)},&quot;*&quot;)}addEventListener(&quot;load&quot;,t);new ResizeObserver(t).observe(document.body);setInterval(t,2000)})();&lt;/script&gt;&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div></div>
 <!-- Crowd's eye view -->
 <div class="sg-sec">
 <div class="row"><h3>Your view from the crowd line</h3><div class="note">Facing the runway, south south east</div></div>
@@ -11783,12 +12275,15 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
 <g font-size="12" font-weight="600" fill="#FFFFFF"><text x="8" y="296">Left: the 24 end, the Visitor Centre and the M11</text><text x="712" y="296" text-anchor="end">Right: the 06 end and the American Air Museum</text></g>
 </g>
 </svg>
+<div class="sg-legend sg-lit"><svg viewBox="-22 -18 44 36" width="52" height="42" aria-hidden="true"><path id="litL" transform="scale(-1 1)" d="M0 -15 C1.6 -15 2.2 -10 2.2 -6 L2.2 -3 L15 4 L15 6.5 L2.2 4.5 L2.2 10 L6.5 13 L6.5 14.5 L0 13.2 Z" fill="#13293C" stroke="#13293C" stroke-width="1" stroke-linejoin="round"/><path id="litR" d="M0 -15 C1.6 -15 2.2 -10 2.2 -6 L2.2 -3 L15 4 L15 6.5 L2.2 4.5 L2.2 10 L6.5 13 L6.5 14.5 L0 13.2 Z" fill="#FFC23A" stroke="#13293C" stroke-width="1" stroke-linejoin="round"/><rect id="litCrowd" x="18" y="-11" width="3" height="22" fill="#32B4AF"/></svg><span id="litTxt"></span></div>
 </div>
 
 <!-- Times -->
 <div class="sg-sec">
 <div class="row"><h3>Direction of the sun through the day</h3><button type="button" class="sg-play" id="playBtn"><svg viewBox="0 0 14 14" aria-hidden="true"><path id="playIcon" d="M3 1.5 L12 7 L3 12.5 Z" fill="currentColor"/></svg><span id="playTxt">Play the day</span></button></div>
+<div class="sg-days" id="sgDays" role="group" aria-label="Choose a show day"></div>
 <div class="sg-times" id="sgTimes"></div>
+<input type="range" class="sg-slide" id="sgSlider" min="540" max="1080" step="5" value="720" aria-label="Time of day">
 <div class="sg-key">
 <div><span class="sw" style="background:#D74949"></span>Into the sun</div>
 <div><span class="sw" style="background:#6950A1"></span>Side light</div>
@@ -11805,18 +12300,43 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
 </div>
 </div>
 
-<div class="sg-foot">I’ve worked out these sun positions for the Duxford crowd line on 19 June 2027. Other events shift the times a little, so take a look at the sun table below for your show. Cloud and haze will soften everything shown here. The airfield is traced from OpenStreetMap and redrawn as a guide, and the crowd line position is indicative, so treat distances as approximate.</div>
+<div class="sg-foot">I’ve worked out these sun positions for the Duxford crowd line on <span id="sgFootDate">19 June 2027</span>. Other events shift the times a little, so take a look at the sun table below for your show. Cloud and haze will soften everything shown here. The airfield is traced from OpenStreetMap and redrawn as a guide, and the crowd line position is indicative, so treat distances as approximate.</div>
 </div>
 
 <script>
 (function(){
   "use strict";
   /* Settings */
+  /* The 2027 events. The day shown first is the Summer Air Show on Saturday 19 June. */
+  var EVENTS = [
+    {y:2027,m:5,d:8,dow:'Sat',name:'Flying Day'},
+    {y:2027,m:6,d:5,dow:'Sat',name:'Flying Day'},
+    {y:2027,m:6,d:19,dow:'Sat',name:'Summer Air Show'},
+    {y:2027,m:6,d:20,dow:'Sun',name:'Summer Air Show'},
+    {y:2027,m:7,d:30,dow:'Fri',name:'Flying Day'},
+    {y:2027,m:8,d:14,dow:'Sat',name:'Flying Evening',from:12,to:21},
+    {y:2027,m:9,d:11,dow:'Sat',name:'Battle of Britain Air Show'},
+    {y:2027,m:9,d:12,dow:'Sun',name:'Battle of Britain Air Show'},
+    {y:2027,m:10,d:2,dow:'Sat',name:'Flying Finale'}
+  ];
+  var MONTHS = ['','January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DEFAULT_DATE = {y:2027, m:6, d:19};
   var SHOW_DATE = {y:2027, m:6, d:19};
+  var EVENT = EVENTS[2];
+  /* UK clocks: BST from the last Sunday of March to the last Sunday of October, GMT otherwise */
+  function lastSunday(y,mon){return 31-new Date(Date.UTC(y,mon,31)).getUTCDay();}
+  function ukOffset(dt){
+    if(dt.m>3&&dt.m<10)return 60;
+    if(dt.m===3)return dt.d>=lastSunday(dt.y,2)?60:0;
+    if(dt.m===10)return dt.d<lastSunday(dt.y,9)?60:0;
+    return 0;
+  }
   var LAT = 52.0923, LON = 0.1305, FACING = 148;
   var YOU = {x:390, y:260}, PLAN_R = 110;          // aerial view: crowd line position and sun ring radius
   var POV = {cx:360, horizon:200, xPerDeg:4.5, yPerDeg:2.8}; // crowd's eye view projection
   var HOURS = [9,10,11,12,13,14,15,16,17,18];
+  function setHours(ev){var f=ev.from||9,e=ev.to||18;HOURS=[];for(var h=f;h<=e;h++)HOURS.push(h);var sl=$('sgSlider');if(sl){sl.min=f*60;sl.max=e*60;}}
+  function H0(){return HOURS[0]*60;} function H1(){return HOURS[HOURS.length-1]*60;}
 
   var TIPS = {
     9:'Morning sun ahead and to your left, over the Visitor Centre end. Aircraft out to your right towards the American Air Museum pick up nice side light, while anything at the 24 end will be backlit. This is a really good time for the flightline walk.',
@@ -11840,9 +12360,10 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
   function hhmm(min){var h=Math.floor(min/60),m=Math.round(min%60);if(m===60){h++;m=0;}return pad(h)+':'+pad(m);}
   function compass(az){return PTS[Math.round(az/22.5)%16];}
 
-  /* NOAA low precision sun position, BST = UTC+1 */
-  function sunAt(min){
-    var ms=Date.UTC(SHOW_DATE.y,SHOW_DATE.m-1,SHOW_DATE.d,0,0)+(min-60)*60000;
+  /* NOAA low precision sun position. Minutes are UK clock time on the chosen day, BST or GMT */
+  function sunAt(min,dt){
+    dt=dt||SHOW_DATE;
+    var ms=Date.UTC(dt.y,dt.m-1,dt.d,0,0)+(min-ukOffset(dt))*60000;
     var n=ms/86400000+2440587.5-2451545.0;
     var L=(280.460+0.9856474*n)%360, g=rad((357.528+0.9856003*n)%360);
     var lam=rad(L+1.915*Math.sin(g)+0.020*Math.sin(2*g)), eps=rad(23.439-0.0000004*n);
@@ -11853,52 +12374,124 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
     var azD=(deg(az)+360)%360;
     return {az:azD, alt:deg(alt), rel:((azD-FACING+540)%360)-180};
   }
-  function verdict(rel){var a=Math.abs(rel);if(a<45)return{t:'Into the sun',bar:'#D74949',fg:'#FFFFFF'};if(a<=100)return{t:'Side light',bar:'#6950A1',fg:'#FFFFFF'};return{t:'Sun behind you',bar:'#32B4AF',fg:'#13293C'};}
-  function best(rel){if(Math.abs(rel)>100)return'Most of the display line';if(rel<-15)return'Passes to your right, towards the American Air Museum end';if(rel<=15)return'High topside passes; flat passes go dark underneath';return'Passes to your left, towards the M11 and Hangar 1 end';}
+  function verdict(rel){var a=Math.abs(rel);if(a<=45)return{t:'Into the sun',bar:'#D74949',fg:'#FFFFFF'};if(a<=90)return{t:'Side light',bar:'#6950A1',fg:'#FFFFFF'};return{t:'Sun behind you',bar:'#32B4AF',fg:'#13293C'};}
+  function best(rel){if(Math.abs(rel)>90)return'Most of the display line';if(rel<-15)return'Passes to your right, towards the American Air Museum end';if(rel<=15)return'High topside passes; flat passes go dark underneath';return'Passes to your left, towards the M11 and Hangar 1 end';}
   function planPt(az){return {x:YOU.x+PLAN_R*Math.sin(rad(az)), y:YOU.y-PLAN_R*Math.cos(rad(az))};}
   function povPt(s){return {x:POV.cx+s.rel*POV.xPerDeg, y:POV.horizon-Math.max(0,s.alt)*POV.yPerDeg};}
 
   /* Best light, from the model */
-  (function(){
+  function bestLight(){
     var start=null;
-    for(var m=9*60;m<=18*60;m++){if(Math.abs(sunAt(m).rel)>100){start=m;break;}}
+    for(var m=H0();m<=H1();m++){var s=sunAt(m);if(s.alt>0&&Math.abs(s.rel)>90){start=m;break;}}
     $('bestV').textContent=start===null?'Not today':'From '+hhmm(Math.round(start/5)*5);
-  })();
+  }
 
-  /* Sun paths in both views */
-  (function(){
-    var plan=[],pov=[],dots=$('planDots'),hrs=$('planHours'),phr=$('povHours'),NS='http://www.w3.org/2000/svg';
+  /* Sun paths in both views. Run again when the day changes. */
+  var NS='http://www.w3.org/2000/svg';
+  function clearNode(el){while(el.firstChild)el.removeChild(el.firstChild);}
+  function drawPaths(){
+    var plan=[],pov=[],dots=$('planDots'),hrs=$('planHours'),phr=$('povHours');
+    clearNode(hrs);clearNode(phr);
     for(var m=7*60;m<=20*60;m+=15){
       var s=sunAt(m),p=planPt(s.az);plan.push(p.x.toFixed(1)+','+p.y.toFixed(1));
-      if(m>=9*60&&m<=18*60&&Math.abs(s.rel)<=82&&s.alt>0){var q=povPt(s);pov.push(q.x.toFixed(1)+','+q.y.toFixed(1));}
+      if(m>=H0()&&m<=H1()&&Math.abs(s.rel)<=82&&s.alt>0){var q=povPt(s);pov.push(q.x.toFixed(1)+','+q.y.toFixed(1));}
     }
     $('planPath').setAttribute('points',plan.join(' '));
     $('povPath').setAttribute('points',pov.join(' '));
-    HOURS.forEach(function(h){
-      var s=sunAt(h*60),p=planPt(s.az),c=document.createElementNS(NS,'circle');
-      set(c,{cx:p.x,cy:p.y,r:2.6});dots.appendChild(c);
+    HOURS.forEach(function(h,i){
+      var s=sunAt(h*60),p=planPt(s.az),c=dots.children[i];
+      if(!c){c=document.createElementNS(NS,'circle');dots.appendChild(c);}
+      set(c,{cx:p.x,cy:p.y,r:2.6});
       if(h%3===0){var t=document.createElementNS(NS,'text'),lp={x:YOU.x+(PLAN_R+16)*Math.sin(rad(s.az)),y:YOU.y-(PLAN_R+16)*Math.cos(rad(s.az))};
-        set(t,{x:lp.x,y:lp.y+4,'text-anchor':'middle'});t.textContent=pad(h)+':00';hrs.appendChild(t);}
-      if(h%2===0&&Math.abs(s.rel)<=78){var q=povPt(s),u=document.createElementNS(NS,'text');set(u,{x:q.x,y:q.y-12});u.textContent=pad(h)+':00';phr.appendChild(u);}
+        var ly=lp.y+4;if(lp.x<330&&lp.y>262&&lp.y<290)ly-=10; /* keep clear of the American Air Museum label */
+        set(t,{x:lp.x,y:ly,'text-anchor':'middle'});t.textContent=pad(h)+':00';hrs.appendChild(t);}
+      if(h%2===0&&Math.abs(s.rel)<=78){var q2=povPt(s),u=document.createElementNS(NS,'text');set(u,{x:q2.x,y:q2.y-12});u.textContent=pad(h)+':00';phr.appendChild(u);}
     });
-  })();
+  }
 
-  /* Time cells */
+  /* Time cells, built once and repainted when the day changes */
   var wrap=$('sgTimes'),buttons={};
-  HOURS.forEach(function(h){
-    var s=sunAt(h*60),v=verdict(s.rel),b=document.createElement('button');
-    b.type='button';b.className='sg-cell';b.setAttribute('aria-pressed','false');
+  function paintCell(h){
+    var s=sunAt(h*60),v=verdict(s.rel),b=buttons[h];
     b.setAttribute('aria-label',pad(h)+':00, '+v.t);
     b.innerHTML='<span class="t">'+pad(h)+':00</span><svg viewBox="-12 -12 24 24" aria-hidden="true" style="transform:rotate('+Math.round(s.rel)+'deg)"><path d="M0 -10 L6 4 L0 1 L-6 4 Z" fill="currentColor"/></svg><span class="s">'+compass(s.az)+'</span><span class="s">'+Math.round(s.alt)+'° up</span><span class="bar" style="background:'+v.bar+'"></span>';
-    b.addEventListener('click',function(){stop();tweenTo(h*60);});
-    wrap.appendChild(b);buttons[h]=b;
+  }
+  function buildCells(){
+  clearNode(wrap);clearNode($('planDots'));buttons={};
+  HOURS.forEach(function(h){
+    var b=document.createElement('button');
+    b.type='button';b.className='sg-cell';b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){halt();tweenTo(h*60);});
+    wrap.appendChild(b);buttons[h]=b;paintCell(h);
   });
+  }
+  buildCells();
+
+  /* Day choice: the 2027 events */
+  var dayWrap=$('sgDays'),dayBtns=[];
+  EVENTS.forEach(function(ev,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='sg-cell';b.setAttribute('aria-pressed',i===2?'true':'false');
+    b.setAttribute('aria-label',ev.dow+' '+ev.d+' '+MONTHS[ev.m]+', '+ev.name);
+    b.innerHTML='<span class="t">'+ev.dow+' '+ev.d+' '+MONTHS[ev.m].slice(0,3)+'</span><span class="s">'+ev.name+'</span>';
+    b.addEventListener('click',function(){setDay(i);});
+    dayWrap.appendChild(b);dayBtns.push(b);
+  });
+  function setDay(i){
+    var ev=EVENTS[i];EVENT=ev;SHOW_DATE={y:ev.y,m:ev.m,d:ev.d};
+    dayBtns.forEach(function(x,k){x.setAttribute('aria-pressed',k===i?'true':'false');});
+    var dt=ev.d+' '+MONTHS[ev.m]+' '+ev.y;
+    $('strip').textContent='Worked out for the '+ev.name+' on '+dt+', looking south south east across the runway from the crowd line. The sun table below covers every 2027 event. All times '+(ukOffset(SHOW_DATE)===60?'BST':'GMT')+'.';
+    $('sgFootDate').textContent=dt;
+    setHours(ev);buildCells();
+    bestLight();drawPaths();
+    render(Math.min(H1(),Math.max(H0(),current)));
+  }
+
+  /* Runway in use: aircraft take off into the wind. 24 in use heads 238, towards the south west end. 06 in use heads 058. */
+  var RW=24; /* the usual end at Duxford, with the prevailing south westerly */
+  function heading(){return RW===24?238:58;}
+  function pad3(n){return (n<100?'0':'')+n;}
+  function paintTakeoff(){
+    var d=RW===24?-1:1;
+    ['toShaftC','toShaft'].forEach(function(id){set($(id),{x1:-d*62,x2:d*56});});
+    ['toHeadC','toHead'].forEach(function(id){set($(id),{points:(d*72)+',0 '+(d*56)+',-3.6 '+(d*56)+',3.6'});});
+    $('rw06').setAttribute('aria-pressed',RW===6?'true':'false');
+    $('rw24').setAttribute('aria-pressed',RW===24?'true':'false');
+    $('planFly').setAttribute('transform','translate(470 290) rotate('+(RW===24?147.9:-32.1)+')');
+    $('rwNote').textContent='Aircraft take off heading '+(RW===24?'238, towards the 06 end':'058, towards the 24 end');
+  }
+  $('rw06').addEventListener('click',function(){RW=6;paintTakeoff();render(current);});
+  $('rw24').addEventListener('click',function(){RW=24;paintTakeoff();render(current);});
+
+  /* Which side of the aircraft the sun lights, from its heading and the sun bearing */
+  function paintLit(s){
+    var hd=heading(),a=((s.az-hd+540)%360)-180,side=Math.sin(rad(a))>0?'right':'left';
+    var crowd=RW===24?'right':'left',head=Math.abs(Math.sin(rad(a)))<0.17;
+    set($('litR'),{fill:(head||side==='right')?'#FFC23A':'#13293C'});
+    set($('litL'),{fill:(head||side==='left')?'#FFC23A':'#13293C'});
+    set($('litCrowd'),{x:crowd==='right'?18:-21});
+    var txt='Aircraft heading '+pad3(hd)+' on runway '+pad(RW)+'. ';
+    if(head)txt+='The sun is '+(Math.abs(a)<90?'ahead of':'behind')+' the aircraft, so both sides are lit evenly.';
+    else txt+='Lit on its '+side+' side, '+(side===crowd?'the side facing you':'the side facing away from you')+'.';
+    $('litTxt').textContent=txt+' The teal edge is your side.';
+  }
+
+  /* Jack's hour by hour notes were written for the 19 June sun. Use them when the sun is in about the same place, otherwise say it plainly. */
+  function tipFor(hour,min,s,v){
+    var d=sunAt(min,DEFAULT_DATE);
+    if(s.alt<=0)return 'The sun has set. The last displays fly in twilight, so raise the ISO and look for afterburner and lights.';
+    if(TIPS[hour]&&Math.abs(d.az-s.az)<=12&&Math.abs(d.alt-s.alt)<=12)return TIPS[hour];
+    if(v.t==='Into the sun')return 'The sun is ahead of you, so expect backlit aircraft. Topside passes, vapour and smoke still work well.';
+    if(v.t==='Side light')return 'The sun is across the runway, so you get side light. Look at which side of each aircraft is lit before you choose your spot.';
+    return 'The sun is behind you, so the display line is front lit. This is the light for colour and smoke trails.';
+  }
 
   /* Draw one moment */
   var current=12*60;
   function render(min){
     current=min;
-    var s=sunAt(min),v=verdict(s.rel),p=planPt(s.az),hour=Math.min(18,Math.max(9,Math.round(min/60)));
+    var s=sunAt(min),v=verdict(s.rel),p=planPt(s.az),hour=Math.min(H1()/60,Math.max(H0()/60,Math.round(min/60)));
     set($('planRay'),{x2:p.x,y2:p.y});set($('planGlow'),{cx:p.x,cy:p.y});set($('planSun'),{cx:p.x,cy:p.y});
     var inView=Math.abs(s.rel)<=80&&s.alt>0,q=povPt(s);
     set($('povSun'),{cx:inView?q.x:-60,cy:q.y});set($('povGlow'),{cx:inView?q.x:-60,cy:q.y});
@@ -11911,13 +12504,18 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
     var lift=Math.min(1,Math.max(0,s.alt)/45);
     $('skyTop').setAttribute('stop-color',lift>0.6?'#7CC4E4':'#86B6D6');
     $('skyBot').setAttribute('stop-color',lift>0.6?'#E3F2F9':'#F6D7A8');
-    Object.keys(buttons).forEach(function(k){buttons[k].setAttribute('aria-pressed',(+k===hour)?'true':'false');});
+    Object.keys(buttons).forEach(function(k){buttons[k].setAttribute('aria-pressed',(+k===hour&&min<=H1()+30)?'true':'false');});
     $('selLabel').textContent='Selected: '+hhmm(min)+', '+v.t.toLowerCase();
     $('pTime').textContent=hhmm(min);
     var tag=$('pTag');tag.textContent=v.t;tag.style.background=v.bar;tag.style.color=v.fg;
     $('pSun').textContent='Bearing '+Math.round(s.az)+'°, '+WORDS[compass(s.az)]+', '+Math.round(s.alt)+'° above the horizon';
     $('pBest').textContent=best(s.rel);
-    $('pTip').textContent=TIPS[hour];
+    $('pTip').textContent=tipFor(hour,min,s,v);
+    var dl=v.bar==='#32B4AF'?'#0E5F5B':v.bar;
+    $('planDisplay').setAttribute('stroke',v.bar);$('planDispLbl').setAttribute('fill',dl);
+    $('planDispSw').style.background='repeating-linear-gradient(90deg,'+v.bar+' 0 6px,transparent 6px 10px)';
+    $('sgSlider').value=Math.round(min/5)*5;
+    paintLit(s);
   }
 
   /* Smooth moves and play */
@@ -11931,22 +12529,25 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
   }
   function setPlay(on){playing=on;$('playTxt').textContent=on?'Pause':'Play the day';$('playIcon').setAttribute('d',on?'M3 2 H6 V12 H3 Z M8 2 H11 V12 H8 Z':'M3 1.5 L12 7 L3 12.5 Z');}
   function stop(){if(playing){setPlay(false);if(anim)cancelAnimationFrame(anim);}}
+  function halt(){stop();if(anim)cancelAnimationFrame(anim);}
+  $('sgSlider').addEventListener('input',function(){halt();render(+this.value);});
   $('playBtn').addEventListener('click',function(){
     if(playing){stop();return;}
     if(anim)cancelAnimationFrame(anim);
-    if(current>=18*60)current=9*60;
+    if(current>=H1())current=H0();
     setPlay(true);
     var last=null;
     (function step(ts){
       if(!playing)return;
       if(last===null)last=ts;var dt=ts-last;last=ts;
-      var next=Math.min(18*60,current+dt/14000*540);render(next);
-      if(next>=18*60){setPlay(false);return;}
+      var next=Math.min(H1(),current+dt/14000*(H1()-H0()));render(next);
+      if(next>=H1()){setPlay(false);return;}
       anim=requestAnimationFrame(step);
     })(performance.now());
   });
 
   window.sgRender=render;
+  bestLight();drawPaths();paintTakeoff();
   render(12*60);
 })();
 </script>
@@ -19801,10 +20402,6 @@ if(!p||!s){if(++n<80)setTimeout(w,150);return;} if(!p.textContent.trim())p.textC
     /* the guide band: its photo, numbers, and the page's own open all and close all buttons */
     var bb = D.getElementById('nzBandBg');
     if (bb && !bb.getAttribute('src')) { var bp = $('img[data-pic="buchon_pan"]:not([data-dup])') || $('img[data-pic="p40"]:not([data-dup])') || $('img[data-pic="formation"]:not([data-dup])'); if (bp && bp.getAttribute('src')) bb.src = bp.getAttribute('src'); }
-    var fbs = D.getElementById('nzFoldBtns'), grp = $('.fold-bar .grp');
-    if (fbs && grp && !fbs.children.length) { fbs.appendChild(grp); }
-    var nsec = $$('section.fold').length; if (nsec) D.getElementById('nzStatSec').textContent = nsec;
-    D.getElementById('nzStatEv').textContent = D.getElementById('nzStatN').textContent;
     /* Jack, 22 Nov 2026: one of his aircraft photos across the top of the Quick checker */
     var mc = D.getElementById('matchcheck');
     if (mc && !$('.nz-qc-ph', mc)) {
@@ -19824,7 +20421,7 @@ if(!p||!s){if(++n<80)setTimeout(w,150);return;} if(!p.textContent.trim())p.textC
     }
     /* how many sections */
     var n = $$('section.fold').length;
-    if (n && NUM[n]) D.getElementById('nzCount').textContent = NUM[n];
+    if (n && NUM[n] && D.getElementById('nzCount')) D.getElementById('nzCount').textContent = NUM[n];
     /* small print moves into the dark bar under the footer */
     var sp = $('footer.small-print .wrap'), ns = D.getElementById('nzSmall');
     if (sp && ns && !ns.children.length) { while (sp.firstChild) ns.appendChild(sp.firstChild); }
@@ -20093,3 +20690,175 @@ if(!p||!s){if(++n<80)setTimeout(w,150);return;} if(!p.textContent.trim())p.textC
 </script>
 <style id="mobfix">.more-link .m{margin-right:.28em}@media (max-width:600px){#overview#overview .jump.boxes .ovj-b{font-size:13px!important}}</style>
 <script src="https://jskedge1.github.io/airshow-pages/travel-choice.js" defer></script>
+<style id="jk-foldbar">
+/* Jack, 17 Dec 2026: open all / close all as a quiet, professional control row */
+html body:not(.nzx):not(nzx) .fold-bar{background:#fff!important;border:0!important;margin:0!important}
+html body:not(.nzx):not(nzx) .fold-bar .wrap{max-width:1140px!important;margin:0 auto!important;box-sizing:border-box!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:10px 24px!important;padding:28px 24px 14px!important;border-bottom:1px solid #D5DCE3!important}
+html body:not(.nzx):not(nzx) .fold-bar p#foldCount{display:block!important;margin:0!important;font:500 15px/1.4 Barlow,sans-serif!important;color:#5A6B7A!important}
+html body:not(.nzx):not(nzx) .fold-bar p#foldCount b{color:#13293C!important;font-weight:700!important}
+html body:not(.nzx):not(nzx) .fold-bar .grp{display:flex!important;gap:0!important;align-items:center!important}
+html body:not(.nzx):not(nzx) .fold-bar button{background:transparent!important;border:0!important;border-radius:0!important;padding:4px 0!important;margin:0!important;font:600 15px/1.4 Barlow,sans-serif!important;color:#13293C!important;text-decoration:underline!important;text-decoration-color:#32B4AF!important;text-decoration-thickness:2px!important;text-underline-offset:5px!important;cursor:pointer!important;transition:color .2s ease-out!important;width:auto!important;min-height:0!important;box-shadow:none!important}
+html body:not(.nzx):not(nzx) .fold-bar button:hover{color:#32B4AF!important;background:transparent!important}
+html body:not(.nzx):not(nzx) .fold-bar button + button{margin-left:22px!important;padding-left:22px!important;border-left:1px solid #D5DCE3!important}
+@media(max-width:640px){html body:not(.nzx):not(nzx) .fold-bar .wrap{padding:22px 16px 12px!important}html body:not(.nzx):not(nzx) .fold-bar p#foldCount{width:100%!important}}
+</style>
+<style id="jk-nofacts">/* Jack, 17 Dec 2026: header facts row removed, the same facts sit in the section below */
+#hx #hxFacts{display:none!important}
+#hx .hx-head{margin-bottom:0!important}</style>
+<script id="jk-nopostcard">/* Jack, 17 Dec 2026: Make a postcard section removed */
+(function(){
+  function kill(){
+    /* Jack, 17 Dec 2026: What you'll see section removed too */
+    ['postcard','whatyousee'].forEach(function(id){
+      ['#f-'+id,'#'+id,'#t-'+id].forEach(function(q){var e=document.querySelector(q); if(e) e.remove();});
+      [].slice.call(document.querySelectorAll('[data-goto="'+id+'"],[data-nz-go="'+id+'"],[aria-controls="'+id+'"],[aria-controls="fbody-'+id+'"],a[href="#'+id+'"]')).forEach(function(b){var li=b.closest('li'); (li||b).remove();});
+    });
+    fix();
+  }
+  function fix(){
+    var c=document.getElementById('foldCount'); if(!c) return;
+    var n=document.querySelectorAll('.folds > section.fold').length;
+    var o=document.querySelectorAll('.folds > section.fold.open').length; var h=c.innerHTML.replace(/\d+ of \d+/,o+' of '+n); if(h!==c.innerHTML) c.innerHTML=h;
+  }
+  function go(){ kill(); var c=document.getElementById('foldCount'); if(c) new MutationObserver(fix).observe(c,{childList:true,subtree:true,characterData:true}); setTimeout(kill,1500); setTimeout(kill,4000); }
+  if(document.readyState==='complete') go(); else window.addEventListener('load',go);
+})();
+</script>
+<style id="jk-hxslides">/* Jack, 17 Dec 2026: a few more of his photos in the header, fading one to the next */
+.hx-photo{position:relative;overflow:hidden}
+.hx-photo .hx-sl{position:absolute;inset:0;width:100%;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover;opacity:0;transition:opacity 1.2s ease-out}
+.hx-photo .hx-sl.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.hx-photo .hx-sl{transition:none}}
+</style>
+<script id="jk-hxslides-js">
+(function(){
+  var PICS=['p40','spitfire','buchon_pan','wildcat_side'];
+  function go(){
+    var fig=document.querySelector('#hx .hx-photo'), base=document.getElementById('nzHdBg');
+    if(!fig||!base||fig.querySelector('.hx-sl')) return;
+    var seen={}; seen[base.getAttribute('src')]=1;
+    var slides=[];
+    PICS.forEach(function(p){
+      var im=document.querySelector('img[data-pic="'+p+'"]:not([data-dup])')||document.querySelector('img[data-pic="'+p+'"]');
+      var src=im&&(im.getAttribute('src')||im.getAttribute('data-src')); if(!src||seen[src]) return; seen[src]=1;
+      var n=document.createElement('img'); n.className='hx-sl'; n.alt=im.getAttribute('alt')||''; n.decoding='async'; n.src=src;
+      fig.appendChild(n); slides.push(n);
+    });
+    if(!slides.length) return;
+    var i=0, all=[null].concat(slides);
+    setInterval(function(){
+      if(document.hidden) return;
+      i=(i+1)%all.length;
+      slides.forEach(function(s){s.classList.toggle('on',s===all[i]);});
+    },5500);
+  }
+  if(document.readyState==='complete') setTimeout(go,300); else window.addEventListener('load',function(){setTimeout(go,300);});
+})();
+</script>
+<style id="jk-abfacts">/* Jack, 17 Dec 2026: the four intro facts, one calm style instead of four coloured lines */
+html body #nzAbout #nzFacts#nzFacts{border-top:2px solid #13293C!important;margin-top:28px!important;gap:0 32px!important}
+html body #nzAbout #nzFacts#nzFacts > div{border:0!important;border-image:none!important;box-shadow:none!important;background:none!important;border-bottom:1px solid #D5DCE3!important;padding:14px 0 16px!important}
+html body #nzAbout #nzFacts#nzFacts > div::before,html body #nzAbout #nzFacts#nzFacts > div::after{display:none!important}
+html body #nzAbout #nzFacts#nzFacts > div h3{color:#0E5F5B!important;font:700 15px/1.3 Barlow,sans-serif!important;letter-spacing:.02em!important;margin:0 0 5px!important;border:0!important;box-shadow:none!important}
+html body #nzAbout #nzFacts#nzFacts > div p{color:#13293C!important;font:600 17px/1.4 Barlow,sans-serif!important;margin:0!important}
+</style>
+<style id="jk-ovglance">/* Jack, 17 Dec 2026: shows at a glance, My view on white and one calm style for Key details */
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro{background:#fff!important;background-image:none!important;box-shadow:none!important;border:0!important;border-top:4px solid #6950A1!important;border-radius:0!important;padding-left:0!important;padding-right:0!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro p,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro h2,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro h3{color:#13293C!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro::before{color:#6950A1!important;background:none!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-intro figcaption{color:#4A5A66!important;background:none!important;text-shadow:none!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side{box-shadow:none!important;border:1px solid #D5DCE3!important;border-radius:0!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li{background:#fff!important;box-shadow:none!important;border:0!important;border-bottom:1px solid #E3E8ED!important;border-radius:0!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li:last-child{border-bottom:0!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li::before,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li::after{display:none!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li b{color:#4A5A66!important;font-weight:600!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) #overview#overview .ov-side ul li span{background:transparent!important;color:#13293C!important;font-weight:700!important;box-shadow:none!important;border-radius:0!important}
+</style>
+<style id="jk-foldboxes">/* Jack, 17 Dec 2026: the sections as photo boxes; an open section runs the full width */
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row dense!important;gap:20px!important;max-width:1188px!important;margin:0 auto!important;padding:28px 24px 80px!important;box-sizing:border-box!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold{margin:0!important;min-width:0!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold.open{grid-column:1/-1!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn{height:100%!important;padding:0!important;display:flex!important;flex-direction:column!important;background:#13293C!important;box-shadow:none!important;border:0!important;border-top:4px solid var(--fc,#32B4AF)!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto 1fr!important;gap:0 14px!important;padding:0 0 18px!important;max-width:none!important;margin:0!important;height:100%!important;align-items:start!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold .jk-ph{display:none}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .jk-ph{display:block!important;grid-column:1/-1!important;width:100%!important;aspect-ratio:16/10!important;object-fit:cover!important;margin:0 0 16px!important;transition:transform .5s ease-out!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn{overflow:hidden!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn:hover .jk-ph{transform:scale(1.03)!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-ic{display:none!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){padding-left:20px!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-x{margin-right:20px!important;align-self:start!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{font-size:22px!important;line-height:1.15!important;color:#fff!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{font-size:15px!important;line-height:1.4!important}
+@media(max-width:900px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
+@media(max-width:560px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:18px 14px 60px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:none!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{font-size:17px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .jk-ph{aspect-ratio:4/3!important;margin-bottom:10px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-columns:minmax(0,1fr)!important;padding-bottom:12px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){padding:0 12px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-x{display:none!important}}
+</style>
+<script id="jk-foldboxes-js">
+(function(){
+  var MAP={overview:'formation',travel:'queue',photo:'buchon_front',lineup:'p40',watch:'access_view',facilities:'wildcat_front',days:'spitfire',timeline:'wildcat_side',dayruns:'formation',stay:'chipmunk',flightline:'p40',help:'queue',matchcheck:'buchon_front',kids:'chipmunk',scores:'spitfire',compare:'wildcat_side',story:'tornado',flights:'wildcat_front'};
+  function go(){
+    [].slice.call(document.querySelectorAll('.folds > section.fold')).forEach(function(f){
+      var w=f.querySelector('.fold-btn .wrap'); if(!w||w.querySelector('.jk-ph')) return;
+      var k=MAP[f.getAttribute('data-panel')]; if(!k) return;
+      var im=document.querySelector('img[data-pic="'+k+'"]:not([data-dup])')||document.querySelector('img[data-pic="'+k+'"]');
+      var src=im&&(im.getAttribute('src')||im.getAttribute('data-src')); if(!src) return;
+      var n=document.createElement('img'); n.className='jk-ph'; n.alt=''; n.setAttribute('aria-hidden','true'); n.loading='lazy'; n.decoding='async'; n.src=src;
+      w.insertBefore(n,w.firstChild);
+    });
+  }
+  if(document.readyState==='complete') setTimeout(go,200); else window.addEventListener('load',function(){setTimeout(go,200);});
+  setTimeout(go,3000);
+})();
+</script>
+<style id="jk-notabbar">/* Jack, 17 Dec 2026: the section tab bar is removed, the photo boxes do that job */
+html body > nav.tabbar{display:none!important}</style>
+<style id="jk-nojump">/* Jack, 17 Dec 2026: the four jump tiles under the show list are removed */
+html body #overview > div:first-of-type > .jump.boxes{display:none!important}</style>
+<style id="jk-foldboxes-even">/* Jack, 17 Dec 2026: every photo box the same size */
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 92px!important;height:auto!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){overflow:hidden!important;max-height:92px!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t:has(+ .fold-d){-webkit-line-clamp:1!important}
+@media(max-width:900px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 96px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){max-height:96px!important}}
+@media(max-width:560px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 42px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){max-height:42px!important}html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t,html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-t:has(+ .fold-d){-webkit-line-clamp:2!important}html html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-d{display:none!important}}
+@media(max-width:560px){html body:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open):not(#z1):not(#z2):not(#z3) .fold-btn .wrap .fold-d{display:none!important}}
+</style>
+<style id="jk-flwhen-css">html body #flightline #flightline .jk-flwhen,html body #flightline .jk-flwhen{max-width:760px;margin:22px 0 8px;padding:12px 0 12px 16px;border-left:3px solid #32B4AF;color:#13293C;font-size:17px;line-height:1.55;background:none}</style>
+<style id="jk-abphoto">/* Jack, 17 Dec 2026: the intro photo fills the height of the block beside it */
+@media(min-width:861px){html body #nzAbout#nzAbout .nz-abph{align-self:stretch!important;display:flex!important;flex-direction:column!important;height:auto!important}
+html body #nzAbout#nzAbout .nz-abph #nzAbImg{flex:1 1 auto!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important}
+html body #nzAbout#nzAbout .nz-abph .nz-stat{flex:0 0 auto!important}}
+</style>
+<style id="sg-add-css">
+/* sun guide additions: day choice, time slider, runway switch, lit side (same look as the existing buttons) */
+html body #sunGuide#sunGuide .sg-days{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:0 0 8px}
+html body #sunGuide#sunGuide .sg-days .sg-cell{min-height:0;padding:7px 2px 8px;gap:2px;justify-content:flex-start}
+html body #sunGuide#sunGuide .sg-days .sg-cell .t{font-size:13px;line-height:16px}
+html body #sunGuide#sunGuide .sg-days .sg-cell .s{font-size:11px;line-height:13px;text-align:center;padding:0 2px}
+html body #sunGuide#sunGuide .sg-slide{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;background:transparent;height:30px;width:90%;margin:6px 5% 0;padding:0;cursor:pointer}
+html body #sunGuide#sunGuide .sg-slide::-webkit-slider-runnable-track{height:4px;background:#C9D3DC;border:0}
+html body #sunGuide#sunGuide .sg-slide::-moz-range-track{height:4px;background:#C9D3DC;border:0}
+html body #sunGuide#sunGuide .sg-slide::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:22px;margin-top:-9px;background:var(--red);border:0;border-radius:0}
+html body #sunGuide#sunGuide .sg-slide::-moz-range-thumb{width:14px;height:22px;background:var(--red);border:0;border-radius:0}
+html body #sunGuide#sunGuide .sg-slide:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+html body #sunGuide#sunGuide .sg-rw{display:inline-flex;align-items:center;gap:6px}
+html body #sunGuide#sunGuide .sg-rw .sg-cell{min-height:0;padding:3px 12px;flex-direction:row;font-size:14px;font-weight:700}
+html body #sunGuide#sunGuide .sg-lit{align-items:center;flex-wrap:nowrap;gap:12px;margin-top:8px}
+html body #sunGuide#sunGuide .sg-lit svg{flex:0 0 auto;width:52px;height:42px}
+html body #sunGuide#sunGuide .sg-lit span{flex:1 1 0;min-width:0}
+@media (max-width:620px){
+html body #sunGuide#sunGuide .sg-days{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body #sunGuide#sunGuide .sg-days .sg-cell .t{font-size:15px}
+html body #sunGuide#sunGuide .sg-days .sg-cell .s{font-size:13px;line-height:15px}
+html body #sunGuide#sunGuide .sg-slide{width:100%;margin:6px 0 0;height:44px}
+html body #sunGuide#sunGuide .sg-rw .sg-cell{min-height:44px;min-width:56px;justify-content:center}
+}
+</style>
+<style id="jk-sunwide">
+html body #phSun #sunGuide#sunGuide{max-width:none!important;width:100%!important}
+html body #sunGuide .sg-wind-in{display:flex;flex-direction:column;gap:14px}
+html body #sunGuide #sgWindFrame{display:block;width:100%;height:980px;border:1px solid #D5DCE3;background:#fff}
+html body #sunGuide .sg-wind-note{margin:0;font-size:17px;line-height:1.5;color:#13293C;max-width:52ch;border-left:3px solid #32B4AF;padding-left:14px}
+@media(max-width:760px){html body #sunGuide .sg-wind-in{grid-template-columns:1fr}}
+</style>
+<script id="jk-sunwind-js">addEventListener("message",function(e){var f=document.getElementById("sgWindFrame");if(f&&e.source===f.contentWindow&&e.data&&e.data.sgWindH){f.style.height=Math.ceil(e.data.sgWindH)+2+"px";}});</script>
