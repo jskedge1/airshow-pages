@@ -19489,7 +19489,8 @@ body:not(nzx) .folds > section.fold.open .fold-btn .wrap > .cm-credit{display:no
 <style id="jk-notabbar">/* Jack, 17 Dec 2026: the section tab bar is removed, the photo boxes do that job */
 body:not(nzx) > nav.tabbar{display:none!important}</style>
 <style id="jk-nojump">/* Jack, 17 Dec 2026: the four jump tiles under the show list are removed */
-body:not(nzx) #overview > div:first-of-type > .jump.boxes{display:none!important}</style>
+body:not(nzx) #overview > div:first-of-type > .jump.boxes{display:none!important}
+body:not(nzx) #overview#overview .ov-grid > .jump.boxes{display:none!important}</style>
 <style id="jk-foldboxes-even">/* Jack, 17 Dec 2026: every photo box the same size */
 body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap{grid-template-rows:auto 92px!important;height:auto!important}
 body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10) .folds > section.fold:not(.open) .fold-btn .wrap > span:not(.fold-ic):not(.fold-x){overflow:hidden!important;max-height:92px!important}
@@ -19505,3 +19506,11 @@ body:not(nzx):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not
 body:not(nzx) #nzAbout#nzAbout .nz-abph #nzAbImg{flex:1 1 auto!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important}
 body:not(nzx) #nzAbout#nzAbout .nz-abph .nz-stat{flex:0 0 auto!important}}
 </style>
+<script id="jk-foldtitles-js">
+/* Jack, 17 Dec 2026: every feature show page uses the same section box titles and subtitles */
+(function(){var M={"overview": ["Overview", "The show at a glance, key details and where to start"], "travel": ["Getting there & parking", "Roads, trains, buses, parking and accessible arrival"], "photo": ["Photography", "Sun guide, settings calculator, kit planner and checklists"], "lineup": ["Aircraft line-up", "Aircraft confirmed so far, by air force and display day"], "watch": ["Where to watch", "The best spots on the crowd line, compared"], "facilities": ["Food & facilities", "Food, toilets, accessibility and what you can bring"], "days": ["Pick your day", "Which day suits you, and what happens on each one"], "timeline": ["Plan your day", "Your day planner, the live weather and a sample timeline"], "dayruns": ["How the day runs", "From the gates opening to the drive home"], "stay": ["Where to stay", "Hotels, campsites and places to stay nearby"], "help": ["Help on show days", "What to do if something goes wrong, and quick answers"], "matchcheck": ["Quick checker", "Six questions, a match score and what to read next"], "kids": ["Kids' corner", "A spotting mission for children, and tips for a family day"], "scores": ["How it scores", "Crowds, food, facilities and value for money, rated"], "compare": ["How it compares", "This show next to three others, and my view"], "seafront": ["Seafront information", "Pick your pitch, the tides, sea mist, other ways to watch and your kit list"], "flights": ["Experience flights", "Fly yourself, on show day or another day"]};
+function go(){var n=0;Object.keys(M).forEach(function(id){var s=document.getElementById('f-'+id);if(!s)return;var b=s.querySelector('.fold-btn');if(!b)return;var t=b.querySelector('.fold-t');if(!t)return;n++;
+ if(t.textContent!==M[id][0])t.textContent=M[id][0];var d=b.querySelector('.fold-d');if(!d){d=document.createElement('span');d.className='fold-d';t.parentNode.insertBefore(d,t.nextSibling);}
+ if(d.textContent!==M[id][1])d.textContent=M[id][1];s.setAttribute('data-t',M[id][0]);s.setAttribute('data-d',M[id][1]);});return n;}
+var k=0;(function t(){go();if(++k<40)setTimeout(t,250);})();})();
+</script>
