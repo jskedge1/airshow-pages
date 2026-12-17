@@ -1168,14 +1168,14 @@ def nav_links(items):
     return "".join(f'<li><a href="{e(i[0])}"{(" target=" + chr(34) + i[2] + chr(34)) if len(i) > 2 else ""}>{e(i[1])}</a></li>' for i in items)
 
 
-def header(photo, nav_items, title, crumbs, tags="", button=None):
+def header(photo, nav_items, title, crumbs, tags="", button=None, side=""):
     """Photo header: logo and menu on the photo, then the page title and breadcrumb."""
     nav = nav_links(nav_items)
     btn = f'<a class="btn or inv" href="{e(button[0])}"{button[2] if len(button) > 2 else ""}>{e(button[1])}</a>' if button else ""
     cr = f'{icon("chev")}'.join(f'<a href="{e(h)}" target="{t}">{e(l)}</a>' if h else f'<span>{e(l)}</span>' for l, h, t in crumbs)
     bg = f" style=\"background-image:url('{e(photo)}')\"" if photo else ""
     return (f'<header class="hd"{bg}><div class="wrap"><nav class="nav" aria-label="On this page">{logo()}<ul>{nav}</ul>{btn}</nav>'
-            f'<div class="ttl">{tags}<h1>{e(title)}</h1><p class="crumbs">{cr}</p></div></div></header>')
+            f'<div class="ttl{" has-side" if side else ""}">{side}{tags}<h1>{e(title)}</h1><p class="crumbs">{cr}</p></div></div></header>')
 
 
 def home_header(nav_items, n):
@@ -1784,6 +1784,15 @@ TENT_MARK = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewB
              "%3Cpath d='M12 3L1 21h9l2-5 2 5h9z'/%3E%3C/svg%3E")
 
 SITE_CSS = r"""
+/* the campsite's own logo on the header photo, and its ratings under the about text */
+.ttl.has-side{position:relative;padding-right:230px}
+.camplogo{position:absolute;right:0;top:50%;width:190px;height:190px;margin-top:-95px;border-radius:50%;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);animation:rise .8s .25s both}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:0 0 28px}
+.badge{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--amber);padding:14px 18px 14px 14px;box-shadow:0 14px 28px -24px rgba(19,41,60,.6)}
+.badge img{width:84px;height:84px;object-fit:contain;flex:none}
+.badge p{font-size:16px;line-height:1.45;color:var(--body)}
+.badge b{display:block;color:var(--ink);font-size:18px;line-height:1.25;margin-bottom:2px}
+@media (max-width:720px){.ttl.has-side{padding-right:0}.camplogo{position:static;display:block;width:96px;height:96px;margin:0 0 18px}}
 /* camping touches: tent mark on the red kickers, bunting, a campsite skyline, pitch drawings, a campfire */
 .kick::before{content:"";display:inline-block;width:.78em;height:.78em;margin:0 .38em .08em 0;vertical-align:baseline;background:currentColor;-webkit-mask:url("TENT_MARK") center/contain no-repeat;mask:url("TENT_MARK") center/contain no-repeat}
 .has-bunting{position:relative}
@@ -1919,6 +1928,12 @@ def build_site(s, live, ac_data=None):
     elif fp:
         feats.append(("Pitches", f"From {fp[1]} {fp[2]}"))
     feat_html = "".join(f'<div><h3><i>{icon("chev")}</i>{e(k)}</h3><p>{e(v)}</p></div>' for k, v in feats[:4])
+    badges = "".join(f'<div class="badge"><img src="{e(b["src"])}" alt="{e(b.get("alt"))}" loading="lazy" decoding="async">'
+                     f'<p><b>{e(b.get("title"))}</b>{e(b.get("text"))}</p></div>' for b in s.get("badges", []) if b.get("src"))
+    badges = f'<div class="badges">{badges}</div>' if badges else ""
+    lg = s.get("logo") or {}
+    side = (f'<img class="camplogo" src="{e(lg["src"])}" alt="{e(lg.get("alt") or s["name"] + " logo")}" decoding="async">'
+            if lg.get("src") else "")
     p0 = ph(0, ("field-sunny.jpg", "Pitches along the edge of a sunny camping field"))
     if d:
         num, unit = d.split(" ", 1)
@@ -2005,7 +2020,7 @@ def build_site(s, live, ac_data=None):
     # photos
     gal = "".join(f'<figure><img src="{e(p["src"])}" alt="{e(p.get("alt"))}" loading="lazy" decoding="async">'
                   f'{"<figcaption>" + e(p["caption"]) + "</figcaption>" if p.get("caption") else ""}</figure>'
-                  for p in photos[:6])
+                  for p in photos[:9])
     gallery = (f'<section class="sec" id="photos" aria-label="Photos"><div class="wrap">{sec_head("Photos", "Around The Site")}'
                f'<div class="gal">{gal}</div></div></section>') if len(photos) > 1 else ""
 
@@ -2030,7 +2045,7 @@ def build_site(s, live, ac_data=None):
     body = f"""{head(title, desc, SITE_CSS, SITE + s["wixPath"] if s.get("wixPath") else "")}
 {sample_bar}
 {top_bar()}
-{header(p0[0] if photos else IMG + "hero-flyby.jpg", nav, s["name"], [("RIAT", SITE + RIAT_WIX, "_top"), ("Camping", h, t), (s["name"], "", "")], tags=tagrow, button=("#book", "Book"))}
+{header(p0[0] if photos else IMG + "hero-flyby.jpg", nav, s["name"], [("RIAT", SITE + RIAT_WIX, "_top"), ("Camping", h, t), (s["name"], "", "")], tags=tagrow, button=("#book", "Book"), side=side)}
 {site_strip(live if s in live else live + [s], s["slug"])}
 <main>
 <section class="sec" id="about" aria-label="About the site">
@@ -2044,6 +2059,7 @@ def build_site(s, live, ac_data=None):
       {"<p class=lede style=color:var(--ink);font-weight:500>" + e(s["tagline"]) + "</p>" if s.get("tagline") else ""}
       {about}
       <div class="feat">{feat_html}</div>
+      {badges}
       <div class="btns"><a class="btn or" href="#book">How to book</a><a class="btn nv" href="#getting-there">Getting to the show</a></div>
       {owner}
     </div>
