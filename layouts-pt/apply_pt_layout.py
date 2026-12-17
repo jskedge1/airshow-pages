@@ -15,7 +15,13 @@ def layer(s):
     assert '</script' not in js.lower()
     s = s.replace('</head>', '<style id="px-css">\n' + open(here + '/pt.css', encoding='utf8').read() + '</style>\n</head>', 1)
     k = s.rfind('</body>')
-    return s[:k] + '<script id="px-js">\n' + js + '</script>\n' + s[k:]
+    s = s[:k] + '<script id="px-js">\n' + js + '</script>\n' + s[k:]
+    # phone look and section links (17 Dec 2026), shared with the other guide pages
+    for inc in ('mobile-look.js', 'section-links.js'):
+        tag = '<script src="https://jskedge1.github.io/airshow-pages/%s" defer></script>\n' % inc
+        if tag not in s:
+            k = s.rfind('</body>'); s = s[:k] + tag + s[k:]
+    return s
 
 if __name__ == '__main__':
     src = open(root + '/public-transport.html', encoding='utf8').read()
