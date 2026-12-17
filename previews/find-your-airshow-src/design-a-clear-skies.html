@@ -220,6 +220,53 @@ body{background:#fff;color:var(--ink);font:400 17px/1.55 'Barlow',Arial,sans-ser
   .fya .formation{top:4px}
   .fya .seasonband{padding-top:120px}
 }
+
+/* phones: a simpler page (desktop unchanged) */
+@media (max-width:640px){
+  .fya .lead{display:none}
+  .fya .weekend .sub,.fya .radar .sub,.fya .next .sub{display:none}
+  .fya .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:20px;border-top:1px solid rgba(255,255,255,.3)}
+  .fya .stat,.fya .stat.hot{background:none;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.3);padding:10px 0}
+  .fya .stat.hot small,.fya .stat small{color:#CFE3F6;font-size:13px}
+  .fya .stat b{font-size:21px}
+  .fya .arrivals.isempty{display:none}
+  .fya .seasonband{display:none}
+  .fya .weekend{padding:36px 0 4px}
+  .fya .pairs{gap:0;margin-top:14px;border-top:1px solid var(--line)}
+  .fya .pair{background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:12px 0}
+  .fya .pair b{color:var(--navy);font-size:20px}.fya .pair small{color:var(--mute)}
+  .fya .duo img{width:48px;height:36px}
+  .fya .passband{padding:36px 0 40px}
+  .fya .phead{align-items:flex-start}
+  .fya .passes{display:block;margin-top:18px;border-top:1px solid var(--line)}
+  .fya .mgrp{margin:22px 0 0;padding:0 0 6px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--navy);border-bottom:3px solid var(--navy)}
+  .fya .prow-card{border-bottom:1px solid var(--line);padding:12px 0}
+  .fya .prow-card.on{background:var(--skyl)}
+  .fya .prow{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+  .fya .prow img{width:84px;height:84px;object-fit:cover;flex:none}
+  .fya .ptx{flex:1;display:flex;flex-direction:column;gap:1px}
+  .fya .ptx .tag{align-self:flex-start;margin-bottom:3px}
+  .fya .t-been{background:var(--red)}
+  .fya .ptx b{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:21px;line-height:1.05;color:var(--navy)}
+  .fya .ptx small{font-size:14px;color:var(--mute);line-height:1.35}
+  .fya .pmeta{font-size:14px;font-weight:600;color:var(--navy);margin-top:3px}
+  .fya .pmeta em{font-style:normal;color:var(--red)}
+  .fya .chev{flex:none;color:var(--navy)}
+  .fya .pact{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:6px;padding-left:96px}
+  .fya .pact .save{min-height:40px;border:0;padding:0;background:none;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+  .fya .pact .save.done{background:none;color:var(--tealink)}
+  .fya .pact .linkbtn[data-pick]{display:none}
+  .fya .pact .linkbtn{min-height:40px}
+  .fya .join{margin-top:8px}
+  .fya .radar{padding:40px 0}
+  .fya .rgrid{gap:22px;margin-top:20px}
+  .fya .panel{background:none;border:0;padding:0}
+  .fya .rs{gap:0}
+  .fya .kv{background:none;border-bottom:1px solid rgba(255,255,255,.18);padding:10px 0}
+  .fya .next{padding:40px 0 44px}
+  .fya .next ul{gap:0;margin-top:16px;border-top:1px solid var(--line)}
+  .fya .next a{border:0!important;border-bottom:1px solid var(--line)!important;background:none;padding:14px 0}
+}
 </style>
 </head>
 <body>
@@ -303,6 +350,11 @@ body{background:#fff;color:var(--ink);font:400 17px/1.55 'Barlow',Arial,sans-ser
 </div>
 
 <script>
+(function(){
+  if (!window.matchMedia) return;
+  var mq = matchMedia('(max-width:640px)'), f = function(){ if (window.FYA_RENDER) window.FYA_RENDER(); };
+  if (mq.addEventListener) mq.addEventListener('change', f); else if (mq.addListener) mq.addListener(f);
+})();
 window.FYA_VIEW = function(c, h){
   var e = h.esc, I = h.ICON;
   /* season columns */
@@ -318,6 +370,28 @@ window.FYA_VIEW = function(c, h){
   h.$('pairs').innerHTML = c.pairs.length
     ? '<div class="pairs">' + c.pairs.map(function(p){ return '<div class="pair"><span class="duo"><img src="' + e(p.a.thumb) + '" alt=""><img src="' + e(p.b.thumb) + '" alt=""></span><span><b>' + e(p.a.short) + ' and ' + e(p.b.short) + '</b><small>' + h.fmt(p.a.next.start) + ' and ' + h.fmt(p.b.next.start) + '. About ' + p.gap + ' miles apart</small></span></div>'; }).join('') + '</div>'
     : '<div class="note"><b>When I last checked,</b> no two nearby shows fell on the same weekend. I will add pairs here as more 2027 dates are announced.</div>';
+
+  /* phones get a simpler page: no season grid, compact show rows, plain lists */
+  var PH = window.matchMedia && matchMedia('(max-width:640px)').matches;
+  h.$('arrivals').parentNode.classList.toggle('isempty', !c.all.some(function(s){ return s.news.length; }));
+  if (PH) {
+    var lastGrp = '';
+    h.$('pass-title').textContent = c.S.tab === 'all' ? 'Your boarding passes' : c.label.label + ' boarding passes';
+    h.$('pcount').textContent = c.list.length + (c.list.length === 1 ? ' show' : ' shows') + ', ' + ({date:'soonest first', near:'nearest to ' + c.H.n + ' first', az:'A to Z'})[c.S.sort];
+    h.$('passes').innerHTML = c.list.length ? c.list.map(function(s){
+      var grp = s.next ? s.mo : 'Dates to come', head = '';
+      if (c.S.sort === 'date' && grp !== lastGrp) { head = '<h3 class="mgrp">' + e(grp) + '</h3>'; lastGrp = grp; }
+      var when = s.days === null ? 'Date to come' : s.days === 0 ? 'Today' : s.days + (s.days === 1 ? ' day to go' : ' days to go');
+      return head + '<article class="prow-card' + (c.sel && c.sel.slug === s.slug ? ' on' : '') + '">'
+        + '<a class="prow" href="' + e(s.url) + '" target="_top"><img src="' + e(s.thumb) + '" alt="" loading="lazy">'
+        + '<span class="ptx">' + h.tags(s) + (h.been(s) ? '<span class="tag t-been">Been there</span>' : '') + '<b>' + e(s.n) + '</b>'
+        + '<small>' + e(s.datesTxt || 'Dates to come') + '</small><small>' + e(c.S.mode === 'train' ? 'Nearest station: ' + s.stn : s.p) + '</small>'
+        + '<span class="pmeta"><em>' + when + '</em> · About ' + s.mi + ' mi · ' + (h.isFree(s) ? 'Free' : 'Ticketed') + '</span></span>'
+        + '<i class="chev" aria-hidden="true">' + I.arrow + '</i></a>'
+        + '<div class="pact">' + h.actions(s) + '</div>' + h.join(s) + '</article>';
+    }).join('') : '<div class="empty">No featured shows in this group yet.</div>';
+    return;
+  }
 
   /* show cards */
   h.$('pass-title').textContent = c.S.tab === 'all' ? 'Your boarding passes' : c.label.label + ' boarding passes';
