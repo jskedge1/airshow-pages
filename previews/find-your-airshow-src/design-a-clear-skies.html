@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find a UK Airshow | The Big Guide to UK Airshows</title>
+{{SEO}}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<style>
+/* Design A, Clear Skies: a bright show-day sky, the Red Arrows over the season line, rounded photo cards. */
+:root{
+  --navy:#13293C; --deep:#0E2131; --sky:#2C7BE5; --skyl:#E6F1FD; --teal:#32B4AF; --tealink:#0E6E69; --purple:#6950A1; --red:#D73F3F;
+  --ink:#0F1D2A; --mute:#4A5D6E; --line:#DCE5EE; --bg:#F5F8FB; --r:18px;
+}
+.fya,.fya *{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0;overflow-x:clip;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{background:#fff;color:var(--ink);font:400 17px/1.55 'Barlow',Arial,sans-serif}
+.fya{background:#fff;color:var(--ink);font:400 17px/1.55 'Barlow',Arial,sans-serif;overflow-x:clip}
+.fya a{color:var(--tealink)}
+.fya img{max-width:100%;display:block}
+.fya button{font-family:inherit}
+.fya :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.in{max-width:1240px;margin:0 auto;padding:0 24px}
+.cond{font-family:'Barlow Condensed','Barlow',sans-serif}
+.fya h2{font-family:'Barlow Condensed','Barlow',sans-serif;font-weight:800;font-size:clamp(34px,4.4vw,48px);line-height:1;margin:0;color:var(--navy)}
+.sub{color:var(--mute);max-width:62ch;margin:10px 0 0;font-size:18px}
+
+/* hero */
+.hero{position:relative;color:#fff;min-height:620px;display:flex;align-items:flex-end;background:#1d5fb8 url(https://jskedge1.github.io/airshow-pages/home-img/v2/band-arrows.jpg) center 40%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,30,56,.86) 0%,rgba(9,30,56,.55) 45%,rgba(9,30,56,0) 75%),linear-gradient(0deg,rgba(9,30,56,.7),rgba(9,30,56,0) 45%)}
+.hero .in{position:relative;width:100%;padding-top:110px;padding-bottom:40px}
+.soundbtn{background:rgba(9,30,56,.75)!important;position:absolute;top:22px;right:22px;z-index:4;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:0;padding:9px 16px;cursor:pointer}
+.soundbtn.on{background:#fff;color:var(--navy)}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--red);border:0;border-radius:0;padding:6px 14px;font-weight:600;font-size:15px}
+.badge i{display:none}
+.h1{margin:18px 0 0;font-family:'Barlow Condensed','Barlow',sans-serif;font-size:clamp(58px,9vw,112px);line-height:.9;font-weight:800;letter-spacing:-.5px}
+.tag1{margin:12px 0 0;font-size:22px;font-weight:600;color:#BFE0FF}
+.lead{margin:10px 0 0;max-width:54ch;color:#E3EEF8;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px;max-width:920px}
+.stat{background:rgba(9,30,56,.88);border:0;border-top:4px solid var(--teal);padding:14px 16px}
+.stat small{display:block;font-size:14px;color:#CFE3F6;font-weight:500}
+.stat b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:27px;line-height:1.05;margin-top:2px}
+.stat.hot{background:#fff;color:var(--navy);border-top-color:var(--red)}.stat.hot small{color:var(--mute)}
+
+/* line up news */
+.smoke-trail{height:9px;background:linear-gradient(180deg,var(--red) 0 33.3%,#fff 33.3% 66.6%,#2f5fd0 66.6%)}
+.arrivals{display:flex;align-items:center;gap:0;background:#fff;border-bottom:1px solid var(--line)}
+.arr-lbl{flex:none;display:flex;align-items:center;gap:8px;color:var(--red);font-weight:700;font-size:16px;padding:14px 18px 14px 24px}
+.arr-track{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.arr-move{display:flex;gap:36px;width:max-content;padding:14px 0;animation:ticker 40s linear infinite}
+.arr-track:hover .arr-move{animation-play-state:paused}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.fya .arr-item{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.arr-item b{color:var(--sky)}
+.arr-dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}.arr-dot.down{background:var(--red)}
+.arr-empty{padding:14px 0;color:var(--mute);font-size:15px}
+
+/* filter bar */
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.tabrow,.sorts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabrow::-webkit-scrollbar,.sorts::-webkit-scrollbar{display:none}
+.tk,.sk{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;color:var(--navy);background:var(--bg);border:1px solid var(--line);border-radius:0;padding:8px 16px;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+.tk:hover,.sk:hover{border-color:var(--sky)}
+.tk.on,.sk.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:inset 0 -4px 0 var(--red)}
+.tk .ct{font-size:13px;font-weight:700;background:#fff;color:var(--navy);border-radius:0;padding:1px 8px}
+.tk.on .ct{background:var(--sky);color:#fff}
+.sorts{flex:none;align-items:center}
+.sortlbl{font-size:14px;color:var(--mute);font-weight:600;margin-right:2px}
+.sk{min-height:40px;padding:6px 14px;font-size:14px}
+
+/* season */
+.seasonband{position:relative;overflow:hidden;background:linear-gradient(180deg,#CFE6FC 0%,#EAF4FE 55%,#fff 100%);padding:150px 0 56px}
+.formation{position:absolute;left:0;top:6px;width:520px;height:250px;z-index:1;pointer-events:none;animation:flyover 16s linear infinite;transform-origin:left top}
+@keyframes flyover{0%{transform:translateX(-600px) scale(.62)}100%{transform:translateX(calc(100vw + 100px)) scale(.62)}}
+.jet{position:absolute;width:104px}.jet img{width:104px}
+.smoke{position:absolute;right:92px;top:14px;width:360px;height:12px;filter:blur(4px);opacity:.8}
+.s-r{background:linear-gradient(90deg,transparent,#D73F3F)}.s-w{background:linear-gradient(90deg,transparent,#fff)}.s-b{background:linear-gradient(90deg,transparent,#2f5fd0)}
+.seasonband .in{position:relative;z-index:2}
+.season{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:12px;margin-top:30px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.season::-webkit-scrollbar{display:none}
+.mcol{scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.mhead{position:relative;display:flex;align-items:baseline;justify-content:space-between;padding-bottom:22px;margin-bottom:4px}
+.mhead::after{content:"";position:absolute;left:-6px;right:-6px;bottom:0;height:12px;background:repeating-linear-gradient(90deg,#fff 0 16px,transparent 16px 30px) center/100% 2px no-repeat,#2A3947}
+.mhead b{font-family:'Barlow Condensed',sans-serif;font-size:26px;color:var(--navy)}
+.mhead small{font-size:13px;color:var(--mute);font-weight:600}
+.chip{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:0;padding:6px 10px 6px 6px;cursor:pointer;color:var(--ink);border-left:4px solid var(--teal);transition:border-color .25s}
+.chip.free{border-left-color:var(--red)}
+.chip:hover{border-color:var(--navy)}
+.chip img{width:46px;height:40px;object-fit:cover;flex:none}
+.chip b{display:block;font-weight:700;font-size:15px;line-height:1.15}
+.chip small{display:block;font-size:13px;color:var(--mute)}
+.chip.on{border-color:var(--sky);box-shadow:0 0 0 3px rgba(44,123,229,.25)}
+.mempty{font-size:14px;color:#7D8E9D;padding:8px 2px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:14px;color:var(--mute);font-weight:500}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:4px;height:16px;background:var(--teal)}.legend i.f{background:var(--red)}
+
+/* weekend pairs */
+.weekend{padding:60px 0 20px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:14px;margin-top:24px}
+.pair{display:flex;align-items:center;gap:16px;background:var(--navy);border:0;border-top:4px solid var(--purple);color:#fff;border-radius:0;padding:14px 18px}
+.duo{display:flex;flex:none}
+.duo img{width:64px;height:48px;object-fit:cover}
+.duo img+img{margin-left:4px}
+.pair b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:23px;line-height:1.05;color:#fff}
+.pair small{display:block;color:#B9CADA;font-size:15px;margin-top:2px}
+.note{background:var(--skyl);border-radius:0;padding:16px 20px;margin-top:22px;max-width:76ch}
+
+/* show cards */
+.passband{padding:56px 0 80px}
+.phead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.pcount{display:block;margin-top:8px;font-size:15px;color:var(--mute);font-weight:600}
+.passes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:0;overflow:hidden;box-shadow:0 6px 18px rgba(19,41,60,.07);transition:box-shadow .3s;animation:rise .5s cubic-bezier(.22,1,.36,1) both}
+.card:hover{box-shadow:0 16px 34px rgba(19,41,60,.16)}
+.card.on{box-shadow:0 0 0 3px var(--sky),0 22px 44px rgba(19,41,60,.16)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.ph{position:relative;aspect-ratio:16/10;background:var(--navy);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.04)}
+.ph::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(0deg,rgba(9,30,56,.75),transparent)}
+.type{position:absolute;left:14px;top:14px;z-index:2;font-weight:700;font-size:13px;color:var(--navy);background:#fff;border-radius:0;padding:4px 11px}
+.cdown{position:absolute;left:14px;bottom:12px;z-index:2;color:#fff;display:flex;align-items:baseline;gap:6px}
+.cdown b{font-family:'Barlow Condensed',sans-serif;font-size:40px;line-height:1}
+.cdown span{font-weight:600;font-size:15px}
+.cdown.tba b{font-size:24px}
+.stamp{position:absolute;right:14px;top:14px;z-index:2;width:84px;height:84px;border:3px solid var(--red);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--red);background:rgba(255,255,255,.9);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;line-height:.95;transform:rotate(-12deg)}
+.cb{display:flex;flex-direction:column;gap:10px;padding:18px 20px 20px;flex:1}
+.ptop{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-weight:700;font-size:12px;color:#fff;border-radius:0;padding:3px 10px}
+.t-new{background:var(--purple)}.t-upd{background:var(--tealink)}.t-soon{background:var(--red)}
+.nm{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:27px;line-height:1.02;color:var(--navy);margin:0}
+.facts{display:grid;gap:4px;font-size:15px;color:var(--mute)}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts svg{flex:none;color:var(--sky)}
+.what{margin:0;font-size:15.5px;line-height:1.5;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.ch{font-weight:600;font-size:13px;border-radius:0;padding:4px 11px;background:#fff;color:var(--navy);border:1px solid #C3CFDA}
+.ch.free{background:var(--red);border-color:var(--red);color:#fff}
+.ch.mi{background:var(--navy);border-color:var(--navy);color:#fff}
+.pacts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:auto;padding-top:4px}
+.save{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-weight:700;font-size:14px;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:0;padding:6px 14px;cursor:pointer;transition:background .25s,color .25s}
+.save:hover{background:var(--navy);color:#fff}
+.save.done{background:var(--teal);border-color:var(--teal);color:var(--navy)}
+.linkbtn{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:14px;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--tealink)}
+.linkbtn.red{color:var(--red)}
+.cfoot{display:flex;background:var(--navy)}
+.fya .off{display:flex;align-items:center;gap:7px;padding:15px 18px;color:#D3DEE8;text-decoration:none;font-weight:600;font-size:14px;border-left:1px solid #2C4A63;transition:background .25s,color .25s}
+.fya .off:hover{background:#1F3B54;color:#fff}
+.pacts a.linkbtn{display:none}
+.gate{position:absolute;right:14px;bottom:14px;z-index:2;color:#fff;font-weight:600;font-size:13px;background:rgba(9,30,56,.75);padding:3px 8px}
+.fya .go{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;text-decoration:none;padding:15px 20px;font-weight:700;font-size:17px;transition:background .25s}
+.fya .go:hover{background:var(--red)}
+.go small{font-weight:500;font-size:13px;color:#B9CADA}
+.go:hover small{color:#fff}
+.go span{display:inline-flex;align-items:center;gap:8px}
+.join{display:flex;flex-direction:column;gap:10px;background:var(--skyl);padding:14px 20px;font-size:15px}
+.fya .join a{align-self:flex-start;font-weight:700;background:var(--navy);color:#fff;text-decoration:none;border-radius:0;padding:9px 16px}
+.empty{background:var(--bg);border-radius:0;padding:24px;font-size:18px;grid-column:1/-1}
+
+/* radar band */
+.radar{background:var(--deep);color:#fff;padding:64px 0;scroll-margin-top:80px}
+.radar h2{color:#fff}
+.radar .sub{color:#B9CADA}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:30px}
+.scope{position:relative;width:100%;max-width:520px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#173A57 0%,#0E2131 72%);border:2px solid var(--teal);overflow:hidden;justify-self:center}
+.ring{position:absolute;left:50%;top:50%;border:1px solid rgba(50,180,175,.3);border-radius:50%;transform:translate(-50%,-50%)}
+.r1{width:24%;height:24%}.r2{width:48%;height:48%}.r3{width:72%;height:72%}.r4{width:96%;height:96%}
+.ringlbl{position:absolute;left:50%;transform:translateX(4px);color:#8FDCD8;font-size:12px;font-weight:600}
+.axis{position:absolute;background:rgba(50,180,175,.2)}.ax1{left:50%;top:0;bottom:0;width:1px}.ax2{top:50%;left:0;right:0;height:1px}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(50,180,175,.45),rgba(50,180,175,0) 60deg,transparent 360deg);animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.home{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--sky);border:2px solid #fff;border-radius:50%}
+.blip{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;background:transparent;border:0;cursor:pointer;padding:0}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);transition:transform .3s}
+.dot.free{background:var(--red);box-shadow:0 0 10px var(--red)}
+.blip:hover .dot{transform:scale(1.5)}
+.blip.on .dot{background:#fff;box-shadow:0 0 0 4px var(--sky),0 0 14px #fff}
+.wx{position:absolute;left:26px;top:0;width:18px;height:18px;pointer-events:none}
+.bname{position:absolute;left:32px;top:24px;white-space:nowrap;color:#fff;font-weight:700;font-size:13px;background:rgba(14,33,49,.92);border-radius:0;padding:2px 7px;pointer-events:none;opacity:0;transition:opacity .25s}
+.blip:hover .bname,.blip.on .bname{opacity:1}
+.panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:0;padding:24px}
+.r-lbl{display:block;color:#8FDCD8;font-weight:600;font-size:15px}
+.homesel{width:100%;min-height:48px;font:700 17px 'Barlow',sans-serif;color:#fff;background:#173A57;border:1px solid rgba(255,255,255,.2);border-radius:0;padding:10px 12px;margin-top:6px}
+.homesel option{color:var(--ink)}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;background:#0A1926;border-radius:0;padding:4px}
+.mbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;color:#fff;background:transparent;border:0;border-radius:0;cursor:pointer}
+.mbtn.on{background:var(--teal);color:var(--navy)}
+.rs{margin-top:16px;display:grid;gap:6px}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:11px 14px;background:rgba(255,255,255,.06);border-radius:0}
+.kv span:first-child{color:#B9CADA}.kv span:last-child{font-weight:700;text-align:right}
+.rnote{margin:12px 0 0;color:#B9CADA;font-size:14.5px}
+.fya .r-open{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;border-radius:0;padding:12px 20px}
+.fya .r-open:hover{background:var(--red);color:#fff}
+
+/* before you go */
+.next{padding:64px 0 70px;background:var(--bg)}
+.next ul{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:12px}
+.fya .next a{border-left:4px solid var(--teal)!important;display:flex;align-items:center;justify-content:space-between;gap:12px;height:100%;background:#fff;border:1px solid var(--line);border-radius:0;padding:16px 18px;color:var(--ink);text-decoration:none;transition:border-color .25s,transform .25s}
+.fya .next a:hover{border-color:var(--navy);background:var(--skyl)}
+.next b{display:block;font-size:17px;font-weight:700}
+.next small{display:block;font-size:14px;color:var(--mute)}
+.next i{color:var(--sky);flex:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:30;background:var(--navy);color:#fff;border-radius:0;padding:12px 22px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.3);max-width:calc(100% - 32px)}
+
+@media (prefers-reduced-motion:reduce){.formation{animation:none;transform:translateX(30vw) scale(.62)}.sweep,.arr-move,.card{animation:none}.card,.chip,.ph img{transition:none}}
+@media (max-width:1020px){.passes{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .in{padding:0 16px}
+  .hero{min-height:0}.hero .in{padding-top:84px;padding-bottom:28px}
+  .tag1{font-size:19px}.lead{font-size:17px}
+  .stat b{font-size:24px}
+  .passes{grid-template-columns:minmax(0,1fr)}
+  .season{grid-template-columns:repeat(6,minmax(70%,1fr))}
+  .arr-lbl{padding-left:16px;font-size:15px}
+  .arrivals{flex-wrap:wrap}.arr-track{flex-basis:100%;padding:0 16px 4px}.arr-lbl{padding-bottom:0}
+  .formation{top:4px}
+  .seasonband{padding-top:120px}
+}
+</style>
+</head>
+<body>
+<div class="fya" id="fya">
+
+<header class="hero">
+<button type="button" class="soundbtn" id="soundbtn" aria-pressed="false"></button>
+<div class="in">
+<span class="badge"><i></i><span id="kd-banner">Thirteen featured shows for 2027</span></span>
+<h1 class="h1">Find your airshow</h1>
+<p class="tag1">Your boarding pass to the whole season</p>
+<p class="lead">Pick a type of show, follow the season from May to October and see how far each one is from home. When you find one that suits you, open its guide.</p>
+<div class="stats">
+<div class="stat"><small>Featured shows</small><b id="kd-count">13</b></div>
+<div class="stat"><small>Free seaside shows</small><b id="kd-free">6</b></div>
+<div class="stat"><small>Next show</small><b id="kd-next">Dates to come</b></div>
+<div class="stat hot"><small>Dates confirmed</small><b id="kd-dated">0 of 13</b></div>
+</div>
+</div>
+</header>
+<div class="smoke-trail" aria-hidden="true"></div>
+
+<div class="arrivals">
+<div class="arr-lbl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20M5 17l-2-6 2-.5 3 4 9-2.5c1.4-.4 2.6.3 2.8 1.2.2.8-.5 1.6-1.6 1.9z"/></svg>Line up news</div>
+<div class="arr-track" id="arrivals"></div>
+</div>
+
+<nav class="bar" aria-label="Show types"><div class="in"><div class="tabrow" id="tabs"></div></div></nav>
+
+<section class="seasonband">
+<div class="formation" aria-hidden="true" id="formation"></div>
+<div class="in">
+<h2>The season at a glance</h2>
+<p class="sub">Every featured show from May to October. Tap one to see it on the radar.</p>
+<div class="season" id="season"></div>
+<div class="legend"><span><i></i>Ticketed</span><span><i class="f"></i>Free to watch</span></div>
+</div>
+</section>
+
+<section class="weekend">
+<div class="in">
+<h2>Make it a weekend</h2>
+<p class="sub">These are shows that fall within a few days and a short drive of each other. This may work for you if you are camping or making a bit of a trip of it.</p>
+<div id="pairs"></div>
+</div>
+</section>
+
+<section class="passband">
+<div class="in">
+<div class="phead"><div><h2 id="pass-title">Your boarding passes</h2><span class="pcount" id="pcount"></span></div><div class="sorts" id="sorts" role="group" aria-label="Sort the shows"></div></div>
+<p class="sub">I add the dates once each show confirms them. I would advise checking the official website before you book trains or rooms, as dates and line ups can and do change.</p>
+<div class="passes" id="passes"></div>
+</div>
+</section>
+
+<section class="radar" id="radar" aria-label="Shows in range">
+<div class="in">
+<h2>Shows in range</h2>
+<p class="sub">Choose your home city and see how far each show is, by car or the nearest station by train.</p>
+<div class="rgrid">
+{{RADAR_SCOPE}}
+<div class="panel">
+{{RADAR_PANEL}}
+</div>
+</div>
+</div>
+</section>
+
+<div class="smoke-trail" aria-hidden="true"></div>
+<section class="next" aria-label="More guides">
+<div class="in">
+<h2>Before you go</h2>
+<p class="sub">If you are new to airshows, or thinking about camping or bringing a camera, these guides cover the bits I find work for every show.</p>
+<ul>
+{{LINKS}}
+</ul>
+</div>
+</section>
+
+<div id="toast"></div>
+</div>
+
+<script>
+window.FYA_VIEW = function(c, h){
+  var e = h.esc, I = h.ICON;
+  /* season columns */
+  h.$('season').innerHTML = c.season.map(function(mo){
+    var l = c.list.filter(function(s){ return s.mo === mo; });
+    return '<div class="mcol"><div class="mhead"><b>' + mo + '</b><small>' + (l.length ? l.length + (l.length === 1 ? ' show' : ' shows') : '') + '</small></div>'
+      + (l.length ? l.map(function(s){
+        return '<button type="button" class="chip' + (h.isFree(s) ? ' free' : '') + (c.sel && c.sel.slug === s.slug ? ' on' : '') + '" data-pick="' + s.slug + '"><img src="' + e(s.thumb) + '" alt=""><span><b>' + e(s.short) + '</b><small>' + (s.next ? h.fmt(s.next.start) : 'Date to come') + '</small></span></button>';
+      }).join('') : '<div class="mempty">No featured shows</div>') + '</div>';
+  }).join('');
+
+  /* weekend pairs */
+  h.$('pairs').innerHTML = c.pairs.length
+    ? '<div class="pairs">' + c.pairs.map(function(p){ return '<div class="pair"><span class="duo"><img src="' + e(p.a.thumb) + '" alt=""><img src="' + e(p.b.thumb) + '" alt=""></span><span><b>' + e(p.a.short) + ' and ' + e(p.b.short) + '</b><small>' + h.fmt(p.a.next.start) + ' and ' + h.fmt(p.b.next.start) + '. About ' + p.gap + ' miles apart</small></span></div>'; }).join('') + '</div>'
+    : '<div class="note"><b>When I last checked,</b> no two nearby shows fell on the same weekend. I will add pairs here as more 2027 dates are announced.</div>';
+
+  /* show cards */
+  h.$('pass-title').textContent = c.S.tab === 'all' ? 'Your boarding passes' : c.label.label + ' boarding passes';
+  h.$('pcount').textContent = c.list.length + (c.list.length === 1 ? ' show' : ' shows') + ', ' + ({date:'soonest first', near:'nearest to ' + c.H.n + ' first', az:'A to Z'})[c.S.sort];
+  h.$('passes').innerHTML = c.list.length ? c.list.map(function(s, i){
+    var t = h.tags(s);
+    return '<article class="card' + (c.sel && c.sel.slug === s.slug ? ' on' : '') + '" style="animation-delay:' + (i * 40) + 'ms">'
+      + '<div class="ph"><img src="' + e(s.img) + '" alt="' + e(s.n) + '" loading="lazy"><span class="type">' + e(s.type) + '</span>'
+      + (s.days !== null ? '<span class="cdown"><b>' + s.days + '</b><span>' + (s.days === 1 ? 'day to go' : 'days to go') + '</span></span>' : '<span class="cdown tba"><b>Dates to be announced</b></span>')
+      + '<span class="gate">Gate ' + s.gate + '</span>' + (h.been(s) ? '<span class="stamp">Been<br>there</span>' : '') + '</div>'
+      + '<div class="cb">' + (t ? '<div class="ptop">' + t + '</div>' : '')
+      + '<h3 class="nm">' + e(s.n) + '</h3>'
+      + '<div class="facts"><span>' + I.pin + e(c.S.mode === 'train' ? 'Nearest station: ' + s.stn : s.p) + '</span><span>' + I.cal + e(s.datesTxt || 'Dates to come') + '</span></div>'
+      + (s.what ? '<p class="what">' + e(s.what) + '</p>' : '')
+      + '<div class="chips">' + (h.isFree(s) ? '<span class="ch free">Free entry</span>' : '<span class="ch">Ticketed</span>') + '<span class="ch mi">About ' + s.mi + ' miles from ' + e(c.H.n) + '</span></div>'
+      + '<div class="pacts">' + h.actions(s) + '</div></div>'
+      + h.join(s)
+      + '<div class="cfoot"><a class="go" href="' + e(s.url) + '" target="_top"><span>Open guide ' + I.arrow + '</span></a>' + (s.off ? '<a class="off" href="' + e(s.off) + '" target="_blank" rel="noopener">Official website ' + I.ext + '</a>' : '') + '</div>'
+      + '</article>';
+  }).join('') : '<div class="empty">No featured shows in this group yet.</div>';
+};
+</script>
+<script>
+{{CORE}}
+</script>
+<script src="https://jskedge1.github.io/airshow-pages/back-tab.js" defer></script>
+</body>
+</html>
