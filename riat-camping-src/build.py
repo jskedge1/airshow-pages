@@ -1455,11 +1455,16 @@ def fleet_card(s):
     kinds = [KINDS[k] for k in KINDS if k in tags]
     facts = [("pin", f"{d} away" if d else "Ask for distance", True),
              ("tent", (kinds[0] if len(kinds) == 1 else f"{len(kinds)} pitch types") if kinds else "Ask for pitches", True),
-             ("shower", "Hot showers", bool(fac_state(fac.get("hot-showers"))[0])),
+             ("shower", "Hot showers", fac_state(fac.get("hot-showers"))[0], "Ask about showers"),
              ("bolt", "Electric hook up", "hookup" in tags),
-             ("dog", "Dogs welcome", "dogs" in tags),
+             ("dog", "Dogs welcome", fac_state(fac.get("dogs"))[0], "Ask about dogs"),
              ("bus", "Shuttle to the show", "shuttle" in tags)]
-    lis = "".join(f'<li{"" if ok else " class=no"}>{icon(ic)}<span>{e(lab) if ok else "No " + e(lab[0].lower() + lab[1:])}</span></li>' for ic, lab, ok in facts)
+
+    def fact(ic, lab, ok, ask=""):
+        # ok is None when the owner has not said: ask rather than show a no
+        text = lab if ok else (ask if ok is None and ask else "No " + lab[0].lower() + lab[1:])
+        return f'<li{"" if ok else " class=no"}>{icon(ic)}<span>{e(text)}</span></li>'
+    lis = "".join(fact(*f) for f in facts)
     fp = from_price(s)
     price = f'<span class="pr">{e(fp[1])}<small>/night</small></span>' if fp else '<span class="pr"><small>Ask for prices</small></span>'
     return (f'<article class="fc" data-area="{e(s["area"])}" data-tags="{" ".join(sorted(tags))}">'
