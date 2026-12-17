@@ -1220,15 +1220,16 @@ document.addEventListener('click',function(ev){var a=ev.target.closest?ev.target
 </script>"""
 
 
-def site_strip(live, current=None):
-    """The campsite links: home first, then one per campsite page."""
+def site_strip(live, current=None, aircraft=True):
+    """The campsite links: home first, then one per campsite page. aircraft=False leaves out the line-up tab."""
     h, t = home_href()
     on = " on" if current == "home" else ""
     out = ['<nav class="strip" aria-label="RIAT campsites"><div class="wrap"><span class="lab">Campsites</span>',
            f'<a class="st{on}" href="{e(h)}" target="{t}"{" aria-current=page" if on else ""}>All campsites</a>']
     ah, at = aircraft_href()
     on = " on" if current == "aircraft" else ""
-    out.append(f'<a class="st ac{on}" href="{e(ah)}" target="{at}"{" aria-current=page" if on else ""}>{icon("planex")}Aircraft line-up</a>')
+    if aircraft:
+        out.append(f'<a class="st ac{on}" href="{e(ah)}" target="{at}"{" aria-current=page" if on else ""}>{icon("planex")}Aircraft line-up</a>')
     for s in live:
         href, tgt = page_href(s)
         on = " on" if current == s["slug"] else ""
@@ -1924,6 +1925,7 @@ def build_site(s, live, ac_data=None):
     tags = site_tags(s)
     h, t = home_href()
     o_from, o_to = july_day(dates.get("open")), july_day(dates.get("close"))
+    show_ac = not s.get("hideAircraft")  # "hideAircraft": true leaves the aircraft line-up tab and band off this page
 
     def ph(i, fallback):
         p = photos[i] if len(photos) > i else None
@@ -2077,7 +2079,7 @@ def build_site(s, live, ac_data=None):
 {sample_bar}
 {top_bar()}
 {header(p0[0] if photos else IMG + "hero-flyby.jpg", nav, s["name"], [("RIAT", SITE + RIAT_WIX, "_top"), ("Camping", h, t), (s["name"], "", "")], tags=tagrow, button=("#book", "Book"), side=side)}
-{site_strip(live if s in live else live + [s], s["slug"])}
+{site_strip(live if s in live else live + [s], s["slug"], aircraft=show_ac)}
 <main>
 {partner}
 <section class="sec" id="about" aria-label="About the site">
@@ -2166,7 +2168,7 @@ def build_site(s, live, ac_data=None):
   </div>
 </section>
 {gallery}
-{aircraft_band(ac_data, ROOT_GH + "camping-layout/img/riat-f16-danish.webp", slim=True)}
+{aircraft_band(ac_data, ROOT_GH + "camping-layout/img/riat-f16-danish.webp", slim=True) if show_ac else ""}
 {more}
 </main>
 {footer(live, last_tint)}
