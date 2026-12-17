@@ -268,6 +268,22 @@ designs tried on the same day, `design-*.html` the looks, `live-data.json` the f
 Featured Air Shows collection on 17 Dec 2026). Run `python3 previews/find-your-airshow-src/build.py`, then copy the
 Clear Skies file over `find-your-airshow.html`.
 
+## Phone look for the whole site (mobile-look.js)
+
+`mobile-look.js` is the shared phone script (phones up to 620px only; tablets and desktop are untouched). On the live site it
+tidies every guide on the page it runs on, so one copy loaded by any embed covers the whole page. Since 18 Dec 2026 it does five things:
+dark navy boxes become light boxes; light cards, panels and dropdown headers lose their borders, shadows and tints and become plain
+rows with a thin line under them (buttons, photos, coloured signposts, boxes on dark bands and the first screen keep theirs);
+long dropdowns (`.fold-body`, `details[open]` or anything with `data-ml-sub`, over two and a half screens tall once opened) show their
+first part and then each later part as a heading you tap to open, and a link to a folded part opens it; long text folds behind
+Read more (skipped on pages with their own Read more, like the feature show pages); and squeezed side by side text runs full width.
+Opt outs: `data-keep-dark` (stay dark), `data-keep-box` (keep the box), `data-keep-long` (no folding or Read more).
+Pages that load it with `<script src="https://jskedge1.github.io/airshow-pages/mobile-look.js" defer></script>`: the planning guides,
+hubs, calendar and map pages, and since 18 Dec 2026 also the 12 feature show pages in camping-layout/ (added at the very end of each file:
+those files contain `</body>` inside scripts, so never add tags before the last `</body>`), home, news, blog, community, contact,
+policies, join the team, how the hub and forum work, meet the team, Meet Pip, supporting small businesses, Just Jane, advertise with us,
+YouTube and the traders directory. Not added to the forum, hub, profile, admin, show day, transport route pages or the RIAT build output.
+
 ## Show Day Live
 
 `show-day.html` is the show-day board: Now Flying with Next Up, Ear Defender Alert, Sky Compass, Live Radar
