@@ -7,10 +7,16 @@ or remove parts. Edits are saved in that artifact's database, not in this repo.
 |---|---|---|---|
 | `home` | `home`: home.html | https://claude.ai/artifact/JMNsK8mKurpsDFGccxXXZS | `8c83b57b-d18e-4ceb-9431-57b2a8a693d1` |
 | `hub` | `my-airshow-hub`: my-airshow-hub.html (visitor view, and a member view with the example data from tools-hub-demo.py), `join-my-airshow-hub`: join-my-airshow-hub.html, `show-day`: show-day.html | https://claude.ai/artifact/A2RY3U8ivomCBR8s3Bt6AY | `49151cb0-e559-4b51-b42b-4de06c97f1b5` |
+| `shows-a` | `ayr`, `blackpool`, `clacton`, `cosford`, `duxford`, `eastbourne`, `gransden`: camping-layout/<key>.html | https://claude.ai/artifact/AbwqHdVTpsZuanSPLTDH3j | `4dc353ef-1498-4113-b86d-ee4e0681623e` |
+| `shows-b` | `headcorn`, `midlands`, `shuttleworth`, `southport`, `wales`: camping-layout/<key>.html | https://claude.ai/artifact/7bBj5TnZK8N2x82MLPGytW | `355cbadd-7ced-44ba-a7d3-5cc990f6cea3` |
 
-Build an editor with `python3 build.py <home|hub> <out.html>` and republish its `index.html`. To add pages or a new editor,
+Build an editor with `python3 build.py <home|hub|shows-a|shows-b> <out.html>` and republish its `index.html`. To add pages or a new editor,
 add them to `CONFIGS` in build.py (a new editor is a new artifact: declare
 `{"db":{"rules":[{"path":"","read":"admin","write":"admin"}]},"downloads":true}` and add a row here).
+
+An editor opens on the page named in its link's hash, for example `.../AbwqHdVTpsZuanSPLTDH3j#duxford` (the page key). The Command Center's Edit this page button uses this. RIAT has no editor: camping-layout/riat.html is built by `previews/big-guide-to-riat-src/golive.py`.
+
+**Show pages (shows-a, shows-b):** each camping-layout page is built from `previews/<show>-new-design-src/live-source.html`. After step 3, make the same text, link and image changes in that show's `live-source.html` (and copy in any new photo), so the next build keeps them. Commit both files together.
 
 ## Going live ("put my home page live", "put my Airshow Hub live")
 
