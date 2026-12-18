@@ -14,7 +14,7 @@
     {key:'little-gransden', name:'Little Gransden Air and Car Show', where:'Cambridgeshire',              slug:'little-gransden-air-and-car-show',live:true},
     {key:'eastbourne',      name:'Eastbourne Airshow',             where:'East Sussex seafront',          slug:'eastbourneairshow',        live:true},
     {key:'clacton',         name:'Clacton Air Show',               where:'Essex seafront',                slug:'clactonairshow',           live:true},
-    {key:'wales',           name:'Wales Airshow',                 where:'Swansea Bay',                   slug:'walesairshow',             live:true},
+    {key:'wales',           name:'Wales National Airshow',                 where:'Swansea Bay',                   slug:'walesairshow',             live:true},
     {key:'midlands',        name:'Midlands Air Festival',          where:'Ragley Estate, Warwickshire',   slug:'midlandsairfestival',     live:true},
     {key:'hampshire',       name:'Hampshire Air Festival',         where:'Hampshire',                     slug:'copy-of-template-page-6',  live:false},
     {key:'blackpool',       name:'Blackpool Air Show',             where:'Lancashire seafront',           slug:'blackpool-air-show',      live:true},
@@ -23,11 +23,11 @@
     {key:'headcorn',        name:'Headcorn Airshow',               where:'Headcorn Aerodrome, Kent',      slug:'headcorn-air-show',       live:true}
   ];
   var GUIDES=[
-    {key:'find',        name:'Find your Air Show',          where:'Every show we cover',            slug:FIND,                          live:true},
+    {key:'find',        name:'Find a show',          where:'Every show we cover',            slug:FIND,                          live:true},
     {key:'airshow-photography-hub', name:'Airshow Photography Hub', where:'Beginner guide, kit and photo tools', slug:'airshow-photography-hub', live:true},
     {key:'new-to-aviation-photography', name:'New to Aviation Photography', where:'Settings, kit and planning', slug:'new-to-aviation-photography', live:false},
-    {key:'first',       name:'Planning your first air show', where:'Start here if you are new',     slug:'planning-your-first-airshow', live:true},
-    {key:'camping',     name:'Camping at Air Shows',         where:'Campsites and what to pack',    slug:'camping-at-airshows',         live:true},
+    {key:'first',       name:'Your first airshow', where:'Start here if you are new',     slug:'planning-your-first-airshow', live:true},
+    {key:'camping',     name:'Camping at airshows',         where:'Campsites and what to pack',    slug:'camping-at-airshows',         live:true},
     {key:'airshow-security', name:'Airshow Security and Bag Searches', where:'What happens at the gate and how to pack', slug:'airshow-security', live:true},
     {key:'questions-and-answers', name:'Airshow Questions and Answers', where:'Straight answers, sorted by topic', slug:'airshow-questions', live:true},
     {key:'nikon-d500', name:'Nikon D500 3D Camera Guide', where:'Every button, set up for airshows', slug:'nikon-d500-guide', live:false},

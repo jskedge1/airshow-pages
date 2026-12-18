@@ -102,6 +102,18 @@ Every page ends with the `mobile-fit` block (between the `<!-- mobile-fit` comme
 It keeps the page inside the screen down to 320px wide, which is the width Wix gives an HTML box on phones.
 Keep it when copying a template to make a new show page.
 
+## Five doors menu (18 Dec 2026)
+
+Jack picked "Option A" from the site map review: the header menu is now five doors (Find a show, Plan your day, Photography, Aircraft and family, News and community), each opening a wide panel of grouped links with a featured card, plus the search button and My Profile as before.
+
+- `menu/five-doors.js` does it. It is loaded by `search/header-search.js`, so it goes live without touching Wix. The Wix custom code "UK Airshow Guide header menu" still builds #ukag and all its behaviour; the script keeps those elements and their handlers and only changes the labels, links and panels of the first five drop-down tabs, removes the Home tab and the sixth tab, and does the same for the phone menu. To change a link, edit `DOORS` in that file.
+- The tabs now fit from about 1100px wide (before, about 1300px).
+- Traders, advertising, the team pages and contact are no longer in the header; they are in the footer's About us tab.
+- `footer.html` tabs mirror the doors: Find a show, Plan your day, Photography, Aircraft and family, News and community, About us.
+- The home page's three boxes under the hero are now five door tiles (`.doors5`); the old boxes are in backups/home-three-boxes-2026-12-18/.
+- One name per page: menu, footer and links.js use the same names (for example Find a show, Your first airshow, Wales National Airshow, Places to stay). Use "airshow" as one word in our own labels, keep each show's official spelling.
+- The Wix menu snippets for Meet Pip and Supporting Small Businesses still run but change nothing now (Meet Pip is already in a door; traders are not in the header).
+
 ## Site search (30 Oct 2026)
 
 Header menu fit (3 Nov 2026): a Community menu with more than 7 links becomes a wide two-column drop-down, which stuck out past the menu and made the header think the tabs did not fit, so it switched to the Menu button on every screen. Wix custom code "UK Airshow Guide header menu fit fix" (HEAD) opens wide drop-downs from the 5th tab onwards from the right (`#ukag .m>.it:nth-child(n+5)>.dd.wd{left:auto;right:0}`). Tabs now show from about 1300px wide. Keep this in mind before adding more top level tabs.
