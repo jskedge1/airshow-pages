@@ -62,7 +62,7 @@
   function panel(d){
     var i=0, cols=d.groups.map(function(g){
       return '<div class="mgc"><span class="mgh">'+esc(g[0])+'</span>'+g[1].map(function(l){
-        return '<a data-p="'+esc(l[1].split('?')[0])+'" href="'+esc(l[1])+'" style="--i:'+(i++)+'">'+esc(l[0])+(l[2]?'<small>'+esc(l[2])+'</small>':'')+'</a>';
+        return '<a '+(l[1].indexOf('?')<0?'data-p="'+esc(l[1])+'" ':'')+'href="'+esc(l[1])+'" style="--i:'+(i++)+'">'+esc(l[0])+(l[2]?'<small>'+esc(l[2])+'</small>':'')+'</a>';
       }).join('')+'</div>';
     }).join('');
     if(d.groups.length<2) cols+='<div class="mgc" style="border:0"></div>';
