@@ -7,6 +7,8 @@
   if(window.__ukagSearch) return;
   window.__ukagSearch = 1;
   var BASE = window.UKAG_SEARCH_BASE || 'https://jskedge1.github.io/airshow-pages/search/';
+  /* five doors header menu (18 Dec 2026): menu/five-doors.js reshapes the #ukag tabs into the five doors */
+  (function(){ var m=document.createElement('script'); m.src=BASE.replace(/search\/$/,'')+'menu/five-doors.js'; m.async=true; document.head.appendChild(m); })();
   var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>';
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
   // Pip looking surprised, shown when a search finds nothing (28 Nov 2026). Drawn from pip/mascot.js, pose "oops".
@@ -261,7 +263,7 @@
   if(window.__ukagMenuFixLoad) return;
   window.__ukagMenuFixLoad = 1;
   var s = document.createElement('script');
-  s.src = (window.UKAG_SEARCH_BASE || 'https://jskedge1.github.io/airshow-pages/search/') + 'menu-fix.js?v=20261212';
+  s.src = (window.UKAG_SEARCH_BASE || 'https://jskedge1.github.io/airshow-pages/search/') + 'menu-fix.js?v=20261218';
   s.async = true;
   (document.head || document.documentElement).appendChild(s);
 })();

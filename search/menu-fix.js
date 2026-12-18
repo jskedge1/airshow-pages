@@ -10,7 +10,11 @@
 
    Steadier tabs: the menu used to slide sideways. On computers, pointing at a tab made it wider and every
    other tab narrower, so the whole row shifted; drop-down links and the open section on phones moved right.
-   The colours still change, but nothing moves sideways now. */
+   The colours still change, but nothing moves sideways now.
+
+   Five doors menu (18 Dec 2026): menu/five-doors.js now gives the header its five doors (Find a show,
+   Plan your day, ...) with their own names, chosen by Jack. Once it has run (#ukag has data-doors), this
+   file renames nothing, and its steady hover rule leaves the wide door panels (.dd.mg) alone. */
 (function(){
   if(window.__ukagMenuFix) return;
   window.__ukagMenuFix = 1;
@@ -19,7 +23,7 @@
     + '#ukag#ukag .t{transition:background-color .3s ease}'
     + '#ukag#ukag .m:has(.it:hover,.it.o) .t,#ukag#ukag .it:hover>.t,#ukag#ukag .it.o>.t,#ukag#ukag .t:focus-visible{padding-left:10px;padding-right:10px}'
     + '#ukag#ukag .dd a{transition:background-color .2s ease,color .2s ease,opacity .3s ease}'
-    + '#ukag#ukag .dd a:hover{padding-left:20px}'
+    + '#ukag#ukag .dd:not(.mg) a:hover{padding-left:20px}'
     + '#ukag#ukag .fb,#ukag#ukag .lb{transition:background-color .3s ease,box-shadow .3s ease}'
     + '#ukag#ukag .fb:hover,#ukag#ukag .fb:focus-visible{padding:0 16px}'
     + '#ukag#ukag .lb:hover,#ukag#ukag .lb:focus-visible,#ukag#ukag .acct.o>.lb{padding:0 16px 0 14px}'
@@ -52,6 +56,8 @@
   }
 
   function apply(head){
+    // the five doors menu names its own tabs and links: leave them as they are
+    if(head.getAttribute('data-doors')) return;
     // computer tabs
     [].forEach.call(head.querySelectorAll('.m>.it>.t'), function(t){
       var p = path(t);
