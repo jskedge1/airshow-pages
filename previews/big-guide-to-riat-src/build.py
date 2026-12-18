@@ -105,7 +105,7 @@ ADVICE = ("If you’re travelling a long way, hotels round Salisbury and Amesbur
 
 LOOP = [("RIAT Boscombe Down FAQs", "Questions about the move, answered by RIAT", "https://www.airtattoo.com/faqs/boscombe-down/", "ask"),
         ("Our Facebook page", "Guide updates as they happen", "https://www.facebook.com/share/19Ywfe4EcE/", "share"),
-        ("@theukairshowguide", "Planning cards and photos on Instagram", "https://www.instagram.com/theukairshowguide/", "link")]
+        ("@ukairshowguide", "Planning cards and photos on Instagram", "https://www.instagram.com/ukairshowguide/", "link")]
 
 USEFUL = [("Royal International Air Tattoo", RIAT), ("RIAT27 tickets", "https://www.airtattoo.com/tickets"),
           ("The move announcement", "https://www.airtattoo.com/news/riat-to-relocate-to-mod-boscombe-down-for-riat27-and-beyond/"),
@@ -265,7 +265,7 @@ def logo(depth=""):
 def top_bar():
     return (f'<div class="top"><div class="wrap"><div class="l"><span>{icon("pin")}MOD Boscombe Down, Wiltshire</span>'
             f'<span>{icon("cal")}16 to 18 July 2027</span><span>{icon("tick")}Checked {CHECKED}</span></div>'
-            f'<div class="r"><a href="{SITE}/air-shows-guides" target="_top">Back to Find your airshow {icon("arrow")}</a></div></div></div>')
+            f'<div class="r"><a href="{SITE}/air-shows-guides" target="_top">Back to Featured Airshows {icon("arrow")}</a></div></div></div>')
 
 
 def nav_list(depth=""):
@@ -298,7 +298,7 @@ def footer():
   <div><h3>The Big Guide to RIAT</h3><ul>{pages}</ul></div>
   <div><h3>Official RIAT</h3><ul>{offi}</ul></div>
   <div><h3>Looking for another show?</h3><p>I have a guide for every featured show, so you can compare them before you book.</p>
-    <a class="btn or inv" href="{SITE}/air-shows-guides" target="_top">Find your airshow</a></div>
+    <a class="btn or inv" href="{SITE}/air-shows-guides" target="_top">Featured Airshows</a></div>
 </div></footer>
 <div class="fbar"><div class="wrap"><p>The Big Guide to UK Airshows is an independent visitor guide and isn’t affiliated with the Royal International Air Tattoo, RAF Charitable Trust Enterprises or the Ministry of Defence. Details were checked on {CHECKED} and will change as plans for RIAT27 are confirmed.</p>
 <p>Always check the <a href="{RIAT}" target="_blank" rel="noopener">official RIAT website</a> before you book or travel. RIAT Customer Services: 01285 713456.</p></div></div>

@@ -386,7 +386,7 @@ function setLatest(v,play){
   txt($('latestLine'),[v.published?'Uploaded '+fmt(v.published):'',views(v.views)].filter(Boolean).join('  ·  '));
   $('latestYt').href=yt(v);
   $('latestGuide').href=guideUrl(v.show);
-  txt($('latestGuide'),v.show&&v.show!=='all'?'Read the '+showName(v.show)+' guide':'Find your airshow');
+  txt($('latestGuide'),v.show&&v.show!=='all'?'Read the '+showName(v.show)+' guide':'Featured Airshows');
   if(play)startPlayer();
 }
 function startPlayer(){
@@ -442,7 +442,7 @@ function render(){
     txt(el.querySelector('h3'),v.title);
     txt(el.querySelector('.dt'),[fmt(v.published),views(v.views)].filter(Boolean).join('  ·  '));
     el.querySelector('.yt').href=yt(v);
-    var gd=el.querySelector('.gd');gd.href=guideUrl(v.show);if(!v.show||v.show==='all')txt(gd,'Find your airshow →');
+    var gd=el.querySelector('.gd');gd.href=guideUrl(v.show);if(!v.show||v.show==='all')txt(gd,'Featured Airshows →');
     el.querySelector('.here').onclick=function(){setLatest(v,true);document.getElementById('latest').scrollIntoView({behavior:'smooth'});};
     g.appendChild(el);
   });

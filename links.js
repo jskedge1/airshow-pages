@@ -8,7 +8,7 @@
   var FIND='air-shows-guides';
   var PAGES=[
     {key:'riat',            name:'Royal International Air Tattoo', where:'MOD Boscombe Down, Wiltshire', slug:'riat',                    live:true},
-    {key:'raf-cosford',     name:'The RAF Air Show',           where:'Shropshire',                    slug:'cosfordairshow',           live:true},
+    {key:'raf-cosford',     name:'The RAF Air Show',       where:'RAF Cosford, Shropshire',                    slug:'cosfordairshow',           live:true},
     {key:'duxford',         name:'Duxford Air Shows',              where:'IWM Duxford, Cambridgeshire',   slug:'duxfordairshows',          live:true},
     {key:'shuttleworth',    name:'Shuttleworth Air Shows',         where:'Old Warden, Bedfordshire',      slug:'shuttleworthairshows',     live:true},
     {key:'little-gransden', name:'Little Gransden Air and Car Show', where:'Cambridgeshire',              slug:'little-gransden-air-and-car-show',live:true},
@@ -125,7 +125,7 @@
     sec.id='xl-band';sec.setAttribute('aria-label','More air shows');
     sec.innerHTML='<div class="xl-wrap"><div><h2>More air <span>shows</span></h2>'
       +'<p class="xl-lede">Planning more than one this year? Every guide follows the same layout, so you can compare travel, parking and where to watch at a glance.</p>'
-      +'<a class="xl-find" href="'+SITE+FIND+'" target="_top">Find your Air Show</a></div>'
+      +'<a class="xl-find" href="'+SITE+FIND+'" target="_top">Featured Airshows</a></div>'
       +'<div><ul>'+shows.map(li).join('')+'</ul>'
       +(guides.length?'<h3>Visitor guides</h3><ul>'+guides.filter(function(g){return g.key!=='find';}).map(li).join('')+'</ul>':'')
       +'</div></div>';

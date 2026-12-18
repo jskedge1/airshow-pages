@@ -257,3 +257,13 @@
   s.async = true;
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* Menu names (Featured Airshows, Find Your Airshow) and tabs that no longer slide sideways: see search/menu-fix.js (12 Dec 2026) */
+(function(){
+  if(window.__ukagMenuFixLoad) return;
+  window.__ukagMenuFixLoad = 1;
+  var s = document.createElement('script');
+  s.src = (window.UKAG_SEARCH_BASE || 'https://jskedge1.github.io/airshow-pages/search/') + 'menu-fix.js?v=20261218';
+  s.async = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
