@@ -58,9 +58,9 @@ const C = {
 const TRADER_SHOWS = {
   duxford: "Duxford", shuttleworth: "Shuttleworth", midlands: "Midlands", cosford: "Cosford", wales: "Wales",
   riat: "RIAT", "little-gransden": "Little Gransden", blackpool: "Blackpool", eastbourne: "Eastbourne",
-  clacton: "Clacton", southport: "Southport", ayr: "Ayr"
+  clacton: "Clacton", southport: "Southport", ayr: "Ayr", headcorn: "Headcorn"
 };
-const PLAN_NAMES = { free: "Static Display", flypast: "Flypast", headliner: "Headliner" };
+const PLAN_NAMES = { free: "Static Display", flypast: "Flypast", headliner: "Headliner", team: "Display Team", finale: "Finale" };
 
 /* ---------- helpers ---------- */
 

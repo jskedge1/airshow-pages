@@ -561,6 +561,80 @@ html.hud .chats .new i{color:#fff}
 html.hud .dm-o label{border-color:var(--hl)}
 html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-color:var(--cy)}
 @media (max-width:640px){.lg-b{grid-column:1/-1;justify-content:stretch}.lg-b .btn{flex:1;justify-content:center}}
+
+/* ===== one log in (15 Dec 2026): strip above the tabs, bell, sign up tabs, admin ===== */
+.strip{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sa{width:100%;height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-left:5px solid var(--ac);padding:10px 12px;color:var(--navy);transition:transform .3s var(--ease),box-shadow .3s}
+.sa:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(19,41,60,.1)}
+.sa .ai{grid-row:1/3;width:38px;height:38px;border-radius:50%;background:var(--ac);display:grid;place-items:center}
+.sa .ai svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sa b{font:800 20px/1.05 var(--c);text-transform:uppercase}
+.sa .pill{justify-self:start;font-size:13px;padding:2px 9px}
+.bell{position:relative;display:inline-grid;place-items:center;width:42px;height:42px;background:#fff;border:2px solid var(--navy);color:var(--navy);padding:0;transition:background .3s,color .3s}
+.bell:hover,.bell[aria-expanded=true]{background:var(--navy);color:#fff}
+.bell svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bell .cnt{position:absolute;top:-9px;right:-9px;min-width:22px;background:var(--red);color:#fff;font:700 13px/22px var(--b);padding:0 6px;text-align:center}
+.nbox{margin-top:18px;background:#fff;border-top:4px solid var(--purple);padding:22px 22px 20px;scroll-margin-top:12px}
+.sub-sec{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.lead-p{margin:0 0 12px;color:#33424F;max-width:62ch}
+.gets{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.gets li{background:var(--pale);border-left:4px solid var(--blue);padding:9px 12px;font-size:15px;color:var(--soft)}
+.gets b{display:block;color:var(--navy);font-size:16px}
+.vp{margin-top:18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:0;background:#E9EEF1;color:var(--navy);padding:9px 14px;text-align:left;transition:background .25s,color .25s}
+.opt b{display:block;font:600 16px/1.25 var(--b)}
+.opt small{display:block;font-size:14px;color:var(--soft);transition:color .25s}
+.opt:hover{background:#DCE4E9}
+.opt[aria-pressed=true]{background:var(--navy);color:#fff}
+.opt[aria-pressed=true] small{color:#B9C9D6}
+.more{margin-top:12px}
+.more summary{cursor:pointer;font:700 16px var(--b);color:var(--navy);padding:8px 0}
+.more summary .pill{margin-left:10px}
+.more[open] summary{margin-bottom:8px}
+.vgo{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.vgo p{margin:0;color:var(--soft);max-width:52ch}
+.vgo-b{display:flex;gap:8px;flex-wrap:wrap}
+.plans{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.plans li{background:var(--pale);border-top:4px solid var(--coach);padding:14px 14px 16px;display:flex;flex-direction:column;gap:4px}
+.plans b{font:800 22px/1 var(--c);text-transform:uppercase;color:var(--navy)}
+.plans .pr{font:800 30px/1 var(--c);color:var(--coach)}
+.plans .pr small{font:500 14px var(--b);color:var(--soft)}
+.plans p{margin:4px 0 0;font-size:15px;color:#33424F}
+.plans .pn{align-self:flex-start;margin-top:6px;background:var(--purple);color:#fff;font:600 13px var(--b);padding:2px 8px}
+.adm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.adm button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);padding:14px 16px;color:var(--navy);transition:transform .3s var(--ease),box-shadow .3s}
+.adm button:hover{transform:translateX(4px);box-shadow:0 10px 24px rgba(19,41,60,.1)}
+.adm b{font:800 22px/1.05 var(--c);text-transform:uppercase}
+.adm span{grid-column:1;color:var(--soft);font-size:15px}
+.adm .ar{grid-column:2;grid-row:1/3;font-style:normal;font-weight:700;color:var(--red)}
+html.hud .sa,html.hud .adm button{background:rgba(6,16,25,.55);border-color:var(--hl);border-left-width:4px;color:#fff}
+html.hud .sa .pill{font-size:12px}
+html.hud .bell{background:transparent;border-color:var(--hl);color:var(--cy)}
+html.hud .bell:hover,html.hud .bell[aria-expanded=true]{background:rgba(95,227,220,.12)}
+html.hud .nbox{background:var(--glass);border:1px solid var(--hl);border-top:3px solid var(--cy)}
+html.hud .sub-sec,html.hud .vgo{border-color:var(--hl)}
+html.hud .lead-p,html.hud .vgo p,html.hud .gets li,html.hud .plans p,html.hud .adm span{color:var(--hmut)}
+html.hud .gets li,html.hud .plans li{background:rgba(255,255,255,.04)}
+html.hud .gets b,html.hud .plans b,html.hud .more summary{color:#fff}
+html.hud .opt{background:rgba(95,227,220,.08);color:#fff}
+html.hud .opt small{color:var(--hmut)}
+html.hud .opt[aria-pressed=true]{background:var(--cy);color:var(--hbg)}
+html.hud .opt[aria-pressed=true] small{color:var(--hbg)}
+@media(max-width:1000px){
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .strip{gap:6px}
+  .sa{grid-template-columns:minmax(0,1fr);padding:9px 10px}
+  .sa .ai{display:none}
+  .sa b{font-size:18px}
+  .nbox{padding:18px 14px}
+  .plans,.adm{grid-template-columns:minmax(0,1fr)}
+  .vgo-b,.vgo-b .btn{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.sa,.adm button,.opt{transition:none}}
 </style>
 </head>
 <body>
@@ -653,7 +727,7 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
   function plural(n,a,b){return n+' '+(n===1?a:b);}
   var toastT=0;function toast(t){var el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){el.hidden=true;},4200);}
 
-  /* every part of the site that uses the one account */
+  /* every part of the site that uses the one account (Members and Messages is part of the forum) */
   function AREAS(D){
     var t=D.team||{},tr=D.trader||{};
     var teamState=t.status==='active'?'on':(t.status==='paused'?'on':(t.status==='waiting'?'wait':'off'));
@@ -663,12 +737,8 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
        line:'Your shows, trip planner, must see aircraft and show updates.',
        open:'my-airshow-hub',label:'Open my hub',pill:'Signed up'},
       {k:'forum',n:'Airshow Forum',c:'#6950A1',s:'on',
-       line:'Your posts, photos, groups and the members you follow.',
+       line:'Your posts, photos, groups, the members you follow and your private messages.',
        open:'community-forum',label:'Open the forum',pill:'Signed up'},
-      {k:'msg',n:'Members and Messages',c:'#0E5F5B',s:'on',
-       line:(D.messages&&D.messages.unread)?'You have '+D.messages.unread+' unread '+(D.messages.unread===1?'message':'messages')+'. Find other fans and chat in private.':'Find other fans going to your shows and chat to them in private.',
-       open:'community-forum?v=messages',label:'Open my messages',pill:(D.messages&&D.messages.unread)?D.messages.unread+' new':'Ready to use',
-       open2:'community-forum?v=members',label2:'Find members'},
       {k:'team',n:'Volunteer Hub',c:'#1D63B7',s:teamState,
        line:teamState==='on'?'Send in your photos, write ups and videos, and see when they go live.':(teamState==='wait'?'You have asked to join the team. I will be in touch soon.':'For people helping to build the guide. Free, unpaid and at your own pace.'),
        open:teamState==='off'?'join-the-team':'volunteer-hub',label:teamState==='off'?'See how to join':'Open the Volunteer Hub',
@@ -694,7 +764,11 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
   }
   setLook(look,false);
 
-  var D=null,tab='overview',app=document.getElementById('app');
+  var D=null,tab='hub',app=document.getElementById('app'),siteTab=false,openNotes=false;
+  /* ?tab= and old #hash names: the volunteer area's key is team, and the old tabs now live inside these */
+  var TABMAP={hub:'hub',forum:'forum',volunteer:'team',team:'team',trader:'trader',settings:'settings',admin:'admin',
+    overview:'hub',logins:'hub',passport:'hub',notes:'hub',msg:'forum',messages:'forum',members:'forum',contact:'settings'};
+  function normTab(k){return TABMAP[String(k||'').toLowerCase()]||'';}
 
   /* ---------- logged out ---------- */
   function outView(err){setTimeout(function(){setLook(look,false);},0);
@@ -703,11 +777,11 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
       '<header class="out-hd"><div class="ph" aria-hidden="true"></div><div class="in">'+
       '<span class="tag">My Profile</span><h1>One Account, <span>Everything</span> In One Place</h1>'+
       '<p class="sub">Sign up once and use it all over the guide</p>'+
-      '<p class="intro">Make one free account and you get your own profile. It works for My Airshow Hub and the Airshow Forum straight away. If you later join the volunteer team or list a stall, those show up here too, each with its own tab. No extra log ins to remember.</p>'+
+      '<p class="intro">Make one free account and you get your own profile. It works for My Airshow Hub and the Airshow Forum straight away. Want to help on the volunteer team or list a stall at the shows? You sign up for those from your profile too, each in its own tab. No extra log ins to remember.</p>'+
       '<div class="acts"><button class="btn" type="button" data-act="signup">Sign up free <span class="ar">→</span></button><button class="btn ol" type="button" data-act="login">Log in</button></div>'+LOOKSW+
       (err?'<div class="err">'+esc(err)+'</div>':'')+
       '</div></header>'+
-      '<section class="out-body"><div class="in"><h2 class="st">What Your Profile Holds</h2><p class="st-p">Every part of the site that needs a log in, all on the same account. You only see the extra tabs once you have joined that part.</p>'+
+      '<section class="out-body"><div class="in"><h2 class="st">What Your Profile Holds</h2><p class="st-p">Every part of the site that needs a log in, all on the same account. Volunteering and trading each have a tab with the sign up inside.</p>'+
       '<div class="areas">'+A.map(function(a,i){
         var who=['Everyone','Everyone','Volunteers','Traders'][i];
         var p=['Save shows, plan the trip and get told when a line up changes.','Post your stories and photos, join groups and follow other fans.','Send in your photos and write ups for the guide, if you join the team.','Look after your stall listing and the shows you trade at.'][i];
@@ -721,13 +795,31 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
   }
 
   /* ---------- logged in ---------- */
+  function isAdmin(){return !!((D.forum&&D.forum.isAdmin)||(D.team&&D.team.isAdmin));}
+  /* tab order: Airshow Hub, Airshow Forum, Become a volunteer, Become a trader, then Settings. New member areas go after the trader tab. Admin is last, for Jack only */
   function TABS(){
-    var A=AREAS(D),un=(D.notifications||[]).filter(function(x){return !x.read;}).length,base=[{k:'overview',n:'Overview',c:'#13293C',i:'me'},{k:'notes',n:'Notifications',c:'#6950A1',i:'bell',count:un},{k:'logins',n:'My Log Ins',c:'#D74949',i:'keys'}];
-    A.forEach(function(a){base.push({k:a.k,n:a.n,c:a.c,i:a.k,s:a.s});});
-    base.push({k:'passport',n:'Airshow Passport',c:'#0E5F5B',i:'stamp'});
-    base.push({k:'contact',n:'Contact Me',c:'#2BA84A',i:'mail'});
-    base.push({k:'settings',n:'Settings',c:'#41586B',i:'cog'});
-    return base;
+    var by={};AREAS(D).forEach(function(a){by[a.k]=a;});
+    var T=[
+      {k:'hub',n:'Airshow Hub',c:by.hub.c,i:'hub',s:by.hub.s},
+      {k:'forum',n:'Airshow Forum',c:by.forum.c,i:'forum',s:by.forum.s,count:(D.messages&&D.messages.unread)||0},
+      {k:'team',n:by.team.s==='off'?'Become a volunteer':'Volunteer Hub',c:by.team.c,i:'team',s:by.team.s},
+      {k:'trader',n:by.trader.s==='off'?'Become a trader':'Trader Hub',c:by.trader.c,i:'trader',s:by.trader.s},
+      {k:'settings',n:'Settings',c:'#41586B',i:'cog'}
+    ];
+    if(isAdmin())T.push({k:'admin',n:'Admin',c:'#D74949',i:'keys'});
+    return T;
+  }
+  var STATE={on:'Signed up',wait:'Waiting',off:'Not joined yet'};
+  /* the old Overview and My Log Ins, as one strip above the tabs */
+  function strip(){
+    return '<ul class="strip" aria-label="Your log ins">'+AREAS(D).map(function(a){
+      return '<li><button type="button" class="sa" data-tab-go="'+a.k+'" style="--ac:'+a.c+'"><span class="ai">'+svg(a.k)+'</span><b>'+esc(a.n)+'</b><span class="pill '+a.s+'">'+STATE[a.s]+'</span></button></li>';
+    }).join('')+'</ul>';
+  }
+  function unread(){return (D.notifications||[]).filter(function(x){return !x.read;}).length;}
+  function bell(){
+    var un=unread();
+    return '<button class="bell" type="button" data-act="notes" aria-expanded="false" aria-controls="notesBox" aria-label="Notifications'+(un?', '+un+' new':'')+'" title="Notifications">'+svg('bell')+(un?'<span class="cnt">'+un+'</span>':'')+'</button>';
   }
   function inView(){
     var a=D.account,h=D.hub||{},f=D.forum||{};
@@ -742,11 +834,11 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
           '<div class="who-n"><h1>'+esc(a.name)+'</h1><div class="meta">'+
             (a.area?'<span>From <b>'+esc(a.area)+'</b></span>':'')+
             (a.created?'<span>Member since <b>'+esc(month(a.created))+'</b></span>':'')+
-            '<span><b>'+joinedN+'</b> of 4 parts of the site joined</span></div>'+
+            '<span><b>'+joinedN+'</b> of '+AREAS(D).length+' parts of the site joined</span></div>'+
             ((a.into||[]).length?'<div class="chips">'+a.into.map(function(x){return '<span class="chip t">'+esc(x)+'</span>';}).join('')+'</div>':'')+
             badgeRow()+
           '</div>'+
-          '<div class="acts">'+LOOKSW+sndChip()+'<button class="btn sm" type="button" data-act="edit">Edit profile</button><button class="btn sm line" type="button" data-act="public">'+svg('eye')+' How others see me</button></div>'+
+          '<div class="acts">'+bell()+LOOKSW+sndChip()+'<button class="btn sm" type="button" data-act="edit">Edit profile</button><button class="btn sm line" type="button" data-act="public">'+svg('eye')+' How others see me</button></div>'+
         '</section>'+
         '<div class="stats">'+
           '<div class="stat"><b>'+(h.trips||[]).length+'</b><span>Shows planned</span></div>'+
@@ -756,36 +848,41 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
           '<div class="stat"><b>'+(f.followers||0)+'</b><span>Followers</span></div>'+
         '</div>'+
         completeBar()+
+        strip()+
+        '<section class="nbox" id="notesBox" aria-label="Notifications" hidden></section>'+
         '<div class="tabs" role="tablist" aria-label="Profile sections" id="tabs"></div>'+
         '<div class="panel" role="tabpanel" id="panel"></div>'+
         '<div style="height:40px"></div>'+
       '</div>';
     var tabsEl=document.getElementById('tabs'),T=TABS();
-    if(!T.some(function(t){return t.k===tab;}))tab='overview';
+    if(!T.some(function(t){return t.k===tab;}))tab='hub';
     tabsEl.innerHTML=T.map(function(t){
-      var dot=t.s?'<span class="dot'+(t.s==='off'?' off':(t.s==='wait'?' wait':''))+'" title="'+(t.s==='on'?'Signed up':(t.s==='wait'?'Waiting':'Not joined yet'))+'"></span>':'';
-      return '<button class="tb" type="button" role="tab" id="tab-'+t.k+'" data-tab="'+t.k+'" style="--lc:'+t.c+'" aria-selected="'+(t.k===tab)+'" tabindex="'+(t.k===tab?0:-1)+'"><span class="ring">'+svg(t.i)+'</span>'+esc(t.n)+(t.count?'<span class="cnt">'+t.count+'</span>':'')+dot+'</button>';
+      var dot=t.s?'<span class="dot'+(t.s==='off'?' off':(t.s==='wait'?' wait':''))+'" title="'+STATE[t.s]+'"></span>':'';
+      return '<button class="tb" type="button" role="tab" id="tab-'+t.k+'" data-tab="'+t.k+'" aria-controls="panel" style="--lc:'+t.c+'" aria-selected="'+(t.k===tab)+'" tabindex="'+(t.k===tab?0:-1)+'"><span class="ring">'+svg(t.i)+'</span>'+esc(t.n)+(t.count?'<span class="cnt">'+t.count+'</span>':'')+dot+'</button>';
     }).join('');
     showTab(tab,false,true);
+    if(openNotes){openNotes=false;toggleNotes(true);}
+  }
+  /* notifications: the bell in the profile header opens them above the tabs */
+  function renderNotes(){var el=document.getElementById('notesBox');if(el)el.innerHTML=pNotes();}
+  function toggleNotes(show){
+    var el=document.getElementById('notesBox'),b=document.querySelector('.bell');if(!el)return;
+    var open=show===undefined?el.hidden:show;
+    if(open){renderNotes();if(D)setTimeout(SFX.radio,120);}
+    el.hidden=!open;if(b)b.setAttribute('aria-expanded',open);
+    if(open)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   }
   function showTab(k,focus,quiet){
-    if(!quiet&&D){SFX.key();setTimeout(SFX.glitch,180);if(k==='notes')setTimeout(SFX.radio,520);}
+    if(!quiet&&D){SFX.key();setTimeout(SFX.glitch,180);}
     tab=k;var T=TABS(),t=T.filter(function(x){return x.k===k;})[0];
-    [].forEach.call(document.querySelectorAll('.tb'),function(b){var on=b.getAttribute('data-tab')===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus();});
+    [].forEach.call(document.querySelectorAll('.tb'),function(b){var on=b.getAttribute('data-tab')===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus();if(on){var tb=b.parentNode;if(b.offsetLeft<tb.scrollLeft||b.offsetLeft+b.offsetWidth>tb.scrollLeft+tb.clientWidth)tb.scrollLeft=b.offsetLeft-10;}});
     document.getElementById('tabs').style.setProperty('--tc',t.c);
     var p=document.getElementById('panel');p.setAttribute('aria-labelledby','tab-'+k);
     p.style.animation='none';void p.offsetWidth;p.style.animation='';
-    p.innerHTML=({overview:pOverview,logins:pLogins,hub:pHub,forum:pForum,msg:pMsg,team:pTeam,trader:pTrader,contact:pContact,settings:pSettings,notes:pNotes,passport:pPassport})[k]();
+    p.innerHTML=({hub:pHub,forum:pForum,team:pTeam,trader:pTrader,settings:pSettings,admin:pAdmin})[k]();
     try{history.replaceState(null,'','#'+k);}catch(e){}
   }
 
-  function loginRows(){
-    return '<div class="logins">'+AREAS(D).map(function(a){
-      return '<div class="lg" style="--ac:'+a.c+'"><span class="ai">'+svg(a.k)+'</span><div><b>'+esc(a.n)+'</b><small>'+esc(a.line)+'</small></div>'+
-        '<span class="pill '+a.s+'">'+esc(a.pill)+'</span>'+
-        '<span class="lg-b"><button class="btn sm '+(a.s==='off'?'line':'')+'" type="button" data-go="'+a.open+'">'+esc(a.label)+' <span class="ar">→</span></button>'+(a.open2?'<button class="btn sm line" type="button" data-go="'+a.open2+'">'+esc(a.label2)+'</button>':'')+'</span></div>';
-    }).join('')+'</div>';
-  }
   function PROF(l){return 'https://jskedge1.github.io/airshow-pages/profile-img/'+(l==='hud'?'profile-hud':'profile')+'.webp';}
   var SHOT={hub:'hub',forum:'forum',team:'volunteer-hub',trader:'trader-hub'};
   var PATH={hub:'my-airshow-hub',forum:'community-forum',team:'volunteer-hub',trader:'trader-hub'};
@@ -798,38 +895,24 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
     }
     return '<div class="bf"><div class="bf-bar"><i></i><i></i><i></i><span>ukairshowguide.co.uk/'+PATH[k]+'</span></div><div class="bf-img" style="background-image:url(https://jskedge1.github.io/airshow-pages/profile-img/'+SHOT[k]+'.webp)" role="img" aria-label="Preview of the '+esc(PATH[k].replace(/-/g,' '))+' page"></div></div>';
   }
-  function pLogins(){
-    return '<div class="ph-t"><div><h2>My Log Ins</h2><p>Every part of the site that needs a log in, with a look at what is inside each one. They all use this one account, so you never need a second password.</p></div></div>'+
-      '<div class="lp">'+AREAS(D).map(function(a){
-        return '<article class="lpc" style="--ac:'+a.c+'">'+shot(a.k)+
-          '<div class="lpc-b"><div class="lpc-t"><span class="ai">'+svg(a.k)+'</span><b>'+esc(a.n)+'</b><span class="pill '+a.s+'">'+esc(a.pill)+'</span></div>'+
-          '<p>'+esc(a.line)+'</p>'+
-          '<div class="lpc-bt"><button class="btn sm '+(a.s==='off'?'line':'')+'" type="button" data-go="'+a.open+'">'+esc(a.label)+' <span class="ar">→</span></button>'+(a.open2?'<button class="btn sm line" type="button" data-go="'+a.open2+'">'+esc(a.label2)+'</button>':'')+'</div></div></article>';
-      }).join('')+'</div>'+
-      '<p class="lg-n">Signed in as <b>'+esc(D.account.email||D.account.name)+'</b>. Change your password or email from <button type="button" data-tab-go="settings" style="background:none;border:0;padding:0;color:var(--purple);font-weight:700;text-decoration:underline">Settings</button>.</p>';
-  }
   function countdown(s){
     var t=new Date(s).getTime()-Date.now();if(!(t>0))return '';
     var d=Math.floor(t/864e5),w=Math.floor(d/7);
     return '<div class="cd"><div><b>'+d+'</b><span>days</span></div><div><b>'+w+'</b><span>weeks</span></div></div>';
   }
-  function pOverview(){
-    var a=D.account,h=D.hub||{},f=D.forum||{},next=(h.trips||[])[0];
-    var about='<div class="box"><h3>About Me</h3>'+(a.bio?'<p>'+esc(a.bio)+'</p>':'<div class="empty"><b>Add a few words about you</b>Which shows you go to, what you like to see. Other members see this on the forum.</div>')+
+  function nextBox(){
+    var next=((D.hub||{}).trips||[])[0];
+    return next?'<div class="next"><h3>Next Show</h3><p class="sh">'+esc(next.showName)+'</p><div style="color:#B9C9D6">'+esc(d8(next.start))+'</div>'+countdown(next.start)+'<button class="btn sm" type="button" data-go="my-airshow-hub">Plan this trip <span class="ar">→</span></button></div>'
+      :'<div class="next"><h3>Next Show</h3><p class="sh">Nothing planned yet</p><p style="color:#B9C9D6">Add a show to your hub and the countdown shows here.</p><button class="btn sm" type="button" data-go="air-shows-guides">Find your airshow <span class="ar">→</span></button></div>';
+  }
+  function aboutBox(){
+    var a=D.account;
+    return '<div class="box"><h3>About Me</h3>'+(a.bio?'<p>'+esc(a.bio)+'</p>':'<div class="empty"><b>Add a few words about you</b>Which shows you go to, what you like to see. Other members see this on the forum.</div>')+
       '<div class="info" style="margin-top:12px">'+
         '<div><span>Name</span><b>'+esc(a.name)+'</b></div>'+
         '<div><span>Area</span><b>'+esc(a.area||'Not added')+'</b></div>'+
         '<div><span>Going To</span><b>'+esc((a.going||[]).length?a.going.join(', '):'Nothing saved yet')+'</b></div>'+
       '</div><div style="margin-top:12px"><button class="btn sm line" type="button" data-act="edit">Edit profile</button></div></div>';
-    var nx=next?'<div class="next"><h3>Next Show</h3><p class="sh">'+esc(next.showName)+'</p><div style="color:#B9C9D6">'+esc(d8(next.start))+'</div>'+countdown(next.start)+'<button class="btn sm" type="button" data-go="my-airshow-hub">Plan this trip <span class="ar">→</span></button></div>'
-      :'<div class="next"><h3>Next Show</h3><p class="sh">Nothing planned yet</p><p style="color:#B9C9D6">Add a show to your hub and the countdown shows here.</p><button class="btn sm" type="button" data-go="air-shows-guides">Find your airshow <span class="ar">→</span></button></div>';
-    var posts=(f.threads||[]).length?'<ul class="list">'+f.threads.map(function(t){return '<li><b>'+esc(t.title)+'</b><span>'+plural(t.replies||0,'reply','replies')+'</span></li>';}).join('')+'</ul>':'<div class="empty"><b>No posts yet</b>Say hello in the forum, or ask a question before your next show.</div>';
-    return '<div class="ph-t"><div><h2>Hello, '+esc(a.first)+'</h2><p>Here is everything on your account at a glance. Use the tabs to open each part.</p></div></div>'+
-      '<div class="ov"><div style="display:grid;gap:18px;align-content:start">'+about+'</div>'+
-      '<div style="display:grid;gap:18px;align-content:start">'+nx+goingBox()+
-        '<div class="box"><h3>My Log Ins</h3><div class="mini-l">'+AREAS(D).map(function(a){return '<button type="button" data-go="'+a.open+'" style="--ac:'+a.c+'"><span class="ai">'+svg(a.k)+'</span><b>'+esc(a.n)+'</b><span class="pill '+a.s+'">'+esc(a.pill)+'</span></button>';}).join('')+'</div><button class="btn sm line" type="button" data-tab-go="logins" style="margin-top:12px">See inside each one</button></div>'+
-        '<div class="box"><h3>Latest Forum Posts</h3>'+posts+'</div>'+
-      '</div></div>';
   }
   function areaHead(k,title,line,go,label){
     var a=AREAS(D).filter(function(x){return x.k===k;})[0];
@@ -841,7 +924,9 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
     var past=(h.past||[]).length?'<ul class="list">'+h.past.map(function(p){return '<li><b>'+esc(p.showName)+'</b><span>'+esc(p.year||'')+'</span></li>';}).join('')+'</ul>':'<div class="empty"><b>Your airshow history starts here</b>Shows you have been to move here on their own once the day has passed.</div>';
     return areaHead('hub','My Airshow Hub','Your planner for every UK show.','my-airshow-hub','Open my hub')+
       '<div class="nums" style="--ac:#32B4AF"><div class="num"><b>'+(h.trips||[]).length+'</b><span>Shows planned</span></div><div class="num"><b>'+(h.mustSee||0)+'</b><span>Must see aircraft</span></div><div class="num"><b>'+(h.unread||0)+'</b><span>New show updates</span></div><div class="num"><b>'+(h.pastCount||0)+'</b><span>Shows attended</span></div></div>'+
-      '<div class="cols2"><div class="box"><h3>Coming Up</h3>'+trips+'</div><div class="box"><h3>Been There</h3>'+past+'</div></div><div style="margin-top:18px">'+goingBox()+'</div>';
+      '<div class="cols2">'+nextBox()+goingBox()+'</div>'+
+      '<div class="cols2" style="margin-top:18px"><div class="box"><h3>Coming Up</h3>'+trips+'</div><div class="box"><h3>Been There</h3>'+past+'</div></div>'+
+      '<div class="sub-sec">'+pPassport()+'</div>';
   }
   function pForum(){
     var f=D.forum||{};
@@ -850,7 +935,8 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
     var groups=(f.groups||[]).length?'<div class="chips">'+f.groups.map(function(g){return '<span class="chip">'+esc(pretty(g))+'</span>';}).join('')+'</div>':'<div class="empty">You have not joined any groups yet.</div>';
     return areaHead('forum','Airshow Forum','Talk to other fans, share photos and find a show day buddy.','community-forum','Open the forum')+
       '<div class="nums" style="--ac:#6950A1"><div class="num"><b>'+(f.threadCount||0)+'</b><span>Threads started</span></div><div class="num"><b>'+(f.commentCount||0)+'</b><span>Replies</span></div><div class="num"><b>'+(f.followers||0)+'</b><span>Followers</span></div><div class="num"><b>'+(f.following||0)+'</b><span>Following</span></div></div>'+
-      '<div class="cols2"><div class="box"><h3>My Posts</h3>'+posts+'<h3 style="margin-top:18px">My Groups</h3>'+groups+'</div><div class="box"><h3>My Photos</h3>'+gal+'</div></div>';
+      '<div class="cols2"><div class="box"><h3>My Posts</h3>'+posts+'<h3 style="margin-top:18px">My Groups</h3>'+groups+'</div><div class="box"><h3>My Photos</h3>'+gal+'</div></div>'+
+      '<div class="sub-sec">'+pMsg()+'</div>';
   }
   function chatWhen(d){
     if(!d)return '';var t=new Date(d),now=new Date(),y=new Date(now.getTime()-86400000);
@@ -860,18 +946,17 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
     return t.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
   }
   function pMsg(){
-    var m=D.messages||{},ch=m.chats||[],pv=D.privacy||{},f=D.forum||{};
+    var m=D.messages||{},ch=m.chats||[],pv=D.privacy||{};
     var listed=pv.members!==false,who=pv.dm||'all';
     var WHO={all:'Any member',following:'Only people I follow',off:'Nobody at the moment'};
     var chats=ch.length?'<ul class="chats">'+ch.map(function(c){
-        return '<li><button type="button" data-go="community-forum?'+(c.memberId?'chat='+encodeURIComponent(c.memberId):'v=messages')+'" class="'+(c.unread?'new':'')+'"><span class="ca" style="background:'+esc(c.colour||'#32B4AF')+'">'+(c.photo?'<img src="'+esc(c.photo)+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':esc(initials(c.name)))+'</span><span class="cb"><b>'+esc(c.name)+'</b><i>'+(c.lastFromMe?'You: ':'')+esc(c.last)+'</i></span><span class="cw">'+esc(c.when||chatWhen(c.at))+'</span></button></li>';
+        return '<li><button type="button" data-go="community-forum" class="'+(c.unread?'new':'')+'"><span class="ca" style="background:'+esc(c.colour||'#32B4AF')+'">'+(c.photo?'<img src="'+esc(c.photo)+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':esc(initials(c.name)))+'</span><span class="cb"><b>'+esc(c.name)+'</b><i>'+(c.lastFromMe?'You: ':'')+esc(c.last)+'</i></span><span class="cw">'+esc(c.when||chatWhen(c.at))+'</span></button></li>';
       }).join('')+'</ul>'
       :'<div class="empty"><b>No messages yet</b>Tap someone’s name on the forum or find them on the Members page, then press Message.</div>';
-    return areaHead('msg','Members and Messages','Find other fans and chat in private.','community-forum?v=messages','Open my messages')+
-      '<div class="nums" style="--ac:#0E5F5B"><div class="num"><b>'+(m.unread||0)+'</b><span>Unread messages</span></div><div class="num"><b>'+ch.length+'</b><span>Chats</span></div><div class="num"><b>'+(f.following||0)+'</b><span>Following</span></div><div class="num"><b>'+(f.followers||0)+'</b><span>Followers</span></div></div>'+
+    return '<div class="ph-t"><div><h2>Members And Messages</h2><p>Find other fans and chat in private.'+(m.unread?' You have '+plural(m.unread,'unread message','unread messages')+'.':'')+'</p></div></div>'+
       '<div class="cols2"><div class="box"><h3>My Messages</h3>'+chats+'<p class="lg-n" style="margin-top:12px">Only you and the person you are talking to can see a chat. If anything feels off, report or block them from the chat and I will take a look.</p></div>'+
       '<div style="display:grid;gap:18px;align-content:start"><div class="box"><h3>Find Members</h3><p>See who else is going to your shows, find other photographers or campers, and follow people whose posts you like.</p>'+
-        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" data-go="community-forum?v=members">Members page <span class="ar">→</span></button><button class="btn sm line" type="button" data-go="my-airshow-hub">Who’s going in my hub</button></div></div>'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" data-go="community-forum">Members on the forum <span class="ar">→</span></button><button class="btn sm line" type="button" data-tab-go="hub">Who’s going in my hub</button></div></div>'+
       '<div class="box"><h3>How Others Find Me</h3><div class="info">'+
         '<div><span>Members page</span><b>'+(listed?'You are listed':'Not listed')+'</b></div>'+
         '<div><span>Who can message me</span><b>'+esc(WHO[who]||WHO.all)+'</b></div></div>'+
@@ -885,20 +970,96 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
       '<p style="margin:14px 0 8px"><b>Who can message me</b></p><div class="dm-o">'+
       R.map(function(r){return '<label><input type="radio" name="dm" data-dm value="'+r[0]+'"'+(who===r[0]?' checked':'')+'> '+esc(r[1])+'</label>';}).join('')+'</div></div>';
   }
+  /* volunteer sign up, with the same roles and shows as Join The Team (keys match T.ROLE_KEYS, T.SHOW_KEYS and T.SMALL_SHOW_KEYS) */
+  var VROLES=[
+    {k:'expert',n:'Airshow expert',s:'You know a show inside out'},
+    {k:'photo',n:'Photographer',s:'Crowd line, static park or campsite'},
+    {k:'video',n:'Videographer',s:'Arrivals, displays and walk rounds'},
+    {k:'blog',n:'Blogger or reviewer',s:'Write up your day, honestly'},
+    {k:'social',n:'Social media helper',s:'Facebook and Instagram'},
+    {k:'tube',n:'YouTuber, vlogger or TikToker',s:'Short videos from the shows'},
+    {k:'spot',n:'Plane spotting lead',s:'Arrivals and rare visitors'},
+    {k:'org',n:'Organiser liaison',s:'Keep the information right'}
+  ];
+  var VSHOWS=[
+    {k:'riat',n:'Royal International Air Tattoo'},{k:'cosford',n:'The RAF Air Show'},{k:'duxford',n:'IWM Duxford Air Shows'},
+    {k:'shuttleworth',n:'Shuttleworth Air Shows'},{k:'gransden',n:'Little Gransden Air and Car Show'},{k:'eastbourne',n:'Eastbourne Airshow'},
+    {k:'clacton',n:'Clacton Air Show'},{k:'wales',n:'Wales National Airshow'},{k:'midlands',n:'Midlands Air Festival'},
+    {k:'blackpool',n:'Blackpool Air Show'},{k:'southport',n:'Southport Air Show'},{k:'ayr',n:'International Ayr Show'},{k:'headcorn',n:'Headcorn Airshow'}
+  ];
+  var VSMALL=[
+    {k:'abingdon',n:'Abingdon (Air) Country Show'},{k:'battleproms',n:'Battle Proms'},{k:'bristolballoon',n:'Bristol International Balloon Fiesta'},
+    {k:'capel',n:'Capel Military Show'},{k:'chatsworth',n:'Chatsworth Country Fair'},{k:'cromer',n:'Cromer Carnival Air Displays'},
+    {k:'eastkirkby',n:'East Kirkby Air Show'},{k:'elvington',n:'Elvington Large Model Airshow'},{k:'englishriviera',n:'English Riviera Airshow'},
+    {k:'falmouth',n:'Falmouth Week air display'},{k:'ggeorge',n:'G-George 1940s Weekend'},{k:'goodwoodfos',n:'Goodwood Festival of Speed'},
+    {k:'goodwoodrevival',n:'Goodwood Revival'},{k:'henstridge',n:'Henstridge Wings & Wheels'},{k:'heveningham',n:'Heveningham Hall Country Fair & Concours'},
+    {k:'icons',n:'Icons of the Sky'},{k:'jersey',n:'Jersey International Air Display'},{k:'laarally',n:'LAA Rally'},
+    {k:'lancaster',n:'Lancaster & Morecambe Armed Forces Weekend'},{k:'odyssey',n:'Military Odyssey'},{k:'northcoates',n:'North Coates Wings & Wheels'},
+    {k:'popham',n:'Popham Model Show'},{k:'rochester',n:'Rochester Airport Airshow'},{k:'scarborough',n:'Scarborough Armed Forces Day'},
+    {k:'sidmouth',n:'Sidmouth Regatta Airshow'},{k:'sleap',n:'Sleap 1940s Weekender'},{k:'stowmaries',n:'The Stow Maries Air Show'},
+    {k:'stowwheels',n:'Stow Maries Wings and Wheels'},{k:'swanage',n:'Swanage Carnival'},{k:'sywell',n:'Sywell Classic: Pistons & Props'},
+    {k:'victory',n:'The Victory Show'},{k:'wallop',n:'Wallop Wheels & Wings'},{k:'westonpark',n:'Weston Park Air International'},
+    {k:'weymouth',n:'Weymouth Air Festival'},{k:'whitby',n:'Whitby Regatta'},{k:'withernsea',n:'Withernsea Blue Light Weekend'}
+  ];
+  var VGETS=[
+    ['Your name on your work','On the site, and when we share it on Facebook and Instagram.'],
+    ['Your work stays yours','Copyright stays with you, and it comes off the site if you ask.'],
+    ['No minimum and no rota','Go to the shows you want to, when you want to.'],
+    ['Stop or pause any time','Busy season at work? Step back for a while. Just tell me.'],
+    ['Your own Volunteer Hub','Send in your work and see when it goes live, from this tab.']
+  ];
+  var vPick={roles:[],shows:[]};
+  function vOrder(list,all){var keys=all.map(function(x){return x.k;});list.sort(function(a,b){return keys.indexOf(a)-keys.indexOf(b);});}
+  function vUrl(){return 'volunteer-hub?join=1'+(vPick.roles.length?'&roles='+vPick.roles.join(','):'')+(vPick.shows.length?'&shows='+vPick.shows.join(','):'');}
+  function vSum(){
+    var r=vPick.roles.length,n=vPick.shows.length;
+    return (r||n)?'You picked '+plural(r,'role','roles')+' and '+plural(n,'show','shows')+'. You can change them on the next page.':'Nothing picked yet. That is fine, you can tick them on the next page.';
+  }
+  function vOpt(attr,x,on,sub){return '<button type="button" class="opt" '+attr+'="'+x.k+'" aria-pressed="'+on+'"><b>'+esc(x.n)+'</b>'+(sub?'<small>'+esc(x.s)+'</small>':'')+'</button>';}
+  function vUpdate(){
+    var go=document.getElementById('vGo');if(go)go.setAttribute('data-go',vUrl());
+    var sm=document.getElementById('vSum');if(sm)sm.textContent=vSum();
+    var sn=VSMALL.filter(function(x){return vPick.shows.indexOf(x.k)>=0;}).length,el=document.getElementById('vSmallN');
+    if(el){el.hidden=!sn;el.textContent=sn+' picked';}
+  }
+  function volJoin(){
+    var sn=VSMALL.filter(function(x){return vPick.shows.indexOf(x.k)>=0;}).length;
+    return '<div class="peek">'+shot('team')+'<div><p class="lead-p">If you go to the shows anyway, you could help me build the guide. It is voluntary and unpaid, so there is no pressure. Pick what you would like to do and the shows you go to, then send it over. I read every request myself.</p>'+
+        '<ul class="gets">'+VGETS.map(function(g){return '<li><b>'+esc(g[0])+'</b><span>'+esc(g[1])+'</span></li>';}).join('')+'</ul></div></div>'+
+      '<div class="box vp"><h3>What Would You Like To Do?</h3><p>Pick as many as you like.</p>'+
+        '<div class="opts" role="group" aria-label="Roles">'+VROLES.map(function(r){return vOpt('data-vrole',r,vPick.roles.indexOf(r.k)>=0,true);}).join('')+'</div>'+
+        '<h3 style="margin-top:22px">Which Shows Do You Go To?</h3><p>The shows you would cover. I would suggest starting with the one you know best.</p>'+
+        '<div class="opts" role="group" aria-label="Featured shows">'+VSHOWS.map(function(x){return vOpt('data-vshow',x,vPick.shows.indexOf(x.k)>=0);}).join('')+'</div>'+
+        '<details class="more"><summary>Smaller shows <span class="pill wait" id="vSmallN"'+(sn?'':' hidden')+'>'+sn+' picked</span></summary>'+
+          '<div class="opts" role="group" aria-label="Smaller shows">'+VSMALL.map(function(x){return vOpt('data-vshow',x,vPick.shows.indexOf(x.k)>=0);}).join('')+'</div></details>'+
+        '<div class="vgo"><p id="vSum" aria-live="polite">'+vSum()+'</p><div class="vgo-b"><button class="btn" type="button" id="vGo" data-go="'+vUrl()+'">Ask to join the team <span class="ar">→</span></button><button class="btn line" type="button" data-go="join-the-team">More about the team</button></div></div>'+
+      '</div>';
+  }
   function pTeam(){
     var t=D.team||{},a=AREAS(D).filter(function(x){return x.k==='team';})[0];
-    if(a.s==='off')return areaHead('team','Volunteer Hub','For people helping to build the guide.','join-the-team','See how to join')+
-      '<div class="peek">'+shot('team')+'<div class="join-box"><div><b>Fancy helping out?</b><p>Know a show inside out, or take a decent photo? Joining the team is voluntary, there is no minimum and you get full credit for anything you send. Once I say yes, the Volunteer Hub tab here opens up.</p></div><button class="btn" type="button" data-go="join-the-team">Join the team <span class="ar">→</span></button></div></div>';
+    if(a.s==='off')return areaHead('team','Become A Volunteer','Help build the guide at the shows you go to anyway.','join-the-team','About the team')+volJoin();
     if(a.s==='wait')return areaHead('team','Volunteer Hub','Thanks for asking to join.','volunteer-hub','Open the Volunteer Hub')+
       '<div class="empty"><b>Waiting for approval</b>I read every request myself. Once you are on the team, you can send in your work from the Volunteer Hub.</div>';
     return areaHead('team','Volunteer Hub',t.status==='paused'?'You are on a break. Come back whenever you like.':'Thanks for helping build the guide.','volunteer-hub','Open the Volunteer Hub')+
       '<div class="nums" style="--ac:#1D63B7"><div class="num"><b>'+(t.workCount||0)+'</b><span>Things sent in</span></div><div class="num"><b>'+(t.liveCount||0)+'</b><span>Live on the guide</span></div><div class="num"><b>'+(t.roles||[]).length+'</b><span>Roles</span></div><div class="num"><b>'+(t.shows||[]).length+'</b><span>Shows covered</span></div></div>'+
       ((t.roles||[]).length?'<div class="box"><h3>My Roles</h3><div class="chips">'+t.roles.map(function(r){return '<span class="chip t">'+esc(r)+'</span>';}).join('')+'</div></div>':'');
   }
+  /* trader plans, the same as PLANS on Advertise With Us */
+  var TPLANS=[
+    {n:'Static Display',p:'Free',per:'',line:'A simple card so visitors can find you.'},
+    {n:'Flypast',p:'£19',per:'a season',line:'Everything most traders need to stand out.',note:'Free for founding traders'},
+    {n:'Headliner',p:'£49',per:'a season',line:'Near the top of the list at every show you attend.'},
+    {n:'Display Team',p:'£99',per:'a season',line:'A big featured advert where people plan their day.'},
+    {n:'Finale',p:'£249',per:'a season',line:'For traders who work the whole circuit.'}
+  ];
   function pTrader(){
     var tr=D.trader||{},a=AREAS(D).filter(function(x){return x.k==='trader';})[0];
-    if(a.s==='off')return areaHead('trader','Trader Hub','For stalls and small businesses at the shows.','advertise-with-us','List your stall')+
-      '<div class="peek">'+shot('trader')+'<div class="join-box"><div><b>Run a stall at the shows?</b><p>List your business so visitors can see which shows and dates to find you at. Once your listing is in, the Trader Hub tab here opens up with everything in one place.</p></div><button class="btn" type="button" data-go="advertise-with-us">See trader plans <span class="ar">→</span></button></div></div>';
+    if(a.s==='off')return areaHead('trader','Become A Trader','For stalls and small businesses at the shows.','advertise-with-us','About trading')+
+      '<div class="peek">'+shot('trader')+'<div><p class="lead-p">Run a stall at the shows? List it in the traders directory so visitors can see which shows and dates to find you at. The Static Display plan is free.</p>'+
+        '<p class="lead-p">I check every listing before it goes live. Send it from the email you use for this account, and once it is in, this tab turns into your Trader Hub.</p></div></div>'+
+      '<div class="ph-t" style="margin-top:24px"><div><h2>The Plans</h2><p>Every plan is for the whole season. You pick yours on the form.</p></div></div>'+
+      '<ul class="plans">'+TPLANS.map(function(x){return '<li><b>'+esc(x.n)+'</b><span class="pr">'+esc(x.p)+(x.per?' <small>'+esc(x.per)+'</small>':'')+'</span><p>'+esc(x.line)+'</p>'+(x.note?'<span class="pn">'+esc(x.note)+'</span>':'')+'</li>';}).join('')+'</ul>'+
+      '<div class="vgo"><p>Fill in the form with your shows and dates, and pick your plan.</p><div class="vgo-b"><button class="btn" type="button" data-go="advertise-with-us">List my stall <span class="ar">→</span></button></div></div>';
     return areaHead('trader','Trader Hub',(tr.name||'Your listing')+(a.s==='wait'?', waiting for a check.':'.'),'trader-hub','Open the Trader Hub')+
       '<div class="nums" style="--ac:#C2255C"><div class="num"><b style="font-size:24px">'+esc(tr.planName||'Free')+'</b><span>Plan</span></div><div class="num"><b>'+(tr.showCount||0)+'</b><span>Shows listed</span></div><div class="num"><b style="font-size:24px">'+esc(a.pill)+'</b><span>Status</span></div><div class="num"><b style="font-size:24px">'+esc(tr.name||'')+'</b><span>Business</span></div></div>';
   }
@@ -909,10 +1070,22 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
         '<div><span>Log In Email</span><b>'+esc(a.email||'Hidden')+'</b></div>'+
         '<div><span>Member Since</span><b>'+esc(d8(a.created)||'')+'</b></div>'+
         '<div><span>Profile Name</span><b>'+esc(a.name)+'</b></div></div>'+
-        '<p style="margin-top:14px">To change your password, log out and choose Forgot password on the log in window. It sends you a link by email.</p>'+
+        '<p style="margin-top:14px">This one account is your log in for every part of the site. To change your password, log out and choose Forgot password on the log in window. It sends you a link by email.</p>'+
         '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" data-act="edit">Edit profile</button><button class="btn sm red" type="button" data-act="logout">Log out</button></div></div>'+
-      privacyBox()+membersBox()+soundBox()+'<div class="box"><h3>Your Details</h3><p>Your profile name, photo, area and bio show to other members on the forum. Your email never does.</p><p>Want your account or anything you have posted taken off? Drop me a message and I will sort it for you.</p>'+
-        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm line" type="button" data-go="policies">Privacy policy</button><button class="btn sm line" type="button" data-go="contact-us">Contact the guide</button></div></div></div>';
+      aboutBox()+privacyBox()+membersBox()+soundBox()+'<div class="box"><h3>Your Details</h3><p>Your profile name, photo, area and bio show to other members on the forum. Your email never does.</p><p>Want your account or anything you have posted taken off? Drop me a message and I will sort it for you.</p>'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm line" type="button" data-go="policies">Privacy policy</button><button class="btn sm line" type="button" data-go="contact-us">Contact the guide</button></div></div></div>'+
+      '<div class="sub-sec">'+pContact()+'</div>';
+  }
+  /* admin tab: only shows when the backend says this account is a forum or team admin */
+  var ADMIN=[
+    ['site-admin','Command Centre','Traffic, traders, forum reports and page checks.'],
+    ['site-admin?view=board','Admin Board','Plans, sign ups, the weekly log and ideas.'],
+    ['team-admin','Team Admin','Volunteer requests and the work they send in.'],
+    ['trader-admin','Trader Admin','Trader listings and changes waiting for a check.']
+  ];
+  function pAdmin(){
+    return '<div class="ph-t"><div><h2>Admin</h2><p>Only admins see this tab.</p></div></div>'+
+      '<ul class="adm">'+ADMIN.map(function(x){return '<li><button type="button" data-go="'+x[0]+'"><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span><i class="ar" aria-hidden="true">→</i></button></li>';}).join('')+'</ul>';
   }
 
 
@@ -999,7 +1172,7 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
   function pNotes(){
     var all=D.notifications||[],list=nFilter==='all'?all:all.filter(function(n){return n.kind===nFilter;});
     var kinds=['all','hub','forum','team','trader'].filter(function(k){return k==='all'||all.some(function(n){return n.kind===k;});});
-    return '<div class="ph-t"><div><h2>Notifications</h2><p>Everything new across your account, from show updates to replies on your posts.</p></div></div>'+
+    return '<div class="ph-t"><div><h2>Notifications</h2><p>Everything new across your account, from show updates to replies on your posts.</p></div><button class="btn sm line" type="button" data-act="notes">Close</button></div>'+
       '<div class="nf">'+kinds.map(function(k){return '<button type="button" data-nf="'+k+'" aria-pressed="'+(nFilter===k)+'">'+(k==='all'?'Everything':NK[k][2])+'</button>';}).join('')+'</div>'+
       (list.length?'<ul class="nl">'+list.map(function(n){var c=NK[n.kind]||NK.hub;return '<li class="'+(n.read?'':'new')+'" style="--ac:'+c[0]+'"><span class="ai">'+svg(c[1])+'</span><div><b>'+esc(n.heading)+'</b><p>'+esc(n.body)+'</p><small>'+esc(c[2])+(n.created?', '+esc(d8(n.created)):'')+'</small></div>'+(n.link?'<button class="btn sm line" type="button" data-go="'+esc(String(n.link).replace(/^\//,''))+'">Open</button>':'')+'</li>';}).join('')+'</ul>'
        :'<div class="empty"><b>All quiet</b>Show updates, replies and likes will appear here.</div>')+
@@ -1121,7 +1294,9 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
     var cg=e.target.closest('#cmGo');if(cg){e.preventDefault();var mm=document.getElementById('cmM').value.trim(),er=document.getElementById('cmE');if(mm.length<3){er.textContent='Add a few words to your message first.';er.hidden=false;return;}er.hidden=true;var c=cmBuild();var href='mailto:'+MAIL+'?subject='+encodeURIComponent(c.subject)+'&body='+encodeURIComponent(c.body);try{window.top.location.href=href;}catch(x){location.href=href;}return;}
     var cc=e.target.closest('#cmCopy');if(cc){var c2=cmBuild(),txt='To: '+MAIL+'\nSubject: '+c2.subject+'\n\n'+c2.body;var ok=function(){document.getElementById('cmOk').hidden=false;};try{navigator.clipboard.writeText(txt).then(ok,function(){});}catch(x){}return;}
     var tr=e.target.closest('[data-try]');if(tr){var was=SFX.isOn();if(!was)SFX.set(true);SFX[tr.getAttribute('data-try')]();if(!was)SFX.set(false);return;}
-    var nf=e.target.closest('[data-nf]');if(nf){nFilter=nf.getAttribute('data-nf');showTab('notes',false);return;}
+    var nf=e.target.closest('[data-nf]');if(nf){nFilter=nf.getAttribute('data-nf');renderNotes();return;}
+    var vr=e.target.closest('[data-vrole],[data-vshow]');if(vr){var isR=vr.hasAttribute('data-vrole'),k=vr.getAttribute(isR?'data-vrole':'data-vshow'),L=isR?vPick.roles:vPick.shows,i=L.indexOf(k);
+      if(i>=0)L.splice(i,1);else L.push(k);vOrder(L,isR?VROLES:VSHOWS.concat(VSMALL));vr.setAttribute('aria-pressed',i<0);if(D)SFX.key();vUpdate();return;}
     var lk=e.target.closest('[data-look]');if(lk){setLook(lk.getAttribute('data-look'),true);if(document.getElementById('panel'))showTab(tab,false);return;}
     var t=e.target.closest('[data-act],[data-go],[data-tab],[data-tab-go]');if(!t)return;
     if(t.hasAttribute('data-tab')){showTab(t.getAttribute('data-tab'),false);return;}
@@ -1130,6 +1305,7 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
     var a=t.getAttribute('data-act');
     if(a==='login'||a==='signup'){api('login',{mode:a}).then(render,function(err){outView(err.message);});}
     if(a==='logout'){api('logout').then(function(){toast('You are logged out.');load();});}
+    if(a==='notes')toggleNotes();
     if(a==='edit')edit();
     if(a==='photo')photo();
     if(a==='public')publicView();
@@ -1154,10 +1330,14 @@ html.hud .dm-o label:has(input:checked){background:rgba(95,227,220,.12);border-c
     if(n!==null){e.preventDefault();showTab(all[n].getAttribute('data-tab'),true);}
   });
 
-  function render(d){D=d;if(!d||!d.loggedIn){outView();}else{inView();}setLook(look,false);}
+  function render(d){
+    if(d&&d.openTab&&!siteTab){siteTab=true;if(normTab(d.openTab))tab=normTab(d.openTab);}
+    D=d;if(!d||!d.loggedIn){outView();}else{inView();}setLook(look,false);
+  }
   function load(){api('me').then(render,function(err){outView(err.message);});}
 
-  try{var h=(location.hash||'').slice(1);if(/^[a-z]+$/.test(h))tab=h;}catch(e){}
+  try{var h=(location.hash||'').slice(1);if(normTab(h)){tab=normTab(h);openNotes=h==='notes';}}catch(e){}
+  try{var q=new URLSearchParams(location.search).get('tab');if(normTab(q))tab=normTab(q);}catch(e){}
   if(!LIVE){
     document.getElementById('demo').hidden=false;
     document.getElementById('demoIn').onclick=function(){demoIn=true;load();};

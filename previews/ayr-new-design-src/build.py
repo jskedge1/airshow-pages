@@ -166,6 +166,7 @@ def main():
     html = html[:end] + tail + html[end:]
 
     html = re.sub(r"@@BLOB(\d+)@@", lambda mm: blobs[int(mm.group(1))], html)
+    import sys as _ws_sys; _ws_sys.path.insert(0, str(ROOT / 'previews')); from wixsafe import wix_safe; html = wix_safe(html)   # so the styles also work inside the live site (see previews/wixsafe.py). Left out until 3 Dec 2026, so a rebuild on 29 Nov put the old look back on the live Ayr page
     import importlib.util as _iu; _sp = _iu.spec_from_file_location("tools_styles_first", ROOT / "tools-styles-first.py"); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m); html = _m.styles_first(html)[0]   # styles at the top so the page draws right while loading (tools-styles-first.py)
     _sp2 = _iu.spec_from_file_location("tools_extract_photos", ROOT / "tools-extract-photos.py"); _m2 = _iu.module_from_spec(_sp2); _sp2.loader.exec_module(_m2); html = _m2.extract(html, ROOT / "camping-layout" / "img")[0]   # photos as their own files so the page stays small (tools-extract-photos.py)
     OUT.write_text(html, encoding="utf8")

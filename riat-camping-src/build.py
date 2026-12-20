@@ -14,6 +14,7 @@ import json
 import re
 import math
 import pathlib
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "riat-camping-src" / "sites"
@@ -1167,14 +1168,14 @@ def nav_links(items):
     return "".join(f'<li><a href="{e(i[0])}"{(" target=" + chr(34) + i[2] + chr(34)) if len(i) > 2 else ""}>{e(i[1])}</a></li>' for i in items)
 
 
-def header(photo, nav_items, title, crumbs, tags="", button=None):
+def header(photo, nav_items, title, crumbs, tags="", button=None, side=""):
     """Photo header: logo and menu on the photo, then the page title and breadcrumb."""
     nav = nav_links(nav_items)
     btn = f'<a class="btn or inv" href="{e(button[0])}"{button[2] if len(button) > 2 else ""}>{e(button[1])}</a>' if button else ""
     cr = f'{icon("chev")}'.join(f'<a href="{e(h)}" target="{t}">{e(l)}</a>' if h else f'<span>{e(l)}</span>' for l, h, t in crumbs)
     bg = f" style=\"background-image:url('{e(photo)}')\"" if photo else ""
     return (f'<header class="hd"{bg}><div class="wrap"><nav class="nav" aria-label="On this page">{logo()}<ul>{nav}</ul>{btn}</nav>'
-            f'<div class="ttl">{tags}<h1>{e(title)}</h1><p class="crumbs">{cr}</p></div></div></header>')
+            f'<div class="ttl{" has-side" if side else ""}">{side}{tags}<h1>{e(title)}</h1><p class="crumbs">{cr}</p></div></div></header>')
 
 
 def home_header(nav_items, n):
@@ -1219,15 +1220,16 @@ document.addEventListener('click',function(ev){var a=ev.target.closest?ev.target
 </script>"""
 
 
-def site_strip(live, current=None):
-    """The campsite links: home first, then one per campsite page."""
+def site_strip(live, current=None, aircraft=True):
+    """The campsite links: home first, then one per campsite page. aircraft=False leaves out the line-up tab."""
     h, t = home_href()
     on = " on" if current == "home" else ""
     out = ['<nav class="strip" aria-label="RIAT campsites"><div class="wrap"><span class="lab">Campsites</span>',
            f'<a class="st{on}" href="{e(h)}" target="{t}"{" aria-current=page" if on else ""}>All campsites</a>']
     ah, at = aircraft_href()
     on = " on" if current == "aircraft" else ""
-    out.append(f'<a class="st ac{on}" href="{e(ah)}" target="{at}"{" aria-current=page" if on else ""}>{icon("planex")}Aircraft line-up</a>')
+    if aircraft:
+        out.append(f'<a class="st ac{on}" href="{e(ah)}" target="{at}"{" aria-current=page" if on else ""}>{icon("planex")}Aircraft line-up</a>')
     for s in live:
         href, tgt = page_href(s)
         on = " on" if current == s["slug"] else ""
@@ -1240,12 +1242,12 @@ def site_strip(live, current=None):
 
 
 SHOW_WEEK = [  # (day of July 2027, weekday, title, line, show day?) from the live RIAT page
-    (14, "Wed", "Park & View", "A Park & View day before the show. Enclosure locations are still to be revealed.", False),
-    (15, "Thu", "Park & View", "Another Park & View day, the day before the show opens.", False),
+    (14, "Wed", "Park & View", "A Park & View day before the show, 07:30 to 19:30. Tickets are off sale for now, and enclosure locations are still to be revealed.", False),
+    (15, "Thu", "Park & View", "Another Park & View day, the day before the show opens. This one has sold out.", False),
     (16, "Fri", "Show day one", "A four hour plus flying display. Car parks open at 06:00.", True),
     (17, "Sat", "Show day two", "A seven hour plus flying display. Car parks open at 06:00.", True),
     (18, "Sun", "Show day three", "A seven hour plus flying display. Car parks open at 06:00.", True),
-    (19, "Mon", "Park & View", "A Park & View day after the show.", False),
+    (19, "Mon", "Park & View", "A Park & View day after the show. This one has sold out.", False),
 ]
 
 
@@ -1454,11 +1456,16 @@ def fleet_card(s):
     kinds = [KINDS[k] for k in KINDS if k in tags]
     facts = [("pin", f"{d} away" if d else "Ask for distance", True),
              ("tent", (kinds[0] if len(kinds) == 1 else f"{len(kinds)} pitch types") if kinds else "Ask for pitches", True),
-             ("shower", "Hot showers", bool(fac_state(fac.get("hot-showers"))[0])),
+             ("shower", "Hot showers", fac_state(fac.get("hot-showers"))[0], "Ask about showers"),
              ("bolt", "Electric hook up", "hookup" in tags),
-             ("dog", "Dogs welcome", "dogs" in tags),
+             ("dog", "Dogs welcome", fac_state(fac.get("dogs"))[0], "Ask about dogs"),
              ("bus", "Shuttle to the show", "shuttle" in tags)]
-    lis = "".join(f'<li{"" if ok else " class=no"}>{icon(ic)}<span>{e(lab) if ok else "No " + e(lab[0].lower() + lab[1:])}</span></li>' for ic, lab, ok in facts)
+
+    def fact(ic, lab, ok, ask=""):
+        # ok is None when the owner has not said: ask rather than show a no
+        text = lab if ok else (ask if ok is None and ask else "No " + lab[0].lower() + lab[1:])
+        return f'<li{"" if ok else " class=no"}>{icon(ic)}<span>{e(text)}</span></li>'
+    lis = "".join(fact(*f) for f in facts)
     fp = from_price(s)
     price = f'<span class="pr">{e(fp[1])}<small>/night</small></span>' if fp else '<span class="pr"><small>Ask for prices</small></span>'
     return (f'<article class="fc" data-area="{e(s["area"])}" data-tags="{" ".join(sorted(tags))}">'
@@ -1746,7 +1753,85 @@ def build_home(live, ac_data=None):
 
 
 # ---------------------------------------------------------------- campsite page
+# ---------------------------------------------------------------- camping touches on campsite pages
+# Line drawings for the corner of each price card, one per kind of pitch, drawn in a 100 x 80 box.
+PITCH_ART = {
+    "tent": '<path d="M2 72H98"/><path d="M8 72L50 18L92 72"/><path d="M50 18V72M38 72L50 44L62 72"/><path d="M3 72L18 56M97 72L82 56"/>',
+    "glamping": '<path d="M2 72H98"/><path d="M8 72Q16 46 50 16Q84 46 92 72"/><path d="M50 16V5L63 9L50 13"/><path d="M41 72Q50 46 59 72"/><path d="M20 72L28 56M80 72L72 56"/>',
+    "van": '<path d="M2 72H98"/><path d="M8 62V30Q8 22 16 22H64L86 44V62Z"/><path d="M16 30H38V40H16ZM46 30H63L73 40H46Z"/><path d="M8 48H86"/><circle cx="27" cy="63" r="8"/><circle cx="69" cy="63" r="8"/>',
+    "caravan": '<path d="M2 72H98"/><rect x="6" y="26" width="72" height="38" rx="9"/><path d="M78 56H96"/><path d="M16 36H34V46H16ZM52 36H66V64"/><circle cx="38" cy="64" r="8"/>',
+}
+
+
+def pitch_art(kind):
+    return (f'<svg class="pic" viewBox="0 0 100 80" aria-hidden="true" focusable="false">{PITCH_ART.get(kind, PITCH_ART["tent"])}</svg>')
+
+
+def bunting_svg():
+    """One swag of bunting, 300 px wide, as a data URI that repeats along a strip."""
+    cols = ["#D74949", "#F2B233", "#32B4AF", "#00A6E2", "#6950A1", "#2BA84A"]
+    x1, y1, mx, my, x2, y2 = 0, 4, 150, 34, 300, 4
+    out = [f'<path d="M{x1} {y1}Q{mx} {my} {x2} {y2}" fill="none" stroke="#13293C" stroke-width="1.6"/>']
+    for i, col in enumerate(cols):
+        k = (i + .5) / len(cols)
+        x = (1 - k) ** 2 * x1 + 2 * (1 - k) * k * mx + k ** 2 * x2
+        y = (1 - k) ** 2 * y1 + 2 * (1 - k) * k * my + k ** 2 * y2
+        out.append(f'<path d="M{x - 13:.1f} {y - 1:.1f}L{x + 13:.1f} {y - 1:.1f}L{x:.1f} {y + 24:.1f}Z" fill="{col}"/>')
+    return "data:image/svg+xml," + urllib.parse.quote(f'<svg xmlns="http://www.w3.org/2000/svg" width="300" height="50" viewBox="0 0 300 50">{"".join(out)}</svg>')
+
+
+CAMPFIRE = ('<svg class="fire" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+            '<ellipse class="glow" cx="32" cy="54" rx="28" ry="7"/>'
+            '<path class="f1" d="M18 54Q12 36 24 24Q24 34 30 34Q26 18 36 8Q38 22 44 28Q52 38 46 54Z"/>'
+            '<path class="f2" d="M24 54Q20 42 30 34Q31 42 36 42Q36 34 40 30Q46 42 40 54Z"/>'
+            '<path class="logs" d="M10 58L54 50M10 50L54 58"/></svg>')
+
+TENT_MARK = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E"
+             "%3Cpath d='M12 3L1 21h9l2-5 2 5h9z'/%3E%3C/svg%3E")
+
 SITE_CSS = r"""
+/* news panel: the guide working with this campsite */
+.partner{padding:72px 0}
+.pt{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:#fff;box-shadow:0 24px 48px -30px rgba(19,41,60,.55)}
+.pt-l{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:76px 32px 44px;text-align:center;
+ background-color:var(--navy);background-image:radial-gradient(1.6px 1.6px at 24px 30px,rgba(255,255,255,.5),transparent 2px),radial-gradient(1.2px 1.2px at 120px 84px,rgba(255,255,255,.4),transparent 2px),radial-gradient(1.8px 1.8px at 190px 18px,rgba(255,255,255,.45),transparent 2px),radial-gradient(1.4px 1.4px at 210px 120px,rgba(255,255,255,.4),transparent 2px);background-size:240px 170px}
+.pt-guide{width:min(250px,80%);height:auto}
+.pt-and{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--or);color:#fff;font:700 28px/1 "Barlow",sans-serif}
+.pt-camp{width:170px;height:170px;border-radius:50%;box-shadow:0 16px 34px -14px rgba(0,0,0,.6)}
+.pt-name{color:#fff;font-size:26px}
+.pt-yr{margin-top:6px;color:var(--teal);font:700 18px/1 "Barlow",sans-serif;letter-spacing:.14em}
+.pt-r{padding:56px clamp(24px,4.5vw,60px)}
+.pt-r .h{font-size:clamp(30px,3.6vw,42px)}
+.pt-r .btns{margin-top:28px}
+@media (max-width:900px){.pt{grid-template-columns:1fr}.pt-l{padding:64px 24px 36px}.pt-camp{width:130px;height:130px}.pt-r{padding:40px 24px 44px}}
+/* the campsite's own logo on the header photo, and its ratings under the about text */
+.ttl.has-side{position:relative;padding-right:230px}
+.camplogo{position:absolute;right:0;top:50%;width:190px;height:190px;margin-top:-95px;border-radius:50%;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);animation:rise .8s .25s both}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:0 0 28px}
+.badge{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--amber);padding:14px 18px 14px 14px;box-shadow:0 14px 28px -24px rgba(19,41,60,.6)}
+.badge img{width:84px;height:84px;object-fit:contain;flex:none}
+.badge p{font-size:16px;line-height:1.45;color:var(--body)}
+.badge b{display:block;color:var(--ink);font-size:18px;line-height:1.25;margin-bottom:2px}
+@media (max-width:720px){.ttl.has-side{padding-right:0}.camplogo{position:static;display:block;width:96px;height:96px;margin:0 0 18px}}
+/* camping touches: tent mark on the red kickers, bunting, a campsite skyline, pitch drawings, a campfire */
+.kick::before{content:"";display:inline-block;width:.78em;height:.78em;margin:0 .38em .08em 0;vertical-align:baseline;background:currentColor;-webkit-mask:url("TENT_MARK") center/contain no-repeat;mask:url("TENT_MARK") center/contain no-repeat}
+.has-bunting{position:relative}
+.bunting{position:absolute;top:0;left:0;right:0;height:50px;background:url('BUNTING') 0 0/300px 50px repeat-x;pointer-events:none;transform-origin:50% 0;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-.25deg)}to{transform:rotate(.25deg)}}
+.sky.camp{height:120px;background:#fff}
+.price{overflow:hidden}
+.prices .price{padding-bottom:100px}
+.price>*:not(.pic):not(.flag){position:relative}
+.price .pic{position:absolute;right:-6px;bottom:-4px;width:122px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.09;transition:opacity .4s,stroke .4s,transform .5s cubic-bezier(.22,.61,.36,1)}
+.price:hover .pic{opacity:.32;stroke:var(--teal);transform:translateX(-6px)}
+.bookpanel{background-color:var(--navy);background-image:radial-gradient(1.6px 1.6px at 24px 30px,rgba(255,255,255,.55),transparent 2px),radial-gradient(1.2px 1.2px at 120px 84px,rgba(255,255,255,.4),transparent 2px),radial-gradient(1.8px 1.8px at 190px 18px,rgba(255,255,255,.5),transparent 2px),radial-gradient(1.2px 1.2px at 70px 140px,rgba(255,255,255,.35),transparent 2px),radial-gradient(1.4px 1.4px at 210px 120px,rgba(255,255,255,.45),transparent 2px);background-size:240px 170px}
+.bookpanel .fire{width:58px;height:58px;margin-bottom:12px;overflow:visible}
+.fire .glow{fill:#F2B233;opacity:.18}
+.fire .f1{fill:#F2B233;transform-origin:32px 54px;animation:flick 1.6s ease-in-out infinite alternate}
+.fire .f2{fill:#D74949;transform-origin:32px 54px;animation:flick 1.1s ease-in-out infinite alternate-reverse}
+.fire .logs{stroke:#B98B56;stroke-width:5;stroke-linecap:round}
+@keyframes flick{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.94,1.06) skewX(2deg)}100%{transform:scale(1.03,.95) skewX(-2deg)}}
+@media (max-width:720px){.sky.camp{height:80px}.bunting{background-size:220px 37px;height:37px}.price .pic{width:100px}.prices .price{padding-bottom:86px}}
 .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
 .price{position:relative;background:var(--navy);color:#fff;padding:38px 32px 30px}
 .price .flag{position:absolute;top:0;right:0;background:var(--purple);color:#fff;font:700 16px/1 "Barlow",sans-serif;padding:7px 12px}
@@ -1825,6 +1910,7 @@ SITE_CSS = r"""
   .dates div:nth-child(even){border-left:1px solid var(--line)}
 }
 """
+SITE_CSS = SITE_CSS.replace("TENT_MARK", TENT_MARK).replace("BUNTING", bunting_svg())
 
 
 def build_site(s, live, ac_data=None):
@@ -1839,6 +1925,7 @@ def build_site(s, live, ac_data=None):
     tags = site_tags(s)
     h, t = home_href()
     o_from, o_to = july_day(dates.get("open")), july_day(dates.get("close"))
+    show_ac = not s.get("hideAircraft")  # "hideAircraft": true leaves the aircraft line-up tab and band off this page
 
     def ph(i, fallback):
         p = photos[i] if len(photos) > i else None
@@ -1862,6 +1949,24 @@ def build_site(s, live, ac_data=None):
     elif fp:
         feats.append(("Pitches", f"From {fp[1]} {fp[2]}"))
     feat_html = "".join(f'<div><h3><i>{icon("chev")}</i>{e(k)}</h3><p>{e(v)}</p></div>' for k, v in feats[:4])
+    badges = "".join(f'<div class="badge"><img src="{e(b["src"])}" alt="{e(b.get("alt"))}" loading="lazy" decoding="async">'
+                     f'<p><b>{e(b.get("title"))}</b>{e(b.get("text"))}</p></div>' for b in s.get("badges", []) if b.get("src"))
+    badges = f'<div class="badges">{badges}</div>' if badges else ""
+    lg = s.get("logo") or {}
+    pt = s.get("partner") or {}
+    partner = ""
+    if pt.get("title"):
+        camp_logo = (f'<img class="pt-camp" src="{e(lg["src"])}" alt="{e(lg.get("alt") or s["name"] + " logo")}" loading="lazy" decoding="async">'
+                     if lg.get("src") else f'<b class="pt-name">{e(s["name"])}</b>')
+        partner = (f'<section class="sec tint partner" id="news" aria-label="{e(pt["title"])}"><div class="wrap"><div class="pt">'
+                   f'<div class="pt-l" aria-hidden="true"><div class="bunting"></div><img class="pt-guide" src="{LOGO}" alt="" decoding="async">'
+                   f'<span class="pt-and">+</span>{camp_logo}<p class="pt-yr">RIAT 2027</p></div>'
+                   f'<div class="pt-r"><span class="kick">{e(pt.get("kick"))}</span><h2 class="h">{e(pt["title"])}</h2>'
+                   + "".join(f'<p class="lede">{e(x)}</p>' for x in pt.get("text", []) if x)
+                   + '<div class="btns"><a class="btn or" href="#book">Book your space</a><a class="btn nv" href="#pitches">See pitches and prices</a></div>'
+                   f'</div></div></div></section>')
+    side = (f'<img class="camplogo" src="{e(lg["src"])}" alt="{e(lg.get("alt") or s["name"] + " logo")}" decoding="async">'
+            if lg.get("src") else "")
     p0 = ph(0, ("field-sunny.jpg", "Pitches along the edge of a sunny camping field"))
     if d:
         num, unit = d.split(" ", 1)
@@ -1874,7 +1979,7 @@ def build_site(s, live, ac_data=None):
     for p in s.get("pitches", []):
         k = p.get("kind") if p.get("kind") in KINDS else "tent"
         price = f'<p class="big">{e(p.get("price"))}<small>{e(p.get("per"))}</small></p>' if p.get("price") else ""
-        price_html.append(f'<article class="price"><span class="flag">{e(KINDS[k])}</span><h3>{e(p.get("name"))}</h3>{price}'
+        price_html.append(f'<article class="price">{pitch_art(k)}<span class="flag">{e(KINDS[k])}</span><h3>{e(p.get("name"))}</h3>{price}'
                           f'{chev_list([p.get("size"), p.get("includes"), p.get("note")])}</article>')
     date_rows = [("Opens", dates.get("open")), ("Closes", dates.get("close")), ("Minimum stay", dates.get("minNights")),
                  ("Arrive", dates.get("arrive")), ("Leave", dates.get("leave"))]
@@ -1948,7 +2053,7 @@ def build_site(s, live, ac_data=None):
     # photos
     gal = "".join(f'<figure><img src="{e(p["src"])}" alt="{e(p.get("alt"))}" loading="lazy" decoding="async">'
                   f'{"<figcaption>" + e(p["caption"]) + "</figcaption>" if p.get("caption") else ""}</figure>'
-                  for p in photos[:6])
+                  for p in photos[:9])
     gallery = (f'<section class="sec" id="photos" aria-label="Photos"><div class="wrap">{sec_head("Photos", "Around The Site")}'
                f'<div class="gal">{gal}</div></div></section>') if len(photos) > 1 else ""
 
@@ -1973,9 +2078,10 @@ def build_site(s, live, ac_data=None):
     body = f"""{head(title, desc, SITE_CSS, SITE + s["wixPath"] if s.get("wixPath") else "")}
 {sample_bar}
 {top_bar()}
-{header(p0[0] if photos else IMG + "hero-flyby.jpg", nav, s["name"], [("RIAT", SITE + RIAT_WIX, "_top"), ("Camping", h, t), (s["name"], "", "")], tags=tagrow, button=("#book", "Book"))}
-{site_strip(live if s in live else live + [s], s["slug"])}
+{header(p0[0] if photos else IMG + "hero-flyby.jpg", nav, s["name"], [("RIAT", SITE + RIAT_WIX, "_top"), ("Camping", h, t), (s["name"], "", "")], tags=tagrow, button=("#book", "Book"), side=side)}
+{site_strip(live if s in live else live + [s], s["slug"], aircraft=show_ac)}
 <main>
+{partner}
 <section class="sec" id="about" aria-label="About the site">
   <div class="wrap about">
     <div class="ab-ph{"" if len(photos) > 1 else " one"}"><img class="p1" src="{e(p0[0])}" alt="{e(p0[1])}" decoding="async">
@@ -1987,12 +2093,14 @@ def build_site(s, live, ac_data=None):
       {"<p class=lede style=color:var(--ink);font-weight:500>" + e(s["tagline"]) + "</p>" if s.get("tagline") else ""}
       {about}
       <div class="feat">{feat_html}</div>
+      {badges}
       <div class="btns"><a class="btn or" href="#book">How to book</a><a class="btn nv" href="#getting-there">Getting to the show</a></div>
       {owner}
     </div>
   </div>
 </section>
 
+<div class="sky camp">{camp_scene()}</div>
 <section class="sec tint" id="pitches" aria-label="Pitches and prices">
   <div class="wrap">
     {sec_head("Show week 2027", "Pitches And Prices", "Prices are as given by the campsite. I would check the latest when you book.")}
@@ -2001,7 +2109,8 @@ def build_site(s, live, ac_data=None):
   </div>
 </section>
 
-<section class="sec" id="facilities" aria-label="Facilities">
+<section class="sec has-bunting" id="facilities" aria-label="Facilities">
+  <div class="bunting" aria-hidden="true"></div>
   <div class="wrap">
     {sec_head("On site in show week", "Facilities And Good To Know")}
     <div class="facs">{"".join(groups) or "<p>Facility details coming soon.</p>"}</div>
@@ -2036,6 +2145,7 @@ def build_site(s, live, ac_data=None):
   <div class="formrow">
     <img src="{e(p2[0])}" alt="{e(p2[1])}" loading="lazy" decoding="async">
     <div class="bookpanel">
+      {CAMPFIRE}
       <h2>Book With {e(s["name"])}</h2>
       <p>You book direct with the campsite. The guide does not take bookings or payments.</p>
       {full}{acts_html}{offer}{terms}
@@ -2043,7 +2153,8 @@ def build_site(s, live, ac_data=None):
     <img src="{e(p3[0])}" alt="{e(p3[1])}" loading="lazy" decoding="async">
   </div>
 </section>
-<section class="sec tint" id="before" aria-label="Before you book">
+<section class="sec tint has-bunting" id="before" aria-label="Before you book">
+  <div class="bunting" aria-hidden="true"></div>
   <div class="wrap">
     {sec_head("Before you book", "Six Things I Would Check", "Show week is busy, so these are the things I would ask any campsite before paying.")}
     <div class="bcheck">
@@ -2057,7 +2168,7 @@ def build_site(s, live, ac_data=None):
   </div>
 </section>
 {gallery}
-{aircraft_band(ac_data, ROOT_GH + "camping-layout/img/riat-f16-danish.webp", slim=True)}
+{aircraft_band(ac_data, ROOT_GH + "camping-layout/img/riat-f16-danish.webp", slim=True) if show_ac else ""}
 {more}
 </main>
 {footer(live, last_tint)}

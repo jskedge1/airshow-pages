@@ -4,11 +4,23 @@
 // The Team collections only let admins read or write directly, so volunteers only ever see and change their own work,
 // and only an account with the Admin role can see the queue, switch people on or put work live.
 // Made 3 Nov 2026. Answers use the same shapes as the example data in team-api.js.
+// 15 Dec 2026: Wix Triggered Emails for new sign ups, new work, welcome and notes (see EMAILS below).
 
 import { Permissions, webMethod } from "wix-web-module";
 import wixData from "wix-data";
 import { currentMember } from "wix-members-backend";
 import { mediaManager } from "wix-media-backend";
+import { triggeredEmails, contacts } from "wix-crm-backend";
+
+// Triggered email IDs, from the Wix dashboard (Marketing, Triggered Emails, or Developer Tools, Triggered Emails).
+// Leave an ID empty and that email is skipped quietly. The variables each template uses are in the README.
+//   newSignup: to Jack when someone asks to join. Variables: name, email, roles, shows, message
+//   newWork:   to Jack when a volunteer sends work. Variables: name, kind, title, show, link
+//   welcome:   to the volunteer when Jack switches them on. Variables: firstName, hubLink
+//   message:   to the volunteer when Jack saves a note with "Email it too" ticked. Variables: firstName, text
+const EMAILS = { newSignup: "Vds2QrP", newWork: "Vds2l3O", welcome: "Vds329p", message: "Vds3Szf" };
+const JACK_EMAIL = "contactus@ukairshowguide.co.uk";
+const HUB_LINK = "https://www.ukairshowguide.co.uk/volunteer-hub";
 
 const C = { vols: "TeamVolunteers", work: "TeamWork", requests: "TeamRequests", notes: "TeamNotes", log: "TeamLog" };
 const OPTS = { suppressAuth: true };
@@ -16,7 +28,10 @@ const ADMIN_ROLE_ID = "00000000-0000-0000-0000-000000000001";
 const MAX_PHOTO_BYTES = 6 * 1024 * 1024;
 const MAX_SENDS_PER_DAY = 40;
 
-const SHOWS = ["Royal International Air Tattoo", "The RAF Air Show", "IWM Duxford Air Shows", "Shuttleworth Air Shows", "Little Gransden Air and Car Show", "Eastbourne Airshow", "Clacton Air Show", "Wales Air Show", "Midlands Air Festival", "Blackpool Air Show", "Southport Air Show", "International Ayr Show", "Headcorn Airshow"];
+const SHOWS = ["Royal International Air Tattoo", "The RAF Air Show", "IWM Duxford Air Shows", "Shuttleworth Air Shows", "Little Gransden Air and Car Show", "Eastbourne Airshow", "Clacton Air Show", "Wales National Airshow", "Midlands Air Festival", "Blackpool Air Show", "Southport Air Show", "International Ayr Show", "Headcorn Airshow"];
+/* the smaller shows and local displays (T.SMALL_SHOWS in team-demo.js). Volunteers can pick these as well as the featured shows */
+const SMALL_SHOWS = ["Abingdon (Air) Country Show", "Battle Proms", "Bristol International Balloon Fiesta", "Capel Military Show", "Chatsworth Country Fair", "Cromer Carnival Air Displays", "East Kirkby Air Show", "Elvington Large Model Airshow", "English Riviera Airshow", "Falmouth Week air display", "G-George 1940s Weekend", "Goodwood Festival of Speed", "Goodwood Revival", "Henstridge Wings & Wheels", "Heveningham Hall Country Fair & Concours", "Icons of the Sky", "Jersey International Air Display", "LAA Rally", "Lancaster & Morecambe Armed Forces Weekend", "Military Odyssey", "North Coates Wings & Wheels", "Popham Model Show", "Rochester Airport Airshow", "Scarborough Armed Forces Day", "Sidmouth Regatta Airshow", "Sleap 1940s Weekender", "The Stow Maries Air Show", "Stow Maries Wings and Wheels", "Swanage Carnival", "Sywell Classic: Pistons & Props", "The Victory Show", "Wallop Wheels & Wings", "Weston Park Air International", "Weymouth Air Festival", "Whitby Regatta", "Withernsea Blue Light Weekend"];
+const ALL_SHOWS = SHOWS.concat(SMALL_SHOWS);
 const ROLES = ["Airshow expert", "Photographer", "Videographer", "Blogger or reviewer", "Social media helper", "YouTuber, vlogger or TikToker", "Plane spotting lead", "Organiser liaison"];
 const KINDS = { photo: "photos", video: "a video", review: "a review", tips: "show tips", arrivals: "an arrivals report", social: "a post idea" };
 const VOL_STATUS = ["waiting", "active", "paused"];
@@ -56,8 +71,13 @@ function cleanLink(value) {
   return v;
 }
 
+/* older names for a show, so a tick saved under the old name still counts */
+const SHOW_ALIAS = { "Wales Air Show": "Wales National Airshow", "Wales Airshow": "Wales National Airshow", "RAF Cosford Air Show": "The RAF Air Show" };
+const showName = (s) => SHOW_ALIAS[s] || s;
+
 function pick(list, allowed, max) {
-  return (Array.isArray(list) ? list : []).filter((x) => allowed.includes(x)).slice(0, max || 20);
+  const items = (Array.isArray(list) ? list : []).map((x) => (allowed === SHOWS || allowed === ALL_SHOWS ? showName(x) : x));
+  return items.filter((x) => allowed.includes(x)).filter((x, i, a) => a.indexOf(x) === i).slice(0, max || 20);
 }
 
 function day(value) {
@@ -144,13 +164,66 @@ async function adminLog(title, type) {
   }
 }
 
+/* ---------- emails (Wix Triggered Emails). A failed email never stops the action, it is written to TeamLog. ---------- */
+
+function emailsReady() {
+  return Object.keys(EMAILS).every((k) => Boolean(EMAILS[k]));
+}
+
+// Triggered email variables must all be strings
+function vars(o) {
+  const out = {};
+  Object.keys(o).forEach((k) => {
+    const v = o[k];
+    out[k] = clean(Array.isArray(v) ? v.join(", ") : String(v == null ? "" : v), 1500) || "None given";
+  });
+  out.SITE_URL = "https://www.ukairshowguide.co.uk"; // the templates' "Check out my website" link
+  return out;
+}
+
+let jackContact = "";
+async function jackContactId() {
+  if (jackContact) return jackContact;
+  const found = await contacts.queryContacts().eq("info.emails.email", JACK_EMAIL).limit(1).find({ suppressAuth: true });
+  if (found.items.length) jackContact = found.items[0]._id;
+  else {
+    const made = await contacts.createContact({ name: { first: "Jack" }, emails: [{ email: JACK_EMAIL }] }, { allowDuplicates: false, suppressAuth: true });
+    jackContact = made._id;
+  }
+  return jackContact;
+}
+
+async function emailJack(key, variables) {
+  if (!EMAILS[key]) return false;
+  try {
+    await triggeredEmails.emailContact(EMAILS[key], await jackContactId(), { variables: vars(variables) });
+    return true;
+  } catch (e) {
+    console.error("Team email", key, e);
+    await addLog(`Email not sent (${key} to ${JACK_EMAIL}): ${(e && e.message) || "unknown error"}`);
+    return false;
+  }
+}
+
+async function emailVolunteer(key, vol, variables) {
+  if (!EMAILS[key] || !vol || !vol.memberId) return false;
+  try {
+    await triggeredEmails.emailMember(EMAILS[key], vol.memberId, { variables: vars(variables) });
+    return true;
+  } catch (e) {
+    console.error("Team email", key, e);
+    await addLog(`Email not sent (${key} to ${vol.name || "a volunteer"}): ${(e && e.message) || "unknown error"}`);
+    return false;
+  }
+}
+
 /* ---------- views, the same shapes as team-api.js ---------- */
 
 function volView(v) {
   return {
     id: v.memberId, name: v.name || "", first: v.first || String(v.name || "").split(" ")[0] || "there",
     link: v.link || "", bio: v.bio || "", roles: v.roles || [], shows: v.shows || [], status: v.status || "waiting",
-    team: v.team !== false, applied: v.applied || "", joined: ymd(v.joined || v._createdDate)
+    team: v.team !== false, applied: v.applied || "", joined: ymd(v.joined || v._createdDate), email: v.email || ""
   };
 }
 
@@ -217,7 +290,7 @@ async function adminView() {
   const notes = {};
   notesRes.items.forEach((n) => { if (n.text) notes[n.who] = n.text; });
   return {
-    isAdmin: true, vols: v, work: work.filter((w) => w.status !== "gone").map(workView), requests, notes,
+    isAdmin: true, emailsReady: emailsReady(), emails: { newSignup: !!EMAILS.newSignup, newWork: !!EMAILS.newWork, welcome: !!EMAILS.welcome, message: !!EMAILS.message }, vols: v, work: work.filter((w) => w.status !== "gone").map(workView), requests, notes,
     log: log.items.map((l) => ({ at: (l.at || l._createdDate).toISOString(), t: l.text || "" }))
   };
 }
@@ -237,7 +310,7 @@ export const applyToJoin = webMethod(Permissions.SiteMember, (input) => wrap(asy
   const rec = await myRecord(member);
   const data = {
     memberId: member._id, email: clean((member.loginEmail || ""), 120).toLowerCase(), name, first: name.split(" ")[0],
-    roles, shows: pick(i.shows, SHOWS), applied: clean(i.message, 1200)
+    roles, shows: pick(i.shows, ALL_SHOWS, ALL_SHOWS.length), applied: clean(i.message, 1200)
   };
   if (rec) {
     if (rec.status === "active" || rec.status === "paused") return meView(member);
@@ -247,6 +320,7 @@ export const applyToJoin = webMethod(Permissions.SiteMember, (input) => wrap(asy
   }
   await addLog(`${name} asked to join the team`);
   await adminLog(`${name} asked to join the volunteer team`, "Added");
+  await emailJack("newSignup", { name, email: data.email, roles: data.roles, shows: data.shows, message: data.applied });
   return meView(member);
 }));
 
@@ -272,9 +346,9 @@ export const sendTeamWork = webMethod(Permissions.SiteMember, (input) => wrap(as
   const kind = Object.keys(KINDS).includes(i.kind) ? i.kind : "";
   if (!kind) fail("Please pick what you are sending.");
   const title = clean(i.title, 90);
-  const show = SHOWS.includes(i.show) ? i.show : "";
+  const show = ALL_SHOWS.includes(showName(i.show)) ? showName(i.show) : "";
   if (!title || !show) fail("Please pick the show and give it a title.");
-  const imgs = (Array.isArray(i.imgs) ? i.imgs : []).map((u) => clean(u, 400)).filter((u) => /^(wix:image:\/\/|https:\/\/static\.wixstatic\.com\/)/.test(u)).slice(0, 10);
+  const imgs = (Array.isArray(i.imgs) ? i.imgs : []).map((u) => clean(u, 400)).filter((u) => /^(wix:image:\/\/|https:\/\/static\.wixstatic\.com\/)[\w\-.~\/%#=?&:,+]*$/.test(u)).slice(0, 10);
   const link = cleanLink(i.link);
   const text = clean(i.text, 6000);
   if (kind === "photo" && !imgs.length && !link) fail("Please add a photo or a link.");
@@ -288,6 +362,7 @@ export const sendTeamWork = webMethod(Permissions.SiteMember, (input) => wrap(as
     text, link, where: clean(i.where, 120), sentDate: new Date()
   }, OPTS);
   await addLog(`${vol.name} sent ${KINDS[kind]}, ${title}`);
+  await emailJack("newWork", { name: vol.name, kind: KINDS[kind], title, show, link: link ? (link.startsWith("@") ? link : `https://${link}`) : "No link. It is in the Team Admin queue" });
   return meView(member);
 }));
 
@@ -337,7 +412,7 @@ export const saveTeamProfile = webMethod(Permissions.SiteMember, (input) => wrap
   const i = input || {};
   const name = clean(i.name, 60);
   if (!name) fail("Please add the name you would like on your work.");
-  Object.assign(vol, { name, first: name.split(" ")[0], link: cleanLink(i.link), bio: clean(i.bio, 240), team: i.team !== false, roles: pick(i.roles, ROLES), shows: pick(i.shows, SHOWS) });
+  Object.assign(vol, { name, first: name.split(" ")[0], link: cleanLink(i.link), bio: clean(i.bio, 240), team: i.team !== false, roles: pick(i.roles, ROLES), shows: pick(i.shows, ALL_SHOWS, ALL_SHOWS.length) });
   await wixData.update(C.vols, vol, OPTS);
   await addLog(`${name} updated their profile`);
   return meView(member);
@@ -385,6 +460,7 @@ export const setVolunteer = webMethod(Permissions.SiteMember, (input) => wrap(as
   const i = input || {};
   const vol = await findOne(C.vols, "memberId", clean(String(i.id || ""), 60));
   if (!vol) fail("That volunteer could not be found.");
+  const wasWaiting = vol.status === "waiting";
   if (i.a === "on") { vol.status = "active"; await addLog(`${vol.name} switched on as a volunteer`); await adminLog(`${vol.name} switched on as a volunteer`, "Added"); }
   else if (i.a === "pause") { vol.status = "paused"; await addLog(`${vol.name} paused`); }
   else if (i.a === "later") {
@@ -394,14 +470,17 @@ export const setVolunteer = webMethod(Permissions.SiteMember, (input) => wrap(as
   } else fail("Unknown choice.");
   if (!VOL_STATUS.includes(vol.status)) vol.status = "waiting";
   await wixData.update(C.vols, vol, OPTS);
-  return adminView();
+  // the welcome email goes the first time someone is switched on, not when a paused volunteer comes back
+  let emailed = 0;
+  if (i.a === "on" && wasWaiting && await emailVolunteer("welcome", vol, { firstName: vol.first || String(vol.name || "").split(" ")[0], hubLink: HUB_LINK })) emailed = 1;
+  return Object.assign(await adminView(), { emailed });
 }));
 
 export const addTeamRequest = webMethod(Permissions.SiteMember, (input) => wrap(async () => {
   await requireAdmin();
   const i = input || {};
   const title = clean(i.t, 70);
-  const show = SHOWS.includes(i.show) ? i.show : "";
+  const show = ALL_SHOWS.includes(showName(i.show)) ? showName(i.show) : "";
   if (!title || !show) fail("Please say what you need and pick the show.");
   const last = await wixData.query(C.requests).descending("sort").limit(1).find(OPTS);
   const sort = last.items.length ? (last.items[0].sort || 0) + 10 : 10;
@@ -447,5 +526,14 @@ export const saveTeamNote = webMethod(Permissions.SiteMember, (input) => wrap(as
   else await wixData.insert(C.notes, { who, text }, OPTS);
   const vol = who === "all" ? null : await findOne(C.vols, "memberId", who);
   await addLog(`${text ? "Note saved for" : "Note cleared for"} ${who === "all" ? "everyone" : (vol ? vol.name : "a volunteer")}`);
-  return adminView();
+  // "Email it too": one volunteer, or every active volunteer for a note to everyone
+  let emailed = 0;
+  if (text && i.email === true && EMAILS.message) {
+    const to = who === "all" ? (await allItems(C.vols, "_createdDate", false)).filter((v) => v.status === "active") : [vol];
+    // sent side by side, so a note to everyone stays inside the page's 30 second wait
+    const sent = await Promise.all(to.map((v) => emailVolunteer("message", v, { firstName: v.first || String(v.name || "").split(" ")[0], text })));
+    emailed = sent.filter(Boolean).length;
+    await addLog(`Note emailed to ${emailed} of ${to.length}`);
+  }
+  return Object.assign(await adminView(), { emailed });
 }));

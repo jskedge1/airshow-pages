@@ -78,7 +78,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
         body: "<p>Modern cameras have hundreds of settings. For an airshow, five do almost all the work. Learn where these live on your camera and you are ready for your first show.</p>" +
           "<ol><li><strong>Shooting mode.</strong> This decides what you control and what the camera controls. I start in shutter priority, usually marked S, or Tv on Canon. You choose the shutter speed and the camera works out the rest. It is normally on the main mode dial.</li>" +
           "<li><strong>Shutter speed.</strong> How long the shutter stays open, in fractions of a second. 1/1000 is fast and freezes a jet. 1/320 is slower and lets a propeller blur. In shutter priority you change it with the main control dial.</li>" +
-          "<li><strong>Auto ISO.</strong> ISO is how sensitive the camera is to light. Auto ISO lets the camera raise or lower it as the light changes, so your shutter speed stays where you set it. I set a maximum of 1200, which keeps files clean. Look in the shooting menu, often under ISO settings.</li>" +
+          "<li><strong>Auto ISO.</strong> ISO is how sensitive the camera is to light. Auto ISO lets the camera raise or lower it as the light changes, so your shutter speed stays where you set it. I set a maximum of 1250, which keeps files clean. Look in the shooting menu, often under ISO settings.</li>" +
           "<li><strong>Focus mode.</strong> Continuous autofocus keeps adjusting focus as the aircraft moves. It is called AF-C on many cameras and AI Servo on Canon. You may find it on a button, a switch or the quick menu.</li>" +
           "<li><strong>Drive mode.</strong> This decides how many photos the camera takes while you hold the shutter button. Set continuous high, sometimes called burst, and take short bursts of 3 to 5 frames. Look for a button marked with stacked rectangles, or a drive dial. If you are in the market for a new camera, look for one that shoots at least 5 frames per second. That gives you a better chance of getting the shot on take-off, as a display team crosses in front of you, or in those tight turns. If yours is slower, that's fine: there's no right or wrong, it just helps.</li></ol>" +
           "<h4>Two more worth a look</h4>" +
@@ -93,7 +93,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
         settings: [
           ["Mode", "Shutter priority (S or Tv)"],
           ["Shutter", "1/1000s for jets, 1/320s for propellers"],
-          ["ISO", "Auto ISO, maximum 1200"],
+          ["ISO", "Auto ISO, maximum 1250"],
           ["Focus", "Continuous (AF-C or AI Servo)"],
           ["Drive", "Continuous high, bursts of 3 to 5"]
         ],
@@ -101,7 +101,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
         checklist: [
           "Mode set to shutter priority (S or Tv)",
           "I can change shutter speed with the dial",
-          "Auto ISO on with a maximum of 1200",
+          "Auto ISO on with a maximum of 1250",
           "Continuous autofocus on",
           "Drive set to continuous high",
           "I know where exposure compensation is"
@@ -125,7 +125,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           "<h4>Aperture: how wide</h4>" +
           "<p>The aperture is an opening inside the lens. It is written as an f-number, such as f/5.6 or f/8. A smaller number means a wider opening and more light. A bigger number means less light but more of the scene in focus from front to back, called depth of field. Many zoom lenses open no wider than around f/5.6 or f/6.3 at the long end, and for flying aircraft around f/7.1 to f/8 is a good middle ground.</p>" +
           "<h4>ISO: how sensitive</h4>" +
-          "<p>ISO is how much the camera amplifies the light it collected. Low numbers like 100 or 200 give clean files. Higher numbers make the photo brighter but add noise, a speckled grain that shows most in shadows. I keep ISO at 1200 or below, so files stay clean.</p>" +
+          "<p>ISO is how much the camera amplifies the light it collected. Low numbers like 100 or 200 give clean files. Higher numbers make the photo brighter but add noise, a speckled grain that shows most in shadows. I keep ISO at 1250 or below, so files stay clean.</p>" +
           "<h4>Seeing them together</h4>" +
           "<p>Think of filling a bucket from a tap. Shutter speed is how long the tap runs. Aperture is how wide the tap is open. ISO is how much you boost what landed in the bucket. You can reach the same result in many ways. If you make the shutter faster for a jet, you need a wider aperture or a higher ISO to keep the same brightness.</p>" +
           "<p>Every change is a trade. That is why I choose the one that matters most at an airshow, the shutter speed, and let the camera balance the other two. The next lesson shows how.</p>",
@@ -151,11 +151,11 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           "<ol><li>Turn the mode dial to S or Tv.</li>" +
           "<li>Set the shutter speed. I start at 1/1000 for jets and 1/320 for propeller aircraft.</li>" +
           "<li>Find Auto ISO in the menu and switch it on.</li>" +
-          "<li>Set the maximum ISO to 1200. If your camera has no 1200 setting, use 1000.</li>" +
+          "<li>Set the maximum ISO to 1250. If your camera has no 1250 setting, use the nearest step below it.</li>" +
           "<li>Set the minimum ISO to 100, or your camera's lowest normal value.</li></ol>" +
           "<p>Some cameras also ask for a minimum shutter speed inside the Auto ISO menu. In shutter priority your own shutter speed takes over, so you can leave it.</p>" +
           "<h4>When it runs out of light</h4>" +
-          "<p>On a grey day the camera may reach ISO 1200 with the aperture fully open and still want more light. Photos will start to come out dark. I would rather accept a slightly darker file and brighten it later than drop to a shutter speed that blurs every frame. Noise can be cleaned up in editing. A blurred aircraft cannot.</p>" +
+          "<p>On a grey day the camera may reach ISO 1250 with the aperture fully open and still want more light. Photos will start to come out dark. I would rather accept a slightly darker file and brighten it later than drop to a shutter speed that blurs every frame. Noise can be cleaned up in editing. A blurred aircraft cannot.</p>" +
           "<h4>What about manual mode?</h4>" +
           "<p>Some photographers use manual mode with Auto ISO, where you set the shutter speed and the aperture and the camera sets the ISO. It gives more consistent results when the light on the aircraft is steady. I would only move to it once shutter priority feels natural. Shutter priority will take you a long way.</p>",
         kit: {
@@ -166,14 +166,14 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
         settings: [
           ["Mode", "Shutter priority (S or Tv)"],
           ["Shutter", "1/1000s for jets, 1/320s for propellers"],
-          ["Auto ISO", "On, minimum 100, maximum 1200"],
+          ["Auto ISO", "On, minimum 100, maximum 1250"],
           ["Metering", "Matrix or evaluative"]
         ],
-        tryIt: "Set up shutter priority with Auto ISO at 1/1000 and a maximum of 1200. Photograph passing cars or birds outdoors, then move into shade or wait for a cloud, and check how the ISO changed in each photo's information display.",
+        tryIt: "Set up shutter priority with Auto ISO at 1/1000 and a maximum of 1250. Photograph passing cars or birds outdoors, then move into shade or wait for a cloud, and check how the ISO changed in each photo's information display.",
         checklist: [
           "Mode dial on S or Tv",
           "Auto ISO switched on",
-          "Maximum ISO set to 1200",
+          "Maximum ISO set to 1250",
           "Starting shutter speed chosen for the aircraft",
           "I know how to see the ISO a photo used"
         ] },
@@ -343,7 +343,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           "<h4>The shutter speed</h4>" +
           "<p>I start at 1/1000 of a second and use 1/1250 as my benchmark. For very fast, close passes, 1/1600 helps. There is one more rule: use at least double your focal length. At 400mm that means 1/800 or faster, and at 600mm, 1/1250 or faster. Longer lenses show every bit of shake, so above 600mm I go faster again.</p>" +
           "<h4>Aperture and ISO</h4>" +
-          "<p>In shutter priority, the camera picks the aperture. In good light it will often land around f/7.1 to f/8, which gives enough depth of field to keep the whole aircraft sharp. With Auto ISO capped at 1200, the camera raises the ISO as the light falls. On a grey day, let the ISO rise rather than dropping the shutter speed. A little noise is easy to clean up. Blur is not.</p>" +
+          "<p>In shutter priority, the camera picks the aperture. In good light it will often land around f/7.1 to f/8, which gives enough depth of field to keep the whole aircraft sharp. With Auto ISO capped at 1250, the camera raises the ISO as the light falls. On a grey day, let the ISO rise rather than dropping the shutter speed. A little noise is easy to clean up. Blur is not.</p>" +
           "<h4>Why jets still come out soft</h4>" +
           "<ul><li><strong>Camera shake:</strong> keep panning smoothly before, during and after the burst, turning from your hips rather than your arms.</li>" +
           "<li><strong>Focus on the wrong thing:</strong> use continuous autofocus with a small area on the body of the aircraft.</li>" +
@@ -360,7 +360,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
         settings: [
           ["Mode", "Shutter priority (S or Tv)"],
           ["Shutter", "1/1000 to 1/1250s, at least double your focal length"],
-          ["ISO", "Auto ISO, maximum 1200"],
+          ["ISO", "Auto ISO, maximum 1250"],
           ["Focus", "AF-C or AI Servo, small group or zone"],
           ["Stabilisation", "On, sport mode if your lens has it"]
         ],
@@ -368,7 +368,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
         checklist: [
           "Shutter at 1/1000 or faster",
           "At least double my focal length",
-          "Auto ISO capped at 1200",
+          "Auto ISO capped at 1250",
           "Stabilisation on",
           "Panning from the hips",
           "Safe, sharp shot first"
@@ -524,7 +524,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           "<li><strong>Later displays:</strong> try 1/160 for a fuller disc, but always grab a few frames at a safer speed first.</li></ol>" +
           "<p>On each display, I get the safe shot first and then experiment. If one display goes badly, go back up a step for the next. There is no prize for the slowest speed, only for photos you like.</p>" +
           "<h4>Light through the day</h4>" +
-          "<p>On a bright afternoon, slow speeds let in a lot of light, so check the histogram for washed out skies and stop down if needed. As the light fades into the evening, the camera will raise the ISO. Because propeller speeds let in more light than jet speeds, you have more room before reaching the 1200 limit, which is one advantage propeller aircraft have late in the day.</p>" +
+          "<p>On a bright afternoon, slow speeds let in a lot of light, so check the histogram for washed out skies and stop down if needed. As the light fades into the evening, the camera will raise the ISO. Because propeller speeds let in more light than jet speeds, you have more room before reaching the 1250 limit, which is one advantage propeller aircraft have late in the day.</p>" +
           "<h4>Mixed programmes</h4>" +
           "<p>Displays often swap between jets and propellers. Learn to change the shutter speed by feel with the dial, or save jet and propeller setups to custom modes. Before each new display, check what is about to fly and set the shutter before it takes off. A jet at 1/250 rarely works, and a propeller at 1/1000 always looks frozen.</p>",
         kit: {
@@ -550,7 +550,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
       { id: "p5l4", title: "Helicopters and rotor blur", minutes: 7,
         body: "<p>Helicopter rotor blades turn much more slowly than propellers. At a shutter speed that blurs a propeller, the rotors can still look almost frozen, and a helicopter with stiff, frozen blades looks as if it is about to drop out of the sky. So helicopters usually need a slower shutter again.</p>" +
           "<h4>Starting points</h4>" +
-          "<p>I start around 1/125. Once I have a sharp frame, I try 1/100 and then down to 1/60 for more rotor blur. A larger helicopter with slower looking rotors may need a slower shutter than a small one. The tail rotor is smaller and spins faster, so it usually blurs before the main rotor does.</p>" +
+          "<p>I start at 1/200 as my safe shot. The tail rotor will blur, but the main blades can still look almost frozen. Then I drop to 1/125, which shows some rotor movement while still giving a fair chance of a sharp helicopter. Once I have a sharp frame, I try 1/60 to 1/100 for more rotor blur. A larger helicopter with slower looking rotors may need a slower shutter than a small one. The tail rotor is smaller and spins faster, so it usually blurs before the main rotor does.</p>" +
           "<h4>Kinder than they look</h4>" +
           "<p>Helicopters often move slowly, hover and turn on the spot, which makes panning at slow speeds easier than with a fast propeller aircraft. During a hover you hardly need to pan at all. That makes them a great place to practise slow shutter speeds before trying them on warbirds.</p>" +
           "<h4>What to watch for</h4>" +
@@ -565,18 +565,18 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
         kit: {
           phone: "Helicopters are slower and often closer than jets, so they suit a phone better than most flying displays. Video shows the rotors turning beautifully.",
           entry: "A helicopter hovering in front of the crowd is a great subject for a kit or budget zoom, and the best place to practise slow shutter speeds.",
-          keen: "With a long lens, try tight frames of the cockpit and crew at 1/125, then zoom out and go slower for a full rotor disc."
+          keen: "With a long lens, try tight frames of the cockpit and crew at 1/200, then zoom out and go slower for a full rotor disc."
         },
         settings: [
           ["Mode", "Shutter priority (S or Tv)"],
-          ["Shutter", "1/125s to begin, then 1/100s to 1/60s"],
-          ["ISO", "Auto ISO, maximum 1200"],
+          ["Shutter", "1/200s to begin, then 1/125s, then 1/100s to 1/60s"],
+          ["ISO", "Auto ISO, maximum 1250"],
           ["Focus", "Continuous (AF-C or AI Servo)"],
           ["Stabilisation", "On, panning mode if available"]
         ],
-        tryIt: "At your next show, photograph a helicopter display at 1/125 first, then at 1/80 and 1/60. You are done when you have one frame with a sharp cockpit and clearly blurred rotors.",
+        tryIt: "At your next show, photograph a helicopter display at 1/200 first, then at 1/125, then 1/80 and 1/60. You are done when you have one frame with a sharp cockpit and clearly blurred rotors.",
         checklist: [
-          "Start around 1/125",
+          "Start at 1/200, then 1/125",
           "Go slower once you have a sharp frame",
           "Stop down on bright days",
           "A little compensation for dark helicopters",

@@ -55,7 +55,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           entry: "Kit lenses are often not weather sealed, so a cover matters more. Shutter priority with Auto ISO keeps you sharp as the light drops.",
           keen: "Even sealed bodies and lenses are not waterproof, so cover them in heavy rain. Long lenses catch the wind, so a monopod or a firm stance with elbows tucked in helps."
         },
-        settings: [["Mode", "Shutter priority (S or Tv) with Auto ISO"], ["Fast jets", "1/1000s if possible"], ["Propellers", "Around 1/320s, then slower"], ["Exposure compensation", "+0.3 to +1 against pale cloud"], ["Auto ISO maximum", "1200 as a guide"]],
+        settings: [["Mode", "Shutter priority (S or Tv) with Auto ISO"], ["Fast jets", "1/1000s if possible"], ["Propellers", "Around 1/320s, then slower"], ["Exposure compensation", "+0.3 to +1 against pale cloud"], ["Auto ISO maximum", "1250 as a guide"]],
         tryIt: "On the next grey day, photograph birds, aircraft leaving a local airport or cars passing at 1/1000s with Auto ISO and +0.7 compensation. Check the histogram after each burst and adjust until the subject shows detail and the sky is not flashing on the highlight warning.",
         checklist: ["Rain cover or dry bag packed", "Two clean microfibre cloths", "Auto ISO turned on", "Exposure compensation added for a grey sky", "Histogram checked after the first pass", "Kit unpacked to dry at home"] },
 
@@ -240,7 +240,7 @@ window.PHOTO_SCHOOL = (window.PHOTO_SCHOOL || []).concat([
           "<li><strong>Slide the brightness.</strong> After tapping, most phones show a sun symbol or a slider. Drag it up for a dark aircraft against a bright sky, and down for a white aircraft in strong sun.</li>" +
           "<li><strong>Lock it</strong> if your phone allows. On many phones a long press on the screen locks focus and exposure, so they do not change as the aircraft moves across the sky.</li>" +
           "<li><strong>Leave HDR on.</strong> HDR, short for high dynamic range, blends several frames to keep detail in both bright and dark areas. Most phones do this automatically.</li></ul>" +
-          "<p>If your phone has a Pro or manual mode, you can set the shutter speed yourself. Use the same starting points as a camera: 1/1000s for jets, around 1/320s for propellers and 1/125s for helicopters, going slower as you get the hang of it. Slow speeds need a steady pan, so expect some misses.</p>" +
+          "<p>If your phone has a Pro or manual mode, you can set the shutter speed yourself. Use the same starting points as a camera: 1/1000s for jets, around 1/320s for propellers and 1/200s for helicopters, going slower as you get the hang of it. Slow speeds need a steady pan, so expect some misses.</p>" +
           "<h4>Keeping the battery going</h4>" +
           "<p>Airshow days are long. You are checking the programme, maps, messages and weather as well as taking photos, and the screen is on full brightness in the sun.</p>" +
           "<ul><li>Start the day fully charged, and carry a power bank and the right cable.</li>" +

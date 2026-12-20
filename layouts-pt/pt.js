@@ -42,6 +42,11 @@
   other.innerHTML = '<div><b>Looking at another way in?</b><span>Compare every option for getting to the show side by side</span></div><button type="button" class="px-other-go">See all ways in</button>';
   G[1].box.appendChild(other);
   other.querySelector('button').addEventListener('click', function(){ show(1, $('px-screen').parentNode); });
+
+  /* Driving or public transport box (travel-choice.js), first thing in Good to know */
+  var tc = document.createElement('ukag-travel-choice'); tc.className = 'px-tc'; tc.setAttribute('data-hide', 'public'); tc.style.cssText = 'max-width:1164px;width:calc(100% - 32px);margin:28px auto';
+  G[3].box.insertBefore(tc, G[3].box.firstChild);
+  if (!window.UKAG_TC) { var tcs = document.createElement('script'); tcs.src = 'https://jskedge1.github.io/airshow-pages/travel-choice.js'; document.body.appendChild(tcs); }
   if (jp) G[2].box.appendChild(jp);
   if (faq) G[3].box.appendChild(faq);
   if (!jp) { G[2].box.remove(); }
@@ -229,7 +234,7 @@
     box.addEventListener('click', function(e){ var t = e.target.closest('.px-plan-tabs button'); if (!t) return; var n = +t.getAttribute('data-i');
       [].forEach.call(box.querySelectorAll('.px-plan-tabs button'), function(q, k){ q.setAttribute('aria-selected', k === n ? 'true' : 'false'); });
       [].forEach.call(box.querySelectorAll('.px-plan-pane'), function(q, k){ q.hidden = k !== n; }); });
-    if (p) { p.className = 'px-plan-note'; p.textContent = 'These times are from the winter timetable, and the summer one will be different, so please check before you travel.'; }
+    if (p) { p.className = 'px-plan-note'; p.textContent = 'These times are from November 2026. Train times changed on 13 December 2026 and change again in May 2027, so please check before you travel.'; }
     a.innerHTML = '<span class="px-plan-go">Open the train planner<small>Start with your station</small></span><i aria-hidden="true">→</i>';
     if (planIO) planIO.observe(b); else b.classList.add('px-in');
   }
