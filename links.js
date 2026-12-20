@@ -23,11 +23,11 @@
     {key:'headcorn',        name:'Headcorn Airshow',               where:'Headcorn Aerodrome, Kent',      slug:'headcorn-air-show',       live:true}
   ];
   var GUIDES=[
-    {key:'find',        name:'Find your Air Show',          where:'Every show we cover',            slug:FIND,                          live:true},
+    {key:'find',        name:'Find a show',          where:'Every show we cover',            slug:FIND,                          live:true},
     {key:'airshow-photography-hub', name:'Airshow Photography Hub', where:'Beginner guide, kit and photo tools', slug:'airshow-photography-hub', live:true},
     {key:'new-to-aviation-photography', name:'New to Aviation Photography', where:'Settings, kit and planning', slug:'new-to-aviation-photography', live:false},
-    {key:'first',       name:'Planning your first air show', where:'Start here if you are new',     slug:'planning-your-first-airshow', live:true},
-    {key:'camping',     name:'Camping at Air Shows',         where:'Campsites and what to pack',    slug:'camping-at-airshows',         live:true},
+    {key:'first',       name:'Your first airshow', where:'Start here if you are new',     slug:'planning-your-first-airshow', live:true},
+    {key:'camping',     name:'Camping at airshows',         where:'Campsites and what to pack',    slug:'camping-at-airshows',         live:true},
     {key:'airshow-security', name:'Airshow Security and Bag Searches', where:'What happens at the gate and how to pack', slug:'airshow-security', live:true},
     {key:'questions-and-answers', name:'Airshow Questions and Answers', where:'Straight answers, sorted by topic', slug:'airshow-questions', live:true},
     {key:'nikon-d500', name:'Nikon D500 3D Camera Guide', where:'Every button, set up for airshows', slug:'nikon-d500-guide', live:false},
@@ -38,6 +38,7 @@
     {key:'spotter-cards', name:'Aircraft Spotter Cards', where:'Printable cards for young spotters', slug:'aircraft-spotter-cards', live:true},
     {key:'aircraft-a-to-z', name:'Airshow Aircraft A To Z', where:'Every aircraft you might see', slug:'airshow-aircraft-a-to-z', live:true},
     {key:'airshows-on-a-budget', name:'Airshows On A Budget', where:'Free shows, cheaper tickets and a day cost planner', slug:'airshows-on-a-budget', live:true},
+    {key:'overseas-visitors', name:'Arriving From Abroad', where:'Airports, Eurostar and ferries to every featured show, and home again', slug:'overseas-visitors', live:false},
     {key:'lock-screen-maker', name:'Airshow Lock Screen Maker', where:'Your show day details on your phone', slug:'airshow-lock-screen', live:false}
   ];
   window.AIRSHOW_LINKS={site:SITE,find:SITE+FIND,pages:PAGES,guides:GUIDES};

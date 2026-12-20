@@ -9,7 +9,8 @@ Reads the built preview in previews/big-guide-to-riat/ and writes the live copy:
 
 Pages shown on the Wix site sit inside the site's own address, so every photo and link must be a full
 https://jskedge1.github.io/airshow-pages/... address (see the README). Links between the pages open at the top
-of the window. Until each tab has its own Wix page, its link opens the GitHub page.
+of the window. On the Wix site, inpage.js (added to every page) opens the other tabs and the campsite pages
+inside /riat instead, so the address stays on ukairshowguide.co.uk (/riat?page=camping/index and so on).
 
 Run after the preview build:
     python3 riat-camping-src/build.py
@@ -29,6 +30,8 @@ OUT = ROOT / "big-guide-to-riat"
 GH = "https://jskedge1.github.io/airshow-pages/"
 LIVE = GH + "big-guide-to-riat/"
 HOME_COPIES = [ROOT / "camping-layout" / "riat.html", ROOT / "riat.html"]
+# keeps the tabs inside ukairshowguide.co.uk/riat on the live site (does nothing on GitHub)
+INPAGE = (pathlib.Path(__file__).resolve().parent / "inpage.js").read_text(encoding="utf8")
 
 
 def absolute(html, page_url):
@@ -58,6 +61,8 @@ def golive():
         h = re.sub(r'<!-- PREVIEW: [^>]*-->\n?', "", h)
         h = h.replace('<meta name="robots" content="noindex">\n', "").replace('<meta name="robots" content="noindex">', "")
         h = absolute(h, page_url)
+        i = h.rfind("</body>")
+        h = h[:i] + '<script id="riat-inpage">\n' + INPAGE + "</script>\n" + h[i:]
         h = h.replace("<head>", "<head>\n<!-- LIVE: The Big Guide to RIAT. Built by previews/big-guide-to-riat-src/golive.py from the preview build. Edit the build scripts, not this file. -->", 1)
         dst = OUT / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -65,7 +70,10 @@ def golive():
         n += 1
     home = (OUT / "index.html").read_text(encoding="utf8")
     for p in HOME_COPIES:
-        p.write_text(home, encoding="utf8")
+        # keep a hand-added <style id="mobfix"> line (added straight to camping-layout/riat.html)
+        old = p.read_text(encoding="utf8") if p.exists() else ""
+        fix = re.search(r'<style id="mobfix">.*?</style>\n?', old, re.S)
+        p.write_text(home + (("\n" if not home.endswith("\n") else "") + fix.group(0) if fix else ""), encoding="utf8")
     left = [str(p.relative_to(ROOT)) for p in OUT.rglob("*.html") if re.search(r'\b(?:src|href)="(?!https?:|mailto:|tel:|#|data:|\')|"(?:\.\./)*img/', p.read_text(encoding="utf8"))]
     print(f"{n} pages written to {OUT.relative_to(ROOT)}/, home copied to " + ", ".join(str(p.relative_to(ROOT)) for p in HOME_COPIES))
     if left:

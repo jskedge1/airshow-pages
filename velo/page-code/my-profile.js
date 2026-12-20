@@ -3,18 +3,35 @@
 //   https://jskedge1.github.io/airshow-pages/my-profile.html
 // Its ID must be html1. Change PROFILE_BOX below if it is different.
 // The backend web module is backend/profile.web.js (velo/backend/profile.web.js in the repository).
+// One log in for the whole site (15 Dec 2026). Other pages send people to
+//   /my-profile?tab=hub|forum|volunteer|trader|settings|admin&auth=login|signup
+// The embed cannot see the Wix address, so this code adds the tab to every 'me' and 'login' answer as openTab,
+// and when auth=login or auth=signup is in the address and nobody is logged in, it opens the Wix member window
+// straight away. After a log in, onLogin tells the embed to load the profile again.
 import { getMyProfile, saveProfile, uploadPhoto, savePrivacy } from 'backend/profile.web';
 import { authentication } from 'wix-members-frontend';
 import wixLocation from 'wix-location';
 
 const PROFILE_BOX = '#html1';
 const SOURCE = 'ukag-profile';
+const TABS = ['hub', 'forum', 'volunteer', 'trader', 'settings', 'admin'];
+
+function openTab() {
+  const t = String((wixLocation.query || {}).tab || '').toLowerCase();
+  return TABS.includes(t) ? t : '';
+}
 
 $w.onReady(function () {
   const box = $w(PROFILE_BOX);
 
   authentication.onLogin(() => box.postMessage({ source: SOURCE, event: 'refresh' }));
   authentication.onLogout(() => box.postMessage({ source: SOURCE, event: 'refresh' }));
+
+  // ?auth=login or ?auth=signup from a log in or join button elsewhere on the site
+  const auth = String((wixLocation.query || {}).auth || '').toLowerCase();
+  if ((auth === 'login' || auth === 'signup') && !authentication.loggedIn()) {
+    authentication.promptLogin({ mode: auth }).catch(() => {});
+  }
 
   box.onMessage(async (event) => {
     const m = event.data;
@@ -44,6 +61,7 @@ $w.onReady(function () {
       }
       if (!res.ok) throw new Error(res.error);
       reply.data = res.data;
+      if ((m.action === 'me' || m.action === 'login') && reply.data) reply.data.openTab = openTab();
     } catch (err) {
       reply.ok = false;
       const msg = (err && err.message) || '';

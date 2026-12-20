@@ -12,7 +12,7 @@
 <style>
 :root{
   --navy:#13293C;--navy2:#0E2131;--teal:#32B4AF;--tealtext:#0E5F5B;--red:#D74949;--purple:#6950A1;--blue:#1D63B7;--sky:#00A6E2;--green:#2BA84A;--coach:#C2255C;
-  --ink:#0B1722;--soft:#41586B;--line:#DCE3E8;--pale:#F2F4F5;
+  --ink:#0B1722;--soft:#41586B;--line:#DCE3E8;--pale:#F2F4F5;--grey:#E9EDF0;
   --c:"Barlow Condensed","Barlow",Arial,sans-serif;--b:"Barlow","Segoe UI",Arial,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
@@ -69,30 +69,128 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .intro{max-width:56ch;color:#DCE6EE;margin:0 0 14px}
 .intro b{color:#fff;font-weight:600}
 
-/* login box */
-.login .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:14px}
-.login .tabs2 button{border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;font:700 16px var(--b);padding:10px;cursor:pointer;transition:background .3s}
-.login .tabs2 button[aria-selected=true]{background:var(--teal);border-color:var(--teal)}
-.login p{margin:0 0 12px;color:#DCE6EE;font-size:16px}
-.how3{display:grid;gap:6px;margin-bottom:14px}
-.how3 button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#fff;color:#333;font:600 16px var(--b);padding:11px 14px;cursor:pointer;transition:transform .25s var(--ease)}
-.how3 button:hover{transform:translateX(4px)}
-.how3 svg{width:18px;height:18px;flex:none}
-.login .fine{font-size:14px;color:#9FB3C3;margin:10px 0 0}
-.login .fine a{color:#8FDCD8}
+/* ===== before you are on the team: log in, ask to join, on the list. Same look as Join The Team ===== */
+/* buttons here get the sliding fill; the logged in screens keep their own hover */
+#outView .btn,#p-join .btn{--fill:var(--blue);position:relative;isolation:isolate;overflow:hidden;transition:color .3s var(--ease),border-color .3s var(--ease)}
+#outView .btn::before,#p-join .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);transform:scaleX(0);transform-origin:left center;transition:transform .4s var(--ease)}
+#outView .btn:hover,#p-join .btn:hover{transform:none;background:var(--teal);border-color:var(--fill)}
+#outView .btn:hover::before,#p-join .btn:hover::before{transform:scaleX(1)}
+#outView .btn.ol{--fill:#fff;background:transparent;border-color:#fff}
+#outView .btn.ol:hover{background:transparent;color:var(--navy)}
+#outView .btn.line{--fill:var(--navy);background:#fff;color:var(--navy);border-color:var(--navy)}
+#outView .btn.line:hover{background:#fff;color:#fff}
+#outView .btn .ar{transition:transform .35s var(--ease)}
+#outView .btn:hover .ar{transform:translateX(5px)}
 
-/* logged out: what's inside */
-.inside{padding:76px 0 70px}
-.in-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:start}
-.ins{position:relative;background:#fff;border:1px solid var(--line);border-top:5px solid var(--ic);padding:24px 22px;box-shadow:0 10px 26px rgba(19,41,60,.07);transition:transform .45s var(--ease),box-shadow .45s}
-.ins:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(19,41,60,.14)}
-.ins:nth-child(1){grid-column:1/span 5}
-.ins:nth-child(2){grid-column:6/span 4;margin-top:46px}
-.ins:nth-child(3){grid-column:10/span 3;margin-top:12px}
-.ins .ii{width:48px;height:48px;background:var(--ic);display:grid;place-items:center;margin-bottom:14px}
-.ins .ii svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ins h3{font:800 28px/1 var(--c);text-transform:uppercase;color:var(--navy);margin:0 0 8px}
-.ins p{margin:0;color:#33424F}
+/* compact header: words and a real photo side by side */
+.hd.c,#inView.pre .hd{background:var(--navy)}
+.hd.c .in,#inView.pre .hd .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:stretch;padding-top:34px;padding-bottom:30px}
+.hd.c .tag,#inView.pre .hd .tag{font-size:14px;padding:4px 10px;margin-bottom:12px}
+.hd.c h1,#inView.pre .hd h1{font:800 clamp(40px,4.8vw,60px)/.95 var(--c);margin:0 0 12px}
+.hd.c .mission{font:500 clamp(18px,1.5vw,20px)/1.45 var(--b);color:#fff;max-width:54ch;margin:0 0 10px}
+.hd.c .intro,#inView.pre .hd .intro{font-size:16px;line-height:1.5;max-width:58ch;color:#D3DFE8;margin:0 0 4px}
+.hd-pic{display:none;position:relative;overflow:hidden;min-height:240px;background:var(--navy2)}
+.hd.c .hd-pic,#inView.pre .hd-pic{display:block}
+.hd-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;transition:transform 1.2s var(--ease)}
+.pre-only{display:none}
+#inView.pre .pre-only{display:block}
+#inView.pre .dash-only,#inView.pre .av,#inView.pre .chipsline,#inView.pre .hd aside.glass,#inView.pre .hd-photo,#inView.pre .teal-rule{display:none}
+#inView.pre .me{display:block}
+#inView.pre .hd>.in>div:first-child{align-self:center}
+#inView.pre .out{position:static;justify-content:flex-end;gap:8px;background:var(--navy2);padding:8px max(28px,calc((100% - 1200px)/2 + 28px))}
+#inView.pre .out button,#inView.pre .out a{background:transparent;border-color:rgba(255,255,255,.3)}
+#inView.pre .out button:hover,#inView.pre .out a:hover{background:var(--red);border-color:var(--red)}
+
+/* log in controls sit straight on the navy, like the buttons on Join The Team */
+.lg{margin:18px 0 0;max-width:540px}
+.lg .tabs2{display:inline-grid;grid-template-columns:auto auto;margin-bottom:12px;border:1px solid rgba(255,255,255,.28)}
+.lg .tabs2 button{border:0;background:transparent;color:#fff;font:600 15px var(--b);padding:8px 18px;cursor:pointer;transition:background .3s,color .3s}
+.lg .tabs2 button[aria-selected=true]{background:#fff;color:var(--navy)}
+.lg #logText{margin:0 0 14px;color:#D3DFE8;font-size:16px;line-height:1.5;max-width:50ch}
+.lg .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.lg .btn .l-new{display:none}
+.lg:has(#tNew[aria-selected=true]) .btn .l-new{display:inline}
+.lg:has(#tNew[aria-selected=true]) .btn .l-log{display:none}
+.how3{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.how3 .via{font:500 15px var(--b);color:#8FDCD8;margin-right:2px}
+.how3 button{display:inline-flex;align-items:center;gap:8px;border:0;background:#fff;color:var(--navy);font:600 15px var(--b);padding:9px 13px;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.how3 button svg{width:17px;height:17px;flex:none}
+@media(hover:hover){.how3 button:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--teal)}}
+.login-line{color:#D3DFE8;font-size:16px;line-height:1.5;margin:16px 0 0;max-width:54ch}
+.login-line a{color:#8FDCD8;font-weight:600}
+.hd.c a:focus-visible,.hd.c button:focus-visible,#inView.pre .out a:focus-visible,#inView.pre .out button:focus-visible{outline-color:#fff}
+.hd.c .how3 button:focus-visible{outline-color:#fff}
+
+/* at a glance strip */
+.glance{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);background:var(--navy2);border-top:3px solid var(--teal)}
+.glance h2{align-self:center;margin:0;padding:0 22px;font:800 22px/1 var(--c);color:var(--teal);text-transform:uppercase;letter-spacing:.01em}
+.glance dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.glance dl>div{padding:11px 14px;border-left:1px solid rgba(255,255,255,.1)}
+.glance dt{font:500 14px/1.25 var(--b);color:#8FDCD8}
+.glance dd{margin:2px 0 0;font:700 16px/1.25 var(--b)}
+.glance dl>div.hl{background:var(--red);border-left-color:var(--red)}
+.glance dl>div.hl dt{color:#fff}
+
+/* the header settles in once when the screen opens, with plain CSS so it can never stay hidden */
+.hd.c .hd-words>*,#inView.pre .hd .in>div:first-child>*{animation:rise .8s var(--ease) backwards}
+.hd.c .hd-words>:nth-child(2),#inView.pre .hd .in>div:first-child>:nth-child(2){animation-delay:.07s}
+.hd.c .hd-words>:nth-child(3){animation-delay:.14s}
+.hd.c .hd-words>:nth-child(4){animation-delay:.21s}
+.hd.c .hd-words>:nth-child(5){animation-delay:.28s}
+.hd.c .hd-pic,#inView.pre .hd-pic{animation:fade .9s var(--ease) .15s backwards}
+.glance dl>div{animation:rise .7s var(--ease) backwards}
+.glance dl>div:nth-child(1){animation-delay:.3s}
+.glance dl>div:nth-child(2){animation-delay:.38s}
+.glance dl>div:nth-child(3){animation-delay:.46s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* log in screen: what you can do here */
+.inside{padding:64px 0 24px}
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;gap:10px;min-height:170px;background:var(--grey);border-radius:4px;color:var(--navy);padding:20px 18px 18px;box-shadow:0 0 0 2px transparent,0 0 0 0 rgba(19,41,60,0);transition:transform .35s var(--ease),background .35s,box-shadow .35s var(--ease)}
+.tile h3{font:800 26px/1 var(--c);text-transform:uppercase;letter-spacing:.01em;color:var(--navy);margin:0}
+.tile p{margin:0;font-size:16px;line-height:1.5;color:#26394A}
+@media(hover:hover){.tile:hover{transform:translateY(-3px);background:#fff;box-shadow:0 0 0 2px var(--teal),0 14px 22px -16px rgba(19,41,60,.5)}}
+.notyet{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin:10px 0 0;padding:22px 24px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal)}
+.notyet h3{font:800 28px/1 var(--c);text-transform:uppercase;color:var(--navy);margin:0 0 6px}
+.notyet p{margin:0;max-width:56ch;color:#26394A}
+.notyet .btn{flex:none}
+.outwrap{padding-bottom:70px}
+.rvh{opacity:0;transform:translateY(18px)}
+.rvr{animation:rise .8s var(--ease) var(--d,0ms) backwards;transition:none}
+
+/* smaller shows: a closed list under the featured chips */
+.more-shows{flex:0 0 100%;margin-top:6px}
+.more-shows summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;background:var(--grey);border-radius:4px;color:var(--navy);font:600 16px var(--b);padding:11px 14px;transition:background .3s,box-shadow .3s var(--ease)}
+.more-shows summary::-webkit-details-marker{display:none}
+.more-shows summary::after{content:"";margin-left:auto;width:8px;height:8px;border:solid var(--navy);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .3s var(--ease)}
+.more-shows[open] summary::after{transform:rotate(-135deg)}
+.more-shows summary .cnt{background:var(--navy);color:#fff;font:600 14px var(--b);padding:2px 9px}
+.more-shows summary:hover{background:#fff;box-shadow:0 0 0 2px var(--teal)}
+.more-shows .chips{margin-top:10px}
+/* ask to join and on the list */
+#p-join{background:var(--pale);padding:44px 0 60px}
+#p-join .sendgrid{margin-top:0;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:18px;box-shadow:none;align-items:start}
+#p-join .form{border:1px solid var(--line);padding:30px 32px}
+#p-join .form h3{font:800 clamp(30px,3.4vw,40px)/1 var(--c);color:var(--red);margin:0 0 10px}
+#p-join .form>p{max-width:60ch}
+#p-join .form>p.jsum{max-width:none}
+#p-join .jsum{margin:6px 0 4px;background:#EAF7F6;border-left:5px solid var(--teal);padding:16px 18px;font-size:17px;line-height:1.6;color:#0E4744}
+#p-join .chips{gap:8px}
+#p-join .chip span{border:0;border-radius:4px;background:var(--grey);color:var(--navy);font:600 16px var(--b);padding:10px 14px;box-shadow:0 0 0 2px transparent;transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s var(--ease)}
+@media(hover:hover){#p-join .chip input:hover+span{transform:translateY(-2px);background:#fff;border-color:transparent;box-shadow:0 0 0 2px var(--teal),0 10px 16px -12px rgba(19,41,60,.5)}}
+#p-join .chip input:checked+span{background:var(--navy);border-color:transparent;color:#fff}
+#p-join .chip input:checked+span::before{content:"";display:inline-block;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg);margin:0 10px 2px 3px}
+@media(hover:hover){#p-join .chip input:checked:hover+span{background:var(--navy2)}}
+#p-join .prev{background:#fff;color:var(--navy);border:1px solid var(--line);padding:30px 28px}
+#p-join .prev h3{font:800 28px/1 var(--c);color:var(--red);margin:0 0 14px}
+#p-join .prev ul{counter-reset:s;gap:8px;margin:0 0 18px}
+#p-join .prev li{counter-increment:s;background:var(--pale);color:var(--navy);font:500 16px/1.4 var(--b);padding:12px 12px 12px 52px}
+#p-join .prev li::before{content:counter(s);left:12px;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--navy);color:#fff;font:700 15px/28px var(--b);text-align:center}
+#p-join .prev .tip{border-left:4px solid var(--purple);background:#F3F0FA;color:#2F2450;padding:14px 16px;font-size:16px;margin:0}
+#p-join .prev .tip b{color:var(--purple)}
+#p-join .prev .tip a{color:var(--navy);font-weight:600}
 
 /* ===== logged in header ===== */
 .me{display:flex;align-items:center;gap:22px}
@@ -240,6 +338,22 @@ textarea.inp{min-height:130px;resize:vertical}
 .cardprev .cb p{margin:8px 0 0;font-size:15px;color:#33424F}
 .saved{display:none;margin-top:12px;font:600 15px var(--b);color:var(--tealtext)}
 .saved.on{display:block}
+.jsum{margin:0 0 6px;background:#F3F0FA;border-left:4px solid var(--purple);padding:12px 14px;font-size:16px;color:#2F2450}
+
+/* big files by WeTransfer */
+.wt{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;margin-top:24px;box-shadow:0 26px 50px -30px rgba(19,41,60,.55)}
+.wt-how{background:var(--navy);color:#fff;padding:28px 26px;border-top:5px solid var(--purple)}
+.wt-how h3{font:800 28px/1 var(--c);text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.wt-how>p{margin:0 0 14px;color:#DCE6EE;font-size:16px}
+.wt-steps{list-style:none;counter-reset:wt;margin:0 0 18px;padding:0;display:grid;gap:6px}
+.wt-steps li{counter-increment:wt;position:relative;background:rgba(255,255,255,.06);padding:10px 12px 10px 48px;font-size:16px;line-height:1.4;color:#E6EEF4;word-break:break-word}
+.wt-steps li::before{content:counter(wt);position:absolute;left:10px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--purple);color:#fff;font:700 15px/26px var(--b);text-align:center}
+.wt-steps b{color:#fff}
+.wt-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn.done,.btn.done:hover{background:var(--green);border-color:var(--green);color:#fff;transform:none}
+.wt-how .wt-addr{margin:12px 0 0;font:600 16px var(--b);color:#8FDCD8;word-break:break-all}
+.wt-how .wt-addr.bad{color:#fff;background:rgba(215,73,73,.92);padding:8px 10px;word-break:normal}
+.wt .form{border-right:1px solid var(--line)}
 
 /* guidelines */
 .trays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
@@ -290,9 +404,8 @@ textarea.inp{min-height:130px;resize:vertical}
 .small p{margin:0}
 
 @media(max-width:1000px){
+  .wt{grid-template-columns:minmax(0,1fr)}
   .hd .in{grid-template-columns:minmax(0,1fr);padding-top:170px}
-  .glass{max-width:480px}
-  .ins:nth-child(n){grid-column:1/-1;margin-top:0}
   .ov{grid-template-columns:minmax(0,1fr)}
   .types{grid-template-columns:repeat(3,minmax(0,1fr))}
   .sendgrid,.pf{grid-template-columns:minmax(0,1fr)}
@@ -301,6 +414,15 @@ textarea.inp{min-height:130px;resize:vertical}
   .trays,.sizes{grid-template-columns:minmax(0,1fr)}
   .q{grid-template-columns:140px minmax(0,1fr)}
   .q .qa{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+  .glass{max-width:480px}
+  .hd.c .in,#inView.pre .hd .in{grid-template-columns:minmax(0,1fr);gap:22px}
+  .hd.c .hd-pic,#inView.pre .hd-pic{min-height:0;aspect-ratio:16/9}
+  .glance{grid-template-columns:minmax(0,1fr)}
+  .glance h2{padding:14px 16px 2px}
+  .glance dl>div{border-left:0;border-top:1px solid rgba(255,255,255,.1)}
+  .glance dl>div.hl{border-top-color:var(--red)}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #p-join .sendgrid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:700px){
   .in{padding:0 18px}
@@ -314,17 +436,39 @@ textarea.inp{min-height:130px;resize:vertical}
   .types{grid-template-columns:repeat(2,minmax(0,1fr))}
   .two{grid-template-columns:minmax(0,1fr)}
   .form{padding:22px 18px}
-  .prev,.credit{padding:22px 18px}
+  .prev,.credit,.wt-how{padding:22px 18px}
   .works{grid-template-columns:minmax(0,1fr)}
   .want{grid-template-columns:40px minmax(0,1fr)}
   .want .btn{grid-column:1/-1}
   .q{grid-template-columns:minmax(0,1fr)}
   .tabbar button{padding:12px;font-size:15px}
   .tabbar a.adm{margin-left:0;padding:12px;font-size:15px}
+  .hd.c .in,#inView.pre .hd .in{padding-top:24px;padding-bottom:22px}
+  .hd.c h1,#inView.pre .hd h1{font-size:clamp(36px,11vw,46px)}
+  .glance dl{grid-template-columns:minmax(0,1fr)}
+  .inside{padding:48px 0 20px}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .tile{min-height:0}
+  .notyet{padding:20px 18px}
+  .lg .go{display:grid;gap:12px}
+  .lg .go>.btn{width:100%}
+  .how3 .via{flex:0 0 100%;margin:0}
+  .how3 button{flex:1 1 0;justify-content:center;gap:6px;font-size:14px;padding:9px 4px;min-width:0}
+  .how3 button svg{width:16px;height:16px}
+  .notyet .btn{width:100%}
+  #p-join{padding:32px 0 44px}
+  #p-join .form{padding:22px 18px}
+  #p-join .prev{padding:22px 18px}
+  #inView.pre .out{padding:8px 18px}
 }
 @media(prefers-reduced-motion:reduce){
   .hd-photo,.panel,.sentok.on{animation:none}
-  .btn,.ins,.want,.ty,.wk,.tray,.tabbar button,.how3 button,.toast{transition:none}
+  .btn,.want,.ty,.wk,.tray,.tabbar button,.how3 button,.toast{transition:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rvh{opacity:1;transform:none}
+  .tile:hover,#p-join .chip input:hover+span,.how3 button:hover{transform:none}
+  .more-shows summary::after{transition:none}
+  .hd-pic:hover img{transform:none}
 }
 </style>
 </head>
@@ -334,46 +478,59 @@ textarea.inp{min-height:130px;resize:vertical}
 
 <!-- ===================== LOGGED OUT ===================== -->
 <div id="outView">
-  <header class="hd">
-    <div class="hd-photo" role="img" aria-label="A Royal Navy Wildcat helicopter on the grass with its crew chatting beside it"></div>
+  <header class="hd c">
     <div class="in">
-      <div>
+      <div class="hd-words">
         <span class="tag">For the team</span>
         <h1>Volunteer <span>Hub</span></h1>
-        <p class="sub">Your photos, videos and write ups in one place</p>
-        <p class="intro">This is where the team sends me their work. <b>Log in, pick what you are sending, and you can see where it is on the guide from then on.</b></p>
-        <p class="intro">Not on the team yet? Have a read of the Join the team page first. It takes two minutes.</p>
+        <p class="mission">This is where the team sends me their work.</p>
+        <p class="intro">Tell me what you'd like to help with, send photos, videos and write ups, and use WeTransfer for the big files. I leave you notes here, and you can see where each piece has got to.</p>
+        <div class="lg" aria-label="Volunteer log in">
+          <div class="tabs2" role="tablist">
+            <button role="tab" aria-selected="true" id="tLog">Log in</button>
+            <button role="tab" aria-selected="false" id="tNew">I'm new</button>
+          </div>
+          <p id="logText">Use the same log in as My Airshow Hub and the forum. It opens the secure members window.</p>
+          <div class="go">
+            <button type="button" class="btn" data-login><span class="l-log">Log in</span><span class="l-new">Sign up</span> <span class="ar" aria-hidden="true">→</span></button>
+            <div class="how3" role="group" aria-label="Choose how to log in">
+              <span class="via">Or with</span>
+              <button type="button" data-login><svg viewBox="0 0 24 24" fill="none" stroke="#13293C" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>Email</button>
+              <button type="button" data-login><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.2 13.6a6 6 0 0 1 0-3.8V7.1H2.7a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.9.5 4 1.6l3-3A10 10 0 0 0 2.7 7.1l3.5 2.7C7 7.7 9.3 5.9 12 5.9z"/></svg>Google</button>
+              <button type="button" data-login><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Facebook</button>
+            </div>
+          </div>
+        </div>
+        <p class="login-line">Not on the team yet? <a href="https://www.ukairshowguide.co.uk/join-the-team" target="_top">Have a read of the Join the team page first</a>. It takes two minutes, and I'll switch your account on once you've asked.</p>
       </div>
-      <aside class="glass login" aria-label="Volunteer log in">
-        <h2>Volunteer Log In</h2>
-        <div class="tabs2" role="tablist">
-          <button role="tab" aria-selected="true" id="tLog">Log in</button>
-          <button role="tab" aria-selected="false" id="tNew">I'm new</button>
-        </div>
-        <p id="logText">Use the same log in as My Airshow Hub and the forum. It opens the secure members window.</p>
-        <div class="how3">
-          <button type="button" data-login><svg viewBox="0 0 24 24" fill="none" stroke="#13293C" stroke-width="2"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>Log in with email</button>
-          <button type="button" data-login><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.2 13.6a6 6 0 0 1 0-3.8V7.1H2.7a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.9.5 4 1.6l3-3A10 10 0 0 0 2.7 7.1l3.5 2.7C7 7.7 9.3 5.9 12 5.9z"/></svg>Log in with Google</button>
-          <button type="button" data-login><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Log in with Facebook</button>
-        </div>
-        <div class="rows">
-          <div><span>Who can log in</span><b>Team members</b></div>
-          <div class="hl"><span>Cost</span><b>Free, always</b></div>
-        </div>
-        <p class="fine">Not on the team? <a href="https://www.ukairshowguide.co.uk/join-the-team" target="_top">Join the team</a> first, and I'll switch your account on.</p>
+      <div class="hd-pic"><img src="https://jskedge1.github.io/airshow-pages/join-img/hero-wildcat.webp" width="1600" height="900" fetchpriority="high" alt="A Royal Navy Wildcat helicopter on the grass with its doors open and crew in camouflage chatting beside it"></div>
+      <aside class="glance" aria-label="At a glance">
+        <h2>At A Glance</h2>
+        <dl>
+          <div><dt>Who can log in</dt><dd>Team members</dd></div>
+          <div><dt>Log in with</dt><dd>Your one UK Airshow Guide account</dd></div>
+          <div class="hl"><dt>Cost</dt><dd>Free, always</dd></div>
+        </dl>
       </aside>
     </div>
-    <div class="teal-rule"></div>
   </header>
 
-  <section class="inside">
+  <section class="inside outwrap">
     <div class="in">
-      <h2 class="st">What's Inside</h2>
+      <h2 class="st">What You Can Do Here</h2>
       <p class="st-p">Everything from the Join the team page, in one place once you are logged in.</p>
-      <div class="in-grid">
-        <div class="ins" style="--ic:#D74949"><span class="ii"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></span><h3>Send Something</h3><p>Photos, video, a review, show tips or an arrivals report. Pick the show and the day, add your files and send it over.</p></div>
-        <div class="ins" style="--ic:#32B4AF"><span class="ii"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M8 14h8"/></svg></span><h3>See Where It Is</h3><p>Every piece shows if it has arrived, if I am checking it, or if it is live on the guide with a link to the page.</p></div>
-        <div class="ins" style="--ic:#6950A1"><span class="ii"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><h3>Your Credit</h3><p>Choose the name that goes on your work and the links people can follow.</p></div>
+      <ul class="tiles">
+        <li class="tile rv"><h3>Send Something</h3><p>Photos, video, a review, show tips or an arrivals report. Pick the show and the day, add your files and send it over.</p></li>
+        <li class="tile rv"><h3>Send Big Files</h3><p>For full size photos and video that are too big for the form, the hub shows you how to send them with WeTransfer, step by step.</p></li>
+        <li class="tile rv"><h3>Notes From Me</h3><p>I leave you a note on your overview, with a list of what I need right now, so you know what would help most.</p></li>
+        <li class="tile rv"><h3>See Where It Is</h3><p>Every piece shows if it has arrived, if I am checking it, or if it is live on the guide with a link to the page. Your name goes on it the way you choose.</p></li>
+      </ul>
+      <div class="notyet rv">
+        <div>
+          <h3>Not On The Team Yet?</h3>
+          <p>Have a read of the Join the team page first. Pick your show, say what you'd like to help with, and I'll switch your account on.</p>
+        </div>
+        <a class="btn line" href="https://www.ukairshowguide.co.uk/join-the-team" target="_top">Join the team page <span class="ar" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -391,7 +548,8 @@ textarea.inp{min-height:130px;resize:vertical}
           <div class="av" id="av" aria-hidden="true">S</div>
           <div>
             <h1 id="hello">Hello, <span>Sam</span></h1>
-            <p class="intro" style="margin:0">Thanks for helping with the guide. Here's where your work is up to.</p>
+            <p class="intro dash-only" style="margin:0">Thanks for helping with the guide. Here's where your work is up to.</p>
+            <p class="intro pre-only">Your account isn't switched on yet. Once it is, you can send me your work from here and see where it is up to.</p>
             <div class="chipsline" id="myRoles"></div>
           </div>
         </div>
@@ -400,6 +558,7 @@ textarea.inp{min-height:130px;resize:vertical}
         <h2>Your Work So Far</h2>
         <div class="rows" id="stats"></div>
       </aside>
+      <div class="hd-pic"><img src="https://jskedge1.github.io/airshow-pages/join-img/hero-wildcat.webp" width="1600" height="900" alt="A Royal Navy Wildcat helicopter on the grass with its doors open and crew in camouflage chatting beside it"></div>
     </div>
     <div class="teal-rule"></div>
   </header>
@@ -422,6 +581,7 @@ textarea.inp{min-height:130px;resize:vertical}
         <form class="form" id="joinForm" novalidate style="--tc:#6950A1">
           <h3 id="jTitle">Ask To Join The Team</h3>
           <p id="jIntro">You are logged in, but your account isn't on the team yet. Tell me what you'd like to help with and I'll switch you on after a quick chat.</p>
+          <p class="jsum" id="jSummary" hidden></p>
           <div class="err" id="jErr" role="alert"></div>
           <div id="jFields">
             <div class="fld"><label for="jName">Your name</label><input class="inp" id="jName" maxlength="60" autocomplete="name"></div>
@@ -434,8 +594,8 @@ textarea.inp{min-height:130px;resize:vertical}
         </form>
         <aside class="prev">
           <h3>What Happens Next</h3>
-          <ul><li>I read your message, usually within a few days</li><li>We have a quick chat by email</li><li>I switch your account on and this page opens up</li></ul>
-          <div class="tip"><b>Not sure yet?</b> Have a read of the <a href="https://www.ukairshowguide.co.uk/join-the-team" target="_top" style="color:#8FDCD8">Join the team page</a> first. There is no pressure and no minimum.</div>
+          <ul><li>I read your sign up, usually within a few days</li><li>I switch your account on</li><li>You get an email from me and this page opens up</li></ul>
+          <div class="tip"><b>Not sure yet?</b> Have a read of the <a href="https://www.ukairshowguide.co.uk/join-the-team" target="_top">Join the team page</a> first. There is no pressure and no minimum.</div>
         </aside>
       </div>
     </div>
@@ -502,6 +662,7 @@ textarea.inp{min-height:130px;resize:vertical}
         </form>
         <aside class="prev" id="fSide"></aside>
       </div>
+      <div id="wtSend"></div>
     </div>
   </section>
 
@@ -524,17 +685,17 @@ textarea.inp{min-height:130px;resize:vertical}
   <section class="panel" id="p-profile" hidden>
     <div class="in">
       <h2 class="st">My Profile</h2>
-      <p class="st-p">This is how your name shows on the guide. Change it whenever you like.</p>
+      <p class="st-p">What you want to do, the shows you go to and how your name shows on the guide. Change it whenever you like.</p>
       <div class="pf">
         <form class="form" id="pfForm" novalidate>
           <h3>Your Details</h3>
           <p>Only your credit name and links are shown on the site. Your email stays private.</p>
+          <div class="fld"><span class="fl">What I want to do</span><div class="chips" id="pRoles"></div></div>
+          <div class="fld"><span class="fl">Shows I go to</span><div class="chips" id="pShows"></div></div>
           <div class="two">
             <div class="fld"><label for="pName">Credit name</label><input class="inp" id="pName" maxlength="60"></div>
             <div class="fld"><label for="pLink">Link people can follow <small>Optional</small></label><input class="inp" id="pLink" maxlength="200"></div>
           </div>
-          <div class="fld"><span class="fl">My roles</span><div class="chips" id="pRoles"></div></div>
-          <div class="fld"><span class="fl">Shows I go to</span><div class="chips" id="pShows"></div></div>
           <div class="fld"><label for="pBio">A line about you <small>Shown with your work if you like</small></label><textarea class="inp" id="pBio" maxlength="240" style="min-height:80px"></textarea></div>
           <div class="checks">
             <label class="ck"><input type="checkbox" id="pTeam" checked> Show me on the Meet the team page</label>
@@ -552,6 +713,7 @@ textarea.inp{min-height:130px;resize:vertical}
           </div>
         </aside>
       </div>
+      <div id="wtProfile"></div>
     </div>
   </section>
 
@@ -612,5 +774,127 @@ textarea.inp{min-height:130px;resize:vertical}
 <script src="https://jskedge1.github.io/airshow-pages/team-api.js"></script>
 <script src="https://jskedge1.github.io/airshow-pages/volunteer-hub.js"></script>
 <script src="https://jskedge1.github.io/airshow-pages/fit-frame.js" defer></script>
+<script>
+/* reveal on the log in screen: everything starts visible. Only cards below the fold are hidden by this script, then ease in as they arrive.
+   If the observer is missing or motion is off, nothing is hidden at all. */
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window))return;
+  var all=[].slice.call(document.querySelectorAll('#outView .rv')),hidden=[],io=null,q=false;
+  var vh0=window.innerHeight||document.documentElement.clientHeight;
+  function reveal(el,seen){
+    var at=hidden.indexOf(el);if(at<0)return;hidden.splice(at,1);if(io)io.unobserve(el);
+    var n=0;seen.forEach(function(p){if(p===el.parentNode)n++;});seen.push(el.parentNode);
+    el.classList.remove('rvh');
+    if(el.getBoundingClientRect().bottom<0)return;
+    el.style.setProperty('--d',Math.min(n,8)*70+'ms');el.classList.add('rvr');
+    el.addEventListener('animationend',function(ev){if(ev.target===el)el.classList.remove('rvr');});
+  }
+  function sweep(){q=false;var vh=window.innerHeight||document.documentElement.clientHeight,seen=[];hidden.slice().forEach(function(el){if(el.getBoundingClientRect().top<vh-40)reveal(el,seen);});}
+  function queue(){if(!q){q=true;requestAnimationFrame(sweep);}}
+  io=new IntersectionObserver(function(es){var seen=[];es.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.bottom<0)reveal(e.target,seen);});},{rootMargin:'0px 0px -40px 0px'});
+  all.forEach(function(el){if(el.getBoundingClientRect().top<vh0-40)return;el.classList.add('rvh');hidden.push(el);io.observe(el);});
+  window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue);
+  setTimeout(sweep,8000);
+})();
+</script>
+
+<!-- mobile-fit: keeps every part of the page inside the screen on phones and tablets. Same block in every page and template. -->
+<style id="mobile-fit">
+  img,video,iframe,canvas{max-width:100%}
+  h1,h2,h3,h4,p,li,dd,dt,td,th,a,button,figcaption,label{overflow-wrap:break-word}
+  /* grid and flex children may shrink below their longest word instead of pushing the page wider */
+  .hero2-body>*,.hero2-side,.hero2-side dl,.hero2-side dl>div,.hero2-side dd,.btn-row>*,.jump.boxes>*,.reveal,.lu-fwrap{min-width:0}
+  @media (max-width:760px){
+    .hero2-body{grid-template-columns:minmax(0,1fr)!important}
+    .btn-row{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:600px){
+    .hero2 h1{font-size:clamp(30px,10.4vw,44px)!important;line-height:1.02}
+    .hero2-side dl>div{grid-template-columns:minmax(min-content,34%) minmax(0,1fr)!important}
+    .hero2-side dt{overflow-wrap:normal}
+  }
+  @media (max-width:440px){
+    .jump.boxes{grid-template-columns:minmax(0,1fr)!important}
+    .jump.boxes strong{font-size:22px}
+    .lu .lu-key ul{grid-template-columns:minmax(0,1fr)!important}
+  }
+  /* drawings with labels: when the space is too narrow they keep a readable size and slide sideways instead of shrinking */
+  .mf-pan{position:relative;min-width:0;max-width:100%}
+  .mf-pan-hint{display:none}
+  .mf-pan.mf-on .mf-pan-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+  .mf-pan.mf-on .mf-pan-scroll::-webkit-scrollbar{display:none}
+  .mf-pan.mf-on .mf-pan-scroll>svg{min-width:var(--mf-min,560px)}
+  .mf-pan.mf-on .mf-pan-hint{display:flex;align-items:center;gap:8px;margin:8px 0 0;font:500 14px/20px "Barlow",sans-serif;color:inherit;opacity:.85;transition:opacity .4s ease}
+  .mf-pan-hint svg{width:22px!important;height:12px!important;flex:none;display:inline-block!important;background:none!important;min-width:0!important}
+  .mf-pan.mf-on .mf-pan-hint.mf-light,.pmap-fig .mf-pan.mf-on .mf-pan-hint{color:#D8E3EC;padding:0 6px}
+  .mf-pan.mf-seen .mf-pan-hint{opacity:.55}
+  .layout>*,.layout-map,.layout-text,.pmap-fig,.sg-sec{min-width:0}
+  /* comfortable tap sizes on touch screens */
+  @media (pointer:coarse){
+    .more-link,.clear,#gtFullMap,a.back,a.more,button.more{min-height:40px!important;display:inline-flex;align-items:center}
+  }
+</style>
+<script id="mobile-fit-js">
+(function(){
+  /* labelled drawings (sun guide, site layouts, photo maps) slide sideways on phones so their labels stay readable */
+  function panify(){
+    var list=document.querySelectorAll('.sg-sec svg.view, .layout-map > svg, .pmap-fig > svg, svg[data-pan]');
+    [].forEach.call(list,function(svg){
+      if(svg.closest('.mf-pan')) return;
+      var vb=(svg.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);
+      if(vb.length!==4 || vb[2]<300) return;
+      var smallest=99;
+      [].forEach.call(svg.querySelectorAll('text'),function(t){
+        var fs=parseFloat(getComputedStyle(t).fontSize); if(fs&&fs<smallest) smallest=fs;
+      });
+      if(smallest===99) smallest=14;
+      /* width at which the smallest label renders at about 10px, kept between 520 and 820 */
+      var min=Math.round(Math.max(520,Math.min(820,vb[2]*10/smallest)));
+      var pan=document.createElement('div'); pan.className='mf-pan';
+      var sc=document.createElement('div'); sc.className='mf-pan-scroll'; sc.style.setProperty('--mf-min',min+'px');
+      svg.parentNode.insertBefore(pan,svg); sc.appendChild(svg); pan.appendChild(sc);
+      var hint=document.createElement('p'); hint.className='mf-pan-hint';
+      hint.innerHTML='<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6h20M5 2L1 6l4 4M17 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Swipe sideways to see the whole drawing';
+      pan.appendChild(hint);
+      if(onDark(pan)) hint.classList.add('mf-light');
+      pan._min=min;
+      sc.addEventListener('scroll',function(){ if(sc._auto){sc._auto=false;return;} pan.classList.add('mf-seen');},{passive:true});
+    });
+  }
+  /* light hint text when the drawing sits on a dark panel */
+  function onDark(el){
+    for(var p=el;p&&p!==document.documentElement;p=p.parentElement){
+      var m=getComputedStyle(p).backgroundColor.match(/[\d.]+/g);
+      if(m && (m.length<4 || +m[3]>0.5)) return (0.299*m[0]+0.587*m[1]+0.114*m[2])<110;
+    }
+    return false;
+  }
+  function centre(sc){ var x=(sc.scrollWidth-sc.clientWidth)/2; if(x>0 && Math.abs(sc.scrollLeft-x)>1){ sc._auto=true; sc.scrollLeft=x; } }
+  /* turn sliding on only where the drawing would otherwise render too small to read */
+  function measure(){
+    [].forEach.call(document.querySelectorAll('.mf-pan'),function(pan){
+      var w=pan.clientWidth; if(!w) return;
+      pan.classList.toggle('mf-on', w < pan._min*0.92);
+    });
+  }
+  function recentre(){ measure(); [].forEach.call(document.querySelectorAll('.mf-pan.mf-on:not(.mf-seen) .mf-pan-scroll'),centre); }
+  /* boxes laid out in a grid may shrink below their longest line instead of pushing the page wider */
+  function gridKids(){
+    [].forEach.call(document.body.getElementsByTagName('*'),function(el){
+      var d=getComputedStyle(el).display;
+      if(d!=='grid' && d!=='inline-grid') return;
+      [].forEach.call(el.children,function(c){ if(getComputedStyle(c).minWidth==='auto') c.style.minWidth='0'; });
+    });
+  }
+  function init(){ gridKids(); panify(); recentre(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+  window.addEventListener('load',function(){panify();recentre();});
+  /* sections opened later become visible: centre their drawings when they appear */
+  document.addEventListener('click',function(){ setTimeout(recentre,450); },true);
+  window.addEventListener('resize',recentre);
+})();
+</script>
+<!-- /mobile-fit -->
 </body>
 </html>

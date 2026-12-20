@@ -6,6 +6,7 @@ import json, os, sys, glob, importlib
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 _tb = importlib.import_module('tools-transport-back')
 _sg = importlib.import_module('tools-station-guide')
+from pack_data import pack_js  # timetable packed so the page downloads faster (pack_data.py)
 here = os.path.dirname(os.path.abspath(__file__))
 shows = sys.argv[1:] or sorted(os.path.basename(f)[:-9] for f in glob.glob(os.path.join(here, '*-cfg.json')))
 src = open(os.path.join(here, '..', 'previews', 'bus-route-layout', '132-duxford.html')).read()
@@ -13,7 +14,7 @@ mf = src[src.index('<!-- mobile-fit'):src.index('<!-- /mobile-fit -->') + len('<
 for show in shows:
     cfg = json.load(open(os.path.join(here, show + '-cfg.json')))
     page = open(os.path.join(here, cfg.get('template', 'template.html'))).read()
-    data = open(os.path.join(here, show + '-data.json')).read()
+    data = pack_js(json.load(open(os.path.join(here, show + '-data.json'))))
     page = page.replace('__CFG__', json.dumps(cfg, ensure_ascii=False)).replace('__DATA__', data)
     page = page.replace('<title>Train to Clacton | The Big Guide to UK Airshows</title>', '<title>' + cfg['title'].replace('Trains', 'Train') + ' | The Big Guide to UK Airshows</title>')
     page = page.replace('</body>', mf + '\n</body>')

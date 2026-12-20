@@ -7,7 +7,7 @@
 (function(){
 var DATA = {
  "cosford": {
-  "checked": "2026-10-29",
+  "checked": "2026-12-16",
   "rail": [
    {
     "title": "Getting there on show day",
@@ -235,10 +235,10 @@ var DATA = {
       "Transport for Wales, extra show day stop, at Cosford 11:52"
      ]
     ],
-    "note": "Avanti times from the timetable valid 17 May to 12 December 2026, Sunday trains to Wolverhampton are hourly and take about 2 hours 40 minutes. Cosford times from the 2026 show day timetable.",
+    "note": "Avanti times from the Network Rail timetable valid 13 December 2026 to 15 May 2027, Sunday trains to Wolverhampton are hourly and take about 2 hours 40 minutes. Cosford times from the 2026 show day timetable.",
     "source": [
-     "Avanti West Coast timetable book, 17 May to 12 December 2026",
-     "https://www.avantiwestcoast.co.uk/-/media/avanti-pdfs/avanti-timetables/2026/timetable-books/17-may---12-december-2026-timetable-book.pdf"
+     "Network Rail timetable, Table 64",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20064.pdf"
     ]
    },
    {
@@ -275,10 +275,10 @@ var DATA = {
       "Last train to London 22:32, arrives 01:04"
      ]
     ],
-    "note": "Avanti times from the timetable valid 17 May to 12 December 2026. Cosford times from the 2026 show day timetable. Allow for crowds on the platform at Cosford.",
+    "note": "Avanti times from the Network Rail timetable valid 13 December 2026 to 15 May 2027. Cosford times from the 2026 show day timetable. Allow for crowds on the platform at Cosford.",
     "source": [
-     "Avanti West Coast timetable book, 17 May to 12 December 2026",
-     "https://www.avantiwestcoast.co.uk/-/media/avanti-pdfs/avanti-timetables/2026/timetable-books/17-may---12-december-2026-timetable-book.pdf"
+     "Network Rail timetable, Table 64",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20064.pdf"
     ]
    }
   ],
@@ -326,7 +326,7 @@ var DATA = {
   ]
  },
  "midlands": {
-  "checked": "2026-11-08",
+  "checked": "2026-12-15",
   "rail-red": [
    {
     "title": "Saturday, linking with the 247 bus",
@@ -367,10 +367,10 @@ var DATA = {
       "Arrives 00:11"
      ]
     ],
-    "note": "From the Network Rail timetable valid 17 May to 12 December 2026. Timetables change in December 2026 and May 2027, so please treat these as a guide and check National Rail before you travel. The 247 leaves from Redditch Bus Station, Stand H.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel. The 247 leaves from Redditch Bus Station, Stand H.",
     "source": [
      "Network Rail timetable, Table 70",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/London%20North%20West%20Route/Table%20070.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20070.pdf"
     ]
    },
    {
@@ -407,10 +407,10 @@ var DATA = {
       "Arrives 00:11"
      ]
     ],
-    "note": "From the Network Rail timetable valid 17 May to 12 December 2026. Timetables change in December 2026 and May 2027, so please treat these as a guide and check National Rail before you travel. There is no bus back after the Nightfire, so I would book a taxi to Redditch if you are staying late.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel. There is no bus back after the Nightfire, so I would book a taxi to Redditch if you are staying late.",
     "source": [
      "Network Rail timetable, Table 70",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/London%20North%20West%20Route/Table%20070.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20070.pdf"
     ]
    },
    {
@@ -419,7 +419,7 @@ var DATA = {
      [
       "08:58",
       "First train, Birmingham New Street to Redditch",
-      "Arrives 09:22"
+      "Arrives 09:23"
      ],
      [
       "Then",
@@ -432,15 +432,15 @@ var DATA = {
       "You would need a taxi from Redditch to Ragley Hall"
      ],
      [
-      "22:57",
+      "23:00",
       "Last train, Redditch to Birmingham New Street",
-      "Arrives 23:33"
+      "Arrives 23:39"
      ]
     ],
-    "note": "From the Network Rail timetable valid 17 May to 12 December 2026. Timetables change in December 2026 and May 2027, so please treat these as a guide and check National Rail before you travel. Diamond’s current 247 timetable has no Sunday service.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel. Diamond’s current 247 timetable has no Sunday service.",
     "source": [
      "Network Rail timetable, Table 70",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/London%20North%20West%20Route/Table%20070.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20070.pdf"
     ]
    }
   ],
@@ -518,7 +518,7 @@ var DATA = {
   ]
  },
  "duxford": {
-  "checked": "2026-11-15",
+  "checked": "2026-12-16",
   "bus-local": [
    {
     "title": "Bus 132 on Sundays and bank holidays",
@@ -606,10 +606,10 @@ var DATA = {
       "King’s Cross about 50 minutes, St Pancras and Liverpool Street about 70 minutes"
      ]
     ],
-    "note": "From the Network Rail timetable valid 17 May to 12 December 2026. Timetables change in December 2026 and May 2027, so please treat these as a guide and check National Rail before you travel.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel.",
     "source": [
      "Network Rail timetable, Table 15",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/Anglia%20Route/Table%20015.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Anglia%20Route/Table%20015.pdf"
     ]
    },
    {
@@ -646,10 +646,10 @@ var DATA = {
       "Arrives 01:04"
      ]
     ],
-    "note": "From the Network Rail timetable valid 17 May to 12 December 2026. Timetables change in December 2026 and May 2027, so please treat these as a guide and check National Rail before you travel. In 2026 the last free shuttle left Duxford at 18:30.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel. In 2026 the last free shuttle left Duxford at 18:30.",
     "source": [
      "Network Rail timetable, Table 15",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/Anglia%20Route/Table%20015.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Anglia%20Route/Table%20015.pdf"
     ]
    },
    {
@@ -696,10 +696,10 @@ var DATA = {
       "Arrives 01:14"
      ]
     ],
-    "note": "From the Network Rail timetable valid 17 May to 12 December 2026. Timetables change in December 2026 and May 2027, so please treat these as a guide and check National Rail before you travel.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel.",
     "source": [
      "Network Rail timetable, Table 15",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/Anglia%20Route/Table%20015.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Anglia%20Route/Table%20015.pdf"
     ]
    }
   ],
@@ -728,10 +728,10 @@ var DATA = {
       "Greater Anglia, about 1 hour to 1 hour 10 minutes"
      ]
     ],
-    "note": "From the Network Rail timetable valid 17 May to 12 December 2026. Timetables change in December 2026 and May 2027, so please treat these as a guide and check National Rail before you travel.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel.",
     "source": [
      "Network Rail timetable, Table 14",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/Anglia%20Route/Table%20014.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Anglia%20Route/Table%20014.pdf"
     ]
    },
    {
@@ -768,10 +768,10 @@ var DATA = {
       "About 12 minutes, last train 23:56"
      ]
     ],
-    "note": "From the Network Rail timetable valid 17 May to 12 December 2026. Timetables change in December 2026 and May 2027, so please treat these as a guide and check National Rail before you travel.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel.",
     "source": [
      "Network Rail timetable, Table 14",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/Anglia%20Route/Table%20014.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Anglia%20Route/Table%20014.pdf"
     ]
    },
    {
@@ -808,10 +808,10 @@ var DATA = {
       "Last train 22:29, arrives 23:42"
      ]
     ],
-    "note": "From the Network Rail timetable valid 17 May to 12 December 2026. Timetables change in December 2026 and May 2027, so please treat these as a guide and check National Rail before you travel.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel.",
     "source": [
      "Network Rail timetable, Table 14",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/Anglia%20Route/Table%20014.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Anglia%20Route/Table%20014.pdf"
     ]
    }
   ],
@@ -855,15 +855,15 @@ var DATA = {
       "Hourly at 07 minutes past after 19:37"
      ],
      [
-      "23:53",
+      "23:52",
       "Last train to London King’s Cross",
-      "Great Northern, arrives 00:58"
+      "Great Northern, arrives 00:59"
      ]
     ],
-    "note": "From the Network Rail timetable valid 17 May to 12 December 2026. Timetables change in December 2026 and May 2027, so please treat these as a guide and check National Rail before you travel.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel.",
     "source": [
      "Network Rail timetable, Table 15",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/Anglia%20Route/Table%20015.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Anglia%20Route/Table%20015.pdf"
     ]
    },
    {
@@ -900,16 +900,16 @@ var DATA = {
       "Arrives 00:24"
      ]
     ],
-    "note": "From the Network Rail timetable valid 17 May to 12 December 2026. Timetables change in December 2026 and May 2027, so please treat these as a guide and check National Rail before you travel.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel.",
     "source": [
      "Network Rail timetable, Table 15",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/Anglia%20Route/Table%20015.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Anglia%20Route/Table%20015.pdf"
     ]
    }
   ]
  },
  "shuttleworth": {
-  "checked": "2026-11-15",
+  "checked": "2026-12-01",
   "rail-shuttle": [
    {
     "title": "Saturday trains to catch the shuttle",
@@ -1507,10 +1507,10 @@ var DATA = {
       "Arrives 01:14"
      ]
     ],
-    "note": "From the Network Rail timetable for 17 May to 12 December 2026 (Table 015). The December 2026 and May 2027 timetables are not in the Network Rail set yet, and the show on Sunday 29 August 2027 is on a bank holiday weekend, when engineering work is common, so please check National Rail before you travel.",
+    "note": "From the Network Rail timetable for 13 December 2026 to 15 May 2027 (Table 015). The May 2027 timetable is not out yet, and the show on Sunday 29 August 2027 is on a bank holiday weekend, when engineering work is common, so please check National Rail before you travel.",
     "source": [
      "Network Rail timetable, Table 015",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/Anglia%20Route/Table%20015.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Anglia%20Route/Table%20015.pdf"
     ]
    },
    {
@@ -1537,16 +1537,16 @@ var DATA = {
       "Arrives 23:42"
      ]
     ],
-    "note": "From the Network Rail timetable for 17 May to 12 December 2026 (Table 014). The December 2026 and May 2027 timetables are not in the Network Rail set yet, and the show on Sunday 29 August 2027 is on a bank holiday weekend, when engineering work is common, so please check National Rail before you travel.",
+    "note": "From the Network Rail timetable for 13 December 2026 to 15 May 2027 (Table 014). The May 2027 timetable is not out yet, and the show on Sunday 29 August 2027 is on a bank holiday weekend, when engineering work is common, so please check National Rail before you travel.",
     "source": [
      "Network Rail timetable, Table 014",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/Anglia%20Route/Table%20014.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Anglia%20Route/Table%20014.pdf"
     ]
    }
   ]
  },
  "eastbourne": {
-  "checked": "2026-10-29",
+  "checked": "2026-12-16",
   "rail": [
    {
     "title": "Getting there, Thursday to Saturday",
@@ -1559,17 +1559,17 @@ var DATA = {
      [
       "08:24",
       "London Victoria to Eastbourne",
-      "Southern, via Gatwick Airport 08:56, arrives 09:53"
+      "Southern, via Gatwick Airport 08:56, arrives 09:50 (09:53 on Thursday and Friday)"
      ],
      [
       "09:24",
       "London Victoria to Eastbourne",
-      "Southern, arrives 10:51"
+      "Southern, arrives 10:50"
      ],
      [
       "10:24",
       "London Victoria to Eastbourne",
-      "Southern, arrives 11:51, late for Saturday's 11:45 start"
+      "Southern, arrives 11:50, late for Saturday's 11:45 start"
      ],
      [
       "08:26",
@@ -1592,7 +1592,7 @@ var DATA = {
       "About 1 hour 25 minutes from Victoria, 40 minutes from Brighton"
      ]
     ],
-    "note": "From the National Rail timetable valid 17 May to 12 December 2026. The May 2027 timetable that covers the show is due out around March 2027, so check again nearer the time. Times shown are Saturday; Thursday and Friday trains run at the same times, give or take a couple of minutes. Flying starts at 13:00 on Thursday and Friday and 11:45 on Saturday.",
+    "note": "From the National Rail timetable valid 13 December 2026 to 15 May 2027. The May 2027 timetable that covers the show is due out around March 2027, so check again nearer the time. Times shown are Saturday; Thursday and Friday trains run at the same times, give or take a couple of minutes. Flying starts at 13:00 on Thursday and Friday and 11:45 on Saturday.",
     "source": [
      "Network Rail timetable, Table 176",
      "https://www.networkrail.co.uk/industry-and-commercial/the-timetable/electronic-national-rail-timetable/"
@@ -1618,13 +1618,18 @@ var DATA = {
      ],
      [
       "22:05",
-      "Last direct train to Victoria",
-      "Arrives 23:36"
+      "Last direct train to Victoria on Saturday",
+      "Arrives 23:39 (23:36 on Thursday and Friday)"
+     ],
+     [
+      "22:24",
+      "Last direct train to Victoria on Thursday and Friday",
+      "Arrives 00:06. On Saturday the last one is the 22:05"
      ],
      [
       "17:30",
       "Eastbourne to Brighton",
-      "Southern, arrives 18:09"
+      "Southern, arrives 18:09 (18:15 on Thursday and Friday)"
      ],
      [
       "Then",
@@ -1647,7 +1652,7 @@ var DATA = {
       "Arrives 23:58 (23:23 on Thursday and Friday)"
      ]
     ],
-    "note": "From the National Rail timetable valid 17 May to 12 December 2026. The May 2027 timetable that covers the show is due out around March 2027, so check again nearer the time. Flying ends at about 17:00 and the station gets very busy straight after.",
+    "note": "From the National Rail timetable valid 13 December 2026 to 15 May 2027. The May 2027 timetable that covers the show is due out around March 2027, so check again nearer the time. Flying ends at about 17:00 and the station gets very busy straight after.",
     "source": [
      "Network Rail timetable, Table 176",
      "https://www.networkrail.co.uk/industry-and-commercial/the-timetable/electronic-national-rail-timetable/"
@@ -1702,7 +1707,7 @@ var DATA = {
       "Southern, arrives 17:53, two an hour, last 23:17"
      ]
     ],
-    "note": "From the National Rail timetable valid 17 May to 12 December 2026. The May 2027 timetable that covers the show is due out around March 2027, so check again nearer the time. Sunday trains are less frequent than on the other show days.",
+    "note": "From the National Rail timetable valid 13 December 2026 to 15 May 2027. The May 2027 timetable that covers the show is due out around March 2027, so check again nearer the time. Sunday trains are less frequent than on the other show days.",
     "source": [
      "Network Rail timetable, Table 176",
      "https://www.networkrail.co.uk/industry-and-commercial/the-timetable/electronic-national-rail-timetable/"
@@ -1974,7 +1979,7 @@ var DATA = {
   ]
  },
  "clacton": {
-  "checked": "2026-10-29",
+  "checked": "2026-12-16",
   "rail": [
    {
     "title": "Getting there, Thursday and Friday",
@@ -2151,7 +2156,7 @@ var DATA = {
      [
       "10:00",
       "First bus to the seafront",
-      "From Clacton Shopping Village, then every 10 minutes"
+      "From Clacton Shopping Village, then about every 10 minutes, but every 30 minutes from 13:00 to 15:00"
      ],
      [
       "16:08",
@@ -2159,7 +2164,7 @@ var DATA = {
       "Still running to the seafront in the late afternoon"
      ]
     ],
-    "note": "The ride takes about 15 minutes and drops you at Marine Parade East. In 2026 a return was £6 for adults, £5 for ages 5 to 19, or £16 for a group ticket. Concessionary bus passes weren't accepted. These are the 2026 times, as the 2027 ones aren't out yet.",
+    "note": "The ride takes about 15 minutes and drops you at Marine Parade East. In 2026 the fare was £6 for adults, £5 for ages 5 to 19, or £16 for a group ticket. Concessionary bus passes weren't accepted. These are the 2026 times, as the 2027 ones aren't out yet.",
     "source": [
      "Clacton Airshow: Central Connect Park and Ride timetable 2026",
      "https://clactonairshow.com/wp-content/uploads/2026/07/Konect-Buses-A4.pdf"
@@ -2171,7 +2176,7 @@ var DATA = {
      [
       "12:00",
       "First bus back to the Shopping Village",
-      "From Marine Parade East, then every 10 minutes"
+      "From Marine Parade East, then about every 10 minutes, but every 30 minutes from 13:20 to 15:20"
      ],
      [
       "18:30",
@@ -2247,7 +2252,7 @@ var DATA = {
   ]
  },
  "southport": {
-  "checked": "2026-10-29",
+  "checked": "2026-12-16",
   "rail": [
    {
     "title": "Getting there from Liverpool",
@@ -2283,10 +2288,10 @@ var DATA = {
       "Liverpool Central at 02 and 32 past the hour, first 08:02 arriving 08:49"
      ]
     ],
-    "note": "From the Merseytravel Northern Line booklet valid from 17 May 2026. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. From Hunts Cross, change at Liverpool Central.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. From 6 February 2027 trains reach Southport about 3 minutes later than shown. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. From Hunts Cross, change at Liverpool Central.",
     "source": [
-     "Merseytravel Northern Line timetable booklet",
-     "https://www.merseytravel.gov.uk/timetables/rail/northern-line/"
+     "Network Rail timetable, Table 82",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20082.pdf"
     ]
    },
    {
@@ -2328,10 +2333,10 @@ var DATA = {
       "Arrives Liverpool Central 00:04"
      ]
     ],
-    "note": "From the Merseytravel Northern Line booklet valid from 17 May 2026. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. Change at Liverpool Central for Hunts Cross.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. From 6 February 2027 most trains leave Southport 3 minutes earlier than shown, so I would be on the platform in good time. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. Change at Liverpool Central for Hunts Cross.",
     "source": [
-     "Merseytravel Northern Line timetable booklet",
-     "https://www.merseytravel.gov.uk/timetables/rail/northern-line/"
+     "Network Rail timetable, Table 82",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20082.pdf"
     ]
    }
   ],
@@ -2375,10 +2380,10 @@ var DATA = {
       "One via Atherton and one via Bolton, about 1 hour 15 minutes"
      ]
     ],
-    "note": "From the Northern timetable valid 17 May to 12 December 2026. The 2027 show will fall in the May 2027 timetable, so treat these as a guide.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show will fall in the May 2027 timetable, so treat these as a guide.",
     "source": [
-     "Northern timetable N14, Manchester to Southport",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N14/2026-05-17-to-2026-12-12-1775569236.pdf"
+     "Network Rail timetable, Table 101",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20101.pdf"
     ]
    },
    {
@@ -2392,7 +2397,7 @@ var DATA = {
      [
       "17:24",
       "Southport to Manchester Victoria",
-      "Via Atherton, arrives 18:49"
+      "Via Atherton, arrives 18:50"
      ],
      [
       "18:03",
@@ -2417,7 +2422,7 @@ var DATA = {
      [
       "22:25",
       "Last train to Manchester",
-      "Arrives Manchester Victoria 23:48"
+      "Arrives Manchester Victoria 23:50"
      ],
      [
       "23:10",
@@ -2425,10 +2430,10 @@ var DATA = {
       "Last train of the night, arrives 23:43"
      ]
     ],
-    "note": "From the Northern timetable valid 17 May to 12 December 2026. The 2027 show will fall in the May 2027 timetable, so treat these as a guide.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show will fall in the May 2027 timetable, so treat these as a guide.",
     "source": [
-     "Northern timetable N14, Manchester to Southport",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N14/2026-05-17-to-2026-12-12-1775569236.pdf"
+     "Network Rail timetable, Table 101",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20101.pdf"
     ]
    },
    {
@@ -2475,10 +2480,10 @@ var DATA = {
       "Last train, arrives 23:26"
      ]
     ],
-    "note": "From the Northern timetable valid 17 May to 12 December 2026. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. On Sundays the Bolton to Wigan Wallgate leg is shown as a bus in this timetable. The show is on the bank holiday weekend, so check for engineering work.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. On Sundays the Bolton to Wigan Wallgate leg is shown as a bus in this timetable. The 2027 show is on Saturday 26 June, so I would check for engineering work before you travel.",
     "source": [
-     "Northern timetable N14, Manchester to Southport",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N14/2026-05-17-to-2026-12-12-1775569236.pdf"
+     "Network Rail timetable, Table 101",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20101.pdf"
     ]
    }
   ],
@@ -2771,7 +2776,7 @@ var DATA = {
       "Via Ormskirk, arrives 18:49, the last 37A on Saturdays"
      ]
     ],
-    "note": "From the current Lancashire County Council timetable, checked 29 October 2026. Summer 2027 times may change.",
+    "note": "The 375 and 385 times are from Arriva’s timetable that started on 8 November 2026, checked 16 December 2026. The X37 and 37A were last checked on 29 October 2026. Summer 2027 times may change.",
     "source": [
      "Lancashire County Council bus timetable, 375",
      "https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/bus-timetable-service/?service=LACO375"
@@ -2806,7 +2811,7 @@ var DATA = {
       "Do not run to Southport on Sundays"
      ]
     ],
-    "note": "From the current Lancashire County Council timetable, checked 29 October 2026. Summer 2027 times may change.",
+    "note": "From Arriva’s 375 timetable that started on 8 November 2026, checked 16 December 2026. Summer 2027 times may change.",
     "source": [
      "Lancashire County Council bus timetable, 375",
      "https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/bus-timetable-service/?service=LACO375"
@@ -2815,7 +2820,7 @@ var DATA = {
   ]
  },
  "blackpool": {
-  "checked": "2026-10-29",
+  "checked": "2026-12-16",
   "rail": [
    {
     "title": "Getting there on Saturday",
@@ -2851,10 +2856,10 @@ var DATA = {
       "About 25 minutes, e.g. 10:28 arriving 10:51"
      ]
     ],
-    "note": "From the Northern timetable valid 17 May to 12 December 2026. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. Avanti West Coast has no direct trains from London Euston to Blackpool North on Saturdays, so change at Preston.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show, on 7 and 8 August, falls in the May 2027 timetable, so treat these as a guide. Avanti West Coast has no direct trains from London Euston to Blackpool North on Saturdays, so change at Preston.",
     "source": [
-     "Northern timetable N27, Blackpool North to Manchester",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N27/2026-05-17-to-2026-12-12-1775569905.pdf"
+     "Network Rail timetable, Table 102",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20102.pdf"
     ]
    },
    {
@@ -2901,10 +2906,10 @@ var DATA = {
       "Arrives 23:33"
      ]
     ],
-    "note": "From the Northern timetable valid 17 May to 12 December 2026. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. After the show the station gets very busy, so a later train can be easier.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show, on 7 and 8 August, falls in the May 2027 timetable, so treat these as a guide. After the show the station gets very busy, so a later train can be easier.",
     "source": [
-     "Northern timetable N27, Blackpool North to Manchester",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N27/2026-05-17-to-2026-12-12-1775569905.pdf"
+     "Network Rail timetable, Table 102",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20102.pdf"
     ]
    },
    {
@@ -2956,10 +2961,10 @@ var DATA = {
       "Arrives 23:35"
      ]
     ],
-    "note": "From the Northern timetable valid 17 May to 12 December 2026. The 2027 show will fall in the May 2027 timetable, so treat these as a guide. Direct Sunday trains to Manchester are roughly hourly with some gaps; you can also change at Preston.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show, on 7 and 8 August, falls in the May 2027 timetable, so treat these as a guide. Direct Sunday trains to Manchester are roughly hourly with some gaps; you can also change at Preston.",
     "source": [
-     "Northern timetable N27, Blackpool North to Manchester",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N27/2026-05-17-to-2026-12-12-1775569905.pdf"
+     "Network Rail timetable, Table 102",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20102.pdf"
     ]
    }
   ],
@@ -3000,13 +3005,13 @@ var DATA = {
      [
       "23:29",
       "Last train to Preston",
-      "Arrives 00:06"
+      "Arrives 00:07"
      ]
     ],
-    "note": "From the Northern timetable valid 17 May to 12 December 2026. The 2027 show will fall in the May 2027 timetable, so treat these as a guide.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show, on 7 and 8 August, falls in the May 2027 timetable, so treat these as a guide.",
     "source": [
-     "Northern timetable N13, Preston to Blackpool",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N13/2026-05-17-to-2026-12-12-1775569182.pdf"
+     "Network Rail timetable, Table 102",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20102.pdf"
     ]
    },
    {
@@ -3048,10 +3053,10 @@ var DATA = {
       "Arrives 21:57"
      ]
     ],
-    "note": "From the Northern timetable valid 17 May to 12 December 2026. The 2027 show will fall in the May 2027 timetable, so treat these as a guide.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The 2027 show, on 7 and 8 August, falls in the May 2027 timetable, so treat these as a guide.",
     "source": [
-     "Northern timetable N13, Preston to Blackpool",
-     "https://www.northernrailway.co.uk/sites/default/files/templates/N13/2026-05-17-to-2026-12-12-1775569182.pdf"
+     "Network Rail timetable, Table 102",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/London%20North%20West%20Route/Table%20102.pdf"
     ]
    }
   ],
@@ -3130,19 +3135,19 @@ var DATA = {
       "Arrives Abingdon Street 12:12, hourly"
      ],
      [
-      "19:27",
+      "19:34",
       "Last 61 to Preston",
-      "Arrives 20:35"
+      "Arrives 20:42"
      ],
      [
-      "18:55",
+      "19:00",
       "68, Market Street to Preston",
-      "Arrives 20:20"
+      "Arrives 20:25"
      ],
      [
-      "20:15",
+      "20:20",
       "Last 68 to Preston",
-      "Arrives 21:29"
+      "Arrives 21:34"
      ],
      [
       "20:15",
@@ -3155,7 +3160,7 @@ var DATA = {
       "Sundays, about 50 minutes to Market Street"
      ]
     ],
-    "note": "From the current Lancashire County Council timetable, checked 29 October 2026. Summer 2027 times may change.",
+    "note": "The 61 and 68 times are from the Stagecoach timetables that started in November 2026, checked 16 December 2026. The 42 is from the Lancashire County Council timetable, checked 29 October 2026. Summer 2027 times may change.",
     "source": [
      "Lancashire County Council bus timetable, 68",
      "https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/bus-timetable-service/?service=LADO068"
@@ -3194,7 +3199,7 @@ var DATA = {
   ]
  },
  "ayr": {
-  "checked": "2026-10-29",
+  "checked": "2026-12-16",
   "rail": [
    {
     "title": "Show Saturday in 2026",
@@ -3270,10 +3275,10 @@ var DATA = {
       "Arrives 19:23"
      ]
     ],
-    "note": "From the National Rail timetable (Table 202), valid 17 May to 12 December 2026. The September 2027 show falls in the May 2027 timetable, so I would check these again nearer the time, and look out for extra show trains. Trains run about every 30 minutes, taking 50 to 60 minutes.",
+    "note": "From the National Rail timetable (Table 202), valid 13 December 2026 to 15 May 2027. The September 2027 show falls in the May 2027 timetable, so I would check these again nearer the time, and look out for extra show trains. Trains run about every 30 minutes, taking 50 to 60 minutes.",
     "source": [
      "National Rail timetable, Table 202: Glasgow to Ayr",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/Scotland%20Route/Table%20202.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Scotland%20Route/Table%20202.pdf"
     ]
    },
    {
@@ -3315,10 +3320,10 @@ var DATA = {
       "Last train, arrives 23:58"
      ]
     ],
-    "note": "From the National Rail timetable (Table 202), valid 17 May to 12 December 2026. The September 2027 show falls in the May 2027 timetable, so I would check these again nearer the time, and look out for extra show trains. All of these call at Newton-on-Ayr, Prestwick Town and Prestwick Airport.",
+    "note": "From the National Rail timetable (Table 202), valid 13 December 2026 to 15 May 2027. The September 2027 show falls in the May 2027 timetable, so I would check these again nearer the time, and look out for extra show trains. All of these call at Newton-on-Ayr, Prestwick Town and Prestwick Airport.",
     "source": [
      "National Rail timetable, Table 202: Ayr to Glasgow",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/Scotland%20Route/Table%20202.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Scotland%20Route/Table%20202.pdf"
     ]
    },
    {
@@ -3395,10 +3400,10 @@ var DATA = {
       "Last train, arrives 00:01"
      ]
     ],
-    "note": "From the National Rail timetable (Table 202), valid 17 May to 12 December 2026. The September 2027 show falls in the May 2027 timetable, so I would check these again nearer the time, and look out for extra show trains. These are the normal Saturday times. In 2026 ScotRail added extra show trains on top.",
+    "note": "From the National Rail timetable (Table 202), valid 13 December 2026 to 15 May 2027. The September 2027 show falls in the May 2027 timetable, so I would check these again nearer the time, and look out for extra show trains. These are the normal Saturday times. In 2026 ScotRail added extra show trains on top.",
     "source": [
      "National Rail timetable, Table 202: Glasgow to Ayr",
-     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20May%202026%20timetable%20documents/Scotland%20Route/Table%20202.pdf"
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Scotland%20Route/Table%20202.pdf"
     ]
    }
   ],
@@ -3570,7 +3575,7 @@ var DATA = {
   ]
  },
  "wales": {
-  "checked": "2026-10-29",
+  "checked": "2026-12-16",
   "pr": [
    {
     "title": "Park and Ride in 2026",
@@ -3593,7 +3598,7 @@ var DATA = {
     ],
     "note": "These are the official 2026 hours. The 2027 Park and Ride times have not been published yet, and no individual bus times were given.",
     "source": [
-     "Visit Swansea Bay: Wales National Airshow parking",
+     "Visit Swansea Bay: Wales Airshow parking",
      "https://www.visitswanseabay.com/wales-airshow-parking/"
     ]
    }
@@ -3623,12 +3628,12 @@ var DATA = {
       "Transport for Wales, arrives 08:21"
      ],
      [
-      "08:51",
+      "08:53",
       "Cardiff Central to Swansea",
-      "Transport for Wales, arrives 09:59"
+      "Transport for Wales, arrives 10:01"
      ],
      [
-      "10:07",
+      "10:08",
       "Cardiff Central to Swansea",
       "Transport for Wales, arrives 11:03"
      ],
@@ -3648,10 +3653,10 @@ var DATA = {
       "Around three trains an hour from Cardiff, about 55 to 70 minutes; London about 2 hours 45 minutes, hourly"
      ]
     ],
-    "note": "From the Transport for Wales timetable valid 14 September to 13 December 2026, which includes the GWR trains. The July 2027 show falls in the May 2027 timetable, so check nearer the time. In 2026 there was engineering work on the airshow weekend.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The July 2027 show falls in the May 2027 timetable, so check nearer the time. In 2026 there was engineering work on the airshow weekend.",
     "source": [
-     "Transport for Wales timetable: West Wales, Swansea and Cardiff",
-     "https://tfw.wales/sites/default/files/2026-09/7_West-Wales-Swansea-Cardiff_September-2026_V1.pdf"
+     "Network Rail timetable, Table 126",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Western%20Route/Table%20126.pdf"
     ]
    },
    {
@@ -3665,32 +3670,32 @@ var DATA = {
      [
       "17:29",
       "Swansea to Cardiff Central",
-      "Transport for Wales, arrives 18:38"
+      "Transport for Wales, arrives 18:36"
      ],
      [
-      "17:52",
+      "17:56",
       "Swansea to Cardiff Central",
-      "Transport for Wales, arrives 18:45"
+      "Transport for Wales, arrives 18:48"
      ],
      [
       "18:23",
       "Swansea to London Paddington",
-      "GWR, London 21:12"
+      "GWR, London 21:13"
      ],
      [
       "19:22",
       "Swansea to London Paddington",
-      "GWR, last direct train to London, arrives 22:14"
+      "GWR, last direct train to London, arrives 22:15"
      ],
      [
       "Then",
       "Two or three trains an hour to Cardiff",
-      "Including 20:22 GWR to Bristol Parkway, 20:47 and 21:33"
+      "Including 20:22 GWR to Bristol Parkway, 20:51 and 21:33"
      ],
      [
       "22:36",
       "Swansea to Cardiff Central",
-      "Last train east after the evening show, arrives 23:43"
+      "Last train east after the evening show, arrives 23:41"
      ],
      [
       "17:26",
@@ -3700,18 +3705,18 @@ var DATA = {
      [
       "Then",
       "Two or three an hour until about 19:00, then about hourly",
-      "Including 18:45, 19:46, 20:05, 20:52 and 22:06"
+      "Including 18:40, 19:46, 20:05, 20:54 and 22:15"
      ],
      [
-      "23:44",
+      "00:12",
       "Swansea to Carmarthen",
-      "Last train west, Llanelli 00:02, Carmarthen 00:33; also 22:40 and 23:07"
+      "Last train west, Llanelli 00:29, Carmarthen 01:00; also 22:40, 23:08 and 23:44"
      ]
     ],
-    "note": "From the Transport for Wales timetable valid 14 September to 13 December 2026, which includes the GWR trains. The July 2027 show falls in the May 2027 timetable, so check nearer the time. After the evening show there is no train to London that night.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The July 2027 show falls in the May 2027 timetable, so check nearer the time. After the evening show there is no train to London that night.",
     "source": [
-     "Transport for Wales timetable: West Wales, Swansea and Cardiff",
-     "https://tfw.wales/sites/default/files/2026-09/7_West-Wales-Swansea-Cardiff_September-2026_V1.pdf"
+     "Network Rail timetable, Table 126",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Western%20Route/Table%20126.pdf"
     ]
    },
    {
@@ -3720,12 +3725,12 @@ var DATA = {
      [
       "08:33",
       "London Paddington to Swansea",
-      "GWR, arrives 11:22"
+      "GWR, arrives 11:21"
      ],
      [
       "08:04",
       "Cardiff Central to Swansea",
-      "Transport for Wales, arrives 09:03"
+      "Transport for Wales, arrives 09:04"
      ],
      [
       "09:53",
@@ -3733,14 +3738,14 @@ var DATA = {
       "Transport for Wales, arrives 10:59"
      ],
      [
-      "09:34",
+      "09:35",
       "Carmarthen to Swansea",
       "Transport for Wales, Llanelli 09:59, arrives 10:17"
      ],
      [
       "17:22",
       "Swansea to London Paddington",
-      "GWR, Cardiff 18:17, London 20:09"
+      "GWR, Cardiff 18:17, London 20:10"
      ],
      [
       "17:37",
@@ -3750,12 +3755,12 @@ var DATA = {
      [
       "18:23",
       "Swansea to London Paddington",
-      "GWR, London 21:14; also 19:24, London 22:14"
+      "GWR, London 21:15; also 19:24, London 22:15"
      ],
      [
       "20:20",
       "Swansea to London Paddington",
-      "GWR, last direct train to London, arrives 23:27"
+      "GWR, last direct train to London, arrives 23:25"
      ],
      [
       "23:27",
@@ -3768,10 +3773,10 @@ var DATA = {
       "Then 18:44, 19:14, 20:57, 21:19, 22:51 and last 23:34"
      ]
     ],
-    "note": "From the Transport for Wales timetable valid 14 September to 13 December 2026, which includes the GWR trains. The July 2027 show falls in the May 2027 timetable, so check nearer the time. Sunday trains are less frequent, roughly hourly in each direction.",
+    "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. The July 2027 show falls in the May 2027 timetable, so check nearer the time. Sunday trains are less frequent, roughly hourly in each direction.",
     "source": [
-     "Transport for Wales timetable: West Wales, Swansea and Cardiff",
-     "https://tfw.wales/sites/default/files/2026-09/7_West-Wales-Swansea-Cardiff_September-2026_V1.pdf"
+     "Network Rail timetable, Table 126",
+     "https://sacuksprodnrdigital0001.blob.core.windows.net/electronic-national-rail-timetable/electronic%20National%20Rail%20Timetable/01.%20December%202026%20timetable%20documents/Western%20Route/Table%20126.pdf"
     ]
    }
   ],
@@ -3824,7 +3829,7 @@ var DATA = {
   ]
  },
  "headcorn": {
-  "checked": "2026-11-15",
+  "checked": "2026-12-16",
   "rail-headcorn": [
    {
     "title": "Getting there on Saturday",
