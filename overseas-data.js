@@ -310,3 +310,167 @@ faq: [
  ['Are the shows in English only?','Yes, the commentary is in English. Staff and stewards are friendly and will help if you ask, and most programmes are easy to follow with pictures of the aircraft.']
 ]
 };
+
+/* ===== Overseas Visitors Hub additions (20 Dec 2026). Facts checked on GOV.UK, NHS, TfL, National Rail and each show's official website. ===== */
+(function(O){
+var IMG='https://jskedge1.github.io/airshow-pages/find-img/';
+O.ratesDate='rates checked 20 December 2026';
+
+/* Station codes for the live National Rail links, and names for Google Maps */
+var SC={cosford:['COS','RAF Cosford'],midlands:['RDC','Ragley Hall, Alcester'],eastbourne:['EBN','Western Lawns, Eastbourne'],clacton:['CLT','Clacton Pier'],wales:['SWA','Swansea Bay'],duxford:['CBG','IWM Duxford'],shuttleworth:['BIW','Shuttleworth, Old Warden'],gransden:['SNO','Little Gransden Airfield'],headcorn:['HCN','Headcorn Aerodrome'],southport:['SOP','Southport Pier'],blackpool:['BPN','Blackpool Tower'],ayr:['AYR','Low Green, Ayr'],riat:['SAL','MOD Boscombe Down']};
+Object.keys(SC).forEach(function(k){ if(O.shows[k]){O.shows[k].crs=SC[k][0];O.shows[k].gmap=SC[k][1];} });
+var GC={LHR:'HXX',LGW:'GTW',STN:'SSD',LTN:'LTN',SEN:'SIA',MAN:'MIA',LPL:'LPY',BHX:'BHI',EDI:'EDB',GLA:'PYG',PIK:'PRA',NCL:'NCL',BRS:'BRI',CWL:'RIA',SOU:'SOA',STP:'STP',FOL:'FKC',DOV:'DVP',NHV:'NVT',PME:'PMH',PLY:'PLY',HWC:'HPQ',HUL:'HUL',NCS:'NCL',HLY:'HHD',FGD:'FGH',CAI:'STR',LVP:'LIV'};
+Object.keys(GC).forEach(function(k){ if(O.gates[k]) O.gates[k].crs=GC[k]; });
+var GM={LHR:'Heathrow Airport',LGW:'Gatwick Airport',STN:'Stansted Airport',LTN:'Luton Airport',LCY:'London City Airport',SEN:'London Southend Airport',MAN:'Manchester Airport',LPL:'Liverpool John Lennon Airport',BHX:'Birmingham Airport',EDI:'Edinburgh Airport',GLA:'Glasgow Airport',PIK:'Glasgow Prestwick Airport',NCL:'Newcastle Airport',BRS:'Bristol Airport',CWL:'Cardiff Airport',SOU:'Southampton Airport',STP:'London St Pancras International',FOL:'Eurotunnel Le Shuttle Folkestone',DOV:'Port of Dover',NHV:'Newhaven Ferry Port',PME:'Portsmouth International Port',PLY:'Plymouth Ferry Port',HWC:'Harwich International Port',HUL:'Hull Ferry Terminal',NCS:'DFDS Terminal North Shields',HLY:'Holyhead Port',FGD:'Fishguard Harbour',CAI:'Cairnryan Port',LVP:'Birkenhead Ferry Terminal'};
+Object.keys(GM).forEach(function(k){ if(O.gates[k]) O.gates[k].gmap=GM[k]; });
+var INFO={LHR:'https://www.heathrow.com/transport-and-directions',LGW:'https://www.gatwickairport.com/transport-options/train.html',STN:'https://www.stanstedairport.com/getting-to-and-from/',MAN:'https://www.manchesterairport.co.uk/getting-to-and-from/'};
+Object.keys(INFO).forEach(function(k){ O.gates[k].info=INFO[k]; });
+var UPD={STP:'https://www.eurostar.com/uk-en/travel-info/travel-updates',DOV:'https://www.poferries.com/en/travel-information/sailing-updates',HUL:'https://www.poferries.com/en/travel-information/sailing-updates',CAI:'https://www.stenaline.co.uk/customer-service/latest-sailing-updates',NHV:'https://www.dfds.com/en-gb/passenger-ferries/travel-updates',NCS:'https://www.dfds.com/en-gb/passenger-ferries/travel-updates',HWC:'https://www.stenaline.co.uk/customer-service/latest-sailing-updates',HLY:'https://www.stenaline.co.uk/customer-service/latest-sailing-updates',FGD:'https://www.stenaline.co.uk/customer-service/latest-sailing-updates',LVP:'https://www.stenaline.co.uk/customer-service/latest-sailing-updates',PME:'https://www.brittany-ferries.co.uk/information/sailing-updates',PLY:'https://www.brittany-ferries.co.uk/information/sailing-updates'};
+Object.keys(UPD).forEach(function(k){ O.gates[k].upd=UPD[k]; });
+
+/* Plainer wording for check in at each gateway */
+['LHR','MAN'].forEach(function(k){O.gates[k].leadText='Airlines usually ask for two to three hours before an international flight. Check what yours says.'});
+['LGW','STN','LTN','BHX','EDI','GLA','NCL','BRS','LPL','PIK','CWL','SOU','SEN','LCY'].forEach(function(k){O.gates[k].leadText='Most airlines ask for about two hours before an international flight. Check what yours says, and allow longer in summer.'});
+O.gates.STP.leadText='Eurostar asks Standard travellers to arrive 75 to 90 minutes before. If you are not an EU citizen, allow extra for the Entry Exit System kiosks.';
+
+/* RIAT: say plainly that the travel plan is not out yet */
+O.shows.riat.soon=true;
+O.shows.riat.last=[['shuttle','Rail shuttle to Boscombe Down','The organisers plan rail shuttle buses from Salisbury, Andover and Swindon, plus Park and Ride. The details are due closer to the show.']];
+O.shows.riat.note='RIAT moves to MOD Boscombe Down, near Amesbury, from 2027. The full travel plan is not out yet, so please check the official site and this page again before you book trains.';
+O.shows.riat.ends='18:00';
+O.shows.midlands.note='The 2027 dates were still to be confirmed on the official site when I last checked. The festival runs into the evening with night glows, so check the last trains from Redditch before you stay late.';
+
+O.entryChecked='Checked on GOV.UK, NHS and TfL on 20 December 2026. Rules can change, so always read the official page before you travel.';
+O.showsChecked='Dates and details checked on each show\u2019s official website on 20 December 2026. Hotel towns are my own suggestion.';
+
+O.entry=[
+ {c:'#D74949',i:'i-pass',t:'ETA, Electronic Travel Authorisation',p:'Most visitors who don\u2019t need a visa must get an ETA before they travel. It is permission to travel, not a visa.',
+  r:[['Cost','£20 each, not refundable'],['Who','Everyone, babies included'],['Apply','UK ETA app or GOV.UK'],['Allow','Up to 3 working days'],['Lasts','2 years, trips up to 6 months']],
+  l:['Not needed by British or Irish citizens, UK visa holders or people living in the UK.'],a:'Only use GOV.UK or the official UK ETA app. Copycat websites charge far more.',u:[['Apply on GOV.UK','https://www.gov.uk/eta'],['Who doesn\u2019t need one','https://www.gov.uk/eta/when-not-need-eta']]},
+ {c:'#6950A1',i:'i-law',t:'Visas',p:'Some nationalities need a Standard Visitor visa instead of an ETA. The GOV.UK checker tells you in a couple of minutes.',
+  r:[['Cost','£135'],['Stay','Up to 6 months'],['Apply','Up to 3 months before']],a:'If you need a visa, I would apply as soon as your show dates are confirmed.',u:[['Check if you need a visa','https://www.gov.uk/check-uk-visa'],['Standard Visitor visa','https://www.gov.uk/standard-visitor']]},
+ {c:'#32B4AF',i:'i-shield',t:'At the border',p:'An officer may ask why you are visiting. Keep your passport out of its cover and families together.',
+  r:[['Passport','Valid for your whole stay'],['eGates','Age 8 and over, biometric passport'],['Under 18s','Use eGates with an adult']],
+  l:['eGates are open to passports from the EU, USA, Canada, Australia, New Zealand, Japan, Singapore, South Korea, Switzerland, Norway, Iceland and Liechtenstein.'],a:'Have your hotel booking and show tickets on your phone, so you can show why you are here.',u:[['At UK border control','https://www.gov.uk/uk-border-control/at-border-control']]},
+ {c:'#44AED6',i:'i-bag',t:'What you can bring in',p:'The allowances are the same from the EU and the rest of the world.',
+  r:[['Other goods','Up to £390'],['Spirits','4 litres'],['Wine','18 litres'],['Cigarettes','200'],['Cash','Declare £10,000 or more']],
+  l:['From outside the EU, no meat or dairy at all.','From the EU, no pork, beef, lamb, cheese, milk or butter. Bread, biscuits and chocolate are fine.'],u:[['Bringing goods into the UK','https://www.gov.uk/bringing-goods-into-uk-personal-use/arriving-in-Great-Britain'],['Food you can bring','https://www.gov.uk/bringing-food-into-great-britain']]},
+ {c:'#C2255C',i:'i-law',t:'Laws worth knowing',p:'A few UK rules surprise visitors, and some carry prison sentences.',
+  l:['Knives: the only one you can carry in public without good reason is a folding, non locking pocket knife with a blade of 3 inches or less. Lock knives never count.','Pepper spray and stun guns are illegal and count as firearms.','Drones: never fly over crowds. I would leave yours at home on show day.','You must be 18 to buy alcohol.','No smoking indoors in public places or on public transport.'],
+  a:'Showground security searches bags, so anything banned will be taken off you at the gate.',u:[['Carrying knives','https://www.gov.uk/buying-carrying-knives'],['Where you can fly a drone','https://www.caa.co.uk/drones/getting-started-with-drones-and-model-aircraft/where-you-can-fly/']]},
+ {c:'#13293C',i:'i-car',t:'Driving here',p:'If you hire a car or bring your own, these are the big ones.',
+  r:[['Drive on','The left'],['Licence','Up to 12 months on yours'],['Towns','30 mph, often 20 in Wales'],['Motorways','70 mph'],['Phone','No hand held use, even in a queue']],
+  l:['The drink drive limit is lower in Scotland than in England and Wales. The only safe amount is none.','London\u2019s ULEZ costs £12.50 a day, and foreign vehicles must register even if they pass. There is a Congestion Charge in central London too.'],u:[['Driving on a foreign licence','https://www.gov.uk/driving-nongb-licence'],['London ULEZ','https://tfl.gov.uk/modes/driving/ultra-low-emission-zone']]},
+ {c:'#2BA84A',i:'i-plus',t:'Health and the NHS',p:'You will be looked after in an emergency, but not all care is free for visitors.',
+  r:[['A&E','Free for everyone'],['NHS 111','Free advice, call or online'],['Hospital stay','Usually charged to visitors'],['EU visitors','Bring your EHIC']],
+  a:'I would always travel with insurance that covers medical care in the UK.',u:[['NHS care for visitors','https://www.nhs.uk/nhs-services/visiting-or-moving-to-england/visitors-who-do-not-need-to-pay-for-nhs-treatment/']]},
+ {c:'#E0592A',i:'i-info',t:'Help and money',p:'Numbers to save in your phone before you land.',
+  r:[['Emergency','999'],['Police, not urgent','101'],['Not English?','Say your language when they answer'],['VAT refunds','None in Great Britain shops']],
+  a:'Most places take cards and phone payments, but I would carry a little cash for small stalls.',u:[['Contact the police','https://www.police.uk/contact/'],['Tax free shopping rules','https://www.gov.uk/tax-on-shopping/taxfree-shopping']]},
+ {c:'#0E5F5B',i:'i-exit',t:'Leaving for Europe',p:'Going home by Eurostar, Le Shuttle or a Dover ferry, the European border is checked here in the UK before you board.',
+  r:[['Where','St Pancras, Folkestone, Dover'],['Who','Non EU travellers'],['What','Fingerprints and a photo, first time'],['Cost','Free']],
+  a:'This is the Entry Exit System. It adds time, so please don\u2019t arrive late for your train or ferry home.',u:[['EU Entry Exit System','https://www.gov.uk/guidance/eu-entryexit-system']]}
+];
+
+O.glossary=[
+ ['ETA','Electronic Travel Authorisation. The digital permission most visitors need before travelling to the UK. It costs £20.'],
+ ['EES','The EU Entry Exit System. Non EU travellers going to Europe give fingerprints and a photo at St Pancras, Folkestone or Dover.'],
+ ['eGates','Automatic passport gates at UK airports and stations. You scan your own passport and face.'],
+ ['Advance ticket','A cheaper train ticket for one named train only. If you miss that train, it is usually no longer valid.'],
+ ['Off-Peak','A flexible train ticket for quieter times of day. You can take any train within those times.'],
+ ['Anytime','The most flexible train ticket. Any train, any time on the day.'],
+ ['Railcard','A card that costs £35 a year and takes a third off most train fares. Visitors can buy them too.'],
+ ['Contactless','Paying by tapping a bank card, phone or watch on the reader. It works on London transport and many buses.'],
+ ['The Tube','The London Underground, the city\u2019s metro.'],
+ ['Elizabeth line','A newer London railway, shown in purple, running from Heathrow across central London.'],
+ ['Park and Ride','You park in a big car park away from the show, then a bus takes you in.'],
+ ['Showground','The whole area of the show, including car parks, stalls and the crowd line.'],
+ ['Crowd line','The front edge of the public area, facing the runway or sea where the aircraft fly.'],
+ ['Static display','Aircraft parked on the ground for you to look at, rather than flying.'],
+ ['Shuttle bus','A bus run just for the show, usually between the station and the entrance.'],
+ ['Rail replacement bus','A bus that runs in place of trains when a line is closed for work. It is shown on journey planners.'],
+ ['A&E','Accident and Emergency, the hospital department for urgent care.'],
+ ['Le Shuttle','The train that carries cars through the Channel Tunnel between Calais and Folkestone.'],
+ ['Delay Repay','Money back from a train company when your train is late. Each company sets its own rules.']
+];
+
+O.big=[
+ {k:'riat',c:'#6950A1',img:IMG+'rafale.jpg',alt:'A French Air Force Rafale jet in flight',dates:'16 to 18 July 2027',off:'https://www.airtattoo.com/',
+  rows:[['Tickets','On sale now. Under 18s free with an adult'],['Fly into','Southampton is closest, then Bristol or Heathrow'],['Stay in','Salisbury. Amesbury is nearer but small, Andover is another option'],['Travel','Rail shuttle buses planned from Salisbury, Andover and Swindon, plus Park and Ride. Details due closer to the show'],['Hotels','RIAT is opening a hotel booking tool for ticket holders, with some free shuttles. An official campsite next to the airfield is planned too']],
+  tip:'The world\u2019s biggest military airshow is moving home for 2027. I would book your room early and check back, as I will add the full travel plan the moment it is out.'},
+ {k:'cosford',c:'#D74949',img:IMG+'typhoon-static.jpg',alt:'An RAF Typhoon on the ground',dates:'Sunday 13 June 2027',off:'https://cosfordairshow.co.uk/',
+  rows:[['Tickets','Online only, in advance. Adults £50, under 16s free with an adult. No sales on the gate'],['Fly into','Birmingham'],['Stay in','Wolverhampton or Telford, a short train ride away'],['Travel','Cosford station is a few minutes\u2019 walk from the entrance. Expect queues at the station after the show'],['Hotels','No official partner. The show website lists local hotels']],
+  tip:'Download or screenshot your ticket before you arrive. Phone signal on the airfield can be poor.'},
+ {k:'duxford',c:'#32B4AF',img:IMG+'b17.jpg',alt:'A B-17 Flying Fortress in flight',dates:'June to October 2027',off:'https://www.iwm.org.uk/airshows',
+  rows:[['Shows','Summer Air Show 19 to 20 June, Flying Evening 14 August, Battle of Britain 11 to 12 September, Flying Finale 2 October'],['Tickets','Buy in advance. Adults from £51, 15 and under free'],['Fly into','Stansted, then Cambridge in about 35 minutes'],['Stay in','Cambridge'],['Travel','Free event shuttle buses from Cambridge station and Trumpington Park and Ride']],
+  tip:'If you drive, book a parking permit with your ticket. By train, the shuttle from Cambridge is the easy way in.'}
+];
+
+O.other=[
+ {k:'shuttleworth',img:IMG+'swordfish.jpg',dates:'9 May to 25 September 2027',off:'https://www.shuttleworth.org/air-shows',rows:[['Entry','Ticketed, under 18s free'],['Station','Biggleswade, then the show shuttle, £10 return'],['Stay in','Biggleswade, or Bedford for more hotels'],['Fly into','Luton']]},
+ {k:'midlands',img:IMG+'thunderbolt.jpg',dates:'Early June 2027, to be confirmed',off:'https://www.midlandsairfestival.com/',rows:[['Entry','Ticketed, with camping for 3 day ticket holders'],['Station','Redditch, then the 247 bus or a taxi'],['Stay in','Stratford upon Avon or Redditch'],['Fly into','Birmingham']]},
+ {k:'headcorn',img:'https://jskedge1.github.io/airshow-pages/camping-layout/img/e0c95ed4bee341b0.webp',dates:'26 to 27 June 2027',off:'https://www.headcornaerodrome.co.uk/events',rows:[['Entry','Ticketed'],['Station','Headcorn, then a short taxi'],['Stay in','Ashford or Maidstone'],['Fly into','Gatwick, or come by Eurostar or Dover']]},
+ {k:'southport',free:1,img:'https://static.wixstatic.com/media/a0546b_eca2a0e42f7a4b93bb8fd2e5bb4b471b~mv2.jpg',dates:'26 June 2027, with Armed Forces Day',off:'https://www.visitsouthport.com/airshow',rows:[['Entry','Free on the seafront'],['Station','Southport, about 10 minutes\u2019 walk'],['Stay in','Southport, or Liverpool by train'],['Fly into','Liverpool or Manchester']]},
+ {k:'wales',free:1,img:IMG+'chinook.jpg',dates:'24 to 25 July 2027',off:'https://www.visitswanseabay.com/wales-airshow/',rows:[['Entry','Free on Swansea Bay'],['Station','Swansea, then local buses or Park and Ride'],['Stay in','Swansea'],['Fly into','Cardiff or Bristol, or sail into Fishguard or Pembroke']]},
+ {k:'blackpool',free:1,img:'https://static.wixstatic.com/media/a0546b_a7b4f37f7bba44838efc5d671948ae61~mv2.jpg',dates:'7 to 8 August 2027',off:'https://www.visitblackpool.com/things-to-do/events/blackpool-air-show/',rows:[['Entry','Free on the promenade'],['Station','Blackpool North'],['Stay in','Blackpool'],['Fly into','Manchester']]},
+ {k:'eastbourne',free:1,img:IMG+'blenheim-smoke.jpg',dates:'12 to 15 August 2027',off:'https://www.visiteastbourne.com/airshow',rows:[['Entry','Free on the seafront'],['Station','Eastbourne, then a walk or the number 3 bus'],['Stay in','Eastbourne'],['Fly into','Gatwick, or sail into Newhaven']]},
+ {k:'clacton',free:1,img:IMG+'pitts.jpg',dates:'26 to 27 August 2027',off:'https://www.clactonairshow.com/',rows:[['Entry','Free on the seafront'],['Station','Clacton on Sea, 15 minutes\u2019 walk'],['Stay in','Clacton, or Colchester by train'],['Fly into','Stansted or Southend, or sail into Harwich']]},
+ {k:'gransden',img:IMG+'spitfire.jpg',dates:'29 August 2027',off:'',rows:[['Entry','Ticketed'],['Station','St Neots, then a taxi'],['Stay in','St Neots or Cambridge'],['Fly into','Stansted or Luton']]},
+ {k:'ayr',free:1,img:IMG+'c17.jpg',dates:'3 to 4 September 2027',off:'https://destinationsouthayrshire.co.uk/ayrshow/',rows:[['Entry','Free on the Low Green'],['Station','Ayr, 15 to 20 minutes\u2019 walk'],['Stay in','Ayr, or Glasgow by train'],['Fly into','Prestwick, ten minutes away']]}
+];
+
+/* Fares: checked date and today's price link per tab */
+var M=O.fares.more;
+M.air.checked='20 December 2026'; M.air.src=[['Heathrow','https://www.heathrow.com/transport-and-directions'],['Gatwick','https://www.gatwickairport.com/transport-options/train.html'],['Stansted Express','https://www.stanstedexpress.com/']];
+M.rail.checked='20 December 2026'; M.rail.src=[['Eurostar','https://www.eurostar.com/uk-en'],['LeShuttle','https://www.leshuttle.com/']];
+M.sea.checked='20 December 2026'; M.sea.src=[['Dutchflyer','https://www.greateranglia.co.uk/tickets-fares/discounts/dutchflyer-rail-and-sail-to-holland'],['DFDS','https://www.dfds.com/en-gb/passenger-ferries'],['P&O Ferries','https://www.poferries.com/']];
+M.pass.checked='20 December 2026'; M.pass.src=[['Railcards','https://www.railcard.co.uk/'],['BritRail','https://www.britrail.com/']];
+M.bus.checked='20 December 2026'; M.bus.src=[['£2 bus fares','https://www.gov.uk/government/speeches/2-bus-fares-from-january-2027'],['National Express','https://www.nationalexpress.com/']];
+M.pass.l.push('Pay with Visa, Mastercard or Amex. I would buy an e-ticket online before you travel, so there is nothing to collect at a station machine.');
+
+O.wrong=[
+ {c:'#D74949',i:'i-train',t:'Missed or delayed train',p:'If a late train makes you miss your next one, Off-Peak and Anytime tickets let you take the next train. With an Advance ticket, take the next train from the same company and tell staff.',l:['Speak to staff or use a help point straight away.','Keep your tickets and any receipts.','Claim Delay Repay from the train company if you are late.'],u:[['Live disruption','https://www.nationalrail.co.uk/status-and-disruptions/'],['Refunds and compensation','https://www.nationalrail.co.uk/help-and-assistance/compensation-and-refunds/']]},
+ {c:'#E0592A',i:'i-warn',t:'Engineering works and strikes',p:'Lines are often closed for work at weekends, which is when most shows are. A rail replacement bus may run instead.',l:['Check the week before and again the night before.','Strikes are announced in advance on National Rail.'],u:[['Engineering works','https://www.nationalrail.co.uk/engineering-works/'],['Strikes','https://www.nationalrail.co.uk/travel-information/industrial-action/']]},
+ {c:'#44AED6',i:'i-ship',t:'Ferry or Eurostar disrupted',p:'Weather can delay sailings and the tunnel can have problems. Contact your operator before you set off for the port or station.',u:[['Eurostar updates','https://www.eurostar.com/uk-en/travel-info/travel-updates'],['P&O Ferries','https://www.poferries.com/en/travel-information/sailing-updates'],['DFDS','https://www.dfds.com/en-gb/passenger-ferries/travel-updates'],['Stena Line','https://www.stenaline.co.uk/customer-service/latest-sailing-updates'],['Brittany Ferries','https://www.brittany-ferries.co.uk/information/sailing-updates']]},
+ {c:'#6950A1',i:'i-access',t:'Help with getting around',p:'If you are disabled or need help with bags or steps, train staff will help you on and off. Book through the Passenger Assist app, online or on 0800 022 3720, up to two hours before. You can also just turn up and ask.',u:[['Passenger Assist','https://www.nationalrail.co.uk/help-and-assistance/passenger-assist/']]},
+ {c:'#13293C',i:'i-bed',t:'Stuck for the night',p:'If the railway lets you down, the train company will try to get you home or find you a room where it reasonably can. Taxis and hotels you book yourself are not normally paid back.',l:['A flexible ticket home gives you more choice.','Save a hotel near your gateway as a back up plan.'],u:[['National Rail Conditions of Travel','https://www.nationalrail.co.uk/nrcot/']]},
+ {c:'#2BA84A',i:'i-plus',t:'Medical help',p:'Call 999 in an emergency. For anything less urgent, NHS 111 gives free advice by phone or online, and every show has first aid on site.',u:[['NHS 111','https://111.nhs.uk/']]}
+];
+
+O.keep=[
+ ['Find your airshow','Every featured show','air-shows-guides','#6950A1','i-pin'],
+ ['Public transport','Every train and bus, show by show','airshow-public-transport','#D74949','i-train'],
+ ['Places to stay','Hotels near the shows','first-airshow-accommodation','#13293C','i-bed'],
+ ['Camping at airshows','Pitch up at or near the show','camping-at-airshows','#2BA84A','i-bed'],
+ ['Aircraft line ups','Who is flying in 2027','aircraft-participation','#32B4AF','i-plane'],
+ ['Your first airshow','Start here if it is all new','planning-your-first-airshow','#44AED6','i-info'],
+ ['What to pack','The kit list for the day','first-airshow-what-to-pack','#C2255C','i-bag'],
+ ['Security and bag searches','What you can take in','airshow-security','#0E5F5B','i-shield'],
+ ['Getting home','Beat the queues after the show','getting-home-from-an-airshow','#E0592A','i-exit'],
+ ['The night before','A printable tick list','night-before-an-airshow','#6950A1','i-clock'],
+ ['Airshows on a budget','Where the savings are','airshows-on-a-budget','#2BA84A','i-pound'],
+ ['A calm visit','For those who find crowds hard','calm-airshow-visit','#44AED6','i-ear']
+];
+
+/* Trip planner wording */
+O.plan[4].items[3]=['Leave before the rush if you have a connection','Check your last train or shuttle before the flying starts, and leave before the final displays if your journey is tight.'];
+O.plan[5].items[1]=['Be at your gateway in good time','Use Heading Home above, and allow extra at St Pancras, Folkestone and Dover for the European border checks.',1];
+O.plan[1].items[1]=['Apply for your ETA, or a visa if you need one','£20 each on the official UK ETA app or GOV.UK, babies included. Allow up to three working days. Check first whether your passport needs a visa instead.',1];
+
+/* Questions */
+O.faq=[
+ ['Do I need an ETA to visit a UK airshow?','Most visitors who don\u2019t need a visa must get an ETA (Electronic Travel Authorisation) before they travel, including visitors from the EU and the USA. It costs £20 each, babies included, and lasts two years. British and Irish citizens don\u2019t need one. Please check the <a href="https://www.gov.uk/eta" target="_blank" rel="noopener">official GOV.UK page</a> for your passport before you book.'],
+ ['Can I buy show tickets from abroad?','Yes. The ticketed shows sell online and send e-tickets, which you can keep on your phone. Some shows, like the RAF Air Show at Cosford, only sell in advance, with nothing on the gate. I would save or screenshot your tickets before you leave the hotel.'],
+ ['Is RIAT still at RAF Fairford?','No. From 2027 the Royal International Air Tattoo moves to MOD Boscombe Down, near Amesbury in Wiltshire. The travel plan is not out yet. I will add it to this page as soon as it is.'],
+ ['Which airport should I fly into?','It depends on the show. Stansted suits Duxford, Birmingham suits Cosford and the Midlands Air Festival, Manchester suits Blackpool and Southport, Gatwick suits Eastbourne and Headcorn, and Prestwick suits Ayr. For RIAT, Southampton is closest. Try the route finder to see which works best for you.'],
+ ['Can I go home on the evening of the show?','You can, but I wouldn\u2019t. Everyone leaves a big show at once, and car parks, shuttles and stations fill up. If you must, leave before the final displays to beat the rush. Otherwise book your way home for the next day and enjoy the whole show.'],
+ ['Is it better to hire a car or use the train?','For most shows on this site I would use the train. Show car parks get very busy, and driving on the left after a long flight is hard work. A car makes more sense for Headcorn, or if you bring your own over on Le Shuttle or a ferry.'],
+ ['Can I bring my suitcase into the showground?','I would advise against it. Bags are searched at the gate and there is nowhere to store a case. Leave it at your hotel, or at a left luggage office at a big station on the way.'],
+ ['Will my bank card work?','Visa and Mastercard work almost everywhere, including contactless on London transport and most buses. Some cards, like Diners or UnionPay, are often refused, so bring a Visa or Mastercard as well.'],
+ ['I use a wheelchair. Can I still get there by train?','Yes. Book Passenger Assist through its app, online or on 0800 022 3720 and staff will help you on and off. Each show guide on this site has its own accessibility section, with parking and viewing areas.'],
+ ['Can I get the VAT back on things I buy?','Not in England, Scotland or Wales. Tax free shopping for visitors has stopped, so the price on the tag is what you pay, unless the shop posts the item to your home abroad.'],
+ ['Are drones allowed at airshows?','No. Never fly a drone over crowds or near an airshow. Please leave it at home.'],
+ ['Is the show commentary only in English?','Yes, it is in English. Stewards are friendly and will help if you ask, and most programmes have photos of each aircraft, so they are easy to follow.']
+];
+})(window.OVERSEAS);
+window.OVERSEAS.cards[0]={c:'#D74949',i:'i-ticket',t:'How the day runs',p:'Gates open in the morning, and the main flying usually runs from late morning through the afternoon.',r:[['Arrive','Early, an hour before flying'],['Front row seat','Head there first and save your pitch'],['Programme','Buy one, it lists the display order']],a:'Before the flying starts, look round the static aircraft, the trade stalls and the food. Some aircraft are opened up for you to take a look inside, and you can buy exclusive merch in or outside them.'};
