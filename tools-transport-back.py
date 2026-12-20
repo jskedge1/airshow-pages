@@ -3,7 +3,9 @@
 Safe to run again: pages that already have it are left alone. The two builders
 (bus-routes-src/build.py and train-routes-src/build.py) add it too, so rebuilt pages keep it.
 Run from the repository folder: python3 tools-transport-back.py"""
-import glob, os, re
+import glob, os, re, importlib, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_tc = importlib.import_module('tools-transport-clean')
 
 SRC = 'https://jskedge1.github.io/airshow-pages/transport-back.js'
 ML = '<script src="https://jskedge1.github.io/airshow-pages/mobile-look.js" defer></script>\n'
@@ -24,8 +26,9 @@ def _insert(html, block):
 
 
 def add_mobile(html):
-    """The phone script, once."""
-    return html if 'mobile-look.js' in html else _insert(html, ML)
+    """Since 20 Dec 2026 these pages keep the desktop look on phones and wear the clean transport look:
+    transport-clean.js in place of the phone script (see tools-transport-clean.py)."""
+    return _tc.add(html)
 
 
 def add(html, mode, rid):

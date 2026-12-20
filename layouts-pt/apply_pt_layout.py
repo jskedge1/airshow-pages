@@ -17,7 +17,9 @@ def layer(s):
     k = s.rfind('</body>')
     s = s[:k] + '<script id="px-js">\n' + js + '</script>\n' + s[k:]
     # phone look and section links (17 Dec 2026), shared with the other guide pages
-    for inc in ('mobile-look.js', 'section-links.js'):
+    # since 20 Dec 2026: the clean transport look (transport-clean.js) in place of the phone script
+    s = s.replace('<script src="https://jskedge1.github.io/airshow-pages/mobile-look.js" defer></script>\n', '')
+    for inc in ('transport-clean.js', 'section-links.js'):
         tag = '<script src="https://jskedge1.github.io/airshow-pages/%s" defer></script>\n' % inc
         if tag not in s:
             k = s.rfind('</body>'); s = s[:k] + tag + s[k:]
