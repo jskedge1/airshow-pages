@@ -2,12 +2,51 @@
    the in-page logo bar taken off the show pages (the site header already carries the logo),
    and plain red and navy buttons with the opposite colour on hover (transport buttons keep their own look).
    Reviewed as a draft, 21 Dec 2026. Breadcrumbs are left exactly as they are.
+   On the live site the guide sits inside the airshow-page element's shadow root, so everything is done there.
    Loaded by transport-clean.js on the transport and show pages, and by a script tag on the other Plan your day pages. */
 (function(){
   if(window.__siteFlow) return; window.__siteFlow=1;
   var M={"/camping-layout/duxford.html":"/duxfordairshows","/camping-layout/shuttleworth.html":"/shuttleworthairshows","/camping-layout/midlands.html":"/midlandsairfestival","/camping-layout/cosford.html":"/cosfordairshow","/camping-layout/southport.html":"/southport-air-show","/camping-layout/headcorn.html":"/headcorn-air-show","/camping-layout/wales.html":"/walesairshow","/camping-layout/blackpool.html":"/blackpool-air-show","/camping-layout/eastbourne.html":"/eastbourneairshow","/camping-layout/clacton.html":"/clactonairshow","/camping-layout/gransden.html":"/little-gransden-air-and-car-show","/camping-layout/ayr.html":"/international-ayr-show","/public-transport.html":"/airshow-public-transport","/bus-routes/index.html":"/bus-route","/train-routes/duxford.html":"/train-to-duxford","/train-routes/shuttleworth.html":"/train-to-shuttleworth","/train-routes/midlands.html":"/train-to-midlands","/train-routes/cosford.html":"/train-to-cosford","/train-routes/southport.html":"/train-to-southport","/train-routes/headcorn.html":"/train-to-headcorn","/train-routes/riat.html":"/train-to-riat","/train-routes/wales.html":"/train-to-swansea","/train-routes/blackpool.html":"/train-to-blackpool","/train-routes/eastbourne.html":"/train-to-eastbourne","/train-routes/clacton.html":"/train-to-clacton","/road-routes/clacton.html":"/clacton-by-road","/train-routes/gransden.html":"/train-to-little-gransden","/train-routes/ayr.html":"/train-to-ayr","/visitor-planning-guides.html":"/visitorplanningguides","/planning-your-first-airshow.html":"/planning-your-first-airshow","/first-airshow-which-show.html":"/first-airshow-which-show","/plan-your-2027-airshow.html":"/plan-your-2027-airshow","/airshows-on-a-budget.html":"/airshows-on-a-budget","/first-airshow-getting-there.html":"/first-airshow-getting-there","/first-airshow-accommodation.html":"/first-airshow-accommodation","/camping-hub.html":"/camping-at-airshows","/night-before.html":"/night-before-an-airshow","/first-airshow-what-to-pack.html":"/first-airshow-what-to-pack","/airshow-security.html":"/airshow-security","/first-airshow-where-to-watch.html":"/first-airshow-where-to-watch","/first-airshow-on-the-day.html":"/first-airshow-on-the-day","/food-and-drink.html":"/foodanddrinkatairshows","/first-airshow-safety.html":"/first-airshow-safety","/first-airshow-weather.html":"/first-airshow-weather","/calm-visit.html":"/calm-airshow-visit","/getting-home.html":"/getting-home-from-an-airshow","/bus-routes/1-wales.html":"/1-wales","/bus-routes/10-blackpool.html":"/10-blackpool","/bus-routes/11-blackpool.html":"/11-blackpool","/bus-routes/12-eastbourne.html":"/12-eastbourne","/bus-routes/12-headcorn.html":"/12-headcorn","/bus-routes/12x-eastbourne.html":"/12x-eastbourne","/bus-routes/132-duxford.html":"/132-duxford","/bus-routes/13x-eastbourne.html":"/13x-eastbourne","/bus-routes/14-blackpool.html":"/14-blackpool","/bus-routes/2-clacton.html":"/2-clacton","/bus-routes/2-southport.html":"/2-southport","/bus-routes/2-wales.html":"/2-wales","/bus-routes/247-midlands.html":"/247-midlands","/bus-routes/25-eastbourne.html":"/25-eastbourne","/bus-routes/28-eastbourne.html":"/28-eastbourne","/bus-routes/2a-clacton.html":"/2a-clacton","/bus-routes/2a-wales.html":"/2a-wales","/bus-routes/3-clacton.html":"/3-clacton","/bus-routes/3-eastbourne.html":"/3-eastbourne","/bus-routes/300-southport.html":"/300-southport","/bus-routes/347-southport.html":"/347-southport","/bus-routes/375-southport.html":"/375-southport","/bus-routes/37a-southport.html":"/37a-southport","/bus-routes/385-southport.html":"/385-southport","/bus-routes/3a-wales.html":"/3a-wales","/bus-routes/4-ayr.html":"/4-ayr","/bus-routes/4-clacton.html":"/4-clacton","/bus-routes/42-ayr.html":"/42-ayr","/bus-routes/42-blackpool.html":"/42-blackpool","/bus-routes/44-southport.html":"/44-southport","/bus-routes/47-southport.html":"/47-southport","/bus-routes/5c-blackpool.html":"/5c-blackpool","/bus-routes/6-clacton.html":"/6-clacton","/bus-routes/61-blackpool.html":"/61-blackpool","/bus-routes/68-blackpool.html":"/68-blackpool","/bus-routes/6a-clacton.html":"/6a-clacton","/bus-routes/7-clacton.html":"/7-clacton","/bus-routes/74-clacton.html":"/74-clacton","/bus-routes/74-shuttleworth.html":"/74-shuttleworth","/bus-routes/74b-clacton.html":"/74b-clacton","/bus-routes/76-clacton.html":"/76-clacton","/bus-routes/76-riat.html":"/76-riat","/bus-routes/77-riat.html":"/77-riat","/bus-routes/78-clacton.html":"/78-clacton","/bus-routes/9-ayr.html":"/9-ayr","/bus-routes/9-clacton.html":"/9-clacton","/bus-routes/98a-clacton.html":"/98a-clacton","/bus-routes/99-eastbourne.html":"/99-eastbourne","/bus-routes/9a-clacton.html":"/9a-clacton","/bus-routes/x1-wales.html":"/x1-wales","/bus-routes/x2-southport.html":"/x2-southport","/bus-routes/x37-southport.html":"/x37-southport","/bus-routes/x42-ayr.html":"/x42-ayr","/bus-routes/x77-ayr.html":"/x77-ayr"};
-  var HERE=M[location.pathname.replace(/^.*?\/airshow-pages/,'')]||'';
-  if(!HERE) return;
+  var PATHS={}; for(var k in M) PATHS[M[k]]=1;
+  /* GitHub copy (or an HTML box): the page itself. Live site: the airshow-page element's shadow root. */
+  var GH=/github\.io$/i.test(location.hostname);
+  function here(){
+    if(GH) return M[location.pathname.replace(/^.*?\/airshow-pages/,'')]||'';
+    var p=location.pathname.replace(/\/+$/,'')||'/'; return PATHS[p]?p:'';
+  }
+  function guideRoot(){
+    if(GH) return document;
+    var hs=document.querySelectorAll('airshow-page');
+    for(var i=0;i<hs.length;i++){var r=hs[i].shadowRoot;if(r&&r.querySelector('.ae-body'))return r;}
+    return null;
+  }
+  /* inside the shadow root: "html body" in a selector becomes the guide's own .ae-body box */
+  var TQ='html:is(#tq0,html):is(#tq1,html):is(#tq2,html):is(#tq3,html) body ';
+  function fix(c){return c.split(TQ).join('.ae-body:not(#tq0):not(#tq1):not(#tq2):not(#tq3) ').replace(/html body /g,'.ae-body ');}
+  function shim(R){
+    if(R===document) return document;
+    var real=document;
+    return {
+      get body(){return R.querySelector('.ae-body');},
+      head:{appendChild:function(n){if(n&&n.tagName==='STYLE')n.textContent=fix(n.textContent);return R.appendChild(n);}},
+      querySelector:function(s){return R.querySelector(s);},
+      querySelectorAll:function(s){return R.querySelectorAll(s);},
+      getElementById:function(i){return R.getElementById(i);},
+      createElement:function(t){return real.createElement(t);},
+      documentElement:real.documentElement
+    };
+  }
+  function tick(){
+    var h=here(); if(!h) return;
+    var R=guideRoot(); if(!R) return;
+    var body=R===document?document.body:R.querySelector('.ae-body'); if(!body) return;
+    if(!body.__sf||body.__sf.h!==h) body.__sf={h:h,run:boot(shim(R),h)};
+    try{body.__sf.run();}catch(e){}
+  }
+  function start(){tick();setInterval(tick,1000);document.addEventListener('click',function(){setTimeout(tick,400);},true);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+
+  function boot(document,HERE){
   var S='https://www.ukairshowguide.co.uk';
   var DOOR={shows:['Find a show','/air-shows-guides'],plan:['Plan your day','/visitorplanningguides'],photo:['Photography','/airshow-photography-hub'],family:['Aircraft and family','/airshow-aircraft-a-to-z'],news:['News and community','/community'],about:['About us','/meettheteam']};
 
@@ -291,12 +330,13 @@
   function buttons(){
     var done=0;
     [].forEach.call(document.querySelectorAll('a,button'),function(e){
-      if(e.hasAttribute('data-sfx'))return; e.setAttribute('data-sfx','');
+      if(e.hasAttribute('data-sfx'))return;
       if(e.closest('nav,header:not(#hx),[role=tablist],[role=menu],.fl-next,.fl-board'))return;
       if(e.getAttribute('role')==='tab'||e.hasAttribute('aria-expanded')||e.hasAttribute('aria-pressed')||e.hasAttribute('aria-selected')||e.hasAttribute('aria-checked'))return;
       var cls=(typeof e.className==='string'?e.className:'');
-      if(SKIPCLS.test(cls))return;
-      if(!e.getClientRects().length)return;
+      if(SKIPCLS.test(cls)){e.setAttribute('data-sfx','');return;}
+      if(!e.getClientRects().length)return; /* hidden for now: looked at again later */
+      e.setAttribute('data-sfx','');
       var rc=e.getBoundingClientRect(); if(rc.height>90||e.querySelector('img,picture,svg image'))return; /* cards and photo tiles, not buttons */
       var cs=getComputedStyle(e); if(parseFloat(cs.paddingLeft)<8||cs.display==='inline'&&e.tagName==='A')return;
       var k=kind(rgb(cs.backgroundColor)); if(!k)return;
@@ -308,11 +348,12 @@
     });
     return done;
   }
+
   function addCss(id,txt){if(document.getElementById(id))return;var st=document.createElement('style');st.id=id;st.textContent=txt;document.head.appendChild(st);}
   function placeNext(){
     var body=document.body;
-    if(document.querySelector('.fl-next,.fl-board'))return true;
     if(!body)return false;
+    if(body.querySelector('.fl-next,.fl-board'))return true;
     addCss('fl-css',CSS);
     if(TRANSPORT&&BOARD){
       addCss('fl-tcss',TCSS);
@@ -322,7 +363,7 @@
       var html=boardHtml(BOARD);
       if(at) at.insertAdjacentHTML('beforebegin',html); else body.insertAdjacentHTML('beforeend',html);
       var bd=body.querySelector('.fl-board');bd.style.setProperty('--fb-acc',acc);
-      var ck=bd.querySelector('.fb-clock');(function t(){var d=new Date();ck.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');setTimeout(t,15000);})();
+      var ck=bd.querySelector('.fb-clock');(function t(){if(!ck.isConnected)return;var d=new Date();ck.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');setTimeout(t,15000);})();
       return true;
     }
     if(block){
@@ -334,10 +375,12 @@
     }
     return true;
   }
-  function go(){
+  /* called about once a second: adds what is missing, leaves alone what is there */
+  return function(){
+    if(!document.body) return;
     addCss('sf-css',BCSS);
-    var n=0;(function w(){if(placeNext())return;if(n++<60)setTimeout(w,200);})();
-    if(!TRANSPORT) [600,1800,4000].forEach(function(t){setTimeout(buttons,t);}); /* the transport pages keep every button as it is */
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+    placeNext();
+    if(!TRANSPORT) buttons(); /* the transport pages keep every button as it is */
+  };
+}
 })();
