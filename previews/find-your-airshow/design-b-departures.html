@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find a UK Airshow | The Big Guide to UK Airshows</title>
+<meta name="description" content="Browse UK airshows and open a visitor guide for each one, with dates, getting there, parking, where to watch and photography tips.">
+<link rel="canonical" href="https://www.ukairshowguide.co.uk/air-shows-guides">
+<meta property="og:url" content="https://www.ukairshowguide.co.uk/air-shows-guides">
+<meta property="og:title" content="Find a UK Airshow | The Big Guide to UK Airshows">
+<meta property="og:description" content="Browse UK airshows and open a visitor guide for each one, with dates, getting there, parking, where to watch and photography tips.">
+<meta property="og:site_name" content="The Big Guide to UK Airshows">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://static.wixstatic.com/media/a0546b_e9ac2e401b564c6083fb2a13997c3349~mv2.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap">
+<style>
+/* Design B, Departures: the airport terminal on show day. Departures board for the season, wayfinding signs, real boarding passes. */
+:root{
+  --night:#08131D; --panel:#0F1E2C; --panel2:#152839; --line:#22384C; --navy:#13293C; --teal:#32B4AF; --tealpale:#8FDCD8; --tealink:#0E6E69;
+  --sign:#FFD23F; --red:#E05252; --purple:#7E66BD; --paper:#fff; --ink:#0F1D2A; --mute:#5A6C7C; --soft:#A9BACA;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0;overflow-x:clip;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{background:var(--night);color:#fff;font:400 17px/1.55 'Barlow',Arial,sans-serif}
+.fya a{color:var(--tealpale)}
+.fya img{max-width:100%;display:block}
+.fya button{font-family:inherit}
+.fya :focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+.in{max-width:1240px;margin:0 auto;padding:0 24px}
+.cond{font-family:'Barlow Condensed','Barlow',sans-serif}
+h2{font-family:'Barlow Condensed','Barlow',sans-serif;font-weight:700;font-size:clamp(32px,4.2vw,46px);line-height:1;margin:0;color:#fff}
+.sub{color:var(--soft);max-width:62ch;margin:10px 0 0;font-size:18px}
+.signh{display:inline-flex;align-items:center;gap:10px;background:var(--sign);color:#111;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;line-height:1;padding:8px 14px 8px 10px;border-radius:4px}
+.signh svg{flex:none}
+
+/* hero: the view through the terminal glass */
+.hero{position:relative;overflow:hidden;background:#0B1B2A}
+.glass{position:absolute;inset:0;background:url(https://jskedge1.github.io/airshow-pages/home-img/v2/hero-arrows-riat23.jpg) center 35%/cover no-repeat}
+.glass::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,19,29,.96) 0%,rgba(8,19,29,.82) 38%,rgba(8,19,29,.25) 70%,rgba(8,19,29,.1) 100%),linear-gradient(0deg,var(--night) 0%,rgba(8,19,29,0) 35%)}
+.glass::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 6px),rgba(8,19,29,.55) calc(25% - 6px) 25%);opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000 60%);mask-image:linear-gradient(90deg,transparent 40%,#000 60%)}
+.hero .in{position:relative;padding-top:96px;padding-bottom:40px}
+.soundbtn{position:absolute;top:22px;right:22px;z-index:4;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;color:#fff;background:rgba(8,19,29,.7);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:9px 14px;cursor:pointer}
+.soundbtn.on{background:var(--sign);color:#111;border-color:var(--sign)}
+.h1{margin:18px 0 0;font-family:'Barlow Condensed','Barlow',sans-serif;font-size:clamp(58px,9vw,108px);line-height:.9;font-weight:800}
+.tag1{margin:12px 0 0;font-size:21px;font-weight:600;color:var(--sign)}
+.lead{margin:10px 0 0;max-width:52ch;color:#D6E2EC;font-size:18px}
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:34px;max-width:860px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.info div{background:rgba(15,30,44,.92);padding:14px 16px}
+.info small{display:block;font-size:14px;color:var(--soft)}
+.info b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;line-height:1.1;margin-top:2px}
+.info .hot b{color:var(--sign)}
+
+/* departures board */
+.boardwrap{padding:20px 0 56px}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.bhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:#0C1925}
+.bhead .t{display:flex;align-items:center;gap:12px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;letter-spacing:.5px}
+.clock{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:24px;color:var(--sign);font-variant-numeric:tabular-nums}
+.brow{display:grid;grid-template-columns:110px minmax(0,1.6fr) minmax(0,1.3fr) 110px 70px minmax(0,1.1fr);gap:14px;align-items:center;width:100%;padding:12px 20px;border:0;border-bottom:1px solid var(--line);background:transparent;color:#fff;text-align:left;font:600 19px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.3px;cursor:pointer;transition:background .2s}
+.brow:nth-child(even){background:rgba(255,255,255,.02)}
+.brow:hover{background:var(--panel2)}
+.brow.on{background:#1C3349;box-shadow:inset 4px 0 0 var(--sign)}
+.bcols{cursor:default;color:var(--soft);font:600 14px/1 'Barlow',sans-serif;letter-spacing:0;padding-top:10px;padding-bottom:10px;background:#0C1925!important}
+.bcols:hover{background:#0C1925}
+.flap{display:inline-block;background:#06101A;border-radius:3px;padding:3px 7px;animation:flip .5s cubic-bezier(.3,1.4,.6,1) both}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+.bdate{color:var(--sign)}
+.bshow{display:flex;align-items:center;gap:10px}
+.bshow img{width:40px;height:40px;border-radius:4px;object-fit:cover;flex:none}
+.bdest{color:var(--soft);font-family:'Barlow',sans-serif;font-weight:500;font-size:15px;letter-spacing:0}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:17px}
+.st i{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);animation:blink 1.6s ease-in-out infinite}
+.st.tba{color:var(--soft)}.st.tba i{background:var(--soft);box-shadow:none;animation:none}
+.st.free{color:#FF9C9C}.st.free i{background:var(--red);box-shadow:0 0 8px var(--red)}
+@keyframes blink{50%{opacity:.35}}
+.bfoot{padding:12px 20px;color:var(--soft);font-size:14px}
+
+/* line up news */
+.arrivals{display:flex;align-items:stretch;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.arr-lbl{flex:none;display:flex;align-items:center;gap:8px;background:var(--sign);color:#111;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;padding:12px 18px}
+.arr-track{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.arr-move{display:flex;gap:36px;width:max-content;padding:13px 0;animation:ticker 40s linear infinite}
+.arr-track:hover .arr-move{animation-play-state:paused}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.fya .arr-item{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.arr-item b{color:var(--sign)}
+.arr-dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}.arr-dot.down{background:var(--red)}
+.arr-empty{padding:13px 18px;color:var(--soft);font-size:15px}
+
+/* wayfinding tabs */
+.tabs{position:sticky;top:0;z-index:10;background:rgba(8,19,29,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-top:12px;padding-bottom:12px}
+.tabrow::-webkit-scrollbar{display:none}
+.tk{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;color:var(--sign);background:#111A22;border:1px solid #2B3A47;border-radius:4px;padding:6px 14px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.tk:hover{border-color:var(--sign)}
+.tk.on{background:var(--sign);color:#111;border-color:var(--sign)}
+.tk .ct{font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;background:rgba(255,210,63,.16);border-radius:3px;padding:2px 7px}
+.tk.on .ct{background:#111;color:var(--sign)}
+.sorts{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sortlbl{font-size:14px;color:var(--soft);font-weight:600;margin-right:4px}
+.sk{min-height:40px;font-weight:600;font-size:14px;color:#fff;background:transparent;border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer}
+.sk.on{background:#fff;color:#111;border-color:#fff}
+
+/* weekend pairs: connecting flights */
+.weekend{padding:60px 0 24px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));gap:14px;margin-top:24px}
+.pair{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.pair img{width:62px;height:62px;border-radius:6px;object-fit:cover}
+.hop{position:relative;text-align:center}
+.hop b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;line-height:1.05}
+.hop small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.path{display:flex;align-items:center;gap:6px;color:var(--sign);margin-top:6px}
+.path::before,.path::after{content:"";flex:1;border-top:2px dashed #3A5268}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-top:22px;max-width:76ch;color:#D6E2EC}
+
+/* boarding passes */
+.passband{padding:48px 0 80px}
+.phead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+.pcount{display:block;margin-top:8px;font-size:15px;color:var(--soft);font-weight:600}
+.passes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.bp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 150px;background:var(--paper);color:var(--ink);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35);animation:rise .5s cubic-bezier(.22,1,.36,1) both}
+.bp.on{box-shadow:0 0 0 3px var(--sign),0 18px 40px rgba(0,0,0,.35)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.bmain{display:flex;flex-direction:column;min-width:0}
+.btop{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;padding:10px 18px;border-radius:14px 0 0 0;font-size:13px;font-weight:600;color:#C9D6E1}
+.btop b{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:17px;letter-spacing:.3px}
+.btype{background:var(--teal);color:#08201F;font-weight:700;border-radius:3px;padding:2px 8px}
+.btype.free{background:var(--red);color:#fff}
+.bbody{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:16px;padding:16px 18px 0}
+.nm{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:25px;line-height:1.02;color:var(--navy);margin:0}
+.codes{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;margin-top:10px}
+.codes b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:38px;line-height:1;color:var(--navy)}
+.codes small{display:block;font-size:13px;color:var(--mute);line-height:1.2}
+.codes svg{color:var(--teal);justify-self:center}
+.bphoto{width:112px;height:112px;border-radius:8px;object-fit:cover}
+.ptop{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tag{font-weight:700;font-size:12px;color:#fff;border-radius:3px;padding:2px 8px}
+.t-new{background:var(--purple)}.t-upd{background:var(--tealink)}.t-soon{background:var(--red)}
+.what{margin:12px 18px 0;font-size:15px;line-height:1.5;color:var(--mute)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 18px 0;padding-top:12px;border-top:1px dashed #CBD5DD}
+.fields small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.fields b{display:block;font-size:15px;line-height:1.25;color:var(--ink)}
+.pacts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:12px 18px 16px;margin-top:auto}
+.save{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-weight:700;font-size:14px;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:6px;padding:6px 12px;cursor:pointer}
+.save:hover{background:var(--navy);color:#fff}
+.save.done{background:var(--teal);border-color:var(--teal);color:var(--navy)}
+.linkbtn{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:14px;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--tealink)!important}
+.linkbtn.red{color:#B42F2F!important}
+.fya .stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;background:#F2F5F8;color:var(--navy);text-decoration:none;border-left:2px dashed #B8C4CF;border-radius:0 14px 14px 0;padding:16px 10px;transition:background .25s,color .25s}
+.stub::before,.stub::after{content:"";position:absolute;left:-12px;width:22px;height:22px;border-radius:50%;background:var(--night)}
+.stub::before{top:-11px}.stub::after{bottom:-11px}
+.fya .stub:hover{background:var(--sign)}
+.cd{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:46px;line-height:.9;color:var(--navy)}
+.cdl{font-size:13px;color:var(--mute);font-weight:600}
+.tba{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;line-height:1.05}
+.gl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;border-radius:6px;padding:9px 12px}
+.bars{width:100px;height:34px;margin-top:8px;background:repeating-linear-gradient(90deg,var(--navy) 0 2px,transparent 2px 4px,var(--navy) 4px 7px,transparent 7px 9px,var(--navy) 9px 10px,transparent 10px 13px)}
+.stub small{font-size:12px;color:var(--mute)}
+.stamp{position:absolute;right:40px;top:44px;width:92px;height:92px;border:3px solid var(--red);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--red);background:rgba(255,255,255,.88);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;line-height:.95;transform:rotate(-14deg);pointer-events:none;z-index:2}
+.join{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;padding:14px 18px;border-radius:0 0 14px 14px;font-size:15px}
+.fya .join a{font-weight:700;background:var(--sign);color:#111;text-decoration:none;border-radius:6px;padding:9px 14px}
+.empty{background:var(--panel);border-radius:10px;padding:24px;font-size:18px;grid-column:1/-1}
+
+/* radar: air traffic control */
+.radar{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:64px 0;scroll-margin-top:80px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:30px}
+.scope{position:relative;width:100%;max-width:520px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#112A3E 0%,#06111B 75%);border:2px solid var(--teal);box-shadow:0 0 0 10px #0B1824,0 0 0 11px var(--line);overflow:hidden;justify-self:center}
+.ring{position:absolute;left:50%;top:50%;border:1px solid rgba(50,180,175,.3);border-radius:50%;transform:translate(-50%,-50%)}
+.r1{width:24%;height:24%}.r2{width:48%;height:48%}.r3{width:72%;height:72%}.r4{width:96%;height:96%}
+.ringlbl{position:absolute;left:50%;transform:translateX(4px);color:var(--tealpale);font-size:12px;font-weight:600}
+.axis{position:absolute;background:rgba(50,180,175,.2)}.ax1{left:50%;top:0;bottom:0;width:1px}.ax2{top:50%;left:0;right:0;height:1px}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(50,180,175,.45),rgba(50,180,175,0) 60deg,transparent 360deg);animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.home{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--sign);border:2px solid #111;border-radius:50%}
+.blip{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;background:transparent;border:0;cursor:pointer;padding:0}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);transition:transform .3s}
+.dot.free{background:var(--red);box-shadow:0 0 10px var(--red)}
+.blip:hover .dot{transform:scale(1.5)}
+.blip.on .dot{background:var(--sign);box-shadow:0 0 0 4px rgba(255,210,63,.35),0 0 14px var(--sign)}
+.wx{position:absolute;left:26px;top:0;width:18px;height:18px;pointer-events:none}
+.bname{position:absolute;left:32px;top:24px;white-space:nowrap;color:#fff;font-weight:700;font-size:13px;background:rgba(8,19,29,.92);border:1px solid var(--line);border-radius:4px;padding:2px 7px;pointer-events:none;opacity:0;transition:opacity .25s}
+.blip:hover .bname,.blip.on .bname{opacity:1}
+.panel{background:var(--night);border:1px solid var(--line);border-radius:10px;padding:24px}
+.r-lbl{display:block;color:var(--sign);font-weight:600;font-size:15px}
+.homesel{width:100%;min-height:48px;font:700 17px 'Barlow',sans-serif;color:#fff;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-top:6px}
+.homesel option{color:var(--ink)}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.mbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;color:#fff;background:var(--panel2);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.mbtn.on{background:var(--teal);border-color:var(--teal);color:#08201F}
+.rs{margin-top:16px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:11px 14px;border-bottom:1px solid var(--line);font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:600}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:var(--soft);font-family:'Barlow',sans-serif;font-size:15px;font-weight:500}.kv span:last-child{text-align:right;color:var(--sign)}
+.rnote{margin:12px 0 0;color:var(--soft);font-size:14.5px}
+.fya .r-open{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:var(--sign);color:#111;text-decoration:none;font-weight:700;border-radius:6px;padding:12px 18px}
+.fya .r-open:hover{background:#fff}
+
+/* before you go: wayfinding */
+.next{padding:64px 0 70px}
+.next ul{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:10px}
+.fya .next a{display:flex;align-items:center;justify-content:space-between;gap:12px;height:100%;background:#111A22;border:1px solid #2B3A47;border-radius:6px;padding:14px 16px;color:#fff;text-decoration:none;transition:border-color .2s,background .2s}
+.fya .next a:hover{border-color:var(--sign);background:#17222C}
+.next b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:21px;line-height:1.1;color:var(--sign)}
+.next small{display:block;font-size:14px;color:var(--soft)}
+.next i{flex:none;display:grid;place-items:center;width:36px;height:36px;background:var(--sign);color:#111;border-radius:4px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:30;background:var(--sign);color:#111;border-radius:6px;padding:12px 20px;font-weight:700;box-shadow:0 14px 34px rgba(0,0,0,.4);max-width:calc(100% - 32px)}
+
+@media (prefers-reduced-motion:reduce){.sweep,.arr-move,.bp,.flap,.st i{animation:none}}
+@media (max-width:1020px){
+  .passes{grid-template-columns:minmax(0,1fr)}
+  .rgrid{grid-template-columns:minmax(0,1fr)}
+  .info{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brow{grid-template-columns:96px minmax(0,1.5fr) minmax(0,1fr) 90px}
+  .brow>:nth-child(3),.brow>:nth-child(5){display:none}
+}
+@media (max-width:640px){
+  .in{padding:0 16px}
+  .hero .in{padding-top:84px;padding-bottom:28px}
+  .glass{background-position:70% 35%}
+  .glass::before{background:linear-gradient(0deg,var(--night) 5%,rgba(8,19,29,.75) 60%,rgba(8,19,29,.45) 100%)}
+  .info b{font-size:22px}
+  .bhead .t{font-size:22px}.clock{font-size:20px}
+  .brow{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 16px;font-size:18px}
+  .brow>:nth-child(1){grid-column:1/-1;order:-1;font-size:15px}
+  .brow>:nth-child(4){display:none}
+  .bcols{display:none}
+  .bshow img{width:36px;height:36px}
+  .bp{grid-template-columns:minmax(0,1fr)}
+  .fya .stub{flex-direction:row;flex-wrap:wrap;gap:10px 14px;border-left:0;border-top:2px dashed #B8C4CF;border-radius:0 0 14px 14px}
+  .stub::before,.stub::after{top:-12px;left:auto}.stub::before{left:-11px}.stub::after{right:-11px;bottom:auto}
+  .bars{display:none}
+  .gl{margin-top:0}
+  .bbody{grid-template-columns:minmax(0,1fr) 84px}.bphoto{width:84px;height:84px}
+  .codes b{font-size:32px}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pair{grid-template-columns:52px minmax(0,1fr) 52px;padding:14px}.pair img{width:52px;height:52px}
+  .arrivals{flex-direction:column}.arr-lbl{padding:10px 16px}
+}
+</style>
+</head>
+<body>
+<div class="fya" id="fya">
+
+<header class="hero">
+<div class="glass" aria-hidden="true"></div>
+<button type="button" class="soundbtn" id="soundbtn" aria-pressed="false"></button>
+<div class="in">
+<span class="signh"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><span id="kd-banner">Thirteen featured shows for 2027</span></span>
+<h1 class="h1">Find your airshow</h1>
+<p class="tag1">Your boarding pass to the whole season</p>
+<p class="lead">Check the departures board for every show from May to October, see how far each one is from home, then pick up your boarding pass and open the show's guide.</p>
+<div class="info">
+<div><small>Featured shows</small><b id="kd-count">13</b></div>
+<div><small>Free seaside shows</small><b id="kd-free">6</b></div>
+<div><small>Next show</small><b id="kd-next">Dates to come</b></div>
+<div class="hot"><small>Dates confirmed</small><b id="kd-dated">0 of 13</b></div>
+</div>
+</div>
+</header>
+
+<section class="boardwrap" aria-label="Departures board">
+<div class="in">
+<div class="board" id="board"></div>
+</div>
+</section>
+
+<div class="arrivals">
+<div class="arr-lbl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20M5 17l-2-6 2-.5 3 4 9-2.5c1.4-.4 2.6.3 2.8 1.2.2.8-.5 1.6-1.6 1.9z"/></svg>Line up news</div>
+<div class="arr-track" id="arrivals"></div>
+</div>
+
+<nav class="tabs" aria-label="Show types"><div class="in tabrow" id="tabs"></div></nav>
+
+<section class="weekend">
+<div class="in">
+<h2>Make it a weekend</h2>
+<p class="sub">These are shows that fall within a few days and a short drive of each other. This may work for you if you are camping or making a bit of a trip of it.</p>
+<div id="pairs"></div>
+</div>
+</section>
+
+<section class="passband">
+<div class="in">
+<div class="phead"><div><h2 id="pass-title">Your boarding passes</h2><span class="pcount" id="pcount"></span></div><div class="sorts" id="sorts" role="group" aria-label="Sort the shows"></div></div>
+<p class="sub">I add the dates once each show confirms them. I would advise checking the official website before you book trains or rooms, as dates and line ups can and do change.</p>
+<div class="passes" id="passes"></div>
+</div>
+</section>
+
+<section class="radar" id="radar" aria-label="Shows in range">
+<div class="in">
+<h2>Shows in range</h2>
+<p class="sub">Choose your home city and see how far each show is, by car or the nearest station by train.</p>
+<div class="rgrid">
+<div class="scope" role="img" aria-label="Small radar showing featured airshows around your home city" id="scope"></div>
+<div class="panel">
+<label class="r-lbl" for="home">Home city</label>
+<select class="homesel" id="home"></select>
+<div class="mode" role="group" aria-label="How you are travelling">
+<button type="button" class="mbtn on" data-mode="car" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4zM3 16v2h3v-2M18 16v2h3v-2M7 13h.01M17 13h.01"/></svg>By car</button>
+<button type="button" class="mbtn" data-mode="train" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zM4 11h16M8 21l2-3M16 21l-2-3M8 15h.01M16 15h.01"/></svg>By train</button>
+</div>
+<div class="rs">
+<div class="kv"><span>Selected</span><span id="rs-sel"></span></div>
+<div class="kv"><span id="rs-legl"></span><span id="rs-legv"></span></div>
+<div class="kv"><span>Show day weather</span><span id="rs-wx"></span></div>
+<div class="kv"><span>Closest show</span><span id="rs-close"></span></div>
+</div>
+<p class="rnote" id="rs-note"></p>
+<a class="r-open" id="rs-open" href="#" target="_top"><span>Open guide</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="next" aria-label="More guides">
+<div class="in">
+<h2>Before you go</h2>
+<p class="sub">If you are new to airshows, or thinking about camping or bringing a camera, these guides cover the bits I find work for every show.</p>
+<ul>
+<li><a href="https://www.ukairshowguide.co.uk/planning-your-first-airshow" target="_top"><span><b>Planning your first airshow</b><small>Start here if you are new</small></span><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a></li>
+<li><a href="https://www.ukairshowguide.co.uk/uk-airshow-calendar" target="_top"><span><b>UK Airshow Calendar</b><small>Every show by date</small></span><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a></li>
+<li><a href="https://www.ukairshowguide.co.uk/airshow-map" target="_top"><span><b>UK Airshow Map</b><small>Shows, railways and motorways</small></span><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a></li>
+<li><a href="https://www.ukairshowguide.co.uk/camping-at-airshows" target="_top"><span><b>Camping at Airshows</b><small>Campsites and what to pack</small></span><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a></li>
+<li><a href="https://www.ukairshowguide.co.uk/airshow-photography-hub" target="_top"><span><b>Airshow Photography Hub</b><small>Settings, kit and where to stand</small></span><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a></li>
+<li><a href="https://www.ukairshowguide.co.uk/airshow-news" target="_top"><span><b>Airshow News</b><small>The latest from every show</small></span><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a></li>
+<li><a href="https://www.ukairshowguide.co.uk/my-airshow-hub" target="_top"><span><b>My Airshow Hub</b><small>Your saved shows and trip plans</small></span><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a></li>
+</ul>
+</div>
+</section>
+
+<div id="toast"></div>
+</div>
+
+<script>
+(function(){
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var CODES = {riat:'RIA', cosf:'COS', midl:'MID', eastb:'EBN', clac:'CLA', wales:'SWA', dux:'DUX', shut:'OWD', head:'HCN', gran:'LGR', sport:'SPT', bpool:'BPL', ayr:'AYR'};
+  function code(t){ return String(t || '').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase(); }
+  function tick(){ var el = document.getElementById('clock'); if (!el) return; var d = new Date(); el.textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+  setInterval(tick, 20000);
+
+  window.FYA_VIEW = function(c, h){
+    var e = h.esc, I = h.ICON;
+    /* departures board */
+    h.$('board').innerHTML = '<div class="bhead"><span class="t">' + I.plane + 'Departures, 2027 season</span><span class="clock" id="clock"></span></div>'
+      + '<div><div class="brow bcols" aria-hidden="true"><span>Date</span><span>Show</span><span>Destination</span><span>Distance</span><span>Gate</span><span>Status</span></div>'
+      + c.list.map(function(s, i){
+        var st = s.days === null ? '<span class="st tba"><i></i>Awaiting date</span>' : '<span class="st' + (h.isFree(s) ? ' free' : '') + '"><i></i>' + (s.days === 0 ? 'Flying today' : 'In ' + s.days + (s.days === 1 ? ' day' : ' days')) + '</span>';
+        return '<button type="button" class="brow' + (c.sel && c.sel.slug === s.slug ? ' on' : '') + '" data-pick="' + s.slug + '">'
+          + '<span class="bdate"><span class="flap" style="animation-delay:' + (i * 60) + 'ms">' + (s.next ? s.next.start.getDate() + ' ' + MON[s.next.start.getMonth()] : s.mo.slice(0,3) + ' TBA') + '</span></span>'
+          + '<span class="bshow"><img src="' + e(s.thumb) + '" alt="">' + e(s.short) + '</span>'
+          + '<span class="bdest">' + e(c.S.mode === 'train' ? s.stn + ' station' : s.p) + '</span>'
+          + '<span>' + s.mi + ' mi</span><span>' + s.gate + '</span>' + st + '</button>';
+      }).join('') + '</div>'
+      + '<div class="bfoot">Distances from ' + e(c.H.n) + '. Tap a show to see it on the radar. Teal shows need tickets, red shows are free to watch.</div>';
+    tick();
+
+    /* weekend pairs */
+    h.$('pairs').innerHTML = c.pairs.length
+      ? '<div class="pairs">' + c.pairs.map(function(p){ return '<div class="pair"><img src="' + e(p.a.thumb) + '" alt=""><span class="hop"><b>' + e(p.a.short) + ' and ' + e(p.b.short) + '</b><small>' + h.fmt(p.a.next.start) + ' and ' + h.fmt(p.b.next.start) + '. About ' + p.gap + ' miles apart</small><span class="path">' + I.plane + '</span></span><img src="' + e(p.b.thumb) + '" alt=""></div>'; }).join('') + '</div>'
+      : '<div class="note"><b>When I last checked,</b> no two nearby shows fell on the same weekend. I will add pairs here as more 2027 dates are announced.</div>';
+
+    /* boarding passes */
+    h.$('pass-title').textContent = c.S.tab === 'all' ? 'Your boarding passes' : c.label.label + ' boarding passes';
+    h.$('pcount').textContent = c.list.length + (c.list.length === 1 ? ' show' : ' shows') + ', ' + ({date:'soonest first', near:'nearest to ' + c.H.n + ' first', az:'A to Z'})[c.S.sort];
+    h.$('passes').innerHTML = c.list.length ? c.list.map(function(s, i){
+      var t = h.tags(s), free = h.isFree(s);
+      return '<article class="bp' + (c.sel && c.sel.slug === s.slug ? ' on' : '') + '" style="animation-delay:' + (i * 40) + 'ms">'
+        + (h.been(s) ? '<span class="stamp">Been<br>there</span>' : '')
+        + '<div class="bmain"><div class="btop"><b>Boarding pass</b><span class="btype' + (free ? ' free' : '') + '">' + e(s.type) + (free ? ', free entry' : '') + '</span></div>'
+        + '<div class="bbody"><div>' + (t ? '<div class="ptop">' + t + '</div>' : '') + '<h3 class="nm">' + e(s.n) + '</h3>'
+        + '<div class="codes"><span><b>' + code(c.H.n) + '</b><small>' + e(c.H.n) + '</small></span>' + I.plane + '<span><b>' + (CODES[s.key] || code(s.short)) + '</b><small>' + e(c.S.mode === 'train' ? s.stn + ' station' : s.p) + '</small></span></div></div>'
+        + '<img class="bphoto" src="' + e(s.thumb.replace('w_160,h_160', 'w_240,h_240')) + '" alt="' + e(s.n) + '" loading="lazy"></div>'
+        + (s.what ? '<p class="what">' + e(s.what) + '</p>' : '')
+        + '<div class="fields"><span><small>Date</small><b>' + e(s.datesTxt || 'Dates to come') + '</b></span><span><small>Distance</small><b>About ' + s.mi + ' miles</b></span><span><small>Gate</small><b>' + s.gate + '</b></span></div>'
+        + '<div class="pacts">' + h.actions(s) + '</div></div>'
+        + '<a class="stub" href="' + e(s.url) + '" target="_top">'
+        + (s.days !== null ? '<span class="cd">' + s.days + '</span><span class="cdl">' + (s.days === 1 ? 'day to go' : 'days to go') + '</span>' : '<span class="tba">Dates to be announced</span>')
+        + '<span class="gl">Open guide ' + I.arrow + '</span><span class="bars" aria-hidden="true"></span><small>Gate ' + s.gate + '</small></a>'
+        + h.join(s)
+        + '</article>';
+    }).join('') : '<div class="empty">No featured shows in this group yet.</div>';
+  };
+})();
+</script>
+<script>
+/* Find your Air Show: shared logic for all three designs.
+   Live show data comes from the Featured Air Shows collection through the Wix page code ({type:'fas-data', items}).
+   Members: {type:'fas-member', loggedIn, saved:[...], been:[...]} in, fas-save / fas-been out, fas-ready on load.
+   Each design defines window.FYA_VIEW(c, h) which draws everything except the radar and key details. */
+(function(){
+  var SITE = 'https://www.ukairshowguide.co.uk/';
+  var IMG = 'https://jskedge1.github.io/airshow-pages/find-img/';
+  var HUB = SITE + 'my-airshow-hub';
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  /* Facts this page needs that the collection does not hold, keyed by the show page address. */
+  var META = {
+    'riat':                             {k:'riat', off:'https://www.airtattoo.com/',  lat:51.15, lon:-1.75, stn:'Salisbury',              mo:'July',      img:'rafale.jpg'},
+    'cosfordairshow':                   {k:'cosf', off:'https://cosfordairshow.co.uk/',  lat:52.64, lon:-2.31, stn:'Cosford',              mo:'June',      img:'typhoon-static.jpg'},
+    'midlandsairfestival':              {k:'midl', off:'https://www.midlandsairfestival.com/',  lat:52.19, lon:-1.92, stn:'Redditch',             mo:'June',      img:'thunderbolt.jpg'},
+    'eastbourneairshow':                {k:'eastb', off:'https://www.visiteastbourne.com/airshow', lat:50.76, lon:0.29,  stn:'Eastbourne',           mo:'August',    img:'blenheim-smoke.jpg'},
+    'clactonairshow':                   {k:'clac', off:'https://clactonairshow.com/',  lat:51.79, lon:1.15,  stn:'Clacton on Sea',       mo:'August',    img:'pitts.jpg'},
+    'walesairshow':                     {k:'wales', off:'https://www.walesnationalairshow.com/', lat:51.61, lon:-3.95, stn:'Swansea',              mo:'July',      img:'chinook.jpg'},
+    'duxfordairshows':                  {k:'dux', off:'https://www.iwm.org.uk/airshows',   lat:52.09, lon:0.13,  stn:'Whittlesford Parkway', mo:'June',      img:'b17.jpg'},
+    'shuttleworthairshows':             {k:'shut', off:'https://www.shuttleworth.org/air-shows',  lat:52.09, lon:-0.32, stn:'Biggleswade',          mo:'May',       img:'swordfish.jpg'},
+    'headcorn-air-show':                {k:'head', off:'https://headcornairshow.com/',  lat:51.16, lon:0.68,  stn:'Headcorn',             mo:'June',      img:'https://jskedge1.github.io/airshow-pages/camping-layout/img/e0c95ed4bee341b0.webp'},
+    'little-gransden-air-and-car-show': {k:'gran', off:'https://littlegransdenairshow.co.uk/',  lat:52.17, lon:-0.14, stn:'St Neots',             mo:'August',    img:'spitfire.jpg'},
+    'southport-air-show':               {k:'sport', off:'https://www.visitsouthport.com/airshow', lat:53.65, lon:-3.01, stn:'Southport',            mo:'June', img:'https://static.wixstatic.com/media/a0546b_eca2a0e42f7a4b93bb8fd2e5bb4b471b~mv2.jpg'},
+    'blackpool-air-show':               {k:'bpool', off:'https://www.visitblackpool.com/things-to-do/events/blackpool-air-show/', lat:53.81, lon:-3.05, stn:'Blackpool North',      mo:'August',    img:'https://static.wixstatic.com/media/a0546b_a7b4f37f7bba44838efc5d671948ae61~mv2.jpg'},
+    'international-ayr-show':           {k:'ayr', off:'https://destinationsouthayrshire.co.uk/ayrshow/',   lat:55.46, lon:-4.63, stn:'Ayr',                  mo:'September', img:'c17.jpg'}
+  };
+
+  /* Used until the live data arrives, and if it never does. Copied from the Featured Air Shows collection on 17 Dec 2026. */
+  var FALLBACK = [{"title": "Royal International Air Tattoo", "shortName": "RIAT", "location": "MOD Boscombe Down, Wiltshire", "showType": "Military", "entry": "Ticketed", "dates": "Fri 16 to Sun 18 July", "whatYouGet": "The biggest military air show in the world, moving to MOD Boscombe Down from 2027. I am rebuilding my guide for the new airfield and will add parking, camping and travel as the organisers release them.", "pageLink": "https://www.ukairshowguide.co.uk/riat", "image": "wix:image://v1/a0546b_f066bbdfb4e945309bb65984d4646f2a~mv2.jpg/a0546b_f066bbdfb4e945309bb65984d4646f2a~mv2.jpg", "filters": ["military", "camping"], "sortOrder": 10, "showOnSite": true, "comingSoon": false}, {"title": "The RAF Air Show", "shortName": "RAF Air Show", "location": "RAF Cosford, Shropshire", "showType": "Military", "entry": "Ticketed", "dates": "Sun 13 June", "whatYouGet": "Parking and arrival, where to watch, the aircraft line-up and a full plan for the day.", "pageLink": "https://www.ukairshowguide.co.uk/cosfordairshow", "image": "wix:image://v1/a0546b_7c722558e8c74885bab4e5e84fa659d2~mv2.jpg/a0546b_7c722558e8c74885bab4e5e84fa659d2~mv2.jpg", "filters": ["military"], "sortOrder": 20, "showOnSite": true, "comingSoon": false}, {"title": "Midlands Air Festival", "shortName": "Midlands", "location": "Ragley Hall, Warwickshire", "showType": "Festival", "entry": "Ticketed", "dates": "Fri 4 to Sun 6 June", "whatYouGet": "Hot air balloon launches, flying displays and evening entertainment in the grounds of Ragley Hall.", "pageLink": "https://www.ukairshowguide.co.uk/midlandsairfestival", "image": "wix:image://v1/a0546b_b140dd891805436b8190aa91a39ae43b~mv2.jpg/a0546b_b140dd891805436b8190aa91a39ae43b~mv2.jpg", "filters": ["festival", "camping"], "sortOrder": 30, "showOnSite": true, "comingSoon": false}, {"title": "Airbourne: Eastbourne International Airshow", "shortName": "Eastbourne", "location": "Eastbourne seafront, East Sussex", "showType": "Seafront", "entry": "Free to watch", "dates": "Thu 12 to Sun 15 August", "whatYouGet": "Car parks, Park and Ride, the best stretch of promenade and the four-day line-up.", "pageLink": "https://www.ukairshowguide.co.uk/eastbourneairshow", "image": "wix:image://v1/a0546b_0d0b8922d0ee4abf87c76dd33134af95~mv2.jpg/a0546b_0d0b8922d0ee4abf87c76dd33134af95~mv2.jpg", "filters": ["seafront", "free"], "sortOrder": 40, "showOnSite": true, "comingSoon": false}, {"title": "Clacton Airshow", "shortName": "Clacton", "location": "Clacton seafront, Essex", "showType": "Seafront", "entry": "Free to watch", "dates": "Thu 26 to Fri 27 August", "whatYouGet": "Getting there by train, where to watch from the pier and greensward, and food along the front.", "pageLink": "https://www.ukairshowguide.co.uk/clactonairshow", "image": "wix:image://v1/a0546b_a255a2c3bc3e43a38b0aa514273df67c~mv2.jpg/a0546b_a255a2c3bc3e43a38b0aa514273df67c~mv2.jpg", "filters": ["seafront", "free"], "sortOrder": 50, "showOnSite": true, "comingSoon": false}, {"title": "Wales National Airshow", "shortName": "Wales", "location": "Swansea Bay", "showType": "Seafront", "entry": "Free to watch", "dates": "Sat 24 to Sun 25 July", "whatYouGet": "Where to stand along the bay, parking near the seafront and tide times for the day.", "pageLink": "https://www.ukairshowguide.co.uk/walesairshow", "image": "wix:image://v1/a0546b_7abe0153f88d447b9df867504593d644~mv2.jpg/a0546b_7abe0153f88d447b9df867504593d644~mv2.jpg", "filters": ["seafront", "free"], "sortOrder": 60, "showOnSite": true, "comingSoon": false}, {"title": "IWM Duxford Air Shows", "shortName": "Duxford", "location": "IWM Duxford, Cambridgeshire", "showType": "Historic", "entry": "Ticketed", "dates": "Seven events, 8 May to 2 Oct", "whatYouGet": "Warbird displays, museum time on show day, and the best viewing along the runway.", "pageLink": "https://www.ukairshowguide.co.uk/duxfordairshows", "image": "wix:image://v1/a0546b_cd80790df442456195e8eacac9c458c8~mv2.jpg/a0546b_cd80790df442456195e8eacac9c458c8~mv2.jpg", "filters": ["historic"], "sortOrder": 70, "showOnSite": true, "comingSoon": false}, {"title": "Shuttleworth Air Shows (Old Warden)", "shortName": "Shuttleworth", "location": "Old Warden, Bedfordshire", "showType": "Historic", "entry": "Ticketed", "dates": "Seven shows, 9 May to 25 Sept", "whatYouGet": "Vintage aircraft on a grass airfield, picnic spots and evening show tips.", "pageLink": "https://www.ukairshowguide.co.uk/shuttleworthairshows", "image": "wix:image://v1/a0546b_927a8c5ccba741f88fa74f4429ee5f3b~mv2.jpg/a0546b_927a8c5ccba741f88fa74f4429ee5f3b~mv2.jpg", "filters": ["historic", "camping"], "sortOrder": 80, "showOnSite": true, "comingSoon": false}, {"title": "Headcorn International Airshow", "shortName": "Headcorn", "location": "Headcorn Aerodrome, Kent", "showType": "Historic", "entry": "Ticketed", "dates": "Sat 26 to Sun 27 June", "whatYouGet": "Warbirds flying from a grass airfield in the Kent Weald, with camping on the aerodrome for the weekend.", "pageLink": "https://www.ukairshowguide.co.uk/headcorn-air-show", "image": "https://jskedge1.github.io/airshow-pages/find-img/bbmf.jpg", "filters": ["historic", "camping"], "sortOrder": 85, "showOnSite": true, "comingSoon": false}, {"title": "Little Gransden Air & Car Show", "shortName": "Little Gransden", "location": "Little Gransden, Cambridgeshire", "showType": "Airfield", "entry": "Ticketed", "dates": "Sun 29 August", "whatYouGet": "A friendly grass airfield show with a relaxed crowd line and easy access.", "pageLink": "https://www.ukairshowguide.co.uk/little-gransden-air-and-car-show", "image": "wix:image://v1/a0546b_c7b82e5525184f67a785626bd5a43e7a~mv2.jpg/a0546b_c7b82e5525184f67a785626bd5a43e7a~mv2.jpg", "filters": ["historic"], "sortOrder": 90, "showOnSite": true, "comingSoon": false}, {"title": "Southport Air Show", "shortName": "Southport", "location": "Southport seafront, Merseyside", "showType": "Seafront", "entry": "Free to watch", "dates": "June, with Armed Forces Day", "whatYouGet": "2027 will be different, as the air show joins the national Armed Forces Day in Southport in June. Parking, viewing spots and the beach, with the full details added as soon as they are out.", "pageLink": "https://www.ukairshowguide.co.uk/southport-air-show", "filters": ["seafront", "free"], "sortOrder": 100, "showOnSite": true, "comingSoon": false}, {"title": "Blackpool Air Show", "shortName": "Blackpool", "location": "Blackpool seafront, Lancashire", "showType": "Seafront", "entry": "Free to watch", "dates": "Sat 7 to Sun 8 August", "whatYouGet": "Free flying along the promenade by the Tower, with parking, trains and where to watch. The 2027 line-up will follow once it's announced.", "pageLink": "https://www.ukairshowguide.co.uk/blackpool-air-show", "filters": ["seafront", "free"], "sortOrder": 110, "showOnSite": true, "comingSoon": false}, {"title": "The International Ayr Show, Festival of Flight", "shortName": "Ayr", "location": "Ayr seafront, South Ayrshire", "showType": "Seafront", "entry": "Free to watch", "dates": "Fri 3 to Sat 4 September", "whatYouGet": "A Friday evening display into the sunset and a full Saturday, with booked parking, trains from Glasgow and the best spots on the Esplanade.", "pageLink": "https://www.ukairshowguide.co.uk/international-ayr-show", "image": "wix:image://v1/a0546b_9b800493d216466eb44f0e6a16df4b99~mv2.jpg/a0546b_9b800493d216466eb44f0e6a16df4b99~mv2.jpg", "filters": ["seafront", "free"], "sortOrder": 120, "showOnSite": true, "comingSoon": false}];
+
+  var CITIES = [
+    {id:'london',n:'London',lat:51.507,lon:-0.128},{id:'birmingham',n:'Birmingham',lat:52.486,lon:-1.890},{id:'manchester',n:'Manchester',lat:53.480,lon:-2.242},
+    {id:'bristol',n:'Bristol',lat:51.455,lon:-2.588},{id:'leeds',n:'Leeds',lat:53.800,lon:-1.549},{id:'newcastle',n:'Newcastle',lat:54.978,lon:-1.618},
+    {id:'glasgow',n:'Glasgow',lat:55.864,lon:-4.252},{id:'cardiff',n:'Cardiff',lat:51.481,lon:-3.179},{id:'norwich',n:'Norwich',lat:52.630,lon:1.297},
+    {id:'southampton',n:'Southampton',lat:50.909,lon:-1.404},{id:'chelmsford',n:'Chelmsford',lat:51.736,lon:0.469},{id:'nottingham',n:'Nottingham',lat:52.954,lon:-1.158},
+    {id:'liverpool',n:'Liverpool',lat:53.408,lon:-2.991},{id:'edinburgh',n:'Edinburgh',lat:55.953,lon:-3.188},{id:'exeter',n:'Exeter',lat:50.718,lon:-3.534}
+  ];
+  var TABS = [
+    {id:'all',label:'All shows'},
+    {id:'military',label:'Military'},
+    {id:'seafront',label:'Seaside and free'},
+    {id:'historic',label:'Historic'},
+    {id:'festival',label:'Festivals and small fields'},
+    {id:'camping',label:'Camping on site'}
+  ];
+  var SORTS = [{id:'date',label:'Soonest'},{id:'near',label:'Nearest'},{id:'az',label:'A to Z'}];
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var SEASON = ['May','June','July','August','September','October'];
+  var WXT = {sun:'Sunny', cloud:'Cloudy', rain:'Showers'};
+  var GATES = ['A1','A2','B4','B6','C3','C7','D2','D5','E1','E8','F3','F6','G2','G4','H1','H5'];
+  var WORDS = ['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'];
+
+  var S = {tab:'all', sort:'date', sel:'', home:'london', mode:'car', member:{loggedIn:false, saved:{}, been:{}}, join:'', sound:false, wx:{}};
+  try { var hm = localStorage.getItem('fya-home'); if (hm) S.home = hm; var so = localStorage.getItem('fya-sort'); if (so) S.sort = so; } catch (e) {}
+  var shows = [];
+
+  function slugOf(link){ return String(link || '').replace(/^https?:\/\/(www\.)?ukairshowguide\.co\.uk\//, '').replace(/[\/?#].*$/, ''); }
+  function imgUrl(v, w, h){
+    if (!v) return '';
+    if (typeof v === 'object') v = v.src || v.url || '';
+    var id = v, m = /^wix:image:\/\/v1\/([^\/#]+)/.exec(v);
+    if (m) id = m[1];
+    else if (/^https?:/.test(v)) { var m2 = /static\.wixstatic\.com\/media\/([^\/?#]+)/.exec(v); if (!m2) return v; id = m2[1]; }
+    return 'https://static.wixstatic.com/media/' + id + '/v1/fill/w_' + w + ',h_' + h + ',al_c,q_80/' + id;
+  }
+  function spare(f){ return /^https?:/.test(f) ? f : IMG + f; }
+  function today(){ var d = new Date(); d.setHours(0,0,0,0); return d; }
+  /* Reads dates written like "Fri 16 to Sun 18 July", "19 to 20 June, 11 to 12 Sept" or "Seven shows, 9 May to 25 Sept". */
+  function parseDates(txt){
+    var out = [], re = /(\d{1,2})(?:st|nd|rd|th)?(?:\s+to\s+(?:[A-Za-z]{3}\s+)?(\d{1,2})(?:st|nd|rd|th)?)?\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*/g, m, t = today();
+    while ((m = re.exec(String(txt || '')))) {
+      var mi = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(m[3]);
+      var a = +m[1], b = m[2] ? +m[2] : a, y = t.getFullYear();
+      var end = new Date(y, mi, b); if (end < t) y++;
+      out.push({start:new Date(y, mi, a), end:new Date(y, mi, b)});
+    }
+    return out;
+  }
+  function fmt(d){ return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+  function fmtShort(d){ return d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0,3); }
+  function dist(a, b){ var r = Math.PI/180, dl = (b.lat-a.lat)*r, dn = (b.lon-a.lon)*r; var x = Math.sin(dl/2)*Math.sin(dl/2) + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)*Math.sin(dn/2); return Math.round(2*3959*Math.asin(Math.sqrt(x))); }
+  function isFree(s){ return /free/i.test(s.entry) || s.filters.indexOf('free') > -1; }
+
+  function build(items){
+    var t = today();
+    shows = items.filter(function(x){ return x && x.showOnSite !== false && META[slugOf(x.pageLink)]; })
+      .sort(function(a, b){ return (a.sortOrder || 0) - (b.sortOrder || 0); })
+      .map(function(x, i){
+        var slug = slugOf(x.pageLink), meta = META[slug];
+        var runs = parseDates(x.dates).sort(function(a, b){ return a.start - b.start; });
+        var next = null; runs.forEach(function(r){ if (!next && r.end >= t) next = r; });
+        var days = next ? Math.max(0, Math.round((next.start - t) / 86400000)) : null;
+        var filters = (x.filters || []).map(function(f){ return String(f).toLowerCase(); });
+        if (/airfield/i.test(x.showType) && filters.indexOf('festival') < 0) filters.push('festival');
+        var mo = next ? MONTHS[next.start.getMonth()] : meta.mo;
+        (SEASON.concat(MONTHS)).forEach(function(m){ if (!next && new RegExp('\\b' + m + '\\b').test(x.dates || '')) mo = m; });
+        return {
+          slug:slug, key:meta.k, n:x.title, short:x.shortName || x.title, p:x.location, type:x.showType || '', entry:x.entry || '',
+          what:x.whatYouGet || '', url:x.pageLink, off:meta.off || '', filters:filters, lat:meta.lat, lon:meta.lon, stn:meta.stn,
+          img: imgUrl(x.image, 960, 640) || spare(meta.img), thumb: imgUrl(x.image, 160, 160) || spare(meta.img),
+          datesTxt:x.dates || '', next:next, days:days, mo:mo, order:i,
+          soon:!!x.comingSoon, isNew:!!(x.newTag || x.isNew), updated: x.updatedOn ? String(x.updatedOn) : '',
+          news: [].concat(x.lineupNews || []).filter(Boolean), gate: GATES[i % GATES.length]
+        };
+      });
+    if (!shows.length) return;
+    if (!S.sel || !shows.some(function(s){ return s.slug === S.sel; })) S.sel = '';
+    fetchWeather();
+    render();
+  }
+
+  function home(){ for (var i = 0; i < CITIES.length; i++) if (CITIES[i].id === S.home) return CITIES[i]; return CITIES[0]; }
+  function byDate(a, b){
+    if (a.days !== null && b.days !== null) return a.days - b.days;
+    if (a.days !== null) return -1; if (b.days !== null) return 1;
+    return MONTHS.indexOf(a.mo) - MONTHS.indexOf(b.mo);
+  }
+  function sorted(list){
+    var l = list.slice();
+    if (S.sort === 'near') l.sort(function(a, b){ return a.mi - b.mi; });
+    else if (S.sort === 'az') l.sort(function(a, b){ return a.n.replace(/^The /, '').localeCompare(b.n.replace(/^The /, '')); });
+    else l.sort(byDate);
+    return l;
+  }
+  function visible(){ return shows.filter(function(s){ return S.tab === 'all' || s.filters.indexOf(S.tab) > -1; }); }
+  function wxIcon(w){
+    if (w === 'sun') return '<svg class="wx" viewBox="0 0 24 24" fill="none" stroke="#F4C542" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>';
+    if (w === 'cloud') return '<svg class="wx" viewBox="0 0 24 24" fill="none" stroke="#DCE6EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z"/></svg>';
+    if (w === 'rain') return '<svg class="wx" viewBox="0 0 24 24" fill="none" stroke="#8FB8FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 15zM8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg>';
+    return '';
+  }
+
+  /* Shared pieces each design can use inside its cards */
+  var ICON = {
+    plus:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    tick:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
+    arrow:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
+    plane:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20M5 17l-2-6 2-.5 3 4 9-2.5c1.4-.4 2.6.3 2.8 1.2.2.8-.5 1.6-1.6 1.9z"/></svg>',
+    pin:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    cal:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    ext:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>',
+    radar:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></svg>'
+  };
+  function tags(s, cls){
+    cls = cls || 'tag';
+    return (s.isNew ? '<span class="' + cls + ' t-new">New</span>' : '') + (s.updated ? '<span class="' + cls + ' t-upd">Updated ' + esc(s.updated) + '</span>' : '') + (s.soon ? '<span class="' + cls + ' t-soon">Guide coming soon</span>' : '');
+  }
+  function actions(s){
+    var M = S.member, saved = M.loggedIn && M.saved[s.slug], been = M.loggedIn && M.been[s.slug];
+    return '<button type="button" class="save' + (saved ? ' done' : '') + '" data-save="' + s.slug + '">' + (saved ? ICON.tick + 'Saved to my hub' : ICON.plus + 'Save to my hub') + '</button>'
+      + (M.loggedIn ? '<button type="button" class="linkbtn red" data-been="' + s.slug + '">' + (been ? 'Remove my stamp' : 'I have been to this show') + '</button>' : '')
+      + '<button type="button" class="linkbtn" data-pick="' + s.slug + '">Show on the radar</button>'
+      + (s.off ? '<a class="linkbtn" href="' + esc(s.off) + '" target="_blank" rel="noopener">Official website</a>' : '');
+  }
+  function join(s){
+    return (!S.member.loggedIn && S.join === s.slug) ? '<div class="join"><span><b>Log in or join to save shows to your hub.</b> It is free, and you will get line up alerts for every show you save.</span><a class="j1" href="' + HUB + '" target="_top">Open My Airshow Hub</a></div>' : '';
+  }
+  function been(s){ return S.member.loggedIn && S.member.been[s.slug]; }
+  function daysTxt(s){ return s.days === null ? 'Dates to be announced' : s.days === 0 ? 'Today' : s.days + (s.days === 1 ? ' day to go' : ' days to go'); }
+
+  function render(){
+    var H = home();
+    shows.forEach(function(s){ s.mi = dist(H, s); });
+    var list = sorted(visible());
+    var dated = shows.filter(function(s){ return s.days !== null; }).sort(function(a, b){ return a.days - b.days; });
+
+    /* key details (ids are shared by every design) */
+    if ($('kd-count')) $('kd-count').textContent = shows.length;
+    if ($('kd-banner')) $('kd-banner').textContent = (WORDS[shows.length] || shows.length) + ' featured shows for 2027';
+    if ($('kd-free')) $('kd-free').textContent = shows.filter(isFree).length;
+    if ($('kd-next')) $('kd-next').textContent = dated.length ? dated[0].short + ', ' + (dated[0].days === 0 ? 'today' : dated[0].days + ' days') : 'Dates to come';
+    if ($('kd-dated')) $('kd-dated').textContent = dated.length + ' of ' + shows.length;
+
+    /* tabs and sort buttons */
+    if ($('tabs')) $('tabs').innerHTML = TABS.map(function(t){
+      var n = t.id === 'all' ? shows.length : shows.filter(function(s){ return s.filters.indexOf(t.id) > -1; }).length;
+      if (!n) return '';
+      return '<button type="button" class="tk' + (S.tab === t.id ? ' on' : '') + '" data-tab="' + t.id + '" aria-pressed="' + (S.tab === t.id) + '">' + esc(t.label) + '<span class="ct">' + n + '</span></button>';
+    }).join('');
+    if ($('sorts')) $('sorts').innerHTML = '<span class="sortlbl">Sort</span>' + SORTS.map(function(o){
+      return '<button type="button" class="sk' + (S.sort === o.id ? ' on' : '') + '" data-sort="' + o.id + '" aria-pressed="' + (S.sort === o.id) + '">' + o.label + '</button>';
+    }).join('');
+
+    /* line up news */
+    var news = [];
+    shows.forEach(function(s){ s.news.forEach(function(t){ news.push({t:t, s:s}); }); });
+    if ($('arrivals')) $('arrivals').innerHTML = news.length
+      ? '<div class="arr-move">' + news.concat(news).map(function(a){ var down = /withdrawn|cancel/i.test(a.t); return '<a class="arr-item" href="' + esc(a.s.url) + '" target="_top"><span class="arr-dot' + (down ? ' down' : '') + '"></span>' + esc(a.t) + ' <b>' + esc(a.s.short) + '</b></a>'; }).join('') + '</div>'
+      : '<div class="arr-empty">Aircraft will scroll through here as each show confirms its 2027 line up, so take a look back now and then.</div>';
+
+    /* weekend pairs */
+    var pairs = [];
+    for (var i = 0; i < dated.length; i++) for (var j = i + 1; j < dated.length; j++) {
+      var a = dated[i], b = dated[j], gapDays = Math.abs(a.days - b.days), gap = dist(a, b);
+      if (gapDays <= 3 && gap <= 120) pairs.push({a:a, b:b, gap:gap});
+    }
+
+    var sel = shows.filter(function(s){ return s.slug === S.sel; })[0] || null;
+    var near = (list.length ? list : shows).slice().sort(function(a, b){ return a.mi - b.mi; })[0];
+    var label = TABS.filter(function(t){ return t.id === S.tab; })[0] || TABS[0];
+
+    window.FYA_VIEW({H:H, list:list, all:shows, dated:dated, pairs:pairs, sel:sel, near:near, S:S, label:label, season:SEASON},
+      {esc:esc, fmt:fmt, fmtShort:fmtShort, isFree:isFree, tags:tags, actions:actions, join:join, been:been, daysTxt:daysTxt, ICON:ICON, $:$});
+
+    renderRadar(H, list, sel || near);
+  }
+
+  function renderRadar(H, list, sel){
+    if (!$('scope')) return;
+    var r = Math.PI/180;
+    $('scope').innerHTML = '<div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div>'
+      + '<span class="ringlbl" style="top:38%">50</span><span class="ringlbl" style="top:26%">100</span><span class="ringlbl" style="top:14%">150</span><span class="ringlbl" style="top:2.5%">200 miles</span>'
+      + '<div class="axis ax1"></div><div class="axis ax2"></div><div class="sweep"></div><div class="home"></div>'
+      + list.map(function(s){
+        var x = (s.lon - H.lon) * Math.cos(H.lat*r) * 69, y = (s.lat - H.lat) * 69, d = Math.sqrt(x*x + y*y), k = d > 200 ? 200/d : 1;
+        var w = S.wx[s.slug];
+        return '<button type="button" class="blip' + (s.slug === sel.slug ? ' on' : '') + '" style="left:' + (50 + x*k/200*48).toFixed(1) + '%;top:' + (50 - y*k/200*48).toFixed(1) + '%" data-pick="' + s.slug + '" aria-label="' + esc(s.n) + '"><span class="dot' + (isFree(s) ? ' free' : '') + '"></span>' + (w ? wxIcon(w.k) : '') + '<span class="bname">' + esc(s.short) + (w ? ', ' + WXT[w.k] + ' ' + w.t + '°C' : '') + '</span></button>';
+      }).join('');
+    var sw = S.wx[sel.slug], near = (list.length ? list : shows).slice().sort(function(a, b){ return a.mi - b.mi; })[0];
+    $('rs-sel').textContent = sel.short;
+    $('rs-legl').textContent = S.mode === 'train' ? 'Nearest station' : 'From ' + H.n;
+    $('rs-legv').textContent = S.mode === 'train' ? sel.stn : 'About ' + sel.mi + ' miles';
+    $('rs-wx').textContent = sw ? WXT[sw.k] + ', ' + sw.t + '°C' : 'Shows a week before';
+    $('rs-close').textContent = near.short + ', ' + near.mi + ' mi';
+    if ($('rs-open')) { $('rs-open').href = sel.url; $('rs-open').querySelector('span').textContent = 'Open the ' + sel.short + ' guide'; }
+    $('rs-note').textContent = S.mode === 'train'
+      ? 'This is the nearest station to each show. Quite a few shows run shuttle buses from the station, so I would take a look at the Getting There section of each guide.'
+      : 'Teal blips need tickets and red blips are free to watch. Shows over 200 miles away sit on the outer ring.';
+    [].forEach.call(document.querySelectorAll('.mbtn'), function(b){ var on = b.getAttribute('data-mode') === S.mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  }
+
+  window.FYA_RENDER = function(){ if (shows.length) render(); };
+
+  /* weather from Open-Meteo, only for shows starting within the next 7 days */
+  function fetchWeather(){
+    shows.forEach(function(s){
+      if (s.days === null || s.days > 7 || S.wx[s.slug]) return;
+      var d = s.next.start, iso = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=' + s.lat + '&longitude=' + s.lon + '&daily=weathercode,temperature_2m_max&timezone=Europe%2FLondon&start_date=' + iso + '&end_date=' + iso)
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          var c = j.daily.weathercode[0], tmax = Math.round(j.daily.temperature_2m_max[0]);
+          S.wx[s.slug] = {k: c <= 1 ? 'sun' : (c >= 51 ? 'rain' : 'cloud'), t: tmax};
+          render();
+        }).catch(function(){});
+    });
+  }
+
+  /* home city list */
+  if ($('home')) {
+    $('home').innerHTML = CITIES.slice().sort(function(a, b){ return a.n.localeCompare(b.n); }).map(function(c){ return '<option value="' + c.id + '">' + esc(c.n) + '</option>'; }).join('');
+    $('home').value = S.home;
+    $('home').addEventListener('change', function(e){ S.home = e.target.value; try { localStorage.setItem('fya-home', S.home); } catch (err) {} render(); });
+  }
+
+  /* Red Arrows formation, for designs that have a #formation box */
+  var HAWK = 'https://static.wixstatic.com/media/a0546b_8c7af18769714dbbb95d5cbc05011e28~mv2.webp';
+  if ($('formation')) $('formation').innerHTML = [[400,110,'r'],[322,62,'w'],[322,158,'b'],[244,14,'r'],[244,206,'b']].map(function(j){
+    return '<div class="jet" style="left:' + j[0] + 'px;top:' + j[1] + 'px"><div class="smoke s-' + j[2] + '"></div><img src="' + HAWK + '" alt=""></div>';
+  }).join('');
+
+  /* toast */
+  var toastTimer;
+  function flash(msg){ clearTimeout(toastTimer); $('toast').innerHTML = '<div class="toast" role="status">' + esc(msg) + '</div>'; toastTimer = setTimeout(function(){ $('toast').innerHTML = ''; }, 2800); }
+
+  /* sound: a soft jet flypast every 15 seconds, off until the visitor turns it on */
+  var ac = null, jetTimer = null;
+  function playJet(){
+    try {
+      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      var t = ac.currentTime, len = ac.sampleRate * 4, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0), last = 0;
+      for (var i = 0; i < len; i++) { last = (last + 0.04 * (Math.random() * 2 - 1)) / 1.04; d[i] = last * 3.2; }
+      var src = ac.createBufferSource(); src.buffer = buf;
+      var f = ac.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.7;
+      f.frequency.setValueAtTime(260, t); f.frequency.exponentialRampToValueAtTime(1300, t + 1.7); f.frequency.exponentialRampToValueAtTime(180, t + 4);
+      var g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.9, t + 1.7); g.gain.exponentialRampToValueAtTime(0.0001, t + 4);
+      src.connect(f); f.connect(g);
+      if (ac.createStereoPanner) { var p = ac.createStereoPanner(); p.pan.setValueAtTime(-1, t); p.pan.linearRampToValueAtTime(1, t + 4); g.connect(p); p.connect(ac.destination); } else g.connect(ac.destination);
+      src.start(t); src.stop(t + 4);
+    } catch (e) {}
+  }
+  function soundBtn(){
+    var b = $('soundbtn'); if (!b) return;
+    b.classList.toggle('on', S.sound); b.setAttribute('aria-pressed', String(S.sound));
+    b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>' + (S.sound ? '<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>' : '<path d="M17 9l5 6M22 9l-5 6"/>') + '</svg>' + (S.sound ? 'Sound on' : 'Sound off');
+  }
+  if ($('soundbtn')) $('soundbtn').addEventListener('click', function(){
+    S.sound = !S.sound; clearInterval(jetTimer);
+    if (S.sound) { playJet(); jetTimer = setInterval(playJet, 15000); }
+    soundBtn();
+  });
+  soundBtn();
+
+  /* clicks */
+  $('fya').addEventListener('click', function(e){
+    var el;
+    if ((el = e.target.closest('[data-tab]'))) { S.tab = el.getAttribute('data-tab'); render(); return; }
+    if ((el = e.target.closest('[data-sort]'))) { S.sort = el.getAttribute('data-sort'); try { localStorage.setItem('fya-sort', S.sort); } catch (err) {} render(); return; }
+    if ((el = e.target.closest('[data-mode]'))) { S.mode = el.getAttribute('data-mode'); render(); return; }
+    if ((el = e.target.closest('[data-pick]'))) {
+      S.sel = el.getAttribute('data-pick'); render();
+      var rb = $('radar'); if (rb && el.closest('.passes,#passes,.board,#board,.season,#season')) { var top = rb.getBoundingClientRect().top; if (top < 0 || top > window.innerHeight - 120) rb.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); }
+      return;
+    }
+    if ((el = e.target.closest('[data-save]'))) {
+      var k = el.getAttribute('data-save'), s = shows.filter(function(x){ return x.slug === k; })[0];
+      if (!S.member.loggedIn) { S.join = S.join === k ? '' : k; render(); return; }
+      var on = !S.member.saved[k]; S.member.saved[k] = on;
+      try { window.parent.postMessage({type:'fas-save', show:k, saved:on}, '*'); } catch (err) {}
+      flash(on ? s.short + ' saved. You will get line up alerts for it' : s.short + ' removed from your hub');
+      render(); return;
+    }
+    if ((el = e.target.closest('[data-been]'))) {
+      var b = el.getAttribute('data-been'), was = !!S.member.been[b]; S.member.been[b] = !was;
+      try { window.parent.postMessage({type:'fas-been', show:b, been:!was}, '*'); } catch (err) {}
+      if (!was) flash('Stamped. Added to your past shows log');
+      render(); return;
+    }
+  });
+
+  window.addEventListener('message', function(e){
+    var d = e.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'fas-data' && Array.isArray(d.items) && d.items.length) build(d.items);
+    if (d.type === 'fas-member') {
+      var sv = {}, bn = {};
+      (d.saved || []).forEach(function(k){ sv[slugOf(k) || k] = true; });
+      (d.been || []).forEach(function(k){ bn[slugOf(k) || k] = true; });
+      S.member = {loggedIn:!!d.loggedIn, saved:sv, been:bn};
+      if (shows.length) render();
+    }
+  });
+
+  build(FALLBACK.slice());
+  try { window.parent.postMessage({type:'fas-ready'}, '*'); } catch (err) {}
+})();
+
+</script>
+<script src="https://jskedge1.github.io/airshow-pages/back-tab.js" defer></script>
+</body>
+</html>

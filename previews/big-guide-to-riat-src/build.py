@@ -572,7 +572,7 @@ CAMPING_OVER = r"""<style id="bgr-over">
 def localise(h, depth=""):
     """Copy any camping photo the page uses into img/, and point links to the camping pages inside this section."""
     gh = "https://jskedge1.github.io/airshow-pages/"
-    for u in set(re.findall(re.escape(gh) + r"(?:camping-hub-img|brand|camping-layout/img|home-img/v2|riat-camping/img/lu)/[A-Za-z0-9._-]+", h)):
+    for u in set(re.findall(re.escape(gh) + r"(?:camping-hub-img|brand|camping-layout/img|home-img/v2|riat-camping/img/lu|riat-camping/img)/[A-Za-z0-9._-]+", h)):
         s = ROOT / u[len(gh):]
         if s.exists():
             shutil.copyfile(s, OUT / "img" / s.name)
@@ -590,7 +590,7 @@ def copy_camping():
     n = 0
     for f in sorted(src.glob("*.html")):
         h = f.read_text(encoding="utf8")
-        for u in set(re.findall(re.escape(gh) + r"(?:camping-hub-img|brand|camping-layout/img|home-img/v2|riat-camping/img/lu)/[A-Za-z0-9._-]+", h)):
+        for u in set(re.findall(re.escape(gh) + r"(?:camping-hub-img|brand|camping-layout/img|home-img/v2|riat-camping/img/lu|riat-camping/img)/[A-Za-z0-9._-]+", h)):
             name = u.rsplit("/", 1)[1]
             s = ROOT / u[len(gh):]
             if s.exists():
