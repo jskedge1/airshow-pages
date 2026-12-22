@@ -686,13 +686,13 @@ Traffic needs the `ukagApiKey` secret with Site Analytics read access. Opened on
 
 ## Site Admin HQ (15 Dec 2026)
 
-`admin/hq.html` is Jack's one admin page for the whole site, in the UK Airshow Guide design. Tabs: Home (everything
-waiting for Jack, sign ups, visits, newest members and forum posts), Members (every member, sign ups each week, which
+`admin/hq.html` is Jack's one admin page for the whole site, in the UK Airshow Guide design. Pages in the side menu: Today (one list of everything
+waiting for Jack, next shows, sign ups, visits, newest members and forum posts), Members (every member, sign ups each week, which
 parts each member uses), Messages (contact inbox, reported chats, message one member, notice to a group), Emails
 (business emails that failed, stuck or were held, with Send again; volunteer emails), Forum (moderation queue, threads,
 block and unblock, photos), Volunteers (the Team Admin, same ids as before), Traders (applications, advert bookings,
 payments, every trader), Airshow Hub (programme photos waiting, trips, groups, crowd reports), Pages (editors, Wix
-links, publishing, page checks, Not Live Yet) and Board (plans, ideas, log).
+links, publishing, page checks, Not live yet) and Plans and log.
 It shows on the hidden, members only Wix page /site-admin. The page code `velo/page-code/site-admin.js` points html1
 at `admin/hq.html` and routes its messages (source `ukag-hq`, plus `ukag-team` for the Volunteers tab) to
 `velo/backend/hq.web.js` and the existing web modules (command, admin, traders, business, team, forum).
@@ -701,6 +701,17 @@ Wix secret `adminLoginEmail`; no email is written in the code). Scripts: `admin/
 `admin/hq-demo.js` answers with made up example people when the page is opened outside Wix. Tests:
 `velo/tests/hq.test.mjs`. Add `#members`, `#forum` and so on to the address to open a tab.
 From forum.web.js the page code imports only adminOverview and adminAction, the same two the forum page uses. Private messages to one member and reported chats are handled in hq.web.js (sendMemberMessage, getReportedChats, clearChatReported), writing MemberChats and MemberMessages the way the site's own messaging stores them: chatKey is the two member ids in order joined by |, the chat title is "Name and Name", each message title is "Name to Name".
+
+Control room look (22 Dec 2026): navy side menu, white pages, thin ruled boxes. The styles are in `admin/hq.css` (raise the
+`?v=` numbers in hq.html when hq.css, hq.js or hq-demo.js change). Nothing changed in Wix: same page code, same actions.
+- Today is drawn by hq.js (`todayItems`, `drawToday`) from the same loaders the other pages use. Each loader reports to
+  `checked()`. A part that does not answer is named on the page with Try again, so Today never says all clear about something it
+  could not read. Traders and programme photos are only read when `home` says something is waiting there.
+- "Put it off" is saved in that browser only (localStorage `ukagHqLater`). Late is 12 hours for a report, 2 days for a person,
+  5 days for a decision (`LATE`).
+- Next shows reads the dates from `uk-airshow-calendar.html`, so they change when the calendar does.
+- The Wix box is 1000px high and scrolls inside, so do not add fit-frame.js: the menu would no longer stay on screen.
+  Messages show beside the last tap (`--tap`), because the bottom of the box can be off a laptop screen.
 
 ## London stations on every train page (3 Nov 2026)
 
