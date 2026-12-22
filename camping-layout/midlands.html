@@ -6298,11 +6298,8 @@ var DATA = {
       "Whittlesford Parkway to London Liverpool Street",
       "Arrives 17:42"
      ],
-     [
-      "Then",
-      "At 06 and 29 minutes past the hour",
-      "Last train 22:29, arrives 23:42"
-     ]
+     ["Then", "At 06 and 29 minutes past the hour", "Until the last train"],
+     ["22:29", "Last train to London Liverpool Street", "Arrives 23:42"]
     ],
     "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel.",
     "source": [
@@ -7625,7 +7622,7 @@ var DATA = {
      [
       "22:52",
       "6A to St Osyth and Point Clear",
-      "6 hourly to 17:39, then 19:52, 20:52 and 21:52"
+      "Route 6 runs hourly to 17:39, then 19:52, 20:52 and 21:52"
      ],
      [
       "21:57",
@@ -9718,6 +9715,7 @@ window.UKAG_TT={data:DATA,render:render};
     + '.lwhb-m svg{width:16px;height:16px}'
     + '.lwhb-card b{font-weight:700;font-size:16.5px;line-height:1.25;color:#13293C}'
     + '.lwhb-card small{font-size:14px;line-height:1.35;color:#4A5A66}'
+    + '.lwhb-card strong{font-weight:700;color:#13293C}.lwhb-card .lwhb-also{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px solid #D3D8DC}.lwhb-also strong,.lwhb-also span{display:block}'
     + '.lwhb-card .lwhb-go{grid-column:2;font-weight:600;font-size:14px;color:#13293C;margin-top:4px}'
     + '.lwhb-card .lwhb-go:after{content:"\\2192";display:inline-block;padding-left:6px;transition:transform .25s ease}'
     + '.lwhb-card:hover .lwhb-go:after{transform:translateX(3px)}'
@@ -9733,21 +9731,33 @@ window.UKAG_TT={data:DATA,render:render};
     var cards = [];
     Object.keys(D).forEach(function (id) {
       if (id === 'checked' || !D[id] || !D[id].forEach) return;
-      var best = null;
+      /* Every table for this way in is read, so each show day and each direction gets its own last service.
+         A row counts when its table is a home table, it starts at the show end, or it says "Last train to ...". */
+      var best = null, found = [];
       D[id].forEach(function (tb) {
-        var homeTable = /home|last/i.test(tb.title || '');
+        var title = tb.title || '', homeTable = /home|last/i.test(title), top = null;
+        var day = (title.match(/(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day(?:( and | to )(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)?/) || [''])[0];
         (tb.rows || []).forEach(function (r) {
-          var v = hm(r[0]); if (v === null) return;
-          if (/opens/i.test(r[1] || '')) return;
-          var isHome = homeTable || (rx && rx.test(r[1] || '') && v >= 900);
-          if (isHome && (!best || v > best.v)) best = {v: v, t: r[0], s: r[1], d: r[2]};
+          var v = hm(r[0]), sv = r[1] || '', dt = r[2] || ''; if (v === null) return;
+          if (/opens/i.test(sv) || /^last\b.* from /i.test(sv)) return;
+          var isLast = /\blast (direct |high speed )?(train|bus|coach|tram)/i.test(sv + '. ' + dt);
+          var isHome = homeTable || (v >= 900 && ((rx && rx.test(sv)) || /^last (direct )?(train|bus|coach|tram)/i.test(sv)));
+          if (!isHome) return;
+          var o = {v: v, t: r[0], s: sv, d: dt, day: /day/.test(sv) ? '' : day};
+          /* "hourly, last train 22:29, arrives 23:42" in the details means the 22:29 is the one to show */
+          var lt = /\blast(?: train| bus)?,? (\d\d:\d\d)/i.exec(dt);
+          if (lt && hm(lt[1]) > v) { o.v = v = hm(lt[1]); o.t = lt[1]; o.d = 'Last one'; isLast = true; }
+          if (isLast && v >= 900) found.push(o);
+          if (!top || v > top.v) top = o;
         });
+        if (top) { if (found.indexOf(top) < 0) found.push(top); if (!best || top.v > best.v) best = top; }
       });
       if (!best) return;
       var m = MODE.filter(function (x) { return x[0].test(id); })[0];
       var btn = document.querySelector('#parkList button[data-id="' + id + '"]');
       var name = btn && btn.querySelector('span') ? (btn.querySelector('span').firstChild || {}).textContent : '';
-      cards.push({id: id, v: best.v, t: best.t, s: best.s, d: best.d, c: m[1], lb: m[2], ic: m[3], name: (name || '').trim() || m[2], open: !!btn});
+      found.sort(function (a, b) { return b.v - a.v; });
+      cards.push({id: id, v: best.v, t: best.t, s: best.s, d: best.d, day: best.day, more: found.filter(function (o) { return o !== best; }), c: m[1], lb: m[2], ic: m[3], name: (name || '').trim() || m[2], open: !!btn});
     });
     if (!cards.length) return true;
     cards.sort(function (a, b) { return a.v - b.v; });
@@ -9762,7 +9772,8 @@ window.UKAG_TT={data:DATA,render:render};
           + '<span class="lwhb-t">' + esc(c.t) + '</span>'
           + '<span class="lwhb-m">' + svg(c.ic) + esc(c.lb) + '</span>'
           + '<b>' + esc(c.name) + '</b>'
-          + '<small>' + esc(c.s) + (c.d ? '. ' + esc(c.d) : '') + '</small>'
+          + '<small>' + (c.day ? '<strong>' + esc(c.day) + ':</strong> ' : '') + esc(c.s) + (c.d ? '. ' + esc(c.d) : '') + '</small>'
+          + (c.more.length ? '<small class="lwhb-also"><strong>Other last services</strong>' + c.more.map(function (o) { return '<span>' + esc(o.t) + (o.day ? ' ' + esc(o.day) : '') + ', ' + esc(o.s) + (/last/i.test(o.d) ? '. ' + esc(o.d) : '') + '</span>'; }).join('') + '</small>' : '')
           + (c.open ? '<span class="lwhb-go">See this way in</span>' : '')
           + '</button>';
       }).join('') + '</div>'
@@ -9935,7 +9946,7 @@ window.UKAG_TT={data:DATA,render:render};
     ['Avanti West Coast', 'Euston to Birmingham and Wolverhampton', [['EUS', 0], ['MKC', 32], ['RUG', 50], ['COV', 60], ['BHI', 70], ['BHM', 82], ['WVH', 102]]],
     ['Avanti West Coast', 'Euston to Manchester', [['EUS', 0], ['MKC', 32], ['SOT', 85], ['MAC', 100], ['SPT', 112], ['MAN', 125]]],
     ['Avanti West Coast', 'Euston to Liverpool', [['EUS', 0], ['MKC', 32], ['STA', 75], ['CRE', 95], ['RUN', 110], ['LIV', 130]]],
-    ['Avanti West Coast', 'Euston to Blackpool North', [['EUS', 0], ['MKC', 32], ['CRE', 95], ['WGN', 125], ['PRE', 140], ['KKM', 152], ['BPN', 165]]],
+    ['Avanti West Coast', 'Euston to Preston', [['EUS', 0], ['MKC', 32], ['CRE', 95], ['WGN', 125], ['PRE', 140]]],
     ['Avanti West Coast', 'Birmingham to Edinburgh', [['BHM', 0], ['WVH', 18], ['CRE', 55], ['PRE', 105], ['LAN', 120], ['OXN', 135], ['PNR', 160], ['CAR', 175], ['LOC', 195], ['EDB', 250]]],
     ['Avanti West Coast', 'Birmingham to Glasgow', [['BHM', 0], ['WVH', 18], ['CRE', 55], ['PRE', 105], ['LAN', 120], ['OXN', 135], ['PNR', 160], ['CAR', 175], ['GLC', 245]]],
     ['East Midlands Railway', 'Norwich to Liverpool', [['NRW', 0], ['TTF', 30], ['ELY', 55], ['PBO', 85], ['GRA', 110], ['NOT', 145], ['SHF', 195], ['SPT', 245], ['MAN', 255], ['LIV', 310]]],
@@ -10989,7 +11000,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
       <div><span>Parking</span><b>Standard parking free</b></div>
       <button type="button" class="cg-go" data-goto="lineup">Aircraft line-up</button>
       <button type="button" class="cg-go alt" data-goto="timeline">Plan your day</button>
-    </div><!-- sx-checked --><p class="sx-checked"><b>Last checked</b> 17 December 2026, against the official Midlands Air Festival website. Anything not yet announced for 2027 is marked as waiting for official confirmation from the organiser.</p><!-- /sx-checked -->
+    </div><!-- sx-checked --><p class="sx-checked"><b>Last checked</b> 17 December 2026. Anything not yet announced for 2027 is marked as waiting for official confirmation from the organiser.</p><!-- /sx-checked -->
   </div>
 </header>
 
@@ -11032,7 +11043,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
     </div>
     <div class="ov-grid">
       <div class="ov-intro reveal">
-        <p>The festival runs over three days, from Friday 4 to Sunday 6 June 2027. Friday is the big evening, called Nightfire, with balloons glowing to music, aircraft carrying fireworks on their wings and a firework finale. Saturday and Sunday have afternoon air displays, with balloon mass ascents at the start and end of the day, weather permitting.</p>
+        <p>The festival runs over three days, from Friday 4 to Sunday 6 June 2027. Friday is the big evening, called Nightfire, with balloons glowing to music, aircraft carrying fireworks on their wings and a firework finale. Saturday and Sunday have afternoon air displays. Balloon mass ascents are planned for both mornings and again on the Saturday evening, weather permitting.</p>
         <p>I would suggest thinking about what you most want to see before you book. If it&rsquo;s the balloons, I think an early start or a Friday evening is a must. If it&rsquo;s the aircraft, the Saturday and Sunday afternoons are where the main flying is.</p>
                 <figure class="pic reveal"><img loading="lazy" decoding="async" class="photo" data-pic="pitts" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/p-e7eaf6cb642900.webp" alt="Team Raven RV-8 G-OCTO on a low pass over the grass in front of the trees"><figcaption>Aerobatic teams like Team Raven are a big part of the afternoon flying.</figcaption></figure>
       </div>
@@ -12765,7 +12776,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
       <div><h2>Food, facilities <span class="sky">&amp; what to expect</span></h2></div>
       <p>There&rsquo;s a food village on site, and you&rsquo;re welcome to bring your own food and drink too, as long as there&rsquo;s no glass or cans. For the rules on chairs, gazebos, BBQs and dogs, take a look at <button type="button" class="inlink" data-goto="help">Help On Show Days</button>.</p>
     </div>
-    <!-- sx-gtk --><h3 class="sx-gtk-h">Good To Know</h3><p class="sx-gtk-p">The quick answers I get asked most about Midlands Air Festival. I last checked these on 17 December 2026, against the official website, so I would still look at the show&rsquo;s own rules before you go.</p><div class="gtk2"><div class="g-key"><span class="g-yes"><i aria-hidden="true"></i>Yes</span><span class="g-check"><i aria-hidden="true"></i>Check first</span><span class="g-no"><i aria-hidden="true"></i>No</span><button type="button" class="g-all" data-open="0">Open all answers</button></div><div class="g-cols"><ol class="g-line"><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Pushchairs And Buggies</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find a rule on pushchairs. The site is a mix of tarmac roads and grass, and it&rsquo;s up to a kilometre from the main car park, so I would bring one with big wheels.</p></details></li><li class="g-no"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="g-q"><b>Dogs</b><em><span class="g-k">No</span>Not allowed</em></span><span class="g-x" aria-hidden="true"></span></summary><p>No dogs or other pets anywhere on site, including the car parks. Assistance dogs and guide dogs are welcome.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Your Own Food And Drink</b><em><span class="g-k">Yes</span>Allowed, no glass</em></span><span class="g-x" aria-hidden="true"></span></summary><p>You can bring your own food and drink, but glass bottles, glasses and cans aren&rsquo;t allowed, and nor are BBQs. Nothing I read bans alcohol as such, so if you bring some I would decant it into plastic.</p></details></li><li class="g-no"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="g-q"><b>Gazebos, Windbreaks And Chairs</b><em><span class="g-k">No</span>No gazebos</em></span><span class="g-x" aria-hidden="true"></span></summary><p>Chairs are fine and small pop up tents are allowed, but gazebos aren&rsquo;t, as they block other people&rsquo;s view. Poles are on the banned list too, so I would leave the windbreak at home.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Water Refill Points</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find any refill points listed for the festival field. I would bring a full bottle in plastic, plus a flask for the early start.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Changing Places Toilet</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>There are disabled toilets right around the site, including in the disabled car park, but a Changing Places toilet isn&rsquo;t mentioned. I would contact the festival before you book if you need one.</p></details></li></ol><ol class="g-line"><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Carers&rsquo; Tickets</b><em><span class="g-k">Yes</span>Available, over 16</em></span><span class="g-x" aria-hidden="true"></span></summary><p>Carer and companion tickets are available for over 16s, and the festival&rsquo;s ticketing page has the details. If someone under 16 needs a professional carer, I would contact the festival.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Hearing Support</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find anything on hearing loops or BSL. I would ask the festival before you go, and agree a meeting point in case you miss an announcement.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Quiet Area</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>There&rsquo;s no quiet or sensory space listed. The parkland is big, so I would pick a spot away from the families zone and the burners if someone needs calm.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Re-entry</b><em><span class="g-k">Yes</span>Allowed</em></span><span class="g-x" aria-hidden="true"></span></summary><p>You can leave and come back in. Just get your hand stamped on the way out.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>First Aid And Lost Children</b><em><span class="g-k">Check first</span>Ask a steward</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find where the first aid point is, so I would ask a steward when you arrive. Agree a meeting point and write your phone number on younger children&rsquo;s wrists.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>If It Rains</b><em><span class="g-k">Yes</span>All weather event</em></span><span class="g-x" aria-hidden="true"></span></summary><p>Unfortunately the weather on the day will be what it will be, so plan accordingly. If it&rsquo;s fresh, dress in layers to keep warm. The festival carries on, though the balloons only fly in calm air.</p></details></li></ol></div></div><!-- /sx-gtk -->
+    <!-- sx-gtk --><h3 class="sx-gtk-h">Good To Know</h3><p class="sx-gtk-p">The quick answers I get asked most about Midlands Air Festival. I last checked these on 17 December 2026, so I would still look at the show&rsquo;s own rules before you go.</p><div class="gtk2"><div class="g-key"><span class="g-yes"><i aria-hidden="true"></i>Yes</span><span class="g-check"><i aria-hidden="true"></i>Check first</span><span class="g-no"><i aria-hidden="true"></i>No</span><button type="button" class="g-all" data-open="0">Open all answers</button></div><div class="g-cols"><ol class="g-line"><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Pushchairs And Buggies</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find a rule on pushchairs. The site is a mix of tarmac roads and grass, and it&rsquo;s up to a kilometre from the main car park, so I would bring one with big wheels.</p></details></li><li class="g-no"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="g-q"><b>Dogs</b><em><span class="g-k">No</span>Not allowed</em></span><span class="g-x" aria-hidden="true"></span></summary><p>No dogs or other pets anywhere on site, including the car parks. Assistance dogs and guide dogs are welcome.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Your Own Food And Drink</b><em><span class="g-k">Yes</span>Allowed, no glass</em></span><span class="g-x" aria-hidden="true"></span></summary><p>You can bring your own food and drink, but glass bottles, glasses and cans aren&rsquo;t allowed, and nor are BBQs. Nothing I read bans alcohol as such, so if you bring some I would decant it into plastic.</p></details></li><li class="g-no"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="g-q"><b>Gazebos, Windbreaks And Chairs</b><em><span class="g-k">No</span>No gazebos</em></span><span class="g-x" aria-hidden="true"></span></summary><p>Chairs are fine and small pop up tents are allowed, but gazebos aren&rsquo;t, as they block other people&rsquo;s view. Poles are on the banned list too, so I would leave the windbreak at home.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Water Refill Points</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find any refill points listed for the festival field. I would bring a full bottle in plastic, plus a flask for the early start.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Changing Places Toilet</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>There are disabled toilets right around the site, including in the disabled car park, but a Changing Places toilet isn&rsquo;t mentioned. I would contact the festival before you book if you need one.</p></details></li></ol><ol class="g-line"><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Carers&rsquo; Tickets</b><em><span class="g-k">Yes</span>Available, over 16</em></span><span class="g-x" aria-hidden="true"></span></summary><p>Carer and companion tickets are available for over 16s, and the festival&rsquo;s ticketing page has the details. If someone under 16 needs a professional carer, I would contact the festival.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Hearing Support</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find anything on hearing loops or BSL. I would ask the festival before you go, and agree a meeting point in case you miss an announcement.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Quiet Area</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>There&rsquo;s no quiet or sensory space listed. The parkland is big, so I would pick a spot away from the families zone and the burners if someone needs calm.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Re-entry</b><em><span class="g-k">Yes</span>Allowed</em></span><span class="g-x" aria-hidden="true"></span></summary><p>You can leave and come back in. Just get your hand stamped on the way out.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>First Aid And Lost Children</b><em><span class="g-k">Check first</span>Ask a steward</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find where the first aid point is, so I would ask a steward when you arrive. Agree a meeting point and write your phone number on younger children&rsquo;s wrists.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>If It Rains</b><em><span class="g-k">Yes</span>All weather event</em></span><span class="g-x" aria-hidden="true"></span></summary><p>Unfortunately the weather on the day will be what it will be, so plan accordingly. If it&rsquo;s fresh, dress in layers to keep warm. The festival carries on, though the balloons only fly in calm air.</p></details></li></ol></div></div><!-- /sx-gtk -->
     <div class="food reveal">
       <figure class="food-main"><img class="photo" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/p-7eb75898828c56.webp" alt="Families eating at picnic benches on the grass in front of a row of food vans and stalls"><figcaption>If you eat before the flying starts, you won&rsquo;t miss a thing. AI generated for a visual look.</figcaption></figure>
       <div class="food-text">
@@ -13409,7 +13420,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
       var p=build();
       res.innerHTML='<h3>'+esc(p.s.short)+' <em>'+esc(p.s.day)+'</em></h3>'
         +'<div class="pl-sum"><span>'+L.who[st.who]+'</span><span>'+L.travel[st.travel]+'</span><span>'+L.spot[st.spot]+'</span><span>'+L.arrive[st.arrive]+' arrival</span>'+(st.step?'<span>Mobility needs</span>':'')+'</div>'
-        +'<ol class="pl-steps">'+p.steps.map(function(s){return '<li'+(s[3]?' class="key"':'')+'><time>'+swFmt(s[0])+'</time><div><b>'+esc(s[1])+'</b><p>'+s[2]+'</p></div></li>';}).join('')+'</ol>'
+        +'<ol class="pl-steps">'+p.steps.map(function(s){return '<li'+(s[3]?' class="key"':'')+'><time>'+(/^(Leave early|Head for your|Back to the campsite)/.test(s[1])?'Near the end':/^(Head home|Heading home)/.test(s[1])?'After flying':swFmt(s[0]))+'</time><div><b>'+esc(s[1])+'</b><p>'+s[2]+'</p></div></li>';}).join('')+'</ol>'
         +(p.warn?'<p class="pl-warn">'+p.warn+'</p>':'')
         +'<div class="pl-cols"><div><h4>Bring</h4><ul>'+p.bring.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div><div><h4>Good to know</h4><ul>'+p.tips.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div></div>'
         +'<div class="pl-actions"><button type="button" class="btn" id="plPrint">Print or save as PDF</button><button type="button" class="btn ghost" id="plCopy">Copy plan</button><span class="pl-copied" id="plCopied">Copied</span></div>'
@@ -13418,7 +13429,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
       document.getElementById('plCopy').onclick=function(){
         var strip=function(t){var d=document.createElement('div');d.innerHTML=t;return d.textContent;};
         var t=p.s.event+': '+p.s.date+'\n'+[L.who[st.who],L.travel[st.travel],L.spot[st.spot]].join(' · ')+'\n\n'
-          +p.steps.map(function(s){return swFmt(s[0])+'  '+s[1]+': '+strip(s[2]);}).join('\n')
+          +p.steps.map(function(s){return (/^(Leave early|Head for your|Back to the campsite|Head home|Heading home)/.test(s[1])?'':swFmt(s[0])+'  ')+s[1]+': '+strip(s[2]);}).join('\n')
           +(p.warn?'\n\nNote: '+strip(p.warn):'')+'\n\nBring: '+strip(p.bring.join(', '))+'\n\nGood to know:\n- '+strip(p.tips.join('\n- '));
         var done=function(){var c=document.getElementById('plCopied');c.classList.add('on');setTimeout(function(){c.classList.remove('on');},1800);};
         try{navigator.clipboard.writeText(t).then(done,function(){});}catch(e){}
@@ -13449,7 +13460,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
         if(s.id==='sat') rows.push([1140,'Evening balloons','I would stay for the evening mass ascent if the weather allows. It’s a magical way to end the day.',true]);
         else rows.push([1080,'Heading home','The Sunday morning ascent is the last one planned, so I think this is a good time to beat the traffic.']);
       }
-      document.getElementById('tlList').innerHTML=rows.map(function(r){return '<div class="tl-item'+(r[3]?' key':'')+' reveal in"><span class="tl-time">'+swFmt(r[0])+'</span><div class="tl-body"><h3>'+esc(r[1])+'</h3><p>'+r[2]+'</p></div></div>';}).join('');
+      document.getElementById('tlList').innerHTML=rows.map(function(r){return '<div class="tl-item'+(r[3]?' key':'')+' reveal in"><span class="tl-time">'+(/^(Leave early|Head for your|Back to the campsite)/.test(r[1])?'Near the end':/^(Head home|Heading home)/.test(r[1])?'After flying':swFmt(r[0]))+'</span><div class="tl-body"><h3>'+esc(r[1])+'</h3><p>'+r[2]+'</p></div></div>';}).join('');
     }
     document.querySelectorAll('#planner .pl-chips').forEach(function(g){
       var q=g.dataset.q, btns=[].slice.call(g.querySelectorAll('button'));
@@ -17643,7 +17654,7 @@ body.part .fold-body,body.part .fold-in{transition:none}
       <ol class="steps">
         <li style="--sc:#2BA84A"><span class="sn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="sx"><span>05:30</span><b>Gates open, Saturday and Sunday</b><p>For the dawn balloons. I would bring a flask and warm layers for the chilly start. Standard parking is free with your ticket.</p></div></li>
         <li style="--sc:#00A6E2"><span class="sn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12z"/><path d="M8 21v-7h8v7"/></svg></span><div class="sx"><span>Morning</span><b>Balloons and the showground</b><p>Watching the balloons come to life on the grass is half the fun. There's a families zone and a food village.</p></div></li>
-        <li style="--sc:#1D63B7"><span class="sn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5l8 2.5z"/></svg></span><div class="sx"><span>Afternoon</span><b>The air display</b><p>Warbirds, jets, helicopters and aerobatics, with balloon mass ascents at the start and end of the day.</p></div></li>
+        <li style="--sc:#1D63B7"><span class="sn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5l8 2.5z"/></svg></span><div class="sx"><span>Afternoon</span><b>The air display</b><p>Warbirds, jets, helicopters and aerobatics, with balloon mass ascents planned for both mornings and the Saturday evening.</p></div></li>
         <li style="--sc:#C2255C"><span class="sn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="sx"><span>Friday evening</span><b>Nightfire</b><p>Friday runs from 11:30 to 23:00, with an evening balloon ascent, aircraft carrying fireworks, balloons glowing to music and a firework finale.</p></div></li>
       </ol>
     </div></div>
@@ -17685,7 +17696,7 @@ body.part .fold-body,body.part .fold-in{transition:none}
   </section>
   </div>
 
-  <p class="small wrap"><b>What's confirmed and what isn't.</b> Facts are from the official Midlands Air Festival website, checked on 22 December 2026. The 2027 dates and opening times are out, and the official air displays page has confirmed Team Raven, the P-51D Mustang ‘Marinell’ and the Hawker Fury FB.11. The flying times, the rest of the line-up and the ticket prices are waiting for official confirmation from the organiser. Balloons always fly weather permitting. The ratings and the match score are my own opinion.</p>
+  <p class="small wrap"><b>What's confirmed and what isn't.</b> I last checked these facts on 22 December 2026. The 2027 dates and opening times are out, and the official air displays page has confirmed Team Raven, the P-51D Mustang ‘Marinell’ and the Hawker Fury FB.11. The flying times, the rest of the line-up and the ticket prices are waiting for official confirmation from the organiser. Balloons always fly weather permitting. The ratings and the match score are my own opinion.</p>
 </div>
 
 <script>
@@ -19222,7 +19233,7 @@ t.parentNode.insertBefore(h,t);})();})();
     'rail-red':hero({to:'Redditch',board:'REDDITCH',dep:'08:15',arr:'08:53',via:'From Birmingham New Street',
       p:'I would suggest Redditch as the most suitable station for the festival. From there, the Diamond 247 bus between Redditch and Evesham stops right by the Ragley Hall main entrance.',
       kd:[['How often','Every 30 minutes'],['Get off at','Redditch',1],['Then','Diamond 247 bus'],['From Birmingham','About 40 minutes'],['Run by','West Midlands Railway']],
-      jr:'Birmingham New Street to Redditch, in time for the 09:30 bus. These are Saturday times from the 2026 timetable, so check again nearer the show.',
+      jr:'Birmingham New Street to Redditch, in time for the 09:30 bus. These are Saturday times from the winter timetable, so check again nearer the show.',
       from:'Birmingham New Street',at:'Redditch',mid:'West Midlands Railway<br>38 min'})
   };
   function cur(){var b=document.querySelector('#parkList button[aria-pressed="true"]');return b?b.dataset.id:'';}
