@@ -713,6 +713,15 @@ Control room look (22 Dec 2026): navy side menu, white pages, thin ruled boxes. 
 - The Wix box is 1000px high and scrolls inside, so do not add fit-frame.js: the menu would no longer stay on screen.
   Messages show beside the last tap (`--tap`), because the bottom of the box can be off a laptop screen.
 
+Two way chat (22 Dec 2026): the Messages page shows the private chats Jack's own account is in (`getMyChats`, `getMyChat`) and answers
+them (`sendMemberMessage`), using the same MemberChats and MemberMessages the forum chat uses. Chats between other members are never read,
+except the last messages of a reported chat, as before.
+- Private chat is for 18 and over only; anyone under 18 can only email. The mark is kept in the `MemberCare` collection (memberId, age
+  "adult" or "young", setOn; every permission Admin) and set with `setMemberAge`. sendMemberMessage refuses anyone not marked "adult",
+  including when the mark cannot be read. The one exception is `ask: true`, a fixed message that asks if they are 18 or asks them to email.
+- Going live needs, in this order: the `MemberCare` collection, `velo/backend/hq.web.js` in backend/hq.web.js, `velo/page-code/site-admin.js`
+  in the /site-admin page code, then publish. Until then the page says the Wix half is not in yet (it knows by "Unknown request.").
+
 ## London stations on every train page (3 Nov 2026)
 
 - Every show now has a London start: Clacton (Liverpool Street, Stratford), Eastbourne (Victoria, Waterloo, Blackfriars, Farringdon, London Bridge, St Pancras and Clapham Junction), Cosford, Midlands and Blackpool (Euston, and Blackpool also Kings Cross via York), Ayr and Southport (new, London Euston with one change at Glasgow Central or Wigan), Wales and the three RIAT pages (Paddington), Duxford (Liverpool Street, Kings Cross, St Pancras), Gransden (Kings Cross), Headcorn (Charing Cross, London Bridge, Waterloo East) and Shuttleworth (London and the Thameslink stations). Little Gransden has no St Pancras or Blackfriars button, as the Sunday Thameslink trains start at Kings Cross and every other option needs a walk. Marylebone for Midlands and Cosford needs a walk between two Birmingham stations, so it is not added yet.

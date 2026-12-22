@@ -13,7 +13,7 @@ import { getAdmin, approveTrader, sendBackTrader, setTraderStatus, markChecked }
 import { getAdverts, acceptAdvert, declineAdvert, approveArtwork, askForChanges, resendEmail, sendPaymentLink, markPaidByHand } from 'backend/business.web';
 import { getTeamAdmin, decideTeamWork, setVolunteer, addTeamRequest, finishTeamRequest, moveTeamRequestUp, saveTeamNote } from 'backend/team.web';
 import { adminOverview, adminAction } from 'backend/forum.web';
-import { getAdminHome, getMembersAdmin, sendGroupNotice, getInbox, getEmailLog, getForumAdmin, restoreForumItem, setForumBlocked, getHubAdmin, decideUpload, sendMemberMessage, getReportedChats, clearChatReported } from 'backend/hq.web';
+import { getAdminHome, getMembersAdmin, sendGroupNotice, getInbox, getEmailLog, getForumAdmin, restoreForumItem, setForumBlocked, getHubAdmin, decideUpload, sendMemberMessage, getMyChats, getMyChat, setMemberAge, getReportedChats, clearChatReported } from 'backend/hq.web';
 import { authentication } from 'wix-members-frontend';
 import wixLocation from 'wix-location-frontend';
 
@@ -36,6 +36,9 @@ const HQ = {
   // messages
   inbox: () => getInbox(),
   replied: (p) => markReplied(p),
+  myChats: () => getMyChats(),
+  myChat: (p) => getMyChat(p),
+  memberAge: (p) => setMemberAge(p),
   message: (p) => sendMemberMessage(p),
   groupNotice: (p) => sendGroupNotice(p),
   chatReports: () => getReportedChats(),

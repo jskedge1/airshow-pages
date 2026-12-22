@@ -52,6 +52,7 @@ const C = {
   uploads: "ProgrammeUploads",
   chats: "MemberChats",
   messages: "MemberMessages",
+  care: "MemberCare",
   log: "AdminLog"
 };
 
@@ -633,23 +634,140 @@ function addId(list, id) {
   return out;
 }
 
+// Private chat with me is for people aged 18 and over. Anyone under 18 can only email me (my rule, 22 Dec 2026).
+// MemberCare holds what I have marked for a member: age is "adult" (18 or over) or "young" (under 18).
+// No row, or a row that cannot be read, counts as not known, and not known is never enough to send.
+const GUIDE_EMAIL = "contactus@ukairshowguide.co.uk";
+const CHAT_PAGE = 40;
+const CHATS_SHOWN = 200;
+const MEMBER_ID = /^[0-9a-f-]{36}$/i;
+
+async function agesOf(ids) {
+  const out = {};
+  if (!ids.length) return out;
+  const rows = await find(C.care, (q) => q.hasSome("memberId", ids).ascending("_createdDate"), 1000);
+  rows.forEach((r) => {
+    const age = r.age === "adult" || r.age === "young" ? r.age : "";
+    // if a member ever has two rows, under 18 wins
+    if (out[r.memberId] !== "young") out[r.memberId] = age;
+  });
+  return out;
+}
+
+function chatKeyOf(a, b) {
+  return [a, b].sort().join("|");
+}
+
+// The one message that can go to someone whose age I do not know, or who is under 18. The words are fixed here.
+function ageQuestion(first) {
+  return "Hi " + first + ", it's Jack from the guide. Private chat with me is only for people aged 18 and over. If you're 18 or over, just reply and tell me. If you're under 18, please email me instead at " + GUIDE_EMAIL + " and I'll answer you there. Thanks!";
+}
+
+// The chats my own account is in. Chats between other members are private and are never read here.
+export const getMyChats = webMethod(Permissions.Anyone, () => wrap(async () => {
+  const me = await requireAdmin();
+  const res = await wixData.query(C.chats).hasSome("memberIds", [me._id]).descending("lastAt").limit(CHATS_SHOWN).find(OPTS);
+  const mine = res.items
+    .filter((c) => !(Array.isArray(c.hiddenFor) ? c.hiddenFor : []).includes(me._id))
+    .map((c) => ({ c, other: (Array.isArray(c.memberIds) ? c.memberIds : []).find((id) => id !== me._id) }))
+    .filter((x) => x.other);
+  const ids = mine.map((x) => x.other);
+  const [people, ages] = await Promise.all([ids.length ? find(C.members, (q) => q.hasSome("_id", ids), 1000) : [], agesOf(ids)]);
+  const names = {};
+  people.forEach((m) => (names[m._id] = memberName(m)));
+  return {
+    chats: mine.map(({ c, other }) => ({
+      memberId: other,
+      name: names[other] || "A member",
+      age: ages[other] || "",
+      unread: (Array.isArray(c.unreadFor) ? c.unreadFor : []).includes(me._id),
+      last: clean(c.lastBody || "", 200),
+      lastMine: c.lastFrom === me._id,
+      at: c.lastAt || c._updatedDate || null
+    })),
+    capped: res.items.length >= CHATS_SHOWN
+  };
+}));
+
+// One chat between me and a member, newest page first in time order, marked as read.
+export const getMyChat = webMethod(Permissions.Anyone, (input) => wrap(async () => {
+  const me = await requireAdmin();
+  const memberId = clean(input && input.memberId, 60);
+  if (!MEMBER_ID.test(memberId) || memberId === me._id) fail("Pick who to chat with.");
+  const rows = await find(C.members, (q) => q.eq("_id", memberId), 1);
+  if (!rows.length) fail("I could not find that member.");
+  const before = input && input.before ? new Date(input.before) : null;
+  if (before && isNaN(before)) fail("Those older messages could not be found.");
+  const chatKey = chatKeyOf(me._id, memberId);
+  let q = wixData.query(C.messages).eq("chatKey", chatKey);
+  if (before) q = q.lt("_createdDate", before);
+  const [found, chats, ages] = await Promise.all([
+    q.descending("_createdDate").limit(CHAT_PAGE + 1).find(OPTS),
+    find(C.chats, (x) => x.eq("chatKey", chatKey), 1),
+    agesOf([memberId])
+  ]);
+  const page = found.items.slice(0, CHAT_PAGE);
+  if (!before) await markChatRead(chats[0], page, me._id);
+  return {
+    memberId,
+    name: memberName(rows[0]),
+    email: clean(rows[0].loginEmail || "", 120),
+    age: ages[memberId] || "",
+    more: found.items.length > CHAT_PAGE,
+    messages: page.reverse().map((m) => ({ id: m._id, mine: m.fromId === me._id, body: clean(m.body || "", CHAT_BODY_MAX), at: m._createdDate }))
+  };
+}));
+
+// Reading must still work if marking as read does not.
+async function markChatRead(chat, messages, myId) {
+  try {
+    if (chat && Array.isArray(chat.unreadFor) && chat.unreadFor.includes(myId)) {
+      chat.unreadFor = chat.unreadFor.filter((id) => id !== myId);
+      await wixData.update(C.chats, chat, OPTS);
+    }
+    await Promise.all(messages.filter((m) => m.toId === myId && m.read !== true).map((m) => wixData.update(C.messages, Object.assign({}, m, { read: true }), OPTS)));
+  } catch (e) {
+    console.error("Site admin HQ: could not mark a chat as read", e);
+  }
+}
+
+export const setMemberAge = webMethod(Permissions.Anyone, (input) => wrap(async () => {
+  await requireAdmin();
+  const memberId = clean(input && input.memberId, 60);
+  const age = input && input.age;
+  if (!MEMBER_ID.test(memberId)) fail("Pick a member first.");
+  if (age !== "adult" && age !== "young" && age !== "") fail("Pick 18 or over, or under 18.");
+  if (!(await nameById(memberId))) fail("I could not find that member.");
+  const rows = (await wixData.query(C.care).eq("memberId", memberId).limit(50).find(OPTS)).items;
+  const setOn = new Date();
+  if (rows.length) await Promise.all(rows.map((r) => wixData.update(C.care, Object.assign({}, r, { age, setOn }), OPTS)));
+  else await wixData.insert(C.care, { title: "Private chat age", memberId, age, setOn }, OPTS);
+  return { memberId, age };
+}));
+
 export const sendMemberMessage = webMethod(Permissions.Anyone, (input) => wrap(async () => {
   const me = await requireAdmin();
   const myId = me._id;
   const toId = clean(input && input.memberId, 60);
-  const body = clean(input && input.body, CHAT_BODY_MAX);
-  if (!/^[0-9a-f-]{36}$/i.test(toId)) fail("Pick who the message goes to.");
+  const ask = !!(input && input.ask === true);
+  let body = ask ? "" : clean(input && input.body, CHAT_BODY_MAX);
+  if (!MEMBER_ID.test(toId)) fail("Pick who the message goes to.");
   if (toId === myId) fail("That is my own account.");
-  if (body.length < 2) fail("Write the message first.");
+  if (!ask && body.length < 2) fail("Write the message first.");
   const theirName = await nameById(toId);
   if (!theirName) fail("I could not find that member.");
+  const age = (await agesOf([toId]))[toId] || "";
+  if (!ask && age === "young") fail(theirName + " is under 18, so no private chat. They can only email me.");
+  if (!ask && age !== "adult") fail("Private chat is for 18 and over. Mark " + theirName + " as 18 or over first, or ask them.");
+  if (ask) body = ageQuestion(theirName.split(" ")[0]);
   const myName = memberName(me);
-  const pair = [myId, toId].sort();
-  const chatKey = pair.join("|");
+  const chatKey = chatKeyOf(myId, toId);
+  const pair = chatKey.split("|");
   const names = pair.map((id) => (id === myId ? myName : theirName));
   const now = new Date();
   const found = await wixData.query(C.chats).eq("chatKey", chatKey).limit(1).find(OPTS);
   let chat = found.items[0];
+  if (ask && chat && chat.lastFrom === myId && chat.lastBody === body) fail("I have already asked. They have not replied yet.");
   if (chat) {
     chat.lastBody = body;
     chat.lastFrom = myId;
@@ -672,10 +790,10 @@ export const sendMemberMessage = webMethod(Permissions.Anyone, (input) => wrap(a
       lastAt: now,
       reported: false
     }, OPTS);
+    await addLog("Updated", "Started a private chat with " + theirName, "Members");
   }
-  await wixData.insert(C.messages, { title: myName + " to " + theirName, chatKey, fromId: myId, toId, body, read: false }, OPTS);
-  await addLog("Updated", "Sent a private message to " + theirName, "Members");
-  return { sent: true, chatId: chat._id };
+  const msg = await wixData.insert(C.messages, { title: myName + " to " + theirName, chatKey, fromId: myId, toId, body, read: false }, OPTS);
+  return { sent: true, chatId: chat._id, message: { id: msg._id, mine: true, body, at: msg._createdDate } };
 }));
 
 export const getReportedChats = webMethod(Permissions.Anyone, () => wrap(async () => {

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="hq.css?v=1">
+<link rel="stylesheet" href="hq.css?v=2">
 </head>
 <body>
 <div class="demo" id="demoBar"><b>Preview with example data.</b> The people here are made up. On the live site this page opens only for my admin account. <button type="button" id="resetDemo">Start the example again</button></div>
@@ -101,20 +101,22 @@
   <!-- MESSAGES -->
   <section class="panel" id="t-messages" role="tabpanel" hidden>
     <div class="in">
-      <p class="st-p">Contact form messages, a private message to one member, and notices to a whole group. Replies to the contact form go from my own email.</p>
-      <div class="cols">
+      <p class="st-p">Private chats with members, messages from the contact form, and notices to a whole group.</p>
+      <p class="box" id="chOff" hidden>Private chat is ready, but the Wix half is not in yet. It opens here once that is done.</p>
+      <section class="chat" id="chatBox" aria-label="My private chats">
+        <div class="ch-side">
+          <header><h3 class="h3">Private chats <em class="count" id="chUn"></em></h3><div class="filt" id="chFilt"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="unread" aria-pressed="false">Unread</button></div></header>
+          <div class="ch-q"><input class="inp" id="dmFind" type="search" placeholder="Find a member to message" aria-label="Find a member to message" autocomplete="off"></div>
+          <div id="chList"><p class="loading">Loading chats</p></div>
+        </div>
+        <div class="ch-pane" id="chPane"><p class="ch-0">Pick a chat, or type a name to start one.</p></div>
+      </section>
+      <div class="cols gap">
         <div>
           <div class="bar-top"><h3 class="h3" style="margin:0">Contact inbox</h3><div class="filt" id="inFilt"><button type="button" data-f="waiting" aria-pressed="true">Waiting for a reply</button><button type="button" data-f="replied" aria-pressed="false">Replied</button><button type="button" data-f="all" aria-pressed="false">All</button></div></div>
           <div id="inbox"><p class="loading">Loading messages</p></div>
         </div>
         <div class="stack">
-          <form class="box" id="dmForm" novalidate>
-            <h3 class="h3">Message one member</h3>
-            <p class="lead">It arrives in their Messages, from my account.</p>
-            <div class="fld"><label for="dmFind">Who to</label><input class="inp" id="dmFind" type="search" placeholder="Type a name" autocomplete="off"><div id="dmPick" class="acts" style="margin-top:8px"></div></div>
-            <div class="fld"><label for="dmText">Message</label><textarea class="inp" id="dmText" maxlength="1000"></textarea></div>
-            <button class="btn" type="submit">Send the message</button>
-          </form>
           <form class="box" id="ntForm" novalidate>
             <h3 class="h3">Notice to a group</h3>
             <p class="lead">Shows under the bell in My Airshow Hub and My Profile.</p>
@@ -324,8 +326,8 @@
 
 <script src="../team-demo.js"></script>
 <script src="../team-api.js"></script>
-<script src="hq-demo.js?v=1"></script>
-<script src="hq.js?v=1"></script>
+<script src="hq-demo.js?v=2"></script>
+<script src="hq.js?v=2"></script>
 <script src="../team-admin.js"></script>
 <!-- mobile-fit: keeps every part of the page inside the screen on phones and tablets. Same block in every page and template. -->
 <style id="mobile-fit">

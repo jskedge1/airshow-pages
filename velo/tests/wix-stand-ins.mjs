@@ -44,6 +44,7 @@ function query(name) {
     eq: (f, v) => (tests.push((r) => num(r[f]) === num(v)), q),
     ne: (f, v) => (tests.push((r) => num(r[f]) !== num(v)), q),
     ge: (f, v) => (tests.push((r) => num(r[f]) >= num(v)), q),
+    lt: (f, v) => (tests.push((r) => num(r[f]) < num(v)), q),
     gt: (f, v) => (tests.push((r) => num(r[f]) > num(v)), q),
     hasSome: (f, vs) => (tests.push((r) => (Array.isArray(r[f]) ? r[f] : [r[f]]).some((x) => vs.includes(x))), q),
     ascending: (...f) => ((order = [f, 1]), q),
