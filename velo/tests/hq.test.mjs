@@ -340,7 +340,7 @@ test("the HQ escapes member text and only shows web pictures and links", () => {
 
 test("the HQ page loads its scripts in the order the Volunteers tab needs", () => {
   const html = read("admin/hq.html");
-  const order = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
+  const order = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1].split("?")[0]);
   assert.deepEqual(order, ["../team-demo.js", "../team-api.js", "hq-demo.js", "hq.js", "../team-admin.js"]);
   for (const id of ["locked", "lockMsg", "lockBtn", "adminView", "suList", "queue", "vols", "reqForm", "noteForm", "liveList", "log", "toast", "resetDemo"]) {
     assert.match(html, new RegExp(`id="${id}"`), `team-admin.js needs #${id}`);
