@@ -49,7 +49,7 @@ AREAS = {
     "fairford": {
         "name": "Around Fairford", "long": "Around RAF Fairford",
         "centre": (51.6822, -1.7900), "label": "RAF Fairford", "runway": 90, "ghosts": [(-120, -110), (-100, 130), (160, -90)],
-        "blurb": "RIAT's home until 2026, on the edge of the Cotswolds.",
+        "blurb": "RIAT's home until 2025, on the edge of the Cotswolds.",
         "towns": [("Fairford", 51.7080, -1.7820), ("Lechlade", 51.6930, -1.6920), ("Kempsford", 51.6720, -1.7700),
                   ("Cirencester", 51.7190, -1.9680), ("Swindon", 51.5590, -1.7810), ("Highworth", 51.6300, -1.7120),
                   ("South Cerney", 51.6740, -1.9280), ("Cricklade", 51.6410, -1.8560)],
@@ -162,7 +162,8 @@ def avail_badge(s):
 
 
 def site_tags(s):
-    tags = {p.get("kind") for p in s.get("pitches", []) if p.get("kind") in KINDS}
+    # "also" lists any other kinds a pitch takes, such as campervans on a touring pitch
+    tags = {k for p in s.get("pitches", []) for k in [p.get("kind"), *p.get("also", [])] if k in KINDS}
     fac = s.get("facilities", {})
     if fac_state(fac.get("electric-hookup"))[0]:
         tags.add("hookup")
@@ -1282,9 +1283,9 @@ def aircraft_band(data, photo, slim=False):
         lede = ("Every aircraft confirmed for RIAT 2027, listed by the air force or operator sending it, with what is flying, "
                 "what is on static and what is new since the last update.")
     else:
-        tile = ('<b class="word">February</b><span>When weekly line-up updates usually start</span>'
-                '<small>The Tiger Gathering is the headline theme for 2027.</small>')
-        lede = ("RIAT usually starts its weekly line-up updates in February, with the Tiger Gathering as the headline theme for 2027. "
+        tile = ('<b class="word">February</b><span>When weekly line-up updates are due to start</span>'
+                '<small>The Tiger Gathering is one of the headline themes for 2027.</small>')
+        lede = ("RIAT plans to start its weekly line-up updates in February, with the Tiger Gathering as one of its headline themes for 2027. "
                 "I will list every aircraft as it is confirmed, by the air force or operator sending it.")
     return f"""<section class="acteaser{" slim" if slim else ""}" id="aircraft" aria-label="Aircraft line-up" style="background-image:url('{photo}')">
   <div class="wrap">
@@ -1299,9 +1300,9 @@ def aircraft_band(data, photo, slim=False):
 HOME_FAQ = [  # every answer is from the live RIAT page or Jack's own advice on it
     ("Is there an official RIAT campsite?",
      ["Yes. RIAT has secured its own campsite beside the airfield at Boscombe Down, big enough for everyone from the official Fairford site and the campsites around it.",
-      "Rollover bookings get first pick, then the waitlist, then general sale. Pitch sizes, facilities and prices have not been released yet."]),
+      "Rollover bookings get first pick, then the waitlist, then general sale. Pitch sizes, facilities and prices have not been released yet. We are awaiting official confirmation. As soon as it is available, this will be updated. I would check the RIAT website."]),
     ("I booked a campsite near Fairford. What happens now?",
-     ["If it was a non-refundable booking at an unofficial site, RIAT says you can claim a free standard plot at the official campsite. How to claim is still to come.",
+     ["If it was a non-refundable booking at an unofficial site, RIAT says it will provide a standard plot at the official campsite, once you have confirmed your existing booking with RIAT by email. I would check the RIAT website for the details.",
       "If you are thinking about a refund, RIAT asks you to wait for the transport, Park & Ride, hotel and camping details first."]),
     ("How do I book the campsites on these pages?",
      ["You book direct with each campsite, using the details on its page. The guide does not take bookings or payments, and the campsites are run independently by local owners."]),
@@ -1604,7 +1605,7 @@ def build_home(live, ac_data=None):
       <div class="fe-ph"><img src="{IMG}field-sunny.jpg" alt="Pitches along the edge of a sunny camping field" loading="lazy" decoding="async"><span>Official</span></div>
       <div class="fe-t"><h3>The official RIAT campsite</h3><b>2027<small> at Boscombe Down</small></b></div>
       <div class="fe-m"><span>{icon("pin")}Beside the airfield</span><span>{icon("tent")}Run by RIAT</span><span>{icon("cal")}Rollover bookings first</span></div>
-      <p>RIAT has secured its own campsite beside the airfield at Boscombe Down. Rollover bookings get first pick, then the waitlist, then general sale. Pitch sizes, facilities and prices have not been released yet.</p>
+      <p>RIAT has secured its own campsite beside the airfield at Boscombe Down. Rollover bookings get first pick, then the waitlist, then general sale. Pitch sizes, facilities and prices have not been released yet. We are awaiting official confirmation. As soon as it is available, this will be updated.</p>
       <div class="btns"><a class="btn or" href="{OFFICIAL_CAMPING}" target="_blank" rel="noopener">Official camping</a><a class="btn nv" href="#campsites">Independent campsites</a></div>
     </div>
     <div class="fe-side">
@@ -1612,7 +1613,7 @@ def build_home(live, ac_data=None):
       <p class="lede">The campsites on these pages are run independently by local owners. I list them by the airfield they are closest to.</p></div>
       <div class="rowlist">
         <div class="rowi"><img src="{IMG}hero-flyby.jpg" alt="Aircraft flying over an airshow campsite" loading="lazy" decoding="async"><p><b>Near Boscombe Down</b><span>RIAT from 2027. {area_n["boscombe"]}.</span></p><a class="btn nv" href="#campsites" data-pick="boscombe">View campsites</a></div>
-        <div class="rowi"><img src="{IMG}kempsford-camping.jpg" alt="Welcome to Kempsford Camping sign on the fence" loading="lazy" decoding="async"><p><b>Around Fairford</b><span>RIAT until 2026. {area_n["fairford"]}.</span></p><a class="btn or" href="#campsites" data-pick="fairford">View campsites</a></div>
+        <div class="rowi"><img src="{IMG}kempsford-camping.jpg" alt="Welcome to Kempsford Camping sign on the fence" loading="lazy" decoding="async"><p><b>Around Fairford</b><span>RIAT until 2025. {area_n["fairford"]}.</span></p><a class="btn or" href="#campsites" data-pick="fairford">View campsites</a></div>
         <div class="rowi"><img src="{IMG}base-row.jpg" alt="A row of pitches behind windbreaks under a big sky" loading="lazy" decoding="async"><p><b>On the show map</b><span>See how far each campsite is from the airfield.</span></p><a class="btn or" href="#map">Open the map</a></div>
       </div>
     </div>
@@ -1624,7 +1625,7 @@ def build_home(live, ac_data=None):
     {sec_head("On the show map", "How Far From The Airfield", "Each tent is a campsite. Tap one to open its page. The rings are 5 and 10 miles from the airfield, as the crow flies.", mid=True)}
     <div class="maps">
       <div class="mapbox"><h3>Near Boscombe Down</h3><p>RIAT from 2027, just south east of Amesbury.</p>{ring_map("boscombe", live)}</div>
-      <div class="mapbox"><h3>Around Fairford</h3><p>RIAT until 2026, on the edge of the Cotswolds.</p>{ring_map("fairford", live)}</div>
+      <div class="mapbox"><h3>Around Fairford</h3><p>RIAT until 2025, on the edge of the Cotswolds.</p>{ring_map("fairford", live)}</div>
     </div>
   </div>
 </section>
@@ -2452,8 +2453,8 @@ def build_aircraft(live, data):
     nav = [("#lineup", "Line-up"), ("#know", "What we know"), ("#list", "The list"), (h + "#campsites", "Campsites", t)]
     js = AC_JS.replace("__DATA__", json.dumps({k: v for k, v in data.items() if not k.startswith("_")}, ensure_ascii=False)).replace("__LIB__", json.dumps(lib, ensure_ascii=False))
     know = [
-        ("star", "var(--or)", "#fff", "The Tiger Gathering", "The Tiger Gathering is the headline theme for 2027, with weekly updates once the announcements begin."),
-        ("cal", "var(--teal)", "var(--navy)", "Weekly updates", "RIAT usually starts its weekly line-up updates in February, and I check the list every week."),
+        ("star", "var(--or)", "#fff", "The Tiger Gathering", "The Tiger Gathering is one of the headline themes for 2027, with weekly updates once the announcements begin."),
+        ("cal", "var(--teal)", "var(--navy)", "Weekly updates", "RIAT plans to start its weekly line-up updates in February, and I check the list every week."),
         ("clock", "var(--purple)", "#fff", "Long flying displays", "Friday is a four hour plus display, and Saturday and Sunday are seven hours plus."),
         ("users", "var(--navy)", "#fff", "The static park", "The flying display, the big static park and the chance to meet crews from around the world are all staying."),
     ]
