@@ -58,11 +58,13 @@ all filled in, and almost all of the "missing ID" warnings are fine (the IDs are
 
 Answers: Wales 24 and 25 July 2027 confirmed; Cosford is now the RAF Air Show, and 13 June 2027 was confirmed on the official site later the same day (tickets £50, under 16s free);
 Duxford Americans Flying Day Fri 30 July confirmed; Headcorn, Instagram and Dark Cam as below.
+**Updated 22 Dec 2026 on main:** Southport's 2027 entry now reads "awaiting official confirmation, not free" on the show pages, as no official source confirms free entry. This replaces the 8 Dec note below.
+
 **Updated 8 Dec 2026 by the 7 Dec site accuracy audit on main:** Southport is back on the free list for 2027 (Armed Forces Day, free entry reported),
 Duxford Flying Day tickets "launch in 2027" (not on sale yet), and Wales is now called "Wales Airshow". Those replace the earlier answers.
 Answers kept:
 Headcorn added to the news page and comparison table; Instagram is @ukairshowguide; Dark Cam taken off the site.
-**Still to do in Wix:** make the same Wales (name and dates), Southport (free) and Cosford (new name, Sun 13 June 2027) changes in the "Featured Air Shows" CMS collection
+**Still to do in Wix:** make the same Wales (name and dates), Southport (2027 entry awaiting official confirmation, see 22 Dec note) and Cosford (new name, Sun 13 June 2027) changes in the "Featured Air Shows" CMS collection
 (Find your Air Show reads it first); raise any fixed-height boxes on the planning guides (each is 160 to 300 px taller with the new previous/next bar).
 
 Original questions:
