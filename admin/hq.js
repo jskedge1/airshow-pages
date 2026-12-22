@@ -386,11 +386,13 @@
   /* ---------- members ---------- */
   var memF='all',memQ='';
   // under 18s and where their parent check has got to
-  var P_WORD={'':'No parent address yet',asked:'Parent emailed, no answer yet',yes:'Parent said yes, month running',again:'One month check sent, no answer yet',ok:'All clear, two yeses',no:'Parent said no',lapsed:'Parent did not answer'};
-  function parentLine(p,says){p=p||{};return says==='child'?'Says they are under 16. Accounts are for 16 and over':P_WORD[p.state||'']+(p.state==='yes'?', due '+date(p.monthDue,true):p.state==='asked'||p.state==='again'?', sent '+ago(p.askedOn):'');}
+  var P_WORD={'':'No parent address yet',asked:'Parent emailed, no answer yet',yes:'Parent said yes. I need to email them myself',ok:'All clear, I have checked with their parent',no:'Parent said no',lapsed:'Parent did not answer'};
+  function parentLine(p,says){p=p||{};return says==='child'?'Says they are under 16. Accounts are for 16 and over':P_WORD[p.state||'']+(p.state==='asked'?', sent '+ago(p.askedOn):'');}
+  // my own email to a parent after they say yes, ready written: who I am, who their child is, and what happens next
+  function parentHref(x){var n=firstName(x.name);return 'mailto:'+encodeURIComponent(x.parent.email)+'?subject='+encodeURIComponent('Hello from Jack at UK Airshow Guide, about '+n)+'&body='+encodeURIComponent('Hello '+x.parent.name+',\n\nThank you for saying yes for '+n+'. I am Jack Skedge and I run The Big Guide to UK Airshows, ukairshowguide.co.uk.\n\nBefore '+n+' starts, I like to say hello to a parent or guardian myself. Please could you reply and tell me:\n\n1. Your full name, and how you are related to '+n+'\n2. That you are happy for '+n+' to send me photos, videos, reviews or tips\n3. That you are happy for me to use them on the website and our social media, with first name only\n\nThere is no private chat between me and anyone under 18. '+n+' can email me, and I am happy to copy you in every time. '+n+' keeps the copyright to everything they send, and you can ask me to take anything down.\n\nIf you would rather talk, send me a number and a good time to ring.\n\nThanks,\nJack\nThe Big Guide to UK Airshows');}
   function loadYoung(){
-    return call('young').then(function(r){var l=r.list||[];
-      $('youngList').innerHTML=l.length?'<ul class="line-list">'+l.map(function(x){return '<li><div><b>'+esc(x.name)+'</b><small>'+esc(parentLine(x.parent,x.says))+(x.parent.email?'. '+esc(x.parent.name)+', '+esc(x.parent.email):'')+'</small></div><a class="ab" href="mailto:'+esc(encodeURIComponent(x.email))+'">Email '+esc(firstName(x.name))+'</a></li>';}).join('')+'</ul>':empty('Nobody has said they are under 18.');
+    return call('young').then(function(r){var l=r.list||[];S.young=l;
+      $('youngList').innerHTML=l.length?'<ul class="line-list">'+l.map(function(x){return '<li><div><b>'+esc(x.name)+'</b><small>'+esc(parentLine(x.parent,x.says))+(x.parent.email?'. '+esc(x.parent.name)+', '+esc(x.parent.email):'')+'</small></div><div class="acts">'+(x.parent.state==='yes'?'<a class="ab go" href="'+esc(parentHref(x))+'">Email '+esc(x.parent.name)+'</a><button type="button" data-do="parentChecked" data-id="'+esc(x.memberId)+'">They replied, all clear</button>':'<a class="ab" href="mailto:'+esc(encodeURIComponent(x.email))+'">Email '+esc(firstName(x.name))+'</a>')+'</div></li>';}).join('')+'</ul>':empty('Nobody has said they are under 18.');
     }).catch(function(e){if(e.message==='Unknown request.')$('youngBox').hidden=true;else oops($('youngList'),e,'young');});
   }
   function loadMembers(){
@@ -895,6 +897,7 @@
     unpublish:function(b){if(!sure(b,'Tap again to take it offline'))return;act(b,'unpublish',{},'The site is offline',loadBoard);},
     planStatus:function(b){act(b,'planStatus',{id:b.dataset.id,status:b.dataset.s},b.dataset.s==='Departed'?'Done, and added to the log':'Moved to '+b.dataset.s,loadBoard);},
     vote:function(b){act(b,'vote',{id:b.dataset.id},'Vote added',loadBoard);},
+    parentChecked:function(b){if(!sure(b,'Tap again: I know who they are'))return;act(b,'parentChecked',{memberId:b.dataset.id},'Marked as checked. They can volunteer now',loadYoung);},
     schedule:function(b){act(b,'schedule',{id:b.dataset.id},'Moved to the plans',loadBoard);}
   };
   var RELOAD={dms:loadMyChats,young:loadYoung,home:loadHomeTab,members:loadMembers,inbox:loadInbox,chats:loadChats,emails:loadEmails,forum:loadForum,forumQueue:loadForumQueue,traders:loadTraders,hub:loadHub,board:loadBoard};

@@ -4,15 +4,15 @@
 //
 // The rules, as Jack set them:
 //   * private chat with him is for 18 and over. Under 18s can only email him
-//   * an under 18 gives a parent or carer's email address, and an automatic email asks that person who they are
-//   * that address has to have been working for more than a month
-// Nobody can tell a person's age, or how old a mailbox is, from an email address. So the month is measured here: the
-// parent says yes, and at least 30 days later a second email to the same address has to be answered as well.
+//   * an under 18 gives a parent or guardian's email address, and an automatic email asks that person who they are
+//   * after the parent says yes, Jack emails them himself to say who he is and check who they both are. Only when he has
+//     marked that as done can the member volunteer
+// Nobody can tell a person's age from an email address, so the last step is a person and not a program.
 //
 // One MemberCare row per member, every permission Admin:
 //   memberId, says ("adult", "teen", "child": what the member told us), age ("adult", "young": what Jack marked),
 //   parentName, parentEmail, parentState, tokenHash, askedOn, yesOn, clearedOn, asks
-// parentState: "" none, "asked", "yes" (said yes, month running), "again" (second email sent), "ok" (cleared), "no", "lapsed"
+// parentState: "" none, "asked", "yes" (said yes, Jack to email them), "ok" (Jack has checked), "no", "lapsed"
 import wixData from "wix-data";
 import { createHash, randomBytes } from "crypto";
 import { emailTransmissions } from "@wix/email-transmissions";
@@ -26,7 +26,6 @@ const CARE = "MemberCare";
 const MEMBERS = "Members/PrivateMembersData";
 const VOLS = "TeamVolunteers";
 const DAY = 864e5;
-export const MONTH_DAYS = 30;
 export const ANSWER_DAYS = 14;
 const MAX_ASKS = 3;
 const EMAILS_A_DAY = 30; // the site shares one monthly allowance with the trader and advert emails
@@ -139,11 +138,10 @@ export async function agesOf(ids) {
 }
 
 const iso = (d) => (d ? new Date(d).toISOString() : null);
-export const monthDue = (row) => (row && row.yesOn ? new Date(new Date(row.yesOn).getTime() + MONTH_DAYS * DAY) : null);
 
 export function careView(row) {
   const r = row || {};
-  return { age: ageOf(r), says: r.says || "", parent: { state: r.parentState || "", name: r.parentName || "", email: r.parentEmail || "", askedOn: iso(r.askedOn), yesOn: iso(r.yesOn), monthDue: iso(monthDue(r)), clearedOn: iso(r.clearedOn) } };
+  return { age: ageOf(r), says: r.says || "", parent: { state: r.parentState || "", name: r.parentName || "", email: r.parentEmail || "", askedOn: iso(r.askedOn), yesOn: iso(r.yesOn), clearedOn: iso(r.clearedOn) } };
 }
 
 // Why this member cannot be switched on as a volunteer yet, or "".
@@ -160,16 +158,13 @@ export async function volunteerStop(memberId, name) {
   if (row.says === "child") return `${name} says they are under 16. Accounts are for people aged 16 and over.`;
   if (row.parentState === "ok") return "";
   const why = {
-    asked: "Their parent or carer has been emailed and has not answered yet.",
-    yes: `Their parent or carer said yes. The one month check is due on ${dayName(monthDue(row))}.`,
-    again: "The one month check has been emailed to their parent or carer. It has not been answered yet.",
-    no: "Their parent or carer said no.",
-    lapsed: "Their parent or carer did not answer."
+    asked: "Their parent or guardian has been emailed and has not answered yet.",
+    yes: "Their parent or guardian said yes. I need to email them myself next, then mark it as done on the Members page.",
+    no: "Their parent or guardian said no.",
+    lapsed: "Their parent or guardian did not answer."
   };
-  return `${name} is under 18. ${why[row.parentState] || "They have not given a parent or carer's email address yet."}`;
+  return `${name} is under 18. ${why[row.parentState] || "They have not given a parent or guardian's email address yet."}`;
 }
-
-const dayName = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 
 /* ---------- saving ---------- */
 
@@ -210,21 +205,14 @@ export function sameInbox(a, b) {
 
 const linkFor = (memberId, token) => `${SITE}my-profile?parent=${memberId}.${token}`;
 
-function parentMail(first, parentName, url, second) {
-  const hello = `Hello ${parentName},`;
-  return second
-    ? layout({
-      subject: `One month check for ${first}, UK Airshow Guide`,
-      title: "Still happy with this?",
-      parts: [hello, `About a month ago you said you are the parent or carer of ${first}, and that they can take part in UK Airshow Guide. I check once more after a month, to make sure this is a real address that you still use.`, { button: "Answer yes or no", url }, `If you do not answer within ${ANSWER_DAYS} days, ${first} will not be able to volunteer.`, "Jack Skedge, UK Airshow Guide"]
-    })
-    : layout({
-      subject: `${first} gave me your email address, UK Airshow Guide`,
-      title: "Are you their parent or carer?",
-      parts: [hello, `I'm Jack, and I run UK Airshow Guide, a website that helps people plan a day at an airshow. ${first} has an account, says they are under 18, and gave me this address as their parent or carer's.`, "Please tell me if that is right, and if you are happy for them to take part.",
-        { list: ["There is no private chat between me and anyone under 18. They can only email me.", "Volunteering means sending in photos, videos, reviews or tips from shows. They never have to meet me or anyone else.", "I will email you once more in a month to check this address is still yours."] },
-        { button: "Answer yes or no", url }, `If you do not know ${first}, please choose no, or ignore this email. I delete your address after ${ANSWER_DAYS} days if there is no answer.`, "Jack Skedge, UK Airshow Guide"]
-    });
+function parentMail(first, parentName, url) {
+  return layout({
+    subject: `${first} gave me your email address, UK Airshow Guide`,
+    title: "Are you their parent or guardian?",
+    parts: [`Hello ${parentName},`, `I'm Jack, and I run UK Airshow Guide, a website that helps people plan a day at an airshow. ${first} has an account, says they are under 18, and gave me this address as their parent or guardian's.`, "Please tell me if that is right, and if you are happy for them to take part.",
+      { list: ["There is no private chat between me and anyone under 18. They can only email me.", "Volunteering means sending in photos, videos, reviews or tips from shows. They never have to meet me or anyone else.", "If you say yes, I will email you myself before they start, to say hello and check who you both are."] },
+      { button: "Answer yes or no", url }, `If you do not know ${first}, please choose no, or ignore this email. I delete your address after ${ANSWER_DAYS} days if there is no answer.`, "Jack Skedge, UK Airshow Guide"]
+  });
 }
 
 const firstOf = (m) => cleanLine(String((m && (m.firstName || (m.contactDetails && m.contactDetails.firstName) || m.name || m.nickname || (m.profile && m.profile.nickname))) || "A member"), 40).split(" ")[0];
@@ -233,27 +221,27 @@ export async function askParent(member, input) {
   const id = member._id;
   const row = (await rowsFor([id]))[id];
   if (ageOf(row) !== "young") careFail("This is only for members under 18.");
-  if (row.says === "child") careFail("Accounts are for people aged 16 and over. Please ask a parent or carer to email me.");
-  if (["yes", "again", "ok"].includes(row.parentState)) careFail("Your parent or carer has already answered.");
-  if (row.parentState === "no") careFail("Your parent or carer said no. If that is a mistake, please ask them to email me.");
-  if ((row.asks || 0) >= MAX_ASKS) careFail("That is the most times I can send this. Please ask your parent or carer to email me.");
+  if (row.says === "child") careFail("Accounts are for people aged 16 and over. Please ask a parent or guardian to email me.");
+  if (["yes", "ok"].includes(row.parentState)) careFail("Your parent or guardian has already answered.");
+  if (row.parentState === "no") careFail("Your parent or guardian said no. If that is a mistake, please ask them to email me.");
+  if ((row.asks || 0) >= MAX_ASKS) careFail("That is the most times I can send this. Please ask your parent or guardian to email me.");
   if (row.askedOn && Date.now() - new Date(row.askedOn).getTime() < 10 * 6e4) careFail("An email went a few minutes ago. Please give it ten minutes before trying again.");
   const parentName = cleanLine(input && input.parentName, 40).replace(/[<>@]|https?:|www\./gi, "");
   const parentEmail = cleanEmail(input && input.parentEmail);
-  if (parentName.length < 2) careFail("Please add your parent or carer's name.");
+  if (parentName.length < 2) careFail("Please add your parent or guardian's name.");
   if (!parentEmail) careFail("That email address does not look right. Please check it.");
-  if (sameInbox(parentEmail, member.loginEmail)) careFail("That is your own email address. I need your parent or carer's.");
-  if (THROWAWAY.test(parentEmail)) careFail("I can't use a throwaway email address. Please give the one your parent or carer really uses.");
+  if (sameInbox(parentEmail, member.loginEmail)) careFail("That is your own email address. I need your parent or guardian's.");
+  if (THROWAWAY.test(parentEmail)) careFail("I can't use a throwaway email address. Please give the one your parent or guardian really uses.");
   // an address that already belongs to another member who is under 18 can't be the parent
   const { items } = await wixData.query(MEMBERS).eq("loginEmail", parentEmail).limit(1).find(OPTS);
-  if (items[0] && ageOf((await rowsFor([items[0]._id]))[items[0]._id]) === "young") careFail("I can't use that address. Please give the one your parent or carer really uses.");
+  if (items[0] && ageOf((await rowsFor([items[0]._id]))[items[0]._id]) === "young") careFail("I can't use that address. Please give the one your parent or guardian really uses.");
   const today = await wixData.query(CARE).ge("askedOn", new Date(Date.now() - DAY)).count(OPTS);
   if (today >= EMAILS_A_DAY) careFail("I have sent as many of these as I can today. Please try again tomorrow.");
   const { token, hash } = makeToken();
   await save(id, { parentName, parentEmail, parentState: "asked", tokenHash: hash, askedOn: new Date(), asks: (row.asks || 0) + 1, yesOn: null, clearedOn: null });
-  if (!(await sendMail({ mail: parentMail(firstOf(member), parentName, linkFor(id, token), false), toEmail: parentEmail, key: hash }))) {
+  if (!(await sendMail({ mail: parentMail(firstOf(member), parentName, linkFor(id, token)), toEmail: parentEmail, key: hash }))) {
     await save(id, { parentState: "", tokenHash: "", parentEmail: "", askedOn: null, asks: row.asks || 0 });
-    careFail("The email could not be sent. Please try again later, or ask your parent or carer to email me.");
+    careFail("The email could not be sent. Please try again later, or ask your parent or guardian to email me.");
   }
   return careView((await rowsFor([id]))[id]);
 }
@@ -266,7 +254,7 @@ async function fromLink(link) {
   const [id, token] = String(link || "").split(".");
   if (!/^[0-9a-f-]{36}$/i.test(id || "") || !isToken(token)) careFail(GONE);
   const row = (await rowsFor([id]))[id];
-  if (!row || !row.tokenHash || row.tokenHash !== hashToken(token) || !["asked", "again"].includes(row.parentState)) careFail(GONE);
+  if (!row || !row.tokenHash || row.tokenHash !== hashToken(token) || row.parentState !== "asked") careFail(GONE);
   if (Date.now() - new Date(row.askedOn).getTime() > ANSWER_DAYS * DAY) careFail(GONE);
   return row;
 }
@@ -276,21 +264,27 @@ const memberById = async (id) => (await wixData.query(MEMBERS).eq("_id", id).lim
 // Opening the link changes nothing, because email programs open links by themselves to check them.
 export async function parentSees(link) {
   const row = await fromLink(link);
-  return { first: firstOf(await memberById(row.memberId)), parentName: row.parentName, second: row.parentState === "again" };
+  return { first: firstOf(await memberById(row.memberId)), parentName: row.parentName };
 }
 
 export async function parentAnswers(link, answer, isAdult) {
   const row = await fromLink(link);
-  const second = row.parentState === "again";
   if (answer !== "yes" && answer !== "no") careFail("Please choose yes or no.");
-  if (answer === "yes" && isAdult !== true) careFail("Please tick the box to say you are 18 or over and their parent or carer.");
-  const now = new Date();
+  if (answer === "yes" && isAdult !== true) careFail("Please tick the box to say you are 18 or over and their parent or guardian.");
   if (answer === "no") {
     await save(row.memberId, { parentState: "no", tokenHash: "", parentEmail: "", parentName: "", clearedOn: null });
     await pauseVolunteer(row.memberId);
-  } else if (second) await save(row.memberId, { parentState: "ok", tokenHash: "", clearedOn: now });
-  else await save(row.memberId, { parentState: "yes", tokenHash: "", yesOn: now });
-  return { answer, second, monthDue: answer === "yes" && !second ? iso(now.getTime() + MONTH_DAYS * DAY) : null };
+  } else await save(row.memberId, { parentState: "yes", tokenHash: "", yesOn: new Date() });
+  return { answer };
+}
+
+// Jack has emailed the parent himself and is happy he knows who they both are.
+export async function clearParent(memberId) {
+  const row = (await rowsFor([memberId]))[memberId];
+  if (ageOf(row) !== "young") careFail("This is only for members under 18.");
+  if (row.parentState !== "yes") careFail("Their parent or guardian has to say yes first.");
+  await save(memberId, { parentState: "ok", clearedOn: new Date() });
+  return careView((await rowsFor([memberId]))[memberId]);
 }
 
 async function pauseVolunteer(memberId) {
@@ -298,54 +292,17 @@ async function pauseVolunteer(memberId) {
   await Promise.all(items.filter((v) => v.status === "active").map((v) => wixData.update(VOLS, Object.assign({}, v, { status: "paused" }), OPTS)));
 }
 
-/* ---------- the month check ---------- */
+/* ---------- letting go of old addresses ---------- */
 
 // Runs whenever somebody opens My Profile or Jack opens the admin, so it needs no scheduled job on the site.
-export async function careTick() {
+export async function careTick(now = new Date()) {
   try {
-    await runCare(new Date());
+    const { items } = await wixData.query(CARE).eq("parentState", "asked").limit(1000).find(OPTS);
+    const old = items.filter((r) => now.getTime() - new Date(r.askedOn).getTime() > ANSWER_DAYS * DAY);
+    for (const r of old) await save(r.memberId, { parentState: "lapsed", tokenHash: "", parentEmail: "", parentName: "", yesOn: null });
   } catch (e) {
-    console.error("The month check did not run", (e && e.message) || e);
+    console.error("Old parent addresses could not be cleared", (e && e.message) || e);
   }
-}
-
-// Adding a row with a fixed id only works once, so two visits at the same moment can't send the email twice.
-async function onlyOnce(id) {
-  try {
-    await wixData.insert(CARE, { _id: id, title: "Month email sent", memberId: "", says: "", age: "", parentState: "" }, OPTS);
-    return true;
-  } catch (e) {
-    return false;
-  }
-}
-
-// Sends the one month email when it is due, and lets go of addresses nobody answered from.
-export async function runCare(now) {
-  const { items } = await wixData.query(CARE).hasSome("parentState", ["asked", "yes", "again"]).limit(1000).find(OPTS);
-  let sent = 0;
-  for (const row of items) {
-    try {
-      const waited = (d) => (now.getTime() - new Date(d).getTime()) / DAY;
-      if (row.parentState === "yes") {
-        if (now < monthDue(row) || sent >= 20) continue;
-        const once = guidFrom(`month ${row.memberId} ${new Date(row.yesOn).toISOString()}`);
-        if (!(await onlyOnce(once))) continue;
-        const { token, hash } = makeToken();
-        const first = firstOf(await memberById(row.memberId));
-        await save(row.memberId, { parentState: "again", tokenHash: hash, askedOn: now });
-        if (await sendMail({ mail: parentMail(first, row.parentName, linkFor(row.memberId, token), true), toEmail: row.parentEmail, key: hash })) sent++;
-        else {
-          await save(row.memberId, { parentState: "yes", tokenHash: "", askedOn: row.askedOn });
-          await wixData.remove(CARE, once, OPTS); // so the next visit tries again
-        }
-      } else if (waited(row.askedOn) > ANSWER_DAYS) {
-        await save(row.memberId, { parentState: "lapsed", tokenHash: "", parentEmail: "", parentName: "", yesOn: null });
-      }
-    } catch (e) {
-      console.error("Parent check stopped for one member", (e && (e.careMessage || e.message)) || e);
-    }
-  }
-  return sent;
 }
 
 // Everyone under 18, for the admin.

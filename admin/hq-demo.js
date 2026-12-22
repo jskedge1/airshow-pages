@@ -5,7 +5,7 @@
    traders.web.js, business.web.js and forum.web.js), so hq.js draws them the same way.
    Changes are kept in this browser tab only (sessionStorage), and "Start the example again" puts them back. */
 (function(){
-  var KEY='ukagHqPreview3',DAY=864e5,now=Date.now();
+  var KEY='ukagHqPreview4',DAY=864e5,now=Date.now();
   function ago(days,hours){return new Date(now-(days||0)*DAY-(hours||0)*36e5).toISOString();}
   function copy(o){return JSON.parse(JSON.stringify(o));}
   var IMG='../forum-img/';
@@ -34,7 +34,7 @@
       ],
       // my own private chats: age is 'adult', 'young' or '' when I do not know yet
       ages:{m10:'adult',m03:'adult',m14:'young'},says:{m13:'adult',m14:'teen',m12:'teen'},
-      parents:{m14:{state:'yes',name:'Jo Rowley',email:'jo.rowley@example.com',askedOn:ago(9),yesOn:ago(8),monthDue:ago(-22)},m12:{state:'asked',name:'Chris Harding',email:'chris.harding@example.com',askedOn:ago(1)}},
+      parents:{m14:{state:'yes',name:'Jo Rowley',email:'jo.rowley@example.com',askedOn:ago(9),yesOn:ago(8)},m12:{state:'asked',name:'Chris Harding',email:'chris.harding@example.com',askedOn:ago(1)}},
       dms:{
         m10:{unread:true,msgs:[{id:'d1',mine:true,body:'Hi Sam, are you still OK to do photos at Eastbourne next August?',at:ago(1,3)},{id:'d2',mine:false,body:'Yes, looking forward to it. I can do Thursday and Friday.',at:ago(1,1)},{id:'d3',mine:false,body:'Do you want the seafront walk from the station again?',at:ago(0,2)}]},
         m13:{unread:true,msgs:[{id:'d4',mine:false,body:'Hi, I saw the volunteer page. Can I help with a family guide for Duxford?',at:ago(0,5)}]},
@@ -217,6 +217,7 @@
         if(D.dms[out.id])D.dms[out.id].unread=false;
         return done({memberId:out.id,name:out.name,email:out.email,age:D.ages[out.id]||'',says:D.says[out.id]||'',parent:D.parents[out.id]||{state:''},more:false,messages:p.before?[]:(D.dms[out.id]||{msgs:[]}).msgs});
       case 'young':return done({list:['m14','m12'].map(function(k){var m=byId(D.members,k);return {memberId:k,name:m.name,email:m.email,age:'young',says:'teen',parent:D.parents[k]};})});
+      case 'parentChecked':out=D.parents[p.memberId];if(!out||out.state!=='yes')return no('Their parent or guardian has to say yes first.');out.state='ok';return done({parent:out});
       case 'memberAge':
         if(!byId(D.members,p.memberId))return no('I could not find that member.');
         if(['adult','young',''].indexOf(p.age)<0)return no('Pick 18 or over, or under 18.');

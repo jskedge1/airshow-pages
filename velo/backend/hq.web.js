@@ -14,7 +14,7 @@ import { Permissions, webMethod } from "wix-web-module";
 import wixData from "wix-data";
 import { currentMember } from "wix-members-backend";
 import { getSecret } from "wix-secrets-backend";
-import { agesOf, careTick, careView, listYoung, markAge, rowsFor } from "backend/care-core";
+import { agesOf, careTick, careView, clearParent, listYoung, markAge, rowsFor } from "backend/care-core";
 
 const ADMIN_ROLE_ID = "00000000-0000-0000-0000-000000000001";
 const ADMIN_LOGIN_SECRET = "adminLoginEmail";
@@ -789,6 +789,16 @@ export const getYoungMembers = webMethod(Permissions.Anyone, () => wrap(async ()
   const names = {};
   (await Promise.all(list.map((x) => nameById(x.memberId)))).forEach((n, i) => (names[list[i].memberId] = n));
   return { list: list.map((x) => Object.assign(x, { name: names[x.memberId] || "A member" })) };
+}));
+
+// After I have emailed a parent myself. Until this is marked, their child can't be switched on as a volunteer.
+export const markParentChecked = webMethod(Permissions.Anyone, (input) => wrap(async () => {
+  await requireAdmin();
+  try {
+    return await clearParent(clean(input && input.memberId, 60));
+  } catch (e) {
+    return fail((e && e.careMessage) || "That could not be saved. Please try again.");
+  }
 }));
 
 export const getReportedChats = webMethod(Permissions.Anyone, () => wrap(async () => {
