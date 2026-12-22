@@ -1,0 +1,42 @@
+/* Money: what has come in, what is owed, what is likely, and what the site costs. Counted from the adverts and payments. */
+(function () {
+  'use strict';
+  var CR = window.CR, html = CR.html, DAY = 864e5, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var PRICE = 120;
+  CR.money = function () {
+    var db = CR.db, c = db.x.chance, m = { paid: 0, open: 0, likely: 0, lines: [] }, now = new Date();
+    db.payments.forEach(function (p) { if (p.status === 'paid') m.paid += p.amount; if (p.status === 'open') { m.open += p.amount; m.lines.push({ who: p.title, amount: p.amount, chance: c.agreed, at: 0 }); } });
+    db.adverts.forEach(function (a) {
+      if (a.stage === 'new') m.lines.push({ who: a.business, amount: a.amount || PRICE, chance: c.new, at: 2, guess: !a.amount }); if (a.stage === 'accepted') m.lines.push({ who: a.business, amount: a.amount, chance: c.accepted, at: 1 });
+      if (a.stage === 'approved' && a.endsOn) m.lines.push({ who: a.business + ', another year', amount: a.amount, chance: c.renew, at: Math.max(0, (new Date(a.endsOn).getFullYear() - now.getFullYear()) * 12 + new Date(a.endsOn).getMonth() - now.getMonth()) });
+    });
+    m.lines.forEach(function (l) { l.worth = l.amount * l.chance / 100; m.likely += l.worth; });
+    m.cost = db.x.costs.reduce(function (n, k) { return n + (k.every === 'month' ? k.amount * 12 : k.amount); }, 0); return m;
+  };
+  CR.area('money', {
+    title: 'Money',
+    render: function () {
+      var m = CR.money(), db = CR.db, w = db.x.whatIf, now = new Date(), lab = [], full = [], paid = [], exp = [], i;
+      for (i = -5; i <= 6; i++) { var d = new Date(now.getFullYear(), now.getMonth() + i, 1); lab.push(MON[d.getMonth()]); full.push(MON[d.getMonth()] + ' ' + d.getFullYear());
+        paid.push(db.payments.filter(function (p) { var x = new Date(p.at); return p.status === 'paid' && x.getMonth() === d.getMonth() && x.getFullYear() === d.getFullYear(); }).reduce(function (n, p) { return n + p.amount; }, 0)); exp.push(i < 0 ? 0 : Math.round(m.lines.filter(function (l) { return l.at === i; }).reduce(function (n, l) { return n + l.worth; }, 0))); }
+      var by = db.shows.map(function (s) { return { s: s, a: db.adverts.filter(function (a) { return a.guides.indexOf(s.key) > -1 && ['paid', 'artwork', 'approved'].indexOf(a.stage) > -1; }).reduce(function (n, a) { return n + a.amount; }, 0) }; }).sort(function (a, b) { return b.a - a.a; }), room = by.filter(function (x) { return !x.a; }), extra = w.n * w.price, year = m.paid + m.likely, owed = db.payments.filter(function (p) { return p.status === 'open' || p.status === 'expired'; });
+      return html`<div class="rp-lead"><p class="big">${CR.gbp(m.paid)} paid in</p><p class="say-line">${CR.gbp(m.open)} is waiting to be paid, and about <b>${CR.gbp(Math.round(m.likely))}</b> more is likely to come. The site costs ${CR.gbp(m.cost)} a year to run, so it is on course to ${year >= m.cost ? 'make ' + CR.gbp(Math.round(year - m.cost)) : 'fall ' + CR.gbp(Math.round(m.cost - year)) + ' short'}.</p><p class="mute small">Every business and amount here is an example.</p></div>
+        ${CR.chart('money', { kind: 'cols', title: 'Money by month, in pounds', h: 260, xName: 'Month', labels: full, short: lab, fmt: CR.gbp, series: [{ name: 'Paid in', cls: 'now', vals: paid }, { name: 'Likely to come', cls: 'maybe', vals: exp }] })}
+        <div class="split rp-two"><div><div class="sec"><div class="sec-h"><h2>What is likely to come</h2><p>Each amount times its chance</p></div><table class="tbl stack"><thead><tr><th>From</th><th class="r">Amount</th><th class="r">Chance</th><th class="r">Counts as</th></tr></thead><tbody>${m.lines.map(function (l) { return html`<tr><td>${l.who}${l.guess ? html` <span class="mute small">(price not set, so ${CR.gbp(PRICE)} is used)</span>` : ''}</td><td data-l="Amount" class="r num">${CR.gbp(l.amount)}</td><td data-l="Chance" class="r num">${l.chance}%</td><td data-l="Counts as" class="r num">${CR.gbp(Math.round(l.worth))}</td></tr>`; })}</tbody></table><p style="margin-top:12px"><button type="button" class="btn line" data-act="moChance">Change the chances</button></p></div>
+          <div class="sec"><div class="sec-h"><h2>Waiting to be paid</h2></div><ul class="rows">${owed.length ? owed.map(function (p) { var ch = db.x.chased[p.id]; return html`<li class="rowx"><div><h3>${CR.gbp(p.amount)}</h3><p>${p.title}. ${p.status === 'expired' ? 'The payment link has run out' : 'Asked for ' + CR.ago(p.at)}${ch ? '. Reminded ' + CR.ago(ch) : ''}</p></div><div class="btns">${p.status === 'open' ? html`<button type="button" class="btn" data-act="moChase" data-id="${p.id}" ${ch ? CR.raw('disabled') : ''}>${ch ? 'Reminder set' : 'Send a reminder'}</button>` : html`<button type="button" class="btn line" data-act="moLink">Open payments</button>`}</div></li>`; }) : html`<li class="empty">Nobody owes anything.</li>`}</ul></div></div>
+          <div><div class="sec"><div class="sec-h"><h2>What if</h2></div><p style="margin:14px 0">If I sold more adverts this season, how would the year look?</p><div class="row-in"><label class="fld"><span>More adverts</span><input class="in num" type="number" min="0" max="200" id="wi-n" data-input="moWhat" value="${w.n}"></label><label class="fld"><span>Price each, in pounds</span><input class="in num" type="number" min="0" id="wi-p" data-input="moWhat" value="${w.price}"></label></div><p class="say-line" id="wiOut" style="margin-top:18px">${what(year, m.cost, extra)}</p></div>
+          <div class="sec"><div class="sec-h"><h2>Room to sell</h2></div><p style="margin-top:14px">${room.length ? CR.plural(room.length, 'show guide has', 'show guides have') + ' no paid advert: ' + CR.listWords(room.map(function (x) { return x.s.short; })) + '.' : 'Every guide has an advert.'}</p><p>${by[0].a ? by[0].s.name + ' brings in the most, ' + CR.gbp(by[0].a) + '.' : ''}</p></div>
+          <div class="sec"><div class="sec-h"><h2>What the site costs</h2></div><ul class="plain-l">${db.x.costs.map(function (k) { return html`<li><b>${k.name}</b><span class="num">${CR.gbp(k.amount)} ${{ month: 'a month', year: 'a year', once: 'once' }[k.every]}</span><button type="button" class="link" data-act="moCostDel" data-id="${k.id}" aria-label="Remove ${k.name}">Remove</button></li>`; })}</ul><p style="margin-top:12px"><button type="button" class="btn line" data-act="moCost">Add a cost</button></p></div></div></div>
+        <p><button type="button" class="btn line" data-act="moCsv">Save every payment as a spreadsheet</button></p>`;
+    }
+  });
+  function what(year, cost, extra) { var t = Math.round(year + extra - cost); return html`${CR.gbp(extra)} more. The year would finish <b>${CR.gbp(Math.abs(t))} ${t >= 0 ? 'ahead' : 'short'}</b> after costs.`; }
+  CR.acts.moWhat = function () { var n = +CR.$('#wi-n').value || 0, p = +CR.$('#wi-p').value || 0, m = CR.money(); CR.$('#wiOut').innerHTML = String(what(m.paid + m.likely, m.cost, n * p)); CR.api('saveWhatIf', { n: n, price: p }); };
+  CR.acts.moChance = function () { var c = CR.db.x.chance; CR.formBox({ title: 'How likely is each one?', intro: 'Out of 100, how often does an advert at each step end up being paid for?', action: 'saveChance', fields: [['new', 'A new request'], ['accepted', 'Accepted, agreement sent'], ['agreed', 'Agreed, waiting for payment'], ['renew', 'Taking another year']].map(function (k) { return { n: k[0], l: k[1], t: 'number', min: 0, v: c[k[0]] }; }) }); };
+  CR.acts.moChase = function (d) { CR.run('chase', { id: d.id }); };
+  CR.acts.moLink = function () { CR.ui.traders.tab = 'payments'; CR.go('traders'); };
+  CR.acts.moCost = function () { CR.formBox({ title: 'Add a cost', action: 'addCost', ok: 'Add it', fields: [{ n: 'name', l: 'What it is for' }, { n: 'amount', l: 'Amount, in pounds', t: 'number', min: 0 }, { n: 'every', l: 'How often', t: 'select', o: [['month', 'Every month'], ['year', 'Every year'], ['once', 'Just once']] }] }); };
+  CR.acts.moCostDel = function (d) { CR.run('removeCost', { id: d.id }); };
+  CR.acts.moCsv = function () { CR.saveFile('payments.csv', CR.csv([['What', 'Amount', 'Status', 'Date']].concat(CR.db.payments.map(function (p) { return [p.title, p.amount, { open: 'Waiting', paid: 'Paid', expired: 'Link ran out' }[p.status] || p.status, CR.date(p.at)]; })))); };
+  CR.jumps.push({ label: 'Add a cost', hint: 'Money', fn: function () { CR.acts.moCost(); } });
+})();
