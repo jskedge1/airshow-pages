@@ -8,7 +8,10 @@
   'use strict';
   var SOURCE='ukag-hq';
   var host='';try{host=document.referrer+' '+(location.ancestorOrigins?[].join.call(location.ancestorOrigins,' '):'');}catch(e){}
-  var LIVE=window.parent!==window&&/ukairshowguide|wixsite|wixstudio|editorx|wix\.com|filesusr/i.test(host);
+  // VIA: opened through admin/command.html, the address the Wix page used before the HQ (see "the older Wix page" below)
+  var VIA=window.parent!==window&&/[?&]via=command(&|$)/.test(location.search||'');
+  var LIVE=VIA||(window.parent!==window&&/ukairshowguide|wixsite|wixstudio|editorx|wix\.com|filesusr/i.test(host));
+  if(VIA)SOURCE='ukag-command';
   var SITE='https://www.ukairshowguide.co.uk';
   var DASH='https://manage.wix.com/dashboard/073f6961-6a1c-4313-a30e-a850cc8c3512';
 
@@ -43,11 +46,59 @@
   });
   function call(action,payload){
     if(!LIVE)return window.HQDEMO?window.HQDEMO.answer(action,payload||{}):Promise.reject(new Error('The example data did not load.'));
+    return VIA?older(action,payload||{}):send(action,payload);
+  }
+  function send(action,payload){
     return new Promise(function(resolve,reject){
       var id='h'+(++seq);waiting[id]={resolve:resolve,reject:reject};
       try{window.parent.postMessage({source:SOURCE,id:id,action:action,payload:payload||{}},'*');}catch(e){}
       setTimeout(function(){if(waiting[id]){delete waiting[id];reject(new Error('The site admin could not reach the site. Please refresh and try again.'));}},action==='login'?600000:45000);
     });
+  }
+
+  /* ---------- the older Wix page (22 Dec 2026) ----------
+     Until velo/page-code/site-admin.js and velo/backend/hq.web.js are pasted into Wix, /site-admin only knows the old
+     Command Centre: one big read ('command') and its own list of actions. This turns that read into the answers the pages
+     here expect. Parts it cannot read are left out of the menu and named on Today, never shown as empty. */
+  var bigRead=null,bigAt=0;
+  function big(){if(!bigRead||Date.now()-bigAt>20000){bigAt=Date.now();bigRead=send('command',{});bigRead.catch(function(){bigRead=null;});}return bigRead;}
+  var KIND_OF={removeThread:'thread',removeGalleryPhoto:'photo',removeComment:'comment',clearThreadReports:'thread',clearGalleryReports:'photo',clearCommentReports:'comment'};
+  var READ={
+    home:function(d){
+      if(d.admin===false)return {loggedIn:true,admin:false};
+      var f=d.forum||{},t=d.traders||{},h=d.hub||{},c=d.content||{},q=t.queue||[];
+      return {loggedIn:true,admin:true,first:'Jack',unansweredDays:60,attention:{forumReports:(f.reported||[]).length,groupsWaiting:f.pendingGroups,traderApplications:t.pending,traderChanges:q.filter(function(x){return !x.isNew;}).length,
+        contactUnanswered:(c.questions||[]).filter(function(x){return !x.repliedOn&&x.email;}).length,uploadsWaiting:c.uploadsHeld},
+        signups:{members:h.members,week:h.membersWeek,profiles:f.profiles,traders:t.live,tripGroups:h.groups}};
+    },
+    command:function(d){return d;},
+    inbox:function(d){var l=(d.content&&d.content.questions)||[];return {list:l,waiting:l.filter(function(x){return !x.repliedOn&&x.email;}).length};},
+    forumMod:function(d){
+      function of(k){return ((d.forum&&d.forum.reported)||[]).filter(function(x){return x.kind===k;}).map(function(x){return {id:x.id,title:x.title,body:k==='comment'?x.title:'',authorName:x.by,reportCount:x.reports,reportReasons:x.reasons};});}
+      return {pendingPosts:[],pendingGroups:[],reportedThreads:of('thread'),reportedPhotos:of('photo'),reportedComments:of('comment')};
+    },
+    forumAdmin:function(d){var f=d.forum||{};return {counts:{profiles:f.profiles,threads:f.threads,photos:f.photos,comments:f.comments,likes:f.likes,blocked:null}};},
+    traderAdmin:function(d){var t=d.traders||{};return {admin:true,founding:t.founding,
+      queue:(t.queue||[]).map(function(x){return {id:x.id,name:x.name,town:x.town,cat:x.category,requestedPlan:x.requestedPlan,isNew:x.isNew,submittedDate:x.submitted,note:x.isNew?'Open Trader Admin to see the whole listing.':'Open Trader Admin to see what they changed before approving.'};}),
+      traders:(t.list||[]).map(function(x){var w=(t.queue||[]).filter(function(y){return y.id===x.id;})[0];return {id:x.id,name:x.name,town:x.town,status:x.status,plan:x.plan,founding:x.founding,isNew:x.status==='pending',changes:w&&!w.isNew?[1]:[]};})};},
+    adverts:function(){return {admin:true,adverts:[],payments:[],packages:[]};},
+    hubAdmin:function(d){var h=d.hub||{};return {counts:{trips:h.trips,mustSee:h.mustSee,hangar:h.hangar,groups:h.groups,groupMessages:h.groupMessages,past:h.past,unread:h.unread,crowd:d.content&&d.content.crowd},tripsByShow:h.tripsByShow||[],uploads:[]};},
+    board:function(d){var b=d.board||{};return {admin:true,site:d.site||{},plans:(b.plans||[]),ideas:(b.ideas||[]).filter(function(i){return i.status==='standby';}),log:b.log||[],checks:b.pages||[]};}
+  };
+  function older(action,p){
+    if(action==='login')return send('login',{}).then(function(d){bigRead=Promise.resolve(d);bigAt=Date.now();return READ.home(d);});
+    if(READ[action])return big().then(function(d){if(d.admin===false&&action!=='home')throw new Error('This page is for the site admin only.');return READ[action](d);});
+    var out;
+    if(action==='forumAction'&&KIND_OF[p.action||p.a])out=send(/^clear/.test(p.action||p.a)?'clearReports':'hideItem',{kind:KIND_OF[p.action||p.a],id:p.id});
+    else if(action==='groupNotice')out=p.check?big().then(function(d){return {audience:p.audience,count:d.hub.members};}):send('notice',{heading:p.heading,body:p.body,link:p.link});
+    else if(['replied','approveTrader','sendBackTrader','traderStatus','planStatus','addPlan','vote','schedule','log','check','publish','unpublish'].indexOf(action)>-1)out=send(action,p);
+    else return Promise.reject(new Error('Unknown request.'));
+    return out.then(function(r){if(!p.check||action==='check')bigRead=null;return r;});
+  }
+  if(VIA){
+    document.documentElement.classList.add('via');
+    // the volunteers have their own page on the site, /team-admin, until the new Wix page is in
+    if(window.TEAMAPI){window.TEAMAPI.LIVE=true;window.TEAMAPI.call=function(){return Promise.reject(new Error('Volunteers are on the Team Admin page for now.'));};}
   }
 
   /* ---------- states ---------- */
@@ -105,10 +156,11 @@
     b.disabled=true;call('login').then(function(h){b.disabled=false;openApp(h);}).catch(function(e){b.disabled=false;toast(e.message);});
   });
 
+  if(VIA)['members','emails','team'].forEach(function(k){var b=document.querySelector('#hqTabs [data-t='+k+']');b.remove();$('t-'+k).hidden=true;});
   var tabs=[].slice.call(document.querySelectorAll('#hqTabs [role=tab]'));
   var LOADERS={home:loadHomeTab,members:loadMembers,messages:loadMessages,emails:loadEmails,forum:loadForum,team:function(){},traders:loadTraders,hub:loadHub,pages:loadBoard,board:loadBoard};
   function pick(t,scroll,force){
-    if(!LOADERS[t])t='home';tab=t;
+    if(!LOADERS[t]||!tabs.some(function(b){return b.dataset.t===t;}))t='home';tab=t;
     tabs.forEach(function(b){var on=b.dataset.t===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;$('t-'+b.dataset.t).hidden=!on;});
     try{sessionStorage.setItem('ukagHqTab',t);}catch(e){}
     var on=tabs.filter(function(b){return b.dataset.t===t;})[0],strip=$('hqTabs');$('hqTitle').textContent=on.querySelector('span').textContent;
@@ -138,6 +190,7 @@
      A part that fails is named on the page with Try again, so Today never says "all clear" about something it could not read. */
   var HOUR=36e5,DAY=864e5;
   var SOURCES={forumQueue:'the forum reports',chats:'reported chats',inbox:'contact messages',emails:'the emails',team:'the volunteers',traders:'traders and adverts',hub:'programme photos'};
+  if(VIA)SOURCES={forumQueue:SOURCES.forumQueue,inbox:SOURCES.inbox,traders:'traders'};
   var BAYS={problem:'Reports and problems',people:'People waiting on me',check:'Ready for my decision'},BAY_TAB={problem:'Reports',people:'People',check:'Decisions'};
   var LATE={problem:12*HOUR,people:2*DAY,check:5*DAY};
   var got={},td={tab:'all',late:false,open:''},off={};
@@ -254,6 +307,7 @@
     var x=board.querySelector('.rw-x');
     if(x&&kept.length&&was===td.open){var f=x.querySelectorAll('input,select,textarea');if(f.length===kept.length){[].forEach.call(f,function(e,i){if(e.type==='checkbox')e.checked=kept[i];else e.value=kept[i];});if(focus>-1)f[focus].focus({preventScroll:true});}}
     // the menu counts
+    if(VIA){setDot('home',here.length);setDot('messages',S.home.attention.contactUnanswered);setDot('forum',all.filter(function(i){return /^fm:/.test(i.id);}).length);setDot('traders',all.filter(function(i){return /^tr:/.test(i.id);}).length);return;}
     var a=S.home.attention||{},n=function(re,back){var c=all.filter(function(i){return re.test(i.id);}).length;return c||back||0;};
     setDot('home',here.length);
     setDot('messages',got.inbox&&got.chats?n(/^(in|chat):/):a.contactUnanswered);setDot('emails',got.emails==='ok'?n(/^em:/):a.emailsFailed);
@@ -262,6 +316,7 @@
   }
   // reads every part once. Traders and programme photos are only read when the site says something is waiting there
   function checkSite(only){
+    if(VIA&&!only)bigRead=bigAt&&Date.now()-bigAt<4000?bigRead:null;
     var a=(S.home&&S.home.attention)||{},want=function(k){return !only||only.indexOf(k)>-1;};
     Object.keys(SOURCES).forEach(function(k){if(want(k))delete got[k];});
     if(want('forumQueue'))loadForumQueue();if(want('chats'))loadChats();if(want('inbox'))loadInbox();if(want('emails'))loadMailList();
@@ -292,10 +347,11 @@
   }
   function drawNotes(){
     var s=(S.home&&S.home.signups)||{},t=(S.command&&S.command.traffic)||null,site=(S.command&&S.command.site)||{},l=[];
-    if(s.week!=null)l.push([doBtn(plural(s.week,'new member')+' this week','data-go="members"','link'),num(s.members)+' members in all']);
+    if(s.week!=null)l.push([VIA?'<b>'+plural(s.week,'new member')+' this week</b>':doBtn(plural(s.week,'new member')+' this week','data-go="members"','link'),num(s.members)+' members in all']);
     if(t&&t.known)l.push(['<b>'+num(t.TOTAL_SESSIONS?t.TOTAL_SESSIONS.total:null)+' visits in 30 days</b>','From Wix Analytics, '+num(t.TOTAL_UNIQUE_VISITORS?t.TOTAL_UNIQUE_VISITORS.total:null)+' visitors']);
     else if(S.command)l.push(['<b>Visits are not available</b>',(t&&t.note)||'Wix did not send any figures.']);
     if(site.known)l.push([doBtn(site.live?'The site is live':'The site is offline','data-go="pages"','link'),'Publishing is on the Pages page']);
+    if(VIA)l.push(['<a href="'+SITE+'/team-admin" target="_top">Volunteers are on Team Admin</a>','Members, emails, adverts, reported chats, held posts and programme photos are not checked here yet. They need the Wix update.']);
     $('homeNotes').innerHTML=l.map(function(x){return '<li>'+x[0]+'<span>'+esc(x[1])+'</span></li>';}).join('')||'<li class="mute">Loading</li>';
   }
   // after any action: fresh counts for the menu and Today
@@ -476,8 +532,8 @@
   function loadForum(){
     loading($('fmQueue'),'Loading');loading($('fmThreads'),'Loading');loading($('fmPeople'),'Loading');loading($('fmPhotos'),'Loading');
     call('forumAdmin').then(function(f){S.forum=f;var c=f.counts||{};
-      $('fmTiles').innerHTML=tiles([[c.profiles,'Forum profiles'],[c.threads,'Threads'],[c.photos,'Photos'],[c.comments,'Replies'],[c.likes,'Likes'],[c.blocked,'Blocked',c.blocked>0]]);
-      drawThreads();drawPeople();drawPhotos();
+      $('fmTiles').innerHTML=tiles([[c.profiles,'Forum profiles'],[c.threads,'Threads'],[c.photos,'Photos'],[c.comments,'Replies'],[c.likes,'Likes'],[c.blocked,'Blocked',c.blocked>0]].slice(0,VIA?5:6));
+      if(VIA)return;drawThreads();drawPeople();drawPhotos();
     }).catch(function(e){oops($('fmThreads'),e,'forum');$('fmPeople').innerHTML=$('fmPhotos').innerHTML='';});
     return loadForumQueue();
   }
@@ -548,7 +604,7 @@
       [rows.filter(function(x){return !x.isNew&&x.changes&&x.changes.length;}).length,'Changes to check',false,'var(--navy)'],
       [t.founding?t.founding.taken+' of '+t.founding.total:'?','Founding places',false,'var(--purple)'],
       [ads.filter(function(x){return x.stage==='new'||x.stage==='artwork';}).length,'Bookings to answer',false,'var(--purple)']
-    ]);
+    ].slice(0,VIA?4:5));
     if(t.error)oops($('tr-apps'),t.error,'traders');else if(t.admin===false)oops($('tr-apps'),'This page is for the site admin only.');
     else $('tr-apps').innerHTML=(t.queue||[]).length?t.queue.map(traderCard).join(''):'<div class="clear"><b>All clear.</b> No trader applications or changes waiting.</div>';
     if(t.error||t.admin===false)$('tr-list').innerHTML='';
@@ -575,7 +631,7 @@
       '<p class="meta">'+esc([x.town,CAT[x.cat]||x.cat,x.contactName,x.contactEmail,'sent '+ago(x.submittedDate)].filter(Boolean).join(', '))+'</p>'+
       (x.requestedPlan?'<p class="meta">Asked for: '+esc(PLAN[x.requestedPlan]||x.requestedPlan)+'</p>':'')+
       (x.shows&&x.shows.length?'<p class="meta">Shows: '+esc(x.shows.map(function(s){return s.name;}).join(', '))+'</p>':'')+
-      (x.isNew&&x.about?'<div class="txt">'+esc(x.about)+'</div>':'')+
+      (x.note?'<p class="meta">'+esc(x.note)+' <a href="'+SITE+'/trader-admin" target="_top">Trader Admin</a></p>':'')+(x.isNew&&x.about?'<div class="txt">'+esc(x.about)+'</div>':'')+
       (x.changes&&x.changes.length?'<ul class="line-list" style="margin-top:8px">'+x.changes.map(function(c){return '<li><div><b>'+esc(FIELD[c.field]||c.field)+'</b><small>Was: '+esc(show(c.was)||'empty')+'</small><small>Now: '+esc(show(c.now)||'empty')+'</small></div></li>';}).join('')+'</ul>':'')+
       '<div class="acts"><button type="button" class="go" data-do="approveTrader" data-id="'+esc(x.id)+'">'+(x.isNew?'Approve':'Approve the changes')+'</button><button type="button" data-do="openBack" data-id="'+esc(x.id)+'">Send back</button></div>'+
       '<div hidden data-back="'+esc(x.id)+'"><label class="mute" style="display:block;font-size:15px;margin-top:10px">What should they change? This goes to them by email.<textarea class="inp" maxlength="500"></textarea></label><div class="acts" style="margin-top:8px"><button type="button" class="no" data-do="sendBack" data-id="'+esc(x.id)+'">Send it back</button></div></div></article>';
@@ -637,7 +693,6 @@
   var EDITORS=[
     [SITE+'/team-admin','Old Team Admin','The volunteer queue on its own page','var(--teal)'],
     [SITE+'/trader-admin','Trader Admin','Trader applications, listings and payments','var(--navy)'],
-    [SITE+'/site-admin?view=command','Command Centre','The old command centre, with site traffic','var(--purple)'],
     [SITE+'/site-admin?view=board','Departures Board','Plans, ideas and page checks in the board design','var(--red)']
   ];
   var LINKS=[
