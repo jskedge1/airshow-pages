@@ -6,7 +6,6 @@ import { reset, world } from "./wix-stand-ins.mjs";
 
 const care = await import("backend/care.web");
 const core = await import("backend/care-core");
-const team = await import("backend/team.web");
 const hq = await import("backend/hq.web");
 
 const KIM = "a1b2c3d4-0000-4000-8000-000000000001";
@@ -91,7 +90,7 @@ test("yes needs the 18 or over tick, works once, and starts the month", async ()
 });
 
 test("volunteering stays shut until the second yes, at least 30 days after the first", async () => {
-  const on = async () => { asJack(); return team.setVolunteer({ id: KIM, a: "on" }); };
+  const on = async () => { asJack(); return care.setVolunteerSafely({ id: KIM, a: "on" }); };
   world.tables.TeamVolunteers = new Map([["v1", { _id: "v1", memberId: KIM, name: "Kim Surname", first: "Kim", status: "waiting", roles: [], shows: [], joined: new Date(), _createdDate: new Date() }]]);
   bad(await on(), /do not know if Kim is 18/);
   const link = await asked();
@@ -114,6 +113,34 @@ test("volunteering stays shut until the second yes, at least 30 days after the f
   good(await on());
   // still no private chat, whatever the parent says
   bad(await hq.sendMemberMessage({ memberId: KIM, body: "Hello" }), /under 18/);
+});
+
+test("two visits at the same moment send the month email once, and a failed one is tried again", async () => {
+  const link = await asked();
+  good(await care.answerParentLink({ link, answer: "yes", adult: true }));
+  const later = new Date(Date.now() + 31 * DAY);
+  world.emailFails = () => new Error("down");
+  assert.equal(await core.runCare(later), 0);
+  assert.equal(row(KIM).parentState, "yes");
+  world.emailFails = null;
+  const sent = await Promise.all([core.runCare(later), core.runCare(later), core.runCare(later)]);
+  assert.equal(sent.reduce((a, b) => a + b), 1);
+  assert.equal(world.emails.length, 2);
+  good(await care.seeParentLink({ link: linkIn(world.emails[1]) }));
+});
+
+test("someone who is not the admin can't switch a volunteer on", async () => {
+  world.tables.TeamVolunteers = new Map([["v1", { _id: "v1", memberId: KIM, name: "Kim", status: "waiting" }]]);
+  as(KIM);
+  good(await care.sayMyAge({ says: "adult" }));
+  bad(await care.setVolunteerSafely({ id: KIM, a: "on" }), /admin only/);
+  as(PAT);
+  good(await care.sayMyAge({ says: "teen" }));
+  as(KIM);
+  const r = await care.setVolunteerSafely({ id: PAT, a: "on" });
+  assert.equal(r.ok, false);
+  assert.doesNotMatch(r.error, /18|parent/, "it must not say who is under 18");
+  assert.equal(world.tables.TeamVolunteers.get("v1").status, "waiting");
 });
 
 test("a no pauses them, deletes the parent's details and can't be got round with another address", async () => {

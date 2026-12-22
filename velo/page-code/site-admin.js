@@ -11,9 +11,10 @@ import { getCommand, hideForumItem, clearForumReports, sendMemberNotice, markRep
 import { getBoard, setPlanStatus, addPlan, addIdea, voteIdea, scheduleIdea, addLogEntry, setCheck, publishSite, unpublishSite } from 'backend/admin.web';
 import { getAdmin, approveTrader, sendBackTrader, setTraderStatus, markChecked } from 'backend/traders.web';
 import { getAdverts, acceptAdvert, declineAdvert, approveArtwork, askForChanges, resendEmail, sendPaymentLink, markPaidByHand } from 'backend/business.web';
-import { getTeamAdmin, decideTeamWork, setVolunteer, addTeamRequest, finishTeamRequest, moveTeamRequestUp, saveTeamNote } from 'backend/team.web';
+import { getTeamAdmin, decideTeamWork, addTeamRequest, finishTeamRequest, moveTeamRequestUp, saveTeamNote } from 'backend/team.web';
 import { adminOverview, adminAction } from 'backend/forum.web';
 import { getAdminHome, getMembersAdmin, sendGroupNotice, getInbox, getEmailLog, getForumAdmin, restoreForumItem, setForumBlocked, getHubAdmin, decideUpload, sendMemberMessage, getMyChats, getMyChat, setMemberAge, getYoungMembers, getReportedChats, clearChatReported } from 'backend/hq.web';
+import { setVolunteerSafely } from 'backend/care.web';
 import { authentication } from 'wix-members-frontend';
 import wixLocation from 'wix-location-frontend';
 
@@ -89,7 +90,7 @@ const TEAM = {
   admin: () => getTeamAdmin(),
   login: () => login(() => getTeamAdmin()),
   decide: (p) => decideTeamWork(p),
-  vol: (p) => setVolunteer(p),
+  vol: (p) => setVolunteerSafely(p),
   addReq: (p) => addTeamRequest(p),
   doneReq: (p) => finishTeamRequest(p),
   upReq: (p) => moveTeamRequestUp(p),

@@ -11,7 +11,6 @@ import wixData from "wix-data";
 import { currentMember } from "wix-members-backend";
 import { mediaManager } from "wix-media-backend";
 import { triggeredEmails, contacts } from "wix-crm-backend";
-import { volunteerStop } from "backend/care-core";
 
 // Triggered email IDs, from the Wix dashboard (Marketing, Triggered Emails, or Developer Tools, Triggered Emails).
 // Leave an ID empty and that email is skipped quietly. The variables each template uses are in the README.
@@ -462,9 +461,6 @@ export const setVolunteer = webMethod(Permissions.SiteMember, (input) => wrap(as
   const vol = await findOne(C.vols, "memberId", clean(String(i.id || ""), 60));
   if (!vol) fail("That volunteer could not be found.");
   const wasWaiting = vol.status === "waiting";
-  // under 18s need a parent or carer's yes first, and another a month later (backend/care-core.js)
-  const stop = i.a === "on" ? await volunteerStop(vol.memberId, vol.first || vol.name) : "";
-  if (stop) fail(stop);
   if (i.a === "on") { vol.status = "active"; await addLog(`${vol.name} switched on as a volunteer`); await adminLog(`${vol.name} switched on as a volunteer`, "Added"); }
   else if (i.a === "pause") { vol.status = "paused"; await addLog(`${vol.name} paused`); }
   else if (i.a === "later") {

@@ -14,7 +14,7 @@ import { Permissions, webMethod } from "wix-web-module";
 import wixData from "wix-data";
 import { currentMember } from "wix-members-backend";
 import { getSecret } from "wix-secrets-backend";
-import { agesOf, careView, listYoung, markAge, rowsFor } from "backend/care-core";
+import { agesOf, careTick, careView, listYoung, markAge, rowsFor } from "backend/care-core";
 
 const ADMIN_ROLE_ID = "00000000-0000-0000-0000-000000000001";
 const ADMIN_LOGIN_SECRET = "adminLoginEmail";
@@ -245,6 +245,7 @@ export const getAdminHome = webMethod(Permissions.Anyone, () => wrap(async () =>
   const a = await access();
   if (!a.member) return { loggedIn: false, admin: false };
   if (!a.admin) return { loggedIn: true, admin: false };
+  await careTick();
   const now = Date.now();
   const weekStart = startOfWeek(new Date());
   const monthStart = new Date(now - 30 * DAY);

@@ -9,7 +9,6 @@ import { emailWritten, sendEmail, sendOnce } from "backend/business-mail";
 import { askForPayment, askJackToCheck, checkPayment, checkSpareLinks, findPayment, linksToWatch, repairPaid } from "backend/business-pay";
 import { finishSignUp, tellAboutEnquiry } from "backend/business-signup";
 import { COLLECTION, OPTS, change, findAll } from "backend/business-store";
-import { runCare } from "backend/care-core";
 
 // One problem record must not stop the rest. Each is read again just before its turn, because somebody may have
 // changed it since the list was made, and saving an old copy would undo that.
@@ -101,7 +100,7 @@ async function traders(now) {
 
 export async function runBusinessJobs() {
   const now = new Date();
-  for (const part of [payments, adverts, traders, runCare]) {
+  for (const part of [payments, adverts, traders]) {
     try {
       await part(now);
     } catch (e) {

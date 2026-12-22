@@ -1,5 +1,6 @@
 // backend/care-core.js
-// Age and parent checks for members under 18 (22 Dec 2026). Used by care.web.js, hq.web.js, team.web.js and care-jobs.js.
+// Age and parent checks for members under 18 (22 Dec 2026). Used by care.web.js and hq.web.js.
+// It stands on its own on purpose: no other backend file on the site has to change for it to work.
 //
 // The rules, as Jack set them:
 //   * private chat with him is for 18 and over. Under 18s can only email him
@@ -13,8 +14,12 @@
 //   parentName, parentEmail, parentState, tokenHash, askedOn, yesOn, clearedOn, asks
 // parentState: "" none, "asked", "yes" (said yes, month running), "again" (second email sent), "ok" (cleared), "no", "lapsed"
 import wixData from "wix-data";
-import { SITE, cleanEmail, cleanLine, hashToken, isToken, layoutEmail, makeToken } from "backend/business-core";
-import { sendPlain } from "backend/business-mail";
+import { createHash, randomBytes } from "crypto";
+import { emailTransmissions } from "@wix/email-transmissions";
+import { auth } from "@wix/essentials";
+
+const SITE = "https://www.ukairshowguide.co.uk/";
+const PUBLIC_EMAIL = "contactus@ukairshowguide.co.uk";
 
 const OPTS = { suppressAuth: true, consistentRead: true };
 const CARE = "MemberCare";
@@ -24,11 +29,87 @@ const DAY = 864e5;
 export const MONTH_DAYS = 30;
 export const ANSWER_DAYS = 14;
 const MAX_ASKS = 3;
+const EMAILS_A_DAY = 30; // the site shares one monthly allowance with the trader and advert emails
 
 // Throwaway inboxes that anyone can open. A short list of the common ones, not every one there is.
 const THROWAWAY = /@(mailinator|guerrillamail|guerrillamailblock|sharklasers|10minutemail|tempmail|temp-mail|yopmail|trashmail|getnada|dispostable|maildrop|throwawaymail|fakeinbox|mintemail|moakt|emailondeck)\./;
 
 export const careFail = (message) => { throw { careMessage: message }; };
+
+/* ---------- small helpers ---------- */
+
+const escapeHtml = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const cleanLine = (v, max) => String(typeof v === "string" ? v : "").replace(/[\u0000-\u001f\u007f\s]+/g, " ").trim().slice(0, max);
+const hashToken = (token) => createHash("sha256").update(String(token)).digest("hex");
+const isToken = (v) => typeof v === "string" && /^[0-9a-f]{64}$/.test(v);
+
+// Only the hash is ever saved, so nobody reading the collection can open a parent's link.
+function makeToken() {
+  const token = randomBytes(32).toString("hex");
+  return { token, hash: hashToken(token) };
+}
+
+function guidFrom(text) {
+  const h = createHash("sha256").update(text).digest("hex");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
+
+function cleanEmail(value) {
+  const v = cleanLine(value, 1000).toLowerCase();
+  return v.length <= 150 && /^[^\s@<>,;:"'()\\]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(v) ? v : "";
+}
+
+/* ---------- sending an email ---------- */
+
+// parts: strings are paragraphs, { list } points, { button, url } a button. Everything is escaped here.
+function layout({ subject, title, parts }) {
+  const font = "font-family:Barlow,Arial,Helvetica,sans-serif;";
+  const html = parts.map((p) => {
+    if (typeof p === "string") return `<p style="margin:0 0 16px;${font}font-size:17px;line-height:1.5;color:#13293C">${escapeHtml(p)}</p>`;
+    if (p.list) return `<ul style="margin:0 0 18px;padding:0 0 0 20px;${font}font-size:17px;line-height:1.5;color:#13293C">${p.list.map((x) => `<li style="margin:0 0 6px">${escapeHtml(x)}</li>`).join("")}</ul>`;
+    return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 22px"><tr><td bgcolor="#D74949" style="background:#D74949;border-radius:5px"><a href="${escapeHtml(p.url)}" style="display:inline-block;padding:14px 24px;${font}font-size:18px;font-weight:bold;color:#FFFFFF;text-decoration:none">${escapeHtml(p.button)}</a></td></tr></table>`;
+  }).join("");
+  const text = parts.map((p) => (typeof p === "string" ? p : p.list ? p.list.map((x) => `* ${x}`).join("\n") : `${p.button}:\n${p.url}`)).join("\n\n");
+  const foot = `The Big Guide to UK Airshows. Reply to this email or write to ${PUBLIC_EMAIL}.`;
+  return {
+    subject: cleanLine(subject, 200),
+    html: `<!DOCTYPE html><html lang="en-GB"><body style="margin:0;padding:0;background:#F2F4F5"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#F2F4F5"><tr><td align="center" style="padding:20px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#FFFFFF"><tr><td bgcolor="#13293C" style="background:#13293C;border-bottom:4px solid #32B4AF;padding:18px 24px;${font}font-size:17px;font-weight:bold;color:#FFFFFF">The Big Guide to UK Airshows</td></tr><tr><td style="padding:28px 24px 12px"><h1 style="margin:0 0 18px;${font}font-size:26px;line-height:1.2;font-weight:600;color:#13293C">${escapeHtml(title)}</h1>${html}</td></tr><tr><td style="padding:16px 24px 22px;border-top:1px solid #DCE1E4;${font}font-size:14px;line-height:1.5;color:#4E5D68">${escapeHtml(foot)}</td></tr></table></td></tr></table></body></html>`,
+    text: `${title}\n\n${text}\n\n${foot}\n`
+  };
+}
+
+// Returns true if it went. A private link never reaches the log.
+async function sendMail({ mail, toEmail, key }) {
+  const send = auth.elevate(emailTransmissions.sendEmailTransmission);
+  const message = {
+    emailSubject: mail.subject,
+    emailHtmlContent: mail.html,
+    emailTextContent: mail.text,
+    senderName: "Jack at UK Airshow Guide",
+    senderEmailAddress: PUBLIC_EMAIL,
+    replyTo: { emailAddress: PUBLIC_EMAIL },
+    toRecipients: [{ emailAddress: toEmail }],
+    type: "TRANSACTIONAL"
+  };
+  const why = (e) => `${(e && e.message) || e} ${JSON.stringify((e && e.details) || "")}`.slice(0, 400).replace(/[0-9a-f]{64}/g, "[link]");
+  try {
+    let res;
+    try {
+      res = await send(message, { idempotencyKey: guidFrom(key) });
+    } catch (e) {
+      // until the sender address is verified in Wix, send from Wix's own address. Replies still come to the site
+      if (!/UNVERIFIED_SENDER/.test(why(e))) throw e;
+      delete message.senderEmailAddress;
+      res = await send(message, { idempotencyKey: guidFrom(key + " wix sender") });
+    }
+    const status = res && res.emailTransmission && res.emailTransmission.status;
+    if (status === "REJECTED" || status === "ABORTED") throw new Error(`Wix did not send it (${status}).`);
+    return true;
+  } catch (e) {
+    console.error("Parent email not sent", why(e));
+    return false;
+  }
+}
 
 /* ---------- reading ---------- */
 
@@ -132,12 +213,12 @@ const linkFor = (memberId, token) => `${SITE}my-profile?parent=${memberId}.${tok
 function parentMail(first, parentName, url, second) {
   const hello = `Hello ${parentName},`;
   return second
-    ? layoutEmail({
+    ? layout({
       subject: `One month check for ${first}, UK Airshow Guide`,
       title: "Still happy with this?",
       parts: [hello, `About a month ago you said you are the parent or carer of ${first}, and that they can take part in UK Airshow Guide. I check once more after a month, to make sure this is a real address that you still use.`, { button: "Answer yes or no", url }, `If you do not answer within ${ANSWER_DAYS} days, ${first} will not be able to volunteer.`, "Jack Skedge, UK Airshow Guide"]
     })
-    : layoutEmail({
+    : layout({
       subject: `${first} gave me your email address, UK Airshow Guide`,
       title: "Are you their parent or carer?",
       parts: [hello, `I'm Jack, and I run UK Airshow Guide, a website that helps people plan a day at an airshow. ${first} has an account, says they are under 18, and gave me this address as their parent or carer's.`, "Please tell me if that is right, and if you are happy for them to take part.",
@@ -166,9 +247,11 @@ export async function askParent(member, input) {
   // an address that already belongs to another member who is under 18 can't be the parent
   const { items } = await wixData.query(MEMBERS).eq("loginEmail", parentEmail).limit(1).find(OPTS);
   if (items[0] && ageOf((await rowsFor([items[0]._id]))[items[0]._id]) === "young") careFail("I can't use that address. Please give the one your parent or carer really uses.");
+  const today = await wixData.query(CARE).ge("askedOn", new Date(Date.now() - DAY)).count(OPTS);
+  if (today >= EMAILS_A_DAY) careFail("I have sent as many of these as I can today. Please try again tomorrow.");
   const { token, hash } = makeToken();
   await save(id, { parentName, parentEmail, parentState: "asked", tokenHash: hash, askedOn: new Date(), asks: (row.asks || 0) + 1, yesOn: null, clearedOn: null });
-  if (!(await sendPlain({ mail: parentMail(firstOf(member), parentName, linkFor(id, token), false), toEmail: parentEmail, key: hash }))) {
+  if (!(await sendMail({ mail: parentMail(firstOf(member), parentName, linkFor(id, token), false), toEmail: parentEmail, key: hash }))) {
     await save(id, { parentState: "", tokenHash: "", parentEmail: "", askedOn: null, asks: row.asks || 0 });
     careFail("The email could not be sent. Please try again later, or ask your parent or carer to email me.");
   }
@@ -215,7 +298,26 @@ async function pauseVolunteer(memberId) {
   await Promise.all(items.filter((v) => v.status === "active").map((v) => wixData.update(VOLS, Object.assign({}, v, { status: "paused" }), OPTS)));
 }
 
-/* ---------- every hour ---------- */
+/* ---------- the month check ---------- */
+
+// Runs whenever somebody opens My Profile or Jack opens the admin, so it needs no scheduled job on the site.
+export async function careTick() {
+  try {
+    await runCare(new Date());
+  } catch (e) {
+    console.error("The month check did not run", (e && e.message) || e);
+  }
+}
+
+// Adding a row with a fixed id only works once, so two visits at the same moment can't send the email twice.
+async function onlyOnce(id) {
+  try {
+    await wixData.insert(CARE, { _id: id, title: "Month email sent", memberId: "", says: "", age: "", parentState: "" }, OPTS);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
 
 // Sends the one month email when it is due, and lets go of addresses nobody answered from.
 export async function runCare(now) {
@@ -226,11 +328,16 @@ export async function runCare(now) {
       const waited = (d) => (now.getTime() - new Date(d).getTime()) / DAY;
       if (row.parentState === "yes") {
         if (now < monthDue(row) || sent >= 20) continue;
+        const once = guidFrom(`month ${row.memberId} ${new Date(row.yesOn).toISOString()}`);
+        if (!(await onlyOnce(once))) continue;
         const { token, hash } = makeToken();
         const first = firstOf(await memberById(row.memberId));
         await save(row.memberId, { parentState: "again", tokenHash: hash, askedOn: now });
-        if (await sendPlain({ mail: parentMail(first, row.parentName, linkFor(row.memberId, token), true), toEmail: row.parentEmail, key: hash })) sent++;
-        else await save(row.memberId, { parentState: "yes", tokenHash: "", askedOn: row.askedOn });
+        if (await sendMail({ mail: parentMail(first, row.parentName, linkFor(row.memberId, token), true), toEmail: row.parentEmail, key: hash })) sent++;
+        else {
+          await save(row.memberId, { parentState: "yes", tokenHash: "", askedOn: row.askedOn });
+          await wixData.remove(CARE, once, OPTS); // so the next visit tries again
+        }
       } else if (waited(row.askedOn) > ANSWER_DAYS) {
         await save(row.memberId, { parentState: "lapsed", tokenHash: "", parentEmail: "", parentName: "", yesOn: null });
       }
