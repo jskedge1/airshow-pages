@@ -1,4 +1,4 @@
-/* Site Admin HQ (15 Dec 2026). Jack's one admin home on the hidden, members only Wix page /site-admin.
+/* Site Admin HQ (15 Dec 2026, control room look and Today 22 Dec 2026). Jack's one admin home on the hidden, members only Wix page /site-admin.
    Inside ukairshowguide.co.uk every request goes by postMessage (source "ukag-hq") to the page code
    velo/page-code/site-admin.js, which checks the action against its list and calls the backend.
    Opened anywhere else (GitHub Pages, a Claude preview) it answers from the made up example data in hq-demo.js.
@@ -8,7 +8,10 @@
   'use strict';
   var SOURCE='ukag-hq';
   var host='';try{host=document.referrer+' '+(location.ancestorOrigins?[].join.call(location.ancestorOrigins,' '):'');}catch(e){}
-  var LIVE=window.parent!==window&&/ukairshowguide|wixsite|wixstudio|editorx|wix\.com|filesusr/i.test(host);
+  // VIA: opened through admin/command.html, the address the Wix page used before the HQ (see "the older Wix page" below)
+  var VIA=window.parent!==window&&/[?&]via=command(&|$)/.test(location.search||'');
+  var LIVE=VIA||(window.parent!==window&&/ukairshowguide|wixsite|wixstudio|editorx|wix\.com|filesusr/i.test(host));
+  if(VIA)SOURCE='ukag-command';
   var SITE='https://www.ukairshowguide.co.uk';
   var DASH='https://manage.wix.com/dashboard/073f6961-6a1c-4313-a30e-a850cc8c3512';
 
@@ -43,11 +46,59 @@
   });
   function call(action,payload){
     if(!LIVE)return window.HQDEMO?window.HQDEMO.answer(action,payload||{}):Promise.reject(new Error('The example data did not load.'));
+    return VIA?older(action,payload||{}):send(action,payload);
+  }
+  function send(action,payload){
     return new Promise(function(resolve,reject){
       var id='h'+(++seq);waiting[id]={resolve:resolve,reject:reject};
       try{window.parent.postMessage({source:SOURCE,id:id,action:action,payload:payload||{}},'*');}catch(e){}
       setTimeout(function(){if(waiting[id]){delete waiting[id];reject(new Error('The site admin could not reach the site. Please refresh and try again.'));}},action==='login'?600000:45000);
     });
+  }
+
+  /* ---------- the older Wix page (22 Dec 2026) ----------
+     Until velo/page-code/site-admin.js and velo/backend/hq.web.js are pasted into Wix, /site-admin only knows the old
+     Command Centre: one big read ('command') and its own list of actions. This turns that read into the answers the pages
+     here expect. Parts it cannot read are left out of the menu and named on Today, never shown as empty. */
+  var bigRead=null,bigAt=0;
+  function big(){if(!bigRead||Date.now()-bigAt>20000){bigAt=Date.now();bigRead=send('command',{});bigRead.catch(function(){bigRead=null;});}return bigRead;}
+  var KIND_OF={removeThread:'thread',removeGalleryPhoto:'photo',removeComment:'comment',clearThreadReports:'thread',clearGalleryReports:'photo',clearCommentReports:'comment'};
+  var READ={
+    home:function(d){
+      if(d.admin===false)return {loggedIn:true,admin:false};
+      var f=d.forum||{},t=d.traders||{},h=d.hub||{},c=d.content||{},q=t.queue||[];
+      return {loggedIn:true,admin:true,first:'Jack',unansweredDays:60,attention:{forumReports:(f.reported||[]).length,groupsWaiting:f.pendingGroups,traderApplications:t.pending,traderChanges:q.filter(function(x){return !x.isNew;}).length,
+        contactUnanswered:(c.questions||[]).filter(function(x){return !x.repliedOn&&x.email;}).length,uploadsWaiting:c.uploadsHeld},
+        signups:{members:h.members,week:h.membersWeek,profiles:f.profiles,traders:t.live,tripGroups:h.groups}};
+    },
+    command:function(d){return d;},
+    inbox:function(d){var l=(d.content&&d.content.questions)||[];return {list:l,waiting:l.filter(function(x){return !x.repliedOn&&x.email;}).length};},
+    forumMod:function(d){
+      function of(k){return ((d.forum&&d.forum.reported)||[]).filter(function(x){return x.kind===k;}).map(function(x){return {id:x.id,title:x.title,body:k==='comment'?x.title:'',authorName:x.by,reportCount:x.reports,reportReasons:x.reasons};});}
+      return {pendingPosts:[],pendingGroups:[],reportedThreads:of('thread'),reportedPhotos:of('photo'),reportedComments:of('comment')};
+    },
+    forumAdmin:function(d){var f=d.forum||{};return {counts:{profiles:f.profiles,threads:f.threads,photos:f.photos,comments:f.comments,likes:f.likes,blocked:null}};},
+    traderAdmin:function(d){var t=d.traders||{};return {admin:true,founding:t.founding,
+      queue:(t.queue||[]).map(function(x){return {id:x.id,name:x.name,town:x.town,cat:x.category,requestedPlan:x.requestedPlan,isNew:x.isNew,submittedDate:x.submitted,note:x.isNew?'Open Trader Admin to see the whole listing.':'Open Trader Admin to see what they changed before approving.'};}),
+      traders:(t.list||[]).map(function(x){var w=(t.queue||[]).filter(function(y){return y.id===x.id;})[0];return {id:x.id,name:x.name,town:x.town,status:x.status,plan:x.plan,founding:x.founding,isNew:x.status==='pending',changes:w&&!w.isNew?[1]:[]};})};},
+    adverts:function(){return {admin:true,adverts:[],payments:[],packages:[]};},
+    hubAdmin:function(d){var h=d.hub||{};return {counts:{trips:h.trips,mustSee:h.mustSee,hangar:h.hangar,groups:h.groups,groupMessages:h.groupMessages,past:h.past,unread:h.unread,crowd:d.content&&d.content.crowd},tripsByShow:h.tripsByShow||[],uploads:[]};},
+    board:function(d){var b=d.board||{};return {admin:true,site:d.site||{},plans:(b.plans||[]),ideas:(b.ideas||[]).filter(function(i){return i.status==='standby';}),log:b.log||[],checks:b.pages||[]};}
+  };
+  function older(action,p){
+    if(action==='login')return send('login',{}).then(function(d){bigRead=Promise.resolve(d);bigAt=Date.now();return READ.home(d);});
+    if(READ[action])return big().then(function(d){if(d.admin===false&&action!=='home')throw new Error('This page is for the site admin only.');return READ[action](d);});
+    var out;
+    if(action==='forumAction'&&KIND_OF[p.action||p.a])out=send(/^clear/.test(p.action||p.a)?'clearReports':'hideItem',{kind:KIND_OF[p.action||p.a],id:p.id});
+    else if(action==='groupNotice')out=p.check?big().then(function(d){return {audience:p.audience,count:d.hub.members};}):send('notice',{heading:p.heading,body:p.body,link:p.link});
+    else if(['replied','approveTrader','sendBackTrader','traderStatus','planStatus','addPlan','vote','schedule','log','check','publish','unpublish'].indexOf(action)>-1)out=send(action,p);
+    else return Promise.reject(new Error('Unknown request.'));
+    return out.then(function(r){if(!p.check||action==='check')bigRead=null;return r;});
+  }
+  if(VIA){
+    document.documentElement.classList.add('via');
+    // the volunteers have their own page on the site, /team-admin, until the new Wix page is in
+    if(window.TEAMAPI){window.TEAMAPI.LIVE=true;window.TEAMAPI.call=function(){return Promise.reject(new Error('Volunteers are on the Team Admin page for now.'));};}
   }
 
   /* ---------- states ---------- */
@@ -98,25 +149,35 @@
     if(!h||!h.loggedIn)return showLocked('Log in with my admin account to open the site admin.');
     if(!h.admin)return showLocked('This account is not the site admin. Log out, then log in with my admin account.');
     $('hqBoot').hidden=true;$('hqLocked').hidden=true;$('hqApp').hidden=false;
-    loaded={};S.home=h;renderHome();pick(tab,false,true);
+    loaded={};S.home=h;renderHome();checkSite();pick(tab,false,true);
   }
   $('hqLogin').addEventListener('click',function(){
     var b=this;if(b.dataset.retry){boot();return;}
     b.disabled=true;call('login').then(function(h){b.disabled=false;openApp(h);}).catch(function(e){b.disabled=false;toast(e.message);});
   });
 
+  if(VIA)['members','emails','team'].forEach(function(k){var b=document.querySelector('#hqTabs [data-t='+k+']');b.remove();$('t-'+k).hidden=true;});
   var tabs=[].slice.call(document.querySelectorAll('#hqTabs [role=tab]'));
   var LOADERS={home:loadHomeTab,members:loadMembers,messages:loadMessages,emails:loadEmails,forum:loadForum,team:function(){},traders:loadTraders,hub:loadHub,pages:loadBoard,board:loadBoard};
   function pick(t,scroll,force){
-    if(!LOADERS[t])t='home';tab=t;
+    if(!LOADERS[t]||!tabs.some(function(b){return b.dataset.t===t;}))t='home';tab=t;
     tabs.forEach(function(b){var on=b.dataset.t===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;$('t-'+b.dataset.t).hidden=!on;});
     try{sessionStorage.setItem('ukagHqTab',t);}catch(e){}
-    if(force||!loaded[t]){loaded[t]=true;LOADERS[t]();}
-    if(scroll){var bar=document.querySelector('.tabbar');window.scrollTo({top:bar.offsetTop,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
+    var on=tabs.filter(function(b){return b.dataset.t===t;})[0],strip=$('hqTabs');$('hqTitle').textContent=on.querySelector('span').textContent;
+    if(strip.scrollWidth>strip.clientWidth)strip.scrollLeft=on.offsetLeft-strip.offsetLeft-40;
+    if(force||!loaded[t]){loaded[t]=LOADERS[t]()||true;}
+    if(scroll)window.scrollTo(0,0);
   }
+  // brings one part of a page into view, and again once the page's lists have loaded above it
+  function bringUp(el,focus){
+    el.scrollIntoView({block:'center'});if(focus)el.focus({preventScroll:true});
+    Promise.resolve(loaded[tab]).then(function(){setTimeout(function(){if(!focus||document.activeElement===el)el.scrollIntoView({block:'center'});},60);});
+  }
+  // the admin sits in a tall box on the site, so messages show beside the last tap, which is always on screen
+  if(LIVE){document.documentElement.classList.add('boxed');document.addEventListener('click',function(e){if(e.clientY)document.documentElement.style.setProperty('--tap',Math.round(e.clientY)+'px');},true);}
   tabs.forEach(function(b,i){
     b.addEventListener('click',function(){pick(b.dataset.t,true);});
-    b.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(n){e.preventDefault();pick(n.dataset.t);n.focus();}});
+    b.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=tabs[(i+1)%tabs.length];if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=tabs[(i-1+tabs.length)%tabs.length];if(n){e.preventDefault();pick(n.dataset.t);n.focus({preventScroll:true});}});
   });
   try{tab=sessionStorage.getItem('ukagHqTab')||'home';}catch(e){}
   var hashTab=(location.hash||'').slice(1);if(LOADERS[hashTab])tab=hashTab;
@@ -124,50 +185,199 @@
   if(LIVE)$('demoBar').hidden=true;
   $('resetDemo').addEventListener('click',function(){if(window.HQDEMO)window.HQDEMO.reset().then(function(){S={};boot();toast('Example data reset');});});
 
-  /* ---------- home ---------- */
-  var WANTS=[
-    ['contactUnanswered','messages','Contact messages waiting','Not answered yet, from the last {d} days','var(--red)'],
-    ['forumReports','forum','Forum reports','Reported threads, photos and replies','var(--red)'],
-    ['emailsFailed','emails','Emails that did not go','Failed, or held back for me','var(--red)'],
-    ['volunteerSignups','team','Volunteers asking to join','New sign ups for the team','var(--teal)'],
-    ['volunteerWork','team','Volunteer work to check','Photos, reviews and tips sent in','var(--teal)'],
-    ['traderApplications','traders','Trader applications','New traders waiting to go live','var(--navy)'],
-    ['traderChanges','traders','Trader changes','Live traders who changed their listing','var(--navy)'],
-    ['advertBookings','traders','Advert bookings','New bookings and artwork to check','var(--purple)'],
-    ['groupsWaiting','forum','Forum group ideas','Suggested by members','var(--purple)'],
-    ['uploadsWaiting','hub','Show Day programme photos','Held by the automatic check, or flagged','var(--sky)']
-  ];
+  /* ---------- today: one list of everything waiting (22 Dec 2026) ----------
+     Each part of the site is read by the same loader its own page uses. A loader reports to checked(), and Today redraws.
+     A part that fails is named on the page with Try again, so Today never says "all clear" about something it could not read. */
+  var HOUR=36e5,DAY=864e5;
+  var SOURCES={forumQueue:'the forum reports',chats:'reported chats',inbox:'contact messages',emails:'the emails',team:'the volunteers',traders:'traders and adverts',hub:'programme photos'};
+  if(VIA)SOURCES={forumQueue:SOURCES.forumQueue,inbox:SOURCES.inbox,traders:'traders'};
+  var BAYS={problem:'Reports and problems',people:'People waiting on me',check:'Ready for my decision'},BAY_TAB={problem:'Reports',people:'People',check:'Decisions'};
+  var LATE={problem:12*HOUR,people:2*DAY,check:5*DAY};
+  var got={},td={tab:'all',late:false,open:''},off={};
+  try{off=JSON.parse(localStorage.getItem('ukagHqLater')||'{}')||{};}catch(e){off={};}
+  function saveOff(){try{localStorage.setItem('ukagHqLater',JSON.stringify(off));}catch(e){}}
+  function checked(k,ok){got[k]=ok?'ok':'bad';drawToday();}
   function setDot(id,n){var d=$('d-'+id);if(!d)return;d.hidden=!n;d.textContent=n?num(n):'';}
-  function renderHome(){
-    var h=S.home,a=h.attention||{},s=h.signups||{},total=0;
-    var list=WANTS.map(function(w){return {w:w,n:a[w[0]]};}).filter(function(x){return x.n;}).sort(function(x,y){return y.n-x.n;});
-    list.forEach(function(x){total+=x.n;});
-    var unknown=WANTS.filter(function(w){return a[w[0]]==null;}).map(function(w){return w[2].toLowerCase();});
-    $('hqHello').textContent=(h.first?'Hello '+h.first+'. ':'')+(total?plural(total,'thing')+' '+(total===1?'needs':'need')+' me.':'Nothing needs me right now.');
-    $('homeWant').innerHTML=(list.length?list.map(function(x){var w=x.w;
-      return '<div class="want" role="button" tabindex="0" data-go="'+w[1]+'" style="--wc:'+w[4]+'"><div class="n">'+num(x.n)+'</div><div><b>'+esc(w[2])+'</b><span>'+esc(w[3].replace('{d}',h.unansweredDays||60))+'</span></div><i aria-hidden="true">→</i></div>';
-    }).join(''):'<div class="clear"><b>All clear.</b> Nothing on the site is waiting for me.</div>')+
-      (unknown.length?'<p class="mute" style="font-size:15px;margin:10px 0 0">Could not count '+esc(unknown.join(', '))+' just now.</p>':'');
-    var rows=[['Members',s.members],['New this week',s.week],['New in 30 days',s.month],['Forum profiles',s.profiles],['Volunteers',s.volunteers],['Live traders',s.traders],['Advert bookings',s.adverts],['Trip groups',s.tripGroups]];
-    var html=rows.map(function(r){return '<div><span>'+esc(r[0])+'</span><b>'+num(r[1])+'</b></div>';}).join('');
-    $('homeSignups').innerHTML=html;$('hqStats').innerHTML=rows.slice(0,6).map(function(r){return '<div><span>'+esc(r[0])+'</span><b>'+num(r[1])+'</b></div>';}).join('');
-    setDot('home',total);setDot('messages',a.contactUnanswered);setDot('emails',a.emailsFailed);
-    setDot('forum',(a.forumReports||0)+(a.groupsWaiting||0));setDot('team',(a.volunteerSignups||0)+(a.volunteerWork||0));
-    setDot('traders',(a.traderApplications||0)+(a.traderChanges||0)+(a.advertBookings||0));setDot('hub',a.uploadsWaiting);
+
+  // the Volunteers page reads and changes the team itself (team-admin.js), so listen to its answers instead of asking twice
+  if(window.TEAMAPI){
+    var teamCall=window.TEAMAPI.call;
+    window.TEAMAPI.call=function(action,payload){
+      var p=teamCall.call(window.TEAMAPI,action,payload);
+      p.then(function(d){if(d&&d.vols&&Array.isArray(d.work)&&action!=='me'){S.team=d;checked('team',true);}},function(){if(action==='admin')checked('team',false);});
+      return p;
+    };
   }
-  // after any action: fresh counts for the header, the badges and Waiting For Me
+  function loadTeam(){if(!window.TEAMAPI){checked('team',false);return;}window.TEAMAPI.call('admin').catch(function(){});}
+
+  function doBtn(label,attrs,cls){return '<button type="button"'+(cls?' class="'+cls+'"':'')+' '+attrs+'>'+esc(label)+'</button>';}
+  function doing(name,id,more){return 'data-do="'+name+'" data-id="'+esc(id)+'"'+(more||'');}
+  function goTo(tab,at,label){return doBtn(label||'Open the full page','data-go="'+tab+'"'+(at?' data-at="'+at+'"':''));}
+  function sentence(t){t=String(t||'').trim();return t&&!/[.!?]$/.test(t)?t+'.':t;}
+
+  function todayItems(){
+    var l=[],m=S.mod||{},sinceInbox=Date.now()-((S.home&&S.home.unansweredDays)||60)*DAY;
+    function add(id,bay,kind,title,text,when,o){o=o||{};l.push({id:id,bay:bay,kind:kind,title:title||'Untitled',text:String(text||''),when:when||'',img:o.img||'',main:o.main,more:o.more||'',full:o.full||'',alarm:!!o.alarm});}
+    function forum(action,id){return doing('forumAction',id,' data-a="'+action+'"');}
+    (S.chats||[]).forEach(function(c){
+      var names=(c.people||[]).map(function(p){return p.name;}).join(' and ');
+      add('chat:'+c.id,'problem','Private chat, reported',names,(c.reportedBy?c.reportedBy+' reported it. ':'')+(c.reason||''),c.at,{alarm:true,main:doBtn('Read the report','data-td="open"','btn red'),
+        full:'<p class="txt">'+((c.messages||[]).map(function(x){return esc(x.from)+': '+esc(x.body);}).join('\n')||'No messages to show.')+'</p>',more:doBtn('Dealt with',doing('clearChat',c.id),'go')+goTo('messages','chatReports')});
+    });
+    [['reportedThreads','Forum thread','removeThread','clearThreadReports'],['reportedPhotos','Forum photo','removeGalleryPhoto','clearGalleryReports'],['reportedComments','Forum reply','removeComment','clearCommentReports']].forEach(function(k){
+      (m[k[0]]||[]).forEach(function(x){var r=(x.reportReasons||[]).slice(-3).join(', '),reply=k[0]==='reportedComments';
+        add('fm:'+x.id,'problem',k[1]+(x.reportCount?', '+plural(x.reportCount,'report'):', reported'),reply?'Reply by '+(x.authorName||'a member'):x.title,(x.authorName&&!reply?'By '+x.authorName+'. ':'')+(r?'Reported for: '+r+'. ':'')+(x.body||''),x.reportedAt||x.created||'',
+          {alarm:true,img:wixImage(x.url||x.photo||''),main:doBtn('Remove it',forum(k[2],x.id),'btn red'),more:doBtn('Keep it',forum(k[3],x.id),'go')+goTo('forum','fmQueue')});
+      });
+    });
+    ((S.hub&&S.hub.uploads)||[]).forEach(function(u){var flag=u.status==='Reported';
+      add('up:'+u.id,flag?'problem':'check',flag?'Programme photo, flagged by '+plural(u.reports||1,'person','people'):'Programme photo, held',u.title||'Programme photo',[u.show,u.note||u.checks].filter(Boolean).join('. '),u.when,
+        {alarm:flag,img:wixImage(u.url),main:flag?doBtn('Remove it',doing('upload',u.id,' data-a="remove"'),'btn red'):doBtn('Put it live',doing('upload',u.id,' data-a="live"'),'btn'),
+         more:(flag?doBtn('Put it live',doing('upload',u.id,' data-a="live"'),'go'):doBtn('Remove it',doing('upload',u.id,' data-a="remove"'),'no'))+goTo('hub','hubUploads')});
+    });
+    ((S.emails&&S.emails.list)||[]).filter(function(e){return e.canRetry;}).forEach(function(e){
+      add('em:'+e.id,'problem','Email, '+String(MAIL_WORD[e.status]||e.status).toLowerCase(),e.title||e.kind,sentence(e.error)+' '+(e.toJack?'It was to me.':e.toEmail?'To '+e.toEmail+'.':''),e.date,{main:doBtn('Send it again',doing('resend',e.id),'btn'),more:goTo('emails','mailList')});
+    });
+    ((S.inbox&&S.inbox.list)||[]).forEach(function(x,i){
+      if(x.repliedOn||!(new Date(x.when).getTime()>=sinceInbox))return;
+      add('in:'+x.box+x.id,'people','Contact form'+(x.topic?', '+x.topic:''),x.name||'A visitor',x.message,x.when,{full:x.email?'':'<p class="txt mute">No email address was left, so I cannot reply to this one.</p>',
+        main:x.email?'<a class="btn" href="#" data-reply="'+i+'">Reply by email</a>':doBtn('Mark as read','data-do="replied" data-i="'+i+'"','btn'),more:(x.email?doBtn('Mark as replied','data-do="replied" data-i="'+i+'"','go'):'')+goTo('messages','inbox')});
+    });
+    var t=S.team||{vols:{},work:[]},KIND=(window.TEAM&&window.TEAM.KIND)||{};
+    Object.keys(t.vols).forEach(function(k){var v=t.vols[k];if(!v||v.status!=='waiting')return;
+      add('vol:'+k,'people','Volunteer sign up',v.name+' wants to join the team',[(v.roles||[]).join(', '),(v.shows||[]).join(', '),v.applied].filter(Boolean).join('. '),v.joined,{main:goTo('team','suList','Read and decide').replace('<button','<button class="btn"')});
+    });
+    t.work.forEach(function(w){if(['sent','checking','removal'].indexOf(w.st)<0)return;var v=t.vols[w.v]||{},down=w.st==='removal',kind=KIND[w.k]||'Work';
+      add('wk:'+w.id,'check',down?'Volunteer asks to take down':'Volunteer work, '+kind.toLowerCase()+(w.st==='checking'?', I am checking it':''),w.title+(w.n>1?', '+w.n+' files':''),'From '+(v.name||'a volunteer')+(w.show?' for '+w.show:'')+'. '+(w.text||''),w.at,
+        {img:wixImage((w.imgs||[])[0]),main:goTo('team','queue',down?'Look at it':'Check it').replace('<button','<button class="btn"')});
+    });
+    (m.pendingPosts||[]).forEach(function(p){
+      add('po:'+p.id,'check',p.heldFor==='words'?'Post held by the word filter':p.heldFor==='links'?'Post held, it has a link':'First post by a new member',p.type==='comment'?'Reply in '+(p.threadTitle||'a thread'):p.title,(p.authorName||'A member')+': '+(p.body||''),p.created,{main:doBtn('Approve',forum('approvePost',p.id),'btn'),more:doBtn('Turn down',forum('rejectPost',p.id),'no')+goTo('forum','fmQueue')});
+    });
+    (m.pendingGroups||[]).forEach(function(g){
+      add('gr:'+g.id,'check','Forum group idea',g.title,'Suggested by '+(g.requestedByName||'a member')+'. '+(g.description||''),g.created||'',{main:doBtn('Approve',forum('approveGroup',g.id),'btn'),more:doBtn('Turn down',forum('rejectGroup',g.id),'no')+goTo('forum','fmQueue')});
+    });
+    ((S.traders&&S.traders.queue)||[]).forEach(function(x){
+      add('tr:'+x.id,'check',x.isNew?'New trader':'Trader, listing changes',x.name,[CAT[x.cat]||x.cat,x.town,x.isNew?x.about:''].filter(Boolean).join('. '),x.submittedDate,{main:doBtn('Look at it','data-td="open"','btn'),full:traderCard(x),more:goTo('traders','tr-apps')});
+    });
+    ((S.adverts&&S.adverts.adverts)||[]).forEach(function(b){if(b.stage!=='new'&&b.stage!=='artwork')return;
+      add('ad:'+b.id,'check',b.stage==='new'?'New advert booking':'Advert artwork to check',b.business,[b.category,b.message||(b.artwork&&b.artwork.headline)].filter(Boolean).join('. '),b.submittedDate,{img:wixImage(((b.artwork||{}).images||[])[0]),main:doBtn('Look at it','data-td="open"','btn'),full:advertCard(b),more:goTo('traders','tr-ads')});
+    });
+    var now=Date.now(),rank={problem:0,people:1,check:2};
+    l.forEach(function(x){var t=x.when?new Date(x.when).getTime():NaN;x.age=isNaN(t)?0:now-t;x.wait=isNaN(t)?'':waited(x.age);x.late=x.age>LATE[x.bay];x.off=off[x.id]>now;});
+    return l.sort(function(a,b){return rank[a.bay]-rank[b.bay]||(b.alarm-a.alarm)||b.age-a.age;});
+  }
+  function waited(ms){return ms<HOUR?'Just in':ms<DAY?plural(Math.floor(ms/HOUR),'hour'):plural(Math.floor(ms/DAY),'day');}
+
+  function row(x){
+    var open=td.open===x.id,acts=x.main;
+    if(td.tab==='off')acts=doBtn('Bring it back','data-td="back"','btn');
+    var id=' data-item="'+esc(x.id)+'"';
+    return '<article class="rw'+(x.img?' has-img':'')+(open?' open':'')+'"'+id+'><div class="rw-m"><p class="rw-k'+(x.bay==='problem'?' bad':'')+'">'+esc(x.kind)+'</p><h4><button type="button" data-td="open" aria-expanded="'+open+'">'+esc(x.title)+'</button></h4>'+(open?'':'<p class="rw-t">'+esc(x.text)+'</p>')+'</div>'+
+      (x.img?'<img class="rw-i" src="'+esc(x.img)+'" alt="" loading="lazy">':'')+
+      '<div class="rw-w">'+(td.tab==='off'?'Back '+esc(date(off[x.id])):esc(x.wait)+(x.late?'<b>Late</b>':''))+'</div><div class="rw-a">'+acts+'<button type="button" class="link" data-td="open" aria-expanded="'+open+'">'+(open?'Close':'More')+'<span class="sr"> about '+esc(x.title)+'</span></button></div>'+
+      (open?'<div class="rw-x">'+(x.text&&!/class="card"/.test(x.full)?'<p class="txt">'+esc(x.text)+'</p>':'')+x.full+'<div class="acts">'+x.more+(td.tab==='off'?'':doBtn('Put it off until tomorrow','data-td="later" data-days="1"')+(x.bay==='problem'?'':doBtn('Put it off for a week','data-td="later" data-days="7"')))+'</div></div>':'')+'</article>';
+  }
+  function drawToday(){
+    var board=$('tdBoard');if(!board||!S.home)return;
+    var all=todayItems(),here=all.filter(function(x){return !x.off;}),put=all.filter(function(x){return x.off;}),late=here.filter(function(x){return x.late;}),alarm=here.filter(function(x){return x.alarm;});
+    var keys=Object.keys(SOURCES),busy=keys.filter(function(k){return !got[k];}),bad=keys.filter(function(k){return got[k]==='bad';});
+    if(td.late&&!late.length)td.late=false;if(td.tab==='off'&&!put.length)td.tab='all';
+    var list=td.late?late:here,shown=td.tab==='off'?put:td.tab==='all'?list:list.filter(function(x){return x.bay===td.tab;});
+    // the banner
+    var h=new Date().getHours();
+    $('hqDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(',','');
+    $('hqHello').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(S.home.first?', '+S.home.first:'');
+    $('hqLine').textContent=busy.length?'Checking what needs me.':here.length?(alarm.length?plural(alarm.length,'report')+' from people '+(alarm.length===1?'comes':'come')+' first. ':'No reports from people. ')+(late.length?plural(late.length,'thing has','things have')+' waited too long.':'Nothing has waited too long.'):bad.length?'Some parts of the site did not answer.':'Nothing is waiting for me.';
+    $('hqStart').innerHTML=(here.length?doBtn('Start with the first one','data-td="first"','btn red'):'')+(late.length?doBtn(td.late?'Show everything':'Show only the late ones','data-td="late"','link'):'');
+    // the list, keeping anything half written in the open row
+    var old=board.querySelector('.rw-x'),kept=old?[].map.call(old.querySelectorAll('input,select,textarea'),function(f){return f.type==='checkbox'?f.checked:f.value;}):[],was=old&&old.closest('.rw').dataset.item,focus=old&&old.contains(document.activeElement)?[].indexOf.call(old.querySelectorAll('input,select,textarea'),document.activeElement):-1;
+    var tabs=[['all','Everything',list.length]].concat(Object.keys(BAYS).map(function(k){return [k,BAY_TAB[k],list.filter(function(x){return x.bay===k;}).length];}));
+    if(put.length)tabs.push(['off','Put off',put.length]);
+    var scroll=board.querySelector('.jump');scroll=scroll?scroll.scrollLeft:0;
+    board.innerHTML='<header><h2 tabindex="-1">'+(list.length?plural(list.length,td.late?'late thing needs me':'thing needs me',td.late?'late things need me':'things need me'):busy.length?'Checking the site':'Nothing needs me')+'</h2>'+(busy.length?'<p>Still checking '+esc(SOURCES[busy[0]])+'</p>':doBtn('Check again','data-td="again"','link'))+'</header>'+
+      (bad.length?'<p class="oops" role="alert">I could not check '+esc(bad.map(function(k){return SOURCES[k];}).join(', '))+'.'+doBtn('Try again','data-td="retry"')+'</p>':'')+
+      '<div class="jump" role="group" aria-label="Show">'+tabs.map(function(t){return '<button type="button" data-tab="'+t[0]+'" aria-pressed="'+(td.tab===t[0])+'">'+t[1]+' <span>'+num(t[2])+'</span></button>';}).join('')+'</div>'+
+      (shown.length?(td.tab==='all'?Object.keys(BAYS).map(function(k){var g=shown.filter(function(x){return x.bay===k;}),first=g.slice(0,3);if(!g.length)return '';
+          var op=g.filter(function(x){return x.id===td.open;})[0];if(op&&first.indexOf(op)<0)first.push(op);
+          return '<section class="bay"><div class="bay-h"><h3>'+BAYS[k]+'</h3>'+(g.length>3?'<button type="button" class="link" data-tab="'+k+'">See all '+num(g.length)+'</button>':'')+'</div>'+first.map(row).join('')+'</section>';}).join(''):shown.map(row).join('')):
+        '<p class="empty" style="padding:22px 20px">'+(busy.length?'Checking the rest of the site.':bad.length?'Nothing else is waiting in the parts I could check.':'All clear. Nothing here is waiting for me.')+'</p>')+
+      '<footer><span>Late means a report after 12 hours, a person after 2 days or a decision after 5 days.</span></footer>';
+    board.querySelector('.jump').scrollLeft=scroll;
+    var x=board.querySelector('.rw-x');
+    if(x&&kept.length&&was===td.open){var f=x.querySelectorAll('input,select,textarea');if(f.length===kept.length){[].forEach.call(f,function(e,i){if(e.type==='checkbox')e.checked=kept[i];else e.value=kept[i];});if(focus>-1)f[focus].focus({preventScroll:true});}}
+    // the menu counts
+    if(VIA){setDot('home',here.length);setDot('messages',S.home.attention.contactUnanswered);setDot('forum',all.filter(function(i){return /^fm:/.test(i.id);}).length);setDot('traders',all.filter(function(i){return /^tr:/.test(i.id);}).length);return;}
+    var a=S.home.attention||{},n=function(re,back){var c=all.filter(function(i){return re.test(i.id);}).length;return c||back||0;};
+    setDot('home',here.length);
+    setDot('messages',got.inbox&&got.chats?n(/^(in|chat):/):a.contactUnanswered);setDot('emails',got.emails==='ok'?n(/^em:/):a.emailsFailed);
+    setDot('forum',got.forumQueue==='ok'?n(/^(fm|po|gr):/):(a.forumReports||0)+(a.groupsWaiting||0));setDot('team',got.team==='ok'?n(/^(vol|wk):/):(a.volunteerSignups||0)+(a.volunteerWork||0));
+    setDot('traders',got.traders==='ok'&&S.traders?n(/^(tr|ad):/):(a.traderApplications||0)+(a.traderChanges||0)+(a.advertBookings||0));setDot('hub',got.hub==='ok'&&S.hub?n(/^up:/):a.uploadsWaiting);
+  }
+  // reads every part once. Traders and programme photos are only read when the site says something is waiting there
+  function checkSite(only){
+    if(VIA&&!only)bigRead=bigAt&&Date.now()-bigAt<4000?bigRead:null;
+    var a=(S.home&&S.home.attention)||{},want=function(k){return !only||only.indexOf(k)>-1;};
+    Object.keys(SOURCES).forEach(function(k){if(want(k))delete got[k];});
+    if(want('forumQueue'))loadForumQueue();if(want('chats'))loadChats();if(want('inbox'))loadInbox();if(want('emails'))loadMailList();
+    if(want('team'))loadTeam();
+    if(want('traders')){if(a.traderApplications===0&&a.traderChanges===0&&a.advertBookings===0&&!S.traders)got.traders='ok';else loadTraders();}
+    if(want('hub')){if(a.uploadsWaiting===0&&!S.hub)got.hub='ok';else loadHub();}
+    drawToday();
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('#t-home [data-tab]');
+    if(t){td.tab=t.dataset.tab;td.open='';drawToday();var sel=$('tdBoard').querySelector('.jump [aria-pressed=true]');if(sel){sel.parentNode.scrollLeft=sel.offsetLeft-sel.parentNode.offsetLeft-20;sel.focus({preventScroll:true});}if(!t.closest('.jump'))$('tdBoard').scrollIntoView({block:'start'});return;}
+    var b=e.target.closest('#t-home [data-td]');if(!b)return;var k=b.dataset.td,r=b.closest('.rw'),id=r&&r.dataset.item;
+    if(k==='open'){td.open=td.open===id?'':id;drawToday();var n=board(id);if(n)n.querySelector('h4 button').focus({preventScroll:true});return;}
+    if(k==='first'){var f=todayItems().filter(function(x){return !x.off&&(!td.late||x.late);})[0];if(!f)return;td.tab='all';td.open=f.id;drawToday();var o=board(f.id);if(o){o.querySelector('h4 button').focus({preventScroll:true});o.scrollIntoView({block:'center'});}return;}
+    if(k==='late'){td.late=!td.late;td.tab='all';td.open='';drawToday();$('tdBoard').querySelector('h2').focus({preventScroll:true});return;}
+    if(k==='later'){var d=new Date();d.setDate(d.getDate()+ +b.dataset.days);d.setHours(6,0,0,0);off[id]=d.getTime();saveOff();td.open='';drawToday();toast('Put off until '+date(d)+'. It is under Put off');return;}
+    if(k==='back'){delete off[id];saveOff();drawToday();toast('Back on the list');return;}
+    if(k==='retry'){checkSite(Object.keys(SOURCES).filter(function(s){return got[s]==='bad';}));return;}
+    if(k==='again'){loadHome().then(function(){checkSite();});loadHomeTab();}
+  });
+  function board(id){return $('tdBoard').querySelector('[data-item="'+CSS.escape(id)+'"]');}
+
+  function renderHome(){
+    var s=S.home.signups||{};
+    var rows=[['Members',s.members],['New in 30 days',s.month],['Forum profiles',s.profiles],['Volunteers',s.volunteers],['Live traders',s.traders],['Advert bookings',s.adverts],['Trip groups',s.tripGroups]];
+    $('homeSignups').innerHTML=rows.map(function(r){return '<div><span>'+esc(r[0])+'</span><b>'+num(r[1])+'</b></div>';}).join('');
+    drawNotes();drawToday();
+  }
+  function drawNotes(){
+    var s=(S.home&&S.home.signups)||{},t=(S.command&&S.command.traffic)||null,site=(S.command&&S.command.site)||{},l=[];
+    if(s.week!=null)l.push([VIA?'<b>'+plural(s.week,'new member')+' this week</b>':doBtn(plural(s.week,'new member')+' this week','data-go="members"','link'),num(s.members)+' members in all']);
+    if(t&&t.known)l.push(['<b>'+num(t.TOTAL_SESSIONS?t.TOTAL_SESSIONS.total:null)+' visits in 30 days</b>','From Wix Analytics, '+num(t.TOTAL_UNIQUE_VISITORS?t.TOTAL_UNIQUE_VISITORS.total:null)+' visitors']);
+    else if(S.command)l.push(['<b>Visits are not available</b>',(t&&t.note)||'Wix did not send any figures.']);
+    if(site.known)l.push([doBtn(site.live?'The site is live':'The site is offline','data-go="pages"','link'),'Publishing is on the Pages page']);
+    if(VIA)l.push(['<a href="'+SITE+'/team-admin" target="_top">Volunteers are on Team Admin</a>','Members, emails, adverts, reported chats, held posts and programme photos are not checked here yet. They need the Wix update.']);
+    $('homeNotes').innerHTML=l.map(function(x){return '<li>'+x[0]+'<span>'+esc(x[1])+'</span></li>';}).join('')||'<li class="mute">Loading</li>';
+  }
+  // after any action: fresh counts for the menu and Today
   function loadHome(quiet){return call('home').then(function(h){if(h&&h.admin){S.home=h;renderHome();}}).catch(function(e){if(!quiet)toast(e.message);});}
   function loadHomeTab(){
-    loading($('homeVisits'),'Loading');
     call('command').then(function(c){
-      S.command=c;var t=c.traffic||{};
-      $('homeVisits').innerHTML=t.known?'<div class="rows">'+[['Visits',t.TOTAL_SESSIONS],['Visitors',t.TOTAL_UNIQUE_VISITORS],['Forms sent',t.TOTAL_FORMS_SUBMITTED],['Contact clicks',t.CLICKS_TO_CONTACT]].map(function(r){return '<div><span>'+r[0]+'</span><b>'+num(r[1]?r[1].total:null)+'</b></div>';}).join('')+'</div><p style="margin:10px 0 0;font-size:15px">The last 30 days, from Wix Analytics.</p>'
-        :'<p>'+esc(t.note||'Visits are not available yet.')+'</p>';
+      S.command=c;drawNotes();
       var nw=(c.hub&&c.hub.newest)||[];
-      $('homeNewest').innerHTML=nw.length?nw.map(function(m){return '<li><div><b>'+esc(m.name)+'</b><small>Joined '+esc(ago(m.joined))+'</small></div></li>';}).join(''):'<li class="mute">No members yet.</li>';
+      $('homeNewest').innerHTML=nw.length?nw.slice(0,6).map(function(m){return '<li><b>'+esc(m.name)+'</b><small>'+esc(ago(m.joined))+'</small></li>';}).join(''):'<li class="mute">No members yet.</li>';
       var fa=(c.forum&&c.forum.activity)||[];
       $('homeForum').innerHTML=fa.length?fa.slice(0,6).map(function(f){return '<li><div><b>'+esc(f.title||'Untitled')+'</b><small>'+esc(f.kind)+' by '+esc(f.by||'a member')+'</small></div><small>'+esc(ago(f.when))+'</small></li>';}).join(''):'<li class="mute">Nothing posted yet.</li>';
-    }).catch(function(e){oops($('homeVisits'),e,'home');$('homeNewest').innerHTML='<li class="mute">Did not load.</li>';$('homeForum').innerHTML='<li class="mute">Did not load.</li>';});
+    }).catch(function(){$('homeNewest').innerHTML=$('homeForum').innerHTML='<li><span>This did not load. <button type="button" class="link" data-retry="home">Try again</button></span></li>';});
+    loadNextShows();
+  }
+  // the next shows come from the calendar page on the site, so they change when it does
+  function loadNextShows(){
+    if(S.shows){drawNextShows();return;}
+    fetch('../uk-airshow-calendar.html').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+      var m=/var D=(\[\[[\s\S]*?\]\]);/.exec(t),y=/new Date\((20\d\d),4\+d\[0\],d\[1\]\)/.exec(t);if(!m||!y)throw 0;
+      S.shows=JSON.parse(m[1]).map(function(d){return {start:new Date(+y[1],4+d[0],d[1]),end:new Date(+y[1],4+d[2],d[3],23,59),name:String(d[6]),venue:String(d[7])};});drawNextShows();
+    }).catch(function(){$('nextShows').innerHTML='<li class="mute" style="display:block">The calendar did not load just now.</li>';});
+  }
+  function drawNextShows(){
+    var now=new Date(),l=S.shows.filter(function(s){return s.end>=now;}).sort(function(a,b){return a.start-b.start;}).slice(0,5),days=l[0]?Math.ceil((l[0].start-now)/DAY):0;
+    $('nextDays').textContent=days>0?plural(days,'day')+' to go':'';
+    $('nextShows').innerHTML=l.map(function(s){return '<li><time><b>'+s.start.getDate()+'</b>'+s.start.toLocaleDateString('en-GB',{month:'short'})+'</time><div><b>'+esc(s.name)+'</b><span>'+esc(s.venue)+'</span></div></li>';}).join('')||'<li class="mute" style="display:block">No more shows on this year\'s calendar.</li>';
   }
 
   /* ---------- members ---------- */
@@ -179,8 +389,8 @@
   function renderMembers(){
     var m=S.members;
     $('memTop').innerHTML=tiles([[m.total,'Members'],[m.week,'New this week'],[m.month,'New in 30 days'],[m.none,'Not using any part yet',false,'var(--purple)']])+
-      '<div class="cols even"><div class="box"><h3 class="h3">Sign Ups Each Week</h3>'+weeks(m.weeks||[])+'</div>'+
-      '<div class="box" style="--bc:var(--purple)"><h3 class="h3">Which Parts They Use</h3>'+bars((m.areas||[]).map(function(a){return {name:a.label,count:a.members};}),m.total)+'</div></div>'+
+      '<div class="cols even"><div class="box"><h3 class="h3">Sign ups each week</h3>'+weeks(m.weeks||[])+'</div>'+
+      '<div class="box" style="--bc:var(--purple)"><h3 class="h3">Which parts they use</h3>'+bars((m.areas||[]).map(function(a){return {name:a.label,count:a.members};}),m.total)+'</div></div>'+
       (m.capped?'<p class="mute" style="margin-top:12px">There are more than 5,000 members, so these figures cover the first 5,000.</p>':'');
     $('memFilt').innerHTML='<button type="button" data-f="all">Everyone</button>'+(m.areas||[]).map(function(a){return '<button type="button" data-f="'+esc(a.key)+'">'+esc(a.label)+'</button>';}).join('')+'<button type="button" data-f="none">Not using any part</button>';
     filt($('memFilt'),$('memFilt').querySelector('[data-f="'+memF+'"]')||$('memFilt').firstChild);
@@ -208,8 +418,8 @@
 
   /* ---------- messages ---------- */
   var inF='waiting';
-  function loadMessages(){loadInbox();loadChats();if(!S.members)call('members').then(function(m){S.members=m;}).catch(function(){});}
-  function loadInbox(){loading($('inbox'),'Loading messages');return call('inbox').then(function(r){S.inbox=r;drawInbox();}).catch(function(e){oops($('inbox'),e,'inbox');});}
+  function loadMessages(){var ready=Promise.all([loadInbox(),loadChats()]);if(!S.members)call('members').then(function(m){S.members=m;}).catch(function(){});return ready;}
+  function loadInbox(){loading($('inbox'),'Loading messages');return call('inbox').then(function(r){S.inbox=r;drawInbox();checked('inbox',true);}).catch(function(e){oops($('inbox'),e,'inbox');checked('inbox',false);});}
   function drawInbox(){
     var list=(S.inbox.list||[]).filter(function(m){return inF==='all'||(inF==='replied'?!!m.repliedOn:!m.repliedOn);});
     $('inbox').innerHTML=list.length?list.map(function(m){var i=S.inbox.list.indexOf(m);
@@ -225,7 +435,7 @@
     var body='Hi '+first+',\n\nThanks for getting in touch.\n\n\nJack\nThe Big Guide to UK Airshows\nukairshowguide.co.uk\n\nOn '+date(m.when,true)+' you wrote:\n'+String(m.message||'').split('\n').map(function(l){return '> '+l;}).join('\n');
     return 'mailto:'+encodeURIComponent(m.email)+'?subject='+encodeURIComponent('Re: '+(m.topic||'Your message to UK Airshow Guide'))+'&body='+encodeURIComponent(body);
   }
-  $('inbox').addEventListener('click',function(e){
+  document.addEventListener('click',function(e){
     var r=e.target.closest('[data-reply]');if(!r)return;var m=S.inbox.list[+r.dataset.reply];if(!m){e.preventDefault();return;}
     r.href=replyLink(m);
     toast('Email opened. Tap Mark as replied once it has gone');
@@ -235,7 +445,7 @@
   function loadChats(){
     loading($('chatReports'),'Loading');
     return call('chatReports').then(function(list){
-      list=Array.isArray(list)?list:[];
+      list=S.chats=Array.isArray(list)?list:[];
       $('chatReports').innerHTML=list.length?list.map(function(c){
         var last=(c.messages||[]).slice(-3);
         return '<article class="card" style="--cc:var(--red)"><div class="top"><h4>Chat between '+esc((c.people||[]).map(function(p){return p.name;}).join(' and '))+'</h4>'+pill('Reported','var(--red)')+'</div>'+
@@ -243,7 +453,8 @@
           (last.length?'<div class="txt">'+last.map(function(m){return esc(m.from)+': '+esc(m.body);}).join('\n')+'</div>':'')+
           '<div class="acts"><button type="button" data-do="clearChat" data-id="'+esc(c.id)+'">Dealt with</button></div></article>';
       }).join(''):empty('No reported chats.');
-    }).catch(function(e){oops($('chatReports'),e,'chats');});
+      checked('chats',true);
+    }).catch(function(e){oops($('chatReports'),e,'chats');checked('chats',false);});
   }
 
   var dmTo=null;
@@ -289,13 +500,13 @@
   var mailF='needs';
   var MAIL_COLOUR={sent:'var(--tealtext)',failed:'var(--red)',stuck:'var(--red)',held:'var(--purple)',sending:'var(--navy)'};
   var MAIL_WORD={sent:'Sent',failed:'Failed',stuck:'Did not finish',held:'Held back',sending:'Sending'};
-  function loadEmails(){
+  function loadEmails(){loadTeamMail();return loadMailList();}
+  function loadMailList(){
     loading($('mailList'),'Loading emails');$('mailTiles').innerHTML='';
-    call('emails').then(function(r){S.emails=r;var c=r.counts||{};
+    return call('emails').then(function(r){S.emails=r;var c=r.counts||{};
       $('mailTiles').innerHTML=tiles([[c.sentMonth,'Sent in 30 days'],[c.failed,'Failed',c.failed>0],[c.held,'Held back',false,'var(--purple)'],[c.sending,'Sending now',false,'var(--navy)']]);
-      drawMail();
-    }).catch(function(e){oops($('mailList'),e,'emails');});
-    loadTeamMail();
+      drawMail();checked('emails',true);
+    }).catch(function(e){oops($('mailList'),e,'emails');checked('emails',false);});
   }
   function drawMail(){
     var list=(S.emails.list||[]).filter(function(m){return mailF==='all'||(mailF==='sent'?m.status==='sent':m.canRetry);});
@@ -321,10 +532,10 @@
   function loadForum(){
     loading($('fmQueue'),'Loading');loading($('fmThreads'),'Loading');loading($('fmPeople'),'Loading');loading($('fmPhotos'),'Loading');
     call('forumAdmin').then(function(f){S.forum=f;var c=f.counts||{};
-      $('fmTiles').innerHTML=tiles([[c.profiles,'Forum profiles'],[c.threads,'Threads'],[c.photos,'Photos'],[c.comments,'Replies'],[c.likes,'Likes'],[c.blocked,'Blocked',c.blocked>0]]);
-      drawThreads();drawPeople();drawPhotos();
+      $('fmTiles').innerHTML=tiles([[c.profiles,'Forum profiles'],[c.threads,'Threads'],[c.photos,'Photos'],[c.comments,'Replies'],[c.likes,'Likes'],[c.blocked,'Blocked',c.blocked>0]].slice(0,VIA?5:6));
+      if(VIA)return;drawThreads();drawPeople();drawPhotos();
     }).catch(function(e){oops($('fmThreads'),e,'forum');$('fmPeople').innerHTML=$('fmPhotos').innerHTML='';});
-    loadForumQueue();
+    return loadForumQueue();
   }
   function why(x){return (x.reportReasons||[]).slice(-2).join(', ');}
   function modCard(kind,colour,title,sub,body,acts){
@@ -332,15 +543,16 @@
   }
   function fa(label,action,id,cls){return '<button type="button"'+(cls?' class="'+cls+'"':'')+' data-do="forumAction" data-a="'+action+'" data-id="'+esc(id)+'">'+label+'</button>';}
   function loadForumQueue(){
-    call('forumMod').then(function(d){
-      var items=[];
+    return call('forumMod').then(function(d){
+      var items=[];S.mod=d;
       (d.pendingPosts||[]).forEach(function(p){items.push(modCard(p.heldFor==='words'?'Held by the word filter':p.heldFor==='links'?'Has a link':'First post','var(--purple)',p.type==='comment'?'Reply in: '+(p.threadTitle||'a thread'):p.title,(p.authorName||'A member')+', '+ago(p.created),String(p.body||'').slice(0,400),fa('Approve','approvePost',p.id,'go')+fa('Turn down','rejectPost',p.id,'no')));});
       (d.reportedThreads||[]).forEach(function(t){items.push(modCard('Reported thread','var(--red)',t.title,plural(t.reportCount,'report')+(why(t)?': '+why(t):''),'',fa('Keep it','clearThreadReports',t.id)+fa('Remove','removeThread',t.id,'no')));});
       (d.reportedComments||[]).forEach(function(c){items.push(modCard('Reported reply','var(--red)','Reply by '+(c.authorName||'a member'),why(c),String(c.body||'').slice(0,400),fa('Keep it','clearCommentReports',c.id)+fa('Remove','removeComment',c.id,'no')));});
       (d.reportedPhotos||[]).forEach(function(p){items.push(modCard('Reported photo','var(--red)',p.title||'A photo',plural(p.reportCount,'report')+(why(p)?': '+why(p):''),'',fa('Keep it','clearGalleryReports',p.id)+fa('Remove','removeGalleryPhoto',p.id,'no')));});
       (d.pendingGroups||[]).forEach(function(g){items.push(modCard('Group idea','var(--purple)',g.title,'Suggested by '+(g.requestedByName||'a member'),g.description||'',fa('Approve','approveGroup',g.id,'go')+fa('Turn down','rejectGroup',g.id,'no')));});
       $('fmQueue').innerHTML=items.length?items.join(''):'<div class="clear"><b>All clear.</b> No reports, held posts or group ideas.</div>';
-    }).catch(function(e){oops($('fmQueue'),e,'forumQueue');});
+      checked('forumQueue',true);
+    }).catch(function(e){oops($('fmQueue'),e,'forumQueue');checked('forumQueue',false);});
   }
   function drawThreads(){
     var list=S.forum.threads||[];
@@ -379,7 +591,7 @@
     return Promise.all([
       call('traderAdmin').then(function(r){S.traders=r;}).catch(function(e){S.traders={error:e};}),
       call('adverts').then(function(r){S.adverts=r;}).catch(function(e){S.adverts={error:e};})
-    ]).then(drawTraders);
+    ]).then(function(){drawTraders();var t=S.traders,a=S.adverts;checked('traders',!t.error&&!a.error&&t.admin!==false&&a.admin!==false);});
   }
   var FIELD={title:'Name',town:'Town',category:'Category',about:'About',website:'Website',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',tags:'Tags',logo:'Logo',photos:'Photos',offer:'Offer'};
   function show(v){return String(v==null?'':Array.isArray(v)?v.join(', '):typeof v==='object'?'(changed)':v);}
@@ -392,7 +604,7 @@
       [rows.filter(function(x){return !x.isNew&&x.changes&&x.changes.length;}).length,'Changes to check',false,'var(--navy)'],
       [t.founding?t.founding.taken+' of '+t.founding.total:'?','Founding places',false,'var(--purple)'],
       [ads.filter(function(x){return x.stage==='new'||x.stage==='artwork';}).length,'Bookings to answer',false,'var(--purple)']
-    ]);
+    ].slice(0,VIA?4:5));
     if(t.error)oops($('tr-apps'),t.error,'traders');else if(t.admin===false)oops($('tr-apps'),'This page is for the site admin only.');
     else $('tr-apps').innerHTML=(t.queue||[]).length?t.queue.map(traderCard).join(''):'<div class="clear"><b>All clear.</b> No trader applications or changes waiting.</div>';
     if(t.error||t.admin===false)$('tr-list').innerHTML='';
@@ -419,7 +631,7 @@
       '<p class="meta">'+esc([x.town,CAT[x.cat]||x.cat,x.contactName,x.contactEmail,'sent '+ago(x.submittedDate)].filter(Boolean).join(', '))+'</p>'+
       (x.requestedPlan?'<p class="meta">Asked for: '+esc(PLAN[x.requestedPlan]||x.requestedPlan)+'</p>':'')+
       (x.shows&&x.shows.length?'<p class="meta">Shows: '+esc(x.shows.map(function(s){return s.name;}).join(', '))+'</p>':'')+
-      (x.isNew&&x.about?'<div class="txt">'+esc(x.about)+'</div>':'')+
+      (x.note?'<p class="meta">'+esc(x.note)+' <a href="'+SITE+'/trader-admin" target="_top">Trader Admin</a></p>':'')+(x.isNew&&x.about?'<div class="txt">'+esc(x.about)+'</div>':'')+
       (x.changes&&x.changes.length?'<ul class="line-list" style="margin-top:8px">'+x.changes.map(function(c){return '<li><div><b>'+esc(FIELD[c.field]||c.field)+'</b><small>Was: '+esc(show(c.was)||'empty')+'</small><small>Now: '+esc(show(c.now)||'empty')+'</small></div></li>';}).join('')+'</ul>':'')+
       '<div class="acts"><button type="button" class="go" data-do="approveTrader" data-id="'+esc(x.id)+'">'+(x.isNew?'Approve':'Approve the changes')+'</button><button type="button" data-do="openBack" data-id="'+esc(x.id)+'">Send back</button></div>'+
       '<div hidden data-back="'+esc(x.id)+'"><label class="mute" style="display:block;font-size:15px;margin-top:10px">What should they change? This goes to them by email.<textarea class="inp" maxlength="500"></textarea></label><div class="acts" style="margin-top:8px"><button type="button" class="no" data-do="sendBack" data-id="'+esc(x.id)+'">Send it back</button></div></div></article>';
@@ -473,14 +685,14 @@
       $('hubTrips').innerHTML=(h.recentTrips||[]).map(function(t){return '<li><div><b>'+esc(t.show)+'</b><small>'+esc(t.who)+'</small></div><small>'+esc(ago(t.when))+'</small></li>';}).join('')||'<li class="mute">No trips yet.</li>';
       $('hubGroups').innerHTML=(h.groups||[]).map(function(g){return '<li><div><b>'+esc(g.title||'Trip group')+'</b><small>'+esc((g.show?g.show+', ':'')+plural(g.people,'person','people'))+'</small></div><small>'+esc(ago(g.when))+'</small></li>';}).join('')||'<li class="mute">No trip groups yet.</li>';
       $('hubCrowd').innerHTML=(h.crowd||[]).map(function(c){return '<li><div><b>'+esc(c.title)+'</b><small>'+esc([c.place,c.status,c.note,c.confirms?plural(c.confirms,'confirm'):''].filter(Boolean).join(', '))+'</small></div><small>'+esc(ago(c.when))+'</small></li>';}).join('')||'<li class="mute">No crowd reports yet. They start with the 2027 season.</li>';
-    }).catch(function(e){oops($('hubTiles'),e,'hub');});
+      checked('hub',true);
+    }).catch(function(e){oops($('hubTiles'),e,'hub');checked('hub',false);});
   }
 
   /* ---------- pages and board ---------- */
   var EDITORS=[
-    [SITE+'/team-admin','Team Admin','The volunteer queue on its own page','var(--teal)'],
+    [SITE+'/team-admin','Old Team Admin','The volunteer queue on its own page','var(--teal)'],
     [SITE+'/trader-admin','Trader Admin','Trader applications, listings and payments','var(--navy)'],
-    [SITE+'/site-admin?view=command','Command Centre','The old command centre, with site traffic','var(--purple)'],
     [SITE+'/site-admin?view=board','Departures Board','Plans, ideas and page checks in the board design','var(--red)']
   ];
   var LINKS=[
@@ -560,7 +772,7 @@
     block:function(b){var on=b.dataset.on==='1';if(on&&!sure(b,'Tap again to block'))return;
       act(b,'forumBlock',{memberId:b.dataset.id,blocked:on},on?'Blocked. They can\'t post in the forum now':'Unblocked',loadForum);},
     approveTrader:function(b){act(b,'approveTrader',{id:b.dataset.id},function(r){return (r.name||'Trader')+' approved'+(r.founding?', with a founding place':'');},loadTraders);},
-    openBack:function(b){var box=document.querySelector('[data-back="'+CSS.escape(b.dataset.id)+'"]');if(box){box.hidden=!box.hidden;if(!box.hidden)box.querySelector('textarea').focus();}},
+    openBack:function(b){var box=b.closest('.card').querySelector('[data-back]');if(box){box.hidden=!box.hidden;if(!box.hidden)box.querySelector('textarea').focus();}},
     sendBack:function(b){var note=noteIn(b.closest('[data-back]'));if(note.length<4){toast('Write a short note to say what to change');return;}
       act(b,'sendBackTrader',{id:b.dataset.id,note:note},function(r){return 'Sent back to '+(r.name||'them');},loadTraders);},
     traderStatus:function(b){act(b,'traderStatus',{id:b.dataset.id,status:b.dataset.s},b.dataset.s==='paused'?'Paused':'Live again',loadTraders);},
@@ -593,15 +805,22 @@
     vote:function(b){act(b,'vote',{id:b.dataset.id},'Vote added',loadBoard);},
     schedule:function(b){act(b,'schedule',{id:b.dataset.id},'Moved to the plans',loadBoard);}
   };
-  var RELOAD={home:function(){boot();},members:loadMembers,inbox:loadInbox,chats:loadChats,emails:loadEmails,forum:loadForum,forumQueue:loadForumQueue,traders:loadTraders,hub:loadHub,board:loadBoard};
+  var RELOAD={home:loadHomeTab,members:loadMembers,inbox:loadInbox,chats:loadChats,emails:loadEmails,forum:loadForum,forumQueue:loadForumQueue,traders:loadTraders,hub:loadHub,board:loadBoard};
   document.addEventListener('click',function(e){
-    var g=e.target.closest('[data-go]');if(g){pick(g.dataset.go,true);return;}
+    var g=e.target.closest('[data-go]');if(g){pick(g.dataset.go,true);$('hqTitle').focus({preventScroll:true});var at=g.dataset.at&&$(g.dataset.at);if(at){if(g.dataset.at==='tr-ads'||g.dataset.at==='tr-apps')$('trSeg').querySelector('[data-s="'+g.dataset.at.slice(3)+'"]').click();bringUp(at);}return;}
     var r=e.target.closest('[data-retry]');if(r&&RELOAD[r.dataset.retry]){RELOAD[r.dataset.retry]();return;}
     var b=e.target.closest('[data-do]');if(!b||b.disabled||!DO[b.dataset.do])return;
     e.preventDefault();DO[b.dataset.do](b);
   });
-  // the Waiting For Me rows open their tab from the keyboard too
-  document.addEventListener('keydown',function(e){var g=e.target.closest&&e.target.closest('[data-go][role=button]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.go,true);}});
+  // the top of every page: find a member, and Create new
+  $('findForm').addEventListener('submit',function(e){e.preventDefault();var q=$('findBox').value.trim();if(!q)return;$('memSearch').value=memQ=q;memF='all';pick('members',true);if(S.members)renderMembers();});
+  function makeMenu(on){$('makeMenu').hidden=!on;$('makeBtn').setAttribute('aria-expanded',on?'true':'false');}
+  $('makeBtn').addEventListener('click',function(){makeMenu($('makeMenu').hidden);if(!$('makeMenu').hidden)$('makeMenu').querySelector('button').focus();});
+  document.addEventListener('click',function(e){if(!e.target.closest('.make'))makeMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('makeMenu').hidden){makeMenu(false);$('makeBtn').focus();}});
+  $('makeMenu').addEventListener('click',function(e){var b=e.target.closest('[data-make]');if(!b)return;var m=b.dataset.make.split(':');makeMenu(false);pick(m[0],true);
+    if(m[0]==='team')document.querySelector('#tabbar [data-p=requests]').click();
+    var f=$(m[1]);if(f)bringUp(f,true);});
 
   boot();
 })();
