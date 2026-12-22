@@ -15,6 +15,7 @@ inside /riat instead, so the address stays on ukairshowguide.co.uk (/riat?page=c
 Run after the preview build:
     python3 riat-camping-src/build.py
     python3 previews/big-guide-to-riat-src/build.py
+    python3 previews/version-b-src/build.py      (pages in the version B design, used in place of the preview's own)
     python3 previews/big-guide-to-riat-src/golive.py
 
 The pages it writes are built files: change the build scripts, not the output.
@@ -29,6 +30,7 @@ SRC = ROOT / "previews" / "big-guide-to-riat"
 OUT = ROOT / "big-guide-to-riat"
 GH = "https://jskedge1.github.io/airshow-pages/"
 LIVE = GH + "big-guide-to-riat/"
+VERSION_B = pathlib.Path(__file__).resolve().parent / "version-b"
 HOME_COPIES = [ROOT / "camping-layout" / "riat.html", ROOT / "riat.html"]
 # keeps the tabs inside ukairshowguide.co.uk/riat on the live site (does nothing on GitHub)
 INPAGE = (pathlib.Path(__file__).resolve().parent / "inpage.js").read_text(encoding="utf8")
@@ -57,7 +59,9 @@ def golive():
     for f in sorted(SRC.rglob("*.html")):
         rel = f.relative_to(SRC).as_posix()
         page_url = LIVE + rel
-        h = f.read_text(encoding="utf8")
+        # pages rebuilt in the version B design (previews/version-b-src/build.py) take the place of the preview build's page
+        ovr = VERSION_B / rel
+        h = (ovr if ovr.exists() else f).read_text(encoding="utf8")
         h = re.sub(r'<!-- PREVIEW: [^>]*-->\n?', "", h)
         h = h.replace('<meta name="robots" content="noindex">\n', "").replace('<meta name="robots" content="noindex">', "")
         h = absolute(h, page_url)
