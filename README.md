@@ -34,7 +34,7 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 | Trader admin, Jack only (Wix page /trader-admin, members only, page code velo/page-code/trader-admin.js) | https://jskedge1.github.io/airshow-pages/traders/admin.html |
 | Site Admin HQ, Jack only (Wix page /site-admin, members only, page code velo/page-code/site-admin.js; backend velo/backend/hq.web.js) | https://jskedge1.github.io/airshow-pages/admin/hq.html |
 | Admin board, Jack only (Wix page /site-admin?view=board, members only, page code velo/page-code/site-admin.js) | https://jskedge1.github.io/airshow-pages/admin/board.html |
-| Command Centre, Jack only (Wix page /site-admin?view=command, members only, page code velo/page-code/site-admin.js) | https://jskedge1.github.io/airshow-pages/admin/command.html |
+| Opens the control room through the older Wix connection (was the Command Centre until 22 Dec 2026; Wix page /site-admin, members only) | https://jskedge1.github.io/airshow-pages/admin/command.html |
 | Privacy, cookies and terms (Wix page /policies, linked from the footer). Six policies in one tabbed page in the original Our Policies design (banner photos in policies-img/), built from the text files in policies-src/ by tools-policies.py. The same text is in the CMS collection "UK Air Show Guide Policy's" for the /ourpolicys list page, so change both. | https://jskedge1.github.io/airshow-pages/policies.html |
 | Train to Clacton, Greater Anglia train route page (Wix page /train-to-clacton, hidden from the menu; opened by the "Train route details" button in the Clacton page's By train topic; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/clacton.html |
 | Clacton by Road, road map and car park page (Wix page /clacton-by-road, hidden from the menu; opened by the "Road map and car parks" button in the Clacton page's Driving to Clacton topic; built in a Claude session from the Clacton by-road preview) | https://jskedge1.github.io/airshow-pages/road-routes/clacton.html |
@@ -673,7 +673,7 @@ Service numbers come from the National Express timetables current in November 20
 
 ## Command Centre (2 Nov 2026)
 
-`admin/command.html` is Jack's HUD command centre for the whole site: Overview (radar, alerts, headline numbers),
+Replaced on 22 Dec 2026 by the control room below (the old screen: `git show 5e959dd:admin/command.html`). `admin/command.html` was Jack's HUD command centre for the whole site: Overview (radar, alerts, headline numbers),
 Site traffic (Wix Analytics, 30 days), Airshow Hub (members, trips, must see, send a notice to every member),
 Traders (founding places, queue with Approve and Send back, plans, stalls, shows), Forum (profiles, posts, groups,
 reported items with Hide and Keep), All pages (every live page with desktop, phone and tablet checks, plus every
@@ -712,6 +712,11 @@ Control room look (22 Dec 2026): navy side menu, white pages, thin ruled boxes. 
 - Next shows reads the dates from `uk-airshow-calendar.html`, so they change when the calendar does.
 - The Wix box is 1000px high and scrolls inside, so do not add fit-frame.js: the menu would no longer stay on screen.
   Messages show beside the last tap (`--tap`), because the bottom of the box can be off a laptop screen.
+- Found 22 Dec 2026: the live /site-admin page code is still the November one. It loads `admin/command.html` and only answers
+  `ukag-command` and `ukag-admin`, and `hq.web.js` has never been in Wix. So `admin/command.html` now opens `hq.html?via=command`, and
+  hq.js (`older()`, `READ`) turns the one old read into the answers its pages need. In that mode Members, Volunteers, Emails, adverts,
+  reported chats, held posts and programme photos are left out, and Today says so. Pasting `velo/page-code/site-admin.js` and
+  `velo/backend/hq.web.js` into Wix switches everything on, with no change here.
 
 ## London stations on every train page (3 Nov 2026)
 
