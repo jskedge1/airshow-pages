@@ -64,7 +64,7 @@ function query(name) {
       });
       const found = copy(items.slice(from, from + max));
       if (world.afterRead) await world.afterRead(name, found);
-      return { items: found };
+      return { items: found, hasNext: () => false };
     },
     async count(o) {
       checkOpts(o);
@@ -209,6 +209,7 @@ const SPECIAL = {
   "wix-members-backend": `export { currentMember } from ${JSON.stringify(me)};`,
   "wix-media-backend": `export { mediaManager } from ${JSON.stringify(me)};`,
   "wix-secrets-backend": `export { getSecret } from ${JSON.stringify(me)};`,
+  "wix-crm-backend": `export const triggeredEmails = { emailMember: async () => {}, emailContact: async () => {} }; export const contacts = { appendOrCreateContact: async () => ({ contactId: "c" }) };`,
   "@wix/email-transmissions": `export { emailTransmissions } from ${JSON.stringify(me)};`,
   "@wix/get-paid": `export { paymentLinks } from ${JSON.stringify(me)};`,
   "@wix/essentials": `export { auth } from ${JSON.stringify(me)};`

@@ -64,7 +64,7 @@ test("every other HQ read and action refuses anyone who is not the admin, and ch
   put("ForumProfiles", [{ _id: "fp1", memberId: "m2", title: "Sam" }]);
   const before = JSON.stringify(world.tables);
   const calls = Object.keys(hq).filter((k) => k !== "getAdminHome");
-  assert.equal(calls.length, 15);
+  assert.equal(calls.length, 16);
   for (const name of calls) {
     world.member = null;
     bad(await hq[name]({ id: "u1", a: "live", memberId: "m2", blocked: true, audience: "all", heading: "Hi", kind: "thread" }), /Please log in first/);

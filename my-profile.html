@@ -131,6 +131,19 @@ svg .pl{fill:#fff;stroke:none}
 /* overview */
 .ov{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}
 .box{background:#fff;border:1px solid var(--line);padding:18px 18px 16px}
+/* my age, and the parent check for under 18s */
+.care{background:#fff;border:1px solid #C3CFD8;border-radius:6px;padding:20px 22px;margin:18px 0 20px;color:var(--ink)}.care[hidden]{display:none}
+.care h2{font:600 22px/1.25 var(--b);color:var(--navy);margin:0 0 6px;text-transform:none;letter-spacing:0}.care p{font-size:17px;line-height:1.5;margin:0 0 12px;max-width:70ch}
+.care-b{display:flex;flex-wrap:wrap;gap:10px}.care-b button,.care-f button,.par button{min-height:46px;border:1px solid var(--navy);border-radius:5px;background:#fff;color:var(--navy);font:600 17px var(--b);padding:10px 18px;cursor:pointer}
+.care-b button:hover,.care-f button:hover,.par button:hover{background:var(--navy);color:#fff}.care-f button,.par button.go{background:var(--red);border-color:var(--red);color:#fff}
+.care button:disabled,.par button:disabled{opacity:.55;cursor:default}
+.care-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:12px;align-items:end;margin-top:6px}.care-f label{font:600 16px var(--b);color:var(--navy)}
+.care-f input{display:block;width:100%;min-height:46px;margin-top:5px;border:1px solid #8FA1AE;border-radius:5px;padding:9px 12px;font:400 17px var(--b);color:var(--ink);background:#fff}
+.care-e{color:#B23434;font-weight:600}
+.par{max-width:680px;margin:40px auto;padding:30px 32px;background:#fff;border:1px solid #C3CFD8;border-radius:6px;color:var(--ink);font-size:18px;line-height:1.5}
+.par h1{font:600 34px/1.15 var(--b);color:var(--navy);margin:0 0 14px;text-transform:none;letter-spacing:0}.par p{margin:0 0 14px}.par ul{margin:0 0 18px;padding-left:20px}.par li{margin-bottom:6px}
+.par label{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px;font-weight:600}.par input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#0E7C78}
+@media (max-width:700px){.care{padding:18px 16px}.care-f{grid-template-columns:minmax(0,1fr)}.par{margin:20px 14px;padding:22px 18px}.par h1{font-size:29px}.par .care-b button,.care-b button{flex:1 1 100%}}
 .box h3{font:800 24px/1 var(--c);text-transform:uppercase;color:var(--navy);margin:0 0 12px}
 .box p{margin:0 0 10px;color:#33424F;font-size:16px}
 .info{display:grid;gap:4px}
@@ -667,7 +680,7 @@ html.hud .opt[aria-pressed=true] small{color:var(--hbg)}
   }
 
   /* ---------- example member for previews ---------- */
-  var demoIn=true;
+  var demoIn=true,DCARE={age:'',says:'',parent:{state:''}};
   var DEMO={loggedIn:true,
     messages:{unread:2,chats:[
       {name:'Tom Nakamura',colour:'#13293C',last:'I’ve got a spare space on my pitch if you fancy camping the Saturday night?',when:'16:42',unread:true},
@@ -697,6 +710,11 @@ html.hud .opt[aria-pressed=true] small{color:var(--hbg)}
     if(action==='photo'){DEMO.account.photo=p.dataUrl;return Promise.resolve({photo:p.dataUrl});}
     if(action==='privacy'){DEMO.privacy=p;return Promise.resolve(p);}
     if(action==='go'){window.open(p.url,'_blank');return Promise.resolve({});}
+    if(action==='care')return Promise.resolve(DCARE);
+    if(action==='sayAge'){DCARE={age:p.says==='adult'?'':'young',says:p.says,parent:{state:''}};return Promise.resolve(DCARE);}
+    if(action==='askParent'){if(!/^\S+@\S+\.\S+$/.test(p.parentEmail))return Promise.reject(new Error('That email address does not look right. Please check it.'));DCARE.parent={state:'asked',name:p.parentName,email:p.parentEmail};return Promise.resolve(DCARE);}
+    if(action==='parentSees')return Promise.resolve({first:'Alex',parentName:'Sam',second:false});
+    if(action==='parentAnswers')return Promise.resolve({answer:p.answer,second:false,monthDue:new Date(Date.now()+30*864e5).toISOString()});
     return Promise.resolve(demoIn?d:{loggedIn:false});
   }
   function api(a,p){return LIVE?live(a,p):demo(a,p);}
@@ -849,6 +867,7 @@ html.hud .opt[aria-pressed=true] small{color:var(--hbg)}
         '</div>'+
         completeBar()+
         strip()+
+        '<section class="care" id="careBox" aria-label="My age" hidden></section>'+
         '<section class="nbox" id="notesBox" aria-label="Notifications" hidden></section>'+
         '<div class="tabs" role="tablist" aria-label="Profile sections" id="tabs"></div>'+
         '<div class="panel" role="tabpanel" id="panel"></div>'+
@@ -1330,9 +1349,57 @@ html.hud .opt[aria-pressed=true] small{color:var(--hbg)}
     if(n!==null){e.preventDefault();showTab(all[n].getAttribute('data-tab'),true);}
   });
 
+  /* ---------- my age, and the parent check for under 18s (22 Dec 2026) ----------
+     The rules are kept on the server (velo/backend/care-core.js). If the Wix page has not been updated yet, nothing shows here. */
+  var CARE=null;
+  function loadCare(){api('care').then(function(c){CARE=c;drawCare();},function(){CARE=null;drawCare();});}
+  function longDay(d){return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}
+  function drawCare(err){
+    var el=document.getElementById('careBox');if(!el)return;var c=CARE,p=(c&&c.parent)||{},e=err?'<p class="care-e" role="alert">'+esc(err)+'</p>':'',h='';
+    if(!c||c.age==='adult'||(c.says==='adult'&&c.age!=='young')||p.state==='ok'){el.hidden=true;return;}
+    if(!c.says&&!c.age)h='<h2>How old are you?</h2><p>I ask everyone once, so I can keep younger members safe. Other members never see this.</p>'+e+'<div class="care-b"><button type="button" data-age="adult">18 or over</button><button type="button" data-age="teen">16 or 17</button><button type="button" data-age="child">Under 16</button></div>';
+    else if(c.says==='child')h='<h2>Accounts are for people aged 16 and over</h2><p>Every guide on the site is still free to read without one. Please ask a parent or carer to email me at contactus@ukairshowguide.co.uk and I will sort your account out with them.</p>';
+    else if(p.state==='asked')h='<h2>I have emailed '+esc(p.name)+'</h2><p>The email went to '+esc(p.email)+'. Ask them to open it and choose yes or no. It may be in their junk folder.</p>'+careForm('Send it again',p)+e;
+    else if(p.state==='yes')h='<h2>'+esc(p.name)+' said yes</h2><p>I check once more after a month, to make sure the address is one they really use. That email goes on '+esc(longDay(p.monthDue))+'. You can use the forum and My Airshow Hub in the meantime, and volunteer once they answer it.</p>';
+    else if(p.state==='again')h='<h2>One more email for '+esc(p.name)+'</h2><p>The one month check has gone to '+esc(p.email)+'. Once they answer it, you can volunteer.</p>';
+    else if(p.state==='no')h='<h2>Your parent or carer said no</h2><p>You can still read every guide. If it was a mistake, ask them to email me at contactus@ukairshowguide.co.uk.</p>';
+    else h='<h2>I need your parent or carer\'s email address</h2><p>'+(p.state==='lapsed'?'They did not answer the last email, so please try again. ':'')+'You are under 18, so I email them to ask if they are happy for you to take part. Please give the address they really use. There is no private chat with me if you are under 18, but you can email me at contactus@ukairshowguide.co.uk.</p>'+e+careForm('Send the email',{});
+    el.innerHTML=h;el.hidden=false;
+  }
+  function careForm(label,p){return '<form class="care-f" id="careForm"><label>Their name<input name="parentName" maxlength="40" required autocomplete="off" value="'+esc(p.name||'')+'"></label><label>Their email address<input name="parentEmail" type="email" maxlength="150" required autocomplete="off" value="'+esc(p.email||'')+'"></label><button type="submit">'+label+'</button></form>';}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-age]');if(!b)return;[].forEach.call(b.parentNode.children,function(x){x.disabled=true;});
+    api('sayAge',{says:b.getAttribute('data-age')}).then(function(c){CARE=c;drawCare();toast('Saved. Thank you.');},function(x){drawCare(x.message);});
+  });
+  document.addEventListener('submit',function(e){
+    if(e.target.id!=='careForm')return;e.preventDefault();var f=e.target,b=f.querySelector('button'),v={parentName:f.parentName.value.trim(),parentEmail:f.parentEmail.value.trim()};b.disabled=true;
+    api('askParent',v).then(function(c){CARE=c;drawCare();toast('Email sent to '+v.parentName+'.');},function(x){drawCare(x.message);var g=document.getElementById('careForm');if(g){g.parentName.value=v.parentName;g.parentEmail.value=v.parentEmail;}});
+  });
+  /* a parent or carer, from the link in their email. They have no account and see nothing else */
+  function parentView(){
+    app.innerHTML='<div class="par"><p>One moment</p></div>';var el=app.firstChild;
+    function say(h,p){el.innerHTML='<h1 tabindex="-1">'+h+'</h1><p>'+p+'</p>';el.firstChild.focus();}
+    api('parentSees').then(function(d){
+      var n=esc(d.first);
+      el.innerHTML='<h1>'+(d.second?'One month on, is this still OK?':'Are you '+n+'&rsquo;s parent or carer?')+'</h1><p>Hello '+esc(d.parentName)+'. '+(d.second?'You told me you are '+n+'&rsquo;s parent or carer. I check once more after a month.':n+' has an account on UK Airshow Guide, says they are under 18, and gave me your email address.')+'</p>'+
+        '<ul><li>There is no private chat between me and anyone under 18. They can only email me.</li><li>Volunteering means sending in photos, videos, reviews or tips. They never have to meet me or anyone else.</li><li>You can change your mind at any time by emailing contactus@ukairshowguide.co.uk.</li></ul>'+
+        '<label><input type="checkbox" id="parOk"><span>I am 18 or over, and I am '+n+'&rsquo;s parent or carer.</span></label><p class="care-e" id="parErr" role="alert"></p><div class="care-b"><button type="button" class="go" data-par="yes">Yes, they can take part</button><button type="button" data-par="no">No, or I do not know them</button></div>';
+      el.addEventListener('click',function(e){
+        var b=e.target.closest('[data-par]');if(!b)return;var a=b.getAttribute('data-par'),er=document.getElementById('parErr'),ok=document.getElementById('parOk').checked;er.textContent='';
+        if(a==='yes'&&!ok){er.textContent='Please tick the box first.';return;}
+        [].forEach.call(b.parentNode.children,function(x){x.disabled=true;});
+        api('parentAnswers',{answer:a,adult:ok}).then(function(r){
+          if(r.answer==='no')say('Thank you for telling me','I have deleted your email address and '+n+' cannot volunteer.');
+          else if(r.second)say('Thank you, that is everything',n+' can now volunteer for the guide.');
+          else say('Thank you','I will email you once more on '+esc(longDay(r.monthDue))+' to check this address is still yours. '+n+' can volunteer after that.');
+        },function(x){er.textContent=x.message;[].forEach.call(b.parentNode.children,function(y){y.disabled=false;});});
+      });
+    },function(x){say('This link has not opened',esc(x.message));});
+  }
   function render(d){
+    if((d&&d.parentLink)||(!LIVE&&location.hash==='#parent')){D=d||{};parentView();return;}
     if(d&&d.openTab&&!siteTab){siteTab=true;if(normTab(d.openTab))tab=normTab(d.openTab);}
-    D=d;if(!d||!d.loggedIn){outView();}else{inView();}setLook(look,false);
+    D=d;if(!d||!d.loggedIn){outView();}else{inView();loadCare();}setLook(look,false);
   }
   function load(){api('me').then(render,function(err){outView(err.message);});}
 

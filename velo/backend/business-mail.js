@@ -79,6 +79,20 @@ async function transmit({ mail, toEmail, replyTo, key }) {
   if (status === "REJECTED" || status === "ABORTED") throw new Error(`Wix did not send it (${status}).`);
 }
 
+// One email with no row in BusinessEmails, for the parent checks: the list there is not the place for a parent's address.
+// It still counts towards the daily and monthly limits. Returns true if it went. key makes sure it goes once.
+export async function sendPlain({ mail, toEmail, key }) {
+  try {
+    const why = await takePlaces({ _id: fixedGuid("plain email", key), toEmail: hashToken(toEmail) }, { toJack: false, fromPublic: true });
+    if (why) throw new Error(why);
+    await transmit({ mail, toEmail, replyTo: PUBLIC_EMAIL, key });
+    return true;
+  } catch (e) {
+    console.error("Parent email not sent", errorText(e));
+    return false;
+  }
+}
+
 // Short reason for Jack. Private links never reach an error message or the log.
 function errorText(e) {
   let detail = "";

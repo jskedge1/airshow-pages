@@ -14,6 +14,7 @@ import { Permissions, webMethod } from "wix-web-module";
 import wixData from "wix-data";
 import { currentMember } from "wix-members-backend";
 import { getSecret } from "wix-secrets-backend";
+import { agesOf, careView, listYoung, markAge, rowsFor } from "backend/care-core";
 
 const ADMIN_ROLE_ID = "00000000-0000-0000-0000-000000000001";
 const ADMIN_LOGIN_SECRET = "adminLoginEmail";
@@ -52,7 +53,6 @@ const C = {
   uploads: "ProgrammeUploads",
   chats: "MemberChats",
   messages: "MemberMessages",
-  care: "MemberCare",
   log: "AdminLog"
 };
 
@@ -635,24 +635,11 @@ function addId(list, id) {
 }
 
 // Private chat with me is for people aged 18 and over. Anyone under 18 can only email me (my rule, 22 Dec 2026).
-// MemberCare holds what I have marked for a member: age is "adult" (18 or over) or "young" (under 18).
-// No row, or a row that cannot be read, counts as not known, and not known is never enough to send.
+// Ages and parent checks are in backend/care-core.js. Not known, or not readable, is never enough to send.
 const GUIDE_EMAIL = "contactus@ukairshowguide.co.uk";
 const CHAT_PAGE = 40;
 const CHATS_SHOWN = 200;
 const MEMBER_ID = /^[0-9a-f-]{36}$/i;
-
-async function agesOf(ids) {
-  const out = {};
-  if (!ids.length) return out;
-  const rows = await find(C.care, (q) => q.hasSome("memberId", ids).ascending("_createdDate"), 1000);
-  rows.forEach((r) => {
-    const age = r.age === "adult" || r.age === "young" ? r.age : "";
-    // if a member ever has two rows, under 18 wins
-    if (out[r.memberId] !== "young") out[r.memberId] = age;
-  });
-  return out;
-}
 
 function chatKeyOf(a, b) {
   return [a, b].sort().join("|");
@@ -701,10 +688,10 @@ export const getMyChat = webMethod(Permissions.Anyone, (input) => wrap(async () 
   const chatKey = chatKeyOf(me._id, memberId);
   let q = wixData.query(C.messages).eq("chatKey", chatKey);
   if (before) q = q.lt("_createdDate", before);
-  const [found, chats, ages] = await Promise.all([
+  const [found, chats, care] = await Promise.all([
     q.descending("_createdDate").limit(CHAT_PAGE + 1).find(OPTS),
     find(C.chats, (x) => x.eq("chatKey", chatKey), 1),
-    agesOf([memberId])
+    rowsFor([memberId]).then((r) => careView(r[memberId]), () => careView(null))
   ]);
   const page = found.items.slice(0, CHAT_PAGE);
   if (!before) await markChatRead(chats[0], page, me._id);
@@ -712,7 +699,9 @@ export const getMyChat = webMethod(Permissions.Anyone, (input) => wrap(async () 
     memberId,
     name: memberName(rows[0]),
     email: clean(rows[0].loginEmail || "", 120),
-    age: ages[memberId] || "",
+    age: care.age,
+    says: care.says,
+    parent: care.parent,
     more: found.items.length > CHAT_PAGE,
     messages: page.reverse().map((m) => ({ id: m._id, mine: m.fromId === me._id, body: clean(m.body || "", CHAT_BODY_MAX), at: m._createdDate }))
   };
@@ -738,11 +727,7 @@ export const setMemberAge = webMethod(Permissions.Anyone, (input) => wrap(async 
   if (!MEMBER_ID.test(memberId)) fail("Pick a member first.");
   if (age !== "adult" && age !== "young" && age !== "") fail("Pick 18 or over, or under 18.");
   if (!(await nameById(memberId))) fail("I could not find that member.");
-  const rows = (await wixData.query(C.care).eq("memberId", memberId).limit(50).find(OPTS)).items;
-  const setOn = new Date();
-  if (rows.length) await Promise.all(rows.map((r) => wixData.update(C.care, Object.assign({}, r, { age, setOn }), OPTS)));
-  else await wixData.insert(C.care, { title: "Private chat age", memberId, age, setOn }, OPTS);
-  return { memberId, age };
+  return markAge(memberId, age);
 }));
 
 export const sendMemberMessage = webMethod(Permissions.Anyone, (input) => wrap(async () => {
@@ -794,6 +779,15 @@ export const sendMemberMessage = webMethod(Permissions.Anyone, (input) => wrap(a
   }
   const msg = await wixData.insert(C.messages, { title: myName + " to " + theirName, chatKey, fromId: myId, toId, body, read: false }, OPTS);
   return { sent: true, chatId: chat._id, message: { id: msg._id, mine: true, body, at: msg._createdDate } };
+}));
+
+// Everyone who is under 18, with where their parent check has got to.
+export const getYoungMembers = webMethod(Permissions.Anyone, () => wrap(async () => {
+  await requireAdmin();
+  const list = await listYoung();
+  const names = {};
+  (await Promise.all(list.map((x) => nameById(x.memberId)))).forEach((n, i) => (names[list[i].memberId] = n));
+  return { list: list.map((x) => Object.assign(x, { name: names[x.memberId] || "A member" })) };
 }));
 
 export const getReportedChats = webMethod(Permissions.Anyone, () => wrap(async () => {

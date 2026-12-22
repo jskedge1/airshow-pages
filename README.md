@@ -34,7 +34,7 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 | Trader admin, Jack only (Wix page /trader-admin, members only, page code velo/page-code/trader-admin.js) | https://jskedge1.github.io/airshow-pages/traders/admin.html |
 | Site Admin HQ, Jack only (Wix page /site-admin, members only, page code velo/page-code/site-admin.js; backend velo/backend/hq.web.js) | https://jskedge1.github.io/airshow-pages/admin/hq.html |
 | Admin board, Jack only (Wix page /site-admin?view=board, members only, page code velo/page-code/site-admin.js) | https://jskedge1.github.io/airshow-pages/admin/board.html |
-| Command Centre, Jack only (Wix page /site-admin?view=command, members only, page code velo/page-code/site-admin.js) | https://jskedge1.github.io/airshow-pages/admin/command.html |
+| Opens the control room through the older Wix connection (was the Command Centre until 22 Dec 2026; Wix page /site-admin, members only) | https://jskedge1.github.io/airshow-pages/admin/command.html |
 | Privacy, cookies and terms (Wix page /policies, linked from the footer). Six policies in one tabbed page in the original Our Policies design (banner photos in policies-img/), built from the text files in policies-src/ by tools-policies.py. The same text is in the CMS collection "UK Air Show Guide Policy's" for the /ourpolicys list page, so change both. | https://jskedge1.github.io/airshow-pages/policies.html |
 | Train to Clacton, Greater Anglia train route page (Wix page /train-to-clacton, hidden from the menu; opened by the "Train route details" button in the Clacton page's By train topic; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/clacton.html |
 | Clacton by Road, road map and car park page (Wix page /clacton-by-road, hidden from the menu; opened by the "Road map and car parks" button in the Clacton page's Driving to Clacton topic; built in a Claude session from the Clacton by-road preview) | https://jskedge1.github.io/airshow-pages/road-routes/clacton.html |
@@ -673,7 +673,7 @@ Service numbers come from the National Express timetables current in November 20
 
 ## Command Centre (2 Nov 2026)
 
-`admin/command.html` is Jack's HUD command centre for the whole site: Overview (radar, alerts, headline numbers),
+Replaced on 22 Dec 2026 by the control room below (the old screen: `git show 5e959dd:admin/command.html`). `admin/command.html` was Jack's HUD command centre for the whole site: Overview (radar, alerts, headline numbers),
 Site traffic (Wix Analytics, 30 days), Airshow Hub (members, trips, must see, send a notice to every member),
 Traders (founding places, queue with Approve and Send back, plans, stalls, shows), Forum (profiles, posts, groups,
 reported items with Hide and Keep), All pages (every live page with desktop, phone and tablet checks, plus every
@@ -712,6 +712,11 @@ Control room look (22 Dec 2026): navy side menu, white pages, thin ruled boxes. 
 - Next shows reads the dates from `uk-airshow-calendar.html`, so they change when the calendar does.
 - The Wix box is 1000px high and scrolls inside, so do not add fit-frame.js: the menu would no longer stay on screen.
   Messages show beside the last tap (`--tap`), because the bottom of the box can be off a laptop screen.
+- Found 22 Dec 2026: the live /site-admin page code is still the November one. It loads `admin/command.html` and only answers
+  `ukag-command` and `ukag-admin`, and `hq.web.js` has never been in Wix. So `admin/command.html` now opens `hq.html?via=command`, and
+  hq.js (`older()`, `READ`) turns the one old read into the answers its pages need. In that mode Members, Volunteers, Emails, adverts,
+  reported chats, held posts and programme photos are left out, and Today says so. Pasting `velo/page-code/site-admin.js` and
+  `velo/backend/hq.web.js` into Wix switches everything on, with no change here.
 
 Two way chat (22 Dec 2026): the Messages page shows the private chats Jack's own account is in (`getMyChats`, `getMyChat`) and answers
 them (`sendMemberMessage`), using the same MemberChats and MemberMessages the forum chat uses. Chats between other members are never read,
@@ -719,8 +724,15 @@ except the last messages of a reported chat, as before.
 - Private chat is for 18 and over only; anyone under 18 can only email. The mark is kept in the `MemberCare` collection (memberId, age
   "adult" or "young", setOn; every permission Admin) and set with `setMemberAge`. sendMemberMessage refuses anyone not marked "adult",
   including when the mark cannot be read. The one exception is `ask: true`, a fixed message that asks if they are 18 or asks them to email.
-- Going live needs, in this order: the `MemberCare` collection, `velo/backend/hq.web.js` in backend/hq.web.js, `velo/page-code/site-admin.js`
-  in the /site-admin page code, then publish. Until then the page says the Wix half is not in yet (it knows by "Unknown request.").
+- Under 18s: My Profile asks every member their age once (`care` actions, velo/page-code/my-profile.js). Someone under 18 gives a parent or
+  carer's name and email. `backend/care-core.js` emails a private link to /my-profile?parent=..., which shows only the yes or no page.
+  An email address cannot show a person's age or how old the mailbox is, so the month is measured here: 30 days after the first yes the hourly
+  job sends a second email, and volunteering (`setVolunteer` in team.web.js) stays shut until that is answered too. No answer in 14 days, or a no,
+  deletes the address. The Members page lists under 18s. Tests: `velo/tests/care.test.mjs`.
+- Going live needs, in this order: the `MemberCare` collection (every permission Admin); new backend files care-core.js and care.web.js; the updated
+  business-mail.js, business-jobs.js, team.web.js and hq.web.js; the page code of /site-admin and /my-profile; publish; then merge the pages here.
+  The Wix copies may have changed since the copies here, so compare each file before pasting. Until the Wix half is in, the admin says
+  so and My Profile shows nothing new (both know by "Unknown request.").
 
 ## London stations on every train page (3 Nov 2026)
 
