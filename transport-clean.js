@@ -126,6 +126,11 @@ var document=GH?REAL:(function(){
       a.querySelector('.tlk-dest').textContent=sub||main;
       a.querySelector('.tlk-via').textContent='Pick your station for every train, the stops on the way and any changes.';
       a.querySelector('.tlk-go span').innerHTML='Plan my train<small>Pick your station, day and time</small>';
+      if(/-by-road/.test(a.getAttribute('href')||'')){ /* the road map box is not about trains */
+        a.querySelector('.tlk-head span').textContent='Road map';
+        a.querySelector('.tlk-via').textContent='See every way in, the closed roads and each car park.';
+        a.querySelector('.tlk-go span').innerHTML='Open the road map<small>With Street View and sat nav links</small>';
+      }
       a.setAttribute('aria-label',main+': '+(sub||''));
       b.classList.add('tlk','tlkx');
       (function(){var c=getComputedStyle(b).getPropertyValue('--op').trim(),m=c.match(/^#([0-9a-f]{6})$/i);if(!m)return;var n=parseInt(m[1],16),L=(.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255;b.style.setProperty('--op-ink',L>.62?'#13293C':'#fff');})();
@@ -514,11 +519,12 @@ var document=GH?REAL:(function(){
   function fixText(box){
     [].forEach.call(box.querySelectorAll('*'),function(e){
       if(e.closest('svg')||e.tagName==='IMG'||e.closest('.c10-tag,.op-chip'))return;
+      if(window.__hubNavy&&e.closest(window.__hubNavy))return; /* the navy headings from transport-look.js */
       for(var a=e;a&&a!==box;a=a.parentElement){if(a!==e&&darkBg(a))return; if(a===e&&darkBg(e)&&e.getBoundingClientRect().width<120)return;}
       if(darkBg(e)&&e.getBoundingClientRect().width>=120)setI(e,{'background':'transparent','background-image':'none'});
       if(lumOf(getComputedStyle(e).color)>.72)setI(e,{'color':/^(P|SMALL|SPAN|EM|LI)$/.test(e.tagName)?G:N});
     });
-    if(lumOf(getComputedStyle(box).color)>.72)setI(box,{'color':N});
+    if(!(window.__hubNavy&&box.closest(window.__hubNavy))&&lumOf(getComputedStyle(box).color)>.72)setI(box,{'color':N});
   }
   function card(e,acc,side){if(e.dataset.c10){fixText(e);return;}e.dataset.c10=1;var o={'background':'#fff','background-image':'none','color':N,'border':'1px solid '+L,'border-radius':'12px 12px 0 0','box-shadow':'none'};o['border-'+(side||'top')]=(side==='bottom'?'4px':'5px')+' solid '+acc;setI(e,o);fixText(e);}
   function row(e,acc){if(e.dataset.c10){fixText(e);return;}e.dataset.c10=1;setI(e,{'background':'#fff','background-image':'none','color':N,'border':'1px solid '+L,'border-left':'5px solid '+acc,'border-radius':'4px','box-shadow':'none'});fixText(e);}
