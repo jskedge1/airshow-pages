@@ -269,3 +269,15 @@
   if(mine && !/^\/auth/.test(location.pathname)) add('admin-bridge.js?v=2');
   if(mine || inApp) add('admin-app.js?v=2');
 })();
+
+/* A page in a tall box (see fit-frame.js) cannot scroll the site itself, so it asks: volunteer-uploads.js sends how far down its box to go (23 Dec 2026).
+   Only a box from my own pages that is on this page may ask */
+(function(){
+  if(window.top !== window) return;
+  window.addEventListener('message', function(e){
+    var m = e.data; if(e.origin !== 'https://jskedge1.github.io' || !m || m.source !== 'ukag-scroll' || !(m.y >= 0)) return;
+    var f = [].filter.call(document.querySelectorAll('iframe'), function(x){ return x.contentWindow === e.source; })[0]; if(!f) return;
+    var h = document.getElementById('ukag'), pin = h && /fixed|sticky/.test(getComputedStyle(h).position) ? h.offsetHeight : 0;
+    window.scrollTo(0, Math.max(0, f.getBoundingClientRect().top + window.pageYOffset + Math.min(m.y, f.offsetHeight) - pin - 16));
+  });
+})();

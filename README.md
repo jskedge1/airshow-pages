@@ -715,6 +715,9 @@ Control room look (22 Dec 2026): navy side menu, white pages, thin ruled boxes. 
 - `/team-admin` has the same look since 23 Dec 2026: `team-admin.html` uses `admin/hq.css`, and `team-more.js` adds Profiles and uploads (every upload
   each volunteer has sent), Show cover (against the dates in `uk-airshow-calendar.html`), Numbers, and ready written notes. It reads the same
   answers as `team-admin.js` and needs no Wix change. Do not add fit-frame.js here either.
+- Volunteer Hub (new look 23 Dec 2026): `volunteer-hub.html` is drawn by `volunteer-uploads.js` with `volunteer-uploads.css`. Same questions to the same Wix
+  page code as before. Best place, credit, captions and the terms agreement go in a `Details` list at the end of the text. The page asks the site to scroll
+  with a `ukag-scroll` message, handled at the end of `search/header-search.js`. The page before is `backups/volunteer-hub-old.html` with `volunteer-hub.js`.
 - One admin for everything (23 Dec 2026): `/site-admin` holds all 22 sections of the design preview. `app/admin-bridge.js` runs on the Wix page, opens
   `/team-admin`, `/trader-admin` and `/community-forum` out of sight (with `?stay=1`), swaps their box for `admin/bridge.html`, and passes questions to
   their page code. So members, chats, moderation, volunteers, traders, adverts, payments and failed emails work with no Wix change. Only the actions
