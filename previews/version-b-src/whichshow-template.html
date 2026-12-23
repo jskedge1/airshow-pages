@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which airshow suits you, version B</title>
+<meta name="claude:search" content="A preview redesign of the UK airshow guide's which airshow suits you page, stop 2 of the planning guides, in the square-cornered version B design. It explains the three kinds of UK airshow, airfield, seafront and small vintage shows, and where families, teenagers, enthusiasts and first time visitors should start. Visitors pick who is coming in a side panel to see where to start and which featured shows suit them, then filter and sort a comparison table of the featured shows with links to their official websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+{{BCSS}}
+/* which airshow suits you page */
+.who .tag{font-size:15px;color:var(--mute)}
+.hero .sub{margin-top:10px;font-size:20px;font-weight:500;color:var(--teal-ink);line-height:1.3}
+.lead b{color:var(--ink);font-weight:600}
+.hero .kf dd{font-size:20px}
+.hero .acts .b{flex:1 1 180px;gap:12px;padding:0 14px}
+@media(max-width:672px){.hero .kf dd{font-size:18px}}
+.hero .ph img{object-position:50% 40%}
+.s>.st{margin-top:8px;font-size:19px;font-weight:500;color:var(--teal-ink);line-height:1.35;max-width:60ch}
+.txt b{color:var(--ink)}
+/* hover keeps every colour as it is: only lifts, zooms and arrow nudges */
+/* the stand-out line */
+.say{margin-top:32px;background:var(--navy);color:#C9D6DF;padding:28px 32px;box-shadow:inset 6px 0 0 var(--red);font-size:clamp(24px,2.4vw,32px);line-height:1.3;font-weight:300}
+.say b{display:block;color:#fff;font-weight:500}
+@media(max-width:672px){.say{padding:22px 20px}}
+/* the three kinds */
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles.t4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.tiles.t3{grid-template-columns:1fr}}
+@media(max-width:520px){.tiles.t4{grid-template-columns:1fr}}
+.tile .mt{display:inline-block;font-size:13px;font-weight:600;color:#fff;padding:2px 8px;margin-bottom:10px}
+.tile>p{margin-top:8px;font-size:16px;color:var(--ink)}
+.kinds .tile h3{font-size:22px;font-weight:500}
+.ls{list-style:none;padding:0;margin:14px 0 0}
+.ls li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink);line-height:1.35}
+.ls li svg{width:18px;height:18px;margin-top:1px;color:var(--ok)}
+.ls li.n svg{color:var(--red)}
+.tile .aw{margin-top:12px;padding:10px 12px;background:#FCEDED;box-shadow:inset 3px 0 0 var(--red);font-size:15px;color:var(--ink)}
+.tile .aw a{color:var(--ink);font-weight:600}
+.key2{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:15px;color:var(--mute)}
+.key2 span{display:inline-flex;align-items:center;gap:6px}
+.key2 svg{width:16px;height:16px;color:var(--ok)}
+.key2 .n svg{color:var(--red)}
+/* who is coming */
+.s .sl{margin-top:32px}
+.sl div.mine{background:#E1F4F3;box-shadow:inset 4px 0 0 var(--teal-ink);padding-inline:12px}
+.grp .tile{display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.grp .tile .mt{background:var(--teal-ink);align-self:flex-start}
+.grp .tile.mine{background:#E1F4F3;box-shadow:inset 0 4px 0 var(--teal-ink)}
+.lnk{font:600 15px "Barlow",sans-serif;background:none;border:0;padding:0;min-height:40px;margin-top:auto;padding-top:12px;color:var(--teal-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;text-align:left}
+.lnk svg{width:16px;height:16px;transition:transform .2s}
+.lnk:hover svg{transform:translateX(4px)}
+.grp .tile.mine .lnk{text-decoration:none;cursor:default}
+.side{margin-top:16px;font-weight:600;color:var(--teal-ink)}
+@media(max-width:1056px){.side{display:none}}
+/* six questions */
+.stp{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line);counter-reset:q}
+.stp li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.stp li::before{counter-increment:q;content:counter(q);font-size:28px;line-height:1;font-weight:300;color:var(--ink)}
+.stp b{display:block;font-size:18px;color:var(--ink);font-weight:600}
+.stp p{margin-top:4px;max-width:66ch}
+.stp li.key{background:#E1F4F3;padding:16px 12px;box-shadow:inset 4px 0 0 var(--teal-ink)}
+.stp a{font-weight:600}
+/* at a glance table */
+.srch{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
+.srch input{font:400 16px "Barlow",sans-serif;color:var(--ink);background:var(--l1);border:0;border-bottom:1px solid var(--line-s);height:44px;padding:0 12px;width:260px;border-radius:0}
+.srch input:focus{outline:2px solid var(--teal-ink);outline-offset:-2px}
+.glance td:first-child{width:30%}
+.glance td:nth-child(2){width:120px}
+.glance td a{color:var(--ink);font-weight:600;text-underline-offset:3px;line-height:1.8}
+.glance td a svg{display:inline-block;width:14px;height:14px;margin-left:5px;vertical-align:-1px;color:var(--red);transition:transform .2s}
+.glance td a:hover svg{transform:translate(2px,-2px)}
+.glance .nms{display:flex;flex-wrap:wrap;gap:0 12px}
+.glance .lim{font-weight:600}
+.tg{display:inline-block;font-size:14px;font-weight:600;padding:3px 8px;white-space:nowrap}
+.tg.f{background:#DDF1E3;color:#145C2C}
+.tg.t{background:var(--l2);color:var(--ink)}
+.tg.my{background:var(--red);color:#fff;font-size:13px;margin-top:6px}
+.tg.sg{background:var(--teal-ink);color:#fff;font-size:13px;margin-top:6px}
+.glance .tgs{display:flex;flex-wrap:wrap;gap:6px}
+.glance .tgs:empty{display:none}
+@media(max-width:760px){
+ .glance tbody tr{grid-template-columns:minmax(0,1fr) auto}
+ .glance tbody td:nth-child(1){grid-column:1;grid-row:1;width:auto}
+ .glance tbody td:nth-child(2){grid-column:2;grid-row:1;text-align:right;width:auto}
+ .glance tbody td:nth-child(3){grid-column:1/-1;font-size:15px;color:var(--body)}
+ .glance tbody td:nth-child(3)::before{content:none}
+ .srch input{width:100%}
+ .ctl .srch{flex:1 1 100%}
+}
+.s .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:24px}
+/* keep reading */
+.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:32px}
+.nx a{display:flex;flex-direction:column;background:var(--l1);text-decoration:none;color:var(--body);transition:transform .25s,box-shadow .25s}
+.nx a:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.nx img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.nx a>div{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.nx small{font-size:14px;color:var(--mute)}
+.nx h3{font-size:22px;font-weight:500;margin-top:2px}
+.nx p{font-size:16px;margin-top:4px}
+.nx .go{margin-top:auto;padding-top:12px;color:var(--teal-ink);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.nx .go svg{width:16px;height:16px;transition:transform .2s}
+.nx a:hover .go svg{transform:translateX(4px)}
+@media(max-width:860px){.nx{grid-template-columns:1fr}.nx img{aspect-ratio:16/9}}
+/* side panel */
+.fs .cab{display:grid;gap:2px;padding:16px 20px 0}
+.cab button{all:unset;cursor:pointer;display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:10px 12px;background:var(--l1);align-items:start;transition:transform .2s}
+.cab button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.cab button i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-s);margin-top:3px}
+.cab button[aria-pressed=true]{background:#E1F4F3}
+.cab button[aria-pressed=true] i{box-shadow:inset 0 0 0 5px var(--teal-ink)}
+.cab b{display:block;color:var(--ink);font-weight:600;font-size:16px;line-height:1.3}
+.kvd{margin:16px 20px 0;padding:12px 14px;background:var(--l1);box-shadow:inset 4px 0 0 var(--teal-ink)}
+.kvd span{display:block;font-size:14px;color:var(--mute)}
+.kvd b{display:block;font-size:20px;color:var(--ink);font-weight:600;line-height:1.25}
+.kvd p{margin-top:6px;font-size:15px;color:var(--ink);line-height:1.45}
+.kvd.none{box-shadow:inset 4px 0 0 var(--line-s)}
+.fl{list-style:none;margin:0;padding:10px 20px 0}
+.fl:empty{display:none}
+.fl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}
+.fl .nms{display:flex;flex-wrap:wrap;gap:0 10px;font-size:15px}
+.fl .nms b{flex-basis:100%;color:var(--ink);font-size:16px}
+.fl a{color:var(--ink);font-weight:600;text-underline-offset:3px;display:inline-flex;align-items:center;gap:5px;min-height:26px}
+.fl a svg{width:13px;height:13px;color:var(--red);flex:none;transition:transform .2s}
+.fl a:hover svg{transform:translate(2px,-2px)}
+.cnote{padding:12px 20px 16px;font-size:14px;color:var(--mute);line-height:1.45}
+.fs .go{padding:0 20px 20px;display:grid;gap:1px}
+.fs .go .b{width:100%}
+.lnk.clr{display:inline;margin:0;padding:0;min-height:0;font-size:14px}
+/* closing band */
+.view{background:var(--navy);color:#C9D6DF}
+.view .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;padding-block:64px}
+.view .tag{font-size:15px;color:#B9C6D0}
+.view h2{color:#fff;font-size:clamp(28px,3vw,40px);line-height:1.2;font-weight:300;margin-top:6px}
+.view p.in{margin-top:14px;font-size:18px}
+.view .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
+.view .acts .b{flex:1 1 220px}
+.view h3{color:#fff;font-size:20px;font-weight:600;margin-bottom:12px}
+.ul{list-style:none;margin:0;padding:0;border-top:1px solid #2A4458}
+.ul a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 0;border-bottom:1px solid #2A4458;color:#fff;text-decoration:none;font-size:18px}
+.ul a svg{width:18px;height:18px;flex:none;color:var(--teal);transition:transform .2s}
+.ul a:hover svg{transform:translateX(4px)}
+@media(max-width:860px){.view .w{grid-template-columns:1fr;gap:40px;padding-block:48px}}
+@media(max-width:672px){.rib span{display:none}}
+/* who is coming: plain rows with a red button (owner's comments, 23 Dec 2026) */
+.tiles.grp{display:block;margin-top:32px;border-top:1px solid var(--line);background:none}
+.grp .tile{display:grid;grid-template-columns:240px minmax(0,1fr) auto;gap:8px 28px;align-items:center;background:none;padding:18px 0;border-bottom:1px solid var(--line);box-shadow:none}
+.tiles.grp .tile:hover{transform:none;box-shadow:none;background:none}
+.grp .tile h3{font-size:19px;font-weight:600}
+.grp .tile p{margin:0}
+.grp .tile.mine{background:none;box-shadow:none}
+.grp .lnk{margin:0;padding:0 16px;min-height:44px;background:var(--red);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:600 15px "Barlow",sans-serif}
+.grp .lnk:hover{background:var(--red-h)}
+.grp .tile.mine .lnk{background:var(--navy);cursor:default}
+@media(max-width:860px){.grp .tile{grid-template-columns:1fr;gap:8px}.grp .lnk{justify-self:start}}
+</style>
+</head>
+<body>
+<div class="rib"><div class="w"><a href="index.html">All designs</a><span>Preview: which airshow suits you in the version B design</span><a href="visitor-planning-guides.html">Planning guides</a></div></div>
+
+<section class="hero" aria-label="Which airshow suits you?">
+  <div class="ph">
+    <img src="img/whichshow/helicopter-crowd.jpg" alt="Green helicopter flying past the crowd">
+    <p><a href="https://www.ukairshowguide.co.uk/">Home</a> / <a href="https://www.ukairshowguide.co.uk/visitorplanningguides">Planning guides</a> / Which airshow suits you?</p>
+  </div>
+  <div class="pn">
+    <div class="who"><p class="tag">Planning guide, stop 2 of 13</p></div>
+    <div>
+      <h1>Which airshow suits you?</h1>
+      <p class="sub">Who is your audience, and what kind of day do they want?</p>
+      <p class="lead" style="margin-top:14px">There is no best airshow, only the best airshow for you and the people you are bringing. <b>Decide who the day is for first, then choose the show, not the other way round.</b></p>
+    </div>
+    <dl class="kf" aria-label="Key details">
+      <div><dt>Kinds of show</dt><dd>Airfield, seafront, vintage</dd></div>
+      <div><dt>Free shows</dt><dd data-cu>5 on the coast</dd></div>
+      <div><dt>Best first airfield show</dt><dd>RAF Cosford</dd></div>
+      <div><dt>Best for families</dt><dd><b>Seafront shows</b></dd></div>
+    </dl>
+    <div class="acts">
+      <a class="b pri" href="#find">Find your show {{ARROW}}</a>
+      <a class="b ter" href="#kinds">The three kinds {{DOWN}}</a>
+      <a class="b sec" href="#compare">Compare the shows {{ARROW}}</a>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="On this page"><div class="w">
+  <a href="#kinds">The three kinds</a><a href="#who">Who is coming</a><a href="#questions">Six questions</a><a href="#compare">At a glance</a><a href="#more">Keep reading</a>
+</div></nav>
+
+<div class="w pg">
+<main>
+  <section class="s" id="kinds">
+    <h2>The three kinds of airshow</h2>
+    <p class="st">Airfield, seafront and small vintage shows feel very different</p>
+    <div class="tiles t3 kinds">
+      <div class="tile">
+        <span class="mt" style="background:var(--navy)">Ticketed</span>
+        <h3>Airfield shows</h3>
+        <p>RIAT, Cosford and Duxford. You pay to get in, you stand on grass along a crowd line with the runway in front of you, and the aircraft taxi past, take off and land in front of you. <b>The static show is the big extra:</b> dozens of aircraft on the ground to walk around.</p>
+        <ul class="ls"><li>Best for seeing aircraft up close</li><li>Biggest line ups and rarest visitors</li><li class="n">Long walks from car park to crowd line</li><li class="n">Toilets, food and shade are all some distance away</li></ul>
+      </div>
+      <div class="tile">
+        <span class="mt" style="background:var(--teal-ink)">Free</span>
+        <h3>Seafront shows</h3>
+        <p>Eastbourne, Clacton, Wales, Blackpool and Ayr are free to watch, with the display over the sea and the town behind you. There is usually a military area, trade stands, funfair rides and the town's own cafés and shops.</p>
+        <p class="aw">Southport sold tickets in 2026. For 2027 entry: <b>We are awaiting official confirmation. As soon as it is available, this will be updated.</b> I would check the <a href="https://www.visitsouthport.com/airshow" target="_blank" rel="noopener">Visit Southport website</a>.</p>
+        <ul class="ls"><li>Best for families and first visits</li><li>Usually no ticket needed and food everywhere</li><li class="n">Few or no static aircraft to walk around</li><li class="n">Crowded promenades and tricky parking</li></ul>
+      </div>
+      <div class="tile">
+        <span class="mt" style="background:var(--red)">Relaxed</span>
+        <h3>Vintage and community shows</h3>
+        <p>Shuttleworth at Old Warden, Headcorn in Kent and Little Gransden. Small grass airfields, historic aircraft flown close and low, and a relaxed feel. Shuttleworth also runs evening shows.</p>
+        <ul class="ls"><li>Best for warbirds and old aeroplanes</li><li>Close to the action on a small field</li><li class="n">Very weather dependent flying</li><li class="n">Fewer facilities and smaller line ups</li></ul>
+      </div>
+    </div>
+    <p class="key2" id="key2"><span>Good points</span><span class="n">Things to plan for</span></p>
+    <div class="nums">
+      <div><b data-cu>3</b><span>kinds of airshow: airfield, seafront and small vintage shows</span></div>
+      <div><b data-cu>5</b><span>free seafront shows: Eastbourne, Clacton, Wales, Blackpool and Ayr</span></div>
+      <div><b data-cu>6</b><span>questions to ask yourself before you choose</span></div>
+      <div><b><em>2027</em></b><span>RIAT moves to MOD Boscombe Down in Wiltshire</span></div>
+    </div>
+  </section>
+
+  <section class="s" id="who">
+    <h2>Who is coming?</h2>
+    <p class="st">Think about everyone in your group, not just the keenest one</p>
+    <p class="in">The best show for you depends on who you are bringing.</p>
+    <p class="say">A keen enthusiast and a family with a toddler will both enjoy an airshow, <b>but they will not enjoy the same airshow in the same way.</b></p>
+    <dl class="sl">
+      <div data-g="fam"><dt>Young children</dt><dd>If you are bringing young children, I would advise a seafront show first. It is free, the day can be as long or as short as you like, there are rides and ice cream, and if it all gets too much you can walk away without feeling you wasted a ticket.</dd></div>
+      <div data-g="enth"><dt>Enthusiasts</dt><dd>If you are an enthusiast, or you are bringing one, an airfield show gives you the static display, the taxiing and the line up. RIAT is the big one. Duxford and Shuttleworth are where I would start for warbirds.</dd></div>
+      <div data-g="walk"><dt>Grandparents and long walks</dt><dd>If you are bringing grandparents or anyone who finds long walks hard, check the show page for the walk from the car park and the accessible parking. It varies more than you might think.</dd></div>
+    </dl>
+    <div class="tiles t4 grp">
+      <div class="tile" data-g="fam"><h3>Families with young children</h3><p>Seafront shows, or an airfield show with a short day planned. Bring a buggy that copes with grass and plan around naps and food.</p><button type="button" class="lnk" data-g="fam">This is my group {{ARROW}}</button></div>
+      <div class="tile" data-g="teen"><h3>Teenagers and non aviation fans</h3><p>Shows with plenty on the ground: a military area, simulators, cars, funfair, trade stands. Eastbourne and Cosford do this well.</p><button type="button" class="lnk" data-g="teen">This is my group {{ARROW}}</button></div>
+      <div class="tile" data-g="enth"><h3>Aviation enthusiasts</h3><p>RIAT for the military line up, Duxford and Shuttleworth for warbirds and vintage aircraft. Read the line up pages and the news page.</p><button type="button" class="lnk" data-g="enth">This is my group {{ARROW}}</button></div>
+      <div class="tile" data-g="first"><h3>First time visitors</h3><p>Any of the free seafront shows, or Cosford as a first airfield show. Both are easy to reach by public transport.</p><button type="button" class="lnk" data-g="first">This is my group {{ARROW}}</button></div>
+    </div>
+    <p class="side">Pick who is coming in the panel at the side to see where to start and which shows suit you.</p>
+    <div id="slot-m"></div>
+  </section>
+
+  <section class="s" id="questions">
+    <h2>Six questions to ask yourself</h2>
+    <p class="st">Answer these and the right show usually picks itself</p>
+    <ol class="stp">
+      <li><div><b>How into aviation are you?</b><p>If you want to name every aircraft, go to an airfield show. If you want a nice day out with some flying in it, a seafront show will suit you better.</p></div></li>
+      <li><div><b>Who is coming with you?</b><p>Children, grandparents, a partner who is not that bothered. Plan for the least keen person and the keenest will still have a good day.</p></div></li>
+      <li><div><b>How far will you travel?</b><p>A show two hours away means an early start and a late finish. The <a href="https://www.ukairshowguide.co.uk/first-airshow-accommodation">accommodation guide</a> covers staying over, which turns a long day into an easy weekend.</p></div></li>
+      <li><div><b>What is your budget?</b><p>Seafront shows are free. Airfield show tickets, parking, food and fuel add up. The <a href="https://www.ukairshowguide.co.uk/foodanddrinkatairshows">food and drink guide</a> has a budget calculator.</p></div></li>
+      <li><div><b>Do you want to see the aircraft on the ground?</b><p>Airfield shows have the big static displays. Some seafront shows, like the Wales Airshow, have a few static aircraft too. If walking around a Chinook or a Typhoon is part of the appeal, that decides it.</p></div></li>
+      <li class="key"><div><b>How would you feel if the weather turned?</b><p>Warbird and vintage shows are the most affected by cloud, wind and rain. Jets and helicopters keep flying in weather that grounds a Spitfire. The <a href="https://www.ukairshowguide.co.uk/first-airshow-weather">weather guide</a> explains why.</p></div></li>
+    </ol>
+    <p class="note"><b>I would suggest</b> reading the "Is this show right for you?" section on each <a href="https://www.ukairshowguide.co.uk/air-shows-guides"><b>featured show page</b></a> once you have a shortlist. It gives an honest verdict for families, children, teenagers, enthusiasts and first timers for that particular show.</p>
+  </section>
+
+  <section class="s" id="compare">
+    <h2>At a glance</h2>
+    <p class="st">How the featured shows compare for a first visit</p>
+    <div class="ctl">
+      <div class="sw" role="toolbar" aria-label="Show which shows" id="esw">
+        <button type="button" data-e="" aria-pressed="true">All shows</button>
+        <button type="button" data-e="Ticketed" aria-pressed="false">Ticketed</button>
+        <button type="button" data-e="Free" aria-pressed="false">Free</button>
+      </div>
+      <label class="srch">Find your show<input id="gq" type="search" placeholder="Type a show name" autocomplete="off"></label>
+    </div>
+    <table class="glance">
+      <thead><tr><th scope="col" id="th-n"><button type="button" data-k="n">Featured show</button></th><th scope="col" id="th-e"><button type="button" data-k="e">Entry</button></th><th scope="col">What it is like</th></tr></thead>
+      <tbody id="gtb"></tbody>
+    </table>
+    <p class="tnote" id="gcnt"></p>
+    <p class="tnote">Each show name links to its official website.</p>
+    <div class="acts"><a class="b pri" href="https://www.ukairshowguide.co.uk/air-shows-guides">Open the featured show pages {{ARROW}}</a></div>
+  </section>
+
+  <section class="s" id="more">
+    <h2>Keep reading</h2>
+    <div class="nx">
+      <a href="https://www.ukairshowguide.co.uk/first-airshow-weather"><img class="zm" src="img/whichshow/next-weather.jpg" alt="" loading="lazy"><div><small>Next stop</small><h3>Weather and will it fly?</h3><p>What happens when the cloud comes in</p><span class="go">Read more {{ARROW}}</span></div></a>
+      <a href="https://www.ukairshowguide.co.uk/planning-your-first-airshow"><img class="zm" src="img/whichshow/prev-first-airshow.jpg" alt="" loading="lazy"><div><small>Previous stop</small><h3>Your first airshow</h3><p>Start here if you have never been to a show</p><span class="go">Read more {{ARROW}}</span></div></a>
+      <a href="https://www.ukairshowguide.co.uk/visitorplanningguides"><img class="zm" src="img/whichshow/all-guides.jpg" alt="" loading="lazy"><div><small>Every stop</small><h3>All 13 planning guides</h3><p>The whole day, stop by stop</p><span class="go">Read more {{ARROW}}</span></div></a>
+    </div>
+  </section>
+</main>
+
+<aside class="rail" id="slot-r">
+  <section class="stay fs" id="find" aria-label="Find your show">
+    <div class="h"><h2>Find your show</h2><p>Pick who is coming to see where to start</p></div>
+    <div class="cab" id="fcab" role="group" aria-label="Who is coming?"></div>
+    <div class="kvd none" id="fvd"><span id="fvl">Where to start</span><b id="fvb">Pick who is coming</b><p id="fvp">Plan for the least keen person and the keenest will still have a good day.</p></div>
+    <ul class="fl" id="fl"></ul>
+    <p class="cnote" id="fnote">Your choice stays on this device.</p>
+    <div class="go"><a class="b sec" href="#compare">Compare the featured shows {{DOWN}}</a></div>
+  </section>
+</aside>
+</div>
+
+<section class="view" aria-label="My view"><div class="w">
+  <div>
+    <p class="tag">My view</p>
+    <h2>If you are not sure, I would advise a free seafront show for a first visit.</h2>
+    <p class="in">You lose nothing if the day is not for you, and if you love it, your next show can be one of the big airfield events with the ticket money well spent.</p>
+    <div class="acts">
+      <a class="b pri" href="https://www.ukairshowguide.co.uk/air-shows-guides">Find your airshow {{ARROW}}</a>
+      <a class="b inv" href="https://www.ukairshowguide.co.uk/uk-airshow-calendar">UK airshow calendar {{ARROW}}</a>
+    </div>
+  </div>
+  <div>
+    <h3>Useful links</h3>
+    <ul class="ul">
+      <li><a href="https://www.ukairshowguide.co.uk/visitorplanningguides">Planning guides {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/air-shows-guides">Find your airshow {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/uk-airshow-calendar">UK airshow calendar {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/air-shows-guides">Is this show right for you? (on each show page) {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/">The Big Guide to UK Airshows {{ARROW}}</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div class="small" style="padding-top:0"><p>The UK’s independent airshow guide. The Big Guide to UK Airshows is not affiliated with individual airshow organisers unless expressly stated. Arrangements, prices, aircraft, parking and facilities change from year to year, so please check the official airshow website before you travel.</p></div>
+</div></footer>
+
+<div class="pbar" id="pbar"><p><span>Who is coming?</span><b id="pbt">Pick your group</b></p><a class="b pri" href="#find">Change {{ARROW}}</a></div>
+
+<script>
+{
+/* All text, shows and links are from the live which airshow suits you page.
+   Groups: fam families with young children, teen teenagers and non aviation fans, enth aviation enthusiasts,
+   first first time visitors, walk grandparents or anyone who finds long walks hard. */
+const ROWS = [
+  {n: [['Royal International Air Tattoo', 'https://www.airtattoo.com/']], e: 'Ticketed', t: 'Biggest line up in the UK, long days and a huge static display. Enthusiasts and confident families.', w: 'It moves to MOD Boscombe Down in Wiltshire for 2027.', g: ['enth']},
+  {n: [['The RAF Air Show', 'https://rafairshow.co.uk/']], e: 'Ticketed', t: "Good first airfield show. Compact, reachable by train, photographers' enclosure. Slow exit.", g: ['teen', 'first']},
+  {n: [['IWM Duxford Air Shows', 'https://www.iwm.org.uk/airshows']], e: 'Ticketed', t: 'Warbirds and the museum on site. Several shows a year. Famous queue to leave.', g: ['enth']},
+  {n: [['Shuttleworth Air Shows', 'https://www.shuttleworth.org/air-shows']], e: 'Ticketed', t: 'Vintage aircraft flown close. Evening shows. Most weather dependent.', g: ['enth']},
+  {n: [['Headcorn International Airshow', 'https://headcornairshow.com/']], e: 'Ticketed', t: 'Warbirds from a wartime grass airfield in Kent. Relaxed and friendly.', g: []},
+  {n: [['Eastbourne', 'https://www.visiteastbourne.com/airshow'], ['Clacton', 'https://clactonairshow.com/'], ['Wales', 'https://www.walesnationalairshow.com/'], ['Blackpool', 'https://www.visitblackpool.com/things-to-do/events/blackpool-air-show/'], ['Southport', 'https://www.visitsouthport.com/airshow'], ['Ayr', 'https://destinationsouthayrshire.co.uk/ayrshow/']], e: 'Free', t: 'Seafront, town facilities, military stands, funfair. Families and first visits.', w: 'Southport sold tickets in 2026, and for 2027 we are awaiting official confirmation.', g: ['fam', 'teen', 'first'], my: 1},
+  {n: [['Midlands Air Festival', 'https://www.midlandsairfestival.com/']], e: 'Ticketed', t: 'Flying plus balloons and an evening show. Families and campers.', g: ['fam']},
+  {n: [['Little Gransden Air and Car Show', 'https://littlegransdenairshow.co.uk/']], e: 'Ticketed', t: 'Small and friendly. Cars and aircraft.', b: 'A lovely first show for a family.', g: ['fam']}
+];
+/* where to start for each group: the panel headline, then the advice as written on the page */
+const GROUPS = [
+  {k: 'fam', n: 'Families with young children', v: 'Seafront shows', p: 'Seafront shows, or an airfield show with a short day planned. Bring a buggy that copes with grass and plan around naps and food.'},
+  {k: 'teen', n: 'Teenagers and non aviation fans', v: 'Shows with plenty on the ground', p: 'A military area, simulators, cars, funfair, trade stands. Eastbourne and Cosford do this well.', only: ['Eastbourne', 'The RAF Air Show']},
+  {k: 'enth', n: 'Aviation enthusiasts', v: 'RIAT, Duxford and Shuttleworth', p: 'RIAT for the military line up, Duxford and Shuttleworth for warbirds and vintage aircraft. Read the line up pages and the news page.'},
+  {k: 'first', n: 'First time visitors', v: 'A free seafront show, or Cosford', p: 'Any of the free seafront shows, or Cosford as a first airfield show. Both are easy to reach by public transport.'},
+  {k: 'walk', n: 'Grandparents, or anyone who finds long walks hard', v: 'Check the walk from the car park', p: 'Check the show page for the walk from the car park and the accessible parking. It varies more than you might think.'}
+];
+
+const $ = i => document.getElementById(i);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const store = {get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+const svg = (d, w) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w || 2.2}" stroke-linecap="square" aria-hidden="true"><path d="${d}"/></svg>`;
+const TICK = svg('M4 12.5l5 5L20 6.5'), WARN = svg('M12 4v10M12 18.5v1.5', 2.6), OUT = svg('M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', 2);
+const link = x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}${OUT}</a>`;
+
+/* good points and things to plan for on the three kinds */
+document.querySelectorAll('.ls li').forEach(li => { li.innerHTML = (li.classList.contains('n') ? WARN : TICK) + `<span>${esc(li.textContent.trim())}</span>`; });
+$('key2').querySelectorAll('span').forEach(s => { s.innerHTML = (s.classList.contains('n') ? WARN : TICK) + esc(s.textContent); });
+
+/* the group picker */
+const KEY = 'whichshow-b-group';
+let gk = store.get(KEY);
+if (!GROUPS.some(g => g.k === gk)) gk = null;
+$('fcab').innerHTML = GROUPS.map(g => `<button type="button" data-g="${g.k}" aria-pressed="false"><i></i><b>${esc(g.n)}</b></button>`).join('');
+
+function pick(k) {
+  gk = k; store.set(KEY, k);
+  const g = GROUPS.find(x => x.k === k);
+  [...$('fcab').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.g === k));
+  document.querySelectorAll('.grp .tile, #who .sl div').forEach(el => el.classList.toggle('mine', el.dataset.g === k));
+  document.querySelectorAll('.grp .lnk').forEach(b => { b.disabled = b.dataset.g === k; b.firstChild.nodeValue = b.disabled ? 'Picked as your group ' : 'This is my group '; });
+  $('fvd').classList.toggle('none', !g);
+  if (!g) {
+    $('fvl').textContent = 'Where to start'; $('fvb').textContent = 'Pick who is coming';
+    $('fvp').textContent = 'Plan for the least keen person and the keenest will still have a good day.';
+    $('fl').innerHTML = ''; $('fnote').textContent = 'Your choice stays on this device.'; $('pbt').textContent = 'Pick your group';
+  } else {
+    $('fvl').textContent = `${g.n}: start with`; $('fvb').textContent = g.v; $('fvp').textContent = g.p;
+    const rows = ROWS.filter(r => r.g.includes(k));
+    $('fl').innerHTML = rows.map(r => {
+      const ns = g.only ? r.n.filter(x => g.only.includes(x[0])) : r.n;
+      const head = ns.length > 1 ? `<b>Free seafront shows</b>` : '';
+      return `<li><span class="nms">${head}${ns.map(link).join('')}</span><span class="tg ${r.e === 'Free' ? 'f' : 't'}">${r.e}</span></li>`;
+    }).join('');
+    $('fnote').innerHTML = (rows.length ? `${rows.length === 1 ? 'This show is' : 'These shows are'} highlighted in the <a href="#compare">table below</a>. Each name links to the official website. ` : 'Open the <a href="https://www.ukairshowguide.co.uk/air-shows-guides">featured show pages</a> to check this for your show. ') + 'Your choice stays on this device. <button type="button" class="lnk clr" id="fclr">Clear my choice</button>';
+    $('fclr').addEventListener('click', () => pick(null));
+    $('pbt').textContent = g.n;
+  }
+  table();
+}
+$('fcab').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.g); });
+document.querySelectorAll('.grp .lnk').forEach(b => b.addEventListener('click', () => pick(b.dataset.g)));
+
+/* at a glance: filter, search and sort */
+let ef = '', sk = '', sd = 1;
+function table() {
+  const q = $('gq').value.trim().toLowerCase();
+  let rows = ROWS.map((r, i) => Object.assign({i}, r)).filter(r => (!ef || r.e === ef) && (!q || r.n.some(x => x[0].toLowerCase().includes(q))));
+  if (sk) rows.sort((a, b) => (sk === 'n' ? a.n[0][0].localeCompare(b.n[0][0]) : a.e.localeCompare(b.e) || a.i - b.i) * sd);
+  $('gtb').innerHTML = rows.map(r => {
+    const on = gk && r.g.includes(gk);
+    const tags = (r.my ? '<span class="tg my">My advice for a first visit</span>' : '') + (on ? '<span class="tg sg">Suits your group</span>' : '');
+    return `<tr${on ? ' class="sel"' : ''}><td><span class="nms">${r.n.map(link).join('')}</span><span class="tgs">${tags}</span></td><td><span class="tg ${r.e === 'Free' ? 'f' : 't'}">${r.e}</span></td><td class="dt">${esc(r.t)}${r.b ? ` <b>${esc(r.b)}</b>` : ''}${r.w ? `<span class="lim">${esc(r.w)}</span>` : ''}</td></tr>`;
+  }).join('') || '<tr><td colspan="3">No show matches that name. Try part of the name, such as "Duxford".</td></tr>';
+  const shows = rows.reduce((t, r) => t + r.n.length, 0), all = ROWS.reduce((t, r) => t + r.n.length, 0);
+  $('gcnt').textContent = `Showing ${shows} of ${all} featured shows`;
+  ['n', 'e'].forEach(k => { const th = $('th-' + k); sk === k ? th.setAttribute('aria-sort', sd > 0 ? 'ascending' : 'descending') : th.removeAttribute('aria-sort'); });
+}
+$('esw').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ef = b.dataset.e; [...$('esw').children].forEach(x => x.setAttribute('aria-pressed', x === b)); table(); });
+$('gq').addEventListener('input', table);
+document.querySelectorAll('.glance thead button').forEach(b => b.addEventListener('click', () => { const k = b.dataset.k; sd = sk === k ? -sd : 1; sk = k; table(); }));
+
+pick(gk);
+
+/* on narrow screens the panel sits under the group tiles */
+const mq = matchMedia('(max-width:1056px)');
+function place() { (mq.matches ? $('slot-m') : $('slot-r')).appendChild($('find')); }
+mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+place();
+$('slot-m').style.marginTop = '24px';
+
+/* phone bar */
+const bar = $('pbar'); let past = false, over = false;
+const up = () => bar.classList.toggle('on', past && !over);
+new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; up(); }).observe(document.querySelector('.hero'));
+new IntersectionObserver(e => { over = e.some(x => x.isIntersecting); up(); }).observe($('find'));
+}
+</script>
+<script>
+{{MOTION_JS}}
+</script>
+</body>
+</html>

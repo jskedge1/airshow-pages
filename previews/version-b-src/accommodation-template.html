@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Places to stay, version B</title>
+<meta name="claude:search" content="A preview redesign of the UK airshow guide's where to stay page, stop 5 of the planning guides, in the square-cornered version B design. It explains when staying over is worth it, why hotels near the big shows need booking early with free cancellation, and compares a hotel near the show, camping on site and staying further out. A side panel suggests where to stay from what matters most to the visitor, and the page covers hotels, inns and bed and breakfasts, show camping, caravans, glamping, staying further out and doing two shows in one trip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+{{BCSS}}
+/* where to stay page */
+.who .tag{font-size:15px;color:var(--mute)}
+.hero .sub{margin-top:10px;font-size:20px;font-weight:500;color:var(--teal-ink);line-height:1.3}
+.lead b{color:var(--ink);font-weight:600}
+.hero .kf dd{font-size:20px}
+.hero .acts .b{flex:1 1 180px;gap:12px;padding:0 14px}
+@media(max-width:672px){.hero .kf dd{font-size:18px}}
+/* hover keeps every colour: only lifts, zooms and arrow nudges */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:32px;align-items:start}
+.two img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.two.rev>figure{order:-1}
+@media(max-width:860px){.two{grid-template-columns:1fr}.two.rev>figure{order:0}}
+figure{margin:0}
+.cap{margin-top:8px;font-size:15px;color:var(--mute)}
+.txt b{color:var(--ink)}
+.s>.st{margin-top:8px;font-size:19px;font-weight:500;color:var(--teal-ink);line-height:1.35;max-width:60ch}
+.s h3.sh{margin-top:48px}
+/* the stand-out line */
+.say{margin-top:32px;background:var(--navy);color:#C9D6DF;padding:28px 32px;box-shadow:inset 6px 0 0 var(--red);font-size:clamp(22px,2.3vw,30px);line-height:1.3;font-weight:300}
+.say b{display:block;color:#fff;font-weight:500;margin-top:6px}
+@media(max-width:672px){.say{padding:22px 20px}}
+/* hotel, camping or further out */
+.cmp .tile{padding:0 0 8px;background:var(--l1)}
+.cmp .tile .th{background:var(--navy);color:#fff;padding:14px 16px;box-shadow:inset 0 -4px 0 var(--c)}
+.cmp .tile .th h3{color:#fff;font-size:19px}
+.cmp .tile .th p{color:#B9C6D0;font-size:15px;margin-top:2px}
+.cmp dl{margin:0;padding:0 16px}
+.cmp dl div{padding:11px 0;border-bottom:1px solid var(--line)}
+.cmp dl div:last-child{border-bottom:0}
+.cmp dt{font-size:14px;color:var(--mute)}
+.cmp dd{margin:2px 0 0;color:var(--ink);font-size:16px;line-height:1.4}
+.cmp dd.wo{color:#A32A2A;font-weight:600}
+@media(min-width:861px){.cmp{gap:0 2px}.cmp .tile{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.cmp dl{display:contents}.cmp dl div{margin:0 16px}}
+.side{margin-top:16px;font-weight:600;color:var(--teal-ink)}
+@media(max-width:1056px){.side{display:none}}
+/* booking timing */
+.when{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;margin-top:16px}
+.when div{background:var(--l1);padding:18px 20px;box-shadow:inset 0 4px 0 var(--teal-ink)}
+.when div:first-child{background:#E1F4F3}
+.when span{display:block;font-size:15px;color:var(--mute)}
+.when b{display:block;margin-top:4px;font-size:clamp(20px,2vw,24px);line-height:1.25;color:var(--ink);font-weight:500}
+@media(max-width:672px){.when{grid-template-columns:1fr}}
+.acts2{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
+/* tiles */
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.tiles.t2,.tiles.t3{grid-template-columns:1fr}}
+.tiles.t3 .tile p{margin-top:8px;font-size:16px}
+.tile .mt,.sbx .mt{display:inline-block;font-size:13px;font-weight:600;background:var(--teal-ink);color:#fff;padding:2px 8px;margin-bottom:10px}
+.tile .mt.nv{background:var(--navy)}
+.tile .mt.rd{background:var(--red)}
+.tile.nv{background:var(--navy);color:#C9D6DF}
+.tile.nv h3{color:#fff}
+.tile.nv li{color:#fff;border-top-color:#2A4458}
+.tile.nv li svg{color:var(--teal)}
+.tile.nv p b{color:#fff;font-weight:600}
+.tile.nv .mt{background:var(--red)}
+/* station sign box for the one travel option in the tiles (owner, 23 Dec 2026) */
+.sbx .mt{margin-bottom:0}
+.sbx>p.sbt{padding-bottom:0}
+.sbx>.sbb .rs{margin-top:0}
+.ls{list-style:none;padding:0;margin:12px 0 0}
+.ls li svg{color:var(--teal-ink)}
+/* road sign touches for the driving options */
+.rs{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:5px 10px;font:600 15px/1.2 "Barlow",sans-serif}
+.rs.p{background:#00703C;color:#FFD200;box-shadow:inset 0 0 0 2px #00703C,inset 0 0 0 4px #fff}
+.rs.m{background:#1D70B8;color:#fff;box-shadow:inset 0 0 0 2px #1D70B8,inset 0 0 0 4px #fff}
+.rs i{font-style:normal;color:#fff}
+.rs svg{width:16px;height:16px}
+/* camping list */
+.sl.cs{margin-top:16px}
+.sl.cs div{grid-template-columns:200px minmax(0,1fr)}
+.sl.cs div.no{background:#FCEDED;padding-inline:12px}
+.sl.cs div.no dt{color:#A32A2A}
+@media(max-width:520px){.sl.cs div{grid-template-columns:1fr}}
+.cols .tile.nv{padding:20px 20px 14px}
+/* side panel: where should I stay */
+.kit .h{padding:14px 20px}
+.kit .h h2{font-size:22px}
+.kit .cab{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:14px 20px 0}
+.cab button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:8px 10px;background:var(--l1);align-items:start}
+.cab button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.cab button i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-s);margin-top:3px;transition:transform .2s}
+.cab button:hover i{transform:scale(1.15)}
+.cab button[aria-pressed=true]{background:#E1F4F3}
+.cab button[aria-pressed=true] i{box-shadow:inset 0 0 0 5px var(--teal-ink)}
+.cab b{display:block;color:var(--ink);font-weight:600;font-size:15px;line-height:1.3}
+.rz{margin:14px 20px 0;padding:12px 16px;background:var(--navy);color:#B9C6D0;box-shadow:inset 6px 0 0 var(--teal)}
+.rz span{display:block;font-size:14px}
+.rz b{display:block;margin-top:2px;font-size:22px;line-height:1.2;color:#fff;font-weight:500}
+.rw{padding:10px 20px 0;color:var(--ink);font-size:15px;line-height:1.45}
+.rx{list-style:none;margin:8px 20px 0;padding:0}
+.rx li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink);line-height:1.35}
+.rx li svg{width:16px;height:16px;margin-top:2px;color:var(--teal-ink)}
+.rk{margin:10px 20px 0;padding:8px 14px;background:#FCEDED;box-shadow:inset 4px 0 0 var(--red);font-size:15px;color:var(--ink);line-height:1.4}
+.rk span{display:block;font-size:13px;color:#A32A2A;font-weight:600}
+.kit .go{padding:12px 20px 16px}
+.kit .go .b{width:100%}
+/* closing band */
+.view{background:var(--navy);color:#C9D6DF}
+.view .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;padding-block:64px}
+.view .vk{font-size:16px;font-weight:600;color:var(--teal)}
+.view h2{color:#fff;font-size:clamp(26px,2.8vw,36px);line-height:1.25;font-weight:300;margin-top:8px}
+.view p.in{margin-top:14px;font-size:18px}
+.view p b{color:#fff;font-weight:500}
+.view .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
+.view .acts .b{flex:1 1 220px}
+.view h3{color:#fff;font-size:20px;font-weight:600;margin-bottom:12px}
+.ul{list-style:none;margin:0;padding:0;border-top:1px solid #2A4458}
+.ul a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 0;border-bottom:1px solid #2A4458;color:#fff;text-decoration:none;font-size:18px}
+.ul a svg{width:18px;height:18px;flex:none;color:var(--teal);transition:transform .2s}
+.ul a:hover svg{transform:translateX(4px)}
+@media(max-width:860px){.view .w{grid-template-columns:1fr;gap:40px;padding-block:48px}}
+/* keep reading */
+.kr{padding-block:56px 64px}
+.kr h2{font-size:clamp(28px,3vw,36px);line-height:1.2}
+.krg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:24px}
+.krg a{display:flex;flex-direction:column;background:var(--l1);color:inherit;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.krg a:hover{transform:translateY(-3px);box-shadow:inset 0 -3px 0 var(--teal),0 14px 26px -18px rgba(19,41,60,.55)}
+.krg .zw{aspect-ratio:16/10}
+.krg img{width:100%;height:100%;object-fit:cover}
+.krg .kt{display:block;padding:16px 16px 18px}
+.krg small{display:block;font-size:14px;color:var(--mute)}
+.krg b{display:block;margin-top:2px;font-size:20px;color:var(--ink);font-weight:600;line-height:1.25}
+.krg em{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-style:normal;font-weight:600;color:var(--teal-ink)}
+.krg em svg{width:16px;height:16px;transition:transform .2s}
+.krg a:hover em svg{transform:translateX(4px)}
+@media(max-width:860px){.krg{grid-template-columns:1fr}.krg a{display:grid;grid-template-columns:160px minmax(0,1fr)}.krg .zw{aspect-ratio:auto;height:100%}}
+@media(max-width:480px){.krg a{grid-template-columns:110px minmax(0,1fr)}.krg .kt{padding:12px}.krg b{font-size:18px}}
+@media(max-width:672px){.rib span{display:none}}
+@media(max-width:420px){.kit .cab{grid-template-columns:1fr}}
+.pbar .b{flex:none;gap:10px}
+.pbar p{flex:1}
+@media(max-width:400px){.pbar b{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="rib"><div class="w"><a href="index.html">All designs</a><span>Preview: places to stay in the version B design</span><a href="visitor-planning-guides.html">Planning guides</a></div></div>
+
+<section class="hero" aria-label="Where to stay">
+  <div class="ph">
+    <img src="img/accommodation/food-vans-show-field.jpg" alt="Food vans and a burger stall lined up on the grass at an airshow">
+    <p><a href="https://www.ukairshowguide.co.uk/" target="_top">Home</a> / <a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top">Planning guides</a> / Where to stay</p>
+  </div>
+  <div class="pn">
+    <div class="who"><p class="tag">Planning guide, stop 5 of 13</p></div>
+    <div>
+      <h1>Where to stay</h1>
+      <p class="sub">Hotels, camping and the other ways to make a weekend of it</p>
+      <p class="lead" style="margin-top:14px">A long day is a much better day when you have slept nearby. <b>Hotels are linked from every featured show page, camping has its own guide, and this page helps you choose between them.</b></p>
+    </div>
+    <dl class="kf" aria-label="Key details">
+      <div><dt>Hotels</dt><dd>Linked on each show page</dd></div>
+      <div><dt>Camping</dt><dd>On site at some shows</dd></div>
+      <div><dt>Within</dt><dd><span data-cu>25</span> miles of the airfield</dd></div>
+      <div><dt>Book</dt><dd><b>As soon as dates are out</b></dd></div>
+    </dl>
+    <div class="acts">
+      <a class="b pri" href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Hotels on the show pages {{ARROW}}</a>
+      <a class="b ter" href="#choose">Where should I stay? {{DOWN}}</a>
+      <a class="b sec" href="https://www.ukairshowguide.co.uk/camping-at-airshows" target="_top">Camping guide {{ARROW}}</a>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="On this page"><div class="w">
+  <a href="#why">Should you stay over?</a><a href="#hotels">Hotels, inns and bed and breakfasts</a><a href="#camping">Camping</a><a href="#other">Other options</a><a href="#choose">Where should I stay?</a><a href="#view">My view</a>
+</div></nav>
+
+<div class="w pg">
+<main>
+  <section class="s" id="why">
+    <h2>Should you stay over?</h2>
+    <p class="st">When a hotel or a tent turns a long day into an easy weekend</p>
+    <div class="two">
+      <div class="txt">
+        <p>If the show is more than a couple of hours from home, staying over changes the whole trip. <b>You arrive at the gate relaxed instead of having been up since five, and you can stay for the end of the flying without worrying about the drive home.</b></p>
+        <p>For the two day shows, it is the only sensible way to do both days.</p>
+      </div>
+      <figure><img class="zm" src="img/accommodation/riat-flyby-camping.jpg" alt="Tents and cars on the Flyby campsite at RIAT under a big summer sky" loading="lazy"><figcaption class="cap">The Flyby campsite at RIAT under a big summer sky.</figcaption></figure>
+    </div>
+    <p class="say">The downside is cost and availability. <b>Hotels near the big shows book up months ahead and prices rise for the weekend, so the earlier you decide, the more choice you have.</b></p>
+    <div class="nums">
+      <div><b data-cu>25</b><span>miles: the hotels, inns and bed and breakfasts on each featured show page are within this</span></div>
+      <div><b data-cu>2</b><span>day shows: staying over is the only sensible way to do both days</span></div>
+      <div><b data-cu>20 to 30</b><span>miles away, hotels in the nearest city can be a lot cheaper</span></div>
+      <div><b data-cu>1</b><span>hour away, friends and family are the cheapest option of all</span></div>
+    </div>
+    <h3 class="sh">Hotel, camping or further out?</h3>
+    <div class="tiles t3 cmp">
+      <div class="tile" style="--c:#32B4AF"><div class="th"><h3>Hotel near the show</h3><p>Budget chains, inns, bed and breakfasts</p></div>
+        <dl>
+          <div><dt>Cost</dt><dd>Prices rise for the weekend</dd></div>
+          <div><dt>Getting to the gate</dt><dd>A short drive in the morning</dd></div>
+          <div><dt>The bonus</dt><dd>Budget chains usually have parking</dd></div>
+          <div><dt>Watch out for</dt><dd class="wo">Near the big shows they book up months ahead</dd></div>
+        </dl>
+      </div>
+      <div class="tile" style="--c:#D74949"><div class="th"><h3>Camping on site</h3><p>At the shows that have it</p></div>
+        <dl>
+          <div><dt>Cost</dt><dd>The cheapest way to stay over</dd></div>
+          <div><dt>Getting to the gate</dt><dd>Pitches a short walk from the gate</dd></div>
+          <div><dt>The bonus</dt><dd>The most sociable, sometimes with a view of the aircraft arriving</dd></div>
+          <div><dt>Watch out for</dt><dd class="wo">The one that depends most on the weather</dd></div>
+        </dl>
+      </div>
+      <div class="tile" style="--c:#8A97A1"><div class="th"><h3>Stay further out</h3><p>Hotels in the nearest city</p></div>
+        <dl>
+          <div><dt>Cost</dt><dd>Can be a lot cheaper than those near the show</dd></div>
+          <div><dt>Getting to the gate</dt><dd>Twenty or thirty miles away</dd></div>
+          <div><dt>The bonus</dt><dd>More choice of food</dd></div>
+          <div><dt>Watch out for</dt><dd class="wo">Trade the saving for an earlier start</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="side">Not sure? Pick what matters most to you in the panel at the side.</p>
+    <div id="slot-m"></div>
+  </section>
+
+  <section class="s" id="hotels">
+    <h2>Hotels, inns and bed and breakfasts</h2>
+    <p class="st">Linked from every featured show page to make booking easier</p>
+    <div class="txt" style="margin-top:16px;max-width:66ch"><p><b>Every featured show page has an accommodation section with hotels, inns and bed and breakfasts within 25 miles,</b> with links to Booking.com, Airbnb, Premier Inn, Travelodge and Holiday Inn, so you can compare and book in a couple of clicks. I have set it up that way to make booking easier for you, rather than repeating the list here.</p></div>
+    <div class="tiles t3">
+      <div class="tile"><span class="mt">Reliable</span><h3>Budget chains</h3><p>Premier Inn, Travelodge and Holiday Inn Express near the motorway junctions. Predictable, often the cheapest, and usually with parking.</p><span class="rs m">{{ARROW}}Motorway junctions</span></div>
+      <div class="tile"><span class="mt nv">Character</span><h3>Inns and pubs with rooms</h3><p>Village pubs close to the airfield shows. Dinner downstairs, a short drive in the morning and a good atmosphere on show weekend.</p></div>
+      <div class="tile"><span class="mt rd">Families</span><h3>Bed and breakfast and Airbnb</h3><p>Rooms and whole houses in the villages around the site. Good for families and groups. Book early for the big shows.</p></div>
+    </div>
+    <h3 class="sh">How I would book</h3>
+    <div class="when">
+      <div><span>As soon as the show date is announced</span><b>Book something with free cancellation</b></div>
+      <div><span>Once the line up is out</span><b>Shop around</b></div>
+    </div>
+    <p class="note warn"><b>I would advise</b> booking something with free cancellation as soon as the show date is announced, then shopping around once the line up is out. <b>You can always cancel, but you cannot always find a room in July.</b></p>
+    <div class="acts2"><a class="b pri" href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Hotels on the show pages {{ARROW}}</a></div>
+  </section>
+
+  <section class="s" id="camping">
+    <h2>Camping</h2>
+    <p class="st">Some shows include it, others have campsites close by</p>
+    <div class="two rev">
+      <div class="txt">
+        <p><b>Some shows have camping included or on site,</b> with pitches a short walk from the gate and sometimes a view of the aircraft arriving.</p>
+        <p>Camping is the cheapest way to stay over and the most sociable. <b>It is also the one that depends most on the weather.</b></p>
+      </div>
+      <figure><img class="zm" src="img/accommodation/airfield-campsite-tent.jpg" alt="A tent pitched at an airfield campsite" loading="lazy"><figcaption class="cap">A tent pitched at an airfield campsite.</figcaption></figure>
+    </div>
+    <h3 class="sh">Camping at the shows</h3>
+    <dl class="sl cs">
+      <div><dt>RIAT</dt><dd>Moving to MOD Boscombe Down for 2027, and has secured an official campsite right beside the new airfield. <span class="ckt">More details to come</span></dd></div>
+      <div><dt>Shuttleworth</dt><dd>Has its own camping.</dd></div>
+      <div><dt>Headcorn</dt><dd>Has its own camping.</dd></div>
+      <div><dt>Midlands Air Festival</dt><dd>Has its own camping.</dd></div>
+      <div class="no"><dt>Duxford</dt><dd>None for visitors that I know of, but there are ordinary campsites within a few miles.</dd></div>
+    </dl>
+    <div class="cols">
+      <div class="txt"><p>The camping guide covers everything in detail.</p><div class="acts2"><a class="b pri" href="https://www.ukairshowguide.co.uk/camping-at-airshows" target="_top">Camping at airshows guide {{ARROW}}</a></div></div>
+      <div class="tile nv"><h3>What the camping guide covers</h3><ul class="ls"><li>Which shows have camping</li><li>Local sites not attached to a show</li><li>What to pack and what to buy</li><li>Budgets</li><li>Where to find second hand kit</li></ul></div>
+    </div>
+  </section>
+
+  <section class="s" id="other">
+    <h2>Other options</h2>
+    <p class="st">Caravans, motorhomes, glamping and staying further out</p>
+    <div class="tiles t3">
+      <div class="tile"><span class="mt">Touring</span><h3>Caravans and motorhomes</h3><p>Most show campsites take them, and Caravan and Motorhome Club and Camping and Caravanning Club sites are often within a few miles. Book early for the big weekends.</p></div>
+      <div class="tile"><span class="mt nv">Comfort</span><h3>Glamping and pods</h3><p>Bell tents, pods and shepherd's huts on farms near the airfields. All the campsite atmosphere with a proper bed. Popular, so book in spring.</p></div>
+      <div class="tile"><span class="mt rd">Value</span><h3>Stay further out</h3><p>Hotels in the nearest city, twenty or thirty miles away, can be a lot cheaper than those near the show and have more choice of food. Trade the saving for an earlier start.</p><span class="rs p">Nearest city <i>20 to 30 miles</i></span></div>
+      <div class="sbx" style="--op:#00703C"><div class="sgn"><h3>Travel the night before, drive home after</h3><span class="sbc road">Car</span></div><p class="sbt"><span class="mt">Mixed</span></p><p>A hotel the night before gets you to the gate fresh. Driving home after the show is fine if you stay for the quieter car park and share the driving.</p><div class="sbb"><span class="rs p">{{ARROW}}Home after the show</span></div></div>
+      <div class="tile nv"><span class="mt">Make a week of it</span><h3>Two shows, one trip</h3><p>Duxford, Shuttleworth and Little Gransden are close together. Cosford and the Midlands Air Festival are both in the West Midlands. <b>In 2027 the Midlands is on 4 to 6 June and Cosford is on Sunday 13 June</b>, so you could do both in one longer trip.</p></div>
+      <div class="tile"><span class="mt nv">Free</span><h3>Friends and family</h3><p>The cheapest option of all if you have someone within an hour of the show. Offer to bring the breakfast.</p></div>
+    </div>
+    <ukag-kit-link data-list="tickets-and-travel"></ukag-kit-link>
+  </section>
+</main>
+
+<aside class="rail" id="slot-r">
+  <section class="stay kit" id="choose" aria-label="Where should I stay?">
+    <div class="h"><h2>Where should I stay?</h2><p>Pick what matters most to you</p></div>
+    <div class="cab" id="scab" role="group" aria-label="What matters most"></div>
+    <div aria-live="polite">
+      <div class="rz"><span>Where I would stay</span><b id="rzt"></b></div>
+      <p class="rw" id="rzw"></p>
+      <ul class="rx" id="rzx"></ul>
+      <p class="rk" id="rzk"></p>
+    </div>
+    <div class="go"><a class="b sec" id="rzg" href="#hotels">Read more {{DOWN}}</a></div>
+  </section>
+</aside>
+</div>
+
+<section class="view" id="view" aria-label="My view"><div class="w">
+  <div>
+    <p class="vk">My view</p>
+    <h2>For a first visit to a big show, I would advise a budget hotel near a motorway junction, booked with free cancellation the day the dates come out.</h2>
+    <p class="in">Once you know you love it, <b>camping on site is the way to get the most out of a show weekend.</b></p>
+    <div class="acts">
+      <a class="b pri" href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Hotels on the show pages {{ARROW}}</a>
+      <a class="b inv" href="https://www.ukairshowguide.co.uk/camping-at-airshows" target="_top">Camping at airshows guide {{ARROW}}</a>
+    </div>
+  </div>
+  <div>
+    <h3>Useful links</h3>
+    <ul class="ul">
+      <li><a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top">Planning guides {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Find your airshow {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/uk-airshow-calendar" target="_top">UK airshow calendar {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/camping-at-airshows" target="_top">Camping at airshows {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/" target="_top">The Big Guide to UK Airshows {{ARROW}}</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="kr" aria-label="Keep reading"><div class="w">
+  <h2>Keep reading</h2>
+  <div class="krg">
+    <a href="https://www.ukairshowguide.co.uk/airshow-questions" target="_top"><img class="zm" src="img/accommodation/flyby-campsite-wide.jpg" alt="" loading="lazy"><span class="kt"><small>Next stop</small><b>Questions and answers</b><small>Chairs, dogs, tickets and more</small><em>Read more {{ARROW}}</em></span></a>
+    <a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack" target="_top"><img class="zm" src="img/accommodation/camera-bags-packed.jpg" alt="" loading="lazy"><span class="kt"><small>Previous stop</small><b>What to pack</b><small>Top ten lists for every kind of show</small><em>Read more {{ARROW}}</em></span></a>
+    <a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top"><img class="zm" src="img/accommodation/twin-prop-on-grass.jpg" alt="" loading="lazy"><span class="kt"><small>Every stop</small><b>All 13 planning guides</b><small>The whole day, stop by stop</small><em>Read more {{ARROW}}</em></span></a>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div class="small" style="padding-top:0"><p>The UK’s independent airshow guide. The Big Guide to UK Airshows is not affiliated with individual airshow organisers unless expressly stated. Arrangements, prices, aircraft, parking and facilities change from year to year, so please check the official airshow website before you travel.</p></div>
+</div></footer>
+
+<div class="pbar" id="pbar"><p><span>Where I would stay</span><b id="pbt"></b></p><a class="b pri" href="#choose">Change {{ARROW}}</a></div>
+
+<script>{{KIT_LINK_JS}}</script>
+<script>
+{
+/* All text is from the live where to stay page. The side panel suggests one of the page's own options
+   from what matters most to the visitor; the choice is kept on this device. */
+const $ = i => document.getElementById(i);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const store = {get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="${d}"/></svg>`;
+const TICK = svg('M4 12.5l5 5L20 6.5');
+const mq = matchMedia('(max-width:1056px)');
+
+/* tick marks on the plain lists */
+document.querySelectorAll('.ls li').forEach(li => { li.innerHTML = TICK + `<span>${esc(li.textContent.trim())}</span>`; });
+
+const OPT = [
+  {k: 'first', n: 'My first big show', t: 'A budget hotel near a motorway junction',
+   w: 'For a first visit to a big show, I would advise a budget hotel near a motorway junction, booked with free cancellation the day the dates come out.',
+   x: ['Premier Inn, Travelodge and Holiday Inn Express near the motorway junctions', 'Predictable, often the cheapest, and usually with parking'],
+   kl: 'When to book', kv: 'The day the dates come out, with free cancellation', go: 'hotels', gl: 'Hotels, inns and bed and breakfasts'},
+  {k: 'weekend', n: 'The whole show weekend', t: 'Camping on site',
+   w: 'Once you know you love it, camping on site is the way to get the most out of a show weekend.',
+   x: ['Pitches a short walk from the gate and sometimes a view of the aircraft arriving', 'Shuttleworth, Headcorn and the Midlands Air Festival have their own camping', 'RIAT has secured an official campsite beside its new airfield for 2027, with more details to come'],
+   kl: 'Worth knowing', kv: 'It is the one that depends most on the weather', go: 'camping', gl: 'Camping'},
+  {k: 'cheap', n: 'Spending as little as possible', t: 'Friends and family, or camping',
+   w: 'Friends and family are the cheapest option of all if you have someone within an hour of the show. Offer to bring the breakfast.',
+   x: ['Camping is the cheapest way to stay over and the most sociable', 'Hotels in the nearest city can be a lot cheaper than those near the show'],
+   kl: 'Worth knowing', kv: 'Camping is the one that depends most on the weather', go: 'other', gl: 'Other options'},
+  {k: 'family', n: 'Room for a family or group', t: 'Bed and breakfast and Airbnb',
+   w: 'Rooms and whole houses in the villages around the site. Good for families and groups.',
+   x: ['Every featured show page links to Booking.com and Airbnb', 'Hotels, inns and bed and breakfasts within 25 miles'],
+   kl: 'When to book', kv: 'Early for the big shows', go: 'hotels', gl: 'Hotels, inns and bed and breakfasts'},
+  {k: 'pub', n: 'Dinner and a good atmosphere', t: 'An inn or pub with rooms',
+   w: 'Village pubs close to the airfield shows. Dinner downstairs, a short drive in the morning and a good atmosphere on show weekend.',
+   x: [],
+   kl: 'Worth knowing', kv: 'Hotels near the big shows book up months ahead', go: 'hotels', gl: 'Hotels, inns and bed and breakfasts'},
+  {k: 'glamp', n: 'Camping feel, proper bed', t: 'Glamping and pods',
+   w: 'Bell tents, pods and shepherd\'s huts on farms near the airfields. All the campsite atmosphere with a proper bed.',
+   x: [],
+   kl: 'When to book', kv: 'In spring, as they are popular', go: 'other', gl: 'Other options'},
+  {k: 'tour', n: 'Bringing a caravan or motorhome', t: 'Caravans and motorhomes',
+   w: 'Most show campsites take them, and Caravan and Motorhome Club and Camping and Caravanning Club sites are often within a few miles.',
+   x: [],
+   kl: 'When to book', kv: 'Early for the big weekends', go: 'other', gl: 'Other options'},
+  {k: 'two', n: 'Two shows in one trip', t: 'Make a week of it',
+   w: 'Duxford, Shuttleworth and Little Gransden are close together. Cosford and the Midlands Air Festival are both in the West Midlands.',
+   x: ['Midlands Air Festival: 4 to 6 June 2027', 'Cosford: Sunday 13 June 2027'],
+   kl: 'In 2027', kv: 'You could do the Midlands and Cosford in one longer trip', go: 'other', gl: 'Other options'}
+];
+const DOWN = $('rzg').querySelector('svg').outerHTML;
+let sk = store.get('stay-b-pick');
+if (!OPT.some(o => o.k === sk)) sk = OPT[0].k;
+$('scab').innerHTML = OPT.map(o => `<button type="button" data-k="${o.k}" aria-pressed="false"><i></i><b>${esc(o.n)}</b></button>`).join('');
+
+function pick(k, keep) {
+  sk = k;
+  const o = OPT.find(x => x.k === k);
+  [...$('scab').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  $('rzt').textContent = o.t;
+  $('rzw').textContent = o.w;
+  $('rzx').innerHTML = o.x.map(t => `<li>${TICK}<span>${esc(t)}</span></li>`).join('');
+  $('rzx').hidden = !o.x.length;
+  $('rzk').innerHTML = `<span>${esc(o.kl)}</span>${esc(o.kv)}`;
+  $('rzg').href = '#' + o.go;
+  $('rzg').innerHTML = `${esc(o.gl)} ${DOWN}`;
+  $('pbt').textContent = o.t;
+  if (keep) store.set('stay-b-pick', k);
+  fit();
+}
+$('scab').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.k, true); });
+pick(sk);
+
+/* on narrow screens the panel sits under the comparison */
+function place() { (mq.matches ? $('slot-m') : $('slot-r')).appendChild($('choose')); }
+mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+place();
+$('slot-m').style.marginTop = '24px';
+/* a panel taller than the window sticks by its foot, so its button is never out of reach */
+function fit() { $('slot-r').style.top = mq.matches ? '' : Math.min(16, innerHeight - $('slot-r').offsetHeight - 16) + 'px'; }
+addEventListener('resize', fit);
+fit();
+
+/* phone bar */
+const bar = $('pbar'); let past = false, over = false, end = false;
+const up = () => bar.classList.toggle('on', past && !over && !end);
+new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; up(); }).observe(document.querySelector('.hero'));
+new IntersectionObserver(e => { over = e[0].isIntersecting; up(); }).observe($('choose'));
+new IntersectionObserver(e => { end = e[0].isIntersecting; up(); }).observe(document.querySelector('footer'));
+}
+</script>
+<script>
+{{MOTION_JS}}
+</script>
+</body>
+</html>

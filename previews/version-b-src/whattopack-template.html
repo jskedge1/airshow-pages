@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What to pack, version B</title>
+<meta name="claude:search" content="A preview redesign of the UK airshow guide's What to pack page, stop 4 of the planning guides, in the square-cornered version B design. Visitors pick their kind of show, from airfield and seafront shows to days with children, photography and camping weekends, and tick off a top ten packing list while a side panel shows what is still to pack. It also covers the kit worth buying for children and what not to bring to the gate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+{{BCSS}}
+/* what to pack page */
+.who .tag{font-size:15px;color:var(--mute)}
+.hero .sub{margin-top:10px;font-size:20px;font-weight:500;color:var(--teal-ink);line-height:1.3}
+.lead b{color:var(--ink);font-weight:600}
+.hero .kf dd{font-size:20px}
+.hero .acts .b{flex:1 1 180px;gap:12px;padding:0 14px}
+.hero .ph img{object-position:40% 50%}
+@media(max-width:672px){.hero .kf dd{font-size:18px}}
+.s>.st{margin-top:8px;font-size:19px;font-weight:500;color:var(--teal-ink);line-height:1.35;max-width:60ch}
+.txt p+p{margin-top:14px}
+.txt b{color:var(--ink)}
+/* hover keeps every colour as it is: only lifts, zooms and arrow nudges */
+.toc a:hover{color:var(--body)}
+footer a:hover{color:#C9D6DF}
+.sw button:hover:not([aria-pressed=true]){background:transparent}
+.chk label:hover{background:var(--l1)}
+.tiles .tile:hover{box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+
+/* the top ten lists */
+.wsw{margin-top:32px}
+.sw svg{width:20px;height:20px}
+@media(max-width:760px){#ksw{display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:1px;background:var(--navy);box-shadow:none;width:100%}#ksw button{background:#fff;box-shadow:none;padding:0 10px;justify-content:flex-start}#ksw button[aria-pressed=true]{background:var(--navy)}#ksw button:last-child{grid-column:1/-1}}
+.pane{margin-top:16px}
+.pi{background:var(--navy);color:#C9D6DF;padding:18px 22px;box-shadow:inset 6px 0 0 var(--teal)}
+.pi .lv{font-size:15px}
+.pi h3{color:#fff;font-size:clamp(24px,2.4vw,30px);font-weight:300;line-height:1.2;margin-top:2px}
+.pi p{margin-top:8px;font-size:17px}
+.pi .aw{display:block;margin-top:12px;padding:10px 12px;background:#FCEDED;box-shadow:inset 3px 0 0 var(--red);color:var(--ink);font-size:16px}
+.chk label{transition:background .2s}
+.chk small{display:block;font-size:15px;color:var(--mute);margin-top:2px}
+.chk input:checked+span b{text-decoration:line-through}
+.chk .n{display:inline-block;min-width:24px;font-size:14px;font-weight:600;color:var(--mute)}
+.chkf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:12px}
+.chkf p{font-weight:600;color:var(--teal-ink)}
+.lnk{font:600 15px "Barlow",sans-serif;background:none;border:0;padding:0;min-height:40px;color:var(--teal-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* travel items get the transport look */
+.ch{display:inline-grid;place-items:center;height:22px;padding:0 7px;font-size:12px;font-weight:700;line-height:1;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.ch.train{background:var(--red);color:#fff}
+.ch.road{background:#00703C;color:#FFD200;box-shadow:inset 0 0 0 2px #00703C,inset 0 0 0 3px #fff;padding:0 9px}
+.side{margin-top:16px;font-weight:600;color:var(--teal-ink)}
+@media(max-width:1056px){.side{display:none}#slot-m{margin-top:24px}}
+
+/* kit for children */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:32px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.tile.nv{background:var(--navy);color:#C9D6DF;padding:22px 20px}
+.tile.nv h3{color:#fff;font-size:20px}
+.ls{list-style:none;padding:0;margin:12px 0 0}
+.ls li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #2A4458;color:#fff;line-height:1.4}
+.ls li svg{width:18px;height:18px;margin-top:2px;color:var(--teal)}
+.tile.nv>p.bud{margin-top:14px;font-size:16px;color:#C9D6DF}
+.say{margin-top:32px;background:var(--navy);color:#C9D6DF;padding:24px 28px;box-shadow:inset 6px 0 0 var(--red);font-size:clamp(22px,2.2vw,28px);line-height:1.3;font-weight:300}
+.say b{display:block;color:#fff;font-weight:500}
+@media(max-width:672px){.say{padding:20px}}
+
+/* what not to bring */
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.tiles.t3{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.tiles.t3{grid-template-columns:1fr}}
+.tile .mt{display:inline-block;font-size:13px;font-weight:600;color:#fff;padding:2px 8px;margin-bottom:10px}
+.tile>p{margin-top:8px;font-size:16px;color:var(--ink)}
+.tile>p b{color:var(--red)}
+.tile.ban{box-shadow:inset 0 3px 0 var(--red)}
+.s .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:24px}
+
+/* keep reading */
+.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:32px}
+.nx a{display:flex;flex-direction:column;background:var(--l1);text-decoration:none;color:var(--body);transition:transform .25s,box-shadow .25s}
+.nx a:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.nx img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.nx a>div{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.nx small{font-size:14px;color:var(--mute)}
+.nx h3{font-size:22px;font-weight:500;margin-top:2px}
+.nx p{font-size:16px;margin-top:4px}
+.nx .go{margin-top:auto;padding-top:12px;color:var(--teal-ink);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.nx .go svg{width:16px;height:16px;transition:transform .2s}
+.nx a:hover .go svg{transform:translateX(4px)}
+@media(max-width:860px){.nx{grid-template-columns:1fr}.nx img{aspect-ratio:16/9}}
+
+/* side panel: pack for your show */
+.kit .cab{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:16px 20px 0}
+.cab button{all:unset;cursor:pointer;display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:10px 12px;background:var(--l1);align-items:start;transition:transform .2s}
+.cab button:last-child{grid-column:1/-1}
+.cab button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.cab button i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-s);margin-top:3px;transition:transform .2s}
+.cab button:hover i{transform:scale(1.15)}
+.cab button[aria-pressed=true]{background:#E1F4F3}
+.cab button[aria-pressed=true] i{box-shadow:inset 0 0 0 5px var(--teal-ink)}
+.cab b{display:block;color:var(--ink);font-weight:600;font-size:16px;line-height:1.3}
+.kvd{margin:16px 20px 0;padding:12px 14px;background:var(--l1);box-shadow:inset 4px 0 0 var(--teal-ink)}
+.kvd span{display:block;font-size:14px;color:var(--mute)}
+.kvd b{display:block;font-size:20px;color:var(--ink);font-weight:600;line-height:1.25}
+.kit .prog{margin:16px 20px 0}
+.kl{list-style:none;margin:10px 0 0;padding:0 20px;display:grid;gap:2px}
+.kl button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:9px 12px;background:var(--l1);cursor:pointer;font-size:15px;color:var(--ink);line-height:1.35}
+.kl button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.kl .bx{width:18px;height:18px;box-shadow:inset 0 0 0 2px var(--navy);background:#fff;margin-top:1px;transition:transform .15s}
+.kl button:hover .bx{transform:scale(1.12)}
+.kl .all{padding:10px 12px;background:#E1F4F3;color:var(--teal-ink);font-weight:600;font-size:15px}
+.cnote{padding:12px 20px 0;font-size:14px;color:var(--mute);line-height:1.45}
+.kit .go{padding:14px 20px 20px}
+.kit .go .b{width:100%}
+@media(max-width:1056px){.kit .cab{display:none}}
+@media(min-width:1057px){.rail{max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin}}
+
+/* closing band */
+.view{background:var(--navy);color:#C9D6DF}
+.view .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;padding-block:64px}
+.view .tag{font-size:15px;color:#B9C6D0}
+.view h2{color:#fff;font-size:clamp(28px,3vw,40px);line-height:1.2;font-weight:300;margin-top:6px}
+.view p.in{margin-top:14px;font-size:18px}
+.view .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
+.view .acts .b{flex:1 1 220px}
+.view h3{color:#fff;font-size:20px;font-weight:600;margin-bottom:12px}
+.ul{list-style:none;margin:0;padding:0;border-top:1px solid #2A4458}
+.ul a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 0;border-bottom:1px solid #2A4458;color:#fff;text-decoration:none;font-size:18px}
+.ul a svg{width:18px;height:18px;flex:none;color:var(--teal);transition:transform .2s}
+.ul a:hover svg{transform:translateX(4px)}
+@media(max-width:860px){.view .w{grid-template-columns:1fr;gap:40px;padding-block:48px}}
+@media(max-width:672px){.rib span{display:none}}
+</style>
+</head>
+<body>
+<div class="rib"><div class="w"><a href="index.html">All designs</a><span>Preview: what to pack in the version B design</span><a href="visitor-planning-guides.html">Planning guides</a></div></div>
+
+<section class="hero" aria-label="What to pack">
+  <div class="ph">
+    <img src="img/whattopack/camp-kit-windbreak.jpg" alt="Cameras on tripods, a solar panel and a tent behind a striped windbreak on an airshow campsite">
+    <p><a href="https://www.ukairshowguide.co.uk/">Home</a> / <a href="https://www.ukairshowguide.co.uk/visitorplanningguides">Planning guides</a> / What to pack</p>
+  </div>
+  <div class="pn">
+    <div class="who"><p class="tag">Planning guide, stop 4 of 13</p></div>
+    <div>
+      <h1>What to pack</h1>
+      <p class="sub">Top ten lists for every kind of show, with a tick box checklist</p>
+      <p class="lead" style="margin-top:14px">Everything you bring, you carry across a field and back again. <b>Pack light, pack for sun and rain on the same day, and pack so that a bag search takes seconds.</b></p>
+    </div>
+    <dl class="kf" aria-label="Key details">
+      <div><dt>Lists</dt><dd>Five top tens</dd></div>
+      <div><dt>Bags</dt><dd>One per person</dd></div>
+      <div><dt>Must have</dt><dd>Water, sun cream, waterproof</dd></div>
+      <div><dt>Best buy for children</dt><dd><b>Ear defenders</b></dd></div>
+    </dl>
+    <div class="acts">
+      <a class="b pri" href="#top10">Pick your show {{ARROW}}</a>
+      <a class="b ter" href="#kids">Kit for children {{DOWN}}</a>
+      <a class="b sec" href="#notbring">What not to bring {{ARROW}}</a>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="On this page"><div class="w">
+  <a href="#top10">Top ten lists by kind of show</a><a href="#kids">Kit for children</a><a href="#notbring">What not to bring</a><a href="#more">Keep reading</a>
+</div></nav>
+
+<div class="w pg">
+<main>
+  <section class="s" id="top10">
+    <h2>Top ten lists by kind of show</h2>
+    <p class="st">Pick your show, tick things off as you pack</p>
+    <p class="in">Different shows need different kit. <b>Pick the tab that matches your day and tick the items off as they go in the bag.</b> Ticks are just for you and clear when you leave the page.</p>
+    <div class="wsw">
+      <div class="sw" role="toolbar" aria-label="Kind of show" id="ksw">
+        <button type="button" data-k="0" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h20M12 4l3 8-3 8M5 9l2 3-2 3"/></svg>Airfield show</button>
+        <button type="button" data-k="1" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 4v6M9 7h6"/></svg>Seafront show</button>
+        <button type="button" data-k="2" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 19c0-3 2-5 4.5-5"/></svg>With children</button>
+        <button type="button" data-k="3" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Photographers</button>
+        <button type="button" data-k="4" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4L2 20h20zM12 4v16M8 20l4-7 4 7"/></svg>Camping weekend</button>
+      </div>
+      <div aria-live="polite">
+        <div class="pane" data-n="Airfield show">
+          <div class="pi"><p class="lv">Airfield show</p><h3>Long walks, no shade, long days</h3><p>The big ticketed shows such as RIAT, Cosford and Duxford. Long walks, no shade, long days.</p></div>
+          <div class="chk">
+            <label><input type="checkbox"><span><b>Low folding chairs</b><small>Light to carry and kind to the people behind you</small></span></label>
+            <label><input type="checkbox"><span><b>A picnic blanket</b><small>Saves your pitch and gives children somewhere to sit</small></span></label>
+            <label><input type="checkbox"><span><b>Water, and more water</b><small>Two litres per person on a hot day. Freeze a bottle overnight</small></span></label>
+            <label><input type="checkbox"><span><b>Packed lunch and snacks</b><small>Saves money and queueing. See the food and drink guide</small></span></label>
+            <label><input type="checkbox"><span><b>Sun cream, hat and sunglasses</b><small>There is no shade on the crowd line</small></span></label>
+            <label><input type="checkbox"><span><b>Waterproof jacket</b><small>Showers come through. The flying carries on</small></span></label>
+            <label><input type="checkbox"><span><b>Ear defenders for children</b><small>Fast jets are loud enough to hurt small ears</small></span></label>
+            <label><input type="checkbox"><span><b>Tickets and parking pass</b><small>On your phone and printed, with the battery charged</small></span></label>
+            <label><input type="checkbox"><span><b>A power bank</b><small>Signal drains the phone. The photos drain it faster</small></span></label>
+            <label><input type="checkbox"><span><b>A small rucksack, not a big bag</b><small>Quick to search at the gate and easy to carry all day</small></span></label>
+          </div>
+        </div>
+        <div class="pane" data-n="Seafront show" hidden>
+          <div class="pi"><p class="lv">Seafront show</p><h3>Usually free to watch</h3><p>Promenade shows such as Eastbourne, Clacton, Wales, Blackpool, Southport and Ayr. They are usually free to watch.</p><span class="aw">Southport sold tickets in 2026. For 2027, <b>we are awaiting official confirmation. As soon as it is available, this will be updated.</b> I would check the Southport Air Show website.</span></div>
+          <div class="chk">
+            <label><input type="checkbox"><span><b>Layers</b><small>It is colder on the seafront than in town, even in August</small></span></label>
+            <label><input type="checkbox"><span><b>Windproof jacket</b><small>Sea breezes build through the afternoon</small></span></label>
+            <label><input type="checkbox"><span><b>Something to sit on</b><small>The beach is shingle at some of them. A blanket or a low chair</small></span></label>
+            <label><input type="checkbox"><span><b>Sun cream and a hat</b><small>Sea light burns faster than you expect</small></span></label>
+            <label><input type="checkbox"><span><b>Cash and card</b><small>Town prices and small traders. Card machines fail when the signal goes</small></span></label>
+            <label><input type="checkbox"><span><b>Water</b><small>Easy to buy, but queues are long at the busy spots</small></span></label>
+            <label><input type="checkbox"><span><b>Binoculars</b><small>The display line is further out over the water than on an airfield</small></span></label>
+            <label><input type="checkbox"><span><b>Train times<i class="ch train">Train</i></b><small>Check the last train and the engineering work before you leave</small></span></label>
+            <label><input type="checkbox"><span><b>A plan for the toilets</b><small>Town toilets and temporary units, both busy. Know where they are</small></span></label>
+            <label><input type="checkbox"><span><b>Patience for the roads<i class="ch road">Roads</i></b><small>The promenade closes. Arrive mid morning or take the train</small></span></label>
+          </div>
+        </div>
+        <div class="pane" data-n="With children" hidden>
+          <div class="pi"><p class="lv">With children</p><h3>Build the day around them</h3><p>Toddlers right up to teenagers. Build the day around them and everyone enjoys it.</p></div>
+          <div class="chk">
+            <label><input type="checkbox"><span><b>Ear defenders</b><small>The single best buy for a child at an airshow</small></span></label>
+            <label><input type="checkbox"><span><b>Snack bag</b><small>A bag of their favourites that lasts all day</small></span></label>
+            <label><input type="checkbox"><span><b>Refillable bottle each</b><small>Keeps them drinking without you buying bottles every hour</small></span></label>
+            <label><input type="checkbox"><span><b>Wipes and a small first aid kit</b><small>Plasters, antihistamine, their medication</small></span></label>
+            <label><input type="checkbox"><span><b>A buggy that copes with grass</b><small>Big wheels. Small wheels stop dead in a wet field</small></span></label>
+            <label><input type="checkbox"><span><b>Contact details on them</b><small>A wristband or a note with your mobile number</small></span></label>
+            <label><input type="checkbox"><span><b>Something for the quiet bits</b><small>A book, a colouring set, a tablet with downloads</small></span></label>
+            <label><input type="checkbox"><span><b>Spare clothes</b><small>Mud, ice cream and rain. Usually all three</small></span></label>
+            <label><input type="checkbox"><span><b>A small treat budget</b><small>Agree one bought treat and stick to it</small></span></label>
+            <label><input type="checkbox"><span><b>A meeting point agreed on arrival</b><small>Say it out loud and point at it</small></span></label>
+          </div>
+        </div>
+        <div class="pane" data-n="Photographers" hidden>
+          <div class="pi"><p class="lv">Photographers</p><h3>The short list</h3><p>Bringing a camera? The full kit guide is in the <a href="https://www.ukairshowguide.co.uk/airshow-photography-hub" style="color:#fff;font-weight:600">Photography Hub</a>. This is the short list.</p></div>
+          <div class="chk">
+            <label><input type="checkbox"><span><b>One or two bodies</b><small>Two saves lens changes in the dust. One is fine for most people</small></span></label>
+            <label><input type="checkbox"><span><b>A long lens for the flying</b><small>Something in the 300mm to 600mm range</small></span></label>
+            <label><input type="checkbox"><span><b>A wide lens for the static</b><small>The one that stays on the second body</small></span></label>
+            <label><input type="checkbox"><span><b>Spare batteries and cards</b><small>More than you think. Cold and long days eat batteries</small></span></label>
+            <label><input type="checkbox"><span><b>Lens cloths and a blower</b><small>Dust, rain and fingerprints all day</small></span></label>
+            <label><input type="checkbox"><span><b>A monopod, not a tripod</b><small>Tripods take room on the crowd line and some shows limit them outside the enclosures</small></span></label>
+            <label><input type="checkbox"><span><b>A bag you can carry all day</b><small>Sling or backpack. See the bags guide in the hub</small></span></label>
+            <label><input type="checkbox"><span><b>The sun guide for the show</b><small>Know where the light is before you pick your pitch</small></span></label>
+            <label><input type="checkbox"><span><b>A small step or stool</b><small>Gets you over heads from further back. Check first, as some shows ban step ladders</small></span></label>
+            <label><input type="checkbox"><span><b>Rain cover for the camera</b><small>Flat shows still fly in drizzle</small></span></label>
+          </div>
+        </div>
+        <div class="pane" data-n="Camping weekend" hidden>
+          <div class="pi"><p class="lv">Camping weekend</p><h3>Camping on site or nearby</h3><p>Shows with camping on site or nearby, including Shuttleworth, Duxford and the Midlands Air Festival. <b style="color:#fff;font-weight:600">RIAT is still finalising its 2027 camping.</b></p></div>
+          <div class="chk">
+            <label><input type="checkbox"><span><b>Tent, pegs and a mallet</b><small>Hard ground in a dry summer, soft in a wet one. Bring both kinds of peg</small></span></label>
+            <label><input type="checkbox"><span><b>Sleeping mat and warm bag</b><small>Summer nights in a field are colder than you think</small></span></label>
+            <label><input type="checkbox"><span><b>Head torch</b><small>Hands free for the walk to the toilet block</small></span></label>
+            <label><input type="checkbox"><span><b>Stove, fuel and a kettle</b><small>Breakfast and a brew before the queue for the gate. Check the campsite allows them first</small></span></label>
+            <label><input type="checkbox"><span><b>Cool box</b><small>Milk, lunch and the evening meal for two days</small></span></label>
+            <label><input type="checkbox"><span><b>Camp chairs</b><small>They double as your crowd line chairs</small></span></label>
+            <label><input type="checkbox"><span><b>Ear plugs</b><small>Campsites near airfields are noisy. So are campers</small></span></label>
+            <label><input type="checkbox"><span><b>Wet wipes and a towel</b><small>Showers are limited or a long walk away</small></span></label>
+            <label><input type="checkbox"><span><b>Bin bags</b><small>Rubbish, wet clothes and muddy boots</small></span></label>
+            <label><input type="checkbox"><span><b>Power bank or a car charger</b><small>Most fields have no sockets, though the Midlands Air Festival has power pitches</small></span></label>
+          </div>
+        </div>
+      </div>
+      <div class="prog"><div class="t"><i id="pg"></i></div><span id="pgt"></span></div>
+      <div class="chkf"><p id="clr"></p><button type="button" class="lnk" id="wclr">Clear my ticks</button></div>
+    </div>
+    <p class="note"><b>I would advise</b> packing the night before and leaving the bags by the door. The morning of a show is early enough without hunting for sun cream.</p>
+    <div class="nums">
+      <div><b data-cu>5</b><span>top ten lists, one for each kind of show</span></div>
+      <div><b data-cu>10</b><span>things on each list</span></div>
+      <div><b data-cu>1</b><span>bag per person, quick to search at the gate</span></div>
+      <div><b><em data-cu>2</em></b><span>litres of water per person on a hot day</span></div>
+    </div>
+    <p class="side">See what is still to pack in the panel at the side.</p>
+    <div id="slot-m"></div>
+  </section>
+
+  <section class="s" id="kids">
+    <h2>Kit for children</h2>
+    <p class="st">Small things that make a long day easier</p>
+    <p class="say">Children get hot, cold, hungry, bored and tired faster than adults, and usually all before lunch. <b>A small amount of kit chosen for them turns a long day into a good one.</b></p>
+    <div class="two">
+      <div class="txt">
+        <p><b>Ear defenders come first.</b> The fast jets are loud enough to upset a child who was enjoying everything else, and a cheap pair of children's defenders from any DIY shop or online does the job. After that it is snacks, drinks, shade and something to do in the gaps.</p>
+        <p>For toddlers, bring everything you would bring for a day at the beach, plus a buggy that copes with grass and a change of clothes.</p>
+      </div>
+      <div class="tile nv"><h3>What I would buy</h3><ul class="ls"><li>Children's ear defenders</li><li>A refillable bottle with a sports cap</li><li>A sun hat that stays on, with a chin strap for little ones</li><li>A lightweight picnic blanket with a waterproof back</li><li>A small backpack they can carry themselves</li><li>Wristbands you can write a phone number on</li></ul><p class="bud">Budget end of the range is fine for all of these. They only need to last the summer.</p></div>
+    </div>
+  </section>
+
+  <section class="s" id="notbring">
+    <h2>What not to bring</h2>
+    <p class="st">Save yourself a conversation at the gate</p>
+    <div class="tiles t3">
+      <div class="tile ban"><span class="mt" style="background:var(--red)">Banned</span><h3>Glass</h3><p>Some shows ban bottles and jars, so I would put everything in plastic before you go.</p></div>
+      <div class="tile ban"><span class="mt" style="background:var(--red)">Banned</span><h3>Barbecues and flames</h3><p>Disposable barbecues, camping stoves and candles stay at home or at the campsite.</p></div>
+      <div class="tile ban"><span class="mt" style="background:var(--red)">Banned</span><h3>Drones</h3><p>Not allowed at airshows, and flying one near a show can break the law. Leave it at home.</p></div>
+      <div class="tile"><span class="mt" style="background:var(--navy)">Think twice</span><h3>The big cool box</h3><p>Heavy to carry and often over the bag size limit. A small cool bag and frozen bottles do the same job.</p></div>
+      <div class="tile"><span class="mt" style="background:var(--navy)">Think twice</span><h3>Tall chairs and gazebos</h3><p>Block the view for everyone behind you. Cosford allows shelters up to <b>1.5 metres high</b> but not within <b>10 metres of the crowd line</b>, and Duxford and Old Warden <b>do not allow gazebos at all</b>.</p></div>
+      <div class="tile"><span class="mt" style="background:var(--navy)">Think twice</span><h3>More than you can carry</h3><p>You will walk a long way with everything. If it does not fit in one bag per person, it is too much.</p></div>
+    </div>
+    <div class="acts"><a class="b sec" href="https://www.ukairshowguide.co.uk/first-airshow-safety">Safety and show rules {{ARROW}}</a></div>
+  </section>
+
+  <section class="s" id="more">
+    <h2>Keep reading</h2>
+    <div class="nx">
+      <a href="https://www.ukairshowguide.co.uk/first-airshow-accommodation"><img class="zm" src="img/whattopack/next-places-to-stay.jpg" alt="" loading="lazy"><div><small>Next stop</small><h3>Places to stay</h3><p>Hotels, camping and the night before</p><span class="go">Read more {{ARROW}}</span></div></a>
+      <a href="https://www.ukairshowguide.co.uk/first-airshow-weather"><img class="zm" src="img/whattopack/prev-weather.jpg" alt="" loading="lazy"><div><small>Previous stop</small><h3>Weather and will it fly?</h3><p>What happens when the cloud comes in</p><span class="go">Read more {{ARROW}}</span></div></a>
+      <a href="https://www.ukairshowguide.co.uk/visitorplanningguides"><img class="zm" src="img/whattopack/all-guides.jpg" alt="" loading="lazy"><div><small>Every stop</small><h3>All 13 planning guides</h3><p>The whole day, stop by stop</p><span class="go">Read more {{ARROW}}</span></div></a>
+    </div>
+  </section>
+</main>
+
+<aside class="rail" id="slot-r">
+  <section class="stay kit" id="kit" aria-label="Pack for your show">
+    <div class="h"><h2>Pack for your show</h2><p>Pick your kind of show, then tick things off as you pack</p></div>
+    <div class="cab" id="kcab" role="group" aria-label="Kind of show"></div>
+    <div class="kvd"><span id="kvl"></span><b id="kvb"></b></div>
+    <div class="prog"><div class="t"><i id="kpg"></i></div><span id="kpgt"></span></div>
+    <ul class="kl" id="kl"></ul>
+    <p class="cnote">Ticks are just for you and clear when you leave the page.</p>
+    <div class="go"><a class="b sec" href="#top10">The full list {{DOWN}}</a></div>
+  </section>
+</aside>
+</div>
+
+<section class="view" aria-label="My view"><div class="w">
+  <div>
+    <p class="tag">My view</p>
+    <h2>One rucksack per person, a low chair each and a blanket between you covers almost everything for an airfield show.</h2>
+    <p class="in">Add the waterproof even if the forecast is good. Photographers, the kit list in the Photography Hub picks up where this one stops.</p>
+    <div class="acts">
+      <a class="b pri" href="https://www.ukairshowguide.co.uk/first-airshow-accommodation">Next stop: places to stay {{ARROW}}</a>
+      <a class="b inv" href="https://www.ukairshowguide.co.uk/airshow-photography-hub">Airshow Photography Hub {{ARROW}}</a>
+    </div>
+  </div>
+  <div>
+    <h3>Useful links</h3>
+    <ul class="ul">
+      <li><a href="https://www.ukairshowguide.co.uk/visitorplanningguides">Planning guides {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/air-shows-guides">Find your airshow {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/uk-airshow-calendar">UK airshow calendar {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/airshow-photography-hub">Airshow Photography Hub {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/camping-at-airshows">Camping at airshows {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/foodanddrinkatairshows">Food and drink {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/">The Big Guide to UK Airshows {{ARROW}}</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div class="small" style="padding-top:0"><p>The UK&rsquo;s independent airshow guide. The Big Guide to UK Airshows is not affiliated with individual airshow organisers unless expressly stated. Arrangements, prices, aircraft, parking and facilities change from year to year, so please check the official airshow website before you travel.</p></div>
+</div></footer>
+
+<div class="pbar" id="pbar"><p><span id="pbl">Airfield show</span><b id="pbt"></b></p><a class="b pri" href="#top10">Change {{ARROW}}</a></div>
+
+<script>
+{
+/* All text is from the live what to pack page. As on the live page, the ticks are kept only while the page is open
+   (the page says they clear when you leave it), so nothing is saved to the device. */
+const $ = i => document.getElementById(i);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const panes = [...document.querySelectorAll('.pane')];
+const LISTS = panes.map(p => ({n: p.dataset.n, h: p.querySelector('.pi h3').textContent, items: [...p.querySelectorAll('.chk label b')].map(b => b.firstChild.textContent.trim()), boxes: [...p.querySelectorAll('.chk input')]}));
+let k = 0;
+$('kcab').innerHTML = LISTS.map((l, i) => `<button type="button" data-k="${i}"><i></i><b>${esc(l.n)}</b></button>`).join('');
+
+function pick(i) {
+  k = i;
+  [...$('ksw').children, ...$('kcab').children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === i));
+  panes.forEach((p, j) => { p.hidden = j !== i; });
+  draw();
+}
+function draw() {
+  const l = LISTS[k], on = l.boxes.filter(b => b.checked).length, n = l.items.length;
+  $('pg').style.width = $('kpg').style.width = on / n * 100 + '%';
+  $('pgt').textContent = $('kpgt').textContent = `${on} of ${n} packed`;
+  $('clr').textContent = on === n ? 'All packed. Bags by the door.' : `${n - on} still to pack for ${l.n.toLowerCase()}.`;
+  $('wclr').hidden = !on;
+  $('kvl').textContent = l.n; $('kvb').textContent = l.h;
+  const left = l.items.map((t, i) => [t, i]).filter(([, i]) => !l.boxes[i].checked);
+  $('kl').innerHTML = left.length ? left.map(([t, i]) => `<li><button type="button" data-i="${i}"><span class="bx" aria-hidden="true"></span><span>${esc(t)}</span></button></li>`).join('') : '<li class="all">Everything on this list is packed.</li>';
+  $('pbl').textContent = l.n; $('pbt').textContent = `${on} of ${n} packed`;
+}
+$('ksw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.k); });
+$('kcab').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.k); });
+document.querySelectorAll('.chk').forEach(c => c.addEventListener('change', draw));
+$('kl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; LISTS[k].boxes[+b.dataset.i].checked = true; draw(); });
+$('wclr').addEventListener('click', () => { LISTS[k].boxes.forEach(b => { b.checked = false; }); draw(); });
+
+/* tick marks on the what I would buy list */
+document.querySelectorAll('.ls li').forEach(li => { li.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>${esc(li.textContent.trim())}</span>`; });
+
+pick(0);
+
+/* on narrow screens the panel sits under the list */
+const mq = matchMedia('(max-width:1056px)');
+function place() { (mq.matches ? $('slot-m') : $('slot-r')).appendChild($('kit')); }
+mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+place();
+
+/* phone bar */
+const bar = $('pbar'); let past = false, over = false;
+const up = () => bar.classList.toggle('on', past && !over);
+new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; up(); }).observe(document.querySelector('.hero'));
+new IntersectionObserver(e => { over = e.some(x => x.isIntersecting); up(); }).observe($('top10'));
+}
+</script>
+<script>
+{{MOTION_JS}}
+</script>
+</body>
+</html>
