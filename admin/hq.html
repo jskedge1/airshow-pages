@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="hq.css?v=11">
+<link rel="stylesheet" href="hq.css?v=15">
 </head>
 <body>
 <div class="demo" id="demoBar"><b>Preview with example data.</b> The people here are made up. On the live site this page opens only for my admin account. <button type="button" id="resetDemo">Start the example again</button></div>
@@ -27,20 +27,34 @@
 <div id="hqApp" class="app" hidden>
 <aside class="side">
   <img class="side-logo" src="img/logo.webp" alt="UK Airshow Guide">
+  <button type="button" id="allTabs" aria-expanded="false" aria-controls="hqTabs">All pages</button>
   <nav aria-label="Site admin sections"><div role="tablist" id="hqTabs">
       <div class="grp" role="presentation"><p class="nav-h" aria-hidden="true">Every day</p>
         <button type="button" role="tab" data-t="home" aria-controls="t-home" aria-selected="true"><span>Today</span> <em id="d-home" hidden></em></button>
         <button type="button" role="tab" data-t="messages" aria-controls="t-messages" aria-selected="false"><span>Messages</span> <em id="d-messages" hidden></em></button>
-        <button type="button" role="tab" data-t="members" aria-controls="t-members" aria-selected="false"><span>Members</span></button></div>
+        <button type="button" role="tab" data-t="members" aria-controls="t-members" aria-selected="false"><span>Members</span></button>
+        <button type="button" role="tab" data-t="matching" aria-controls="t-matching" aria-selected="false"><span>Matching</span></button>
+        <button type="button" role="tab" data-t="jobs" aria-controls="t-jobs" aria-selected="false"><span>Team jobs</span> <em id="d-jobs" hidden></em></button>
+        <button type="button" role="tab" data-t="calendar" aria-controls="t-calendar" aria-selected="false"><span>Calendar</span></button></div>
       <div class="grp" role="presentation"><p class="nav-h" aria-hidden="true">The guide</p>
         <button type="button" role="tab" data-t="team" aria-controls="t-team" aria-selected="false"><span>Volunteers</span> <em id="d-team" hidden></em></button>
         <button type="button" role="tab" data-t="forum" aria-controls="t-forum" aria-selected="false"><span>Forum</span> <em id="d-forum" hidden></em></button>
         <button type="button" role="tab" data-t="hub" aria-controls="t-hub" aria-selected="false"><span>Airshow Hub</span> <em id="d-hub" hidden></em></button>
+        <button type="button" role="tab" data-t="showday" aria-controls="t-showday" aria-selected="false"><span>Show Day</span></button>
+        <button type="button" role="tab" data-t="shows" aria-controls="t-shows" aria-selected="false"><span>Shows and facts</span></button>
         <button type="button" role="tab" data-t="traders" aria-controls="t-traders" aria-selected="false"><span>Traders and adverts</span> <em id="d-traders" hidden></em></button></div>
+      <div class="grp" role="presentation"><p class="nav-h" aria-hidden="true">How it is doing</p>
+        <button type="button" role="tab" data-t="reports" aria-controls="t-reports" aria-selected="false"><span>Reports</span></button>
+        <button type="button" role="tab" data-t="money" aria-controls="t-money" aria-selected="false"><span>Money</span></button>
+        <button type="button" role="tab" data-t="health" aria-controls="t-health" aria-selected="false"><span>Site health</span> <em id="d-health" hidden></em></button>
+        <button type="button" role="tab" data-t="automations" aria-controls="t-automations" aria-selected="false"><span>Automations</span></button></div>
       <div class="grp" role="presentation"><p class="nav-h" aria-hidden="true">Running the site</p>
+        <button type="button" role="tab" data-t="pages" aria-controls="t-pages" aria-selected="false"><span>Website</span></button>
         <button type="button" role="tab" data-t="emails" aria-controls="t-emails" aria-selected="false"><span>Emails</span> <em id="d-emails" hidden></em></button>
-        <button type="button" role="tab" data-t="pages" aria-controls="t-pages" aria-selected="false"><span>Pages</span></button>
-        <button type="button" role="tab" data-t="board" aria-controls="t-board" aria-selected="false"><span>Plans and log</span></button></div>
+        <button type="button" role="tab" data-t="board" aria-controls="t-board" aria-selected="false"><span>Plans</span></button>
+        <button type="button" role="tab" data-t="log" aria-controls="t-log" aria-selected="false"><span>Activity log</span></button>
+        <button type="button" role="tab" data-t="access" aria-controls="t-access" aria-selected="false"><span>Access and safety</span> <em id="d-access" hidden></em></button>
+        <button type="button" role="tab" data-t="settings" aria-controls="t-settings" aria-selected="false"><span>Site settings</span></button></div>
   </div></nav>
   <div class="side-foot">
     <a href="https://www.ukairshowguide.co.uk" target="_blank" rel="noopener">See the live site</a>
@@ -51,12 +65,15 @@
 <div class="page">
 <header class="ptop">
   <h1 id="hqTitle" tabindex="-1">Today</h1>
-  <form class="find" id="findForm" role="search"><input id="findBox" type="search" placeholder="Find a member" aria-label="Find a member by name or email"></form>
+  <form class="find" id="findForm" role="search"><input id="findBox" type="search" placeholder="Find a person, a show or a page" aria-label="Find a person, a show or a page" autocomplete="off" aria-controls="findList"><div class="menu" id="findList" hidden></div></form>
+  <button type="button" class="link al" data-go="home" data-at="homeNotes">Alerts <em id="alertN"></em></button>
   <div class="make"><button type="button" class="btn red" id="makeBtn" aria-expanded="false" aria-controls="makeMenu">Create new</button>
     <div class="menu" id="makeMenu" hidden>
       <button type="button" data-make="messages:dmFind">Message to one member</button>
       <button type="button" data-make="messages:ntHead">Notice to a group</button>
       <button type="button" data-make="team:rT">Request to the volunteers</button>
+      <button type="button" data-make="jobs:jobBox">Team job</button>
+      <button type="button" data-make="calendar:evBox">Something on the calendar</button>
       <button type="button" data-make="board:plT">Job for my plans</button>
       <button type="button" data-make="board:idT">Idea</button>
     </div></div>
@@ -101,20 +118,22 @@
   <!-- MESSAGES -->
   <section class="panel" id="t-messages" role="tabpanel" hidden>
     <div class="in">
-      <p class="st-p">Contact form messages, a private message to one member, and notices to a whole group. Replies to the contact form go from my own email.</p>
-      <div class="cols">
+      <p class="st-p">Private chats with members, messages from the contact form, and notices to a whole group.</p>
+      <p class="box" id="chOff" hidden>Private chat is ready, but the Wix half is not in yet. It opens here once that is done.</p>
+      <section class="chat" id="chatBox" aria-label="My private chats">
+        <div class="ch-side">
+          <header><h3 class="h3">Private chats <em class="count" id="chUn"></em></h3><div class="filt" id="chFilt"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="unread" aria-pressed="false">Unread</button></div></header>
+          <div class="ch-q"><input class="inp" id="dmFind" type="search" placeholder="Find a member to message" aria-label="Find a member to message" autocomplete="off"></div>
+          <div id="chList"><p class="loading">Loading chats</p></div>
+        </div>
+        <div class="ch-pane" id="chPane"><p class="ch-0">Pick a chat, or type a name to start one.</p></div>
+      </section>
+      <div class="cols gap">
         <div>
           <div class="bar-top"><h3 class="h3" style="margin:0">Contact inbox</h3><div class="filt" id="inFilt"><button type="button" data-f="waiting" aria-pressed="true">Waiting for a reply</button><button type="button" data-f="replied" aria-pressed="false">Replied</button><button type="button" data-f="all" aria-pressed="false">All</button></div></div>
           <div id="inbox"><p class="loading">Loading messages</p></div>
         </div>
         <div class="stack">
-          <form class="box" id="dmForm" novalidate>
-            <h3 class="h3">Message one member</h3>
-            <p class="lead">It arrives in their Messages, from my account.</p>
-            <div class="fld"><label for="dmFind">Who to</label><input class="inp" id="dmFind" type="search" placeholder="Type a name" autocomplete="off"><div id="dmPick" class="acts" style="margin-top:8px"></div></div>
-            <div class="fld"><label for="dmText">Message</label><textarea class="inp" id="dmText" maxlength="1000"></textarea></div>
-            <button class="btn" type="submit">Send the message</button>
-          </form>
           <form class="box" id="ntForm" novalidate>
             <h3 class="h3">Notice to a group</h3>
             <p class="lead">Shows under the bell in My Airshow Hub and My Profile.</p>
@@ -166,6 +185,7 @@
         </div>
       </div>
       <div class="box gap"><h3 class="h3">Newest photos</h3><div id="fmPhotos"><p class="loading">Loading</p></div></div>
+      <div class="gap" id="x-forum"></div>
     </div>
   </section>
 
@@ -186,9 +206,12 @@
         <div class="subtabs tabbar" role="tablist" id="tabbar" aria-label="Volunteer team sections">
           <button role="tab" data-p="queue" aria-selected="true">Waiting for me <em id="qDot" hidden>0</em></button>
           <button role="tab" data-p="team" aria-selected="false">Volunteers <em id="vDot" hidden>0</em></button>
+          <button role="tab" data-p="people" aria-selected="false">Profiles and uploads</button>
+          <button role="tab" data-p="cover" aria-selected="false">Show cover</button>
           <button role="tab" data-p="requests" aria-selected="false">Requests</button>
           <button role="tab" data-p="notes" aria-selected="false">Notes to the team</button>
           <button role="tab" data-p="live" aria-selected="false">Live work</button>
+          <button role="tab" data-p="numbers" aria-selected="false">Numbers</button>
           <button role="tab" data-p="activity" aria-selected="false">Activity</button>
         </div>
         <div id="p-queue">
@@ -196,6 +219,18 @@
           <div id="queue"></div>
         </div>
         <div id="p-team" hidden><div class="vols" id="vols"></div></div>
+  <div id="p-people" hidden>
+    <div class="work-h"><h3 class="h3">Profiles and uploads</h3></div><p class="st-p">Everyone on the team, with a record of everything they have sent me and where it went.</p>
+    <div class="chat" id="mBox"><div class="ch-side"><div class="ch-q" style="padding-top:14px"><input class="inp" id="mFind" type="search" placeholder="Name, role or show" aria-label="Find a volunteer by name, role or show"></div><div id="mPeople" class="m-list"><p class="ch-n mute">Loading</p></div></div><div class="ch-pane" id="mOne"></div></div>
+  </div>
+  <div id="p-cover" hidden>
+    <div class="work-h"><h3 class="h3">Show cover</h3><p class="mute" id="mCoverLine"></p></div><p class="st-p">Who goes to which show, soonest first. The dates come from the airshow calendar page.</p>
+    <div class="box" id="mCover"><p class="loading">Loading</p></div>
+  </div>
+  <div id="p-numbers" hidden>
+    <div class="work-h"><h3 class="h3">Numbers</h3></div><p class="st-p">What the team has sent, counted from the real records.</p>
+    <div id="mNumbers"><p class="loading">Loading</p></div>
+  </div>
         <div id="p-requests" hidden>
           <div class="reqgrid">
             <form class="form" id="reqForm" novalidate>
@@ -219,6 +254,7 @@
               <h3>Write a note</h3>
               <p>Signed from me. Leave it empty and save to clear it.</p>
               <div class="fld"><label for="nWho">Who is it for?</label><select class="inp" id="nWho"></select></div>
+              <div class="fld"><b style="display:block;font-weight:600;margin-bottom:6px">Start from one of mine</b><div class="acts" id="mStart"></div></div>
               <div class="fld"><label for="nText">My note</label><textarea class="inp" id="nText" maxlength="600"></textarea></div>
               <label class="ck" style="margin-bottom:6px"><input type="checkbox" id="nEmail" checked><span>Email it too</span></label>
               <p class="mailstate" id="nMailState" style="margin:0 0 16px" hidden>The note email is not set up yet, so ticking this does nothing for now.</p>
@@ -284,6 +320,7 @@
         <div id="pgList"><p class="loading">Loading</p></div>
       </div>
       <div class="box gap"><h3 class="h3">Not live yet</h3><ul class="line-list" id="pgWaiting"></ul></div>
+      <div id="x-pages"></div>
     </div>
   </section>
 
@@ -316,6 +353,20 @@
       </div>
     </div>
   </section>
+
+  <!-- drawn by hq-more.js -->
+  <section class="panel" id="t-matching" role="tabpanel" hidden><div class="in"><div id="x-matching"></div></div></section>
+  <section class="panel" id="t-jobs" role="tabpanel" hidden><div class="in"><div id="x-jobs"></div></div></section>
+  <section class="panel" id="t-calendar" role="tabpanel" hidden><div class="in"><div id="x-calendar"></div></div></section>
+  <section class="panel" id="t-showday" role="tabpanel" hidden><div class="in"><div id="x-showday"></div></div></section>
+  <section class="panel" id="t-shows" role="tabpanel" hidden><div class="in"><div id="x-shows"></div></div></section>
+  <section class="panel" id="t-reports" role="tabpanel" hidden><div class="in"><div id="x-reports"></div></div></section>
+  <section class="panel" id="t-money" role="tabpanel" hidden><div class="in"><div id="x-money"></div></div></section>
+  <section class="panel" id="t-health" role="tabpanel" hidden><div class="in"><div id="x-health"></div></div></section>
+  <section class="panel" id="t-automations" role="tabpanel" hidden><div class="in"><div id="x-automations"></div></div></section>
+  <section class="panel" id="t-log" role="tabpanel" hidden><div class="in"><div id="x-log"></div></div></section>
+  <section class="panel" id="t-access" role="tabpanel" hidden><div class="in"><div id="x-access"></div></div></section>
+  <section class="panel" id="t-settings" role="tabpanel" hidden><div class="in"><div id="x-settings"></div></div></section>
 </main>
 </div>
 </div>
@@ -324,8 +375,10 @@
 
 <script src="../team-demo.js"></script>
 <script src="../team-api.js"></script>
-<script src="hq-demo.js?v=1"></script>
-<script src="hq.js?v=10"></script>
+<script src="hq-demo.js?v=15"></script>
+<script src="hq-more.js?v=15"></script>
+<script src="hq.js?v=15"></script>
+<script src="../team-more.js?v=3"></script>
 <script src="../team-admin.js"></script>
 <!-- mobile-fit: keeps every part of the page inside the screen on phones and tablets. Same block in every page and template. -->
 <style id="mobile-fit">

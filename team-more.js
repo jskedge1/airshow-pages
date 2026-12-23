@@ -1,8 +1,9 @@
 /* More for the volunteer admin (23 Dec 2026): profiles with every upload, show cover, numbers and ready written notes.
-   Used by team-admin.html only, loaded between team-api.js and team-admin.js. It asks the site for nothing extra: it reads the same
+   Used by team-admin.html and the Volunteers tab of admin/hq.html, loaded just before team-admin.js. It asks the site for nothing extra: it reads the same
    answers team-admin.js gets, and changes things only through the forms and buttons that are already on the page. */
 (function(){
   var T=window.TEAM,API=window.TEAMAPI,esc=T.esc,D=null,who='',q='',kind='all',dates=null;
+  var BASE=(document.currentScript&&document.currentScript.src||'').replace(/[^\/]*$/,'');
   var $=function(id){return document.getElementById(id);};
   var call=API.call;
   API.call=function(a,p){var r=call.call(API,a,p);r.then(function(d){if(d&&d.vols&&Array.isArray(d.work)){D=d;draw();}},function(){});return r;};
@@ -57,7 +58,7 @@
       var photo=r.v.some(function(v){return /photo/i.test((v.roles||[]).join());}),d=r.n?Math.ceil((r.n.start-new Date())/864e5):0;
       return '<li><div><b>'+esc(r.s)+'</b><small>'+(r.n?'Next: '+esc(r.n.name)+', '+esc(day(r.n.start))+(d>0?', '+plural(d,'day')+' to go':''):dates?'No date on the calendar yet':'')+'</small><small>'+(r.v.length?r.v.map(function(v){return '<button type="button" class="link" data-who="'+esc(v.id)+'">'+esc(v.name)+'</button>';}).join(', ')+(photo?'':'. No photographer yet'):'<span class="m-none">Nobody yet</span>')+'</small></div><div class="acts"><button type="button" data-ask="'+esc(r.s)+'">Ask the team</button></div></li>';}).join('')+'</ul>';
   }
-  fetch('uk-airshow-calendar.html').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+  fetch(BASE+'uk-airshow-calendar.html').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
     var m=/var D=(\[\[[\s\S]*?\]\]);/.exec(t),y=/new Date\((20\d\d),4\+d\[0\],d\[1\]\)/.exec(t);if(!m||!y)throw 0;
     dates=JSON.parse(m[1]).map(function(d){return {start:new Date(+y[1],4+d[0],d[1]),end:new Date(+y[1],4+d[2],d[3],23,59),name:String(d[6])};});if(D)drawCover();
   }).catch(function(){});
@@ -87,10 +88,10 @@
   document.addEventListener('click',function(e){
     var t=e.target,b;
     if((b=t.closest('[data-who]'))){who=b.dataset.who;kind='all';if(!b.closest('#mPeople'))go('people');drawPeople();$('mBox').classList.add('open');var h=$('mOne').querySelector('h4');if(h)h.focus({preventScroll:true});$('mOne').querySelector('.m-one').scrollTop=0;return;}
-    if(t.closest('[data-back]')){$('mBox').classList.remove('open');return;}
-    if((b=t.closest('[data-kind]'))){kind=b.dataset.kind;drawOne();return;}
+    if(t.closest('#mBox [data-back]')){$('mBox').classList.remove('open');return;}
+    if((b=t.closest('#mOne [data-kind]'))){kind=b.dataset.kind;drawOne();return;}
     if((b=t.closest('[data-tabgo]'))){go(b.dataset.tabgo);return;}
-    if((b=t.closest('[data-note]'))){go('notes');$('nWho').value=b.dataset.note;$('nWho').dispatchEvent(new Event('change'));later('nText');return;}
+    if((b=t.closest('#mOne [data-note]'))){go('notes');$('nWho').value=b.dataset.note;$('nWho').dispatchEvent(new Event('change'));later('nText');return;}
     if((b=t.closest('[data-ask]'))){go('requests');$('rShow').value=b.dataset.ask;later('rT');return;}
     if((b=t.closest('[data-start]'))){var x=$('nText');if(x.value.trim()&&b.dataset.sure!=='1'){b.dataset.sure='1';var was=b.textContent;b.textContent='Tap again to replace';setTimeout(function(){b.dataset.sure='';b.textContent=was;},4000);return;}x.value=NOTES[+b.dataset.start][1];x.dispatchEvent(new Event('input'));x.focus();}
   });

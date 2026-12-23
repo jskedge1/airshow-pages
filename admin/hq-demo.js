@@ -5,7 +5,7 @@
    traders.web.js, business.web.js and forum.web.js), so hq.js draws them the same way.
    Changes are kept in this browser tab only (sessionStorage), and "Start the example again" puts them back. */
 (function(){
-  var KEY='ukagHqPreview',DAY=864e5,now=Date.now();
+  var KEY='ukagHqPreview5',DAY=864e5,now=Date.now();
   function ago(days,hours){return new Date(now-(days||0)*DAY-(hours||0)*36e5).toISOString();}
   function copy(o){return JSON.parse(JSON.stringify(o));}
   var IMG='../forum-img/';
@@ -32,6 +32,14 @@
         {id:'q3',box:'contact',when:ago(2,2),name:'A visitor',email:'',topic:'Website',message:'The map on the Clacton page did not load on my phone.',repliedOn:null},
         {id:'q4',box:'contactForm',when:ago(5,1),name:'Jo Hartley',email:'jo.hartley@example.com',topic:'Volunteering',message:'Could I help with photos at Eastbourne next year?',repliedOn:ago(4)}
       ],
+      // my own private chats: age is 'adult', 'young' or '' when I do not know yet
+      ages:{m10:'adult',m03:'adult',m14:'young'},
+      dms:{
+        m10:{unread:true,msgs:[{id:'d1',mine:true,body:'Hi Sam, are you still OK to do photos at Eastbourne next August?',at:ago(1,3)},{id:'d2',mine:false,body:'Yes, looking forward to it. I can do Thursday and Friday.',at:ago(1,1)},{id:'d3',mine:false,body:'Do you want the seafront walk from the station again?',at:ago(0,2)}]},
+        m13:{unread:true,msgs:[{id:'d4',mine:false,body:'Hi, I saw the volunteer page. Can I help with a family guide for Duxford?',at:ago(0,5)}]},
+        m14:{unread:true,msgs:[{id:'d5',mine:false,body:'Hiya, can I send you my photos from Cosford?',at:ago(0,8)}]},
+        m03:{unread:false,msgs:[{id:'d6',mine:false,body:'Thanks for sorting out that photo report so quickly.',at:ago(4,2)},{id:'d7',mine:true,body:'No problem at all, thanks for letting me know.',at:ago(4,1)}]}
+      },
       chats:[
         {id:'c1',people:[{name:'Isla Murray'},{name:'Danny Wilkes'}],reportedBy:'Isla Murray',at:ago(0,9),reason:'Keeps asking for my phone number',
           messages:[{from:'Danny Wilkes',body:'Are you going to Cosford?'},{from:'Isla Murray',body:'Yes, with my brother.'},{from:'Danny Wilkes',body:'Send me your number and we can meet up'}]}
@@ -119,7 +127,7 @@
         ]
       },
       traffic:{known:true,from:ago(29).slice(0,10),to:ago(0).slice(0,10),
-        TOTAL_SESSIONS:{total:4180,days:[]},TOTAL_UNIQUE_VISITORS:{total:3020,days:[]},TOTAL_FORMS_SUBMITTED:{total:37,days:[]},CLICKS_TO_CONTACT:{total:12,days:[]}}
+        TOTAL_SESSIONS:{total:4180,days:[98,121,134,142,110,118,125,131,140,152,160,121,115,128,133,139,151,168,172,126,122,130,141,146,163,175,181,150,144,144].map(function(v,i){return {date:ago(29-i).slice(0,10),value:v};})},TOTAL_UNIQUE_VISITORS:{total:3020,days:[]},TOTAL_FORMS_SUBMITTED:{total:37,days:[]},CLICKS_TO_CONTACT:{total:12,days:[]}}
     };
   }
 
@@ -200,10 +208,27 @@
       case 'members':return done(members(D));
       case 'inbox':return done({list:D.inbox,waiting:waitingInbox(D)});
       case 'replied':out=byId(D.inbox,p.id);if(!out)return no('That message has gone.');out.repliedOn=new Date().toISOString();log(D,'Replied','Replied to '+out.name+' from the contact form','Contact');return done({id:out.id});
+      case 'myChats':
+        return done({capped:false,chats:Object.keys(D.dms).map(function(k){var c=D.dms[k],x=c.msgs[c.msgs.length-1],m=byId(D.members,k)||{};
+          return {memberId:k,name:m.name||'A member',age:D.ages[k]||'',unread:!!c.unread,last:x.body,lastMine:x.mine,at:x.at};}).sort(function(a,b){return new Date(b.at)-new Date(a.at);})});
+      case 'myChat':
+        out=byId(D.members,p.memberId);if(!out)return no('I could not find that member.');
+        if(D.dms[out.id])D.dms[out.id].unread=false;
+        return done({memberId:out.id,name:out.name,email:out.email,age:D.ages[out.id]||'',more:false,messages:p.before?[]:(D.dms[out.id]||{msgs:[]}).msgs});
+      case 'memberAge':
+        if(!byId(D.members,p.memberId))return no('I could not find that member.');
+        if(['adult','young',''].indexOf(p.age)<0)return no('Pick 18 or over, or under 18.');
+        D.ages[p.memberId]=p.age;return done({memberId:p.memberId,age:p.age});
       case 'message':
-        if(!byId(D.members,p.memberId))return no('That member could not be found.');
-        if(!String(p.body||'').trim())return no('Write a message first.');
-        return done({id:'dm'+Date.now(),at:new Date().toISOString()});
+        out=byId(D.members,p.memberId);if(!out)return no('I could not find that member.');
+        if(!p.ask&&String(p.body||'').trim().length<2)return no('Write the message first.');
+        if(!p.ask&&D.ages[out.id]==='young')return no(out.name+' is under 18, so no private chat.');
+        if(!p.ask&&D.ages[out.id]!=='adult')return no('Private chat is for 18 and over. Mark '+out.name+' as 18 or over first, or ask them.');
+        var text=p.ask?'Hi '+out.name.split(' ')[0]+', it\'s Jack from the guide. Accounts here are for people aged 18 and over, so I check before I chat. Are you 18 or over? Just reply and tell me. Thanks!':String(p.body).trim();
+        var dm=D.dms[out.id]=D.dms[out.id]||{msgs:[]},last=dm.msgs[dm.msgs.length-1];
+        if(p.ask&&last&&last.mine&&last.body===text)return no('I have already asked. They have not replied yet.');
+        last={id:'d'+Date.now(),mine:true,body:text,at:new Date().toISOString()};dm.msgs.push(last);
+        return done({sent:true,message:last});
       case 'groupNotice':
         var who={all:D.members.length,hub:D.members.filter(function(m){return m.uses.indexOf('hub')>-1;}).length,forum:D.forum.profiles.filter(function(x){return !x.blocked;}).length,volunteers:2,traders:D.traders.filter(function(t){return t.status==='live'||t.status==='paused';}).length};
         if(!(p.audience in who))return no('Pick who the notice is for.');

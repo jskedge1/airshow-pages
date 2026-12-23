@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Admin link</title></head><body>
+<!-- The far end of app/admin-bridge.js (23 Dec 2026). The site admin opens another page of the guide out of sight and puts this file in that page's
+     box, so the page code there answers the admin. It passes messages on only when they come from ukairshowguide.co.uk itself, and keeps nothing.
+     Whether somebody is the admin is checked by the site's own backend on every request, as before. -->
+<script>
+(function(){
+  var SITE='https://www.ukairshowguide.co.uk',page=window.parent,top=page!==window&&page.parent!==page?page.parent:null,ids={};
+  if(!top)return;
+  window.addEventListener('message',function(e){
+    var m=e.data;if(!m||typeof m!=='object')return;
+    if(e.source===top&&e.origin===SITE&&m.relay&&m.msg&&typeof m.msg.id==='string'){ids[m.msg.id]=1;page.postMessage(m.msg,SITE);return;}
+    if(e.source===page&&m.id&&ids[m.id]){delete ids[m.id];top.postMessage({relay:'answer',msg:m},SITE);}
+  });
+  top.postMessage({relay:'ready'},SITE);
+})();
+</script>
+</body></html>

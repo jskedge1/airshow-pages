@@ -56,6 +56,28 @@
     });
   }
 
+  /* ---------- the other pages of the site (23 Dec 2026) ----------
+     app/admin-bridge.js, on the Wix page around this box, asks my other admin pages for me. That is how one admin has the volunteers, traders,
+     adverts, members and chats without any change in Wix. BR.on says whether it is there. bare() is the old state without it. */
+  var BR={on:false,open:''},brWait={};
+  function bare(){return VIA&&!BR.on;}
+  window.addEventListener('message',function(e){
+    var m=e.data;if(e.source!==window.parent||!m||m.bridge!=='answer')return;var p=brWait[m.id];if(!p)return;delete brWait[m.id];
+    if(m.ok)p.done(m.data);else p.fail(new Error(m.error));
+  });
+  function through(page,action,payload,wait){
+    return new Promise(function(done,fail){
+      var id='q'+(++seq)+'-'+Date.now();brWait[id]={done:done,fail:fail};
+      window.parent.postMessage({bridge:'ask',id:id,page:page,action:action,payload:payload||{}},SITE);
+      setTimeout(function(){if(brWait[id]){delete brWait[id];fail(new Error('This part of the site took too long to answer. Please try again.'));}},wait||150000);
+    });
+  }
+  function hello(n){return through('site','hello',{},700).then(function(d){BR.on=true;BR.open=d.open;},function(){if(n<14)return hello(n+1);});}
+  BR.ready=LIVE?hello(0):Promise.resolve();
+  // nothing else on the site is opened until the site itself has said this is my admin account
+  var letIn,isIn=new Promise(function(done){letIn=done;});
+  function other(page,action,payload){return isIn.then(function(){return BR.ready;}).then(function(){if(!BR.on)throw new Error('This part could not connect to the rest of the site. Refresh the page to try again.');return through(page,action,payload);});}
+
   /* ---------- the older Wix page (22 Dec 2026) ----------
      Until velo/page-code/site-admin.js and velo/backend/hq.web.js are pasted into Wix, /site-admin only knows the old
      Command Centre: one big read ('command') and its own list of actions. This turns that read into the answers the pages
@@ -85,7 +107,58 @@
     hubAdmin:function(d){var h=d.hub||{};return {counts:{trips:h.trips,mustSee:h.mustSee,hangar:h.hangar,groups:h.groups,groupMessages:h.groupMessages,past:h.past,unread:h.unread,crowd:d.content&&d.content.crowd},tripsByShow:h.tripsByShow||[],uploads:[]};},
     board:function(d){var b=d.board||{};return {admin:true,site:d.site||{},plans:(b.plans||[]),ideas:(b.ideas||[]).filter(function(i){return i.status==='standby';}),log:b.log||[],checks:b.pages||[]};}
   };
+  function text(v){return String(v==null?'':v);}
+  function first(n){return text(n||'there').split(' ')[0];}
+  function ageOf(id){return (window.DESK&&window.DESK.get('ages',{})[id])||'';}
+  function forumMembers(){return other('forum','listMembers',{query:'',filter:'all'}).then(function(d){return d.members||[];});}
+  // answers built from the other pages, in the shapes the pages here expect
+  var OTHER={
+    members:function(){
+      return Promise.all([forumMembers(),big(),window.TEAMAPI.call('admin').catch(function(){return null;})]).then(function(r){
+        var seen={},list=[],hub=r[1].hub||{};
+        function add(id,name,email,joined,use,more){if(!id||!name)return;var x=seen[id];if(!x){x=seen[id]={id:id,name:name,email:'',joined:'',lastLogin:null,uses:[]};list.push(x);}if(email)x.email=email;if(joined&&!x.joined)x.joined=joined;if(more)x.more=more;if(x.uses.indexOf(use)<0)x.uses.push(use);}
+        r[0].forEach(function(m){add(m.memberId,m.name,'',m.joined,'forum',(m.going||[]).length?'Going to '+m.going.join(', '):m.area||'');});
+        var v=(r[2]&&r[2].vols)||{};Object.keys(v).forEach(function(k){add(k,v[k].name,v[k].email,v[k].joined,'volunteers',(v[k].shows||[]).join(', '));});
+        var A=[['forum','Airshow Forum'],['volunteers','Volunteers']];
+        return {partial:true,total:hub.members,week:hub.membersWeek,list:list,weeks:[],areas:A.map(function(a){return {key:a[0],label:a[1],members:list.filter(function(x){return x.uses.indexOf(a[0])>-1;}).length};})};
+      });
+    },
+    myChats:function(){return other('forum','listChats').then(function(d){return {chats:(d.chats||[]).map(function(c){return {memberId:c.memberId,name:c.name,age:ageOf(c.memberId),unread:!!c.unread,last:text(c.last),lastMine:!!c.lastFromMe,at:c.at};})};});},
+    myChat:function(p){return other('forum','getChat',p.before?{memberId:p.memberId,before:p.before}:{memberId:p.memberId}).then(function(d){
+      return {memberId:p.memberId,name:(d.other&&d.other.name)||'A member',email:'',age:ageOf(p.memberId),more:!!d.more,messages:d.messages||[],why:d.canMessage===false?d.why||'They are not taking messages.':''};});},
+    message:function(p){
+      var name=p.name||'',body=p.ask?'Hi '+first(name)+', it\'s Jack from the guide. Accounts here are for people aged 18 and over, so I check before I chat. Are you 18 or over? Just reply and tell me. Thanks!':p.body;
+      if(!p.ask&&ageOf(p.memberId)!=='adult')return Promise.reject(new Error('Private chat is for 18 and over. Mark them as 18 or over first, or ask them.'));
+      return other('forum','sendMessage',{memberId:p.memberId,body:body}).then(function(d){return {sent:true,message:{id:d.id,mine:true,body:body,at:d.at}};});},
+    memberAge:function(p){var a=Object.assign({},window.DESK.get('ages',{}));if(p.age)a[p.memberId]=p.age;else delete a[p.memberId];return window.DESK.set('ages',a).then(function(){return {memberId:p.memberId,age:p.age};});},
+    chatReports:function(){return other('forum','reportedChats');},
+    clearChat:function(p){return other('forum','clearChatReport',p);},
+    forumMod:function(){return other('forum','adminOverview');},
+    forumAction:function(p){return other('forum','adminAction',p);},
+    modSettings:function(){return other('forum','getModSettings');},
+    saveModSettings:function(p){return other('forum','saveModSettings',p);},
+    forumAdmin:function(){
+      return Promise.all([big(),other('forum','listThreads',{}),other('forum','listGallery',{}),forumMembers()]).then(function(r){
+        var f=r[0].forum||{};
+        return {partial:true,counts:{profiles:f.profiles,threads:f.threads,photos:f.photos,comments:f.comments,likes:f.likes},
+          threads:(Array.isArray(r[1])?r[1]:[]).slice().sort(function(a,b){return text(b.created).localeCompare(text(a.created));}).map(function(t){return {id:t.id,title:t.title,by:t.authorName,group:text(t.groupSlug).replace(/-/g,' '),when:t.created,comments:t.commentCount||0,likes:t.likeCount||0,reports:0,pinned:!!t.pinned,locked:!!t.locked};}),
+          photos:((r[2]&&r[2].photos)||[]).map(function(p){return {id:p.id,title:p.title,by:p.authorName,when:p.created,url:p.image||p.url||'',reports:0};}),
+          profiles:r[3].map(function(m){return {memberId:m.memberId,name:m.name,role:'',blocked:false,joined:m.joined};})};
+      });
+    },
+    traderAdmin:function(){return other('traders','admin');},
+    adverts:function(){return other('traders','adverts');},
+    emails:function(){return other('traders','adverts').then(function(a){if(a.admin===false)throw new Error('This page is for the site admin only.');var l=(a.emails||[]).map(function(m){return Object.assign({},m,{canRetry:true});});
+      return {partial:true,counts:{sentMonth:a.emailsSent,failed:l.filter(function(m){return m.status==='failed'||m.status==='stuck';}).length,held:l.filter(function(m){return m.status==='held';}).length,sending:0},list:l};});}
+  };
+  [['approveTrader','approve'],['sendBackTrader','sendBack'],['traderStatus','status'],['traderChecked','checked'],['acceptAdvert'],['declineAdvert'],['approveArtwork'],['askForChanges'],['resendEmail'],['sendPaymentLink'],['markPaidByHand']].forEach(function(a){
+    OTHER[a[0]]=function(p){return other('traders',a[1]||a[0],p);};
+  });
   function older(action,p){
+    if(OTHER[action])return BR.ready.then(function(){if(BR.on)return OTHER[action](p);if(action==='memberAge'||action==='modSettings')throw new Error('This part could not connect to the rest of the site.');return oldWay(action,p);});
+    return oldWay(action,p);
+  }
+  function oldWay(action,p){
     if(action==='login')return send('login',{}).then(function(d){bigRead=Promise.resolve(d);bigAt=Date.now();return READ.home(d);});
     if(READ[action])return big().then(function(d){if(d.admin===false&&action!=='home')throw new Error('This page is for the site admin only.');return READ[action](d);});
     var out;
@@ -97,8 +170,7 @@
   }
   if(VIA){
     document.documentElement.classList.add('via');
-    // the volunteers have their own page on the site, /team-admin, until the new Wix page is in
-    if(window.TEAMAPI){window.TEAMAPI.LIVE=true;window.TEAMAPI.call=function(){return Promise.reject(new Error('Volunteers are on the Team Admin page for now.'));};}
+    if(window.TEAMAPI){window.TEAMAPI.LIVE=true;window.TEAMAPI.call=function(a,p){return other('team',a,p);};}
   }
 
   /* ---------- states ---------- */
@@ -148,7 +220,7 @@
   function openApp(h){
     if(!h||!h.loggedIn)return showLocked('Log in with my admin account to open the site admin.');
     if(!h.admin)return showLocked('This account is not the site admin. Log out, then log in with my admin account.');
-    $('hqBoot').hidden=true;$('hqLocked').hidden=true;$('hqApp').hidden=false;
+    letIn();$('hqBoot').hidden=true;$('hqLocked').hidden=true;$('hqApp').hidden=false;
     loaded={};S.home=h;renderHome();checkSite();pick(tab,false,true);
   }
   $('hqLogin').addEventListener('click',function(){
@@ -156,18 +228,18 @@
     b.disabled=true;call('login').then(function(h){b.disabled=false;openApp(h);}).catch(function(e){b.disabled=false;toast(e.message);});
   });
 
-  // volunteers are on their own page, in the same look, until the new Wix page is in
-  if(VIA){var vl=document.createElement('a');vl.className='go';vl.href=SITE+'/team-admin';vl.target='_top';vl.textContent='Volunteers';document.querySelector('#hqTabs [data-t=team]').before(vl);}
-  if(VIA)['members','emails','team'].forEach(function(k){var b=document.querySelector('#hqTabs [data-t='+k+']');b.remove();$('t-'+k).hidden=true;});
   var tabs=[].slice.call(document.querySelectorAll('#hqTabs [role=tab]'));
   var LOADERS={home:loadHomeTab,members:loadMembers,messages:loadMessages,emails:loadEmails,forum:loadForum,team:function(){},traders:loadTraders,hub:loadHub,pages:loadBoard,board:loadBoard};
+  // the sections drawn by hq-more.js
+  if(window.HQMORE)window.HQMORE.keys.forEach(function(k){var own=LOADERS[k];LOADERS[k]=function(){var a=own&&own();window.HQMORE.open(k);return a;};});
   function pick(t,scroll,force){
     if(!LOADERS[t]||!tabs.some(function(b){return b.dataset.t===t;}))t='home';tab=t;
     tabs.forEach(function(b){var on=b.dataset.t===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;$('t-'+b.dataset.t).hidden=!on;});
     try{sessionStorage.setItem('ukagHqTab',t);}catch(e){}
     var on=tabs.filter(function(b){return b.dataset.t===t;})[0],strip=$('hqTabs');$('hqTitle').textContent=on.querySelector('span').textContent;
     if(strip.scrollWidth>strip.clientWidth)strip.scrollLeft=on.offsetLeft-strip.offsetLeft-40;
-    if(force||!loaded[t]){loaded[t]=LOADERS[t]()||true;}
+    if(force||!loaded[t]){loaded[t]=LOADERS[t]()||true;}else if(window.HQMORE)window.HQMORE.open(t);
+    document.querySelector('.side').classList.remove('all');$('allTabs').setAttribute('aria-expanded','false');
     if(scroll)window.scrollTo(0,0);
   }
   // brings one part of a page into view, and again once the page's lists have loaded above it
@@ -185,14 +257,19 @@
   var hashTab=(location.hash||'').slice(1);if(LOADERS[hashTab])tab=hashTab;
 
   if(LIVE)$('demoBar').hidden=true;
-  $('resetDemo').addEventListener('click',function(){if(window.HQDEMO)window.HQDEMO.reset().then(function(){S={};boot();toast('Example data reset');});});
+  $('resetDemo').addEventListener('click',function(){if(window.HQDEMO)window.HQDEMO.reset().then(function(){if(window.HQMORE)window.HQMORE.reset();S={};boot();toast('Example data reset');});});
 
   /* ---------- today: one list of everything waiting (22 Dec 2026) ----------
      Each part of the site is read by the same loader its own page uses. A loader reports to checked(), and Today redraws.
      A part that fails is named on the page with Try again, so Today never says "all clear" about something it could not read. */
   var HOUR=36e5,DAY=864e5;
-  var SOURCES={forumQueue:'the forum reports',chats:'reported chats',inbox:'contact messages',emails:'the emails',team:'the volunteers',traders:'traders and adverts',hub:'programme photos'};
-  if(VIA)SOURCES={forumQueue:SOURCES.forumQueue,inbox:SOURCES.inbox,traders:'traders'};
+  var SOURCES={forumQueue:'the forum reports',chats:'reported chats',dms:'my private chats',inbox:'contact messages',emails:'the emails',team:'the volunteers',traders:'traders and adverts',hub:'programme photos'};
+  // programme photos can only be read by the new Wix code, so in the older page they are left out and Today says so
+  var SOURCES_ALL=SOURCES;
+  if(VIA){
+    delete SOURCES_ALL.hub;SOURCES={forumQueue:SOURCES.forumQueue,inbox:SOURCES.inbox,traders:'traders'};
+    BR.ready.then(function(){if(!BR.on)return;SOURCES=SOURCES_ALL;document.documentElement.classList.remove('via');document.documentElement.classList.add('joined');});
+  }
   var BAYS={problem:'Reports and problems',people:'People waiting on me',check:'Ready for my decision'},BAY_TAB={problem:'Reports',people:'People',check:'Decisions'};
   var LATE={problem:12*HOUR,people:2*DAY,check:5*DAY};
   var got={},td={tab:'all',late:false,open:''},off={};
@@ -244,6 +321,9 @@
       if(x.repliedOn||!(new Date(x.when).getTime()>=sinceInbox))return;
       add('in:'+x.box+x.id,'people','Contact form'+(x.topic?', '+x.topic:''),x.name||'A visitor',x.message,x.when,{full:x.email?'':'<p class="txt mute">No email address was left, so I cannot reply to this one.</p>',
         main:x.email?'<a class="btn" href="#" data-reply="'+i+'">Reply by email</a>':doBtn('Mark as read','data-do="replied" data-i="'+i+'"','btn'),more:(x.email?doBtn('Mark as replied','data-do="replied" data-i="'+i+'"','go'):'')+goTo('messages','inbox')});
+    });
+    ((S.dms&&S.dms.chats)||[]).forEach(function(c){if(!c.unread)return;var y=c.age==='young';
+      add('dm:'+c.memberId,'people',y?'Message from someone under 18':'Private message',c.name,c.last,c.at,{main:doBtn(y?'Read it':'Read and reply','data-open-chat="'+esc(c.memberId)+'"','btn'),full:y?'<p class="txt mute">They are under 18, so there is no private chat.</p>':'',more:goTo('messages','chatBox')});
     });
     var t=S.team||{vols:{},work:[]},KIND=(window.TEAM&&window.TEAM.KIND)||{};
     Object.keys(t.vols).forEach(function(k){var v=t.vols[k];if(!v||v.status!=='waiting')return;
@@ -309,17 +389,17 @@
     var x=board.querySelector('.rw-x');
     if(x&&kept.length&&was===td.open){var f=x.querySelectorAll('input,select,textarea');if(f.length===kept.length){[].forEach.call(f,function(e,i){if(e.type==='checkbox')e.checked=kept[i];else e.value=kept[i];});if(focus>-1)f[focus].focus({preventScroll:true});}}
     // the menu counts
-    if(VIA){setDot('home',here.length);setDot('messages',S.home.attention.contactUnanswered);setDot('forum',all.filter(function(i){return /^fm:/.test(i.id);}).length);setDot('traders',all.filter(function(i){return /^tr:/.test(i.id);}).length);return;}
+    if(bare()){setDot('home',here.length);setDot('messages',S.home.attention.contactUnanswered);setDot('forum',all.filter(function(i){return /^fm:/.test(i.id);}).length);setDot('traders',all.filter(function(i){return /^tr:/.test(i.id);}).length);return;}
     var a=S.home.attention||{},n=function(re,back){var c=all.filter(function(i){return re.test(i.id);}).length;return c||back||0;};
     setDot('home',here.length);
-    setDot('messages',got.inbox&&got.chats?n(/^(in|chat):/):a.contactUnanswered);setDot('emails',got.emails==='ok'?n(/^em:/):a.emailsFailed);
+    setDot('messages',got.inbox&&got.chats&&got.dms?n(/^(in|chat|dm):/):a.contactUnanswered);setDot('emails',got.emails==='ok'?n(/^em:/):a.emailsFailed);
     setDot('forum',got.forumQueue==='ok'?n(/^(fm|po|gr):/):(a.forumReports||0)+(a.groupsWaiting||0));setDot('team',got.team==='ok'?n(/^(vol|wk):/):(a.volunteerSignups||0)+(a.volunteerWork||0));
-    setDot('traders',got.traders==='ok'&&S.traders?n(/^(tr|ad):/):(a.traderApplications||0)+(a.traderChanges||0)+(a.advertBookings||0));setDot('hub',got.hub==='ok'&&S.hub?n(/^up:/):a.uploadsWaiting);
+    setDot('traders',got.traders==='ok'&&S.traders?n(/^(tr|ad):/):(a.traderApplications||0)+(a.traderChanges||0)+(a.advertBookings||0));setDot('hub',got.hub==='ok'&&S.hub?n(/^up:/):a.uploadsWaiting);if(window.HQMORE)window.HQMORE.today();
   }
   // the live feed: while Today is on screen it checks again by itself every two minutes, and when I come back to it
   var lastCheck=0;
   function feed(){
-    if(document.hidden||tab!=='home'||!S.home||Date.now()-lastCheck<110000)return;
+    if(document.hidden||(window.HQMORE&&window.HQMORE.quiet())||tab!=='home'||!S.home||Date.now()-lastCheck<110000)return;
     lastCheck=Date.now();loadHome(true).then(function(){checkSite(null,true);});
   }
   setInterval(feed,15000);document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-lastCheck>20000){lastCheck=0;feed();}});
@@ -328,10 +408,10 @@
     if(VIA&&!only)bigRead=bigAt&&Date.now()-bigAt<4000?bigRead:null;
     var a=(S.home&&S.home.attention)||{},want=function(k){return !only||only.indexOf(k)>-1;};
     if(!quiet)Object.keys(SOURCES).forEach(function(k){if(want(k))delete got[k];});lastCheck=Date.now();
-    if(want('forumQueue'))loadForumQueue();if(want('chats'))loadChats();if(want('inbox'))loadInbox();if(want('emails'))loadMailList();
+    if(want('forumQueue'))loadForumQueue();if(want('chats'))loadChats();if(want('dms'))loadMyChats(true);if(want('inbox'))loadInbox();if(want('emails'))loadMailList();
     if(want('team'))loadTeam();
     if(want('traders')){if(a.traderApplications===0&&a.traderChanges===0&&a.advertBookings===0&&!S.traders)got.traders='ok';else loadTraders();}
-    if(want('hub')){if(a.uploadsWaiting===0&&!S.hub)got.hub='ok';else loadHub();}
+    if(want('hub')&&SOURCES.hub){if(a.uploadsWaiting===0&&!S.hub)got.hub='ok';else loadHub();}
     drawToday();
   }
   document.addEventListener('click',function(e){
@@ -355,12 +435,14 @@
     drawNotes();drawToday();
   }
   function drawNotes(){
-    var s=(S.home&&S.home.signups)||{},t=(S.command&&S.command.traffic)||null,site=(S.command&&S.command.site)||{},l=[];
-    if(s.week!=null)l.push([VIA?'<b>'+plural(s.week,'new member')+' this week</b>':doBtn(plural(s.week,'new member')+' this week','data-go="members"','link'),num(s.members)+' members in all']);
+    var s=(S.home&&S.home.signups)||{},t=(S.command&&S.command.traffic)||null,site=(S.command&&S.command.site)||{},a=(S.home&&S.home.attention)||{},l=[];
+    if(s.week!=null)l.push([bare()?'<b>'+plural(s.week,'new member')+' this week</b>':doBtn(plural(s.week,'new member')+' this week','data-go="members"','link'),num(s.members)+' members in all']);
     if(t&&t.known)l.push(['<b>'+num(t.TOTAL_SESSIONS?t.TOTAL_SESSIONS.total:null)+' visits in 30 days</b>','From Wix Analytics, '+num(t.TOTAL_UNIQUE_VISITORS?t.TOTAL_UNIQUE_VISITORS.total:null)+' visitors']);
     else if(S.command)l.push(['<b>Visits are not available</b>',(t&&t.note)||'Wix did not send any figures.']);
     if(site.known)l.push([doBtn(site.live?'The site is live':'The site is offline','data-go="pages"','link'),'Publishing is on the Pages page']);
-    if(VIA)l.push(['<a href="'+SITE+'/team-admin" target="_top">Volunteers have their own page</a>','Members, emails, adverts, reported chats, held posts and programme photos are not checked here yet. They need the Wix update.']);
+    if(window.HQMORE&&window.HQ.S)l=window.HQMORE.notes().concat(l);
+    if(VIA&&a.uploadsWaiting)l.push(['<b>'+plural(a.uploadsWaiting,'programme photo')+' held</b>','Open them in the Wix CMS, under ShowDayProgrammes, until the new Wix code is in.']);
+    if(bare())l.push(['<b>Still joining up</b>','Volunteers, members, chats, traders and emails are not connected yet.']);
     $('homeNotes').innerHTML=l.map(function(x){return '<li>'+x[0]+'<span>'+esc(x[1])+'</span></li>';}).join('')||'<li class="mute">Loading</li>';
   }
   // after any action: fresh counts for the menu and Today
@@ -380,7 +462,7 @@
     if(S.shows){drawNextShows();return;}
     fetch('../uk-airshow-calendar.html').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
       var m=/var D=(\[\[[\s\S]*?\]\]);/.exec(t),y=/new Date\((20\d\d),4\+d\[0\],d\[1\]\)/.exec(t);if(!m||!y)throw 0;
-      S.shows=JSON.parse(m[1]).map(function(d){return {start:new Date(+y[1],4+d[0],d[1]),end:new Date(+y[1],4+d[2],d[3],23,59),name:String(d[6]),venue:String(d[7])};});drawNextShows();
+      S.shows=JSON.parse(m[1]).map(function(d){return {start:new Date(+y[1],4+d[0],d[1]),end:new Date(+y[1],4+d[2],d[3],23,59),name:String(d[6]),venue:String(d[7])};});drawNextShows();if(window.HQMORE)window.HQMORE.today();
     }).catch(function(){$('nextShows').innerHTML='<li class="mute" style="display:block">The calendar did not load just now.</li>';});
   }
   function drawNextShows(){
@@ -397,7 +479,8 @@
   }
   function renderMembers(){
     var m=S.members;
-    $('memTop').innerHTML=tiles([[m.total,'Members'],[m.week,'New this week'],[m.month,'New in 30 days'],[m.none,'Not using any part yet',false,'var(--purple)']])+
+    if(m.partial)$('memTop').innerHTML=tiles([[m.total,'Members'],[m.week,'New this week'],[m.list.length,'Listed here']])+'<p class="mute" style="margin:-8px 0 0">Listed here are forum members who show on the members page, and every volunteer. <a href="'+DASH+'/home" target="_blank" rel="noopener">Every account is in the Wix dashboard</a>, under Members.</p>';
+    else $('memTop').innerHTML=tiles([[m.total,'Members'],[m.week,'New this week'],[m.month,'New in 30 days'],[m.none,'Not using any part yet',false,'var(--purple)']])+
       '<div class="cols even"><div class="box"><h3 class="h3">Sign ups each week</h3>'+weeks(m.weeks||[])+'</div>'+
       '<div class="box" style="--bc:var(--purple)"><h3 class="h3">Which parts they use</h3>'+bars((m.areas||[]).map(function(a){return {name:a.label,count:a.members};}),m.total)+'</div></div>'+
       (m.capped?'<p class="mute" style="margin-top:12px">There are more than 5,000 members, so these figures cover the first 5,000.</p>':'');
@@ -416,9 +499,9 @@
       return !q||(x.name+' '+x.email).toLowerCase().indexOf(q)>-1;
     });
     var shown=list.slice(0,150);
-    $('memList').innerHTML=shown.length?'<div class="scroll"><table class="tbl stackable"><thead><tr><th>Member</th><th>Joined</th><th>Last log in</th><th>Uses</th></tr></thead><tbody>'+
-      shown.map(function(x){return '<tr><td><span class="nm">'+esc(x.name)+'</span><small>'+esc(x.email)+'</small></td><td class="num"><span class="lbl">Joined </span>'+esc(date(x.joined,true))+'</td><td class="num"><span class="lbl">Last log in </span>'+esc(x.lastLogin?ago(x.lastLogin):'not yet')+'</td><td>'+
-        (x.uses.length?x.uses.map(function(k){return '<span class="ptag">'+esc(AREA_NAME[k]||k)+'</span>';}).join(''):'<small>Nothing yet</small>')+'</td></tr>';}).join('')+'</tbody></table></div>'+
+    $('memList').innerHTML=shown.length?'<div class="scroll"><table class="tbl stackable"><thead><tr><th>Member</th><th>Joined</th>'+(m.partial?'':'<th>Last log in</th>')+'<th>Uses</th><th></th></tr></thead><tbody>'+
+      shown.map(function(x){return '<tr><td><span class="nm">'+esc(x.name)+'</span><small>'+esc(x.email)+'</small>'+(x.more?'<small>'+esc(x.more)+'</small>':'')+'</td><td class="num"><span class="lbl">Joined </span>'+esc(date(x.joined,true))+'</td>'+(m.partial?'':'<td class="num"><span class="lbl">Last log in </span>'+esc(x.lastLogin?ago(x.lastLogin):'not yet')+'</td>')+'<td>'+
+        (x.uses.length?x.uses.map(function(k){return '<span class="ptag">'+esc(AREA_NAME[k]||k)+'</span>';}).join(''):'<small>Nothing yet</small>')+'</td><td><div class="acts"><button type="button" data-open-chat="'+esc(x.id)+'">Message</button></div></td></tr>';}).join('')+'</tbody></table></div>'+
       (list.length>shown.length?'<p class="mute" style="margin:10px 0 0;font-size:15px">Showing 150 of '+num(list.length)+'. Search to find someone.</p>':'')
       :empty(q?'Nobody matches that search.':'Nobody here yet.');
   }
@@ -427,7 +510,7 @@
 
   /* ---------- messages ---------- */
   var inF='waiting';
-  function loadMessages(){var ready=Promise.all([loadInbox(),loadChats()]);if(!S.members)call('members').then(function(m){S.members=m;}).catch(function(){});return ready;}
+  function loadMessages(){var ready=Promise.all([loadMyChats(),loadInbox(),loadChats()]);if(!S.members)call('members').then(function(m){S.members=m;if($('dmFind').value)drawChatList();}).catch(function(){});return ready;}
   function loadInbox(){loading($('inbox'),'Loading messages');return call('inbox').then(function(r){S.inbox=r;drawInbox();checked('inbox',true);}).catch(function(e){oops($('inbox'),e,'inbox');checked('inbox',false);});}
   function drawInbox(){
     var list=(S.inbox.list||[]).filter(function(m){return inF==='all'||(inF==='replied'?!!m.repliedOn:!m.repliedOn);});
@@ -466,24 +549,107 @@
     }).catch(function(e){oops($('chatReports'),e,'chats');checked('chats',false);});
   }
 
-  var dmTo=null;
-  $('dmFind').addEventListener('input',function(){
-    dmTo=null;var q=this.value.trim().toLowerCase(),list=(S.members&&S.members.list)||[];
-    if(q.length<2){$('dmPick').innerHTML='';return;}
-    var hits=list.filter(function(m){return (m.name+' '+m.email).toLowerCase().indexOf(q)>-1;}).slice(0,6);
-    $('dmPick').innerHTML=hits.length?hits.map(function(m){return '<button type="button" data-pick="'+esc(m.id)+'">'+esc(m.name)+'</button>';}).join(''):'<span class="mute" style="font-size:15px">'+(S.members?'Nobody by that name.':'Members are still loading.')+'</span>';
+  /* ---------- my private chats (22 Dec 2026) ----------
+     The same chats members already have on the forum, seen from my side. Only chats my own account is in.
+     Private chat is for 18 and over. Under 18s can only email me. The backend refuses anything else, whatever this page shows. */
+  var CH={id:'',name:'',email:'',age:'',msgs:[],more:false,loaded:false,busy:false,error:'',f:'all',draft:{}};
+  function loadMyChats(quiet){
+    if(!quiet&&!S.dms)loading($('chList'),'Loading chats');
+    return call('myChats').then(function(r){S.dms=r;$('chOff').hidden=true;$('chatBox').hidden=false;drawChatList();checked('dms',true);}).catch(function(e){
+      // the Wix half of chat goes in by hand, so until then say so plainly instead of showing an error
+      if(e&&e.message==='Unknown request.'){S.dms=null;$('chOff').hidden=false;$('chatBox').hidden=true;checked('dms',true);return;}
+      if(!S.dms)oops($('chList'),e,'dms');checked('dms',false);
+    });
+  }
+  function chatRow(id,name,small,when,unread,age){
+    return '<li><button type="button" class="ch-r'+(unread?' new':'')+'" data-chat="'+esc(id)+'" aria-current="'+(CH.id===id)+'"><b>'+esc(name)+(unread?'<span class="sr">, new message</span>':'')+'</b><time>'+esc(when)+'</time><span>'+(age==='young'?'Under 18, access off':esc(small))+'</span></button></li>';
+  }
+  function drawChatList(){
+    var q=$('dmFind').value.trim().toLowerCase(),list=(S.dms&&S.dms.chats)||[],un=list.filter(function(c){return c.unread;}).length,h='';
+    $('chUn').textContent=un?num(un):'';
+    var shown=list.filter(function(c){return (CH.f==='all'||c.unread||c.memberId===CH.id)&&(!q||c.name.toLowerCase().indexOf(q)>-1);});
+    h=shown.map(function(c){return chatRow(c.memberId,c.name,(c.lastMine?'Me: ':'')+c.last,ago(c.at),c.unread,c.age);}).join('');
+    if(q.length>1){
+      var have=list.map(function(c){return c.memberId;}),more=((S.members&&S.members.list)||[]).filter(function(m){return have.indexOf(m.id)<0&&(m.name+' '+m.email).toLowerCase().indexOf(q)>-1;}).slice(0,8);
+      h+=(more.length?'<li class="ch-h">Start a new chat</li>'+more.map(function(m){return chatRow(m.id,m.name,m.email,'',false,'');}).join(''):'')||'';
+      if(!h)h='<li class="mute ch-n">'+(S.members?'Nobody by that name.':'Members are still loading.')+'</li>';
+    }
+    $('chList').innerHTML='<ul>'+(h||'<li class="mute ch-n">'+(CH.f==='all'?'No chats yet. Type a name above to start one.':'Nothing unread.')+'</li>')+'</ul>';
+  }
+  function openChat(id,name){
+    keepDraft();CH.id=id;CH.name=name||'';CH.msgs=[];CH.loaded=false;CH.error='';CH.age='';$('chatBox').classList.add('open');
+    drawChatList();drawChat();return readChat(true);
+  }
+  function readChat(first){
+    var id=CH.id;if(!id)return Promise.resolve();
+    return call('myChat',{memberId:id}).then(function(r){
+      if(CH.id!==id)return;
+      var old=CH.msgs,seen={},was=JSON.stringify([CH.age,CH.loaded,old.map(function(m){return m.id;})]);
+      r.messages.forEach(function(m){seen[m.id]=1;});
+      // a quiet check keeps the older messages I have opened, and any that are still sending or did not send
+      var from=r.messages.length?new Date(r.messages[0].at).getTime():Infinity;
+      CH.msgs=first?r.messages:old.filter(function(m){return !m.tmp&&!seen[m.id]&&new Date(m.at).getTime()<from;}).concat(r.messages,old.filter(function(m){return m.tmp;}));
+      if(first)CH.more=r.more;
+      CH.name=r.name;CH.email=r.email;CH.age=r.age;CH.why=r.why||'';CH.loaded=true;CH.error='';
+      ((S.dms&&S.dms.chats)||[]).forEach(function(c){if(c.memberId===id){if(c.unread){c.unread=false;drawToday();}c.age=r.age;}});
+      if(first||was!==JSON.stringify([CH.age,true,CH.msgs.map(function(m){return m.id;})])){drawChatList();if(first||!$('chIn')||was.indexOf(JSON.stringify(CH.age))!==1)drawChat();else drawMsgs(true);}
+    }).catch(function(e){if(CH.id===id&&first){CH.error=e.message;drawChat();}});
+  }
+  function keepDraft(){var t=$('chIn');if(t&&CH.id)CH.draft[CH.id]=t.value;}
+  function firstName(n){return String(n||'them').split(' ')[0];}
+  function msgsHtml(){
+    if(!CH.msgs.length)return '<p class="mute">No messages between us yet.</p>';
+    var day='';
+    return (CH.more?'<button type="button" class="link" data-ch="older">Show earlier messages</button>':'')+CH.msgs.map(function(m,i){
+      var d=new Date(m.at),k=d.toDateString(),h=k===day?'':'<p class="ch-d">'+(k===new Date().toDateString()?'Today':d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}))+'</p>';day=k;
+      return h+'<div class="ch-m'+(m.mine?' me':'')+(m.failed?' bad':'')+'"><p>'+esc(m.body)+'</p><small><span class="sr">'+(m.mine?'From me, ':'From '+esc(firstName(CH.name))+', ')+'</span>'+(m.failed?'Not sent. <button type="button" class="link" data-ch="again" data-i="'+i+'">Try again</button>':m.tmp?'Sending':d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}))+'</small></div>';
+    }).join('');
+  }
+  function drawMsgs(keep){
+    var el=$('chMsgs');if(!el)return;var low=el.scrollHeight-el.scrollTop-el.clientHeight<80;
+    el.innerHTML=msgsHtml();if(!keep||low)el.scrollTop=el.scrollHeight;
+  }
+  function drawChat(){
+    var el=$('chPane'),n=esc(firstName(CH.name));
+    if(!CH.id){el.innerHTML='<p class="ch-0">Pick a chat, or type a name to start one.</p>';return;}
+    var top='<header><button type="button" class="link ch-back" data-ch="back">All chats</button><h4 tabindex="-1">'+esc(CH.name||'Chat')+'</h4>'+(CH.loaded&&CH.age?'<p>'+(CH.age==='adult'?'18 or over':'Under 18')+' <button type="button" class="link" data-ch="age" data-a="">Change</button></p>':'')+'</header>';
+    if(CH.error){el.innerHTML=top+'<div class="ch-w"><div class="oops" role="alert">'+esc(CH.error)+' <button type="button" data-ch="retry">Try again</button></div></div>';return;}
+    if(!CH.loaded){el.innerHTML=top+'<div class="ch-w"><p class="loading">Loading</p></div>';return;}
+    var asked=CH.msgs.length&&CH.msgs[CH.msgs.length-1].mine&&/Are you 18 or over\?/.test(CH.msgs[CH.msgs.length-1].body),foot;
+    if(CH.why&&CH.age!=='young')foot='<div class="ch-a"><p>'+esc(CH.why)+'</p></div>';
+    else if(CH.age==='adult')foot='<form class="ch-f" id="chForm"><label class="sr" for="chIn">Message to '+n+'</label><textarea class="inp" id="chIn" maxlength="1000" rows="2" placeholder="Write to '+n+'">'+esc(CH.draft[CH.id]||'')+'</textarea><button class="btn red" type="submit">Send</button>'+savedReplies()+'</form>';
+    else if(CH.age==='young')foot='<div class="ch-a"><p><b>'+n+' is under 18, so '+(VIA?'I cannot chat with them here.</b> To take their access off, close':'their access is off.</b> No private chat, no forum posts and no volunteering. To finish, close')+' their account in the Wix dashboard, under Members.</p><div class="acts"><a class="ab go" href="'+DASH+'/home" target="_blank" rel="noopener">Open the Wix dashboard</a></div></div>';
+    else foot='<div class="ch-a"><p><b>Is '+n+' 18 or over?</b> '+'Private chat is only for 18 and over. Only say yes if they have told me or I know them.</p><div class="acts"><button type="button" data-ch="age" data-a="adult">18 or over</button><button type="button" data-ch="age" data-a="young">Under 18</button>'+(asked?'<span class="mute">I have asked. Waiting for their answer.</span>':'<button type="button" data-ch="ask">Ask them</button>')+'</div></div>';
+    el.innerHTML=top+'<div class="ch-ms" id="chMsgs" tabindex="0" role="log" aria-label="Messages with '+n+'"></div>'+foot;drawMsgs();
+  }
+  function savedReplies(){var l=window.HQMORE?window.HQMORE.replies():[];return l.length?'<select class="inp slim" id="chSaved" aria-label="Start from a saved reply"><option value="">Saved replies</option>'+l.map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.t)+'</option>';}).join('')+'</select>':'';}
+  $('chatBox').addEventListener('change',function(e){if(e.target.id!=='chSaved')return;var x=window.HQMORE.replies().filter(function(y){return y.id===e.target.value;})[0],t=$('chIn');e.target.value='';if(x&&t){t.value=(t.value.trim()?t.value.trim()+'\n':'')+x.b.replace(/\[first name\]/g,firstName(CH.name));t.focus();}});
+  function sendChat(text,again){
+    var id=CH.id,m=again||{id:'tmp'+Date.now(),tmp:true,mine:true,body:text,at:new Date().toISOString()};
+    if(!again)CH.msgs.push(m);m.failed=false;drawMsgs();
+    return call('message',{memberId:id,body:m.body,name:CH.name}).then(function(r){m.id=r.message.id;m.at=r.message.at;m.tmp=false;loadMyChats(true);},function(e){m.failed=true;toast(e.message);}).then(function(){if(CH.id===id)drawMsgs();});
+  }
+  $('chatBox').addEventListener('click',function(e){
+    var c=e.target.closest('[data-chat]');if(c){var nm=c.querySelector('b').firstChild.nodeValue;openChat(c.dataset.chat,nm).then(function(){var t=$('chIn');if(t&&window.innerWidth>900)t.focus({preventScroll:true});});return;}
+    var b=e.target.closest('[data-ch]');if(!b)return;var k=b.dataset.ch,id=CH.id;
+    if(k==='back'){keepDraft();CH.id='';$('chatBox').classList.remove('open');drawChatList();drawChat();$('dmFind').focus({preventScroll:true});}
+    if(k==='retry')openChat(id,CH.name);
+    if(k==='again')sendChat('',CH.msgs[+b.dataset.i]);
+    if(k==='age'&&b.dataset.a==='young'&&!sure(b,VIA?'Tap again: under 18':'Tap again: turn their access off'))return;
+    if(k==='age'){keepDraft();b.disabled=true;call('memberAge',{memberId:id,age:b.dataset.a}).then(function(r){if(CH.id===id){CH.age=r.age;drawChat();}loadMyChats(true);toast(r.age==='adult'?'Marked as 18 or over':r.age==='young'?(VIA?'Under 18. Private chat is off':'Under 18. Forum, volunteering and chat are off'):'Age cleared');}).catch(function(x){b.disabled=false;toast(x.message);});}
+    if(k==='ask'){b.disabled=true;call('message',{memberId:id,ask:true,name:CH.name}).then(function(r){if(CH.id===id){CH.msgs.push(r.message);drawChat();}loadMyChats(true);toast('Sent');}).catch(function(x){b.disabled=false;toast(x.message);});}
+    if(k==='older'){b.disabled=true;var el=$('chMsgs'),h=el.scrollHeight;call('myChat',{memberId:id,before:CH.msgs[0].at}).then(function(r){if(CH.id!==id)return;CH.msgs=r.messages.concat(CH.msgs);CH.more=r.more;el.innerHTML=msgsHtml();el.scrollTop=el.scrollHeight-h;}).catch(function(x){b.disabled=false;toast(x.message);});}
   });
-  $('dmPick').addEventListener('click',function(e){
-    var b=e.target.closest('[data-pick]');if(!b)return;dmTo=b.dataset.pick;
-    [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});
+  $('chatBox').addEventListener('submit',function(e){
+    e.preventDefault();if(e.target.id!=='chForm')return;var t=$('chIn'),v=t.value.trim();if(v.length<2){toast('Write the message first');t.focus();return;}
+    t.value='';CH.draft[CH.id]='';sendChat(v);t.focus({preventScroll:true});
   });
-  $('dmForm').addEventListener('submit',function(e){
-    e.preventDefault();var text=$('dmText').value.trim(),b=this.querySelector('[type=submit]');
-    if(!dmTo){toast('Pick who the message is for first');$('dmFind').focus();return;}
-    if(text.length<2){toast('Write the message first');$('dmText').focus();return;}
-    var who=((S.members.list||[]).filter(function(m){return m.id===dmTo;})[0]||{}).name||'them';
-    act(b,'message',{memberId:dmTo,body:text},'Sent to '+who,function(){b.disabled=false;$('dmText').value='';$('dmFind').value='';$('dmPick').innerHTML='';dmTo=null;});
-  });
+  // Enter sends on a computer, Shift and Enter makes a new line. Phones keep Enter for new lines
+  $('chatBox').addEventListener('keydown',function(e){if(e.target.id==='chIn'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();e.target.form.requestSubmit();}});
+  $('dmFind').addEventListener('input',drawChatList);
+  $('chFilt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;CH.f=b.dataset.f;filt(this,b);drawChatList();});
+  // while Messages is open, look for replies every 15 seconds
+  setInterval(function(){if(tab!=='messages'||document.hidden||!S.dms||CH.busy)return;CH.busy=true;Promise.all([loadMyChats(true),CH.loaded?readChat(false):null]).then(function(){CH.busy=false;},function(){CH.busy=false;});},15000);
 
   var ntArmed=null;
   function ntReset(){ntArmed=null;$('ntSend').textContent='Check who it goes to';}
@@ -542,7 +708,7 @@
     loading($('fmQueue'),'Loading');loading($('fmThreads'),'Loading');loading($('fmPeople'),'Loading');loading($('fmPhotos'),'Loading');
     call('forumAdmin').then(function(f){S.forum=f;var c=f.counts||{};
       $('fmTiles').innerHTML=tiles([[c.profiles,'Forum profiles'],[c.threads,'Threads'],[c.photos,'Photos'],[c.comments,'Replies'],[c.likes,'Likes'],[c.blocked,'Blocked',c.blocked>0]].slice(0,VIA?5:6));
-      if(VIA)return;drawThreads();drawPeople();drawPhotos();
+      if(bare())return;drawThreads();drawPeople();drawPhotos();
     }).catch(function(e){oops($('fmThreads'),e,'forum');$('fmPeople').innerHTML=$('fmPhotos').innerHTML='';});
     return loadForumQueue();
   }
@@ -568,14 +734,14 @@
     $('fmThreads').innerHTML=list.length?'<ul class="line-list">'+list.slice(0,30).map(function(t){
       var flags=(t.hidden?pill('Hidden','var(--soft)'):'')+(t.pinned?pill('Pinned','var(--tealtext)'):'')+(t.locked?pill('Locked','var(--navy)'):'')+(t.reports?pill(plural(t.reports,'report'),'var(--red)'):'');
       return '<li><div><b>'+esc(t.title||'Untitled')+'</b><small>'+esc((t.by||'A member')+(t.group?' in '+t.group:'')+', '+ago(t.when)+', '+plural(t.comments,'reply','replies')+', '+plural(t.likes,'like'))+'</small>'+(flags?'<div style="margin-top:4px">'+flags+'</div>':'')+'</div>'+
-        '<div class="acts">'+(t.hidden?'<button type="button" data-do="restore" data-kind="thread" data-id="'+esc(t.id)+'">Show again</button>':'<button type="button" class="no" data-do="hide" data-kind="thread" data-id="'+esc(t.id)+'">Hide</button>')+'</div></li>';
+        '<div class="acts">'+(t.hidden?'':fa(t.pinned?'Unpin':'Pin',t.pinned?'unpin':'pin',t.id)+fa(t.locked?'Reopen replies':'Close replies',t.locked?'unlock':'lock',t.id))+(t.hidden?'<button type="button" data-do="restore" data-kind="thread" data-id="'+esc(t.id)+'">Show again</button>':'<button type="button" class="no" data-do="hide" data-kind="thread" data-id="'+esc(t.id)+'">Hide</button>')+'</div></li>';
     }).join('')+'</ul>':empty('No threads yet.');
   }
   function drawPeople(){
     var q=fmQ.toLowerCase(),list=(S.forum.profiles||[]).filter(function(p){return (fmF!=='blocked'||p.blocked)&&(!q||String(p.name).toLowerCase().indexOf(q)>-1);});
     $('fmPeople').innerHTML=list.length?'<ul class="line-list">'+list.slice(0,40).map(function(p){
       return '<li><div><b>'+esc(p.name)+'</b><small>'+esc((p.role?p.role+', ':'')+'joined '+date(p.joined,true))+'</small>'+(p.blocked?'<div style="margin-top:4px">'+pill('Blocked','var(--red)')+'</div>':'')+'</div>'+
-        '<div class="acts"><button type="button"'+(p.blocked?'':' class="no"')+' data-do="block" data-id="'+esc(p.memberId)+'" data-on="'+(p.blocked?'0':'1')+'">'+(p.blocked?'Unblock':'Block')+'</button></div></li>';
+        '<div class="acts"><button type="button" data-open-chat="'+esc(p.memberId)+'">Message</button>'+(S.forum.partial?'':'<button type="button"'+(p.blocked?'':' class="no"')+' data-do="block" data-id="'+esc(p.memberId)+'" data-on="'+(p.blocked?'0':'1')+'">'+(p.blocked?'Unblock':'Block')+'</button>')+'</div></li>';
     }).join('')+'</ul>'+(list.length>40?'<p class="mute" style="font-size:15px;margin:8px 0 0">Showing 40 of '+num(list.length)+'. Search to find someone.</p>':''):empty(fmF==='blocked'?'Nobody is blocked.':'Nobody matches that.');
   }
   function drawPhotos(){
@@ -613,7 +779,7 @@
       [rows.filter(function(x){return !x.isNew&&x.changes&&x.changes.length;}).length,'Changes to check',false,'var(--navy)'],
       [t.founding?t.founding.taken+' of '+t.founding.total:'?','Founding places',false,'var(--purple)'],
       [ads.filter(function(x){return x.stage==='new'||x.stage==='artwork';}).length,'Bookings to answer',false,'var(--purple)']
-    ].slice(0,VIA?4:5));
+    ].slice(0,bare()?4:5));
     if(t.error)oops($('tr-apps'),t.error,'traders');else if(t.admin===false)oops($('tr-apps'),'This page is for the site admin only.');
     else $('tr-apps').innerHTML=(t.queue||[]).length?t.queue.map(traderCard).join(''):'<div class="clear"><b>All clear.</b> No trader applications or changes waiting.</div>';
     if(t.error||t.admin===false)$('tr-list').innerHTML='';
@@ -640,7 +806,7 @@
       '<p class="meta">'+esc([x.town,CAT[x.cat]||x.cat,x.contactName,x.contactEmail,'sent '+ago(x.submittedDate)].filter(Boolean).join(', '))+'</p>'+
       (x.requestedPlan?'<p class="meta">Asked for: '+esc(PLAN[x.requestedPlan]||x.requestedPlan)+'</p>':'')+
       (x.shows&&x.shows.length?'<p class="meta">Shows: '+esc(x.shows.map(function(s){return s.name;}).join(', '))+'</p>':'')+
-      (x.note?'<p class="meta">'+esc(x.note)+' <a href="'+SITE+'/trader-admin" target="_top">Trader Admin</a></p>':'')+(x.isNew&&x.about?'<div class="txt">'+esc(x.about)+'</div>':'')+
+      (x.note?'<p class="meta">'+esc(x.note)+' <a href="'+SITE+'/trader-admin?stay=1" target="_top">Trader Admin</a></p>':'')+(x.isNew&&x.about?'<div class="txt">'+esc(x.about)+'</div>':'')+
       (x.changes&&x.changes.length?'<ul class="line-list" style="margin-top:8px">'+x.changes.map(function(c){return '<li><div><b>'+esc(FIELD[c.field]||c.field)+'</b><small>Was: '+esc(show(c.was)||'empty')+'</small><small>Now: '+esc(show(c.now)||'empty')+'</small></div></li>';}).join('')+'</ul>':'')+
       '<div class="acts"><button type="button" class="go" data-do="approveTrader" data-id="'+esc(x.id)+'">'+(x.isNew?'Approve':'Approve the changes')+'</button><button type="button" data-do="openBack" data-id="'+esc(x.id)+'">Send back</button></div>'+
       '<div hidden data-back="'+esc(x.id)+'"><label class="mute" style="display:block;font-size:15px;margin-top:10px">What should they change? This goes to them by email.<textarea class="inp" maxlength="500"></textarea></label><div class="acts" style="margin-top:8px"><button type="button" class="no" data-do="sendBack" data-id="'+esc(x.id)+'">Send it back</button></div></div></article>';
@@ -700,8 +866,6 @@
 
   /* ---------- pages and board ---------- */
   var EDITORS=[
-    [SITE+'/team-admin','Old Team Admin','The volunteer queue on its own page','var(--teal)'],
-    [SITE+'/trader-admin','Trader Admin','Trader applications, listings and payments','var(--navy)'],
     [SITE+'/site-admin?view=board','Departures Board','Plans, ideas and page checks in the board design','var(--red)']
   ];
   var LINKS=[
@@ -774,7 +938,7 @@
     resend:function(b){act(b,'resendEmail',{id:b.dataset.id},'Sent again',loadEmails);},
     forumAction:function(b){
       var a=b.dataset.a;if(/^remove/.test(a)&&!sure(b,'Tap again to remove'))return;
-      act(b,'forumAction',{action:a,id:b.dataset.id},{approvePost:'Approved. It\'s live now',rejectPost:'Turned down',approveGroup:'Group approved',rejectGroup:'Group turned down',removeThread:'Thread removed',removeComment:'Reply removed',removeGalleryPhoto:'Photo removed'}[a]||'Reports cleared',loadForum);
+      act(b,'forumAction',{action:a,id:b.dataset.id},{pin:'Pinned to the top',unpin:'Unpinned',lock:'Replies closed',unlock:'Replies open again',approvePost:'Approved. It\'s live now',rejectPost:'Turned down',approveGroup:'Group approved',rejectGroup:'Group turned down',removeThread:'Thread removed',removeComment:'Reply removed',removeGalleryPhoto:'Photo removed'}[a]||'Reports cleared',loadForum);
     },
     hide:function(b){if(!sure(b,'Tap again to hide'))return;act(b,'hideItem',{kind:b.dataset.kind,id:b.dataset.id},'Hidden from the forum',loadForum);},
     restore:function(b){act(b,'restoreItem',{kind:b.dataset.kind,id:b.dataset.id},'Showing in the forum again',loadForum);},
@@ -814,15 +978,30 @@
     vote:function(b){act(b,'vote',{id:b.dataset.id},'Vote added',loadBoard);},
     schedule:function(b){act(b,'schedule',{id:b.dataset.id},'Moved to the plans',loadBoard);}
   };
-  var RELOAD={home:loadHomeTab,members:loadMembers,inbox:loadInbox,chats:loadChats,emails:loadEmails,forum:loadForum,forumQueue:loadForumQueue,traders:loadTraders,hub:loadHub,board:loadBoard};
+  var RELOAD={dms:loadMyChats,home:loadHomeTab,members:loadMembers,inbox:loadInbox,chats:loadChats,emails:loadEmails,forum:loadForum,forumQueue:loadForumQueue,traders:loadTraders,hub:loadHub,board:loadBoard};
   document.addEventListener('click',function(e){
     var g=e.target.closest('[data-go]');if(g){pick(g.dataset.go,true);$('hqTitle').focus({preventScroll:true});var at=g.dataset.at&&$(g.dataset.at);if(at){if(g.dataset.at==='tr-ads'||g.dataset.at==='tr-apps')$('trSeg').querySelector('[data-s="'+g.dataset.at.slice(3)+'"]').click();bringUp(at);}return;}
+    var oc=e.target.closest('[data-open-chat]');if(oc){pick('messages',true);openChat(oc.dataset.openChat).then(function(){var h=$('chPane').querySelector('h4');if(h)h.focus({preventScroll:true});});return;}
     var r=e.target.closest('[data-retry]');if(r&&RELOAD[r.dataset.retry]){RELOAD[r.dataset.retry]();return;}
     var b=e.target.closest('[data-do]');if(!b||b.disabled||!DO[b.dataset.do])return;
     e.preventDefault();DO[b.dataset.do](b);
   });
   // the top of every page: find a member, and Create new
-  $('findForm').addEventListener('submit',function(e){e.preventDefault();var q=$('findBox').value.trim();if(!q)return;$('memSearch').value=memQ=q;memF='all';pick('members',true);if(S.members)renderMembers();});
+  function findAll(q){
+    q=q.trim().toLowerCase();if(q.length<2)return [];
+    var l=tabs.filter(function(b){return b.textContent.toLowerCase().indexOf(q)>-1;}).map(function(b){return ['data-go="'+b.dataset.t+'"',b.querySelector('span').textContent,'Page'];});
+    ((window.TEAM&&window.TEAM.SHOWS)||[]).forEach(function(x){if(x.toLowerCase().indexOf(q)>-1)l.push(['data-go="shows" data-set="fShow" data-v="'+esc(x)+'"',x,'Show']);});
+    ((S.members&&S.members.list)||[]).filter(function(m){return (m.name+' '+m.email).toLowerCase().indexOf(q)>-1;}).slice(0,6).forEach(function(m){l.push(['data-open-chat="'+esc(m.id)+'"',m.name,'Person']);});
+    return l.slice(0,10);
+  }
+  function drawFind(){var v=$('findBox').value,l=findAll(v),el=$('findList');el.hidden=v.trim().length<2;el.innerHTML=l.map(function(x){return '<button type="button" '+x[0]+'>'+esc(x[1])+'<small>'+x[2]+'</small></button>';}).join('')||'<p class="mute">'+(S.members?'Nothing by that name.':'Looking.')+'</p>';}
+  $('findBox').addEventListener('focus',function(){if(!S.members)call('members').then(function(m){S.members=m;if(document.activeElement===$('findBox'))drawFind();}).catch(function(){});});
+  $('findBox').addEventListener('input',drawFind);
+  $('findForm').addEventListener('submit',function(e){e.preventDefault();var b=$('findList').querySelector('button');if(b)b.click();});
+  document.addEventListener('click',function(e){if(e.target.closest('#findList button')){$('findBox').value='';$('findList').hidden=true;}else if(!e.target.closest('#findForm'))$('findList').hidden=true;});
+  $('findForm').addEventListener('keydown',function(e){if(e.key==='Escape'){$('findList').hidden=true;$('findBox').focus();}if(e.key==='ArrowDown'||e.key==='ArrowUp'){var l=[].slice.call($('findList').querySelectorAll('button')),i=l.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1);if(l.length){e.preventDefault();(l[i]||$('findBox')).focus();}}});
+  document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('findBox').focus();}});
+  $('allTabs').addEventListener('click',function(){var o=document.querySelector('.side').classList.toggle('all');this.setAttribute('aria-expanded',o?'true':'false');});
   function makeMenu(on){$('makeMenu').hidden=!on;$('makeBtn').setAttribute('aria-expanded',on?'true':'false');}
   $('makeBtn').addEventListener('click',function(){makeMenu($('makeMenu').hidden);if(!$('makeMenu').hidden)$('makeMenu').querySelector('button').focus();});
   document.addEventListener('click',function(e){if(!e.target.closest('.make'))makeMenu(false);});
@@ -830,6 +1009,14 @@
   $('makeMenu').addEventListener('click',function(e){var b=e.target.closest('[data-make]');if(!b)return;var m=b.dataset.make.split(':');makeMenu(false);pick(m[0],true);
     if(m[0]==='team')document.querySelector('#tabbar [data-p=requests]').click();
     var f=$(m[1]);if(f)bringUp(f,true);});
+
+  // what hq-more.js needs, set before the page opens
+  Object.assign(window.HQ,{S:function(){return S;},call:call,joined:function(){return VIA&&BR.on;},ready:BR.ready,
+    through:function(p,a,x){return BR.ready.then(function(){if(!BR.on)throw new Error('This page could not connect to the site. Refresh it to try again.');return through(p,a,x);});},
+    toast:toast,pill:pill,tiles:tiles,bars:bars,num:num,plural:plural,date:date,sure:sure,empty:empty,oops:oops,filt:filt,pick:pick,setDot:setDot,tab:function(){return tab;},checks:function(){return {got:got,names:SOURCES};},
+    refresh:function(){drawNotes();drawToday();},loadNextShows:loadNextShows,openChat:function(id){pick('messages',true);openChat(id);},reply:function(){return CH;},board:function(){return S.board?Promise.resolve(S.board):loadBoard().then(function(){return S.board;});},SITE:SITE,DASH:DASH});
+  // once the other pages have joined up, read everything they hold. A link such as /site-admin?open=team opens that section
+  if(LIVE)BR.ready.then(function(){if(!BR.on||(!VIA&&!BR.open))return;(function go(){if(!S.home){setTimeout(go,200);return;}if(LOADERS[BR.open])tab=BR.open;loaded={};checkSite();pick(tab,false,true);})();});
 
   boot();
 })();
