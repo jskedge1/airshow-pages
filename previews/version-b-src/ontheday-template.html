@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the day, version B</title>
+<meta name="claude:search" content="A preview redesign of the UK airshow guide's On the day planning page in the square-cornered version B design. It walks through arriving and saving your pitch, looking after yourself during the flying, leaving the show and the exit queues at Duxford, Cosford, RIAT, Shuttleworth and the seafront shows, and a sample day from leaving home to after the finale. A side panel lets visitors tick off the day stop by stop and see what the exit is like at their show, with the leaving advice shown as a departure board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+{{BCSS}}
+/* on the day page (23 Dec 2026) */
+/* hover keeps every colour: only lifts, zooms and arrow nudges */
+.toc a:hover{color:var(--body)}
+.tiles .tile:hover{box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+footer a:hover{color:#C9D6DF}
+@media(max-width:1056px){footer .w{padding-bottom:96px}}
+.who .stop{background:var(--navy);color:#fff;font-weight:600;font-size:15px;line-height:1;padding:8px 10px}
+.hero .sub{margin-top:10px;font-size:20px;font-weight:500;color:var(--teal-ink);line-height:1.3}
+.lead b{color:var(--ink);font-weight:600}
+.hero .kf dd{font-size:20px}
+.hero .acts .b{flex:1 1 180px;gap:12px;padding:0 14px}
+@media(max-width:672px){.hero .kf dd{font-size:18px}.rib span{display:none}}
+.txt b{color:var(--ink)}
+.s>.st{margin-top:8px;font-size:19px;font-weight:500;color:var(--teal-ink);line-height:1.35;max-width:60ch}
+.s>.txt{margin-top:20px;max-width:66ch}
+.s h3.sh{margin-top:40px}
+figure{margin:0}
+.cap{margin-top:8px;font-size:15px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:32px;align-items:start}
+.two img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.two.rev>figure{order:-1}
+@media(max-width:860px){.two{grid-template-columns:1fr}.two.rev>figure{order:0}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:32px}
+.pair img{width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:672px){.pair{grid-template-columns:1fr}}
+.say{margin-top:32px;background:var(--navy);color:#C9D6DF;padding:24px 28px;box-shadow:inset 6px 0 0 var(--red);font-size:clamp(22px,2.3vw,30px);line-height:1.3;font-weight:300}
+.say b{display:block;color:#fff;font-weight:500}
+@media(max-width:672px){.say{padding:20px 18px}}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:672px){.tiles.t2{grid-template-columns:1fr}}
+.tiles .tile p{margin-top:8px;font-size:16px;color:var(--ink)}
+.tile .ic{width:40px;height:40px;display:grid;place-items:center;background:var(--navy);color:var(--teal);margin-bottom:12px}
+.tile .ic svg{width:22px;height:22px}
+
+/* arriving: the first hour */
+.stp{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line)}
+.stp li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.stp .n{width:40px;height:40px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 3px var(--teal-ink);color:var(--ink);font-weight:700;font-size:18px}
+.stp b{display:block;font-size:19px;color:var(--ink);font-weight:600;line-height:1.3}
+.stp p{margin-top:4px}
+.stp li.key{background:#E1F4F3;padding:16px;box-shadow:inset 4px 0 0 var(--teal-ink)}
+.stp li.key .n{background:var(--teal-ink);color:#fff;box-shadow:none}
+.stp li.key b::after{content:"First job";margin-left:10px;font-size:13px;font-weight:600;background:var(--red);color:#fff;padding:2px 8px;vertical-align:2px;white-space:nowrap}
+
+/* leaving the show: transport look */
+.s>h2.sg{display:flex;align-items:center;gap:16px;max-width:none}
+.ms{flex:none;width:48px;height:48px;display:grid;place-items:center;background:#00703C;color:#FFD200;box-shadow:inset 0 0 0 2px #00703C,inset 0 0 0 4px #fff}
+.ms svg{width:28px;height:28px}
+@media(max-width:672px){.ms{width:40px;height:40px}.ms svg{width:24px;height:24px}.s>h2.sg{gap:12px}}
+.rsg{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;margin-top:32px;background:#1D70B8;color:#fff;padding:20px 22px;box-shadow:inset 0 0 0 4px #1D70B8,inset 0 0 0 7px #fff}
+.rsg .pp{width:64px;height:64px;background:#fff;color:#1D70B8;display:grid;place-items:center}
+.rsg .pp svg{width:40px;height:40px}
+.rsg b{display:block;font-size:clamp(22px,2.2vw,28px);font-weight:700;line-height:1.2;color:#fff}
+.rsg span span{display:block;margin-top:6px;font-size:17px;color:#E3EEF8}
+@media(max-width:520px){.rsg{grid-template-columns:1fr;gap:12px;padding:20px 18px}.rsg .pp{width:52px;height:52px}}
+.mc{display:inline-block;font:700 13px/1.5 "Barlow",sans-serif;padding:1px 7px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+.mc.road{background:#00703C;color:#FFD200}.mc.train{background:#D74949;color:#fff}.mc.park{background:#1D70B8;color:#fff}.mc.pr{background:#6950A1;color:#fff}.mc.bus{background:#00A6E2;color:#06111A}
+/* the exit board */
+.xb{margin-top:32px;background:var(--l1);color:var(--body)}
+.xb-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:14px 18px 12px;background:var(--navy);border-bottom:4px solid #F2B233}
+.xb-h>b{color:#fff;font-size:21px;font-weight:800}
+.xb-h>span{font-size:15px;color:#B9C6D0}
+.clk{margin-left:auto;font-size:14px;color:#B9C6D0}
+.clk b{display:inline-block;margin-left:6px;background:#F2B233;color:#0B0D10;font:700 15px/1 "Barlow",sans-serif;padding:5px 7px;font-variant-numeric:tabular-nums}
+.xb-c{display:grid;grid-template-columns:minmax(0,200px) 110px minmax(0,1fr);gap:16px;padding:8px 18px;background:var(--l2);border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--body)}
+.xrw{cursor:pointer;display:grid;grid-template-columns:minmax(0,200px) 110px minmax(0,1fr);gap:16px;width:100%;padding:14px 18px;border-bottom:1px solid var(--line);align-items:start;transition:transform .2s}
+.xrw:hover{transform:translateX(4px)}
+.xrw .sh{all:unset;box-sizing:border-box;cursor:pointer}
+.xrw .sh:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.xrw:last-child{border-bottom:0}
+.xrw .sh{color:var(--ink);font-weight:700;font-size:17px;line-height:1.3}
+.xrw .stt{justify-self:start;font:700 14px/1 "Barlow",sans-serif;padding:6px 8px;white-space:nowrap}
+.stt.slow{background:#D74949;color:#fff}.stt.new{background:#F2B233;color:#0B0D10}.stt.steady{background:#1E8540;color:#fff}
+.xrw .ad{color:var(--body);font-size:16px;line-height:1.45}
+.xrw.hl2{box-shadow:inset 4px 0 0 #F2B233}
+.xrw.sel{background:#fff;box-shadow:inset 4px 0 0 #32B4AF}
+.xrw.sel .sh::after{content:"My show";margin-left:8px;font-size:12px;font-weight:700;background:#32B4AF;color:#06111A;padding:2px 6px;vertical-align:2px;white-space:nowrap}
+.xb-f{padding:14px 18px;border-top:1px solid var(--line);background:var(--l2);color:var(--body);font-size:16px}
+.xb-f b{color:var(--ink)}
+@media(max-width:760px){.xb-c{display:none}.xrw{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px}.xrw .ad{grid-column:1/-1}.xb-h,.xb-f{padding-left:14px;padding-right:14px}.clk{margin-left:0}}
+
+/* a sample day */
+.day{list-style:none;margin:32px 0 0;padding:0 0 0 8px}
+.day li{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;padding:16px 0 16px 28px;border-left:6px solid var(--teal-ink);align-items:start}
+.day li::before{content:"";position:absolute;left:-14px;top:18px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 5px var(--teal-ink);transition:background .25s}
+.day li.key::before{box-shadow:inset 0 0 0 11px var(--red)}
+.day li.on::before{background:var(--teal-ink);box-shadow:inset 0 0 0 5px var(--teal-ink)}
+.day time{font-size:20px;font-weight:500;color:var(--ink);line-height:1.25;font-variant-numeric:tabular-nums}
+.day b{display:block;font-size:19px;color:var(--ink);font-weight:600;line-height:1.3}
+.day p{margin-top:4px;font-size:16px}
+.day li.key{background:#FCEDED}
+.day li.on b{color:var(--teal-ink)}
+.dn{font:600 15px/1 "Barlow",sans-serif;min-height:40px;min-width:96px;padding:0 12px;background:transparent;color:var(--teal-ink);border:0;box-shadow:inset 0 0 0 1px var(--teal-ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s}
+.dn:hover{transform:translateY(-1px)}
+.dn svg{width:16px;height:16px}
+.dn[aria-pressed=true]{background:var(--teal-ink);color:#fff}
+@media(max-width:672px){.day li{grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 0 14px 22px}.day .dn{justify-self:start;margin-top:6px}}
+.dayf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:12px}
+.dayf p{font-weight:600;color:var(--teal-ink)}
+.lnk{font:600 15px "Barlow",sans-serif;background:none;border:0;padding:0;min-height:40px;color:var(--teal-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.acts2{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
+@media(max-width:672px){.acts2 .b{flex:1 1 100%}}
+
+/* side panel: my show day */
+.md .shw{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:16px 20px 0}
+.shw button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 10px;background:var(--l1);font-size:14px;font-weight:600;color:var(--ink);line-height:1.25;transition:transform .2s}
+.shw button:hover{transform:translateY(-2px)}
+.shw button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.shw button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--navy)}
+.shw button:last-child:nth-child(odd){grid-column:1/-1}
+.mx{margin:12px 20px 0;background:var(--l1);color:var(--body)}
+.mx .bh{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--navy);font-size:13px;font-weight:600;color:rgba(255,255,255,.65)}
+.mx .bt{display:flex;align-items:center;gap:10px;padding:10px 12px 4px}
+.mx .bt b{color:var(--ink);font-size:17px;font-weight:700;line-height:1.25}
+.mx .stt{font:700 13px/1 "Barlow",sans-serif;padding:5px 7px;white-space:nowrap}
+.mx p{padding:4px 12px 12px;color:var(--body);font-size:15px;line-height:1.4}
+.md h3{padding:16px 20px 0;font-size:17px;display:flex;justify-content:space-between;gap:12px}
+.md h3 span{font-size:14px;color:var(--mute);font-weight:400}
+.md .prog{margin:8px 20px 0}
+.dl{padding:10px 20px 0;display:grid;gap:2px}
+.dl label{display:grid;grid-template-columns:20px 92px minmax(0,1fr);gap:8px;padding:8px 10px;background:var(--l1);cursor:pointer;font-size:14px;color:var(--ink);line-height:1.3;align-items:start}
+.dl input{width:18px;height:18px;margin:0;accent-color:var(--teal-ink)}
+.dl time{color:var(--mute);font-variant-numeric:tabular-nums}
+.dl label.nx{box-shadow:inset 3px 0 0 var(--red);background:#fff}
+.dl label.nx span{font-weight:600}
+.dl input:checked~span{color:var(--teal-ink)}
+.md .go{padding:16px 20px 20px;display:grid;gap:1px}
+.md .go .b{width:100%}
+@media(max-width:1056px){#slot-m{margin-top:32px}}
+@media(max-width:400px){.dl label{grid-template-columns:20px minmax(0,1fr)}.dl time{grid-column:2}.dl label span{grid-column:2}}
+
+/* keep reading */
+.kr{padding-block:56px 64px;border-top:1px solid var(--line)}
+.kr h2{font-size:clamp(28px,3vw,36px);line-height:1.2}
+.krg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:24px}
+.krg a{display:flex;flex-direction:column;background:var(--l1);color:inherit;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.krg a:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.krg .zw{aspect-ratio:16/10}
+.krg img{width:100%;height:100%;object-fit:cover}
+.krg .kt{display:block;padding:16px 16px 18px}
+.krg small{display:block;font-size:14px;color:var(--mute)}
+.krg b{display:block;margin-top:2px;font-size:20px;color:var(--ink);font-weight:600;line-height:1.25}
+.krg em{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-style:normal;font-weight:600;color:var(--teal-ink)}
+.krg em svg{width:16px;height:16px;transition:transform .2s}
+.krg a:hover em svg{transform:translateX(4px)}
+@media(max-width:860px){.krg{grid-template-columns:1fr}.krg a{display:grid;grid-template-columns:160px minmax(0,1fr)}.krg .zw{aspect-ratio:auto;height:100%}}
+@media(max-width:480px){.krg a{grid-template-columns:110px minmax(0,1fr)}.krg .kt{padding:12px}.krg b{font-size:18px}}
+
+/* closing band */
+.view{background:var(--navy);color:#C9D6DF}
+.view .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;padding-block:64px}
+.view h2{color:#fff;font-size:clamp(28px,3vw,40px);line-height:1.2;font-weight:300}
+.view p{margin-top:14px;font-size:18px}
+.view p b{color:#fff;font-weight:500}
+.view .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
+.view .acts .b{flex:1 1 220px}
+.view h3{color:#fff;font-size:20px;font-weight:600;margin-bottom:12px}
+.ul{list-style:none;margin:0;padding:0;border-top:1px solid #2A4458}
+.ul a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 0;border-bottom:1px solid #2A4458;color:#fff;text-decoration:none;font-size:18px}
+.ul a svg{width:18px;height:18px;flex:none;color:var(--teal);transition:transform .2s}
+.ul a:hover svg{transform:translateX(4px)}
+@media(max-width:860px){.view .w{grid-template-columns:1fr;gap:40px;padding-block:48px}}
+.pbar .b{flex:none;gap:10px}
+.pbar p{flex:1}
+@media(max-width:400px){.pbar b{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="rib"><div class="w"><a href="index.html">All designs</a><span>Preview: on the day in the version B design</span><a href="visitor-planning-guides.html">Planning guides</a></div></div>
+
+<section class="hero" aria-label="On the day">
+  <div class="ph">
+    <img src="img/ontheday/crowd-line-hero.jpg" alt="Visitors along the crowd line at an airshow">
+    <p><a href="https://www.ukairshowguide.co.uk/" target="_top">Home</a> / <a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top">Planning guides</a> / On the day</p>
+  </div>
+  <div class="pn">
+    <div class="who"><p class="stop">Stop 11 of 13</p><p>Planning guide</p></div>
+    <div>
+      <h1>On the day</h1>
+      <p class="sub">Arriving, the static show, the flying and getting home again</p>
+      <p class="lead" style="margin-top:14px">The same short routine works at almost every show. <b>Save your pitch, look around while it is quiet, go to the toilet before the flying starts, and stay a while at the end.</b></p>
+    </div>
+    <dl class="kf" aria-label="Key details">
+      <div><dt>First job</dt><dd>Save your pitch</dd></div>
+      <div><dt>Quiet hours</dt><dd>Before the flying starts</dd></div>
+      <div><dt>Slowest exits</dt><dd><b>Duxford and Cosford</b></dd></div>
+      <div><dt>My advice</dt><dd>Stay longer, leave later</dd></div>
+    </dl>
+    <div class="acts">
+      <a class="b pri" href="#arrive">Arriving {{DOWN}}</a>
+      <a class="b ter" href="#timeline">A sample day {{DOWN}}</a>
+      <a class="b sec" href="#leaving">Leaving the show {{DOWN}}</a>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="On this page"><div class="w">
+  <a href="#arrive">Arriving</a><a href="#flying">During the flying</a><a href="#leaving">Leaving the show</a><a href="#timeline">A sample day</a>
+</div></nav>
+
+<div class="w pg">
+<main>
+  <section class="s" id="arrive">
+    <h2>Arriving</h2>
+    <p class="st">Get the first hour right and the rest of the day looks after itself</p>
+    <ol class="stp">
+      <li class="key"><span class="n">1</span><div><b>Want a front row seat? Head there first</b><p>Go straight to the crowd line and save your pitch with chairs and a blanket. Everything else can wait ten minutes. The spot cannot.</p></div></li>
+      <li><span class="n">2</span><div><b>Find the toilets and agree a meeting point</b><p>Pick a large static aircraft or a numbered sign that everyone can find. It takes thirty seconds and saves a lot of worry if anyone gets separated.</p></div></li>
+      <li><span class="n">3</span><div><b>Then look around the static show</b><p>Walk the static aircraft while the crowds are still thin. Speak to the pilots and ground crews, who are usually standing by their aircraft and happy to talk.</p></div></li>
+      <li><span class="n">4</span><div><b>Visit the trade stalls and check the food</b><p>See what is on offer and where it is, so you are not wandering at lunchtime. The food and drink guide has typical prices and the busy times.</p></div></li>
+      <li><span class="n">5</span><div><b>Visit the toilet before the flying starts</b><p>Queues are shortest before the first display. After that, use a display you are not waiting for as your break.</p></div></li>
+    </ol>
+    <div class="pair">
+      <figure><img class="zm" src="img/ontheday/static-display.jpg" alt="Large aircraft parked on the static display with visitors walking around" loading="lazy"></figure>
+      <figure><img class="zm" src="img/ontheday/helicopter-crew.jpg" alt="Crew standing beside a helicopter on the static display" loading="lazy"></figure>
+    </div>
+    <div class="nums">
+      <div><b data-cu>10</b><span>minutes is how long everything else can wait. The spot cannot</span></div>
+      <div><b data-cu>30</b><span>seconds to agree a meeting point everyone can find</span></div>
+      <div><b data-cu>2</b><span>hours, then sun cream on again</span></div>
+      <div><b data-cu>1</b><span>hour after the end, the car park is half empty</span></div>
+    </div>
+    <div id="slot-m"></div>
+  </section>
+
+  <section class="s" id="flying">
+    <h2>During the flying</h2>
+    <p class="st">Settle in, keep your plans loose and look after yourself</p>
+    <div class="two">
+      <div class="txt">
+        <p>Once the flying starts, the day settles into a rhythm of displays with short gaps between them. <b>The programme is printed, but it moves. Aircraft go unserviceable, the weather changes and the organisers shuffle things around.</b> Keep your plans loose and check the commentary and the show's social pages for changes.</p>
+      </div>
+      <figure><img class="zm" src="img/ontheday/green-helicopter.jpg" alt="Green helicopter flying past the crowd" loading="lazy"><figcaption class="cap">Copyright &copy; Morgan Fannin</figcaption></figure>
+    </div>
+    <p class="say">The programme is printed, <b>but it moves.</b></p>
+    <div class="tiles t2">
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span><h3>Water</h3><p>Keep drinking water, especially on a hot day with no shade.</p></div>
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span><h3>Sun cream</h3><p>Put sun cream on before you leave home, then again every two hours.</p></div>
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 15zM9 19l-1 2M15 19l-1 2"/></svg></span><h3>Rain</h3><p>If it rains, a flat show may still go ahead, so put the waterproof on and stay put.</p></div>
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 13h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 13zM12 14l-2 4h4l-2 4"/></svg></span><h3>Thunder</h3><p>If you hear thunder, follow the marshals and wait in your car if you can.</p></div>
+    </div>
+    <p class="note warn"><b>Keep an eye on children near the crowd line fence.</b> The noise of a fast jet is a lot for small ears, so ear defenders for the little ones are worth every penny.</p>
+  </section>
+
+  <section class="s" id="leaving">
+    <h2 class="sg"><span class="ms" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 21v-8a4 4 0 0 1 4-4h8M15 5l4 4-4 4"/></svg></span>Leaving the show</h2>
+    <p class="st">The queues, the shows known for them, and what I do</p>
+    <div class="two rev">
+      <div class="txt">
+        <p>The flying ends and thousands of people walk to the car parks at the same moment. <b>Some shows are known for a long wait to exit.</b> Duxford sits on a single road junction with the motorway and the queue to leave can run to a couple of hours. Cosford has a similar reputation. RIAT moves to MOD Boscombe Down in 2027 and has not published its full travel plan yet, so nobody knows what the exit will be like. Seafront towns are slow because the promenade roads reopen late and everyone heads for the same few routes out.</p>
+      </div>
+      <figure><img class="zm" src="img/ontheday/walking-out.jpg" alt="Visitors walking out along an airfield road at the end of the show" loading="lazy"></figure>
+    </div>
+    <p class="rsg"><span class="pp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span><b>Plan ahead, but do not let it put you off.</b><span>Here is what I do. I stay longer.</span></span></p>
+    <div class="txt" style="margin-top:24px;max-width:66ch">
+      <p>The static display is still there, the stalls are still open, the aircraft that flew are taxiing back in and parking up, and some of the best photographs come after the crowd has gone. <b>An hour later the car park is half empty and you drive straight out.</b></p>
+      <p><span class="mc road">Car</span>If you must leave quickly, park as near the exit as you can, pack up during the last display and walk briskly. <span class="mc pr">P+R</span>Park and ride users should expect the longest queue at the bus stop in the first half hour after the finale.</p>
+    </div>
+    <div class="xb" aria-label="What the exit is like">
+      <div class="xb-h"><b>What the exit is like</b><span>Tap your show to save it</span><p class="clk">Time now<b data-clock>--:--</b></p></div>
+      <div class="xb-c" aria-hidden="true"><span>Show</span><span>Exit</span><span>What to expect</span></div>
+      <div id="xrows">
+        <div class="xrw" data-k="duxford"><button type="button" class="sh" aria-pressed="false">IWM Duxford</button><span class="stt slow">Slow</span><span class="ad"><span class="mc road">Road</span>Slow. One junction onto the main road. Stay for an hour or wait in the museum.</span></div>
+        <div class="xrw" data-k="cosford"><button type="button" class="sh" aria-pressed="false">RAF Cosford</button><span class="stt slow">Slow</span><span class="ad"><span class="mc road">Road</span><span class="mc train">Rail</span>Slow. Narrow local roads. The station is right there if you came by train.</span></div>
+        <div class="xrw" data-k="riat"><button type="button" class="sh" aria-pressed="false">Royal International Air Tattoo</button><span class="stt new">New site</span><span class="ad">New site for 2027. The full travel plan has not been published yet, so allow plenty of time.</span></div>
+        <div class="xrw" data-k="country"><button type="button" class="sh" aria-pressed="false">Shuttleworth and Little Gransden</button><span class="stt steady">Steady</span><span class="ad"><span class="mc road">Road</span>Smaller crowds, but country lanes. Steady rather than slow.</span></div>
+        <div class="xrw hl2" data-k="seafront"><button type="button" class="sh" aria-pressed="false">Seafront shows</button><span class="stt slow">Slow</span><span class="ad"><span class="mc train">Rail</span>Roads reopen late and the whole town leaves together. Eat in town and go later, or take the train.</span></div>
+      </div>
+      <p class="xb-f"><b>I would advise</b> keeping some snacks and drinks back for the journey out, and if you have children, a game or a tablet for the car park queue. It turns a frustrating hour into a quiet one.</p>
+    </div>
+  </section>
+
+  <section class="s" id="timeline">
+    <h2>A sample day</h2>
+    <p class="st">A rough guide for a big airfield show. Check the gate times for yours</p>
+    <div class="prog"><div class="t"><i id="pg"></i></div><span id="pgt"></span></div>
+    <ol class="day" id="day">
+      <li data-i="0"><time>06:30</time><div><b><span class="mc road">Car</span>Leave home</b><p>Earlier than feels sensible. The last ten miles always take the longest.</p></div><button type="button" class="dn" aria-pressed="false">Done</button></li>
+      <li data-i="1"><time>07:30 to 08:00</time><div><b><span class="mc park">P</span>Car parks open</b><p>Follow the marshals. Note where you parked and photograph a landmark.</p></div><button type="button" class="dn" aria-pressed="false">Done</button></li>
+      <li data-i="2" class="key"><time>Gates open</time><div><b>Save your pitch</b><p>Chairs and a blanket on the front row, then toilets and a meeting point.</p></div><button type="button" class="dn" aria-pressed="false">Done</button></li>
+      <li data-i="3"><time>09:00 to 11:00</time><div><b>Static show, pilots, stalls and food</b><p>The quiet hours. Do the walking now.</p></div><button type="button" class="dn" aria-pressed="false">Done</button></li>
+      <li data-i="4"><time>Before the flying</time><div><b>Toilet break and sun cream</b><p>Shortest queues of the day.</p></div><button type="button" class="dn" aria-pressed="false">Done</button></li>
+      <li data-i="5"><time>11:00 to 17:30</time><div><b>The flying</b><p>Stay put for the headline acts. Use the quieter displays for food and toilet breaks.</p></div><button type="button" class="dn" aria-pressed="false">Done</button></li>
+      <li data-i="6" class="key"><time>After the finale</time><div><b>Stay a while</b><p>Static show, aircraft taxiing in, quieter stalls. Leave when the car park has thinned out.</p></div><button type="button" class="dn" aria-pressed="false">Done</button></li>
+    </ol>
+    <div class="dayf"><p id="dleft"></p><button type="button" class="lnk" id="dclr">Clear my ticks</button></div>
+    <div class="acts2">
+      <a class="b pri" href="https://www.ukairshowguide.co.uk/foodanddrinkatairshows" target="_top">Food and drink guide {{ARROW}}</a>
+      <a class="b ter" href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack" target="_top">What to pack {{ARROW}}</a>
+    </div>
+  </section>
+</main>
+
+<aside class="rail" id="slot-r">
+  <section class="stay md" id="md" aria-label="My show day">
+    <div class="h"><h2>My show day</h2><p>Pick your show, then tick the day off as you go</p></div>
+    <div class="shw" id="shw" role="group" aria-label="My show"></div>
+    <div class="mx" aria-live="polite"><div class="bh"><span>Leaving</span><span id="mxs"></span></div><div class="bt"><span class="stt" id="mxt"></span><b id="mxn"></b></div><p id="mxp"></p></div>
+    <h3>A sample day <span id="dct"></span></h3>
+    <div class="prog"><div class="t"><i id="rpg"></i></div></div>
+    <div class="dl" id="dl"></div>
+    <div class="go"><a class="b sec" href="#timeline">The sample day {{DOWN}}</a><a class="b pri" href="#leaving">Leaving the show {{DOWN}}</a></div>
+  </section>
+</aside>
+</div>
+
+<section class="kr" aria-label="Keep reading"><div class="w">
+  <h2>Keep reading</h2>
+  <div class="krg">
+    <a href="https://www.ukairshowguide.co.uk/first-airshow-safety" target="_top"><img class="zm" src="img/ontheday/next-safety.jpg" alt="" loading="lazy"><span class="kt"><small>Next stop</small><b>Safety and show rules</b><small>What is and is not allowed</small><em>Read more {{ARROW}}</em></span></a>
+    <a href="https://www.ukairshowguide.co.uk/first-airshow-where-to-watch" target="_top"><img class="zm" src="img/ontheday/prev-where-to-watch.jpg" alt="" loading="lazy"><span class="kt"><small>Previous stop</small><b>Where to watch</b><small>Crowd line, enclosures and photo spots</small><em>Read more {{ARROW}}</em></span></a>
+    <a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top"><img class="zm" src="img/ontheday/all-guides.jpg" alt="" loading="lazy"><span class="kt"><small>Every stop</small><b>All 13 planning guides</b><small>The whole day, stop by stop</small><em>Read more {{ARROW}}</em></span></a>
+  </div>
+</div></section>
+
+<section class="view" aria-label="My view"><div class="w">
+  <div>
+    <h2>My view</h2>
+    <p><b>Do not rush the end of the day.</b> The hour after the finale is one of the best of the lot, with aircraft taxiing in, the static show to yourself and no queue when you finally walk out. This is what I do at every show.</p>
+    <div class="acts">
+      <a class="b pri" href="https://www.ukairshowguide.co.uk/foodanddrinkatairshows" target="_top">Food and drink {{ARROW}}</a>
+      <a class="b inv" href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack" target="_top">What to pack {{ARROW}}</a>
+    </div>
+  </div>
+  <div>
+    <h3>Useful links</h3>
+    <ul class="ul">
+      <li><a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top">Planning guides {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Find your airshow {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/uk-airshow-calendar" target="_top">UK airshow calendar {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/foodanddrinkatairshows" target="_top">Food and drink {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack" target="_top">What to pack {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/" target="_top">The Big Guide to UK Airshows {{ARROW}}</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div class="small" style="padding-top:0"><p>The UK’s independent airshow guide. The Big Guide to UK Airshows is not affiliated with individual airshow organisers unless expressly stated. Arrangements, prices, aircraft, parking and facilities change from year to year, so please check the official airshow website before you travel.</p></div>
+</div></footer>
+
+<div class="pbar" id="pbar"><p><span id="pbl">Next on my day</span><b id="pbt"></b></p><a class="b pri" href="#timeline">My day {{DOWN}}</a></div>
+
+<script>
+{
+/* All text is from the live On the day page. The side panel reads the sample day and the exit board from the HTML above. */
+const $ = i => document.getElementById(i);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const store = {get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+
+/* clock on the exit board */
+const clock = () => { const d = new Date(); document.querySelectorAll('[data-clock]').forEach(c => { c.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }); };
+clock(); setInterval(clock, 15000);
+
+/* saved: {d: [sample day stops done], s: my show} */
+const KEY = 'onday-b-day';
+const st = store.get(KEY) || {};
+if (!Array.isArray(st.d)) st.d = [];
+const save = () => store.set(KEY, st);
+
+/* the exit board rows */
+const XR = [...$('xrows').children].map(b => ({k: b.dataset.k, n: b.querySelector('.sh').textContent, s: b.querySelector('.stt').textContent, c: b.querySelector('.stt').className, p: b.querySelector('.ad').lastChild.textContent}));
+if (!XR.some(x => x.k === st.s)) st.s = XR[0].k;
+$('shw').innerHTML = XR.map(x => `<button type="button" data-k="${x.k}" aria-pressed="false">${esc(x.n)}</button>`).join('');
+function show(k) {
+  st.s = k;
+  const x = XR.find(r => r.k === k);
+  [...$('shw').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  [...$('xrows').children].forEach(r => { r.classList.toggle('sel', r.dataset.k === k); r.querySelector('.sh').setAttribute('aria-pressed', r.dataset.k === k); });
+  $('mxs').textContent = 'What the exit is like';
+  $('mxt').className = x.c; $('mxt').textContent = x.s;
+  $('mxn').textContent = x.n; $('mxp').textContent = x.p;
+}
+$('shw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show(b.dataset.k); save(); } });
+$('xrows').addEventListener('click', e => { const b = e.target.closest('.xrw'); if (b) { show(b.dataset.k); save(); } });
+
+/* the sample day, ticked off in the section and in the side panel */
+const lis = [...$('day').children];
+const DAY = lis.map(li => ({t: li.querySelector('time').textContent, n: li.querySelector('b').lastChild.textContent}));
+function day() {
+  const on = new Set(st.d), n = on.size, all = DAY.length;
+  const nx = DAY.findIndex((x, i) => !on.has(i));
+  lis.forEach((li, i) => {
+    const d = on.has(i), b = li.querySelector('.dn');
+    li.classList.toggle('on', d);
+    b.setAttribute('aria-pressed', d);
+    b.innerHTML = d ? TICK + 'Done' : 'Done';
+    b.setAttribute('aria-label', (d ? 'Done: ' : 'Mark as done: ') + DAY[i].n);
+  });
+  $('dl').innerHTML = DAY.map((x, i) => `<label${i === nx ? ' class="nx"' : ''}><input type="checkbox" data-i="${i}"${on.has(i) ? ' checked' : ''}><time>${esc(x.t)}</time><span>${esc(x.n)}</span></label>`).join('');
+  [$('pg'), $('rpg')].forEach(p => { p.style.width = n / all * 100 + '%'; });
+  $('pgt').textContent = `${n} of ${all} done`;
+  $('dct').textContent = `${n} of ${all} done`;
+  $('pbt').textContent = nx < 0 ? 'All done' : DAY[nx].n;
+  $('pbl').textContent = nx < 0 ? 'My show day' : `Next on my day, ${DAY[nx].t.toLowerCase()}`;
+  $('dleft').textContent = nx < 0 ? 'The whole day done. Do not rush the end of it.' : `Next: ${DAY[nx].n.toLowerCase()}. Your ticks stay on this device.`;
+  $('dclr').hidden = !n;
+}
+const flip = i => { const on = new Set(st.d); on.has(i) ? on.delete(i) : on.add(i); st.d = [...on].sort((a, b) => a - b); save(); day(); };
+$('day').addEventListener('click', e => { const b = e.target.closest('.dn'); if (b) flip(+b.closest('li').dataset.i); });
+$('dl').addEventListener('change', e => flip(+e.target.dataset.i));
+$('dclr').addEventListener('click', () => { st.d = []; save(); day(); });
+show(st.s);
+day();
+
+/* on narrow screens the panel sits at the end of Arriving */
+const mq = matchMedia('(max-width:1056px)');
+function place() { (mq.matches ? $('slot-m') : $('slot-r')).appendChild($('md')); }
+mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+place();
+
+/* phone bar */
+const bar = $('pbar'); let past = false, over = false;
+const up = () => bar.classList.toggle('on', past && !over);
+new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; up(); }).observe(document.querySelector('.hero'));
+new IntersectionObserver(e => { over = e.some(x => x.isIntersecting); up(); }).observe($('day'));
+}
+</script>
+<script>
+{{MOTION_JS}}
+</script>
+</body>
+</html>

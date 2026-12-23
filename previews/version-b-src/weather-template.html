@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather and will it fly, version B</title>
+<meta name="claude:search" content="A preview redesign of the UK airshow guide's weather and will it fly page, stop 3 of the planning guides, in the square-cornered version B design. It explains why rain rarely cancels a show while the cloud base decides between a full, rolling or flat display, the legal weather minimums and the teams' own limits, why the airfield matters and the good side of grey days. Visitors set the cloud base and visibility in a side panel, or pick a typical day, and watch the crowd's eye view, the expected display, which aircraft are likely to fly and what photographers can expect update.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+{{BCSS}}
+/* weather and will it fly page */
+.who .tag{font-size:15px;color:var(--mute)}
+.hero .sub{margin-top:10px;font-size:20px;font-weight:500;color:var(--teal-ink);line-height:1.3}
+.lead b{color:var(--ink);font-weight:600}
+.hero .kf dd{font-size:20px}
+.hero .acts .b{flex:1 1 180px;gap:12px;padding:0 14px}
+@media(max-width:672px){.hero .kf dd{font-size:18px}}
+.s>.st{margin-top:8px;font-size:19px;font-weight:500;color:var(--teal-ink);line-height:1.35;max-width:60ch}
+.txt b{color:var(--ink)}
+.s>.txt{margin-top:24px;max-width:66ch}
+.s h3.sh{margin-top:48px;font-size:24px;font-weight:500}
+.s p.mu{margin-top:6px;max-width:66ch;color:var(--body);font-size:16px}
+figure{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:32px;align-items:start}
+.two img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.two.rev>figure{order:-1}
+@media(max-width:860px){.two{grid-template-columns:1fr}.two.rev>figure{order:0}}
+.cap{margin-top:8px;font-size:15px;color:var(--mute)}
+/* hover keeps every colour as it is: only lifts, zooms and arrow nudges */
+.toc a:hover{color:var(--body)}
+footer a:hover{color:#C9D6DF}
+.mins tbody tr:hover td{background:var(--l1)}
+/* the stand-out line */
+.say{margin-top:32px;background:var(--navy);color:#C9D6DF;padding:28px 32px;box-shadow:inset 6px 0 0 var(--red);font-size:clamp(24px,2.4vw,32px);line-height:1.3;font-weight:300}
+.say b{display:block;color:#fff;font-weight:500}
+@media(max-width:672px){.say{padding:22px 20px}}
+.tile .mt{display:inline-block;font-size:13px;font-weight:600;color:#fff;padding:2px 8px;margin-bottom:10px}
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.tiles.t3,.tiles.t2{grid-template-columns:1fr}}
+.tiles.t3 .tile>p{margin-top:8px;font-size:16px;color:var(--ink)}
+/* the three shapes of display */
+.shp .tile{padding:0 0 18px;box-shadow:inset 0 -4px 0 var(--c)}
+.tiles.shp .tile:hover{box-shadow:inset 0 -4px 0 var(--c),0 14px 26px -18px rgba(19,41,60,.55)}
+.shp svg{display:block;width:100%;height:auto}
+.shp .tile>div{padding:14px 16px 0}
+.shp .ck{display:inline-block;font-size:13px;font-weight:600;color:#fff;padding:2px 8px;background:var(--c)}
+.shp h3{margin-top:10px;font-size:22px;font-weight:500}
+.shp p{margin-top:6px;font-size:16px;color:var(--ink)}
+@media(max-width:860px){.shp .tile{display:grid;grid-template-columns:220px minmax(0,1fr);padding:0;align-items:start}.shp .tile>div{padding:14px 16px 18px}}
+@media(max-width:520px){.shp .tile{grid-template-columns:1fr}}
+/* will it fly today: the crowd's eye view */
+.skybox{margin-top:16px;background:#DCEFF8;box-shadow:0 0 0 1px var(--line)}
+.skybox svg{display:block;width:100%;height:auto}
+.ac-fly{opacity:0;transition:opacity .35s ease}
+.ac-fly.on{opacity:1}
+.swipe{display:none;font-size:14px;color:var(--mute);margin-top:8px}
+.lgd{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:15px;color:var(--mute)}
+.lgd i{display:inline-block;width:22px;height:0;border-top:3px dashed var(--teal-ink);vertical-align:middle;margin-right:8px}
+.lgd i.red{border-top:3px solid var(--red)}
+@media(max-width:760px){.skybox{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.skybox::-webkit-scrollbar{display:none}.skybox svg{width:760px;max-width:none}.swipe{display:block}}
+/* the result */
+.res{margin-top:24px;background:var(--navy);color:#C9D6DF;padding:22px 24px;box-shadow:inset 6px 0 0 var(--c,#6950A1)}
+.res .tag{display:inline-block;font-weight:600;font-size:14px;padding:3px 10px;color:#fff;background:var(--c,#6950A1)}
+.res h3{margin-top:10px;color:#fff;font-size:clamp(28px,3vw,38px);font-weight:300;line-height:1.15}
+.res h3 span{color:var(--teal);font-weight:500}
+.res>p{margin-top:10px;font-size:18px;max-width:64ch}
+.res .cam{margin-top:16px;padding:12px 14px;background:var(--l1);color:var(--body);box-shadow:inset 4px 0 0 var(--teal-ink);font-size:16px}
+.res .cam b{color:var(--ink)}
+/* shape colours, as on the page before */
+.full{--c:#0E7C78}.roll{--c:#6950A1}.flat{--c:#4E5E6E}.none{--c:#D74949}
+/* who is likely to display */
+.flt{margin-top:20px;border-top:1px solid var(--line)}
+.fa{display:grid;grid-template-columns:220px minmax(0,1fr);gap:4px 28px;padding:16px 0 14px;border-bottom:1px solid var(--line)}
+.fw{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.fw h3{font-size:19px;font-weight:600;line-height:1.2}
+.chip{font-size:13px;font-weight:600;padding:3px 9px;white-space:nowrap;color:#fff;background:var(--c,#0E7C78);transition:background .3s}
+.fa>p{grid-column:2;font-size:16px;color:var(--ink);max-width:70ch}
+.track{padding:30px 0 22px}
+.fr{position:relative;height:10px;background:var(--l2)}
+.fr .fill{position:absolute;left:0;top:0;bottom:0;width:var(--b,50%);background:var(--teal);transition:width .45s cubic-bezier(.22,1,.36,1)}
+.fr .now{position:absolute;top:-8px;bottom:-8px;left:var(--b,50%);width:3px;margin-left:-1.5px;background:var(--red);transition:left .45s cubic-bezier(.22,1,.36,1)}
+.fm{position:absolute;top:-2px;width:2px;height:14px;background:var(--navy);transform:translateX(-1px)}
+.fm b{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.fm em{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fm.off{background:#B9C4CC}.fm.off b{color:#9AA6AF}
+@media(max-width:700px){.fa{grid-template-columns:1fr}.fa>p{grid-column:1}.fw{flex-direction:row;justify-content:space-between;align-items:center}}
+/* what photographers can expect */
+.pgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:20px}
+.pcard{background:var(--l1)}
+.pcard .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:var(--navy);color:#fff}
+.pcard.on{background:#E1F4F3;box-shadow:inset 0 0 0 2px var(--teal-ink)}
+.pcard.on .top{background:var(--teal-ink)}
+.pcard .top h3{font-size:18px;font-weight:600;color:#fff}
+.pcard .top span{font-size:13px;font-weight:600;background:#fff;color:var(--ink);padding:2px 8px}
+.pcard dl{margin:0;padding:4px 16px 12px}
+.pcard dl div{padding:9px 0;border-top:1px solid var(--line)}
+.pcard dl div:first-child{border-top:0}
+.pcard dt{font-weight:600;font-size:16px;color:var(--ink)}
+.pcard dd{margin:2px 0 0;font-size:15px;color:var(--body)}
+@media(max-width:860px){.pgr{grid-template-columns:1fr}}
+.tnote{margin-top:16px;font-size:15px;color:var(--mute);max-width:80ch}
+/* the limits */
+table.mins{margin-top:32px}
+.mins td .ty{display:block;margin-top:2px}
+.mins td.n{font-size:18px}
+@media(max-width:760px){
+ .mins tbody tr{grid-template-columns:1fr 1fr}
+ .mins tbody td:nth-child(1){grid-column:1/-1;grid-row:1}
+ .mins tbody td:nth-child(2){grid-column:1;grid-row:2;text-align:left}
+ .mins tbody td:nth-child(3){grid-column:2;grid-row:2;font-size:18px;color:var(--ink)}
+ .mins tbody td.n::before{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+ .mins tbody td:nth-child(2)::before{content:"Cloud ceiling"}
+ .mins tbody td:nth-child(3)::before{content:"Visibility"}
+}
+.teams{margin-top:24px}
+.team{box-shadow:inset 4px 0 0 var(--c)}
+.tiles .team:hover{box-shadow:inset 4px 0 0 var(--c),0 14px 26px -18px rgba(19,41,60,.55)}
+.team dl{margin:10px 0 0}
+.team dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;font-size:16px;border-top:1px solid var(--line);padding:8px 0}
+.team dt{color:var(--body)}
+.team dd{margin:0;font-weight:600;color:var(--ink);text-align:right}
+.team .ckt{margin:0;white-space:normal}
+.aw{background:#FFF1D6;color:#7A4D00;font-weight:600;padding:1px 4px}
+/* the good side of grey days */
+.vg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:32px}
+.vg figure{position:relative;overflow:hidden}
+.vg figure:first-child{grid-column:span 2;grid-row:span 2}
+.vg .zw,.vg img{width:100%;height:100%}
+.vg img{aspect-ratio:4/3;object-fit:cover}
+.vg figcaption{position:absolute;left:0;bottom:0;right:0;background:rgba(242,244,245,.94);color:var(--ink);font-size:14px;line-height:1.35;padding:7px 10px}
+@media(max-width:860px){.vg{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.vg figcaption{position:static;background:var(--l1)}}
+.psg{display:inline-grid;place-items:center;width:22px;height:22px;background:#1D70B8;color:#fff;font:800 15px/1 "Barlow",sans-serif;vertical-align:top;margin-left:6px}
+.s .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:24px}
+/* keep reading */
+.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:32px}
+.nx a{display:flex;flex-direction:column;background:var(--l1);text-decoration:none;color:var(--body);transition:transform .25s,box-shadow .25s}
+.nx a:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.nx img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.nx a>div{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.nx small{font-size:14px;color:var(--mute)}
+.nx h3{font-size:22px;font-weight:500;margin-top:2px}
+.nx p{font-size:16px;margin-top:4px}
+.nx .go{margin-top:auto;padding-top:12px;color:var(--teal-ink);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.nx .go svg{width:16px;height:16px;transition:transform .2s}
+.nx a:hover .go svg{transform:translateX(4px)}
+@media(max-width:860px){.nx{grid-template-columns:1fr}.nx img{aspect-ratio:16/9}}
+/* side panel: set the weather */
+.wx .h p{font-size:14px}
+.wxf{padding:14px 20px 0}
+.fld2+.fld2{margin-top:14px}
+.fld2 label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;font-size:15px;color:var(--ink)}
+.fld2 output{font-weight:600;font-size:21px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fld2 input[type=range]{width:100%;margin:6px 0 0;accent-color:var(--teal-ink);height:28px}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.wxf .cnote{margin-top:10px;font-size:13px;color:var(--mute);line-height:1.4}
+.wxf h3{margin-top:14px;font-size:15px;font-weight:600}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:8px}
+.pre button{font:500 15px/1.2 "Barlow",sans-serif;background:var(--l1);color:var(--ink);border:0;padding:8px 10px;min-height:40px;text-align:left;cursor:pointer;transition:transform .2s}
+.pre button:hover{transform:translateY(-1px)}
+.pre button.on{background:var(--navy);color:#fff}
+.pre button:last-child:nth-child(odd){grid-column:1/-1}
+.rdg{margin:16px 20px 20px;background:var(--navy);display:grid;grid-template-columns:1fr 1fr}
+.rdg div{padding:9px 12px;border-top:1px solid #2A4458}
+.rdg div:nth-child(-n+2){border-top:0}
+.rdg div:nth-child(odd){border-right:1px solid #2A4458}
+.rdg span{display:block;font-size:13px;color:#B9C6D0}
+.rdg b{display:block;color:#fff;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.25}
+.rdg .hot b{color:#FF8F87}
+.rdg h3{grid-column:1/-1;color:var(--teal);font-size:15px;font-weight:600;padding:10px 12px 2px}
+.side{margin-top:16px;font-weight:600;color:var(--teal-ink)}
+@media(max-width:1056px){.side{display:none}#slot-m{margin-top:24px}}
+/* closing band */
+.view{background:var(--navy);color:#C9D6DF}
+.view .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;padding-block:64px}
+.view .tag{font-size:15px;color:#B9C6D0}
+.view h2{color:#fff;font-size:clamp(28px,3vw,40px);line-height:1.2;font-weight:300;margin-top:6px}
+.view p.in{margin-top:14px;font-size:18px}
+.view p.in b{color:#fff;font-weight:500}
+.view .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
+.view .acts .b{flex:1 1 220px}
+.view h3{color:#fff;font-size:20px;font-weight:600;margin-bottom:12px}
+.ul{list-style:none;margin:0;padding:0;border-top:1px solid #2A4458}
+.ul a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 0;border-bottom:1px solid #2A4458;color:#fff;text-decoration:none;font-size:18px}
+.ul a svg{width:18px;height:18px;flex:none;color:var(--teal);transition:transform .2s}
+.ul a:hover svg{transform:translateX(4px)}
+@media(max-width:860px){.view .w{grid-template-columns:1fr;gap:40px;padding-block:48px}}
+@media(max-width:672px){.rib span{display:none}}
+@media(prefers-reduced-motion:reduce){.ac-fly,.fr .fill,.fr .now,.chip{transition:none}}
+</style>
+</head>
+<body>
+<div class="rib"><div class="w"><a href="index.html">All designs</a><span>Preview: weather and will it fly in the version B design</span><a href="visitor-planning-guides.html">Planning guides</a></div></div>
+
+<section class="hero" aria-label="Weather and will it fly?">
+  <div class="ph">
+    <img src="img/weather/jet-grey-cloud.jpg" alt="A large military jet flying under a grey cloud base">
+    <p><a href="https://www.ukairshowguide.co.uk/">Home</a> / <a href="https://www.ukairshowguide.co.uk/visitorplanningguides">Planning guides</a> / Weather and will it fly?</p>
+  </div>
+  <div class="pn">
+    <div class="who"><p class="tag">Planning guide, stop 3 of 13</p></div>
+    <div>
+      <h1>Weather and will it fly?</h1>
+      <p class="sub">What really happens when the cloud comes in, and why you should still go</p>
+      <p class="lead" style="margin-top:14px">The weather decides more about an airshow than anything else, but not in the way most people expect. <b>Shows go ahead in the rain. What changes is the shape of the flying.</b></p>
+    </div>
+    <dl class="kf" aria-label="Key details">
+      <div><dt>Cancelled for rain</dt><dd><b>Very rarely</b></dd></div>
+      <div><dt>Red Arrows full show</dt><dd>Cloud above 5,500 ft</dd></div>
+      <div><dt>Most weather dependent</dt><dd>Warbird and vintage shows</dd></div>
+      <div><dt>Pack for</dt><dd>Sun and rain, same day</dd></div>
+    </dl>
+    <div class="acts">
+      <a class="b pri" href="#tool">Will it fly today? {{ARROW}}</a>
+      <a class="b ter" href="#shape">Rain and cloud {{DOWN}}</a>
+      <a class="b sec" href="#limits">Pilot limits {{ARROW}}</a>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="On this page"><div class="w">
+  <a href="#shape">Rain and cloud</a><a href="#tool">Will it fly today?</a><a href="#limits">Pilot limits</a><a href="#airfield">The airfield</a><a href="#warbirds">Warbird shows</a><a href="#positives">Good side of grey days</a><a href="#more">Keep reading</a>
+</div></nav>
+
+<div class="w pg">
+<main>
+  <section class="s" id="shape">
+    <h2>Rain does not cancel a show, cloud shapes it</h2>
+    <p class="st">What to expect when the weather is poor</p>
+    <p class="say">Here is the thing most first time visitors do not know. <b>Airshows are very rarely cancelled for rain.</b></p>
+    <div class="txt" style="margin-top:28px;max-width:66ch">
+      <p>The gates open, the static show is there, the stalls are open and the flying goes ahead as far as the weather allows.</p>
+      <p>What changes is the shape of the flying. Every pilot and team has limits for how high the cloud is and how far they can see. With plenty of clear sky above you get the full show, with loops and vertical climbs. Lower down you get a rolling show, with everything kept under the cloud. Lower still you get a flat show of passes and formation changes. Below that, the jets stay on the ground and the organisers shuffle the programme around.</p>
+      <p>So a grey day usually still has flying, just lower and closer. Some people actually prefer it, as the aircraft spend more time in front of you and less time at the top of a loop.</p>
+    </div>
+    <div class="tiles t3 shp">
+      <div class="tile" style="--c:#0E7C78"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#A9CDE8"/><rect x="0" y="0" width="320" height="38" fill="#C9D0D6"/><ellipse cx="-10" cy="30" rx="30" ry="14" fill="#E8ECEF"/><ellipse cx="24" cy="25" rx="37" ry="19" fill="#E8ECEF"/><ellipse cx="58" cy="20" rx="44" ry="16" fill="#E8ECEF"/><ellipse cx="92" cy="30" rx="35" ry="21" fill="#E8ECEF"/><ellipse cx="126" cy="25" rx="42" ry="18" fill="#E8ECEF"/><ellipse cx="160" cy="20" rx="33" ry="15" fill="#E8ECEF"/><ellipse cx="194" cy="30" rx="40" ry="20" fill="#E8ECEF"/><ellipse cx="228" cy="25" rx="31" ry="17" fill="#E8ECEF"/><ellipse cx="262" cy="20" rx="38" ry="14" fill="#E8ECEF"/><ellipse cx="296" cy="30" rx="45" ry="19" fill="#E8ECEF"/><ellipse cx="330" cy="25" rx="36" ry="16" fill="#E8ECEF"/><rect x="0" y="34" width="320" height="6" fill="#8F9AA3" opacity=".8"/><line x1="0" x2="320" y1="41" y2="41" stroke="#D74949" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M -10 168 L 150 168 A 54 54 0 1 1 150 60 A 54 54 0 1 1 150 168 L 330 168" fill="none" stroke="#D74949" stroke-width="3.2" stroke-linecap="round" transform="translate(0,-5)" opacity=".9"/><path d="M -10 168 L 150 168 A 54 54 0 1 1 150 60 A 54 54 0 1 1 150 168 L 330 168" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" transform="translate(0,0)" opacity=".9"/><path d="M -10 168 L 150 168 A 54 54 0 1 1 150 60 A 54 54 0 1 1 150 168 L 330 168" fill="none" stroke="#1C3F94" stroke-width="3.2" stroke-linecap="round" transform="translate(0,5)" opacity=".9"/><rect x="0" y="184" width="320" height="16" fill="#5E7F48"/></svg><div><span class="ck">Cloud above 5,500 ft</span><h3>Full show</h3><p>Loops, vertical breaks and the big formation shapes. This is the day everyone hopes for.</p></div></div>
+      <div class="tile" style="--c:#6950A1"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#A9CDE8"/><rect x="0" y="0" width="320" height="78" fill="#C9D0D6"/><ellipse cx="-10" cy="70" rx="30" ry="14" fill="#E8ECEF"/><ellipse cx="24" cy="65" rx="37" ry="19" fill="#E8ECEF"/><ellipse cx="58" cy="60" rx="44" ry="16" fill="#E8ECEF"/><ellipse cx="92" cy="70" rx="35" ry="21" fill="#E8ECEF"/><ellipse cx="126" cy="65" rx="42" ry="18" fill="#E8ECEF"/><ellipse cx="160" cy="60" rx="33" ry="15" fill="#E8ECEF"/><ellipse cx="194" cy="70" rx="40" ry="20" fill="#E8ECEF"/><ellipse cx="228" cy="65" rx="31" ry="17" fill="#E8ECEF"/><ellipse cx="262" cy="60" rx="38" ry="14" fill="#E8ECEF"/><ellipse cx="296" cy="70" rx="45" ry="19" fill="#E8ECEF"/><ellipse cx="330" cy="65" rx="36" ry="16" fill="#E8ECEF"/><rect x="0" y="74" width="320" height="6" fill="#8F9AA3" opacity=".8"/><line x1="0" x2="320" y1="81" y2="81" stroke="#D74949" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M -10 168 C 70 168 100 112 160 106 C 220 112 250 168 330 168" fill="none" stroke="#D74949" stroke-width="3.2" stroke-linecap="round" transform="translate(0,-5)" opacity=".9"/><path d="M -10 168 C 70 168 100 112 160 106 C 220 112 250 168 330 168" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" transform="translate(0,0)" opacity=".9"/><path d="M -10 168 C 70 168 100 112 160 106 C 220 112 250 168 330 168" fill="none" stroke="#1C3F94" stroke-width="3.2" stroke-linecap="round" transform="translate(0,5)" opacity=".9"/><rect x="0" y="184" width="320" height="16" fill="#5E7F48"/></svg><div><span class="ck">Cloud from 2,500 to 5,500 ft</span><h3>Rolling show</h3><p>The loops come out and wingovers and rolls go in. Still a full length display, just a lower one.</p></div></div>
+      <div class="tile" style="--c:#4E5E6E"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#A9CDE8"/><rect x="0" y="0" width="320" height="118" fill="#C9D0D6"/><ellipse cx="-10" cy="110" rx="30" ry="14" fill="#E8ECEF"/><ellipse cx="24" cy="105" rx="37" ry="19" fill="#E8ECEF"/><ellipse cx="58" cy="100" rx="44" ry="16" fill="#E8ECEF"/><ellipse cx="92" cy="110" rx="35" ry="21" fill="#E8ECEF"/><ellipse cx="126" cy="105" rx="42" ry="18" fill="#E8ECEF"/><ellipse cx="160" cy="100" rx="33" ry="15" fill="#E8ECEF"/><ellipse cx="194" cy="110" rx="40" ry="20" fill="#E8ECEF"/><ellipse cx="228" cy="105" rx="31" ry="17" fill="#E8ECEF"/><ellipse cx="262" cy="100" rx="38" ry="14" fill="#E8ECEF"/><ellipse cx="296" cy="110" rx="45" ry="19" fill="#E8ECEF"/><ellipse cx="330" cy="105" rx="36" ry="16" fill="#E8ECEF"/><rect x="0" y="114" width="320" height="6" fill="#8F9AA3" opacity=".8"/><line x1="0" x2="320" y1="121" y2="121" stroke="#D74949" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M -10 160 L 330 160" fill="none" stroke="#D74949" stroke-width="3.2" stroke-linecap="round" transform="translate(0,-5)" opacity=".9"/><path d="M -10 160 L 330 160" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" transform="translate(0,0)" opacity=".9"/><path d="M -10 160 L 330 160" fill="none" stroke="#1C3F94" stroke-width="3.2" stroke-linecap="round" transform="translate(0,5)" opacity=".9"/><path d="M 330 140 L -10 140" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-dasharray="2 6" stroke-linecap="round" opacity=".8"/><rect x="0" y="184" width="320" height="16" fill="#5E7F48"/></svg><div><span class="ck">Cloud from 1,000 to 2,500 ft</span><h3>Flat show</h3><p>Fast passes, crossovers and formation changes along the display line. Loud, close and great for photos.</p></div></div>
+    </div>
+    <p class="note"><b>In plain terms.</b> The heights on these cards are the ones the Red Arrows use. Other teams set their own. Pack for rain, come anyway and you will almost always see flying.</p>
+  </section>
+
+  <section class="s" id="tool">
+    <h2>Will it fly today?</h2>
+    <p class="st">Set the forecast and see what kind of display to expect</p>
+    <p class="in">Airshows do not get cancelled by rain, they get shaped by cloud. <b>Slide the cloud base down and watch the display change from a full show to a rolling show to a flat show, and see which aircraft are still likely to display.</b> Use the morning forecast for your show and you will know what to expect before the first engine starts.</p>
+    <h3 class="sh">The crowd's eye view</h3>
+    <p class="mu">You are standing on the crowd line looking out at the display line. The tape on the left reads height above the airfield, the cloud deck sits at the base you set, and the strip on the right shows which shape of show the Red Arrows would fly under it.</p>
+    <div class="skybox">
+<svg id="sky" viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="skytitle">
+          <title id="skytitle">Side view of the display sky with cloud base and show thresholds</title>
+          <defs>
+            <clipPath id="skyclip"><rect x="0" y="0" width="1000" height="480"/></clipPath>
+            <path id="p-typhoon" d="M -140 330 L 1140 330"/>
+            <path id="p-ra" d="M -200 330 L 1260 330"/>
+            <path id="p-spit" d="M -140 356 Q 300 356 500 338 Q 700 322 1140 346"/>
+            <linearGradient id="spitTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E7B4F"/><stop offset=".6" stop-color="#4C5A36"/><stop offset="1" stop-color="#36412A"/></linearGradient>
+            <linearGradient id="spitBelly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FB6C8"/><stop offset="1" stop-color="#7A93A8"/></linearGradient>
+            <g id="typhoonPov"><image href="img/weather/sp-typhoon.png" x="-56" y="-15.4" width="112" height="30.8" preserveAspectRatio="xMidYMid meet"/></g>
+            <g id="hawkPov"><image href="img/weather/sp-hawk.png" x="-38" y="-11" width="76" height="22" preserveAspectRatio="xMidYMid meet"/></g>
+            <g id="a400Pov"><image href="img/weather/sp-a400.png" x="-62" y="-17.4" width="124" height="34.7" preserveAspectRatio="xMidYMid meet"/></g>
+            <g id="spitPov"><image href="img/weather/sp-spitfire.png" x="-36" y="-31" width="72" height="62" preserveAspectRatio="xMidYMid meet"/></g>
+            <linearGradient id="skyBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F8FC6"/><stop offset=".55" stop-color="#9CC8E6"/><stop offset="1" stop-color="#E3F0F7"/></linearGradient>
+            <linearGradient id="skyGrey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E99A2"/><stop offset="1" stop-color="#D3D8DC"/></linearGradient>
+            <linearGradient id="hazeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBD1D5" stop-opacity=".55"/><stop offset=".78" stop-color="#D6DBDE" stop-opacity="1"/><stop offset="1" stop-color="#D6DBDE" stop-opacity=".2"/></linearGradient>
+            <linearGradient id="deckFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9ECEE"/><stop offset=".8" stop-color="#C7CDD2"/><stop offset="1" stop-color="#A9B2B9"/></linearGradient>
+            <radialGradient id="puff" cx=".5" cy=".32" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E6E9EC"/><stop offset="1" stop-color="#C3CAD0"/></radialGradient>
+            <radialGradient id="puffDark" cx=".5" cy=".25" r=".75"><stop offset="0" stop-color="#A9B2BA"/><stop offset="1" stop-color="#76828C"/></radialGradient>
+            <filter id="cloudSoft" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter>
+            <filter id="smoke" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="2.4"/></filter>
+            <filter id="smoke2" x="-10%" y="-300%" width="120%" height="700%"><feGaussianBlur stdDeviation="6"/></filter>
+            <linearGradient id="smR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#D74949" stop-opacity=".95"/><stop offset=".5" stop-color="#D74949" stop-opacity=".55"/><stop offset="1" stop-color="#D74949" stop-opacity="0"/></linearGradient>
+            <linearGradient id="smW" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".98"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+            <linearGradient id="smB" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#1C3F94" stop-opacity=".95"/><stop offset=".5" stop-color="#1C3F94" stop-opacity=".55"/><stop offset="1" stop-color="#1C3F94" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="1000" height="480" fill="url(#skyBlue)"/>
+          <rect id="overcast" x="0" y="0" width="1000" height="480" fill="url(#skyGrey)" opacity="0"/>
+          <g clip-path="url(#skyclip)">
+            <g id="horizon">
+              <path d="M 0 404 C 90 392 170 396 250 388 C 330 381 420 394 520 386 C 620 379 700 390 800 384 C 880 380 950 389 1000 386 L 1000 424 L 0 424 Z" fill="#8FA7A0"/>
+              <path d="M 0 412 Q 30 398 60 410 Q 85 396 118 409 Q 150 399 178 411 Q 214 395 246 410 Q 280 401 312 412 L 312 424 L 0 424 Z" fill="#5F7A63"/>
+              <path d="M 640 412 Q 676 397 708 410 Q 740 400 770 411 Q 806 396 840 410 Q 874 399 906 411 Q 944 398 980 410 L 1000 409 L 1000 424 L 640 424 Z" fill="#5F7A63"/>
+              <g fill="#7D8A91"><rect x="380" y="398" width="96" height="26"/><path d="M 380 398 Q 428 382 476 398 Z"/><rect x="492" y="404" width="64" height="20"/><path d="M 492 404 Q 524 393 556 404 Z"/></g>
+              <rect x="572" y="392" width="3" height="32" fill="#6B777E"/><rect x="566" y="388" width="15" height="6" fill="#D74949"/>
+            </g>
+            <rect id="haze" x="0" y="0" width="1000" height="480" fill="url(#hazeG)" opacity="0"/>
+            <g id="cloud-layer">
+              <rect id="cloud-rect" x="0" y="-600" width="1000" height="600" fill="url(#deckFill)"/>
+              <g id="cloud-puffs" filter="url(#cloudSoft)"></g>
+              <g id="cloud-under" filter="url(#cloudSoft)" opacity=".92"></g>
+            </g>
+          </g>
+          <g id="bands" font-family="Barlow,Arial,sans-serif"></g>
+          <g id="ladder" font-family="Barlow,Arial,sans-serif"><rect x="0" y="0" width="66" height="430" fill="#13293C" opacity=".88"/></g>
+          
+          <g id="thresholds" font-family="Barlow,Arial,sans-serif" font-size="13" font-weight="600"></g>
+          <g id="baseline">
+            <line id="base-line" x1="66" x2="904" y1="173" y2="173" stroke="#D74949" stroke-width="2" stroke-dasharray="3 5"/>
+            <g id="base-ptr"><path d="M 0 -13 L 58 -13 L 70 0 L 58 13 L 0 13 Z" fill="#D74949"/><text id="base-tag" x="30" y="5" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">4,500</text></g>
+          </g>
+          <g id="stage">
+            <g id="ac-ra" class="ac-fly"><g transform="translate(0,0)"><rect x="-330" y="-2.6" width="310" height="5.2" fill="url(#smW)" filter="url(#smoke)"/><rect x="-330" y="-6" width="290" height="12" fill="url(#smW)" opacity=".35" filter="url(#smoke2)"/></g><g transform="translate(-36,-11)"><rect x="-330" y="-2.6" width="310" height="5.2" fill="url(#smR)" filter="url(#smoke)"/><rect x="-330" y="-6" width="290" height="12" fill="url(#smR)" opacity=".35" filter="url(#smoke2)"/></g><g transform="translate(-36,11)"><rect x="-330" y="-2.6" width="310" height="5.2" fill="url(#smB)" filter="url(#smoke)"/><rect x="-330" y="-6" width="290" height="12" fill="url(#smB)" opacity=".35" filter="url(#smoke2)"/></g><g transform="translate(-72,-22)"><rect x="-330" y="-2.6" width="310" height="5.2" fill="url(#smR)" filter="url(#smoke)"/><rect x="-330" y="-6" width="290" height="12" fill="url(#smR)" opacity=".35" filter="url(#smoke2)"/></g><g transform="translate(-72,0)"><rect x="-330" y="-2.6" width="310" height="5.2" fill="url(#smW)" filter="url(#smoke)"/><rect x="-330" y="-6" width="290" height="12" fill="url(#smW)" opacity=".35" filter="url(#smoke2)"/></g><g transform="translate(-72,22)"><rect x="-330" y="-2.6" width="310" height="5.2" fill="url(#smB)" filter="url(#smoke)"/><rect x="-330" y="-6" width="290" height="12" fill="url(#smB)" opacity=".35" filter="url(#smoke2)"/></g><g transform="translate(-108,-11)"><rect x="-330" y="-2.6" width="310" height="5.2" fill="url(#smR)" filter="url(#smoke)"/><rect x="-330" y="-6" width="290" height="12" fill="url(#smR)" opacity=".35" filter="url(#smoke2)"/></g><g transform="translate(-108,11)"><rect x="-330" y="-2.6" width="310" height="5.2" fill="url(#smB)" filter="url(#smoke)"/><rect x="-330" y="-6" width="290" height="12" fill="url(#smB)" opacity=".35" filter="url(#smoke2)"/></g><g transform="translate(-144,0)"><rect x="-330" y="-2.6" width="310" height="5.2" fill="url(#smW)" filter="url(#smoke)"/><rect x="-330" y="-6" width="290" height="12" fill="url(#smW)" opacity=".35" filter="url(#smoke2)"/></g><use href="#hawkPov" transform="translate(-144,0) scale(.66)"/><use href="#hawkPov" transform="translate(-108,11) scale(.66)"/><use href="#hawkPov" transform="translate(-108,-11) scale(.66)"/><use href="#hawkPov" transform="translate(-72,22) scale(.66)"/><use href="#hawkPov" transform="translate(-72,0) scale(.66)"/><use href="#hawkPov" transform="translate(-72,-22) scale(.66)"/><use href="#hawkPov" transform="translate(-36,11) scale(.66)"/><use href="#hawkPov" transform="translate(-36,-11) scale(.66)"/><use href="#hawkPov" transform="translate(0,0) scale(.66)"/></g>
+            <g id="ac-heart" class="ac-fly">
+              <path id="hs-l" d="M 500 392 C 470 372 360 300 360 222 C 360 172 400 148 432 148 C 468 148 494 172 500 200" fill="none" stroke="#D74949" stroke-width="7" stroke-linecap="round" filter="url(#smoke)" opacity=".92"/>
+              <path id="hs-r" d="M 500 392 C 530 372 640 300 640 222 C 640 172 600 148 568 148 C 532 148 506 172 500 200" fill="none" stroke="#D74949" stroke-width="7" stroke-linecap="round" filter="url(#smoke)" opacity=".92"/>
+              <path id="hs-a" d="M -80 418 L 1080 132" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" filter="url(#smoke)" opacity=".95"/>
+              <g id="hj-1"><use href="#hawkPov" transform="scale(.7)"/></g>
+              <g id="hj-2"><use href="#hawkPov" transform="scale(.7)"/></g>
+              <g id="hj-3"><use href="#hawkPov" transform="scale(.7)"/></g>
+            </g>
+            <g id="ac-typhoon" class="ac-fly"><use href="#typhoonPov"/></g>
+            <g id="ac-a400" class="ac-fly"><use href="#a400Pov"/></g>
+            <g id="ac-spit" class="ac-fly"><use href="#spitPov"/></g>
+          </g>
+          <g id="caption" font-family="Barlow,Arial,sans-serif" transform="translate(74,8)">
+            <rect id="caption-bg" x="0" y="0" width="300" height="26" fill="#13293C"/>
+            <text id="caption-text" x="12" y="18" font-size="14" font-weight="600" fill="#FFFFFF">Now flying</text>
+          </g>
+          <g id="ground">
+            <rect x="0" y="424" width="1000" height="56" fill="#5E7F48"/>
+            <rect x="0" y="424" width="1000" height="9" fill="#7B8086"/>
+            <line x1="0" x2="1000" y1="428.5" y2="428.5" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="22 16" opacity=".85"/>
+            <rect x="0" y="446" width="1000" height="3" fill="#E8C547"/>
+            <g id="crowd" fill="#13293C"></g>
+            <text x="12" y="470" font-family="Barlow,Arial,sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Crowd line</text>
+            <text x="988" y="470" text-anchor="end" font-family="Barlow,Arial,sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Display line</text>
+          </g>
+        </svg>
+    </div>
+    <p class="swipe">Swipe the sky sideways to see the display bands on the right.</p>
+    <div class="lgd">
+      <span><i class="red"></i>Your cloud base</span>
+      <span><i></i>Where the shape of the show changes</span>
+      <span>The far trees and hangars fade out as visibility drops</span>
+    </div>
+    <p class="side">Set the cloud base and visibility in the panel at the side.</p>
+    <div id="slot-m"></div>
+    <div class="res roll" id="res" aria-live="polite">
+      <span class="tag" id="r-tag">Rolling show</span>
+      <h3 id="r-title">Expect a <span>rolling show</span></h3>
+      <p id="r-text"></p>
+      <p class="cam"><b>For your camera.</b> <span id="r-cam"></span></p>
+    </div>
+    <h3 class="sh" id="fleet-h">Who is likely to display</h3>
+    <p class="mu">Each line runs from the ground on the left to 8,000 ft on the right. The marks show the cloud base each shape of display needs, the red line is the base you have set, and anything to the right of the red line stays on the ground.</p>
+    <div class="flt" id="fleet"></div>
+    <h3 class="sh" id="photo">What photographers can expect</h3>
+    <p class="mu">Each shape of show puts the aircraft in a different part of the sky, and that changes your lens, your shutter speed and where you stand. The box that matches your reading is marked in teal.</p>
+    <div class="pgr" id="photo-grid"></div>
+    <p class="note"><b>I would suggest</b> checking the show's official Facebook page or X account from about 09:00 on the day. The Flying Display Director makes the call with each pilot, using the weather at height over the airfield, and it can change by the hour. The numbers here are a guide to help you plan, not the limits for any one show on the day.</p>
+    <p class="tnote">Cloud base here means the cloud ceiling: the height above the airfield of the lowest cloud covering more than half of the sky. Full, rolling and flat are the three shapes of a fast jet or formation display. A full show has loops and vertical manoeuvres, a rolling show keeps everything below the cloud with rolls and wingovers, and a flat show is passes and formation changes at low level. The minimum in the rules for a jet or piston formation display is a 1,000 ft cloud ceiling with 5 km visibility, and a full aerobatic jet formation needs at least 1,500 ft before the team's own higher limits come in.</p>
+  </section>
+
+  <section class="s" id="limits">
+    <h2>The limits the pilots work to</h2>
+    <p class="st">What the rules say, and what the teams add on top</p>
+    <div class="txt" style="margin-top:24px;max-width:66ch">
+      <p>Civilian flying displays in the UK run under rules set by the Civil Aviation Authority, and military aircraft and airfields have their own rules. Both use the same minimum heights. <b>There are minimum weather conditions that nobody can fly below, and each team and pilot then sets higher limits of their own.</b></p>
+      <p>The number that matters most is the cloud ceiling. That is the height above the airfield of the lowest cloud that covers more than half of the sky. A few scattered clouds at 1,500 ft on an otherwise blue day do not count, so please do not panic if you see some low puffs on the drive in.</p>
+      <p>The person who makes the call on the day is the Flying Display Director, working with each pilot. I would advise you not to write a display off just because it looks grey from the car park, as the decision is made on the weather at height and it can change by the hour.</p>
+    </div>
+    <table class="mins" aria-label="Minimum weather for a flying display">
+      <thead><tr><th scope="col">The minimums in the rules</th><th scope="col">Cloud ceiling</th><th scope="col">Visibility</th></tr></thead>
+      <tbody>
+        <tr><td><span class="nm">Jet formations, full aerobatics</span><span class="ty">The lowest allowed for a team like the Red Arrows, before their own limits</span></td><td class="n">1,500 ft</td><td class="n">5 km</td></tr>
+        <tr><td><span class="nm">Solo aircraft, full aerobatics</span><span class="ty">A solo jet or a Spitfire looping</span></td><td class="n">1,000 ft</td><td class="n">5 km</td></tr>
+        <tr><td><span class="nm">Formations, flypasts and flat shows</span><span class="ty">Passes and formation changes</span></td><td class="n">1,000 ft</td><td class="n">5 km</td></tr>
+        <tr><td><span class="nm">Solo flypasts and gentle displays</span><span class="ty">No aerobatics</span></td><td class="n">500 ft</td><td class="n">5 km</td></tr>
+        <tr><td><span class="nm">Helicopters, solo flypasts and role demos</span><span class="ty">Also slow aircraft and jump jets in the hover</span></td><td class="n">500 ft</td><td class="n">1,500 m</td></tr>
+      </tbody>
+    </table>
+    <div class="tiles t2 teams">
+      <div class="tile team" style="--c:#D74949"><h3>Red Arrows</h3><dl><div><dt>Full looping display</dt><dd>Cloud above 5,500 ft</dd></div><div><dt>Rolling display</dt><dd>2,500 to 5,500 ft</dd></div><div><dt>Flat display</dt><dd>Below 2,500 ft, down to about 1,000 ft</dd></div></dl></div>
+      <div class="tile team" style="--c:#0E7C78"><h3>RAF Typhoon</h3><dl><div><dt>Display shapes</dt><dd>Full, rolling and flat versions</dd></div><div><dt>Display height</dt><dd>Down to 500 ft</dd></div></dl></div>
+      <div class="tile team" style="--c:#6950A1"><h3>RAF Falcons parachute team</h3><dl><div><dt>Full show exit</dt><dd>Above 7,000 ft</dd></div><div><dt>Low show</dt><dd>Drop from at least 2,500 ft</dd></div><div><dt>Wind</dt><dd>Checked before every jump</dd></div></dl></div>
+      <div class="tile team" style="--c:#4E5E6E"><h3>Spitfires and warbirds</h3><dl><div><dt>Cloud for a loop</dt><dd><span class="ckt">Awaiting official confirmation</span></dd></div><div><dt>Crosswind limit</dt><dd><span class="ckt">Awaiting official confirmation</span></dd></div><div><dt>Heavy rain</dt><dd>Usually grounded</dd></div></dl></div>
+    </div>
+    <p class="note"><b>I would suggest</b> looking at the cloud base and visibility on the forecast for the airfield, not the nearest town, and checking the show's own social pages from about 09:00 on the day. That is where the changes to the programme are posted first.</p>
+    <div class="nums">
+      <div><b>5,500</b><span>ft cloud base for the Red Arrows full looping display</span></div>
+      <div><b>1,500</b><span>ft ceiling and 5 km, the minimum for jet formations and full aerobatics</span></div>
+      <div><b data-cu>500</b><span>ft ceiling and 1,500 m for helicopters, solo flypasts and role demos</span></div>
+      <div><b><em>09:00</em></b><span>check the show's own social pages from about then</span></div>
+    </div>
+  </section>
+
+  <section class="s" id="airfield">
+    <h2>Why the airfield matters</h2>
+    <p class="st">Some sites make certain aircraft harder to display</p>
+    <div class="txt" style="margin-top:24px;max-width:66ch">
+      <p>Every airfield has its own quirks and they affect what you see. <b>Runway direction, the surface, the length and what is around the site all play a part.</b></p>
+      <p>A small grass airfield such as Old Warden or Little Gransden can only take lighter aircraft, so the big jets and transports fly their displays in from bases elsewhere. The Air Tattoo needs a big military runway for its heavy transports and bombers to land and sit on the static park. That is why it was held at RAF Fairford for so many years, and why it moves to MOD Boscombe Down, a long military test airfield, from 2027.</p>
+      <p>Wind is the big one. Aircraft take off and land into wind, so if the wind is blowing across the runway, called a crosswind, every landing is harder. Modern jets have wide limits. Vintage tail draggers with narrow undercarriages have very small ones, so a Spitfire or a Hurricane may be grounded by a crosswind that a Typhoon would not notice.</p>
+      <p>Seafront shows have no runway at all. The aircraft fly in from an airfield nearby, so the weather there matters as much as the weather on the beach. Sea fog is the classic problem, and in hazy weather the sea and sky can merge into one, which pilots call the goldfish bowl effect. The town can be in sunshine while the display line out over the water is not safe to fly.</p>
+    </div>
+    <div class="tiles t3">
+      <div class="tile"><span class="mt" style="background:var(--teal-ink)">Surface</span><h3>Grass airfields</h3><p>Soft after heavy rain, which can stop heavier aircraft operating. Old Warden and Little Gransden are the ones to watch.</p></div>
+      <div class="tile"><span class="mt" style="background:var(--navy)">Wind</span><h3>Crosswinds</h3><p>Runway direction against the wind forecast tells you whether the warbirds will struggle. Each show page has the runway layout.</p></div>
+      <div class="tile"><span class="mt" style="background:#6950A1">Coast</span><h3>Sea fog and haze</h3><p>Seafront shows can lose the display line to fog or a hazy horizon while the town is clear. Check the coastal forecast, not just the town.</p></div>
+    </div>
+  </section>
+
+  <section class="s" id="warbirds">
+    <h2>Shows built around warbirds</h2>
+    <p class="st">The best flying on a good day, the most fragile on a bad one</p>
+    <div class="two rev">
+      <div class="txt">
+        <p>Duxford, Shuttleworth and the other historic shows are built around warbirds and vintage aircraft. On a fine day there is nothing like it. <b>On a poor day these are the shows most likely to lose items from the programme,</b> because the aircraft are old, light and irreplaceable, and their pilots fly to tighter limits.</p>
+        <p>Crosswinds are the main problem for landing, and each warbird has its own crosswind limit. <span class="aw">We are awaiting official confirmation. As soon as it is available, this will be updated.</span> Heavy rain is hard on fabric and wooden aircraft and on open cockpits. Low cloud takes away the height a loop needs. The organisers will juggle the programme, fly what can fly and hold back what cannot, so you will usually still see a show, just not quite the one in the programme.</p>
+        <p>Jets, helicopters and modern military aircraft are far more tolerant. Helicopters have some of the lowest weather limits of anything at a show, so a Chinook may still be able to display when the jets cannot.</p>
+      </div>
+      <figure><img class="zm" src="img/weather/warbirds-grey.jpg" alt="Three Second World War aircraft flying in a line against a grey sky" loading="lazy"></figure>
+    </div>
+    <p class="note"><b>I would suggest</b> that if you are travelling a long way for a particular warbird, you look at the forecast wind and cloud base a few days out, and keep a second show in mind. If you are going for the day out, go anyway. The ground show and the modern aircraft will carry it.</p>
+  </section>
+
+  <section class="s" id="positives">
+    <h2>The positives of poor weather</h2>
+    <p class="st">Why some of my favourite photographs came on grey days</p>
+    <div class="txt" style="margin-top:24px;max-width:66ch">
+      <p>Grey days have an upside. <b>A rolling or flat show keeps the aircraft lower and closer,</b> so you see more of them and hear more of them. A damp, heavy sky pulls vapour off the wings of a fast jet in a turn, which is one of the best sights at any show. Soft light has no harsh shadows, and a dark cloud behind a bright aircraft makes it stand out.</p>
+      <p>If you are bringing a camera, the photography hub has a weather section on settings for dull light, and the sun guide on each show page shows where the light will be if the cloud breaks.</p>
+    </div>
+    <div class="vg">
+      <figure><img class="zm" src="img/weather/vap-typhoon.jpg" alt="A Typhoon pulling hard with vapour streaming off its wings and the afterburners lit" loading="lazy"><figcaption>Damp air and a hard pull put vapour all over the wings.</figcaption></figure>
+      <figure><img class="zm" src="img/weather/vap-f35.jpg" alt="An F35 climbing with vapour wrapping its upper surfaces" loading="lazy"><figcaption>A grey sky is fine as long as the cloud is high enough.</figcaption></figure>
+      <figure><img class="zm" src="img/weather/vap-wings.jpg" alt="A fast jet rolling inverted with vapour over its back" loading="lazy"><figcaption>Damp days are the best ones for vapour over the back.</figcaption></figure>
+      <figure><img class="zm" src="img/weather/cloud-jet.jpg" alt="A Hornet climbing in front of a towering white cloud" loading="lazy"><figcaption>Bright white cloud makes a clean background.</figcaption></figure>
+      <figure><img class="zm" src="img/weather/cloud-b52.jpg" alt="A B52 flying low under a heavy grey cloud base" loading="lazy"><figcaption>A low cloud base still leaves room for a flypast.</figcaption></figure>
+    </div>
+    <div class="tiles t3">
+      <div class="tile"><span class="mt" style="background:var(--teal-ink)">Viewing</span><h3>Lower and closer</h3><p>Flat and rolling shows put the aircraft in front of you at low level for longer. Great for seeing detail.</p></div>
+      <div class="tile"><span class="mt" style="background:var(--navy)">Photography</span><h3>Vapour and condensation</h3><p>Humid air and hard turns give you vapour over the wings and sometimes a full cone. Fast jets only.</p></div>
+      <div class="tile"><span class="mt" style="background:#6950A1">Bonus</span><span class="psg" aria-hidden="true">P</span><h3>Thinner crowds</h3><p>Rain keeps some people at home. Easier parking, shorter queues and more room on the crowd line.</p></div>
+    </div>
+    <div class="acts"><a class="b pri" href="https://www.ukairshowguide.co.uk/airshow-photography-hub">Airshow Photography Hub {{ARROW}}</a></div>
+  </section>
+
+  <section class="s" id="more">
+    <h2>Keep reading</h2>
+    <div class="nx">
+      <a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack"><img class="zm" src="img/weather/next-what-to-pack.jpg" alt="" loading="lazy"><div><small>Next stop</small><h3>What to pack</h3><p>Top ten lists for every kind of show</p><span class="go">Read more {{ARROW}}</span></div></a>
+      <a href="https://www.ukairshowguide.co.uk/first-airshow-which-show"><img class="zm" src="img/weather/prev-which-show.jpg" alt="" loading="lazy"><div><small>Previous stop</small><h3>Which airshow suits you?</h3><p>Military, historic or seaside</p><span class="go">Read more {{ARROW}}</span></div></a>
+      <a href="https://www.ukairshowguide.co.uk/visitorplanningguides"><img class="zm" src="img/weather/all-guides.jpg" alt="" loading="lazy"><div><small>Every stop</small><h3>All 13 planning guides</h3><p>The whole day, stop by stop</p><span class="go">Read more {{ARROW}}</span></div></a>
+    </div>
+  </section>
+</main>
+
+<aside class="rail" id="slot-r">
+  <section class="stay wx" id="set" aria-label="Set the weather">
+    <div class="h"><h2>Set the weather</h2><p>Take both numbers from the forecast for the show site on the morning of the display.</p></div>
+    <div class="wxf">
+      <div class="fld2">
+        <label for="base">Cloud base of the main layer <output id="base-out" for="base">4,500 ft</output></label>
+        <input type="range" id="base" min="300" max="8000" step="100" value="4500">
+        <div class="scale"><span>300 ft</span><span>2,000</span><span>4,000</span><span>6,000</span><span>8,000 ft</span></div>
+      </div>
+      <div class="fld2">
+        <label for="vis">Visibility <output id="vis-out" for="vis">10 km</output></label>
+        <input type="range" id="vis" min="1" max="10" step="0.5" value="10">
+        <div class="scale"><span>1 km</span><span>5 km</span><span>10 km or more</span></div>
+      </div>
+      <p class="cnote">Only cloud covering more than half the sky counts, so a few low puffs on a blue day will not change the show.</p>
+      <h3>Or pick a typical day</h3>
+      <div class="pre" id="presets">
+        <button type="button" data-base="7500" data-vis="10">Clear summer sky</button>
+        <button type="button" data-base="4500" data-vis="10" class="on">Fair weather cloud</button>
+        <button type="button" data-base="2000" data-vis="7">Grey and low</button>
+        <button type="button" data-base="1200" data-vis="5">Drizzle</button>
+        <button type="button" data-base="700" data-vis="2">Sea fog</button>
+      </div>
+    </div>
+    <div class="rdg" aria-label="Current reading">
+      <h3>Your reading</h3>
+      <div><span>Cloud base</span><b id="k-base">4,500 ft</b></div>
+      <div><span>Visibility</span><b id="k-vis">10 km</b></div>
+      <div class="hot"><span>Display shape</span><b id="k-shape">Rolling show</b></div>
+      <div><span>Aircraft likely to fly</span><b id="k-count">5 of 6</b></div>
+    </div>
+  </section>
+</aside>
+</div>
+
+<section class="view" aria-label="My view"><div class="w">
+  <div>
+    <p class="tag">My view</p>
+    <h2>Check the forecast, then come anyway.</h2>
+    <p class="in"><b>Bring a waterproof and a sun hat in the same bag,</b> because you will probably need both. The flying adapts to the sky and the ground show carries on regardless. The only day I would think twice about is a long trip for one particular vintage aircraft in a strong crosswind.</p>
+    <div class="acts">
+      <a class="b pri" href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack">What to pack {{ARROW}}</a>
+      <a class="b inv" href="https://www.metoffice.gov.uk/" target="_blank" rel="noopener">Met Office forecasts {{OUT}}</a>
+    </div>
+  </div>
+  <div>
+    <h3>Useful links</h3>
+    <ul class="ul">
+      <li><a href="https://www.ukairshowguide.co.uk/visitorplanningguides">Planning guides {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/air-shows-guides">Find your airshow {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/uk-airshow-calendar">UK airshow calendar {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/airshow-photography-hub">Airshow Photography Hub {{ARROW}}</a></li>
+      <li><a href="https://www.metoffice.gov.uk/" target="_blank" rel="noopener">Met Office forecasts {{OUT}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/">The Big Guide to UK Airshows {{ARROW}}</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div class="small" style="padding-top:0"><p>The UK’s independent airshow guide. The Big Guide to UK Airshows is not affiliated with individual airshow organisers unless expressly stated. Arrangements, prices, aircraft, parking and facilities change from year to year, so please check the official airshow website before you travel.</p></div>
+</div></footer>
+
+<div class="pbar" id="pbar"><p><span>Your reading</span><b id="pbt">Rolling show</b></p><a class="b pri" href="#set">Change {{ARROW}}</a></div>
+
+<script>
+{
+/* All text and numbers are from the live weather and will it fly page. The will it fly tool below is the page's own,
+   with the same thresholds, aircraft limits, wording and flying sequence; only its look and its place on the page changed. */
+const $ = i => document.getElementById(i);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+(function(){
+  var FT_MAX=8000, Y_GROUND=430, Y_TOP=30;
+  function yFor(ft){return Y_GROUND-(ft/FT_MAX)*(Y_GROUND-Y_TOP);}
+  function fmt(n){return n.toLocaleString('en-GB');}
+  function visTxt(v){return v<5&&v%1?fmt(v*1000)+' m':v+' km';}
+
+  var fleet=[
+    {name:'Red Arrows',full:5500,roll:2500,flat:1000,vis:5,
+     text:'The team flies a full looping display when the cloud base is above 5,500 ft, a rolling display between 2,500 and 5,500 ft, and a flat display below 2,500 ft, which they will fly down to a base of around 1,000 ft.'},
+    {name:'Typhoon',full:5500,roll:2500,flat:1000,vis:5,
+     text:'The Typhoon Display Team has a full display plus rolling and flat versions for poorer weather, and works down to a display height of 500 ft. The cloud heights shown here are my estimate, as I have not found any published by the team.'},
+    {name:'Spitfire and warbirds',full:3000,roll:0,flat:1000,vis:5,
+     text:'Historic aircraft fly gentler shapes and need less height than the jets. The 3,000 ft mark here is my estimate, as I have not found one published officially. Wind matters more than cloud for these aircraft, which I cover further down the page.'},
+    {name:'Chinook and helicopters',full:1500,roll:0,flat:500,vis:1.5,
+     text:'Helicopters have some of the lowest weather limits of anything at a show. The minimum in the rules for a solo helicopter flypast or role demo is a 500 ft cloud ceiling and 1,500 m visibility, so they often fly when the jets cannot.'},
+    {name:'Transport aircraft',full:2500,roll:0,flat:1000,vis:5,
+     text:'The A400M and C-17 fly a sweeping display of steep turns and low passes. The 2,500 ft mark here is my estimate, as I have not found one published officially. Under lower cloud they will usually still give you a flypast.'},
+    {name:'Parachute display team',full:7000,roll:0,flat:2500,vis:5,labels:['Full show','','Low show'],
+     text:'The RAF Falcons leave the aircraft above 7,000 ft for their full show. Their low show brings the drop height down to a minimum of 2,500 ft, so below that the jump is very unlikely to go ahead.'}
+  ];
+
+
+  // Build altitude scale and threshold lines
+  var lad=$('ladder');
+  for(var ft=0;ft<=8000;ft+=250){
+    var y=yFor(ft), major=ft%1000===0, mid=ft%500===0;
+    if(y<4) continue;
+    lad.insertAdjacentHTML('beforeend','<line x1="'+(major?44:mid?52:58)+'" x2="66" y1="'+y+'" y2="'+y+'" stroke="#BFE8E6" stroke-width="'+(major?1.6:1)+'" opacity="'+(major?.9:.55)+'"/>'+(major&&ft>0?'<text x="40" y="'+(y+4.5)+'" text-anchor="end" font-size="13" font-weight="600" fill="#FFFFFF">'+(ft/1000)+',000</text>':''));
+  }
+  lad.insertAdjacentHTML('beforeend','<text x="33" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#32B4AF">Feet</text>');
+  var th=$('thresholds');
+  [[5500,'Loops need clear air above 5,500 ft'],[2500,'Rolling show from 2,500 ft'],[1000,'Flat show down to 1,000 ft']].forEach(function(t){
+    var y=yFor(t[0]);
+    th.insertAdjacentHTML('beforeend','<line x1="66" x2="904" y1="'+y+'" y2="'+y+'" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="6 7" opacity=".75"/><text x="896" y="'+(y-6)+'" text-anchor="end" font-size="12.5" font-weight="700" fill="#13293C" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round">'+t[1]+'</text>');
+  });
+  var bandDefs=[['full','Full',8000,5500,'#32B4AF'],['roll','Rolling',5500,2500,'#6950A1'],['flat','Flat',2500,1000,'#4E5E6E'],['none','Limited',1000,0,'#D74949']];
+  var bandsEl=$('bands');
+  bandsEl.innerHTML='<rect x="904" y="0" width="96" height="430" fill="#13293C" opacity=".88"/>'+bandDefs.map(function(b){
+    var y1=yFor(b[2]), y2=yFor(b[3]), h=y2-y1;
+    return '<g class="band" data-k="'+b[0]+'"><rect x="910" y="'+(y1+3)+'" width="84" height="'+(h-6)+'" fill="'+b[4]+'"/><text x="952" y="'+(b[0]==='none'?y1+19:y1+h/2+5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">'+b[1]+'</text></g>';
+  }).join('');
+  // Cloud deck: soft puffs along the underside, built once and moved to the base
+  function rnd(i){var x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x);}
+  var underEl=$('cloud-under'), puffs=$('cloud-puffs'), uh='', ph='';
+  for(var i=0;i<26;i++){var cx=-20+i*42+rnd(i)*20, rx=30+rnd(i+40)*24, ry=5+rnd(i+80)*5;uh+='<ellipse cx="'+cx.toFixed(1)+'" cy="'+(-4+rnd(i+9)*5).toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" fill="url(#puffDark)"/>';}
+  uh='<rect x="-20" y="-16" width="1040" height="12" fill="#8F9AA3"/>'+uh;
+  for(var j=0;j<30;j++){var px=-30+j*36+rnd(j+200)*24, pr=20+rnd(j+300)*26;ph+='<ellipse cx="'+px.toFixed(1)+'" cy="'+(-22-rnd(j+400)*30).toFixed(1)+'" rx="'+(pr*1.35).toFixed(1)+'" ry="'+pr.toFixed(1)+'" fill="url(#puff)"/>';}
+  underEl.innerHTML=uh; puffs.innerHTML=ph;
+
+  // Crowd silhouettes
+  var crowd=$('crowd'), ch='';
+  for(var i=0;i<31;i++){
+    var x=84+i*26.5+((i*7)%9), h=22+((i*5)%7), w=10+((i*3)%4);
+    ch+='<circle cx="'+x+'" cy="'+(432-h)+'" r="5"/><rect x="'+(x-w/2)+'" y="'+(436-h)+'" width="'+w+'" height="'+(h-4)+'"/>';
+    if(i%6===2){ch+='<rect x="'+(x+4)+'" y="'+(426-h)+'" width="3" height="14" fill="#13293C"/><rect x="'+(x+7)+'" y="'+(424-h)+'" width="9" height="6" fill="#13293C"/>';}
+  }
+  crowd.innerHTML=ch;
+
+
+  
+  var baseIn=$('base'), visIn=$('vis');
+  var state={shape:'roll',scenes:[]};
+  var paths={}; ['p-ra','p-typhoon','p-spit'].forEach(function(id){paths[id]=$(id);});
+
+  function shapeFor(base,vis){
+    if(vis<5||base<1000) return 'none';
+    if(base>=5500) return 'full';
+    if(base>=2500) return 'roll';
+    return 'flat';
+  }
+
+  var copy={
+    full:{tag:'Full show',title:'Expect a <span>full show</span>',
+      text:'Clear air above 5,500 ft means the teams fly their complete routine with loops, vertical breaks and the big formation shapes. This is the day everyone hopes for.',
+      cam:'Aircraft will climb well above the crowd, so keep some room at the wide end of your zoom for the top of a loop. For jets in bright sky, use 1/1000 as a minimum at ISO 200 to 400, and remember to double your focal length for the shutter speed.'},
+    roll:{tag:'Rolling show',title:'Expect a <span>rolling show</span>',
+      text:'The base is between 2,500 and 5,500 ft, so the loops come out and rolls, wingovers and tighter formation passes go in. You still get a full length display, just a lower one.',
+      cam:'Everything stays closer and crosses faster, so you will be panning more and framing tighter. A grey sky fools the meter, so I would advise adding about two thirds of a stop of exposure to keep the aircraft from going dark.'},
+    flat:{tag:'Flat show',title:'Expect a <span>flat show</span>',
+      text:'With the base below 2,500 ft the jets fly a flat show of passes, crossovers and formation changes along the display line. Loud and fast, and a great day for close up photos.',
+      cam:'Fast aircraft low across the crowd line are the hardest to follow. Pick a point on the display line, pre focus there, and shoot in short bursts as they pass rather than holding the shutter down.'},
+    none:{tag:'Display limited',title:'Most jet displays are <span>unlikely to fly</span>',
+      text:'A cloud base below 1,000 ft is under the minimum in the rules for jet formation and full aerobatic displays. A solo jet can still fly a flat display down to a 500 ft cloud ceiling, but only with 5 km visibility, so below that the jets will not fly. Helicopters and some solo flypasts may still go ahead, and the static park, trade stalls and ground shows carry on.',
+      cam:'This would work well as a static park day. Overcast light is soft and even, which is ideal for close detail of cockpits, markings and crews without harsh shadows.'}
+  };
+
+  function chipFor(ac,base,vis){
+    if(vis<ac.vis) return {cls:'none',label:'Unlikely'};
+    if(base>=ac.full) return {cls:'full',label:ac.labels?ac.labels[0]:'Full display'};
+    if(ac.roll&&base>=ac.roll) return {cls:'roll',label:'Rolling display'};
+    if(ac.flat&&base>=ac.flat) return {cls:'flat',label:ac.labels&&ac.labels[2]?ac.labels[2]:ac.roll?'Flat display':'Reduced display'};
+    return {cls:'none',label:'Unlikely'};
+  }
+
+  var fleetEl=$('fleet');
+  fleetEl.innerHTML=fleet.map(function(ac,i){
+    var marks='', names=ac.labels||['Full','Rolling','Flat'];
+    [[names[0]||'Full',ac.full,'full'],[names[1]||'Rolling',ac.roll,'roll'],[names[2]||'Flat',ac.flat,'flat']].forEach(function(b){
+      if(!b[1]) return;
+      var x=Math.min(100,b[1]/FT_MAX*100);
+      marks+='<span class="fm '+b[2]+'" data-need="'+b[1]+'" style="left:'+x+'%"><b>'+b[0]+'</b><em>'+fmt(b[1])+' ft</em></span>';
+    });
+    return '<article class="fa" data-i="'+i+'"><div class="fw"><h3>'+esc(ac.name)+'</h3><span class="chip"></span></div><div class="track"><div class="fr"><i class="fill"></i><i class="now"></i>'+marks+'</div></div><p>'+esc(ac.text)+'</p></article>';
+  }).join('');
+
+
+  function render(){
+    var base=+baseIn.value, vis=+visIn.value;
+    $('base-out').textContent=fmt(base)+' ft';
+    $('vis-out').textContent=vis>=10?'10 km or more':visTxt(vis);
+    var y=yFor(Math.min(base,FT_MAX));
+    $('cloud-layer').setAttribute('transform','translate(0,'+(y+7).toFixed(1)+')');
+    $('overcast').setAttribute('opacity',(Math.max(0,1-base/7000)*0.85).toFixed(2));
+    $('haze').setAttribute('opacity',(Math.pow((10-vis)/9,1.3)*0.95).toFixed(2));
+    var bl=$('base-line');
+    bl.setAttribute('y1',y); bl.setAttribute('y2',y);
+    $('base-ptr').setAttribute('transform','translate(0,'+Math.max(14,Math.min(y,416)).toFixed(1)+')');
+    $('base-tag').textContent=fmt(base);
+    var kb=base>=5500?'full':base>=2500?'roll':base>=1000?'flat':'none';
+    [].forEach.call($('bands').querySelectorAll('.band'),function(g){g.style.opacity=g.getAttribute('data-k')===kb?1:.32;});
+
+    var shape=shapeFor(base,vis);
+    state.shape=shape;
+    var c=copy[shape];
+    var tag=$('r-tag');
+    tag.className='tag '+shape; tag.textContent=c.tag;
+    $('r-title').innerHTML=c.title;
+    $('r-text').textContent=c.text;
+    $('r-cam').textContent=c.cam;
+
+    $('k-base').textContent=fmt(base)+' ft';
+    $('k-vis').textContent=vis>=10?'10 km or more':visTxt(vis);
+    $('k-shape').textContent=c.tag;
+
+    var flying=0, status={};
+    fleet.forEach(function(ac,i){
+      var r=chipFor(ac,base,vis);
+      status[ac.name]=r.cls;
+      if(r.cls!=='none') flying++;
+      var art=fleetEl.querySelector('[data-i="'+i+'"]');
+      var chip=art.querySelector('.chip'); chip.className='chip '+r.cls; chip.textContent=r.label;
+      var pct=Math.min(100,base/FT_MAX*100);
+      art.style.setProperty('--b',pct+'%');
+      art.querySelectorAll('.fm').forEach(function(m){
+        var need=+m.getAttribute('data-need');
+        m.classList.toggle('off',base<need||vis<ac.vis);
+      });
+    });
+    $('k-count').textContent=flying+' of '+fleet.length;
+    $('res').className='res '+shape;
+    $('pbt').textContent=c.tag+', '+flying+' of '+fleet.length+' likely to fly';
+    renderPhoto(shape);
+    buildScenes(shape,base,vis,status);
+  }
+
+  // Flying sequence, one at a time: Red Arrows, Typhoon (loop when the sky is clear), A400M (flypast, or a low flypast under low cloud), Spitfire
+  var acEls={heart:$('ac-heart'),ra:$('ac-ra'),typhoon:$('ac-typhoon'),a400:$('ac-a400'),spit:$('ac-spit')};
+  var captionEl=$('caption-text'), captionBg=$('caption-bg');
+  function under(base,want){return Math.max(450,Math.min(want,base-450));}
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+  function lerp(a,b,t){return a+(b-a)*t;}
+  function buildScenes(shape,base,vis,status){
+    var sc=[];
+    if(status['Red Arrows']!=='none'){
+      var ra=under(base,2000), yr=yFor(ra);
+      paths['p-ra'].setAttribute('d','M -200 '+yr+' L 1260 '+yr);
+      sc.push({label:'Red Arrows, nine ship formation pass at '+fmt(Math.round(ra/100)*100)+' ft',dur:6200,parts:[{el:'ra',path:'p-ra'}]});
+    }
+    if(status['Red Arrows']==='full'){
+      sc.push({label:'Red Arrows Heart, full show only',dur:11000,parts:[{el:'heart',run:heartAt}]});
+    }
+    if(status['Typhoon']==='full'){
+      var y0=yFor(1200), r=84;
+      paths['p-typhoon'].setAttribute('d','M -140 '+y0+' L 400 '+y0+' A '+r+' '+r+' 0 1 0 400 '+(y0-2*r)+' A '+r+' '+r+' 0 1 0 400 '+y0+' L 1140 '+y0);
+      sc.push({label:'Typhoon loop, clear sky above 5,500 ft',dur:7600,parts:[{el:'typhoon',path:'p-typhoon',rotate:true}]});
+    } else if(status['Typhoon']!=='none'){
+      var ty=under(base,2000), yt=yFor(ty);
+      paths['p-typhoon'].setAttribute('d','M -140 '+yt+' L 1140 '+yt);
+      sc.push({label:'Typhoon flypast at '+fmt(Math.round(ty/100)*100)+' ft, no loops under this cloud',dur:5000,parts:[{el:'typhoon',path:'p-typhoon'}]});
+    }
+    if(vis>=5&&base>=1000){
+      if(base>=1500){
+        var aa=under(base,1800), ya=yFor(aa);
+        sc.push({label:'A400M Atlas flypast at '+fmt(Math.round(aa/100)*100)+' ft',dur:7600,parts:[{el:'a400',fn:function(f){return {x:lerp(-170,1170,f),y:ya,r:0,sx:1,sy:1,k:1};}}]});
+      } else {
+        var al=Math.max(400,Math.min(800,base-450)), yl=yFor(al);
+        sc.push({label:'A400M Atlas low flypast at '+fmt(Math.round(al/100)*100)+' ft, cloud base below 1,500 ft',dur:7000,parts:[{el:'a400',fn:function(f){return {x:lerp(-170,1170,f),y:yl,r:0,sx:1,sy:1,k:1};}}]});
+      }
+    }
+    if(vis>=5&&base>=1000){
+      var sa=under(base,base>=3000?2200:1200), ys=yFor(sa), up=base>=3000?34:12;
+      sc.push({label:'Spitfire flypast at '+fmt(Math.round(sa/100)*100)+' ft'+(base>=3000?', with a wingover':''),dur:8600,parts:[{el:'spit',fn:function(f){
+        var x=lerp(-150,1150,f), w=Math.sin(f*Math.PI);
+        return {x:x,y:ys-up*w,r:-8*Math.cos(f*Math.PI),sx:1,sy:1,k:.95};
+      }}]});
+    }
+    state.scenes=sc; sceneStart=null;
+    if(!sc.length) captionEl.textContent='No flying display at this reading';
+    sizeCaption();
+  }
+  // The Heart: two Hawks pull up together, split and draw a red smoke heart, then a third flies the arrow through it
+  var hp={l:$('hs-l'),r:$('hs-r'),a:$('hs-a')}, hL={};
+  ['l','r','a'].forEach(function(k){hL[k]=hp[k].getTotalLength();hp[k].style.strokeDasharray=hL[k];});
+  var hj=[$('hj-1'),$('hj-2'),$('hj-3')];
+  function onPath(g,path,L,f,show){
+    var d=Math.max(0,Math.min(L,f*L)),pt=path.getPointAtLength(d),a1=path.getPointAtLength(Math.min(L,d+3)),a0=path.getPointAtLength(Math.max(0,d-3));
+    g.setAttribute('transform','translate('+pt.x.toFixed(1)+','+pt.y.toFixed(1)+') rotate('+(Math.atan2(a1.y-a0.y,a1.x-a0.x)*180/Math.PI).toFixed(1)+')');
+    g.style.opacity=show?1:0;
+  }
+  function heartAt(f){
+    var draw=Math.min(1,f/.5), arrow=Math.max(0,Math.min(1,(f-.52)/.3)), fade=f>.86?1-(f-.86)/.14:1;
+    hp.l.style.strokeDashoffset=hL.l*(1-draw); hp.r.style.strokeDashoffset=hL.r*(1-draw);
+    hp.a.style.strokeDashoffset=hL.a*(1-arrow);
+    hp.l.style.opacity=hp.r.style.opacity=(.92*fade).toFixed(2); hp.a.style.opacity=(f>.52?.95*fade:0).toFixed(2);
+    onPath(hj[0],hp.l,hL.l,draw,f<.52); onPath(hj[1],hp.r,hL.r,draw,f<.52);
+    onPath(hj[2],hp.a,hL.a,arrow,f>.52&&f<.84);
+  }
+  function sizeCaption(){try{captionBg.setAttribute('width',Math.ceil(captionEl.getComputedTextLength()+24));}catch(e){}}
+  var GAP=700, sceneStart=null, sceneIdx=0, lastLabel='';
+  function setActive(names){ for(var k in acEls){acEls[k].classList.toggle('on',names.indexOf(k)>=0);} }
+  function placeAt(part,frac){
+    var tr;
+    if(part.run){part.run(frac);return;}
+    if(part.fn){var o=part.fn(frac);tr='translate('+o.x.toFixed(1)+','+o.y.toFixed(1)+') rotate('+o.r.toFixed(1)+') scale('+(o.sx*o.k).toFixed(3)+','+(o.sy*o.k).toFixed(3)+')';}
+    else{
+      var p=paths[part.path], L=p.getTotalLength(), d=frac*L, pt=p.getPointAtLength(d);
+      tr='translate('+pt.x.toFixed(1)+','+pt.y.toFixed(1)+')';
+      if(part.rotate){var a1=p.getPointAtLength(Math.min(L,d+3)),a0=p.getPointAtLength(Math.max(0,d-3));tr+=' rotate('+(Math.atan2(a1.y-a0.y,a1.x-a0.x)*180/Math.PI).toFixed(1)+')';}
+    }
+    acEls[part.el].setAttribute('transform',tr);
+  }
+  function frame(ts){
+    var sc=state.scenes;
+    if(sc.length){
+      if(sceneStart===null){sceneStart=ts;sceneIdx=0;}
+      if(sceneIdx>=sc.length) sceneIdx=0;
+      var scene=sc[sceneIdx], t=ts-sceneStart;
+      if(t>=scene.dur+GAP){sceneStart=ts;sceneIdx=(sceneIdx+1)%sc.length;scene=sc[sceneIdx];t=0;}
+      var frac=Math.min(1,t/scene.dur), lab='Now flying: '+scene.label;
+      if(lab!==lastLabel){captionEl.textContent=lab;lastLabel=lab;sizeCaption();}
+      setActive(t<scene.dur?scene.parts.map(function(p){return p.el;}):[]);
+      scene.parts.forEach(function(p){placeAt(p,frac);});
+    } else { setActive([]); }
+    requestAnimationFrame(frame);
+  }
+
+  var photoCards=[
+    {key:'full',name:'Full show',rows:[
+      ['Where the action is','High. Loops top out well above the crowd and the Typhoon goes close to vertical, so you will be shooting up into bright sky for much of the display.'],
+      ['Lens','I would suggest a lens in the 600 mm range, such as a 150 to 600 mm zoom. Pull back for the top of a loop and the Red Arrows big formation shapes, and zoom in tight for the solo passes. Then your 24 to 70 mm lens is great for the statics.'],
+      ['Settings','Fast jets at 1/1000 as a minimum, ISO 100 to 400 in clear sky. At 600 mm the rule says double your focal length, so aim for 1/1250 or faster. Propeller aircraft on the same day drop to 1/160 to 1/250 for prop blur, so change before each display, not during it.'],
+      ['Watch for','Flat light on the underside of aircraft against a bright sky. I would advise half a stop of plus exposure compensation and checking the first frames.']]},
+    {key:'roll',name:'Rolling show',rows:[
+      ['Where the action is','Middle height. Wingovers and rolls peak between 2,000 and 2,500 ft and everything comes back through the display line more often than on a full show.'],
+      ['Lens','This is 300 mm and 400 mm territory. The aircraft stay closer and you will fill the frame on the passes, so a longer lens earns its place.'],
+      ['Settings','Jets at 1/1000 as a minimum. Remember the rule: double your focal length, so a lens at 500 mm needs at least 1/1000 sec. A grey sky fools the meter and turns the aircraft into a silhouette, so add two thirds of a stop, and let the ISO rise to 800 or so rather than slowing the shutter.'],
+      ['Watch for','Flat grey backgrounds. Shoot the moment the aircraft crosses a gap in the cloud or passes in front of a darker cloud, which gives the shot some depth.']]},
+    {key:'flat',name:'Flat show',rows:[
+      ['Where the action is','Low and along the display line. Passes, crossovers and formation changes at 500 to 1,000 ft, and the Chinook and warbirds will be lower still.'],
+      ['Lens','Longest you have, and a second body or a short zoom for the moment a pass goes overhead. This is the best day for close detail of markings and crews.'],
+      ['Settings','Panning is everything. 1/1000 as a minimum for the jets, 1/125 to 1/200 for the Chinook so the rotors blur, and pre focus on the display line point you plan to shoot.'],
+      ['Watch for','Opposition passes. Pick one aircraft and stay on it rather than trying to catch the cross, then shoot a short burst as they meet.']]},
+    {key:'none',name:'Few or no jets',rows:[
+      ['Where the action is','On the ground. The static park and the trade stands are open, and the crews have time to talk.'],
+      ['Lens','A 24 to 70 mm or a standard zoom. Wide for whole aircraft on the static park, and something longer only if the helicopters get airborne.'],
+      ['Settings','Soft overcast light is ideal for static detail. ISO 400 to 800, 1/250, and watch the white balance which goes cool under cloud.'],
+      ['Watch for','Rain on lenses. Keep a cloth to hand and use the hangar displays as your dry spell. This may work well for you as a kit testing day.']]}
+  ];
+  var photoGrid=$('photo-grid');
+  photoGrid.innerHTML=photoCards.map(function(c){
+    return '<article class="pcard" data-key="'+c.key+'"><div class="top"><h3>'+esc(c.name)+'</h3><span hidden>Your reading</span></div><dl>'+
+      c.rows.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>';}).join('')+'</dl></article>';
+  }).join('');
+  function renderPhoto(shape){
+    photoGrid.querySelectorAll('.pcard').forEach(function(c){
+      var on=c.getAttribute('data-key')===shape;
+      c.classList.toggle('on',on); c.querySelector('.top span').hidden=!on;
+    });
+  }
+
+  var presetBtns=$('presets').querySelectorAll('button');
+  function syncPresets(){
+    presetBtns.forEach(function(b){var on=+b.dataset.base===+baseIn.value&&+b.dataset.vis===+visIn.value;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  }
+  presetBtns.forEach(function(b){
+    b.addEventListener('click',function(){baseIn.value=b.dataset.base;visIn.value=b.dataset.vis;render();syncPresets();});
+  });
+  baseIn.addEventListener('input',function(){render();syncPresets();});
+  visIn.addEventListener('input',function(){render();syncPresets();});
+
+  render(); syncPresets();
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ if(state.scenes.length){var sc0=state.scenes[0];captionEl.textContent='Now flying: '+sc0.label;sizeCaption();setActive(sc0.parts.map(function(p){return p.el;}));sc0.parts.forEach(function(p){placeAt(p,0.45);});} }
+  else { requestAnimationFrame(frame); }
+})();
+
+/* on narrow screens the weather panel sits under the crowd's eye view */
+const mq = matchMedia('(max-width:1056px)');
+function place() { (mq.matches ? $('slot-m') : $('slot-r')).appendChild($('set')); }
+mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+place();
+
+/* phone bar */
+const bar = $('pbar'); let past = false, over = false;
+const up = () => bar.classList.toggle('on', past && !over);
+new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; up(); }).observe(document.querySelector('.hero'));
+new IntersectionObserver(e => { over = e.some(x => x.isIntersecting); up(); }).observe($('set'));
+}
+</script>
+<script>
+{{MOTION_JS}}
+</script>
+</body>
+</html>

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A calm airshow visit, version B</title>
+<meta name="claude:search" content="A preview redesign of the UK airshow guide's calm airshow visit page, for anyone who finds noise and crowds hard, in the square-cornered version B design. It covers choosing a quieter show, quieter spots on the crowd line, ear protection for each age, the loudest aircraft and the warning signs, quiet rooms and sunflower lanyards, arriving early or late and an exit plan. Visitors build a calm plan by ticking what helps and adding a few details, watch it build in a side panel, then print it, save it as a file or copy the text; it stays on their device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+{{BCSS}}
+/* a calm airshow visit page */
+.who .tag{font-size:15px;color:var(--mute)}
+.hero .sub{margin-top:10px;font-size:20px;font-weight:500;color:var(--teal-ink);line-height:1.3}
+.lead b{color:var(--ink);font-weight:600}
+.hero .kf dd{font-size:20px}
+.hero .kf div:last-child{grid-column:1/-1;border-right:0;padding-right:0}
+.hero .acts .b{flex:1 1 180px;gap:12px;padding:0 14px}
+.hero .ph img{object-position:50% 40%}
+@media(max-width:672px){.hero .kf dd{font-size:18px}}
+.s>.st{margin-top:8px;font-size:19px;font-weight:500;color:var(--teal-ink);line-height:1.35;max-width:60ch}
+.txt b{color:var(--ink)}
+.s>.txt{margin-top:24px;max-width:66ch}
+.s h3.sh{margin-top:40px}
+figure{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:32px;align-items:start}
+.two img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.two.rev>figure{order:-1}
+@media(max-width:860px){.two{grid-template-columns:1fr}.two.rev>figure{order:0}}
+.cap{margin-top:8px;font-size:15px;color:var(--mute)}
+/* hover keeps every colour as it is: only lifts, zooms and arrow nudges */
+.toc a:hover{color:var(--body)}
+footer a:hover{color:#C9D6DF}
+.sw button:hover:not([aria-pressed=true]){background:transparent}
+/* tiles */
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.tiles.t2{grid-template-columns:1fr}}
+.tile .mt{display:inline-block;font-size:13px;font-weight:600;color:#fff;padding:2px 8px;margin-bottom:10px;background:var(--teal-ink)}
+.tile>p{margin-top:8px;font-size:16px;color:var(--ink)}
+.tile>p+p{margin-top:10px}
+.tile h3{font-size:20px}
+.tile.nv{background:var(--navy);color:#C9D6DF}
+.tile.nv h3{color:#fff}
+.tile.nv>p{color:#E3EAEF}
+.tile.nv a{color:#fff}
+.tile .go{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:600;text-underline-offset:3px}
+.tile .go svg{width:16px;height:16px;transition:transform .2s}
+.tile .go:hover svg{transform:translateX(4px)}
+.note .mc,.tip2 .mc{margin-right:8px}
+/* small transport signs */
+.mc{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;font:800 15px/1 "Barlow",sans-serif;vertical-align:-3px}
+.mc.park{background:#1D70B8;color:#fff;box-shadow:inset 0 0 0 1px #1D70B8,inset 0 0 0 2px #fff}
+.mc.trn{background:#D74949;color:#fff;padding:0 4px}
+.mc svg{width:16px;height:16px}
+/* ear protection by age */
+.ages{margin-top:28px}
+.sw button{white-space:nowrap}
+@media(max-width:620px){#asw{display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:1px;background:var(--navy);box-shadow:none}#asw button{background:#fff;box-shadow:none;white-space:normal;text-align:left;line-height:1.25;padding:8px 10px;min-height:52px}#asw button[aria-pressed=true]{background:var(--navy)}}
+.ap{margin-top:20px}
+.ap .two{margin-top:0}
+.pk{background:var(--l1);padding:20px 16px 12px;box-shadow:inset 0 4px 0 var(--teal-ink)}
+.pk h4{font-size:18px;color:var(--ink);font-weight:600}
+.ls{list-style:none;padding:0;margin:12px 0 0}
+.ls li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);line-height:1.4;font-size:16px}
+.ls li svg{width:18px;height:18px;margin-top:2px;color:var(--teal-ink)}
+/* how loud */
+.s .sl{margin-top:16px}
+.sl.loud div{padding-inline:12px}
+@media(min-width:521px){.sl.loud div{grid-template-columns:240px minmax(0,1fr)}}
+.stp{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid var(--line);counter-reset:q}
+.stp li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.stp li::before{counter-increment:q;content:counter(q);font-size:28px;line-height:1;font-weight:300;color:var(--ink)}
+.stp b{display:block;font-size:18px;color:var(--ink);font-weight:600}
+.stp p{margin-top:4px;max-width:66ch}
+.stp li.key{background:#E1F4F3;padding:16px 12px;box-shadow:inset 4px 0 0 var(--teal-ink)}
+/* arriving early or late: two departure boards */
+.dbs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.db{background:var(--l1);color:var(--body)}
+.db .dh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 10px;background:var(--navy);border-bottom:4px solid var(--teal)}
+.db .dh b{color:#fff;font-size:20px;font-weight:700}
+.db .dh span{background:var(--teal);color:#06111A;font-size:13px;font-weight:700;padding:4px 8px;white-space:nowrap}
+.db ul{list-style:none;margin:0;padding:0}
+.db li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:12px;padding:11px 16px;border-top:1px solid var(--line);color:var(--ink);font-size:16px;line-height:1.4}
+.db li:first-child{border-top:0}
+.db li::before{content:"";width:10px;height:10px;background:var(--teal);margin-top:7px}
+.db.late .dh{border-bottom-color:#F2B233}
+.db.late .dh span{background:#F2B233}
+.db.late li::before{background:#F2B233}
+@media(max-width:860px){.dbs{grid-template-columns:1fr}}
+/* going home board */
+.gh{margin-top:32px;background:var(--l1);color:var(--body)}
+.gh .dh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:14px 18px 12px;background:var(--navy);border-bottom:4px solid var(--teal)}
+.gh .dh b{color:#fff;font-size:21px;font-weight:700}
+.gh .dh span{font-size:15px;color:#B9C6D0}
+.gr{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 18px;border-top:1px solid var(--line);align-items:start}
+.gr:first-of-type{border-top:0}
+.gr .t{height:40px;display:grid;place-items:center;background:var(--teal);color:#06111A;font:700 17px/1 "Barlow",sans-serif;font-variant-numeric:tabular-nums}
+.gr .t.park{background:#1D70B8;color:#fff;font-size:24px;font-weight:800;box-shadow:inset 0 0 0 2px #1D70B8,inset 0 0 0 4px #fff}
+.gr h3{color:var(--ink);font-size:19px;font-weight:600;line-height:1.35}
+.gr p{margin-top:4px;color:var(--body);font-size:16px;max-width:60ch}
+.gr p b{color:var(--ink);font-weight:600}
+.gr a{color:var(--teal-ink)}
+.ghb{display:flex;align-items:center;gap:14px;margin:0 18px 18px;padding:10px 14px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:inset 0 -3px 0 var(--teal);transition:transform .2s}
+.ghb:hover{transform:translateY(-1px)}
+.ghb i{flex:none;width:36px;height:36px;display:grid;place-items:center;background:#00703C;color:#FFD200}
+.ghb i svg{width:20px;height:20px}
+.ghb span{flex:1;font-size:15px;color:var(--body);line-height:1.35}
+.ghb span b{display:block;color:var(--ink);font-size:17px;font-weight:600}
+.ghb>svg{width:18px;height:18px;flex:none;color:var(--teal-ink);transition:transform .2s}
+.ghb:hover>svg{transform:translateX(4px)}
+@media(max-width:520px){.gr{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px}.gh .dh{padding:12px 14px}.ghb{margin:0 14px 14px}}
+/* my calm plan */
+.cpf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:28px}
+.cpf label,.cp-notes{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600;color:var(--ink)}
+.cpf input,.cp-notes textarea{font:400 16px "Barlow",sans-serif;color:var(--ink);background:var(--l1);border:0;border-bottom:1px solid var(--line-s);min-height:44px;padding:10px 12px;width:100%;border-radius:0}
+.cp-notes textarea{resize:vertical;min-height:88px}
+.cpf input:focus,.cp-notes textarea:focus{outline:2px solid var(--teal-ink);outline-offset:-2px}
+.cp-notes{margin-top:24px}
+.cp-group{margin-top:28px}
+.cp-group h3{font-size:20px;font-weight:600;color:var(--ink)}
+.cp-group ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.cp-item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;background:var(--l1);padding:12px 14px;cursor:pointer;font-size:16px;line-height:1.4;color:var(--ink);position:relative}
+.cp-item input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.cp-item i{width:22px;height:22px;box-shadow:inset 0 0 0 2px var(--navy);display:grid;place-items:center;font-style:normal;color:#fff;font-size:14px;font-weight:700;background:#fff}
+.cp-item.on{background:#E1F4F3;box-shadow:inset 4px 0 0 var(--teal-ink)}
+.cp-item.on i{background:var(--teal-ink);box-shadow:none}
+.cp-item.on i::before{content:"\2713"}
+.cp-item.on span{font-weight:600}
+.cp-item:focus-within{outline:2px solid var(--red);outline-offset:-2px}
+@media(max-width:600px){.cpf,.cp-group ul{grid-template-columns:minmax(0,1fr)}}
+.side{margin-top:16px;font-weight:600;color:var(--teal-ink)}
+@media(max-width:1056px){.side{display:none}#slot-m{margin-top:32px}}
+/* side panel: the plan card */
+.cpo{background:#fff;box-shadow:0 0 0 1px var(--line)}
+.cp-card{background:var(--navy);color:#fff;padding:18px 20px 20px;box-shadow:inset 0 -4px 0 var(--teal);min-height:180px}
+@media(min-width:1057px){.cp-card{max-height:calc(100vh - 260px);overflow:auto;scrollbar-width:thin}}
+.cp-card h3{font-weight:400;font-size:26px;line-height:1.15;color:#fff}
+.cp-card h3 span{color:var(--teal)}
+.cp-card .who{display:block;margin-top:6px;color:#D5E1E9;font-size:16px}
+.cp-card dl{margin:14px 0 0;display:grid;gap:2px}
+.cp-card dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px;background:#1C3850;padding:8px 12px;font-size:15px}
+.cp-card dt{color:var(--teal);font-weight:600}
+.cp-card dd{margin:0}
+.cp-card h4{margin-top:16px;font-weight:600;font-size:16px;color:#A9E3E0}
+.cp-card ul{margin:6px 0 0;padding-left:18px;font-size:15px;color:#fff}
+.cp-card li{margin-top:3px}
+.cp-card .empty{margin-top:14px;color:#D5E1E9;font-size:16px}
+.cp-card .nt{margin-top:10px;color:#D5E1E9;font-size:15px;white-space:pre-wrap}
+.cp-btns{display:grid;gap:1px;padding:16px 20px 0}
+.cp-btns .b{width:100%}
+.cp-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 20px 14px}
+.cp-reset{font:600 15px "Barlow",sans-serif;background:none;border:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 0;min-height:40px}
+.cp-msg{font-size:14px;color:var(--teal-ink);font-weight:600;text-align:right}
+.cp-msg:empty{display:none}
+#cp-printout{display:none}
+@media print{
+html.cp-printing body>*:not(#cp-printout){display:none!important}
+html.cp-printing #cp-printout{display:block!important;font-family:"Barlow",sans-serif;color:#000;padding:0 8mm}
+#cp-printout h1{font-size:26px;margin:0 0 4px}
+#cp-printout .who{font-size:15px;margin-bottom:10px}
+#cp-printout dl{margin:10px 0}
+#cp-printout dl div{display:flex;gap:10px;padding:4px 0;border-bottom:1px solid #ccc;font-size:14px}
+#cp-printout dt{font-weight:700;min-width:46mm}
+#cp-printout dd{margin:0}
+#cp-printout h2{font-size:17px;margin:14px 0 4px}
+#cp-printout ul{margin:0;padding-left:20px;font-size:14px}
+#cp-printout li{margin:3px 0}
+#cp-printout .nt{white-space:pre-wrap;font-size:14px}
+#cp-printout .ft{margin-top:16px;font-size:12px;color:#444}
+}
+/* keep reading */
+.nx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:32px}
+.nx a{display:flex;flex-direction:column;background:var(--l1);text-decoration:none;color:var(--body);padding:18px 18px 20px;transition:transform .25s,box-shadow .25s}
+.nx a:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.nx small{font-size:14px;color:var(--mute)}
+.nx h3{font-size:22px;font-weight:500;margin-top:2px}
+.nx .go{margin-top:12px;color:var(--teal-ink);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.nx .go svg{width:16px;height:16px;transition:transform .2s}
+.nx a:hover .go svg{transform:translateX(4px)}
+@media(max-width:672px){.nx{grid-template-columns:1fr}}
+/* closing band */
+.view{background:var(--navy);color:#C9D6DF}
+.view .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;padding-block:64px}
+.view .tag{font-size:15px;color:#B9C6D0}
+.view h2{color:#fff;font-size:clamp(28px,3vw,40px);line-height:1.2;font-weight:300;margin-top:6px}
+.view p.in{margin-top:14px;font-size:18px}
+.view .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
+.view .acts .b{flex:1 1 220px}
+.view h3{color:#fff;font-size:20px;font-weight:600;margin-bottom:12px}
+.ul{list-style:none;margin:0;padding:0;border-top:1px solid #2A4458}
+.ul a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 0;border-bottom:1px solid #2A4458;color:#fff;text-decoration:none;font-size:18px}
+.ul a>span{display:flex;align-items:center;gap:10px}
+.ul a>svg{width:18px;height:18px;flex:none;color:var(--teal);transition:transform .2s}
+.ul a:hover>svg{transform:translateX(4px)}
+@media(max-width:860px){.view .w{grid-template-columns:1fr;gap:40px;padding-block:48px}}
+@media(max-width:672px){.rib span{display:none}}
+footer .small p+p{margin-top:8px}
+</style>
+</head>
+<body>
+<div class="rib"><div class="w"><a href="index.html">All designs</a><span>Preview: a calm airshow visit in the version B design</span><a href="visitor-planning-guides.html">Planning guides</a></div></div>
+
+<section class="hero" aria-label="A calm airshow visit">
+  <div class="ph">
+    <img src="img/calm/b17-trees.jpg" alt="A B-17 bomber banking gently over the treetops">
+    <p><a href="https://www.ukairshowguide.co.uk/">Home</a> / <a href="https://www.ukairshowguide.co.uk/planning-your-first-airshow">Planning your first airshow</a> / A calm airshow visit</p>
+  </div>
+  <div class="pn">
+    <div class="who"><p class="tag">Planning guide</p></div>
+    <div>
+      <h1>A calm airshow visit</h1>
+      <p class="sub">For anyone who finds the noise and the crowds hard</p>
+      <p class="lead" style="margin-top:14px">Airshows are loud and they get busy, and for some of us that is a lot. <b>With good ear protection and a plan for when it gets too much, a calm day out is very possible.</b></p>
+    </div>
+    <dl class="kf" aria-label="Key details">
+      <div><dt>Loudest moment</dt><dd>Fast jets on afterburner</dd></div>
+      <div><dt>Quiet spaces</dt><dd>RIAT, Duxford and more</dd></div>
+      <div><dt>Ear protection</dt><dd>For every age</dd></div>
+      <div><dt>Calmest time</dt><dd>First hour after the gates open</dd></div>
+      <div><dt>My advice</dt><dd><b>Plan your way out first</b></dd></div>
+    </dl>
+    <div class="acts">
+      <a class="b pri" href="#plan">Make my calm plan {{ARROW}}</a>
+      <a class="b ter" href="#loud">The loudest aircraft {{DOWN}}</a>
+      <a class="b sec" href="#spaces">Quiet rooms {{ARROW}}</a>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="On this page"><div class="w">
+  <a href="#choose">Quieter shows</a><a href="#spots">Quiet spots</a><a href="#ears">Ears</a><a href="#loud">Loudest</a><a href="#spaces">Quiet rooms</a><a href="#sunflower">Sunflower</a><a href="#timing">Early or late</a><a href="#exit">Exit plan</a><a href="#plan">My calm plan</a>
+</div></nav>
+
+<div class="w pg">
+<main>
+  <section class="s" id="choose">
+    <h2>Choosing a quieter show or day</h2>
+    <p class="st">The biggest choice you make, long before you get there</p>
+    <div class="two">
+      <div class="txt">
+        <p>This guide is here to help you plan a calmer day for anyone who finds the noise and the crowds hard. That might be an autistic child or adult, someone who gets anxious in busy places, a baby at their very first show, or a grandparent who would just like a bit of peace. Everyone is different. Take what works for you and leave the rest.</p>
+        <p><b>The show you pick makes the biggest difference.</b> The big military shows bring the fast jets and the biggest crowds. Smaller shows are usually gentler, with more room to spread out and fewer sudden bangs.</p>
+        <p>If a show runs over more than one day, I have found the first day is often a little less busy, although that is not a rule. Once the flying programme comes out, have a look at when the fast jets are on. You can plan your breaks around them.</p>
+        <p>Unfortunately the weather on the day will be what it will be, so plan accordingly. If it's fresh, dress in layers to keep warm. A hot, packed day can make everything feel louder, so shade and water really do matter.</p>
+      </div>
+      <figure><img class="zm" src="img/calm/swordfish.jpg" alt="Fairey Swordfish biplane flying low over trees" loading="lazy"><figcaption class="cap">Vintage aircraft growl rather than roar. A gentler place to start.</figcaption></figure>
+    </div>
+    <div class="tiles t2">
+      <div class="tile"><span class="mt">Gentler</span><h3>Vintage and grass airfield shows</h3><p><a href="https://www.ukairshowguide.co.uk/shuttleworthairshows">Shuttleworth</a> and <a href="https://www.ukairshowguide.co.uk/headcorn-air-show">Headcorn</a> lean on older aircraft, so the sound is more of a deep growl. Fast jets are rare at Shuttleworth. I would still check the line up before you book, as it changes every year.</p></div>
+      <div class="tile"><span class="mt">Smaller crowds</span><h3>Small country shows</h3><p><a href="https://www.ukairshowguide.co.uk/little-gransden-air-and-car-show">Little Gransden</a> and the smaller airfield shows feel more relaxed. There is room to sit back from the fence, and walking out to the car takes minutes, not an hour.</p></div>
+      <div class="tile"><span class="mt" style="background:#6950A1">Room to move</span><h3>Seafront shows</h3><p>Shows like <a href="https://www.ukairshowguide.co.uk/eastbourneairshow">Eastbourne</a> and <a href="https://www.ukairshowguide.co.uk/clactonairshow">Clacton</a> stretch along miles of seafront with no gates, while <a href="https://www.ukairshowguide.co.uk/southport-air-show">Southport</a> had ticketed gates in 2026. You can walk away from the busy middle whenever you like. Fast jets do still appear, so bring ear protection.</p></div>
+      <div class="tile nv"><span class="mt" style="background:var(--red)">Loudest</span><h3>Big military shows</h3><p>RIAT, Cosford and the big Duxford days are the loudest and busiest of the lot. They are still doable with a plan, and <a href="#spaces">RIAT and Duxford both list a quiet space</a>.</p></div>
+    </div>
+    <p class="note"><b>I would suggest</b> watching a few videos of the aircraft at home before you go. Knowing what a Typhoon or a Spitfire sounds like takes away a lot of the surprise, and children love to see the aircraft they have been watching on screen turn up for real.</p>
+  </section>
+
+  <section class="s" id="spots">
+    <h2>Quieter spots and the edges of the crowd</h2>
+    <p class="st">Where to sit so you have space and an easy way out</p>
+    <div class="two rev">
+      <div class="txt">
+        <p>Most people gather in the middle of the crowd line, opposite the commentary position. That is also where the speakers are loudest and the rows of chairs are deepest.</p>
+        <p><b>Walk towards either end and it thins out quickly.</b> You lose a little of the action, but the aircraft are big and they cover the whole display line. You will still see plenty.</p>
+        <p>I would advise picking a spot with an easy way out behind you. Being boxed in by chairs and windbreaks can feel worse than the noise itself for some people. Sitting a few rows back from the fence, near a walkway, means you can get up and go without asking anyone to move.</p>
+        <p>At seafront shows the higher ground is calmer. At Clacton, the high ground at Holland on Sea is a quieter place to watch, further from the crowds. There is more on choosing a spot in the <a href="https://www.ukairshowguide.co.uk/first-airshow-where-to-watch">where to watch guide</a>.</p>
+      </div>
+      <figure><img class="zm" src="img/calm/fence-line.jpg" alt="Visitors spread out along a fence line at the edge of an airfield" loading="lazy"><figcaption class="cap">Towards the end of the line, the crowd thins out and there is room to breathe.</figcaption></figure>
+    </div>
+    <div class="tiles">
+      <div class="tile"><h3>Ends of the line</h3><p>Fewer people, less commentary noise, and you are often closer to an exit.</p></div>
+      <div class="tile"><h3>A few rows back</h3><p>Space around you and a clear path out. The view is still good.</p></div>
+      <div class="tile"><h3>Away from the speakers</h3><p>Look for the tall speaker poles along the line and sit between them, not under them.</p></div>
+      <div class="tile"><h3>Away from food courts</h3><p>Generators, music and queues all add to the noise. Visit them, then move away.</p></div>
+    </div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#1D70B8"><div class="sgn"><h3>A base you control</h3><span class="sbc park">P</span></div><p>A car or a tent can be your own quiet space. Some shows have park and view areas where you watch from beside the car, and camping gives you somewhere to retreat to all weekend. The <a href="https://www.ukairshowguide.co.uk/camping-at-airshows">camping guide</a> has more on that.</p></div></div>
+  </section>
+
+  <section class="s" id="ears">
+    <h2>Ear protection for all ages</h2>
+    <p class="st">The one thing I would never leave at home</p>
+    <div class="txt">
+      <p>Fast jets are loud enough to hurt, even for people who love the noise. <b>Your child's ears are delicate, so try to protect them as much as possible.</b> The same goes for grown ups too, if we are honest.</p>
+      <p>Pick the age below to see what I would suggest.</p>
+    </div>
+    <div class="ages">
+      <div class="sw" role="toolbar" aria-label="Ear protection by age" id="asw">
+        <button type="button" data-a="0" aria-pressed="true">Babies</button>
+        <button type="button" data-a="1" aria-pressed="false">Young children</button>
+        <button type="button" data-a="2" aria-pressed="false">Older children and adults</button>
+        <button type="button" data-a="3" aria-pressed="false">Older visitors and hearing aids</button>
+      </div>
+      <div aria-live="polite">
+        <div class="ap" data-a="0">
+          <div class="two">
+            <div class="txt">
+              <p>Look for ear defenders made for babies, with a soft band that adjusts to a small head. They are light and most babies seem to forget they are wearing them.</p>
+              <p class="note warn" style="margin-top:14px"><b>Never put foam earplugs in a small child's ears.</b> They can be a choking risk.</p>
+              <p>Put them on before the flying starts, not when the first jet arrives. A baby asleep in the pram may well stay asleep, and a sunshade over the top helps block out some of the busyness too.</p>
+            </div>
+            <div class="pk"><h4>Worth packing</h4><ul class="ls"><li>Baby ear defenders, plus a spare</li><li>A pram sunshade or light cover</li><li>Their usual comforter</li><li>A quiet place in mind for feeds</li></ul></div>
+          </div>
+        </div>
+        <div class="ap" data-a="1" hidden>
+          <div class="two">
+            <div class="txt">
+              <p>Children's ear defenders are cheap and easy to find. Let them wear them at home for a few days first, while they watch television or play, so they feel normal by the day of the show.</p>
+              <p>Letting them pick a bright colour or add a few stickers can help a lot. It turns them into their own thing.</p>
+              <p><b>I would suggest keeping them on for the whole flying display</b>, jets or no jets. Taking them off and on again is where the surprises happen.</p>
+            </div>
+            <div class="pk"><h4>Worth packing</h4><ul class="ls"><li>Over ear defenders in a size for children</li><li>A spare pair</li><li>A name label inside the band</li><li>Something to hold or fiddle with</li></ul></div>
+          </div>
+        </div>
+        <div class="ap" data-a="2" hidden>
+          <div class="two">
+            <div class="txt">
+              <p>Foam earplugs work well and fit in a pocket. Reusable filtered earplugs turn the volume down while keeping the sound clear, which suits anyone who still wants to enjoy the roar.</p>
+              <p>If you cannot stand anything in your ear, over ear defenders are the answer. Check the SNR number on the packet, which tells you how much noise they cut. The higher the number, the more they cut.</p>
+              <p>Noise cancelling headphones are great for the steady drone of a crowd and the generators. For the fast jets, I would still add earplugs or ear defenders.</p>
+            </div>
+            <div class="pk"><h4>Worth packing</h4><ul class="ls"><li>Earplugs in a small case</li><li>Ear defenders if earplugs feel wrong</li><li>Headphones with music or a podcast</li><li>Sunglasses, for bright glare off the sky</li></ul></div>
+          </div>
+        </div>
+        <div class="ap" data-a="3" hidden>
+          <div class="two">
+            <div class="txt">
+              <p>If you wear hearing aids, I would suggest asking your audiologist before you go about what to do at loud events. They will know your aids and your hearing.</p>
+              <p>If you have tinnitus, protect your ears from the start of the flying, rather than waiting for the loud ones to arrive.</p>
+              <p>A long day on your feet is tiring in itself, and tired makes everything harder. A chair with a back, some shade and a spot near the toilets can make the day much more comfortable.</p>
+            </div>
+            <div class="pk"><h4>Worth packing</h4><ul class="ls"><li>Ear defenders or earplugs</li><li>A folding chair with a back</li><li>Any medication, with a little extra</li><li>Spare hearing aid batteries</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note"><b>Pack a spare pair.</b> They get dropped, sat on, and lent to the family next to you whose child forgot theirs. The <a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack">what to pack guide</a> has the full list.</p>
+  </section>
+
+  <section class="s" id="loud">
+    <h2>The loudest aircraft and the warning signs</h2>
+    <p class="st">What to expect, and how to know a loud one is coming</p>
+    <div class="two">
+      <div class="txt">
+        <p>Not every display is loud. A biplane drifting round the sky is gentle. <b>A Typhoon on full afterburner is something else, and you feel it in your chest as much as hear it.</b></p>
+        <p>The RAF Typhoon is the one I would plan around. The pilot lights the afterburners on take off and in the tight turns, and that is when the sound hits hardest. It comes in waves through the whole display, so it is not one bang and done.</p>
+        <p>Other fast jets from abroad, like the F&#8209;16, Rafale and Gripen, are much the same. The F&#8209;35 is very loud too, especially when it slows right down and hangs in the air.</p>
+      </div>
+      <figure><img class="zm" src="img/calm/typhoon-afterburner.jpg" alt="Typhoon fighter jet turning hard with afterburners lit" loading="lazy"><figcaption class="cap">A Typhoon with the afterburners lit. For most people this is the loudest moment of the day.</figcaption></figure>
+    </div>
+    <h3 class="sh">Roughly how loud</h3>
+    <dl class="sl loud">
+      <div class="warn"><dt>Fast jets on afterburner</dt><dd>Typhoon, F&#8209;35, F&#8209;16, Rafale, Gripen. The loudest of the day. A sudden, very deep roar.</dd></div>
+      <div><dt>Military helicopters</dt><dd>Chinook and Apache. A heavy thudding you feel as well as hear. Loud close up.</dd></div>
+      <div><dt>Jet display teams</dt><dd>The Red Arrows. Loud on the close passes and the crossovers, calmer in between.</dd></div>
+      <div><dt>Big transport aircraft and bombers</dt><dd>A long, deep rumble. Loud, but it builds slowly so it rarely makes you jump.</dd></div>
+      <div><dt>Spitfires and other warbirds</dt><dd>A loud growl, but a rounder sound with fewer surprises.</dd></div>
+      <div><dt>Biplanes, gliders and light aircraft</dt><dd>The quiet end of the day. Some aerobatic aircraft buzz, but they rarely startle.</dd></div>
+    </dl>
+    <h3 class="sh">Warning signs before a loud one</h3>
+    <ol class="stp">
+      <li class="key"><div><b>Listen to the commentary</b><p>The commentator names each display before it starts. If it is a fast jet, that is your moment to put ear defenders on.</p></div></li>
+      <li><div><b>Know the programme</b><p>When the flying times come out, mark the fast jets. Some shows put the times on their app or social pages on the day as well.</p></div></li>
+      <li><div><b>Watch for a take off</b><p>At an airfield show the jet usually waits at the end of the runway first. A rising roar from that direction means it is about to go.</p></div></li>
+      <li><div><b>You see it before you hear it</b><p>Fast jets fly close to the speed of sound, so the noise arrives very suddenly. If you see one coming in low and quick, cover ears straight away.</p></div></li>
+      <li><div><b>Watch the photographers</b><p>When the long lenses along the fence all lift at once, something fast is on its way.</p></div></li>
+    </ol>
+    <p class="note"><b>Seafront shows</b> have no take off, so the jets arrive from a distance with less warning. The commentary is your best clue there.</p>
+  </section>
+
+  <section class="s" id="spaces">
+    <h2>Quiet rooms and sensory support</h2>
+    <p class="st">The shows that have offered somewhere calm or extra help</p>
+    <p class="in">A few shows have offered a quiet space or extra support on the day. These are the ones I could confirm when I last checked. <b>Arrangements change from year to year, so please check with the show before you go.</b></p>
+    <div class="tiles t2">
+      <div class="tile"><span class="mt">RIAT</span><h3>The Wellness Room</h3><p>If you need a quiet place to take a break and recharge, ask at the Central Information Point and a team member will direct you to the Wellness Room. Bear in mind nowhere on an airfield is fully quiet once the flying starts.</p><a class="go" href="https://www.ukairshowguide.co.uk/riat">RIAT show page {{ARROW}}</a></div>
+      <div class="tile"><span class="mt">IWM Duxford</span><h3>Quiet Room and sensory backpacks</h3><p>Duxford has a Quiet Room behind the 19 Squadron Restaurant, open to all visitors and meant for people with sensory needs among others. You can borrow a sensory backpack for free from the Visitor Centre or the Visit Planning Point in Hangar 1, with ear defenders and a sunflower lanyard inside. I would ask on the day how both work during an air show, as the site is far busier.</p><a class="go" href="https://www.ukairshowguide.co.uk/duxfordairshows">Duxford show page {{ARROW}}</a></div>
+      <div class="tile"><span class="mt" style="background:#6950A1">Wales Airshow</span><h3>National Autistic Society support</h3><p>In Swansea, supporters from the National Autistic Society Swansea branch have helped families at the accessible viewing areas by the Cenotaph and the Civic Centre. The Civic Centre area is close to Swansea Library inside the building, which is somewhere quieter if the noise gets too much.</p><a class="go" href="https://www.ukairshowguide.co.uk/walesairshow">Wales Airshow page {{ARROW}}</a></div>
+      <div class="tile"><span class="mt" style="background:#6950A1">Ayr</span><h3>A quiet space in the welfare marquee</h3><p>In 2026 TLC Welfare had a quiet space in their marquee, on your right as you come in from Wellington Square. Worth knowing about if someone needs a break from the noise.</p><a class="go" href="https://www.ukairshowguide.co.uk/international-ayr-show">Ayr show page {{ARROW}}</a></div>
+    </div>
+    <div class="txt">
+      <p>At Eastbourne in 2023 and 2024 there was an accessible viewing area for families with profound and multiple learning disabilities, with sunshades and beds. I have not seen it confirmed since, so I would ask the council before you go.</p>
+      <p>If your show is not listed, ask anyway. Email or ring a few weeks ahead and explain what would help. Organisers are often happy to point you to a calmer corner, even if it is not on the website.</p>
+    </div>
+    <p class="note"><b>On the day,</b> the first aid tent and the information point are good places to head if someone is overwhelmed. The staff there are used to helping, and it is usually calmer inside.</p>
+  </section>
+
+  <section class="s" id="sunflower">
+    <h2>Sunflower lanyards</h2>
+    <p class="st">A quiet way to let staff know you may need a little more help</p>
+    <div class="two">
+      <div class="txt">
+        <p>The Hidden Disabilities Sunflower is a green lanyard with yellow sunflowers on it. Wearing one tells staff that you may need a bit more time, patience or help, without you having to explain. It started at Gatwick in 2016, and you will now see it at airports, stations and lots of venues.</p>
+        <p><b>You do not need a diagnosis or any proof to wear one.</b> It is your choice whether you share it.</p>
+        <p>It is not a ticket or a pass, though. On its own it will not get you into a viewing area or past a queue. What it can do is help a steward or a marshal understand when you need to step out of a line, sit down or leave in a hurry.</p>
+        <p>I have not seen many airshows say their staff are trained in the scheme, so I would still tell people what you need. Duxford puts one in its sensory backpacks, which is a nice touch.</p>
+      </div>
+      <div class="tile" style="box-shadow:inset 0 4px 0 #00754A"><h3>Getting one</h3><p>Many places that take part in the scheme give them out free. You can also buy one from the <a href="https://hdsunflower.com/" target="_blank" rel="noopener">official Sunflower website</a>.</p><p>I would advise wearing it from the moment you join the gate queue. That is often the busiest, most crowded part of the day, and the <a href="https://www.ukairshowguide.co.uk/airshow-security">security guide</a> explains what happens at the gate so there are no surprises.</p></div>
+    </div>
+  </section>
+
+  <section class="s" id="timing">
+    <h2>Arriving early or arriving late</h2>
+    <p class="st">Both can work. It depends on what you find harder</p>
+    <div class="two rev">
+      <div class="txt">
+        <p>Ask yourself which is harder, the crowds or the noise. That usually decides it.</p>
+        <p><b>The first hour after the gates open is usually the calmest time of the day.</b> If you want a spot at the end of the crowd line, head there first and save your pitch. Then look around the static show while it is still quiet, speak to the pilots, visit the trade stalls and check the food options. Some aircraft are opened up for you to take a look inside, and you can buy exclusive merch in or outside the aircraft.</p>
+        <p>Visit the toilet before the flying display starts. If you are not waiting to see a particular display, use it as a toilet break.</p>
+        <p>Arriving after lunch suits some families. The gate queues have gone and the day is shorter. You will still catch the big afternoon displays, so bring ear protection all the same.</p>
+      </div>
+      <figure><img class="zm" src="img/calm/gate-queue.jpg" alt="Visitors queueing along a tree lined path to get into an airshow" loading="lazy"><figcaption class="cap">Gate queues build quickly. The first hour and the early afternoon tend to be calmer.</figcaption></figure>
+    </div>
+    <div class="dbs">
+      <div class="db"><div class="dh"><b>Arriving early</b><span>Calmest time</span></div><ul><li>Quiet gates and car parks</li><li>First pick of a calmer spot</li><li>The static show and toilets without queues</li><li>A long day, so plan rest breaks</li></ul></div>
+      <div class="db late"><div class="dh"><b>Arriving late</b><span>After lunch</span></div><ul><li>A shorter day with fewer loud displays</li><li>No gate queue</li><li>Less choice of spot, so expect to sit further back</li><li>Check the show still lets people in later</li></ul></div>
+    </div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#1D70B8"><div class="sgn"><h3>Check whether you can come back in</h3><span class="sbc park">P</span></div><p>Some shows let you pop back to the car and return, and some do not. A short break at the car can reset the whole day, so it is worth knowing before you go. Each show page has this in its info boxes.</p></div></div>
+  </section>
+
+  <section class="s" id="exit">
+    <h2>Your exit plan</h2>
+    <p class="st">Knowing you can leave makes it much easier to stay</p>
+    <p class="in">I would plan the way out before anything else. It sounds odd. <b>Knowing exactly what happens if it all gets too much takes a lot of the worry out of the day</b>, for the person who struggles and for everyone with them.</p>
+    <ol class="stp" style="margin-top:28px">
+      <li class="key"><div><b>Agree a signal</b><p>A word, a card or a hand sign that means "I need a break now". No questions asked when it is used.</p></div></li>
+      <li><div><b>Pick a meeting point</b><p>A large static aircraft or a numbered sign. Show it to your child when you arrive and take a photo of it on your phone.</p></div></li>
+      <li><div><b>Know where help is</b><p>Find the first aid tent and the information point early. Staff there are used to helping someone who is overwhelmed or a child who has lost their family.</p></div></li>
+      <li><div><b>Have a quiet place to go</b><p>The car, the tent, a quiet room if the show has one, or simply the far end of the site.</p></div></li>
+      <li><div><b>Decide when you will leave</b><p>Before the finale, or well after it. The rush straight after the last display is the busiest moment of the whole day.</p></div></li>
+    </ol>
+    <div class="gh" aria-label="Going home">
+      <div class="dh"><b>Going home</b><span>Leaving early is completely fine</span></div>
+      <div class="gr"><span class="t">15:00</span><div><h3>Go when the day has been good</h3><p><b>I would much rather someone went home at 15:00 having had a good day than stayed to the end and found it all too much.</b></p></div></div>
+      <div class="gr"><span class="t park" aria-hidden="true">P</span><div><h3>Park near the exit</h3><p>If you can, park near the exit of the car park. Packing up during a display you are not bothered about means you are walking out before the crowd moves. The <a href="https://www.ukairshowguide.co.uk/first-airshow-on-the-day#leaving">on the day guide</a> covers which shows are known for long exit queues.</p></div></div>
+      <a class="ghb" href="https://www.ukairshowguide.co.uk/first-airshow-on-the-day#leaving"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M14 4h5v16h-5M9 8l-4 4 4 4M5 12h11"/></svg></i><span><b>On the day guide</b>Which shows are known for long exit queues</span>{{ARROW}}</a>
+    </div>
+    <p class="note"><b>I would advise</b> writing a name and a phone number on a wristband or a card in your child's pocket. If they get separated and find it hard to talk to a stranger, it does the talking for them.</p>
+  </section>
+
+  <section class="s" id="plan">
+    <h2>My calm plan</h2>
+    <p class="st">Tick what helps, add a few details, then print it or save it</p>
+    <p class="in">Tick whatever helps you, or the person you are going with. Add a few details, then print it or save it to your phone and show it to everyone in your group. <b>Your plan stays on this device.</b> Nothing is sent anywhere.</p>
+    <div class="cpf">
+      <label>Who is this plan for<input type="text" id="cp-name" maxlength="60" autocomplete="off" placeholder="For example, Ellie"></label>
+      <label>Which show<input type="text" id="cp-show" maxlength="80" autocomplete="off" placeholder="For example, Shuttleworth, Sunday"></label>
+      <label>Our meeting point<input type="text" id="cp-meet" maxlength="100" autocomplete="off" placeholder="For example, the big grey aircraft by the food court"></label>
+      <label>Our signal for a break<input type="text" id="cp-signal" maxlength="100" autocomplete="off" placeholder="For example, a thumbs down, or the word pineapple"></label>
+    </div>
+    <div id="cp-groups"></div>
+    <label class="cp-notes">Anything else that helps<textarea id="cp-notes" rows="3" maxlength="600" placeholder="For example, likes to sit on the left, needs a snack every hour"></textarea></label>
+    <p class="side">Your plan builds in the panel at the side, ready to print, save or copy.</p>
+    <div id="slot-m"></div>
+  </section>
+
+  <section class="s" id="more">
+    <h2>Keep reading</h2>
+    <div class="nx">
+      <a href="https://www.ukairshowguide.co.uk/planning-your-first-airshow"><small>Back to the guides</small><h3>Planning your first airshow</h3><span class="go">Read more {{ARROW}}</span></a>
+      <a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack"><small>Also worth reading</small><h3>What to pack</h3><span class="go">Read more {{ARROW}}</span></a>
+    </div>
+  </section>
+</main>
+
+<aside class="rail" id="slot-r">
+  <section class="cpo" id="cpo" aria-label="My calm plan">
+    <div class="cp-card" id="cp-card" aria-live="polite"></div>
+    <div class="cp-btns">
+      <button type="button" class="b pri" id="cp-print">Print my plan {{ARROW}}</button>
+      <button type="button" class="b sec" id="cp-save">Save as a file {{DOWN}}</button>
+      <button type="button" class="b ter" id="cp-copy">Copy the text {{ARROW}}</button>
+    </div>
+    <div class="cp-foot"><button type="button" class="cp-reset" id="cp-reset">Start again</button><p class="cp-msg" id="cp-msg"></p></div>
+  </section>
+</aside>
+</div>
+
+<section class="view" aria-label="My view"><div class="w">
+  <div>
+    <p class="tag">My view</p>
+    <h2>The noise is part of an airshow, but it does not have to be the whole day.</h2>
+    <p class="in">I would rather see a family come for three hours with ear defenders and a way out than stay at home. If you are unsure, start small with a vintage show and work up to the big jets another year.</p>
+    <div class="acts">
+      <a class="b pri" href="#plan">Make my calm plan {{ARROW}}</a>
+      <a class="b inv" href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack">What to pack {{ARROW}}</a>
+    </div>
+  </div>
+  <div>
+    <h3>Useful links</h3>
+    <ul class="ul">
+      <li><a href="https://www.ukairshowguide.co.uk/planning-your-first-airshow"><span>Planning your first airshow</span>{{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack"><span>What to pack</span>{{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-on-the-day"><span>On the day</span>{{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/airshow-security"><span>Airshow security</span>{{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/camping-at-airshows"><span>Camping at airshows</span>{{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/airshow-public-transport"><span><i class="mc trn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4h10v11H7zM7 11h10M9 19l-2 2M15 19l2 2M9.5 15v.5M14.5 15v.5"/></svg></i>Public transport</span>{{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/uk-airshow-calendar"><span>UK airshow calendar</span>{{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/"><span>The Big Guide to UK Airshows</span>{{ARROW}}</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div class="small" style="padding-top:0"><p>The UK’s independent airshow guide. The Big Guide to UK Airshows is not affiliated with individual airshow organisers unless expressly stated. Quiet rooms, support and facilities change from year to year, so please check the official airshow website before you travel. This guide is general advice and is not medical advice.</p></div>
+</div></footer>
+
+<div class="pbar" id="pbar"><p><span>My calm plan</span><b id="pbt"></b></p><a class="b pri" href="#plan">Open {{ARROW}}</a></div>
+<div id="cp-printout" aria-hidden="true"></div>
+
+<script>
+{
+/* All text is from the live calm airshow visit page. The calm plan keeps the page's own storage key and format
+   ({ticks: ['group-item'], name, show, meet, signal, notes}), so plans people have already made still load. */
+const $ = i => document.getElementById(i);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+document.querySelectorAll('.ls li').forEach(li => { li.innerHTML = TICK + `<span>${esc(li.textContent.trim())}</span>`; });
+
+/* ear protection by age */
+const panes = [...document.querySelectorAll('.ap')];
+$('asw').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  [...$('asw').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+  panes.forEach(p => { p.hidden = p.dataset.a !== b.dataset.a; });
+});
+
+/* my calm plan */
+const groups = [
+  {t: 'Before we go', items: ['Watch videos of the aircraft at home', 'Practise wearing ear defenders', 'Check the flying programme and mark the fast jets', 'Ask the show about a quiet space', 'Get a sunflower lanyard', 'Pack a spare pair of ear defenders or earplugs']},
+  {t: 'Arriving', items: ['Arrive when the gates open', 'Arrive after lunch when the gates are calmer', 'Head for the end of the crowd line', 'Sit near a walkway, not boxed in', 'Find the toilets, first aid and information point', 'Take a photo of our meeting point']},
+  {t: 'During the flying', items: ['Ear defenders on for the whole flying display', 'Ear defenders on when a fast jet is announced', 'Take a break during the loudest displays', 'Headphones with music or a podcast', 'A comfort item, fidget toy or tablet', 'Snacks and drinks we know and like', 'Shade, a hat and layers']},
+  {t: 'If it gets too much', items: ['Use our signal for a break', 'Go back to the car or tent', 'Go to the quiet room or wellness space', 'Walk to the far end of the site', 'Ask a steward or first aid for help', 'Go home early, and that is fine']},
+  {t: 'Going home', items: ['Leave before the finale', 'Wait until the car park has cleared', 'Something calm for the journey home']}
+];
+const KEY = 'ukag-calm-plan-1';
+const box = $('cp-groups');
+const fields = ['name', 'show', 'meet', 'signal', 'notes'];
+const labels = {meet: 'Meeting point', signal: 'Signal for a break'};
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+groups.forEach((g, gi) => {
+  const wrap = el('div', 'cp-group'); wrap.appendChild(el('h3', null, g.t));
+  const ul = el('ul');
+  g.items.forEach((txt, ii) => {
+    const li = el('li'), lab = el('label', 'cp-item');
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.dataset.id = gi + '-' + ii;
+    lab.appendChild(cb); lab.appendChild(el('i')); lab.appendChild(el('span', null, txt));
+    cb.addEventListener('change', () => { lab.classList.toggle('on', cb.checked); update(); });
+    li.appendChild(lab); ul.appendChild(li);
+  });
+  wrap.appendChild(ul); box.appendChild(wrap);
+});
+const boxes = [...box.querySelectorAll('input[type=checkbox]')];
+const f = k => $('cp-' + k);
+function read() {
+  const d = {ticks: boxes.filter(b => b.checked).map(b => b.dataset.id)};
+  fields.forEach(k => { d[k] = f(k).value.trim(); }); return d;
+}
+function chosen() {
+  return groups.map((g, gi) => ({t: g.t, items: g.items.filter((x, ii) => { const b = box.querySelector('input[data-id="' + gi + '-' + ii + '"]'); return b && b.checked; })})).filter(g => g.items.length);
+}
+function render(target, forPrint) {
+  const d = read(); target.innerHTML = '';
+  const h = el(forPrint ? 'h1' : 'h3');
+  if (forPrint) h.textContent = 'My calm plan'; else { h.appendChild(document.createTextNode('My calm ')); h.appendChild(el('span', null, 'plan')); }
+  target.appendChild(h);
+  const who = [d.name ? 'For ' + d.name : '', d.show ? d.show : ''].filter(Boolean).join(', ');
+  if (who) target.appendChild(el('p', 'who', who));
+  const rows = ['meet', 'signal'].filter(k => d[k]);
+  if (rows.length) { const dl = el('dl'); rows.forEach(k => { const r = el('div'); r.appendChild(el('dt', null, labels[k])); r.appendChild(el('dd', null, d[k])); dl.appendChild(r); }); target.appendChild(dl); }
+  const ch = chosen();
+  ch.forEach(g => { target.appendChild(el(forPrint ? 'h2' : 'h4', null, g.t)); const ul = el('ul'); g.items.forEach(x => ul.appendChild(el('li', null, x))); target.appendChild(ul); });
+  if (d.notes) { target.appendChild(el(forPrint ? 'h2' : 'h4', null, 'Anything else that helps')); target.appendChild(el('p', 'nt', d.notes)); }
+  if (!ch.length && !rows.length && !d.notes && !forPrint) target.appendChild(el('p', 'empty', 'Tick a few things on the left and your plan will build here.'));
+  if (forPrint) target.appendChild(el('p', 'ft', 'Made with The Big Guide to UK Airshows. ukairshowguide.co.uk'));
+}
+function asText() {
+  const d = read(), out = ['MY CALM PLAN'];
+  if (d.name) out.push('For: ' + d.name); if (d.show) out.push('Show: ' + d.show);
+  if (d.meet) out.push('Meeting point: ' + d.meet); if (d.signal) out.push('Signal for a break: ' + d.signal);
+  chosen().forEach(g => { out.push(''); out.push(g.t.toUpperCase()); g.items.forEach(x => out.push('  * ' + x)); });
+  if (d.notes) { out.push(''); out.push('ANYTHING ELSE THAT HELPS'); out.push(d.notes); }
+  out.push(''); out.push('Made with The Big Guide to UK Airshows. ukairshowguide.co.uk');
+  return out.join('\n');
+}
+const card = $('cp-card'), msg = $('cp-msg'); let mt;
+function say(t) { msg.textContent = t; clearTimeout(mt); mt = setTimeout(() => { msg.textContent = ''; }, 4000); }
+function store() { try { localStorage.setItem(KEY, JSON.stringify(read())); } catch (e) {} }
+function count() { const n = boxes.filter(b => b.checked).length; $('pbt').textContent = n ? `${n} ticked` : 'Nothing ticked yet'; }
+function update() { render(card, false); store(); count(); }
+fields.forEach(k => f(k).addEventListener('input', update));
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (saved) {
+    fields.forEach(k => { if (saved[k]) f(k).value = saved[k]; });
+    (saved.ticks || []).forEach(id => { const b = box.querySelector('input[data-id="' + String(id).replace(/[^0-9-]/g, '') + '"]'); if (b) { b.checked = true; b.parentNode.classList.add('on'); } });
+  }
+} catch (e) {}
+render(card, false); count();
+const pr = $('cp-printout');
+$('cp-print').addEventListener('click', () => {
+  render(pr, true); document.documentElement.classList.add('cp-printing');
+  setTimeout(() => { window.print(); setTimeout(() => document.documentElement.classList.remove('cp-printing'), 600); }, 60);
+});
+window.addEventListener('afterprint', () => document.documentElement.classList.remove('cp-printing'));
+$('cp-save').addEventListener('click', () => {
+  try {
+    const blob = new Blob([asText()], {type: 'text/plain'}), a = document.createElement('a');
+    const nm = (read().name || 'my').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').join('_') || 'my';
+    a.href = URL.createObjectURL(blob); a.download = nm + '_calm_plan.txt'; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); say('Your plan has been saved as a text file.');
+  } catch (e) { say('Saving did not work here. Try Copy the text instead.'); }
+});
+$('cp-copy').addEventListener('click', () => {
+  const t = asText();
+  function fallback() {
+    const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); say(ok ? 'Copied. Paste it into a note or a message.' : 'Copying did not work here, sorry.');
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => say('Copied. Paste it into a note or a message.'), fallback); else fallback();
+});
+$('cp-reset').addEventListener('click', function () {
+  const rb = this;
+  if (!rb.dataset.armed) { rb.dataset.armed = '1'; rb.textContent = 'Tap again to clear'; setTimeout(() => { delete rb.dataset.armed; rb.textContent = 'Start again'; }, 3500); return; }
+  delete rb.dataset.armed; rb.textContent = 'Start again';
+  boxes.forEach(b => { b.checked = false; b.parentNode.classList.remove('on'); });
+  fields.forEach(k => { f(k).value = ''; });
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  render(card, false); count(); say('Your plan has been cleared.');
+});
+
+/* on narrow screens the plan sits under the boxes you tick */
+const mq = matchMedia('(max-width:1056px)');
+function place() { (mq.matches ? $('slot-m') : $('slot-r')).appendChild($('cpo')); }
+mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+place();
+
+/* phone bar */
+const bar = $('pbar'); let past = false, over = false;
+const up = () => bar.classList.toggle('on', past && !over);
+new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; up(); }).observe(document.querySelector('.hero'));
+new IntersectionObserver(e => { over = e.some(x => x.isIntersecting); up(); }).observe($('plan'));
+}
+</script>
+<script>
+{{MOTION_JS}}
+</script>
+</body>
+</html>

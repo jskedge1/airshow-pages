@@ -1,0 +1,46 @@
+
+/* brand type and theme (23 Dec 2026, the owner's ask: "brand text and font, headings bold, brand colours and theme on all pages").
+   Added last in every version B page's styles, so it wins over the lighter Carbon-style headings.
+   Barlow throughout; headings bold in navy, as on the live guide pages; the guide's red triangle mark before section
+   headings; teal sub lines; a teal rule under the contents row, like the site's own tab strips. */
+body{font-family:"Barlow",system-ui,sans-serif}
+h1{font-weight:800!important;letter-spacing:-.015em;line-height:1.02}
+h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
+.s>h2::before{content:"";display:inline-block;width:.6em;height:.6em;margin:0 .34em .08em 0;vertical-align:baseline;background:var(--red);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3L1 21h9l2-5 2 5h9z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3L1 21h9l2-5 2 5h9z'/%3E%3C/svg%3E") center/contain no-repeat}
+.lead b,.in b{color:var(--ink)}
+.kf dd,.nums b,.tot b,.vs b,.qt h3{font-weight:700!important}
+
+.toc{border-bottom:3px solid var(--teal)}
+.toc a{font-weight:600}
+.st{color:var(--teal-ink);font-weight:600}
+.b{font-weight:600}
+.rib+.shell,.shell{border-bottom:3px solid var(--teal)}
+/* stand-out lines (.say): softer, still clear (owner's comment on Getting home, 23 Dec 2026: "less harsh but still informative") */
+.say{background:#E8F5F4!important;color:var(--body)!important;box-shadow:inset 5px 0 0 var(--teal-ink)!important;font-weight:400!important;font-size:clamp(19px,1.8vw,22px)!important;line-height:1.4!important;padding:18px 22px 18px 26px!important}
+.say b,.say strong{color:var(--ink)!important;font-weight:700!important}
+/* station sign box: the standard look for any transport information shown as a box (owner, 23 Dec 2026).
+   <div class="sbxs"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Heading</h3><span class="sbc trn">Rail</span></div><p>Text</p><div class="sbb">buttons</div></div></div>
+   chips: trn (Rail) bus (Bus) pr (P+R) road (Car/Road) park (P) taxi (Taxi) walk (Walk) cyc (Cycle) air (Air) */
+.sbxs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.sbxs.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sbxs.t1{grid-template-columns:1fr}
+.sbx{background:#F2F4F5;color:var(--body,#3E4C57);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;text-align:left}
+.sbx:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.sbx>.sgn{display:flex;align-items:center;gap:10px;padding:11px 14px 9px;background:#13293C;border-bottom:4px solid var(--op,#32B4AF)}
+.sbx>.sgn h3,.sbx>.sgn h4{color:#fff!important;font:700 19px/1.2 "Barlow",sans-serif;margin:0}
+.sbx>.sgn .n{width:30px;height:30px;display:grid;place-items:center;background:#F2B233;color:#0B0D10;font:800 17px/1 "Barlow",sans-serif;flex:none}
+.sbx>.sgn .sbc{margin-left:auto}
+.sbc{display:inline-block;font:700 13px/1.5 "Barlow",sans-serif;padding:1px 7px;white-space:nowrap;flex:none}
+.sbc.trn{background:#D74949;color:#fff}.sbc.bus{background:#00A6E2;color:#06111A}.sbc.pr{background:#6950A1;color:#fff}
+.sbc.road{background:#00703C;color:#FFD200}.sbc.park{background:#1D70B8;color:#fff}.sbc.taxi{background:#0B0D10;color:#FFD200}
+.sbc.walk{background:#E6EAED;color:#13293C}.sbc.cyc{background:#0E7C78;color:#fff}.sbc.air{background:#13293C;color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.sbx p,.sbx li{font-size:16px;line-height:1.5}
+.sbx>p{padding:12px 14px 4px;margin:0}
+.sbx>p:last-child{padding-bottom:16px}
+.sbx>ul,.sbx>ol{margin:0;padding:10px 14px 14px 32px}
+.sbx p a,.sbx li a{color:#0E7C78;font-weight:600}
+.sbx b,.sbx strong{color:#13293C}
+.sbx>.sbb{padding:6px 14px 16px;display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+@media(max-width:672px){.sbxs,.sbxs.t3{grid-template-columns:1fr}}
