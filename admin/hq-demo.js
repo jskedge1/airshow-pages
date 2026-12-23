@@ -127,7 +127,7 @@
         ]
       },
       traffic:{known:true,from:ago(29).slice(0,10),to:ago(0).slice(0,10),
-        TOTAL_SESSIONS:{total:4180,days:[]},TOTAL_UNIQUE_VISITORS:{total:3020,days:[]},TOTAL_FORMS_SUBMITTED:{total:37,days:[]},CLICKS_TO_CONTACT:{total:12,days:[]}}
+        TOTAL_SESSIONS:{total:4180,days:[98,121,134,142,110,118,125,131,140,152,160,121,115,128,133,139,151,168,172,126,122,130,141,146,163,175,181,150,144,144].map(function(v,i){return {date:ago(29-i).slice(0,10),value:v};})},TOTAL_UNIQUE_VISITORS:{total:3020,days:[]},TOTAL_FORMS_SUBMITTED:{total:37,days:[]},CLICKS_TO_CONTACT:{total:12,days:[]}}
     };
   }
 

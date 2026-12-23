@@ -715,6 +715,15 @@ Control room look (22 Dec 2026): navy side menu, white pages, thin ruled boxes. 
 - `/team-admin` has the same look since 23 Dec 2026: `team-admin.html` uses `admin/hq.css`, and `team-more.js` adds Profiles and uploads (every upload
   each volunteer has sent), Show cover (against the dates in `uk-airshow-calendar.html`), Numbers, and ready written notes. It reads the same
   answers as `team-admin.js` and needs no Wix change. Do not add fit-frame.js here either.
+- One admin for everything (23 Dec 2026): `/site-admin` holds all 22 sections of the design preview. `app/admin-bridge.js` runs on the Wix page, opens
+  `/team-admin`, `/trader-admin` and `/community-forum` out of sight (with `?stay=1`), swaps their box for `admin/bridge.html`, and passes questions to
+  their page code. So members, chats, moderation, volunteers, traders, adverts, payments and failed emails work with no Wix change. Only the actions
+  listed in PAGES are passed on, only for the admin box, and only after the site has said the account is the admin. Each backend still checks every
+  request. `OTHER` in `admin/hq.js` turns the answers into the shapes the pages expect.
+- `/team-admin` and `/trader-admin` now open the same section of `/site-admin`. Add `?stay=1` to open the old page. If the bridge ever fails, that still works.
+- `admin/hq-more.js` draws matching, jobs, calendar, show day, facts, reports, money, health, automations, website drafts, log, access and settings. My own
+  lists are kept in localStorage `ukagDesk` on ukairshowguide.co.uk, on each device. They change nothing on the website. Drafts have a Copy for Claude button.
+- Still needs `velo/backend/hq.web.js` in Wix: programme photos, notices to one group, restoring hidden posts, forum bans, and the full member list with emails.
 - My admin as an app (23 Dec 2026): `app/admin-app.js` with `app/admin.webmanifest` and the icons, loaded by `search/header-search.js` on `/site-admin`,
   `/team-admin`, `/trader-admin` and the log in page only. Add `/site-admin` to the home screen and it opens full screen without the website header and
   footer. It uses the site's own log in and holds no data. Today checks again every 2 minutes (`feed` in `admin/hq.js`) and the volunteer page every

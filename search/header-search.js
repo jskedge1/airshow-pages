@@ -258,13 +258,14 @@
   (document.head || document.documentElement).appendChild(s);
 })();
 
-/* My admin pages can be added to a phone or iPad home screen as an app: see app/admin-app.js (23 Dec 2026).
-   Other pages load it only inside that app, to show a way back to the admin */
+/* My admin pages (23 Dec 2026). app/admin-app.js makes them an app on a phone or iPad, and app/admin-bridge.js joins them into one admin.
+   Other pages load only the first, and only inside that app, to show a way back to the admin. A page opened out of sight by the bridge loads neither */
 (function(){
+  if(window.top !== window) return;
+  var base = (window.UKAG_SEARCH_BASE || 'https://jskedge1.github.io/airshow-pages/search/').replace(/search\/$/, '') + 'app/';
+  function add(file){ var s = document.createElement('script'); s.src = base + file; s.async = true; (document.head || document.documentElement).appendChild(s); }
+  var mine = /^\/(site-admin|team-admin|trader-admin|auth\/access-restricted)\/?$/.test(location.pathname);
   var inApp = false; try{ inApp = sessionStorage.getItem('ukagAdminApp') === '1'; }catch(e){}
-  if(!inApp && !/^\/(site-admin|team-admin|trader-admin|auth\/access-restricted)\/?$/.test(location.pathname)) return;
-  var s = document.createElement('script');
-  s.src = (window.UKAG_SEARCH_BASE || 'https://jskedge1.github.io/airshow-pages/search/').replace(/search\/$/, '') + 'app/admin-app.js?v=2';
-  s.async = true;
-  (document.head || document.documentElement).appendChild(s);
+  if(mine && !/^\/auth/.test(location.pathname)) add('admin-bridge.js?v=1');
+  if(mine || inApp) add('admin-app.js?v=2');
 })();

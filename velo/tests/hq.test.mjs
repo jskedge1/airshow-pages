@@ -341,7 +341,7 @@ test("the HQ escapes member text and only shows web pictures and links", () => {
 test("the HQ page loads its scripts in the order the Volunteers tab needs", () => {
   const html = read("admin/hq.html");
   const order = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1].split("?")[0]);
-  assert.deepEqual(order, ["../team-demo.js", "../team-api.js", "hq-demo.js", "hq.js", "../team-admin.js"]);
+  assert.deepEqual(order, ["../team-demo.js", "../team-api.js", "hq-demo.js", "hq-more.js", "hq.js", "../team-more.js", "../team-admin.js"]);
   for (const id of ["locked", "lockMsg", "lockBtn", "adminView", "suList", "queue", "vols", "reqForm", "noteForm", "liveList", "log", "toast", "resetDemo"]) {
     assert.match(html, new RegExp(`id="${id}"`), `team-admin.js needs #${id}`);
   }
@@ -508,4 +508,15 @@ test("a volunteer is only switched on once marked 18 or over", async () => {
   good(await hq.setMemberAge({ memberId: PAT, age: "adult" }));
   good(await hq.setVolunteerSafely({ id: PAT, a: "on" }));
   assert.equal(rows("TeamVolunteers")[0].status, "active");
+});
+
+test("the admin link only passes on admin work, and only between the site and the admin box", async () => {
+  const src = await (await import("node:fs/promises")).readFile(new URL("../../app/admin-bridge.js", import.meta.url), "utf8");
+  const may = [...src.matchAll(/may:'([^']+)'/g)].flatMap((m) => m[1].split(" "));
+  assert.ok(may.length > 25);
+  ["deleteOwnPost", "logout", "login", "saveMyProfile", "blockMember", "publish", "unpublish"].forEach((a) => assert.ok(!may.includes(a), a));
+  assert.ok(src.includes("e.origin===BOX&&") && src.includes("window.top!==window"));
+  assert.ok(!/postMessage\([^;]*['"]\*['"]\)/.test(src), "never posts to any address");
+  const far = await (await import("node:fs/promises")).readFile(new URL("../../admin/bridge.html", import.meta.url), "utf8");
+  assert.ok(far.includes("e.source===top&&e.origin===SITE") && !/['"]\*['"]/.test(far));
 });
