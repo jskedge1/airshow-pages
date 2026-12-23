@@ -72,44 +72,55 @@
     var k=d.createElement('div');k.id='ukagBack';k.style.cssText='top:auto;bottom:0;padding:0 12px env(safe-area-inset-bottom)';k.innerHTML='<button type="button">'+text+'</button>';k.onclick=toAdmin;H.appendChild(k);
   }
 
-  /* the site sends a logged out visit here, so offer the site's own log in, then go back to the admin */
-  function logInScreen(){
-    H.classList.add('ukag-app');
-    var logIn=function(){
-      var b=[].filter.call(d.querySelectorAll('a,button'),function(x){return !cover.contains(x)&&/log ?in with a different email/i.test(x.textContent);})[0];
-      if(!b){say('Log in','The log in window did not load.',[['Try again',toAdmin]]);return;}
-      b.click();H.classList.remove('ukag-app');cover.remove();
-      // Wix opens the page again once somebody is logged in. If it leaves us here, the button brings the admin back
-      setTimeout(function(){backBar('I have logged in, open my admin');},1500);
-    };
-    say('Airshow admin','Log in with my admin account to open it.',[['Log in',logIn],['Use the My Profile log in',function(){location.href='/my-profile';},1]]);H.appendChild(cover);
-  }
-
   if(!ADMIN){backBar('Back to my admin');return;}
 
-  say('','Opening my admin');H.appendChild(cover);
-  var frame=null,tries=0;
+  var frame=null;
   function mine(){return [].filter.call(d.querySelectorAll('iframe'),function(f){return /\/airshow-pages\/(admin\/|team-admin\.html|traders\/admin\.html)/.test(f.src)||(window.UKAG_APP_FORCE&&window.UKAG_APP_FORCE.test&&window.UKAG_APP_FORCE.test(f.src));})[0];}
   function fill(){
     var f=mine();if(!f)return false;
     var bar=/^\/trader-admin/.test(path);
+    H.classList.add('ukag-app');
     if(f!==frame){
-      frame=f;H.classList.add('ukag-app');f.addEventListener('load',function(){cover.remove();});setTimeout(function(){cover.remove();},2500);
+      frame=f;f.addEventListener('load',uncover);setTimeout(uncover,2500);
     }
     // hide everything beside the admin, all the way up the page. The page itself is not moved, or it would load again and lose its place
     for(var e=f;e&&e!==d.body;e=e.parentElement){
-      [].forEach.call(e.parentElement.children,function(x){if(x!==e&&x!==cover&&x.id!=='ukagBack'&&!/^(SCRIPT|STYLE|LINK)$/.test(x.tagName))x.classList.add('ukag-app-off');});
+      [].forEach.call(e.parentElement.children,function(x){if(x!==e&&x!==cover&&x.id!=='ukagBack'&&x.id!=='POPUPS_ROOT'&&!/^(SCRIPT|STYLE|LINK)$/.test(x.tagName))x.classList.add('ukag-app-off');});
       if(e!==f){e.style.setProperty('z-index','auto','important');e.style.setProperty('overflow','visible','important');}
     }
-    var top='calc(env(safe-area-inset-top)'+(bar?' + 44px':'')+')',s={position:'fixed',left:'0',top:top,width:'100%',height:'calc(100% - '+top.slice(5,-1)+')','max-width':'none','max-height':'none','min-height':'0',margin:'0','z-index':'2147483000',background:'#fff'};
+    var top='calc(env(safe-area-inset-top)'+(bar?' + 44px':'')+')',s={position:'fixed',left:'0',top:top,width:'100%',height:'calc(100% - '+top.slice(5,-1)+')','max-width':'none','max-height':'none','min-height':'0',margin:'0','z-index':'90000',background:'#fff'};
     Object.keys(s).forEach(function(k){f.style.setProperty(k,s[k],'important');});
     if(bar&&!d.getElementById('ukagBack')){var b=d.createElement('div');b.id='ukagBack';b.innerHTML='<button type="button">Back to Today</button>';b.onclick=toAdmin;H.appendChild(b);}
     return true;
   }
-  (function look(){
-    if(locked()){whenReady(function(){setTimeout(logInScreen,600);});return;}
-    if(fill()){new MutationObserver(function(){clearTimeout(fill.t);fill.t=setTimeout(fill,150);}).observe(d.body,{childList:true,subtree:true});return;}
-    if(++tries<100){setTimeout(look,200);return;}
-    say('It did not open','Check the internet connection, then try again.',[['Try again',function(){location.reload();}]]);if(!cover.isConnected)H.appendChild(cover);
-  })();
+  function uncover(){if(now==='admin')cover.remove();}
+
+  /* What is on the page decides what the app shows, looked at all the time (fixed 23 Dec 2026: the app's own screen used to sit on top of the
+     site's log in window). Logged out, Wix opens its log in window by itself about 4 seconds after /site-admin loads, and closing it goes to
+     the home page. An account that is not the admin gets the "access restricted" page instead. */
+  var now='',since=Date.now(),switched=false,pressed=0;
+  function popup(){var r=d.getElementById('POPUPS_ROOT');return r&&/log ?in/i.test(r.textContent)&&r.querySelector('input,button')?r:null;}
+  function put(){if(!cover.isConnected)H.appendChild(cover);}
+  function button(root,re){return [].filter.call(root.querySelectorAll('a,button'),function(x){return re.test(x.textContent.trim());})[0];}
+  // on the restricted page the site's own link swaps accounts. It can arrive a moment after the page does, so step() presses it once it is there
+  var toPress=false;
+  function logIn(){if(!locked()){toAdmin();return;}pressed=Date.now();toPress=true;step();}
+  function step(){
+    if(toPress){var a=locked()&&button(d.body,/^log ?in with a different email$/i);if(a){toPress=false;a.click();}}
+    var p=popup(),next=p?'login':mine()?'admin':pressed&&Date.now()-pressed<15000?'opening':locked()||!/^\/(site-admin|team-admin|trader-admin)\/?$/.test(location.pathname)?'out':Date.now()-since>25000&&(now==='wait'||now==='slow')?'slow':'wait';
+    if(next==='admin')fill();
+    if(next==='login'&&!switched&&/already have an account/i.test(p.textContent)){var b=button(p,/^log ?in$/i);if(b){switched=true;b.click();}}   // it opens on Sign Up
+    if(next===now)return;
+    var was=now;now=next;since=next==='slow'?since:Date.now();
+    if(next==='login'){pressed=0;H.classList.remove('ukag-app');cover.remove();return;}
+    if(was==='login'){switched=false;if(locked()){toAdmin();return;}}   // the window has closed on the restricted page: look at the admin again
+    if(next==='admin')return;
+    H.classList.add('ukag-app');put();
+    if(next==='wait')say('','Opening my admin');
+    if(next!=='opening')toPress=false;
+    if(next==='opening')say('','Opening the log in window');
+    if(next==='out')say('Airshow admin',locked()?'Log in with my admin account to open it.':'Log in to open my admin.',[['Log in',logIn],['Use the My Profile log in',function(){location.href='/my-profile';},1]]);
+    if(next==='slow')say('It is taking a while','Check the internet connection, then try again.',[['Try again',toAdmin],['Use the My Profile log in',function(){location.href='/my-profile';},1]]);
+  }
+  whenReady(function(){step();setInterval(step,300);});
 })();
