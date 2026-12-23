@@ -17,12 +17,13 @@
     traders:{path:'/trader-admin',source:'ukag-traders',box:/\/airshow-pages\/traders\/admin\.html/,may:'admin approve sendBack status checked adverts acceptAdvert declineAdvert approveArtwork askForChanges resendEmail sendPaymentLink markPaidByHand'},
     forum:{path:'/community-forum',source:'ukag-forum',box:/\/airshow-pages\/forum[\w-]*\.html/,may:'adminOverview adminAction listMembers getMemberCard listChats getChat sendMessage reportedChats clearChatReport getModSettings saveModSettings listThreads listGallery'}
   };
-  var KEY='ukagDesk',seq=0,asks={},line=Promise.resolve();
+  var KEY='ukagDesk',seq=0,asks={},line=Promise.resolve(),BIG=innerWidth>1000;
 
   function open(p){
     if(p.ready)return p.ready;
-    p.ready=line.catch(function(){}).then(function(){return new Promise(function(done,fail){
-      var f=document.createElement('iframe'),t0=Date.now(),timer;
+    // a phone opens them one after another, a computer all together
+    p.ready=(BIG?Promise.resolve():line.catch(function(){})).then(function(){return new Promise(function(done,fail){
+      var f=document.createElement('iframe'),t0=Date.now(),timer,shut=0,seen=0;p.at='opening the page';
       f.title='Admin link';f.setAttribute('aria-hidden','true');f.tabIndex=-1;
       f.style.cssText='position:fixed;left:0;top:0;width:1000px;height:800px;border:0;opacity:0;pointer-events:none;z-index:-1';
       f.src=p.path+'?stay=1';document.documentElement.appendChild(f);
@@ -33,11 +34,14 @@
       }
       window.addEventListener('message',hear);p.inner=null;
       timer=setInterval(function(){
-        if(Date.now()-t0>40000)return stop('This part of the site did not answer. Please try again.');
-        var d;try{d=f.contentDocument;if(/access-restricted/.test(f.contentWindow.location.pathname))return stop('Log in with my admin account to see this part.');}catch(x){return stop('This part of the site did not open.');}
+        if(Date.now()-t0>40000)return stop('My '+p.path+' page did not answer, it stopped at '+p.at+'. Please try again.');
+        var d;try{d=f.contentDocument;if(/access-restricted/.test(f.contentWindow.location.pathname)){shut=shut||Date.now();if(Date.now()-shut>4000)return stop('My '+p.path+' page says this account may not open it. Log out, then log in with my admin account.');return;}shut=0;}catch(x){return stop('This part of the site did not open.');}
         if(!d||p.inner)return;
         var all=[].slice.call(d.querySelectorAll('iframe')),hit=all.filter(function(x){return p.box.test(x.src);})[0];
+        // the box may have been made another way, so after a while take the first box in the page itself
+        if(!hit&&d.readyState==='complete'){seen=seen||Date.now();if(Date.now()-seen>7000)hit=all.filter(function(x){return x.closest('#PAGES_CONTAINER,#SITE_PAGES')&&/jskedge1\.github\.io|filesusr\.com|parastorage\.com/.test(x.src)&&!/footer|hub-badge/.test(x.src);})[0];p.at='looking for the box on it';}
         if(!hit)return;
+        p.at='joining up with the box';
         p.inner=hit;hit.src=BOX+'/airshow-pages/admin/bridge.html';
         all.forEach(function(x){if(x!==hit&&/jskedge1\.github\.io/.test(x.src))x.src='about:blank';});   // the footer and badges are not needed here
       },200);
