@@ -92,10 +92,24 @@
     if (m.id && waiting[m.id]) { var f = waiting[m.id]; delete waiting[m.id]; f(m); }
   });
 
-  function login(mode) {
+  // accounts are for people aged 18 and over (23 Dec 2026), so joining asks first
+  function login(mode, adult) {
+    if (mode === "signup" && !adult) { askAge(); return; }
     call(mode === "signup" ? "signup" : "login").then(function (r) {
       if (!r.ok && !r.timeout) toast(r.error || "Login was cancelled.");
     });
+  }
+  function askAge() {
+    var old = document.getElementById("flAge"); if (old) old.remove();
+    var el = document.createElement("div"); el.id = "flAge"; el.className = "fl-age"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Are you 18 or over?");
+    el.innerHTML = '<div><p tabindex="-1"><b>Are you 18 or over?</b> Accounts are for people aged 18 and over.</p><button type="button" data-y>Yes, I am 18 or over</button><button type="button" data-n>No</button></div>';
+    el.addEventListener("click", function (e) {
+      if (e.target.hasAttribute("data-y")) { el.remove(); login("signup", true); }
+      else if (e.target.hasAttribute("data-n")) { el.innerHTML = '<div><p tabindex="-1"><b>Thanks for being honest.</b> You can\'t have an account yet, but you can still read the forum and every guide.</p><button type="button" data-x>Close</button></div>'; el.querySelector("p").focus(); }
+      else if (e.target === el || e.target.hasAttribute("data-x")) el.remove();
+    });
+    el.addEventListener("keydown", function (e) { if (e.key === "Escape") el.remove(); });
+    document.body.appendChild(el); el.querySelector("p").focus();
   }
   function needMember(mode) {
     if (S.member) return true;
@@ -105,6 +119,7 @@
 
   /* ---------- styles ---------- */
   var CSS = [
+    ".fl-age{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100%);z-index:9999;display:grid;place-items:center;padding:18px;background:rgba(19,41,60,.72)}.fl-age>div{background:#fff;color:#13293C;border-radius:6px;padding:22px 24px;max-width:440px}.fl-age p{margin:0 0 16px;font-size:18px;line-height:1.5;color:#13293C;outline:0}.fl-age button{min-height:46px;margin:0 10px 6px 0;border:1px solid #13293C;border-radius:5px;background:#fff;color:#13293C;font:600 17px Barlow,Arial,sans-serif;padding:9px 18px;cursor:pointer}.fl-age button:hover{background:#13293C;color:#fff}",
     ".fl{--fl-card:#fff;--fl-ink:#13293C;--fl-text:#26394A;--fl-mut:#5A6B78;--fl-line:#DCE3E8;--fl-acc:#32B4AF;--fl-acc-ink:#0E5F5B;--fl-pur:#6950A1;--fl-red:#D74949;--fl-soft:#F2F4F5;--fl-shadow:0 8px 22px rgba(19,41,60,.07);--fl-in:#fff}",
     ".fl.hud{--fl-card:rgba(14,33,49,.82);--fl-ink:#EAF6F8;--fl-text:#D3E3EA;--fl-mut:#93AAB8;--fl-line:rgba(50,180,175,.28);--fl-acc:#32B4AF;--fl-acc-ink:#7FE3DE;--fl-pur:#8B74D0;--fl-red:#FF6B6B;--fl-soft:rgba(255,255,255,.05);--fl-shadow:0 10px 30px rgba(0,0,0,.35);--fl-in:rgba(5,16,24,.7)}",
     ".fl-panel{background:var(--fl-card);border:1px solid var(--fl-line);box-shadow:var(--fl-shadow);color:var(--fl-text)}",
