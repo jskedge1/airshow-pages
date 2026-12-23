@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visitor planning guides, version B</title>
+<meta name="claude:search" content="A preview redesign of the UK airshow guide's visitor planning guides hub in the square-cornered version B design. Thirteen guides sit on one planning line as stops grouped before you go, getting there, on the day and getting home, each with three lines of advice and a link to the full guide. A route planner in a side panel picks four stops for first timers, families, enthusiasts, photographers, train travellers or drivers and highlights them on the line. The page also has a show day departures board, a travel plan checklist and links to the 2027 planner and the kit calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+{{BCSS}}
+/* visitor planning guides hub */
+.who .tag{font-size:15px;color:var(--mute)}
+.hero h1 em{font-style:normal;color:var(--teal-ink)}
+.hero .lead b{color:var(--ink);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:32px;align-items:center}
+.two img{width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:860px){.two{grid-template-columns:1fr;gap:24px}}
+.acts2{display:flex;flex-wrap:wrap;gap:1px;margin-top:24px}
+.acts2 .b{flex:0 1 auto}
+.bsub{display:block;margin-top:8px;font-size:15px;color:var(--mute)}
+@media(max-width:520px){.acts2 .b{flex:1 1 100%}}
+/* 2027 steps, a small line */
+.fp{margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:6px solid var(--teal-ink)}
+.fp li{list-style:none;padding:16px 10px 0 0;position:relative;color:var(--ink);font-weight:600;font-size:16px;line-height:1.3}
+.fp li::before{content:"";position:absolute;top:-14px;left:0;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 5px var(--teal-ink)}
+.fp li:last-child::before{box-shadow:inset 0 0 0 11px var(--red)}
+@media(max-width:860px){.fp{grid-template-columns:1fr;border-top:0;border-left:6px solid var(--teal-ink);margin-left:8px}.fp li{padding:0 0 16px 24px}.fp li::before{top:0;left:-14px}}
+/* kit calculator lists */
+.kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:32px}
+.kits a{display:grid;grid-template-columns:28px minmax(0,1fr) 20px;gap:4px 14px;align-items:center;padding:18px 16px;background:var(--l1);color:var(--ink);text-decoration:none;transition:background .2s}
+
+.kits a>svg:first-child{width:26px;height:26px;color:var(--teal-ink);grid-column:1;grid-row:1/span 2}
+.kits b,.kits small{grid-column:2}
+.kits a>svg:last-child{width:18px;height:18px;grid-column:3;grid-row:1/span 2;color:var(--navy);transition:transform .2s}
+.kits a:hover>svg:last-child{transform:translateX(4px)}
+.kits b{font-size:18px;font-weight:600;line-height:1.25}
+.kits small{font-size:15px;color:var(--mute);line-height:1.35}
+@media(max-width:600px){.kits{grid-template-columns:1fr}}
+/* the planning line */
+.clk{font-size:15px;color:var(--mute);display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.clk b{font-size:24px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;background:var(--l1);padding:2px 10px}
+.jl{margin-top:40px;--x:72px;--c:26px}
+.stg{position:relative;padding-left:var(--x)}
+.stg::before{content:"";position:absolute;left:calc(var(--c) - 3px);top:0;bottom:0;width:6px;background:var(--sc)}
+.stg:first-child::before{top:26px}
+.stg:last-of-type::before{bottom:34px}
+.stg:last-of-type::after{content:"";position:absolute;left:calc(var(--c) - 18px);bottom:28px;width:36px;height:6px;background:var(--sc)}
+.stg[hidden]{display:none}
+.stg-h{position:relative;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-start;padding:0 0 24px}
+.stg-h>div{flex:1 1 320px}
+.stg-h .sm{position:absolute;left:calc(var(--c) - 26px - var(--x));top:0;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 11px var(--sc)}
+.stg-h h3{font-size:clamp(26px,2.6vw,32px);font-weight:400;line-height:1.15;padding-top:6px}
+.stg-h p{margin-top:6px;max-width:62ch}
+.stg-h .sk{flex:none;font-size:15px;color:var(--mute);padding-top:12px}
+.stops{list-style:none;margin:0;padding:0 0 40px}
+.stop{position:relative;display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:24px 16px;border-top:1px solid var(--line);transition:background .3s,box-shadow .3s}
+.stop .mk{position:absolute;left:calc(var(--c) - 17px - var(--x));top:24px;width:34px;height:34px;border-radius:50%;background:#fff;border:5px solid var(--sc);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--ink);transition:background .3s,color .3s,border-color .3s}
+.stop.last .mk{background:var(--sc)}
+.stop img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.stop .no{font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.stop .rt:empty{display:none}
+.stop .rt{font-size:13px;font-weight:600;background:var(--red);color:#fff;padding:2px 8px}
+.stop h4{font-size:24px;font-weight:500;line-height:1.2;margin-top:2px;color:var(--ink)}
+.stop .sub{color:var(--mute);font-size:16px;margin-top:4px;max-width:62ch}
+.adv{list-style:none;margin:14px 0 0;padding:0;border-bottom:1px solid var(--l2)}
+.adv li{position:relative;padding:8px 0 8px 22px;border-top:1px solid var(--l2);color:var(--ink);font-size:16px;line-height:1.45}
+.adv li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:8px;background:var(--sc)}
+.stop .b{margin-top:16px}
+.stop .bb{display:flex;flex-wrap:wrap;gap:1px;margin-top:16px}
+.stop .bb .b{margin-top:0}
+.stop.onr{background:#E1F4F3;box-shadow:inset 4px 0 0 var(--teal-ink)}
+.stop.onr .mk{background:var(--red);border-color:var(--red);color:#fff}
+.stop.onr .b.ter{background:var(--red);color:#fff;box-shadow:none}
+.stop.onr .b.ter:hover{background:var(--red-h)}
+.stop:target{box-shadow:inset 4px 0 0 var(--red)}
+/* transport look for the getting there, public transport and getting home stops */
+.stop.tr .sb{background:var(--l1);padding:16px 18px 18px;color:var(--body);box-shadow:inset 0 0 0 1px var(--line)}
+.stop.tr .no{color:var(--teal-ink);font-weight:600}
+.stop.tr h4{color:var(--ink)}
+.stop.tr .sub{color:var(--body)}
+.stop.tr .adv{border-bottom-color:var(--line)}
+.stop.tr .adv li{color:var(--ink);border-top-color:var(--line)}
+.stop.tr .adv li::before{background:#FFD200;box-shadow:inset 0 0 0 1px #B08F00}
+.stop.tr .b.ter,.stop.tr .b.ter:hover{background:var(--navy);color:#fff;box-shadow:none}
+.stop.tr.onr .b.ter,.stop.tr.onr .b.ter:hover{background:var(--red);color:#fff}
+.tch{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tch i{display:inline-block;height:auto;width:auto;align-self:flex-start;font-style:normal;font-size:12px;font-weight:700;padding:3px 8px;line-height:1.3}
+.tch .t-car{background:#00703C;color:#FFD200;box-shadow:inset 0 0 0 1px #00703C,inset 0 0 0 2px #fff}
+.tch .t-park{background:#1D70B8;color:#fff}
+.tch .t-rail{background:#D74949;color:#fff}
+.tch .t-bus{background:var(--teal);color:#06111A}
+.tch .t-walk{background:#3B5163;color:#fff}
+
+@media(max-width:860px){.stop{grid-template-columns:160px minmax(0,1fr);gap:16px}}
+@media(max-width:672px){
+ .jl{--x:44px;--c:14px}
+ .stg-h .sm{width:30px;height:30px;left:calc(var(--c) - 15px - var(--x));top:4px;box-shadow:inset 0 0 0 7px var(--sc)}
+ .stg:first-child::before{top:18px}
+ .stg-h h3{padding-top:2px}
+ .stg-h .sk{padding-top:0}
+ .stop{grid-template-columns:1fr;gap:14px;padding:20px 12px}
+ .stop .mk{width:28px;height:28px;left:calc(var(--c) - 14px - var(--x));top:20px;border-width:4px;font-size:13px}
+ .stop img{aspect-ratio:2/1}
+ .stop h4{font-size:21px}
+ .stop .b{width:100%}
+}
+@media(max-width:760px){#stages{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}#stages::-webkit-scrollbar{display:none}#stages button{flex:none;white-space:nowrap}.ctl .clk{flex:1 1 100%}}
+.lfoot{margin-top:8px}
+.lfoot .acts2{margin-top:14px}
+/* your route */
+.rk{font-size:17px;color:var(--teal-ink);font-weight:600}
+#rTitle{margin-top:4px}
+.legs{list-style:none;margin:32px 0 0;padding:0 0 0 44px;position:relative}
+.legs::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:6px;background:var(--l2)}
+.leg{position:relative;padding:0 0 16px}
+.leg .m{position:absolute;left:-44px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.leg .m svg{width:18px;height:18px}
+.leg .bx{background:var(--l1);padding:16px 20px 20px;box-shadow:inset 4px 0 0 var(--c)}
+.leg.ends .bx{background:transparent;box-shadow:none;padding:12px 0 8px}
+.leg .lt{font-size:15px;color:var(--mute)}
+.leg h3{font-size:22px;font-weight:500;margin-top:2px}
+.leg p{margin-top:4px}
+.leg .adv{--sc:var(--c)}
+.leg .b{margin-top:14px}
+.rnotes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;margin-top:24px}
+.rnotes .note{margin-top:0}
+@media(max-width:760px){.rnotes{grid-template-columns:1fr}}
+.qa{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:24px;padding:20px 24px;background:var(--navy);color:#fff;text-decoration:none;transition:background .2s}
+
+.qa b{display:block;font-size:20px;font-weight:600;line-height:1.25}
+.qa small{display:block;color:#B9C6D0;font-size:15px;margin-top:4px}
+.qa svg{width:22px;height:22px;flex:none;transition:transform .2s}
+.qa:hover svg{transform:translateX(4px)}
+/* show day departures board */
+.dep{margin-top:32px;background:var(--navy);color:#C9D6DF}
+.dep-h{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;padding:16px 20px;border-bottom:1px solid #2A4458}
+.dep-h>b{color:#fff;font-size:20px;font-weight:600}
+.dep-h>span{font-size:15px;color:#9FB3C2}
+.dep-h .clk{margin-left:auto;color:#9FB3C2}
+.dep-h .clk b{background:var(--l1);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.drow{display:grid;grid-template-columns:200px minmax(0,1fr) 120px;gap:20px;padding:18px 20px;border-bottom:1px solid #2A4458;align-items:start}
+.drow:last-child{border-bottom:0}
+.drow time{font-size:30px;line-height:1.05;color:#fff;font-weight:500;font-variant-numeric:tabular-nums}
+.drow time small{display:block;font-size:14px;line-height:1.35;color:#9FB3C2;font-weight:400;margin-top:6px}
+.drow h3{color:#fff;font-size:19px;font-weight:600}
+.drow p{font-size:16px;margin-top:4px}
+.drow .tg{justify-self:end;font-size:14px;font-weight:600;padding:3px 8px;background:var(--red);color:#fff;white-space:nowrap}
+.drow .tg.f{background:var(--teal);color:#06111A}
+.drow.df{box-shadow:inset 4px 0 0 var(--red)}
+@media(max-width:672px){.drow{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:16px}.drow>div{grid-column:1/-1}.drow .tg{grid-column:2;grid-row:1;align-self:start}.drow time{font-size:26px}.dep-h .clk{margin-left:0}}
+/* travel plan checklist */
+.ckg+.ckg{margin-top:28px}
+.ckg h3{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:24px}
+.ckg h3 span{font-size:15px;font-weight:600;color:var(--teal-ink)}
+.chk span{line-height:1.4}
+.chk em{display:inline-block;margin-top:8px;font-style:normal;font-size:13px;font-weight:600;background:var(--red);color:#fff;padding:2px 8px}
+.chk em.p{background:var(--teal);color:#06111A}
+.chk label.done{background:#E1F4F3}
+.cbtns{display:flex;flex-wrap:wrap;gap:1px;margin-top:24px}
+@media(max-width:520px){.cbtns .b{flex:1 1 100%}}
+/* keep planning */
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:16px}
+.kp a{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:2px 12px;align-items:center;padding:16px;background:var(--l1);color:var(--ink);text-decoration:none;transition:background .2s}
+
+.kp b{font-size:17px;font-weight:600;line-height:1.3}
+.kp small{grid-column:1;font-size:15px;color:var(--mute);line-height:1.35}
+.kp svg{grid-column:2;grid-row:1/span 2;width:18px;height:18px;transition:transform .2s}
+.kp a:hover svg{transform:translateX(4px)}
+@media(max-width:860px){.kp{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.kp{grid-template-columns:1fr}}
+/* route planner panel */
+.pl{padding:14px 20px 0;display:grid;gap:12px}
+.pl .lb{font-size:14px;color:var(--mute);margin-bottom:6px}
+.whos{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.whos button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 12px;min-height:42px;background:var(--l1);color:var(--ink);font:500 16px/1.2 "Barlow",sans-serif;transition:background .2s}
+.whos button svg{width:20px;height:20px;flex:none;color:var(--teal-ink)}
+
+.whos button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.whos button[aria-pressed=true]{background:var(--navy);color:#fff}
+.whos button[aria-pressed=true] svg{color:var(--teal)}
+.fld>span{color:var(--mute)}
+.rsum{padding:12px 20px 0}
+.rsum h3{font-size:16px;font-weight:600;color:var(--ink)}
+.rsum ol{list-style:none;margin:6px 0 0;padding:0;position:relative}
+.rsum ol::before{content:"";position:absolute;left:12px;top:16px;bottom:16px;width:4px;background:var(--l2)}
+.rsum li{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;padding:3px 0;font-size:15px;line-height:1.25}
+.rsum .m{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;background:var(--c)}
+.rsum .m.e{background:#fff;box-shadow:inset 0 0 0 4px var(--c)}
+.rsum a{color:var(--ink);font-weight:600;text-decoration:none}
+.rsum a:hover{text-decoration:underline}
+.rsum small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.stay .go{padding:14px 20px 18px}
+@media(min-width:1057px){.rail{max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin}}
+.stay .go .b{width:100%}
+@media(max-width:1056px){#slot-m{margin-top:24px}}
+@media(max-width:672px){.rib span{display:none}}
+/* closing band */
+.view{background:var(--navy);color:#C9D6DF}
+.view .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:64px}
+.view .vl{color:var(--teal);font-weight:600;font-size:17px}
+.view h2{color:#fff;font-size:clamp(28px,3vw,40px);line-height:1.2;font-weight:300;margin-top:6px}
+.view p{margin-top:14px;font-size:18px}
+.view .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
+.view img{width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:860px){.view .w{grid-template-columns:1fr;gap:32px;padding-block:48px}}
+@media(max-width:520px){.view .acts .b{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="rib"><div class="w"><a href="index.html">All designs</a><span>Preview: planning guides in the version B design</span><a href="food-and-drink.html">Food and drink</a></div></div>
+
+<section class="hero" aria-label="Visitor planning guides">
+  <div class="ph">
+    <img src="img/hub/crowd-line.jpg" alt="Visitors on the crowd line watching the flying at an airshow">
+    <p><a href="https://www.ukairshowguide.co.uk/" target="_top">Home</a> / Planning guides</p>
+  </div>
+  <div class="pn">
+    <div class="who"><p class="tag">Airshow planning by The Big Guide to UK Airshows</p></div>
+    <div>
+      <h1>Your journey to a <em>better airshow day</em></h1>
+      <p class="lead" style="margin-top:14px"><b>I started this guide after getting a few airshow days wrong myself.</b> Arriving with everyone else, carrying too much, standing in the wrong place for the light, then two hours in a car park at the end.</p>
+      <p class="lead" style="margin-top:12px">None of it ruined the flying. All of it took the shine off. So here is the whole day laid out like a journey, from before you go to getting home, with a stop for every part of it.</p>
+    </div>
+    <dl class="kf">
+      <div><dt>Guides on the planning line</dt><dd data-cu>13</dd></div>
+      <div><dt>Stages, from before you go to getting home</dt><dd data-cu>4</dd></div>
+      <div><dt>Routes, picked by who is coming</dt><dd data-cu>6</dd></div>
+      <div><dt>Stops on each route</dt><dd data-cu>4</dd></div>
+    </dl>
+    <div class="acts">
+      <a class="b pri" href="#planner">Plan my route {{ARROW}}</a>
+      <a class="b ter" href="#line">The planning line {{DOWN}}</a>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="On this page"><div class="w">
+  <a href="#plan-2027">Plan 2027</a><a href="#kit">Kit calculator</a><a href="#line">Planning line</a><a href="#route">Your route</a><a href="#day">Show day</a><a href="#checks">Travel plan</a><a href="#know">Good to know</a>
+</div></nav>
+
+<div class="w pg">
+<main>
+  <section class="s" id="plan-2027" aria-labelledby="p27-h">
+    <span class="hl">New for 2027</span>
+    <h2 id="p27-h" style="margin-top:12px">Plan your 2027 airshow, step by step</h2>
+    <div class="two">
+      <a href="https://www.ukairshowguide.co.uk/plan-your-2027-airshow" target="_top"><img class="zm" src="img/hub/plan-2027-hurricanes.jpg" alt="A packed crowd in camping chairs behind a wooden fence, with two Hurricanes parked on the grass behind them" loading="lazy"></a>
+      <div class="txt">
+        <p style="font-size:18px">Most of the big 2027 dates are out now. This is how I plan a whole season, from picking shows in winter to the walk back to the car, with each step linked to the guide that covers it.</p>
+        <div class="acts2"><a class="b sec" href="https://www.ukairshowguide.co.uk/plan-your-2027-airshow" target="_top">Plan your 2027 airshow {{ARROW}}</a></div>
+        <span class="bsub">8 steps and a tick list planner</span>
+      </div>
+    </div>
+    <ol class="fp" aria-label="The steps">
+      <li>Pick your shows</li><li>Budget and book</li><li>The journey</li><li>Pack</li><li>Night before</li><li>Show day</li><li>Getting home</li>
+    </ol>
+  </section>
+
+  <section class="s" id="kit" aria-labelledby="kc-h">
+    <h2 id="kc-h">Build your kit calculator</h2>
+    <p class="in">Before you book anything, I would run your trip through this. Tick what you need, say who is coming, and it adds up the kit, food, tickets and travel so you know the cost per person before the day.</p>
+    <div class="acts2"><a class="b pri" href="https://www.ukairshowguide.co.uk/build-your-kit-calculator" target="_top">Open the calculator {{ARROW}}</a></div>
+    <div class="kits">
+      <a href="https://www.ukairshowguide.co.uk/build-your-kit-calculator?list=tickets-and-travel" target="_top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><b>Tickets and travel</b><small>Tickets, fuel, parking and a room</small>{{ARROW}}</a>
+      <a href="https://www.ukairshowguide.co.uk/build-your-kit-calculator?list=food-and-drink" target="_top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-1.7 1-2.5 3-2.5 6s1 3.5 2.5 3.5V21"/></svg><b>Food and drink</b><small>Buy at the show or pack your own</small>{{ARROW}}</a>
+      <a href="https://www.ukairshowguide.co.uk/build-your-kit-calculator?list=photography" target="_top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><b>Photography</b><small>Bodies, lenses and bags by brand</small>{{ARROW}}</a>
+      <a href="https://www.ukairshowguide.co.uk/build-your-kit-calculator?list=camping" target="_top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20 12 4l9 16H3z"/><path d="M12 20v-6"/></svg><b>Camping</b><small>Tent, beds and cooking kit</small>{{ARROW}}</a>
+    </div>
+  </section>
+
+  <section class="s" id="line" aria-labelledby="line-h">
+    <h2 id="line-h">The planning line</h2>
+    <p class="in">Every guide is a step, in the order I would take them. Each box has my key advice, so you can plan from this page, then open the full guide when you want the detail.</p>
+    <div class="ctl">
+      <div class="sw" role="toolbar" aria-label="Show stops" id="stages">
+        <button type="button" data-f="all" aria-pressed="true">All stops <small>13</small></button><button type="button" data-f="before" aria-pressed="false">Before you go <small>6</small></button><button type="button" data-f="getting" aria-pressed="false">Getting there <small>2</small></button><button type="button" data-f="onday" aria-pressed="false">On the day <small>5</small></button><button type="button" data-f="home" aria-pressed="false">Getting home</button>
+      </div>
+      <p class="clk">Time now <b data-clock>--:--</b></p>
+    </div>
+    <div class="jl" id="jl">
+    <section class="stg" data-stage="before" style="--sc:#13293C" aria-labelledby="st-before">
+      <div class="stg-h"><span class="sm" aria-hidden="true"></span><div><h3 id="st-before">Before you go</h3><p>Most of a good airshow day is decided before you leave the house. Pick the right show, watch the forecast and pack for both sun and rain.</p></div><span class="sk">6 steps</span></div>
+      <ol class="stops">
+        <li class="stop" id="g-first"><span class="mk" aria-hidden="true">1</span><img class="zm" src="img/hub/first-airshow.jpg" alt="Transport aircraft in flight" loading="lazy"><div class="sb"><p class="no">Stop 1<span class="rt"></span></p><h4>Your first airshow</h4><p class="sub">Start here if you have never been to a show</p><ul class="adv"><li>Expect a long day. Gates often open hours before the flying starts.</li><li>I would advise booking tickets and parking early for the bigger shows, as some sell out.</li><li>Your child&#x27;s ears are delicate, so try to protect them as much as possible.</li></ul><a class="b ter" href="https://www.ukairshowguide.co.uk/planning-your-first-airshow" target="_top">Read the full guide {{ARROW}}</a></div></li>
+        <li class="stop" id="g-which"><span class="mk" aria-hidden="true">2</span><img class="zm" src="img/hub/which-show.jpg" alt="Display aircraft trailing smoke" loading="lazy"><div class="sb"><p class="no">Stop 2<span class="rt"></span></p><h4>Which airshow suits you?</h4><p class="sub">Military, historic or seaside</p><ul class="adv"><li>Think about how into aviation you are, and who is coming with you.</li><li>Check whether the show is ticketed or free, and how many days it runs.</li><li>I would suggest looking at last year&#x27;s line up to get a feel for the aircraft.</li></ul><a class="b ter" href="https://www.ukairshowguide.co.uk/first-airshow-which-show" target="_top">Read the full guide {{ARROW}}</a></div></li>
+        <li class="stop" id="g-weather"><span class="mk" aria-hidden="true">3</span><img class="zm" src="img/hub/weather.jpg" alt="A military jet flying under a grey cloud base" loading="lazy"><div class="sb"><p class="no">Stop 3<span class="rt"></span></p><h4>Weather and will it fly?</h4><p class="sub">What happens when the cloud comes in</p><ul class="adv"><li>Low cloud and strong wind can shorten or cancel displays.</li><li>Grass showgrounds turn muddy after rain, so sturdy footwear beats trainers.</li><li>The weather on the day will be what it will be. If it&#x27;s fresh, dress in layers.</li></ul><a class="b ter" href="https://www.ukairshowguide.co.uk/first-airshow-weather" target="_top">Read the full guide {{ARROW}}</a></div></li>
+        <li class="stop" id="g-pack"><span class="mk" aria-hidden="true">4</span><img class="zm" src="img/hub/what-to-pack.jpg" alt="Kit packed for an airshow" loading="lazy"><div class="sb"><p class="no">Stop 4<span class="rt"></span></p><h4>What to pack</h4><p class="sub">Top ten lists for every kind of show</p><ul class="adv"><li>Sun cream, a hat and a waterproof, as the weather can change several times in a day.</li><li>Folding chairs or a blanket, plenty of water, snacks and a power bank.</li><li>Ear defenders, binoculars and some cash, as card machines can lose signal.</li></ul><a class="b ter" href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack" target="_top">Read the full guide {{ARROW}}</a></div></li>
+        <li class="stop" id="g-stay"><span class="mk" aria-hidden="true">5</span><img class="zm" src="img/hub/places-to-stay.jpg" alt="Tents on an airshow campsite" loading="lazy"><div class="sb"><p class="no">Stop 5<span class="rt"></span></p><h4>Places to stay</h4><p class="sub">Hotels, camping and the night before</p><ul class="adv"><li>Book early. Hotels and campsites near the big shows fill up months ahead.</li><li>On site camping works well when you want to beat the morning traffic.</li><li>Staying further away? Check the journey time on show morning, when roads are busier.</li></ul><a class="b ter" href="https://www.ukairshowguide.co.uk/first-airshow-accommodation" target="_top">Read the full guide {{ARROW}}</a></div></li>
+        <li class="stop" id="g-questions"><span class="mk" aria-hidden="true">6</span><img class="zm" src="img/hub/questions.jpg" alt="Tents, cars and camping chairs on a busy grass campsite next to an airshow" loading="lazy"><div class="sb"><p class="no">Stop 6<span class="rt"></span></p><h4>Questions and answers</h4><p class="sub">Chairs, dogs, tickets and more</p><ul class="adv"><li>Folding chairs are allowed at most shows, sometimes behind a certain line.</li><li>Dogs vary from show to show, and the noise can upset some dogs.</li><li>Some shows ask you to book accessible parking or send proof before you arrive.</li></ul><a class="b ter" href="https://www.ukairshowguide.co.uk/airshow-questions" target="_top">Read the full guide {{ARROW}}</a></div></li>
+      </ol>
+    </section>
+    <section class="stg" data-stage="getting" style="--sc:#0E7C78" aria-labelledby="st-getting">
+      <div class="stg-h"><span class="sm" aria-hidden="true"></span><div><h3 id="st-getting">Getting there</h3><p>Getting in early and getting out easily. Whether you drive or take the train, the trick is planning the journey home as well as the one there.</p></div><span class="sk">2 steps</span></div>
+      <ol class="stops">
+        <li class="stop tr" id="g-getting"><span class="mk" aria-hidden="true">7</span><img class="zm" src="img/hub/getting-there.jpg" alt="Park and ride bus" loading="lazy"><div class="sb"><p class="no">Stop 7<span class="rt"></span></p><h4>Getting there</h4><p class="tch" aria-label="Ways to travel"><i class="t-car">Car</i><i class="t-park">P</i><i class="t-bus">Park and ride</i></p><p class="sub">Parking, park and ride and the queue to leave</p><ul class="adv"><li>I would advise arriving about an hour before the gates open.</li><li>Booked parking is often cheaper and closer to the entrance.</li><li>Park and ride may work for you if you would rather skip the car park queue at the end.</li></ul><a class="b ter" href="https://www.ukairshowguide.co.uk/first-airshow-getting-there" target="_top">Read the full guide {{ARROW}}</a></div></li>
+        <li class="stop tr" id="g-transport"><span class="mk" aria-hidden="true">8</span><img class="zm" src="img/hub/public-transport.jpg" alt="A Greater Anglia train waiting at a station platform" loading="lazy"><div class="sb"><p class="no">Stop 8<span class="rt"></span></p><h4>Public transport</h4><p class="tch" aria-label="Ways to travel"><i class="t-rail">Train</i><i class="t-bus">Bus</i><i class="t-bus">Coach</i></p><p class="sub">Trains, buses and coaches by show</p><ul class="adv"><li>Find the nearest station and whether a shuttle runs on show days.</li><li>Check the last train and bus times before you go.</li><li>Engineering works often happen at weekends, so check again a few days before.</li></ul><a class="b ter" href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top">Read the full guide {{ARROW}}</a></div></li>
+      </ol>
+    </section>
+    <section class="stg" data-stage="onday" style="--sc:#32B4AF" aria-labelledby="st-onday">
+      <div class="stg-h"><span class="sm" aria-hidden="true"></span><div><h3 id="st-onday">On the day</h3><p>Once you are through the gate. This is where to stand, what to see before the flying, the rules and where the food is.</p></div><span class="sk">5 steps</span></div>
+      <ol class="stops">
+        <li class="stop" id="g-security"><span class="mk" aria-hidden="true">9</span><img class="zm" src="img/hub/security.jpg" alt="Visitors queuing along the trees to get into an airshow" loading="lazy"><div class="sb"><p class="no">Stop 9<span class="rt"></span></p><h4>Security and bag searches</h4><p class="sub">How the checks work at the gate</p><ul class="adv"><li>Most big shows search bags at the gate, so pack light and keep things easy to open.</li><li>Bringing a trolley or a big bag? Give yourself extra time at the gate.</li><li>The queue at the gate builds quickly once the gates open.</li></ul><a class="b ter" href="https://www.ukairshowguide.co.uk/airshow-security" target="_top">Read the full guide {{ARROW}}</a></div></li>
+        <li class="stop" id="g-watch"><span class="mk" aria-hidden="true">10</span><img class="zm" src="img/hub/where-to-watch.jpg" alt="Crowds watching at an airshow" loading="lazy"><div class="sb"><p class="no">Stop 10<span class="rt"></span></p><h4>Where to watch</h4><p class="sub">Crowd line, enclosures and photo spots</p><ul class="adv"><li>Crowd line spots fill quickly, so head there first if you want a front row seat.</li><li>Having the sun behind you gives better light and is easier on the eyes.</li><li>Premium enclosures can offer seating, which may suit you for a comfortable day.</li></ul><a class="b ter" href="https://www.ukairshowguide.co.uk/first-airshow-where-to-watch" target="_top">Read the full guide {{ARROW}}</a></div></li>
+        <li class="stop" id="g-onday"><span class="mk" aria-hidden="true">11</span><img class="zm" src="img/hub/on-the-day.jpg" alt="Visitors with chairs and cameras along the crowd line barrier on a grass airfield" loading="lazy"><div class="sb"><p class="no">Stop 11<span class="rt"></span></p><h4>On the day</h4><p class="sub">Arriving, the static show and the flying</p><ul class="adv"><li>Save your pitch first, then look around the static show and the trade stalls.</li><li>Visit the toilet before the flying starts.</li><li>Some aircraft are opened up for you to look inside, and there is merch to buy.</li></ul><a class="b ter" href="https://www.ukairshowguide.co.uk/first-airshow-on-the-day" target="_top">Read the full guide {{ARROW}}</a></div></li>
+        <li class="stop" id="g-safety"><span class="mk" aria-hidden="true">12</span><img class="zm" src="img/hub/safety.jpg" alt="Visitors along the wooden crowd fence on a wet show day" loading="lazy"><div class="sb"><p class="no">Stop 12<span class="rt"></span></p><h4>Safety and show rules</h4><p class="sub">What is and is not allowed</p><ul class="adv"><li>Most shows ban drones, and many have rules on gazebos and dogs. The shows I have checked do not allow barbecues on the showground.</li><li>Follow the stewards and stay behind the crowd line.</li><li>Agree with children what to do if they get lost.</li></ul><a class="b ter" href="https://www.ukairshowguide.co.uk/first-airshow-safety" target="_top">Read the full guide {{ARROW}}</a></div></li>
+        <li class="stop" id="g-food"><span class="mk" aria-hidden="true">13</span><img class="zm" src="img/hub/food-and-drink.jpg" alt="Food stalls at an airshow" loading="lazy"><div class="sb"><p class="no">Stop 13<span class="rt"></span></p><h4>Food and drink</h4><p class="sub">What is on offer and what to bring</p><ul class="adv"><li>Food queues are longest around lunchtime.</li><li>The shows I have checked let you bring your own food, but alcohol rules vary from show to show.</li><li>I would advise a refillable water bottle, and finding the refill points early.</li></ul><a class="b ter" href="https://www.ukairshowguide.co.uk/foodanddrinkatairshows" target="_top">Read the full guide {{ARROW}}</a></div></li>
+      </ol>
+    </section>
+    <section class="stg" data-stage="home" style="--sc:#D74949" aria-labelledby="st-home">
+      <div class="stg-h"><span class="sm" aria-hidden="true"></span><div><h3 id="st-home">Getting home</h3><p>Everyone leaves at once, so this is the leg most people forget to plan. A little thought here saves hours.</p></div><span class="sk">Final leg</span></div>
+      <ol class="stops">
+        <li class="stop tr last" id="g-home"><span class="mk" aria-hidden="true"></span><img class="zm" src="img/hub/getting-home.jpg" alt="Visitors walking out along an airfield road at the end of the show" loading="lazy"><div class="sb"><p class="no">Last leg<span class="rt"></span></p><h4>The short version</h4><p class="tch" aria-label="Ways to travel"><i class="t-car">Car</i><i class="t-rail">Train</i><i class="t-bus">Bus</i><i class="t-walk">Walk</i></p><p class="sub">Getting home is covered inside the getting there and public transport guides. These are the three things I would always do.</p><ul class="adv"><li>Leaving just before the final display, or waiting an hour after the end, can save a long queue.</li><li>Pack up gradually during the last few displays.</li><li>Came by train or bus? Allow extra time for the walk back to the stop.</li></ul><div class="bb"><a class="b ter" href="https://www.ukairshowguide.co.uk/first-airshow-getting-there" target="_top">Getting there guide {{ARROW}}</a><a class="b ter" href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top">Last trains and buses {{ARROW}}</a></div></div></li>
+      </ol>
+    </section>
+    </div>
+    <div class="note lfoot"><b>Bringing a camera or making a weekend of it?</b>
+      <div class="acts2"><a class="b pri" href="https://www.ukairshowguide.co.uk/airshow-photography-hub" target="_top">Airshow Photography Hub {{ARROW}}</a><a class="b sec" href="https://www.ukairshowguide.co.uk/camping-at-airshows" target="_top">Camping at airshows {{ARROW}}</a></div>
+    </div>
+  </section>
+
+  <section class="s" id="route" aria-labelledby="rTitle">
+    <div id="slot-m"></div>
+    <p class="rk" style="margin-top:8px">Your route</p>
+    <h2 id="rTitle">First time visitor</h2>
+    <p class="in" id="rIntro"></p>
+    <p class="note"><b>My advice.</b> <span id="rTip"></span></p>
+    <ol class="legs" id="legs" aria-live="polite"></ol>
+    <div class="rnotes">
+      <p class="note warn"><b>Always check before you travel.</b> Aircraft, timings, parking and roads can change right up to the morning of the show, so check the official website the night before and again before you set off.</p>
+      <div id="rShow"></div>
+    </div>
+  </section>
+
+  <section class="s" id="day" aria-labelledby="day-h">
+    <h2 id="day-h">Your day, step by step</h2>
+    <p class="in">This is how I would suggest running a typical airshow day. Times are typical rather than exact, so your show page has the real ones. Tick off your plan as you go. Your ticks stay on this device.</p>
+    <div class="dep" aria-label="Show day departures">
+      <div class="dep-h"><b>Show day departures</b><span>Typical times</span><p class="clk">Time now <b data-clock>--:--</b></p></div>
+      <div class="drow df"><time>07:00<small>An hour before the gates</small></time><div><h3>Arrive and park</h3><p>Car parks usually open an hour or so before the gates, so give yourself time for the queue in.</p></div><span class="tg">Do first</span></div>
+      <div class="drow df"><time>08:00<small>Gates usually 08:00 to 10:00</small></time><div><h3>Save your pitch</h3><p>If you want a front row seat, head to the crowd line first and set up your chairs or blanket.</p></div><span class="tg">Do first</span></div>
+      <div class="drow"><time>Morning<small>Before the flying</small></time><div><h3>Explore the showground</h3><p>Look around the static show, speak to the pilots and crews, visit the trade stalls and check the food options. Some aircraft are opened up for you to look inside, with merch to buy in or outside.</p></div><span></span></div>
+      <div class="drow"><time>11:00<small>Flying usually starts 11:00 to 14:00</small></time><div><h3>Toilet before the flying</h3><p>Visit the toilet before the flying starts, while the queues are still short.</p></div><span class="tg f">Families</span></div>
+      <div class="drow"><time>Afternoon<small>The main displays</small></time><div><h3>Enjoy the show</h3><p>If you are not waiting to see a particular display, use it as your toilet or food break.</p></div><span></span></div>
+      <div class="drow"><time>17:00<small>Flying usually ends 17:00 to 18:00</small></time><div><h3>Plan your exit</h3><p>Pack up gradually, then leave just before the end or wait for the traffic to ease. Some shows are known for a slow exit, so I stay a while and walk out when it is quieter.</p></div><span class="tg">Getting home</span></div>
+    </div>
+    <p class="note">Unfortunately the weather on the day will be what it will be, so plan accordingly. If it's fresh, dress in layers to keep warm.</p>
+  </section>
+
+  <section class="s" id="checks" aria-labelledby="ck-h">
+    <h2 id="ck-h">My travel plan</h2>
+    <div class="prog"><div class="t"><i id="pg"></i></div><span id="pgt"></span></div>
+    <div class="ckg"><h3>Before you leave home <span data-left="a"></span></h3>
+      <div class="chk">
+        <label><input type="checkbox" data-k="tix" data-g="a"><span><b>Tickets and parking saved</b>On your phone, plus a printed backup.<br><em>Do first</em></span></label>
+        <label><input type="checkbox" data-k="site" data-g="a"><span><b>Official website checked</b>Display changes, road closures and entrance advice.<br><em>Do first</em></span></label>
+        <label><input type="checkbox" data-k="wx" data-g="a"><span><b>Forecast checked</b>Pack for sun and rain either way.</span></label>
+        <label><input type="checkbox" data-k="ear" data-g="a"><span><b>Ear defenders packed</b>Your child's ears are delicate.<br><em class="p">Families</em></span></label>
+        <label><input type="checkbox" data-k="pack" data-g="a"><span><b>Chairs, water and snacks packed</b>Plus sun cream, a hat and a waterproof.</span></label>
+        <label><input type="checkbox" data-k="cash" data-g="a"><span><b>Phone charged and some cash</b>Take a power bank too.</span></label>
+      </div>
+    </div>
+    <div class="ckg"><h3>On the day <span data-left="b"></span></h3>
+      <div class="chk">
+        <label><input type="checkbox" data-k="pitch" data-g="b"><span><b>Pitch saved on the crowd line</b>If you want a front row seat.<br><em>Do first</em></span></label>
+        <label><input type="checkbox" data-k="meet" data-g="b"><span><b>Meeting point agreed</b>In case anyone gets separated.</span></label>
+        <label><input type="checkbox" data-k="loo" data-g="b"><span><b>Toilet before the flying</b>Queues build once the displays start.</span></label>
+        <label><input type="checkbox" data-k="home" data-g="b"><span><b>Journey home checked</b>Last trains and buses, or your car park exit.</span></label>
+      </div>
+    </div>
+    <div class="cbtns"><button type="button" class="b sec" id="copyPlan">Copy my plan</button><button type="button" class="b ter" id="reset">Start again</button></div>
+  </section>
+
+  <section class="s" id="know" aria-labelledby="know-h">
+    <h2 id="know-h">Good to know</h2>
+    <p class="in">Can I take chairs? Are dogs allowed? Will my bag be searched? I have answered these and plenty more on one page.</p>
+    <a class="qa" href="https://www.ukairshowguide.co.uk/airshow-questions" target="_top"><span><b>Read the questions and answers</b><small>Next step, tickets, children, accessibility, food and weather</small></span>{{ARROW}}</a>
+    <h3 style="margin-top:48px">Keep planning</h3>
+    <div class="kp">
+      <a href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top"><b>Featured Airshows</b><small>Every featured show, with its own page</small>{{ARROW}}</a>
+      <a href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top"><b>Public transport</b><small>Every train, bus and coach by show</small>{{ARROW}}</a>
+      <a href="https://www.ukairshowguide.co.uk/airshow-photography-hub" target="_top"><b>Airshow Photography Hub</b><small>Settings, kit and where to stand</small>{{ARROW}}</a>
+      <a href="https://www.ukairshowguide.co.uk/camping-at-airshows" target="_top"><b>Camping at airshows</b><small>Make a weekend of it</small>{{ARROW}}</a>
+      <a href="https://www.ukairshowguide.co.uk/uk-airshow-calendar" target="_top"><b>UK airshow calendar</b><small>What is on and when</small>{{ARROW}}</a>
+      <a href="https://www.ukairshowguide.co.uk/airshow-news" target="_top"><b>Airshow news</b><small>What changed on the official sites</small>{{ARROW}}</a>
+    </div>
+  </section>
+</main>
+
+<aside class="rail" id="slot-r">
+  <section class="stay" id="planner" aria-label="Plan your route">
+    <div class="h"><h2>Plan your route</h2><p>Tell me who is coming and I will pick your stops</p></div>
+    <div class="pl">
+      <div><p class="lb" id="whoLbl">Who is travelling?</p><div class="whos" role="group" aria-labelledby="whoLbl" id="who"><button type="button" data-p="first" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>First time</button><button type="button" data-p="family" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="8" r="2"/><path d="M4 20v-4a4 4 0 0 1 8 0v4M13 20v-3a3 3 0 0 1 6 0v3"/></svg>Family</button><button type="button" data-p="enthusiast" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Enthusiast</button><button type="button" data-p="photo" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Camera</button><button type="button" data-p="train" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 20l2-4M16 20l-2-4"/></svg>Train or bus</button><button type="button" data-p="car" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="16" r="1"/><circle cx="16.5" cy="16" r="1"/></svg>Driving</button></div></div>
+      <label class="fld" for="fShow"><span>Going to (optional)</span><select id="fShow"><option value="">Not decided yet</option><option value="riat">Royal International Air Tattoo</option><option value="cosfordairshow">The RAF Air Show</option><option value="midlandsairfestival">Midlands Air Festival</option><option value="eastbourneairshow">Eastbourne International Airshow</option><option value="clactonairshow">Clacton Air Show</option><option value="walesairshow">Wales Airshow (Swansea)</option><option value="duxfordairshows">Duxford Air Shows</option><option value="shuttleworthairshows">Shuttleworth Air Shows</option><option value="headcorn-air-show">Headcorn International Airshow</option><option value="little-gransden-air-and-car-show">Little Gransden Air and Car Show</option><option value="southport-air-show">Southport Air Show</option><option value="blackpool-air-show">Blackpool Air Show</option><option value="international-ayr-show">International Ayr Show</option></select></label>
+    </div>
+    <div class="rsum" aria-live="polite"><h3 id="sumH">Your stops</h3><ol id="sum"></ol></div>
+    <div class="go"><button type="button" class="b pri" id="fGo">Show my route {{ARROW}}</button></div>
+  </section>
+</aside>
+</div>
+
+<section class="view" aria-label="My view"><div class="w">
+  <div>
+    <p class="vl">My view</p>
+    <h2>The best airshow days usually come down to a little planning.</h2>
+    <p><b style="color:#fff;font-weight:600">Knowing when to arrive, where to stand and how you will get home lets you relax and enjoy the flying.</b></p>
+    <p>Start with the route that matches your plans, then look at the show page for the event you are going to for the local detail.</p>
+    <div class="acts">
+      <a class="b pri" href="#planner">Plan my route {{ARROW}}</a>
+      <a class="b inv" href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Featured Airshows {{ARROW}}</a>
+    </div>
+  </div>
+  <img class="zm" src="img/hub/where-to-watch.jpg" alt="Crowds watching at an airshow" loading="lazy">
+</div></section>
+
+<footer><div class="w">
+  <div class="small" style="padding-top:0"><p>The Big Guide to UK Airshows is independent and not affiliated with individual airshow organisers unless expressly stated. Event arrangements, aircraft appearances, parking and facilities can change, so confirm final details with the official organiser before setting off.</p></div>
+</div></footer>
+
+<div class="pbar" id="pbar"><p><span>Your route</span><b id="pbt"></b></p><a class="b pri" href="#planner">Change {{ARROW}}</a></div>
+
+<script>
+{
+/* All stops, routes, advice and links are from the live visitor planning guides page. */
+const D = {"G":{"first":{"s":"before","t":"Your first airshow","l":"Start here if you have never been to a show","tips":["Expect a long day. Gates often open hours before the flying starts.","I would advise booking tickets and parking early for the bigger shows, as some sell out.","Your child's ears are delicate, so try to protect them as much as possible."],"u":"https://www.ukairshowguide.co.uk/planning-your-first-airshow"},"which":{"s":"before","t":"Which airshow suits you?","l":"Military, historic or seaside","tips":["Think about how into aviation you are, and who is coming with you.","Check whether the show is ticketed or free, and how many days it runs.","I would suggest looking at last year's line up to get a feel for the aircraft."],"u":"https://www.ukairshowguide.co.uk/first-airshow-which-show"},"weather":{"s":"before","t":"Weather and will it fly?","l":"What happens when the cloud comes in","tips":["Low cloud and strong wind can shorten or cancel displays.","Grass showgrounds turn muddy after rain, so sturdy footwear beats trainers.","The weather on the day will be what it will be. If it's fresh, dress in layers."],"u":"https://www.ukairshowguide.co.uk/first-airshow-weather"},"pack":{"s":"before","t":"What to pack","l":"Top ten lists for every kind of show","tips":["Sun cream, a hat and a waterproof, as the weather can change several times in a day.","Folding chairs or a blanket, plenty of water, snacks and a power bank.","Ear defenders, binoculars and some cash, as card machines can lose signal."],"u":"https://www.ukairshowguide.co.uk/first-airshow-what-to-pack"},"stay":{"s":"before","t":"Places to stay","l":"Hotels, camping and the night before","tips":["Book early. Hotels and campsites near the big shows fill up months ahead.","On site camping works well when you want to beat the morning traffic.","Staying further away? Check the journey time on show morning, when roads are busier."],"u":"https://www.ukairshowguide.co.uk/first-airshow-accommodation"},"questions":{"s":"before","t":"Questions and answers","l":"Chairs, dogs, tickets and more","tips":["Folding chairs are allowed at most shows, sometimes behind a certain line.","Dogs vary from show to show, and the noise can upset some dogs.","Some shows ask you to book accessible parking or send proof before you arrive."],"u":"https://www.ukairshowguide.co.uk/airshow-questions"},"getting":{"s":"getting","t":"Getting there","l":"Parking, park and ride and the queue to leave","tips":["I would advise arriving about an hour before the gates open.","Booked parking is often cheaper and closer to the entrance.","Park and ride may work for you if you would rather skip the car park queue at the end."],"u":"https://www.ukairshowguide.co.uk/first-airshow-getting-there"},"transport":{"s":"getting","t":"Public transport","l":"Trains, buses and coaches by show","tips":["Find the nearest station and whether a shuttle runs on show days.","Check the last train and bus times before you go.","Engineering works often happen at weekends, so check again a few days before."],"u":"https://www.ukairshowguide.co.uk/airshow-public-transport"},"security":{"s":"onday","t":"Security and bag searches","l":"How the checks work at the gate","tips":["Most big shows search bags at the gate, so pack light and keep things easy to open.","Bringing a trolley or a big bag? Give yourself extra time at the gate.","The queue at the gate builds quickly once the gates open."],"u":"https://www.ukairshowguide.co.uk/airshow-security"},"watch":{"s":"onday","t":"Where to watch","l":"Crowd line, enclosures and photo spots","tips":["Crowd line spots fill quickly, so head there first if you want a front row seat.","Having the sun behind you gives better light and is easier on the eyes.","Premium enclosures can offer seating, which may suit you for a comfortable day."],"u":"https://www.ukairshowguide.co.uk/first-airshow-where-to-watch"},"onday":{"s":"onday","t":"On the day","l":"Arriving, the static show and the flying","tips":["Save your pitch first, then look around the static show and the trade stalls.","Visit the toilet before the flying starts.","Some aircraft are opened up for you to look inside, and there is merch to buy."],"u":"https://www.ukairshowguide.co.uk/first-airshow-on-the-day"},"safety":{"s":"onday","t":"Safety and show rules","l":"What is and is not allowed","tips":["Most shows ban drones, and many have rules on gazebos and dogs. The shows I have checked do not allow barbecues on the showground.","Follow the stewards and stay behind the crowd line.","Agree with children what to do if they get lost."],"u":"https://www.ukairshowguide.co.uk/first-airshow-safety"},"food":{"s":"onday","t":"Food and drink","l":"What is on offer and what to bring","tips":["Food queues are longest around lunchtime.","The shows I have checked let you bring your own food, but alcohol rules vary from show to show.","I would advise a refillable water bottle, and finding the refill points early."],"u":"https://www.ukairshowguide.co.uk/foodanddrinkatairshows"},"home":{"s":"home","t":"Getting home","l":"The part of the day most people forget to plan","tips":["Leaving just before the final display, or waiting an hour after the end, can save a long queue.","Pack up gradually during the last few displays.","Came by train or bus? Allow extra time for the walk back to the stop."],"u":"https://www.ukairshowguide.co.uk/first-airshow-getting-there"}},"P":{"first":{"h":"First time visitor","p":"Your first airshow is about knowing what to expect. Start with the first airshow guide, then these three cover what most first timers wish they had known.","r":["first","which","pack","onday"],"t":"I would advise arriving early, saving your pitch, then looking around the static show and trade stalls before the flying starts."},"family":{"h":"Family with young children","p":"Children make a day out brilliant, but they need a little more planning. This route focuses on comfort, food and keeping everyone together.","r":["which","onday","food","safety"],"t":"I would suggest ear defenders for children, a clear meeting point and plenty of snacks to fill the gaps between displays."},"enthusiast":{"h":"Aviation enthusiast","p":"If you are there for the aircraft, the details matter. This route helps you pick the right show and the best spot to watch from.","r":["which","weather","watch","stay"],"t":"This will work well when you stay nearby the night before, so you are through the gates as early as possible."},"photo":{"h":"Photographer","p":"Good airshow photos start before you arrive. This route covers where to stand, how the weather changes your light and what to pack. Settings and kit live on the Airshow Photography Hub.","r":["weather","pack","watch","onday"],"t":"I would suggest checking where the sun will be during the flying, and packing spare batteries and memory cards."},"train":{"h":"Travelling by train or bus","p":"Public transport can be the easiest way in, as long as you plan the journey home. Take these stops in order.","r":["transport","security","pack","home"],"t":"I would advise checking the last train or bus before you go, and allowing extra time for the walk back."},"car":{"h":"Driving and parking","p":"Most visitors drive, and the car park is where a good day can go wrong. This route gets you in early and away smoothly.","r":["getting","security","onday","home"],"t":"I would advise arriving about an hour before the gates open, and booking parking in advance where the show offers it."}},"S":{"before":{"n":"Before you go","c":"#13293C","f":"#fff"},"getting":{"n":"Getting there","c":"#0E7C78","f":"#fff"},"onday":{"n":"On the day","c":"#32B4AF","f":"#06111A"},"home":{"n":"Getting home","c":"#D74949","f":"#fff"}},"shows":{"riat":"Royal International Air Tattoo","cosfordairshow":"The RAF Air Show","midlandsairfestival":"Midlands Air Festival","eastbourneairshow":"Eastbourne International Airshow","clactonairshow":"Clacton Air Show","walesairshow":"Wales Airshow (Swansea)","duxfordairshows":"Duxford Air Shows","shuttleworthairshows":"Shuttleworth Air Shows","headcorn-air-show":"Headcorn International Airshow","little-gransden-air-and-car-show":"Little Gransden Air and Car Show","southport-air-show":"Southport Air Show","blackpool-air-show":"Blackpool Air Show","international-ayr-show":"International Ayr Show"}};
+const W = 'https://www.ukairshowguide.co.uk/';
+const $ = i => document.getElementById(i);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="${d}"/></svg>`;
+const ARR = svg('M4 12h15M13 6l6 6-6 6');
+const PIN = svg('M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10zM12 8.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z');
+const FLAG = svg('M5 21V4M5 4h11l-2 4 2 4H5');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const go = el => { if (el) window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 16, behavior: still ? 'auto' : 'smooth'}); };
+
+/* stage switcher on the planning line */
+let sf = 'all';
+function stage(f) {
+  sf = f;
+  [...$('stages').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+  document.querySelectorAll('#jl .stg').forEach(g => { g.hidden = !(f === 'all' || g.dataset.stage === f); });
+}
+$('stages').addEventListener('click', e => { const b = e.target.closest('button'); if (b) stage(b.dataset.f); });
+
+/* route planner: same choices and stops as before; the chosen stops light up on the line */
+let who = 'first';
+try { const v = JSON.parse(localStorage.getItem('hub-b-route')); if (v && D.P[v.w]) { who = v.w; if (v.s && D.shows[v.s]) $('fShow').value = v.s; } } catch (e) {}
+function render(jump) {
+  const p = D.P[who], show = $('fShow').value, name = show ? D.shows[show] : 'Your airshow';
+  [...$('who').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.p === who));
+  $('rTitle').textContent = p.h; $('rIntro').textContent = p.p; $('rTip').textContent = p.t;
+  let h = `<li class="leg ends" style="--c:#66737D"><span class="m">${PIN}</span><div class="bx"><span class="lt">Start</span><h3>Home</h3><p>Four steps, in the order I would take them.</p></div></li>`;
+  p.r.forEach((k, i) => {
+    const g = D.G[k], s = D.S[g.s];
+    h += `<li class="leg" style="--c:${s.c}"><span class="m" style="color:${s.f}">${i + 1}</span><div class="bx"><span class="lt">Stop ${i + 1}, ${esc(s.n.toLowerCase())}</span><h3>${esc(g.t)}</h3><ul class="adv">${g.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul><a class="b ter" href="${g.u}" target="_top">Read the guide ${ARR}</a></div></li>`;
+  });
+  h += `<li class="leg ends" style="--c:#13293C"><span class="m">${FLAG}</span><div class="bx"><span class="lt" style="color:var(--teal-ink);font-weight:600">Arrive</span><h3>${esc(name)}</h3><p>${show ? 'Your show page has the local detail, from roads and parking to where to watch and the line up.' : 'Not picked a show yet? Find your airshow has every featured show with its own page.'}</p></div></li>`;
+  $('legs').innerHTML = h;
+  $('rShow').innerHTML = `<a class="qa" style="margin-top:0;height:100%" href="${show ? W + show : W + 'air-shows-guides'}" target="_top"><span><b>${show ? 'Full show guide' : 'Find your airshow'}</b><small>${esc(show ? 'Next step, everything else for ' + name : 'Next step, every featured show')}</small></span>${ARR}</a>`;
+  /* side panel summary */
+  $('sumH').textContent = 'Your stops, ' + p.h.charAt(0).toLowerCase() + p.h.slice(1);
+  $('sum').innerHTML = `<li style="--c:#66737D"><span class="m e"></span><span>Home</span></li>` +
+    p.r.map((k, i) => { const g = D.G[k], s = D.S[g.s]; return `<li style="--c:${s.c}"><span class="m" style="color:${s.f}">${i + 1}</span><span><a href="#g-${k}">${esc(g.t)}</a><small>${esc(s.n)}</small></span></li>`; }).join('') +
+    `<li style="--c:#13293C"><span class="m e"></span><span><b style="color:var(--ink)">${esc(name)}</b><small>Arrive</small></span></li>`;
+  /* highlight on the planning line */
+  document.querySelectorAll('#jl .stop').forEach(li => {
+    const i = p.r.indexOf(li.id.slice(2));
+    li.classList.toggle('onr', i > -1);
+    li.querySelector('.rt').textContent = i > -1 ? `Stop ${i + 1} on your route` : '';
+  });
+  $('pbt').textContent = p.h;
+  try { localStorage.setItem('hub-b-route', JSON.stringify({w: who, s: show})); } catch (e) {}
+  if (jump) go($('rTitle'));
+}
+$('who').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; who = b.dataset.p; render(false); });
+$('fShow').addEventListener('change', () => render(false));
+$('fGo').addEventListener('click', () => render(true));
+$('sum').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); stage('all'); go($(a.getAttribute('href').slice(1))); });
+render(false);
+
+/* time now */
+const tick = () => { const d = new Date(), t = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); document.querySelectorAll('[data-clock]').forEach(c => { c.textContent = t; }); };
+tick(); setInterval(tick, 20000);
+
+/* travel plan checklist: ticks kept under the same name as before, so earlier ticks stay */
+const boxes = [...document.querySelectorAll('#checks input')];
+let ck = {};
+try { ck = JSON.parse(localStorage.getItem('ukag-visit-checks') || '{}') || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem('ukag-visit-checks', JSON.stringify(ck)); } catch (e) {} };
+function upd() {
+  let d = 0;
+  boxes.forEach(b => { b.closest('label').classList.toggle('done', b.checked); if (b.checked) d++; });
+  $('pg').style.width = d / boxes.length * 100 + '%';
+  $('pgt').textContent = `${d} of ${boxes.length} ticked`;
+  ['a', 'b'].forEach(g => { const left = boxes.filter(b => b.dataset.g === g && !b.checked).length; document.querySelector(`[data-left="${g}"]`).textContent = left ? left + ' left' : 'All done'; });
+}
+boxes.forEach(b => { b.checked = !!ck[b.dataset.k]; b.addEventListener('change', () => { ck[b.dataset.k] = b.checked; save(); upd(); }); });
+$('reset').addEventListener('click', () => { boxes.forEach(b => { b.checked = false; ck[b.dataset.k] = false; }); save(); upd(); });
+$('copyPlan').addEventListener('click', () => {
+  let t = 'My airshow plan\n';
+  boxes.forEach(b => { t += (b.checked ? '[x] ' : '[ ] ') + b.closest('label').querySelector('b').textContent + '\n'; });
+  const btn = $('copyPlan'), say = m => { btn.textContent = m; setTimeout(() => { btn.textContent = 'Copy my plan'; }, 1800); };
+  const old = () => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;left:0;top:0;opacity:0'; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); say(ok ? 'Copied' : 'Copy not allowed here'); };
+  try { navigator.clipboard.writeText(t).then(() => say('Copied'), old); } catch (e) { old(); }
+});
+upd();
+
+/* on narrow screens the route planner sits at the top of the route section */
+const mq = matchMedia('(max-width:1056px)');
+function place() { (mq.matches ? $('slot-m') : $('slot-r')).appendChild($('planner')); }
+mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+place();
+
+/* phone bar */
+const bar = $('pbar'); let past = false, over = false;
+const up = () => bar.classList.toggle('on', past && !over);
+new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; up(); }).observe(document.querySelector('.hero'));
+new IntersectionObserver(e => { over = e.some(x => x.isIntersecting); up(); }).observe($('planner'));
+}
+</script>
+<script>
+{{MOTION_JS}}
+</script>
+</body>
+</html>

@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camping at airshows, version B</title>
+<meta name="claude:search" content="A preview redesign of the UK airshow guide's camping at airshows hub in the square-cornered version B design. It opens on a trip planner and ten camping guides: where to camp at each show, how to book, pitching a tent, kit and packing, camping with kids, hygiene, food and drink, saving money, weather by region and luxury camping. Each guide keeps its working tools, including a show finder, a packing list that ticks off and remembers, a kit price table, a meal planner and a camping or hotel cost calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+{{BCSS}}
+/* camping at airshows page */
+.who .tag{font-size:15px;color:var(--mute);line-height:1.45}
+.who .tag b{color:var(--ink);font-weight:600}
+.who .hl{margin:0 0 0 8px;vertical-align:1px}
+.hero .gno{font-size:15px;color:var(--mute);margin-bottom:6px}
+.hero .sub{margin-top:10px;font-size:20px;font-weight:500;color:var(--teal-ink);line-height:1.3}
+.lead b{color:var(--ink);font-weight:600}
+.hero .kf dd{font-size:20px}
+.hero .kf div:last-child:nth-child(odd){grid-column:1/-1;border-right:0;padding-right:0}
+.hero .acts .b{flex:1 1 180px;gap:12px;padding:0 14px}
+.hero .ph p button{all:unset;cursor:pointer;color:#fff}
+.hero .ph p button:focus-visible{outline:2px solid #fff}
+@media(max-width:672px){.hero .kf dd{font-size:18px}}
+.s>.st{margin-top:8px;font-size:19px;font-weight:500;color:var(--teal-ink);line-height:1.35;max-width:60ch}
+.txt b{color:var(--ink)}
+figure{margin:0}
+.cap{margin-top:8px;font-size:15px;color:var(--mute)}
+/* hover keeps every colour as it is: only lifts, zooms and arrow nudges */
+.sw button:hover:not([aria-pressed=true]){background:transparent}
+.toc a:hover{color:var(--body);border-bottom-color:transparent}
+.toc a.on,.toc a.on:hover{color:var(--ink);border-bottom-color:var(--teal-ink)}
+tbody tr:hover td{background:var(--l1)}
+tbody tr:hover td:first-child{box-shadow:none}
+.chk label:hover{background:var(--l1)}
+.tiles .tile:hover{transform:none;box-shadow:none}
+footer a:hover{color:#C9D6DF}
+/* guide sections */
+.lv{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:#fff;padding:2px 8px;background:var(--teal-ink)}
+.lv.lv-c{background:var(--navy)}.lv.lv-l{background:var(--red)}
+.bd{max-width:860px}
+.bd .pp{margin-top:16px;max-width:66ch;font-size:18px}
+.bd>.pp:first-child{margin-top:12px}
+.bd .bh{margin-top:36px;font-size:20px;font-weight:600;color:var(--ink)}
+.bd .note{max-width:72ch}
+.note.co b{display:block;font-size:20px;color:#A32A2A;margin-bottom:4px}
+.src{margin-top:12px;font-size:15px;color:var(--mute)}
+.sa{margin-top:24px;font-size:17px;color:var(--ink)}
+.inl{font:600 17px "Barlow",sans-serif;background:none;border:0;padding:0;color:var(--teal-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-align:left}
+.inl svg{width:16px;height:16px;transition:transform .2s}
+.inl:hover svg{transform:translateX(4px)}
+.sl.cl{margin-top:24px}
+.sl.cl div{grid-template-columns:250px minmax(0,1fr)}
+.sl.cl dd:empty{display:none}
+@media(max-width:520px){.sl.cl div{grid-template-columns:1fr}}
+.tiles.tc{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.tc .tile>b{display:block;font-size:18px;color:var(--ink);font-weight:600;line-height:1.3}
+.tc .tile p{margin-top:6px;font-size:16px;color:var(--ink)}
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.tiles.t3{grid-template-columns:1fr}}
+.tile .mt{display:inline-block;font-size:13px;font-weight:600;color:#fff;padding:2px 8px;margin-bottom:10px;background:var(--teal-ink)}
+.ls{list-style:none;padding:0;margin:14px 0 0}
+.ls li{display:block;padding:8px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink);line-height:1.35}
+.trays .tile h3{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600}
+.trays .tile>p{margin-top:8px;font-size:16px;color:var(--ink)}
+.tk{width:32px;height:32px;flex:none;display:grid;place-items:center;background:#fff}
+.tk svg{width:20px;height:20px}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:24px;max-width:720px}
+.facts div{padding:14px 0;border-bottom:1px solid var(--line);font-size:20px;color:var(--ink);font-weight:500;line-height:1.25}
+.facts div:nth-child(odd){padding-right:16px;border-right:1px solid var(--line)}
+.facts div:nth-child(even){padding-left:16px}
+.facts b{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-bottom:2px}
+@media(max-width:520px){.facts div{font-size:17px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;font:500 15px/1.2 "Barlow",sans-serif;color:var(--navy);text-decoration:none;box-shadow:inset 0 0 0 1px var(--navy);background:#fff}
+.chip svg{width:14px;height:14px;flex:none;color:var(--red);transition:transform .2s}
+.chip:hover svg{transform:translate(2px,-2px)}
+.chip.pu{background:var(--navy);color:#fff}.chip.pu svg{color:#fff}
+.bd .tw{margin-top:16px;overflow-x:auto}
+.bd .tw table{margin-top:0}
+.rt.two{max-width:560px}
+td.pr{white-space:nowrap;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.rt td a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.fig{margin-top:32px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{margin-top:8px;font-size:15px;color:var(--mute)}
+.fig.plan10 svg{max-width:640px}
+.pf{margin-top:32px}
+.pf img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px;margin-top:24px}
+.gal figure{background:var(--l1)}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.gal figcaption{padding:10px 12px 12px;font-size:15px;color:var(--ink);line-height:1.4}
+.stp{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--line);counter-reset:q}
+.stp li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.stp li::before{counter-increment:q;content:counter(q);font-size:28px;line-height:1;font-weight:300;color:var(--ink)}
+.stp b{display:block;font-size:18px;color:var(--ink);font-weight:600}
+.stp p{margin-top:4px;max-width:66ch}
+/* photo steps */
+.pst{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px}
+.pst li{background:var(--l1);transition:transform .25s,box-shadow .25s}
+.pst li:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.pst .pi{position:relative;overflow:hidden;aspect-ratio:3/2;background:var(--l2)}
+.pst .pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.pst li:hover .pi img{transform:scale(1.045)}
+.pst .pi img.alt{opacity:0}
+.pst li.swap{cursor:pointer}
+.pst li.swap:hover .alt,.pst li.swap:focus .alt,.pst li.swap.flip .alt{opacity:1}
+.pst li.swap:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.pst .no{position:absolute;left:0;top:0;width:40px;height:40px;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:600;font-size:20px}
+.pst .hint{position:absolute;left:0;right:0;bottom:0;background:rgba(11,26,39,.82);color:#fff;font-size:13px;padding:6px 10px}
+.pst .tx{padding:14px 16px 18px}
+.pst .tx b{display:block;color:var(--ink);font-size:18px;font-weight:600}
+.pst .tx p{margin-top:4px;font-size:16px}
+/* pitch map */
+.pmap{margin-top:28px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+.pmi{position:relative}
+.pmi img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.pin{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:700;font-size:16px;box-shadow:0 0 0 2px #fff}
+.pin.pk{background:#1D70B8}
+.pin.dr{background:#00703C;color:#FFD200}
+.pmk{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pmk li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.pmk .pin{position:static;transform:none;box-shadow:none}
+.pmk b{display:block;color:var(--ink);font-weight:600}
+.pmk span{font-size:15px}
+@media(max-width:860px){.pmap{grid-template-columns:1fr}}
+/* pitch sizes, open */
+.psz{margin-top:12px;border-top:1px solid var(--line)}
+.psz>div{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.psz b{color:var(--ink);font-weight:600}
+.psz .sz{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.psz .sz.unk{color:var(--mute);font-weight:400}
+.psz p{grid-column:1/3;font-size:16px}
+.psz .chip{grid-column:3;grid-row:1/3}
+@media(max-width:620px){.psz>div{grid-template-columns:minmax(0,1fr) auto}.psz p{grid-column:1/-1}.psz .chip{grid-column:1/-1;grid-row:auto;justify-self:start;margin-top:6px}}
+/* meals */
+.meals{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px;margin-top:24px}
+.mealc{background:var(--l1);padding:16px 16px 18px}
+.mslot{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--teal-ink);padding:2px 8px;margin-bottom:10px}
+.mealc b{display:block;color:var(--ink);font-size:18px;font-weight:600;line-height:1.3}
+.mprice{display:block;margin-top:4px;color:var(--red);font-weight:600;font-variant-numeric:tabular-nums}
+.mealc p{margin-top:4px;font-size:15px}
+.kitrows{margin-top:24px}
+.kitrows .bh{margin-top:0}
+/* transport look: mode chips, road sign colours and the departure board */
+.mc{flex:none;display:grid;place-items:center;width:32px;height:32px}
+.mc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mc.car{background:#00703C;color:#FFD200;box-shadow:inset 0 0 0 2px #00703C,inset 0 0 0 3px #fff}
+.mc.park{background:#1D70B8;color:#fff;font:700 21px/1 "Barlow",sans-serif;box-shadow:inset 0 0 0 2px #1D70B8,inset 0 0 0 3px #fff}
+.mc.walk{background:#E3F1F8;color:#13293C}
+.mc.bus{background:#D74949;color:#fff}
+.mc.cycle{background:#0E7C78;color:#fff}
+.mcs{display:flex;gap:6px;margin-bottom:12px}
+.mchs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.mch{display:inline-flex;align-items:center;gap:8px;padding:2px 12px 2px 2px;background:#13293C;color:#fff;font-weight:600;font-size:15px}
+/* station sign box (owner, 23 Dec 2026): travel tiles and travel rows in the check lists */
+.sbx>.sgn .sbc+.sbc{margin-left:0}
+.sl.cl div.trv{display:block;padding:0;margin:12px 0;background:#F2F4F5;border-bottom:0;transition:transform .25s,box-shadow .25s}
+.sl.cl div.trv:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.sl.cl div.trv dt{display:flex;align-items:center;gap:10px;padding:11px 14px 9px;background:#13293C;color:#fff;border-bottom:4px solid var(--op,#32B4AF);font:700 19px/1.2 "Barlow",sans-serif}
+.sl.cl div.trv dt .sbc{margin-left:auto}
+.sl.cl div.trv dd{color:var(--body);padding:12px 14px 16px;font-size:16px;line-height:1.5}
+.tb{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 4px;background:#13293C;color:#fff;text-decoration:none;font:600 15px/1.2 "Barlow",sans-serif;box-shadow:inset 0 -3px 0 #44AED6}
+.tb>svg{width:16px;height:16px;flex:none;color:#44AED6;transition:transform .2s}
+.tb:hover>svg{transform:translateX(4px)}
+.board{margin-top:24px;background:var(--l1);padding:10px;color:var(--body);box-shadow:0 26px 44px -28px rgba(19,41,60,.8);max-width:760px}
+.board .bh2{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;box-shadow:inset 0 -3px 0 #44AED6;padding:10px 14px;font-weight:700;font-size:19px;line-height:1.3}
+.board .br{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:stretch;background:var(--l1);border-bottom:1px solid var(--line)}
+.board .br>*{padding:12px 0}
+.board .br .n{display:flex;justify-content:center;align-items:flex-start;font-size:20px;font-weight:600;color:var(--teal-ink);font-variant-numeric:tabular-nums}
+.board .br .d{padding-left:4px;padding-right:14px;font-size:17px;line-height:1.4;color:var(--body)}
+.board .br .d b{display:block;color:var(--ink);font-weight:700}
+.board .br .d em{font-style:normal;color:var(--teal-ink);font-weight:700}
+.board .br.m{grid-template-columns:auto minmax(0,1fr)}
+.board .br.m .n{gap:4px;padding:10px 10px 10px 10px}
+.board .br.m .d{padding-left:6px;display:flex;align-items:center}
+@media(max-width:420px){.board{padding:6px}.board .bh2{font-size:17px}.board .br .d{font-size:16px}}
+/* booking links */
+.bd .show{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.bd .show b{display:block;color:var(--ink);font-weight:600;line-height:1.3}
+.bd .show small{display:block;font-size:14px;color:var(--mute)}
+.bd .show p{font-size:16px;color:var(--ink)}
+.bd .bh+.show{border-top:1px solid var(--line);margin-top:12px}
+.slinks{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:620px){.bd .show{grid-template-columns:1fr}}
+/* show finder list */
+.shows{margin-top:16px;border-top:1px solid var(--line)}
+.shw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.shw h3{font-size:18px;font-weight:600;line-height:1.3}
+.shw .pl{font-size:15px;color:var(--mute);margin-top:2px}
+.bdg{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;font-weight:600;color:#fff;padding:2px 8px;background:var(--teal-ink)}
+.bdg.near{background:var(--navy)}.bdg.ban{background:var(--red)}.bdg.break{background:#5B6B79}
+.bdg.van{background:#1D70B8;padding:2px 8px 2px 2px}
+.bdg.van i{font-style:normal;background:#fff;color:#1D70B8;width:20px;height:20px;display:grid;place-items:center;font-weight:700;font-size:15px}
+.shw .when{margin-top:8px;font-weight:600;color:var(--ink);font-size:15px}
+.sx p{font-size:16px;color:var(--ink)}
+.sk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sk .chip,.sk .tb{min-height:40px}
+.amen{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:12px 0 0}
+.amen li{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
+.amen svg{width:18px;height:18px;color:var(--ok)}
+.amen .am0{color:#A32A2A}.amen .am0 svg{color:var(--red)}.amen .am2 svg{color:#B7791F}
+@media(max-width:672px){.shw{grid-template-columns:1fr}}
+/* packing list */
+.calc-note{margin-top:16px;padding:14px 16px;background:#E1F4F3;box-shadow:inset 4px 0 0 var(--teal-ink);color:var(--ink);max-width:72ch}
+.pgroup{margin-top:28px}
+.pgroup h3{font-size:20px;font-weight:600}
+.pgroup .chk{margin-top:12px}
+.chk small{display:block;font-size:15px;color:var(--mute);margin-top:2px}
+.chk input:checked+span b{text-decoration:line-through;text-decoration-color:var(--teal-ink)}
+/* price levels */
+.s .ctl{margin-top:24px}
+/* calculator outputs */
+.cbars{display:grid;gap:22px;margin-top:20px}
+.cbar>b{display:flex;justify-content:space-between;gap:12px;font-size:18px;color:var(--ink);font-weight:600}
+.cbar>b span{font-variant-numeric:tabular-nums}
+.track{display:flex;gap:2px;height:28px;margin-top:8px;background:var(--l1)}
+.track i{display:block;height:100%;transform-origin:left center;transition:width .4s}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:15px}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.keys i{width:12px;height:12px;display:inline-block}
+.k1{background:var(--navy)}.k2{background:var(--teal-ink)}.k3{background:var(--teal)}.k4{background:var(--red)}.k5{background:#8A3030}
+.verdict{margin-top:24px;background:var(--navy);color:#C9D6DF;padding:20px 24px;box-shadow:inset 6px 0 0 var(--red);font-size:clamp(20px,2vw,24px);line-height:1.35;font-weight:300}
+.verdict b{color:#fff;font-weight:600}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;margin-top:24px}
+.outs>div{background:var(--l1);padding:16px}
+.outs b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.outs .big{display:block;font-size:40px;line-height:1.1;color:var(--ink);font-weight:300;font-variant-numeric:tabular-nums;margin-top:4px}
+.outs small{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.outs span:not(.big){display:block;margin-top:4px;font-size:16px;color:var(--ink)}
+/* tables on phones: one card per row, each value labelled */
+@media(max-width:760px){
+ .rt thead{display:none}
+ .rt tbody tr{display:block;padding:12px 14px;background:var(--l1);border-bottom:1px solid var(--line);box-shadow:none}
+ .rt tbody td{display:block;padding:2px 0;text-align:left;font-size:15px;color:var(--body);grid-column:auto;grid-row:auto;width:auto}
+ .rt tbody td::before{content:none}
+ .rt tbody td[data-l]::before{content:attr(data-l) ": ";font-weight:600;color:var(--ink)}
+ .rt tbody td:first-child{font-size:16px;font-weight:600;color:var(--ink)}
+ .rt tbody td:first-child::before{content:none}
+ .rt.two tbody tr{display:flex;justify-content:space-between;gap:12px}
+}
+/* rail panels */
+.stay .frm{padding:16px 20px 4px;display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.stay .frm.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fld>span{display:block}
+.stay .cab{display:grid;gap:2px;padding:16px 20px 0}
+.cab button{all:unset;cursor:pointer;display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:9px 12px;background:var(--l1);align-items:start}
+.cab button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.cab button i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-s);margin-top:3px}
+.cab button[aria-pressed=true]{background:#E1F4F3}
+.cab button[aria-pressed=true] i{box-shadow:inset 0 0 0 5px var(--teal-ink)}
+.cab b{display:block;color:var(--ink);font-weight:600;font-size:16px;line-height:1.3}
+.kvd{margin:16px 20px 0;padding:12px 14px;background:var(--l1);box-shadow:inset 4px 0 0 var(--teal-ink)}
+.kvd:empty{display:none}
+.kvd span{display:block;font-size:14px;color:var(--mute)}
+.kvd b{display:block;font-size:20px;color:var(--ink);font-weight:600;line-height:1.25}
+.kvd p{margin-top:4px;font-size:15px;color:var(--ink);line-height:1.45}
+.stay .prog{margin:16px 20px 0}
+.cnote{padding:12px 20px 16px;font-size:14px;color:var(--mute);line-height:1.45}
+.stay .go{padding:0 20px 20px;display:grid;gap:1px}
+.stay .go .b{width:100%}
+.stay .tot{padding:16px 20px 4px;flex-wrap:wrap;gap:4px 12px}
+.stay .tot span{font-size:15px;color:var(--mute)}
+.stay .tot.cv{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:16px 20px 0}
+.tot.cv div{background:var(--l1);padding:10px 12px}
+.tot.cv b{display:block;font-size:30px}
+.rlist{list-style:none;margin:0;padding:8px 20px 12px}
+.rlist a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 10px 12px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px;line-height:1.3;box-shadow:inset 3px 0 0 transparent}
+.rlist a.on{box-shadow:inset 3px 0 0 var(--teal-ink);font-weight:600}
+.rlist a svg{width:16px;height:16px;flex:none;color:var(--teal-ink);transition:transform .2s}
+.rlist a:hover svg{transform:translateY(3px)}
+#slot-m:not(:empty){margin:24px 0 8px}
+@media(max-width:1056px){.rail{display:none}}
+@media(max-width:400px){.stay .frm.f3{grid-template-columns:1fr 1fr}.stay .frm.f3 .fld:last-child{grid-column:1/-1}}
+/* hub */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:32px;align-items:start}
+.two img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.two .txt p{font-size:18px}
+.sig{margin-top:16px;font-weight:600;color:var(--ink)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.s .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:24px}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:28px}
+.gt{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:150px minmax(0,1fr);background:var(--l1);transition:transform .25s,box-shadow .25s}
+.gt:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.gt:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.gt .zw,.gt>img{position:relative;height:100%;min-height:128px}
+.gt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gt>div{padding:14px 16px 16px;display:flex;flex-direction:column}
+.gt h3{font-size:19px;font-weight:600;line-height:1.25}
+.gt p{font-size:15px;color:var(--mute);margin-top:2px}
+.go2{margin-top:auto;padding-top:10px;color:var(--teal-ink);font-weight:600;display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.go2 svg{width:16px;height:16px;transition:transform .2s}
+.gt:hover .go2 svg,.nx button:hover .go2 svg{transform:translateX(4px)}
+@media(max-width:1180px) and (min-width:1057px){.gl{grid-template-columns:1fr}}
+@media(max-width:620px){.gl{grid-template-columns:1fr}}
+@media(max-width:400px){.gt{grid-template-columns:104px minmax(0,1fr)}.gt>div{padding:12px}.gt h3{font-size:18px}}
+.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:28px}
+.nx.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nx button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--l1);color:var(--body);transition:transform .25s,box-shadow .25s}
+.nx button:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.nx button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.nx img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.nx button>div{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.nx small{font-size:14px;color:var(--mute)}
+.nx h3{font-size:22px;font-weight:500;margin-top:2px}
+.nx p{font-size:16px;margin-top:4px}
+.nx .hubc{background:var(--navy);justify-content:flex-end}
+.nx .hubc small{color:#B9C6D0}.nx .hubc h3{color:#fff}.nx .hubc .go2{color:var(--teal)}
+@media(max-width:860px){.nx,.nx.n2{grid-template-columns:1fr}.nx img{aspect-ratio:16/9}.nx .hubc{min-height:140px}}
+.lvls{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;align-items:end}
+.lvls li{background:var(--l1);padding:16px 16px 18px;border-top:6px solid var(--c)}
+.lvls li:nth-child(2){padding-top:56px}.lvls li:nth-child(3){padding-top:96px}
+.lvls .n{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--c);padding:2px 8px}
+.lvls b{display:block;font-size:24px;font-weight:500;color:var(--ink);margin-top:8px}
+.lvls p{margin-top:4px;font-size:16px;color:var(--ink)}
+@media(max-width:672px){.lvls{grid-template-columns:1fr}.lvls li:nth-child(n){padding-top:16px;margin-left:calc(var(--i) * 16px)}}
+/* closing band */
+.view{background:var(--navy);color:#C9D6DF}
+.view .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;padding-block:64px}
+.view h2{color:#fff;font-size:clamp(26px,2.6vw,36px);line-height:1.25;font-weight:300}
+.view .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
+.view .acts .b{flex:1 1 220px}
+.view h3{color:#fff;font-size:20px;font-weight:600;margin-bottom:12px}
+.ul{list-style:none;margin:0;padding:0;border-top:1px solid #2A4458}
+.ul button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:50px;padding:10px 0;border-bottom:1px solid #2A4458;color:#fff;font-size:18px}
+.ul button[aria-current]{font-weight:600;box-shadow:inset 3px 0 0 var(--teal);padding-left:12px}
+.ul button:focus-visible{outline:2px solid var(--teal)}
+.ul svg{width:18px;height:18px;flex:none;color:var(--teal);transition:transform .2s}
+.ul button:hover svg{transform:translateX(4px)}
+@media(max-width:860px){.view .w{grid-template-columns:1fr;gap:40px;padding-block:48px}}
+@media(max-width:672px){.rib span{display:none}}
+@media(max-width:1056px){.pbar:not(.on){visibility:hidden;transition:transform .25s,visibility 0s .25s}}
+.totop{position:fixed;right:16px;bottom:16px;z-index:30;display:none;font:600 15px "Barlow",sans-serif;background:var(--navy);color:#fff;border:0;min-height:44px;padding:0 16px;cursor:pointer}
+@media(min-width:1057px){.totop.show{display:block}}
+</style>
+</head>
+<body>
+<div class="rib"><div class="w"><a href="index.html">All designs</a><span>Preview: camping at airshows in the version B design</span><a href="visitor-planning-guides.html">Planning guides</a></div></div>
+
+<div id="app"></div>
+
+<footer><div class="w">
+  <div class="small" style="padding-top:0"><p>The UK’s independent airshow guide. The Big Guide to UK Airshows is not affiliated with individual airshow organisers unless expressly stated. Arrangements, prices, aircraft, parking and facilities change from year to year, so please check the official airshow website before you travel.</p></div>
+</div></footer>
+
+<button type="button" class="totop" id="totop">Back to top</button>
+<div class="pbar" id="pbar"><p><span id="pbl"></span><b id="pbt"></b></p><a class="b pri" href="#app" id="pbb">Change {{ARROW}}</a></div>
+
+<script>{{KIT_LINK_JS}}</script>
+<script>
+{
+/* Camping at airshows in the version B design.
+   Every guide, campsite, price, rule and link below is from the live camping page (camping-hub.html),
+   in Jack's own words. The hub and the ten guides still open as views of this one page, as before. */
+const $ = i => document.getElementById(i);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const ARROW = '{{ARROW}}', DOWN = '{{DOWN}}', OUT = '{{OUT}}';
+const APP = $('app');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PIC = {
+ 'base-IMG_8729': 'img/campinghub/base-IMG_8729.jpg', 'base-IMG_8730': 'img/campinghub/base-IMG_8730.jpg', 'base-IMG_8731': 'img/campinghub/base-IMG_8731.jpg',
+ 'base-row': 'img/campinghub/base-row.jpg', 'base-storm': 'img/campinghub/base-storm.jpg', 'bbq-pitch': 'img/campinghub/bbq-pitch.jpg',
+ 'bell-tent': 'img/campinghub/bell-tent.jpg', 'bell-tents': 'img/campinghub/bell-tents.jpg', 'camping-setup': 'img/campinghub/camping-setup.jpg',
+ 'campsite-evening': 'img/campinghub/campsite-evening.jpg', 'car-pitches': 'img/campinghub/car-pitches.jpg', 'event-shelter-night': 'img/campinghub/event-shelter-night.jpg',
+ 'field-sunny': 'img/campinghub/field-sunny.jpg', 'freezer': 'img/campinghub/freezer.jpg', 'group-basecamp': 'img/campinghub/group-basecamp.jpg',
+ 'group-pitch': 'img/campinghub/group-pitch.jpg', 'hero-flyby': 'img/campinghub/hero-flyby.jpg', 'jackery-solar': 'img/campinghub/jackery-solar.jpg',
+ 'kempsford-camping': 'img/campinghub/kempsford-camping.jpg', 'kit-laid-out': 'img/campinghub/kit-laid-out.jpg', 'kitchen-844e3f44': 'img/campinghub/kitchen-844e3f44.jpg',
+ 'kitchen-93dce173': 'img/campinghub/kitchen-93dce173.jpg', 'kitchen-shelter': 'img/campinghub/kitchen-shelter.jpg', 'lit-pitches': 'img/campinghub/lit-pitches.jpg',
+ 'muddy-field': 'img/campinghub/muddy-field.jpg', 'order-beds': 'img/campinghub/order-beds.jpg', 'order-brew': 'img/campinghub/order-brew.jpg',
+ 'pitch-layout-aerial-2': 'img/campinghub/pitch-layout-aerial-2.jpg', 'pitch-spot': 'img/campinghub/pitch-spot.jpg', 'pitch-windbreaks': 'img/campinghub/pitch-windbreaks.jpg',
+ 'pitching-tent': 'img/campinghub/pitching-tent.jpg', 'shelter-day': 'img/campinghub/shelter-day.jpg', 'shower-block': 'img/campinghub/shower-block.jpg',
+ 'showers': 'img/campinghub/showers.jpg', 'sink-unit': 'img/campinghub/sink-unit.jpg', 'starter-kit-flatlay': 'img/campinghub/starter-kit-flatlay.jpg',
+ 'step-1': 'img/campinghub/step-1.jpg', 'step-2': 'img/campinghub/step-2.jpg', 'step-3': 'img/campinghub/step-3.jpg',
+ 'step-4': 'img/campinghub/step-4.jpg', 'step-5': 'img/campinghub/step-5.jpg', 'step-6': 'img/campinghub/step-6.jpg',
+ 'storm-sky': 'img/campinghub/storm-sky.jpg', 'tent-and-kit': 'img/campinghub/tent-and-kit.jpg', 'tent-night': 'img/campinghub/tent-night.jpg',
+ 'tent-storage': 'img/campinghub/tent-storage.jpg', 'tents-night': 'img/campinghub/tents-night.jpg', 'toilet-row': 'img/campinghub/toilet-row.jpg',
+ 'wash-trough': 'img/campinghub/wash-trough.jpg'
+};
+const pic = f => PIC[f] || PIC['hero-flyby'];
+
+/* transport look: mode chips in road sign colours */
+const MI = {
+ car: '<svg viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4zM4 16v2.5h3V16M17 16v2.5h3V16M4 12h16"/><path d="M7.5 14h.01M16.5 14h.01"/></svg>',
+ walk: '<svg viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 21l2.5-6.5 3 3V21M8 12.5l2.5-4.5 4 1 2 3.5M11.5 14.5l-1-6"/></svg>',
+ bus: '<svg viewBox="0 0 24 24"><path d="M5 17V6.5C5 5 6 4 7.5 4h9C18 4 19 5 19 6.5V17zM5 12h14M8 17v2.5M16 17v2.5M8 14.5h.01M16 14.5h.01"/></svg>',
+ cycle: '<svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l2.5 7H6M13.5 6h2.5"/></svg>'
+};
+function mc(k) { return k === 'park' ? '<span class="mc park" aria-hidden="true">P</span>' : '<span class="mc ' + k + '" aria-hidden="true">' + MI[k] + '</span>'; }
+function mch(k, t) { return '<span class="mch">' + mc(k) + t + '</span>'; }
+
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+function opts(a, b, d) { var h = ''; for (var i = a; i <= b; i++) h += '<option value="' + i + '"' + (i === d ? ' selected' : '') + '>' + i + '</option>'; return h; }
+function idx(k) { for (var i = 0; i < T.length; i++) if (T[i].k === k) return i; return 0; }
+function money(v) { return '£' + Math.round(v).toLocaleString('en-GB'); }
+
+/* ---------- content helpers, now drawing the version B parts ---------- */
+function photo(k, img, pos) {
+ var f = img || BODY[k]; if (!f) return '';
+ return '<figure class="pf"><img class="zm" src="' + pic(f) + '" alt="' + esc(ALT[f] || 'Campsite photo') + '" loading="lazy"' + (pos ? ' style="object-position:' + pos + '"' : '') + '>' + (CAP[f] ? '<figcaption class="cap">' + CAP[f] + '</figcaption>' : '') + '</figure>';
+}
+function steps(a) { return '<ol class="stp">' + a.map(function (s) { return '<li><div><b>' + s[0] + '</b><p>' + s[1] + '</p></div></li>'; }).join('') + '</ol>'; }
+/* a list of things to check; a third value marks a travel or parking row, which gets the station sign box look
+   (owner, 23 Dec 2026): a navy sign with the mode chip and its colour line, light grey below */
+var SBC = {car: ['road', 'Car', '#00703C'], park: ['park', 'P', '#1D70B8'], walk: ['walk', 'Walk', '#8A97A1'], bus: ['bus', 'Bus', '#00A6E2'], cycle: ['cyc', 'Cycle', '#0E7C78']};
+function check(a) {
+ return '<dl class="sl cl">' + a.map(function (x) {
+  var m = x[2] && SBC[x[2]];
+  return '<div' + (m ? ' class="trv" style="--op:' + m[2] + '"' : '') + '><dt><span>' + x[0] + '</span>' + (m ? '<span class="sbc ' + m[0] + '">' + m[1] + '</span>' : '') + '</dt><dd>' + (x[1] || '') + '</dd></div>';
+ }).join('') + '</dl>';
+}
+function seeAlso(k, txt) { return '<p class="sa">' + txt + ' <button type="button" class="inl" data-go="' + k + '">' + T[idx(k)].n + ARROW + '</button></p>'; }
+function photoSteps(a) {
+ return '<ol class="pst">' + a.map(function (x, k) {
+  var two = Array.isArray(x[2]), im = two ? x[2] : [x[2]];
+  return '<li' + (two ? ' class="swap" tabindex="0"' : '') + '><div class="pi"><img src="' + pic(im[0]) + '" alt="Step ' + (k + 1) + ': ' + esc(x[0]) + '" loading="lazy">' +
+   (two ? '<img class="alt" src="' + pic(im[1]) + '" alt="" loading="lazy"><span class="hint">Hover or tap for another example</span>' : '') +
+   '<span class="no">' + (k + 1) + '</span></div><div class="tx"><b>' + x[0] + '</b><p>' + x[1] + '</p></div></li>';
+ }).join('') + '</ol>';
+}
+function pitchMap() {
+ var M = [[1, 'Sleeping', 'Main tent, door facing the shelter', 33, 42], [2, 'Living and cooking', 'Shelter with table, chairs, kitchen and cool box in the shade', 59, 22], [3, 'Car space', 'Parked beside the shelter, out of the way of the tent', 76, 30], [4, 'Space round the tent', 'A clear strip for guy lines and walking, so nobody trips', 13, 48], [5, 'Driveway', 'A gap in the windbreaks to drive in and out', 66, 86], [6, 'Windbreaks', 'Mark the edge of your pitch and block the wind', 30, 88]];
+ var cls = function (n) { return n === 3 ? ' pk' : n === 5 ? ' dr' : ''; };
+ return '<figure class="pmap"><div class="pmi"><img src="' + PIC['pitch-layout-aerial-2'] + '" alt="Aerial view of a family pitch with a tent, a shelter kitchen and a car parked beside it inside a ring of windbreaks" loading="lazy">' +
+  M.map(function (m) { return '<span class="pin' + cls(m[0]) + '" style="left:' + m[3] + '%;top:' + m[4] + '%" aria-hidden="true">' + m[0] + '</span>'; }).join('') +
+  '</div><figcaption><ol class="pmk">' + M.map(function (m) { return '<li><span class="pin' + cls(m[0]) + '">' + m[0] + '</span><div><b>' + m[1] + '</b><span>' + m[2] + '</span></div></li>'; }).join('') +
+  '</ol><p class="src">One way to lay out a pitch for a family or a small group. AI generated example.</p></figcaption></figure>';
+}
+function gallery(a) { return '<div class="gal">' + a.map(function (x) { return '<figure><img class="zm" src="' + pic(x[0]) + '" alt="' + esc(x[1]) + '" loading="lazy"><figcaption>' + x[1] + '</figcaption></figure>'; }).join('') + '</div>'; }
+/* the departure board used for travel advice (transport look) */
+function board(head, a) {
+ return '<div class="board"><div class="bh2">' + mc('car') + '<span>' + head + '</span></div>' +
+  a.map(function (s, i) { return '<div class="br"><span class="n">' + (i + 1) + '</span><span class="d"><b>' + s[0] + '</b>' + s[1] + '</span></div>'; }).join('') + '</div>';
+}
+function travelBoard() {
+ return '<div class="board" aria-label="Travel costs"><div class="bh2">' + mc('car') + mc('park') + mc('walk') + mc('bus') + '<span>Travel costs</span></div>' +
+  '<div class="br m"><span class="n">' + mc('car') + '</span><span class="d">I would share the car, and once you are pitched, leave it there.</span></div>' +
+  '<div class="br m"><span class="n">' + mc('park') + '</span><span class="d"><span>Seaside shows often charge <em>£10 or more</em> to park for the day,</span></span></div>' +
+  '<div class="br m"><span class="n">' + mc('walk') + mc('bus') + '</span><span class="d">so a campsite you can walk or bus from saves money every day.</span></div></div>';
+}
+function brandBlock(k) {
+ var g = BR[k]; if (!g) return null;
+ var h = '<p class="pp">These are the brands I would start with. Tap a brand to search for it on Amazon, or tap a shop button to go straight to that store’s camping section. Prices and stock change quite a bit, so I would check before you buy.</p>';
+ g.forEach(function (r) { h += '<h4 class="bh">' + r[0] + '</h4><div class="chips">' + r[2].map(function (b) { return '<a class="chip" target="_blank" rel="noopener" href="' + az(b + ' ' + r[1]) + '">' + b + OUT + '</a>'; }).join('') + '</div>'; });
+ h += '<h4 class="bh">Shops</h4><div class="chips">' + SH.map(function (s) { return '<a class="chip pu" target="_blank" rel="noopener" href="' + s[1] + '">' + s[0] + OUT + '</a>'; }).join('') + '</div>';
+ return {id: 'brands', t: 'Brands to look at', lvl: null, h: h};
+}
+function az(q) { return 'https://www.amazon.co.uk/s?k=' + encodeURIComponent(q); }
+/* old content classes to their version B parts; links that leave the page get the out arrow */
+function fix(h) {
+ return h.replace(/class="tip"/g, 'class="note"').replace(/class="warnbox"/g, 'class="note warn co"')
+  .replace(/class="cols"/g, 'class="tiles tc"').replace(/class="col"/g, 'class="tile"').replace(/class="col sign"/g, 'class="tile sign"')
+  .replace(/class="table-wrap"/g, 'class="tw"')
+  .replace(/(<a class="chip[^"]*"[^>]*>)([^<]*)<\/a>/g, function (m, a, t) { return a + t + OUT + '</a>'; });
+}
+
+/* ---------- data from the live page ---------- */
+var IMG={where:'pitch-windbreaks',book:'field-sunny',pitch:'tent-and-kit',kit:'kit-laid-out',kids:'group-pitch',hygiene:'toilet-row',food:'bbq-pitch',save:'tents-night',weather:'muddy-field',lux:'lit-pitches'};
+var POS={where:'50% 60%',book:'50% 55%',pitch:'50% 45%',kit:'50% 60%',kids:'50% 55%',hygiene:'50% 60%',food:'50% 60%',save:'50% 60%',weather:'50% 55%',lux:'50% 60%'};
+var T=[
+ {k:'where',n:'Where to camp',s:'On site, nearby fields, banned zones',b:'Some shows camp you inside the grounds, many are day shows with campsites nearby, and a few towns ban sleeping in tents and vans during show week. I would take a look at the show finder to see which is which.',f:[['Shows checked','22 across the UK'],['Camp at the show','7 shows'],['RIAT 2027','16 to 18 July'],['Clacton','Camping banned in zones']],hot:3},
+ {k:'book',n:'How to book',s:'Websites, timing and rules',b:'I would start with the official show page, then compare booking sites. Popular fields go early, so I would advise booking as soon as dates are announced.',f:[['Club sites','from £10 a night'],['Headcorn 2027','£149 for 2, entry included'],['RIAT camping','Campsite secured, details to come']],hot:2},
+ {k:'pitch',n:'Pitching a tent',s:'Step by step with graphics',b:'Pick your ground, face the narrow end into the wind, peg properly and use every guy line. These steps have worked for me as a first timer and with a big group.',f:[['Pegs','45 degrees, angled away'],['Narrow end','into the wind'],['Space to others','at least 6m']],hot:0},
+ {k:'kit',n:'Kit and packing',s:'Checklists and storage',b:'Basics first, then comfort. I would suggest packing in labelled boxes so the tent goes up first and the kitchen second.',f:[['Flysheet','2000mm or more'],['Groundsheet','3000mm or more'],['Must have','mallet, spare pegs']],hot:0},
+ {k:'kids',n:'Camping with kids',s:'Safety, sleep and routines',b:'I would make your pitch easy to spot, keep warm layers close and think about quiet things to do on early mornings before the flying starts.',f:[['Sun cream','SPF 30, 4 stars'],['Lost child plan','agree a meeting point'],['Jets','ear defenders']],hot:1},
+ {k:'hygiene',n:'Hygiene',s:'Toilets, showers, washing up',b:'Farm fields often use hired portable units. I would bring wipes, hand gel and a bucket with a lid for the night time dash.',f:[['Bring','wipes, hand gel'],['Toilet break','before the flying'],['Litter','take it home']],hot:1},
+ {k:'food',n:'Food and drink',s:'Cooking, cool boxes, meals',b:'I keep it simple after a long show day. One cool box for food and one for drinks works well for me, with both kept in the shade.',f:[['Chilled food','0 to 5°C'],['Barbecued meat','75°C inside'],['Never','cook in a tent']],hot:2},
+ {k:'save',n:'Saving money',s:'Second hand, borrow, share',b:'Second hand kit, early bird pitches, club sites and cooking at the tent really do add up. These are the places I have found the biggest savings.',f:[['Club sites','from £10 a night'],['Kit','second hand and end of season'],['Food','cook at the tent']],hot:0},
+ {k:'weather',n:'Weather by region',s:'Scotland down to the Cotswolds',b:'You’ll find the east and south of the UK are usually drier, warmer and less windy than the west and north, so I would pack for where your show is.',f:[['West and north','wetter and windier'],['East and south','drier and warmer'],['Heat alerts','1 June to 30 September'],['Always','pack waterproofs']],hot:3},
+ {k:'lux',n:'Luxury camping',s:'Power, glamping and comfort',b:'Once you’re hooked, raised beds, an event shelter kitchen, portable power and lighting can turn your pitch into a proper base camp.',f:[['Sleep','raised camp bed'],['Power','station and solar'],['RIAT hook up','To be confirmed for 2027']],hot:0}
+];
+var BR={
+ pitch:[['Basics','tent',['Vango','Outwell','Quechua','Coleman']],['Comfort','family tent',['Outwell','Kampa','Vango','Coleman']],['Luxury','inflatable tent',['Outwell','Vango','Kampa','Coleman']]],
+ kit:[['Tents and shelters','tent',['Vango','Outwell','Kampa','Quechua']],['Sleeping','camping bed',['Vango','Outwell','Coleman','Quechua']]],
+ kids:[['Kids sleeping bags','kids sleeping bag',['Vango','Regatta','Quechua','Coleman']]],
+ food:[['Stoves','camping stove',['Campingaz','Jetboil','Coleman','Primus']],['Cool boxes','cool box',['Coleman','Outwell','Kampa','Dometic']]],
+ lux:[['Gas fridges','3 way gas fridge',['Dometic','Outwell','Kampa']],['Portable power','portable power station',['Jackery','EcoFlow','Anker','Bluetti']],['Event shelters','event shelter',['Outwell','Vango','Kampa']]]
+};
+var SH=[['GO Outdoors','https://www.gooutdoors.co.uk/camping/tents/'],['Cotswold Outdoor','https://www.cotswoldoutdoor.com/c/camping/tents.html'],['Decathlon','https://www.decathlon.co.uk/brands/quechua'],['Amazon','https://www.amazon.co.uk/s?k=camping+tent']];
+var ALT={'pitching-tent':'A family pitching a dome tent together beside their car, a girl holding the tent bag','shower-block':'A campsite shower and toilet block with a camper walking over with a towel and another filling a water carrier at the tap','campsite-evening':'Friends sitting round lanterns and a camping stove outside their tents at dusk','camping-setup':'A tidy camping pitch with a dome tent, two chairs, a table with a stove and kettle, a cool box, a windbreak and a gazebo','starter-kit-flatlay':'Birds eye view of a starter camping kit laid out on grass, including a tent, pegs, mallet, two windbreaks, sleeping bags, mats, stove, kettle, cool box, water carrier and washing up kit','pitch-spot':'A pitch on flat grass with a tent, flag pole, solar panel and camera tripods inside striped windbreaks','kitchen-shelter':'A gazebo camp kitchen with a cooking unit, chairs and an outdoor rug beside a tent','group-basecamp':'A long row of tents, shelters and flags inside striped windbreaks on a camping field','event-shelter-night':'A Coleman event shelter lit with green lights at night, with chairs, a table and solar path lights','bell-tents':'A row of white bell tents along a campsite track','bell-tent':'A cream bell tent on a camping field','car-pitches':'Cars parked beside small tents on a busy camping field','tent-and-kit':'A blue family tent with kit boxes and a table outside','group-pitch':'Three tents on one pitch with camping chairs and a table','pitch-windbreaks':'A pitch circled by striped windbreaks with a flag','kit-laid-out':'Camping kit laid out on a lawn before packing','muddy-field':'A campsite field churned into mud after heavy rain','storm-sky':'Dark storm clouds over a row of pitches','bbq-pitch':'A kettle barbecue set up beside a windbreak','toilet-row':'A row of portable toilets along the edge of a camping field','wash-trough':'An outdoor steel washing up trough in a field','lit-pitches':'Pitches lit up with coloured light poles at dusk','stretch-tent':'A large stretch tent shelter beside a gravel track','tent-storage':'Hanging storage and cables inside a tent roof','freezer':'A chest freezer for campers to freeze ice packs','field-sunny':'Pitches along the edge of a sunny camping field','kempsford-camping':'Welcome to Kempsford Camping sign on the fence','tents-night':'Tents lit up at night on an airshow campsite','tent-night':'A tent lit from inside at night','showers':'Shower blocks at an airshow campsite','hero-flyby':'Aircraft flying over an airshow campsite'};
+var BODY={where:'tents-night',book:'tent-night',pitch:'group-pitch',kit:'tent-and-kit',kids:'hero-flyby',hygiene:'showers',food:'tent-night',save:'kit-laid-out',weather:'field-sunny',lux:'tent-night'};
+var CAP={'pitching-tent':'Give everyone a job. Holding the bag or passing pegs keeps children part of it. AI generated for a visual look.','shower-block':'A typical hired in shower and toilet block. Go early, before the queues build. AI generated for a visual look.','campsite-evening':'Lanterns and a hot meal once the flying is done. This is where a few luxuries pay off. AI generated for a visual look.','camping-setup':'A simple pitch with the stove on a table, away from the tent. AI generated for a visual look.','starter-kit-flatlay':'A starter kit for two, enough for a night or two. AI generated for a visual look.','sink-unit':'A folding sink unit: bowl, worktop, shelves and a lantern pole in one','jackery-solar':'Our Jackery solar generator, charging in the sunshine','pitch-spot':'Flat ground, windbreaks up and cameras facing the display line','group-basecamp':'A big group base camp, windbreaks all the way along','event-shelter-night':'Our Coleman event shelter kitchen, lit up for the evening','bell-tents':'Bell tents lined up and ready, no pitching needed','bell-tent':'A bell tent glamping pitch','car-pitches':'Smaller pitches, with the car parked right beside the tent','tent-and-kit':'Everything out of the car, tent up first','group-pitch':'Three tents, one pitch, plenty of chairs','pitch-windbreaks':'Windbreaks and a flag: a pitch you can find in the dark','kit-laid-out':'Lay it all out at home and check it before it goes in the car','muddy-field':'What a few hours of heavy rain does to a busy field','storm-sky':'When the sky looks like this, check every guy line','bbq-pitch':'Barbecue tucked behind the windbreak, well away from the tent','toilet-row':'Portable toilets: close enough to walk to, not next door','wash-trough':'A proper washing up trough. Not every site has one','lit-pitches':'Light poles make finding your pitch at night so much easier','stretch-tent':'A big shelter becomes the kitchen and the living room','tent-storage':'Hanging storage keeps the small bits off the floor','freezer':'Some campsites freeze your ice packs for you, just ask','field-sunny':'Arrive early and you get the pick of the field','kempsford-camping':'Camping in the villages around RAF Fairford, RIAT’s home until 2026','tents-night':'The campsite after dark, all lit up','tent-night':'Lit up and ready for the night','showers':'Shower units on a farm campsite','hero-flyby':'Arrivals day, straight over the campsite'};
+var SVGWIND='<svg viewBox="0 0 640 250" role="img" aria-label="Plan view of a tent with wind arrows hitting the narrow end and doors on the sheltered sides"><rect width="640" height="250" fill="#13293C"/><g fill="none" stroke="#32B4AF" stroke-width="4"><path d="M20 70h110"/><path d="M20 125h110"/><path d="M20 180h110"/></g><g fill="#32B4AF"><path d="M130 58l22 12-22 12z"/><path d="M130 113l22 12-22 12z"/><path d="M130 168l22 12-22 12z"/></g><text x="22" y="38" fill="#fff" font-family="Barlow,Arial" font-size="20" font-weight="700">Wind</text><rect x="210" y="70" width="300" height="110" fill="#E8ECEF" stroke="#fff" stroke-width="3"/><rect x="210" y="70" width="42" height="110" fill="#D74949"/><rect x="330" y="66" width="70" height="14" fill="#6950A1"/><rect x="330" y="170" width="70" height="14" fill="#6950A1"/><text x="258" y="132" fill="#13293C" font-family="Barlow,Arial" font-size="17" font-weight="700">Narrow end</text><text x="330" y="56" fill="#fff" font-family="Barlow,Arial" font-size="17" font-weight="600">Doors on the sheltered sides</text><text x="330" y="212" fill="#fff" font-family="Barlow,Arial" font-size="17" font-weight="600">Keep 6m from other tents</text><rect x="195" y="55" width="330" height="140" fill="none" stroke="#32B4AF" stroke-width="3" stroke-dasharray="6 6"/></svg>';
+var SVGPEG='<svg viewBox="0 0 640 230" role="img" aria-label="Side view of a tent peg driven in at 45 degrees leaning away from the tent"><rect width="640" height="230" fill="#13293C"/><rect y="150" width="640" height="80" fill="#4f6139"/><path d="M60 150L180 44L300 150z" fill="#E8ECEF"/><line x1="300" y1="150" x2="470" y2="116" stroke="#32B4AF" stroke-width="3"/><line x1="465" y1="122" x2="430" y2="200" stroke="#D74949" stroke-width="9" stroke-linecap="round"/><line x1="470" y1="116" x2="470" y2="206" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/><text x="486" y="176" fill="#fff" font-family="Barlow,Arial" font-size="20" font-weight="700">45 degrees</text><text x="318" y="106" fill="#fff" font-family="Barlow,Arial" font-size="17" font-weight="600">Guy line</text><text x="40" y="36" fill="#fff" font-family="Barlow,Arial" font-size="18" font-weight="600">Angle the peg away from the tent</text></svg>';
+var SVGPLAN10='<svg viewBox="0 0 700 676" role="img" aria-label="To scale plan of a 10 metre by 10 metre pitch with a tent, gazebo, car, seating area and windbreaks"><rect width="700" height="676" fill="#E9EEF5"/><rect x="70" y="46" width="560" height="560" fill="#7FB069"/><line x1="70" y1="46" x2="70" y2="606" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="70" y1="46" x2="630" y2="46" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="126" y1="46" x2="126" y2="606" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="70" y1="102" x2="630" y2="102" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="182" y1="46" x2="182" y2="606" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="70" y1="158" x2="630" y2="158" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="238" y1="46" x2="238" y2="606" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="70" y1="214" x2="630" y2="214" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="294" y1="46" x2="294" y2="606" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="70" y1="270" x2="630" y2="270" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="350" y1="46" x2="350" y2="606" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="70" y1="326" x2="630" y2="326" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="406" y1="46" x2="406" y2="606" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="70" y1="382" x2="630" y2="382" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="462" y1="46" x2="462" y2="606" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="70" y1="438" x2="630" y2="438" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="518" y1="46" x2="518" y2="606" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="70" y1="494" x2="630" y2="494" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="574" y1="46" x2="574" y2="606" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="70" y1="550" x2="630" y2="550" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="630" y1="46" x2="630" y2="606" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><line x1="70" y1="606" x2="630" y2="606" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/><rect x="70" y="46" width="560" height="560" fill="none" stroke="#13293C" stroke-width="3" stroke-dasharray="10 7"/><rect x="115" y="80" width="280" height="370" fill="#ffffff" fill-opacity=".22" stroke="#ffffff" stroke-dasharray="6 5" stroke-width="2"/><rect x="171" y="113" width="168" height="280" fill="#2E5FA8" stroke="#13293C" stroke-width="3" rx="16"/><line x1="171" y1="183" x2="339" y2="183" stroke="#13293C" stroke-opacity=".5" stroke-width="2"/><line x1="171" y1="253" x2="339" y2="253" stroke="#13293C" stroke-opacity=".5" stroke-width="2"/><line x1="171" y1="323" x2="339" y2="323" stroke="#13293C" stroke-opacity=".5" stroke-width="2"/><rect x="216" y="368" width="78" height="25" fill="#6950A1"/><line x1="171" y1="136" x2="120" y2="91" stroke="#ffffff" stroke-width="2"/><line x1="339" y1="136" x2="389" y2="91" stroke="#ffffff" stroke-width="2"/><line x1="171" y1="253" x2="120" y2="253" stroke="#ffffff" stroke-width="2"/><line x1="339" y1="253" x2="389" y2="253" stroke="#ffffff" stroke-width="2"/><line x1="171" y1="371" x2="120" y2="438" stroke="#ffffff" stroke-width="2"/><line x1="339" y1="371" x2="389" y2="438" stroke="#ffffff" stroke-width="2"/><text x="255" y="236" font-family="Barlow,Arial" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">TENT</text><text x="255" y="256" font-family="Barlow,Arial" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">3m by 5m</text><text x="255" y="430" font-family="Barlow,Arial" font-size="13" font-weight="700" fill="#13293C" text-anchor="middle">Door</text><rect x="423" y="85" width="168" height="168" fill="#FFFFFF" stroke="#13293C" stroke-width="3"/><line x1="423" y1="85" x2="591" y2="253" stroke="#13293C" stroke-opacity=".25" stroke-width="2"/><line x1="591" y1="85" x2="423" y2="253" stroke="#13293C" stroke-opacity=".25" stroke-width="2"/><rect x="434" y="96" width="146" height="28" fill="#32B4AF"/><rect x="549" y="211" width="34" height="28" fill="#2E7BD8"/><text x="507" y="169" font-family="Barlow,Arial" font-size="16" font-weight="800" fill="#13293C" text-anchor="middle">GAZEBO</text><text x="507" y="189" font-family="Barlow,Arial" font-size="14" font-weight="600" fill="#13293C" text-anchor="middle">3m by 3m</text><text x="507" y="119" font-family="Barlow,Arial" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Kitchen</text><rect x="496" y="304" width="104" height="246" fill="#F4F4F4" stroke="#13293C" stroke-width="3" rx="22"/><rect x="510" y="348" width="76" height="56" fill="#9DB4C8" rx="6"/><rect x="510" y="472" width="76" height="45" fill="#9DB4C8" rx="6"/><text x="547" y="446" font-family="Barlow,Arial" font-size="15" font-weight="800" fill="#13293C" text-anchor="middle">CAR</text><text x="547" y="463" font-family="Barlow,Arial" font-size="13" font-weight="600" fill="#13293C" text-anchor="middle">4.4m</text><rect x="137" y="472" width="235" height="106" fill="#E8B04B" fill-opacity=".9" stroke="#13293C" stroke-width="2" rx="10"/><text x="255" y="519" font-family="Barlow,Arial" font-size="15" font-weight="800" fill="#13293C" text-anchor="middle">SEATING</text><text x="255" y="539" font-family="Barlow,Arial" font-size="13" font-weight="600" fill="#13293C" text-anchor="middle">Chairs, table, windbreak shelter</text><line x1="78" y1="225" x2="78" y2="598" stroke="#D74949" stroke-width="9" stroke-linecap="round"/><line x1="78" y1="225" x2="78" y2="598" stroke="#F2D04B" stroke-width="3" stroke-dasharray="8 8"/><line x1="78" y1="598" x2="440" y2="598" stroke="#D74949" stroke-width="9" stroke-linecap="round"/><line x1="78" y1="598" x2="440" y2="598" stroke="#F2D04B" stroke-width="3" stroke-dasharray="8 8"/><path d="M546 603 L546 656" stroke="#13293C" stroke-width="4"/><path d="M529 637 L546 659 L563 637" fill="none" stroke="#13293C" stroke-width="4"/><text x="479" y="648" font-family="Barlow,Arial" font-size="14" font-weight="700" fill="#13293C" text-anchor="end">Driveway</text><text x="216" y="32" font-family="Barlow,Arial" font-size="13" font-weight="700" fill="#13293C" text-anchor="middle">Back left open: no windbreaks needed</text><text x="350" y="659" font-family="Barlow,Arial" font-size="15" font-weight="800" fill="#13293C" text-anchor="middle">10 metres</text><text x="28" y="326" font-family="Barlow,Arial" font-size="15" font-weight="800" fill="#13293C" text-anchor="middle" transform="rotate(-90 28 326)">10 metres</text><text x="403" y="360" font-family="Barlow,Arial" font-size="12" font-weight="700" fill="#13293C" text-anchor="middle">Walkway</text></svg>';
+var RIATG='https://www.ukairshowguide.co.uk/riat';
+var SHOWS=[
+ {n:'Royal International Air Tattoo (RIAT)',p:'MOD Boscombe Down, Wiltshire',r:'south',t:'on',d:'16 to 18 July 2027',x:'RIAT moves to MOD Boscombe Down from 2027, and the organisers have secured an official campsite right beside the airfield. Pitch sizes, facilities and prices haven’t been released yet, so I will add them here in due course. Camping passes from the cancelled 2026 show roll over, and rollover bookings get first pick of the new site.',l:[['Official camping','https://www.airtattoo.com/camping/'],['What we know about RIAT 2027',RIATG]]},
+ {n:'Shuttleworth Air Shows',p:'Old Warden, Bedfordshire',r:'east',t:'on',d:'Festival of Flight 26 to 27 June 2027',x:'The campsite is inside the grounds, with 10m by 10m pitches that take your car too, first come first served. Dogs allowed, up to two per pitch, but not at Flying Proms. Showers are on site for every Air Show.',l:[['Official camping','https://www.shuttleworth.org/visit/on-the-day/stay-with-us/camping'],['Camping rules','https://www.shuttleworth.org/visit/help-faqs/camping']]},
+ {n:'Headcorn International Airshow',p:'Headcorn Aerodrome, Kent',r:'south',t:'on',d:'26 to 27 June 2027',x:'There is a campsite on the airfield with toilets, showers and water. Early bird price £149 for up to 2 people or £240 for up to 4, show entry included. Advance booking only, gas barbecues only.',l:[['Official camping','https://headcornairshow.com/camping']]},
+ {n:'Midlands Air Festival',p:'Ragley Hall, Warwickshire',r:'mid',t:'on',d:'4 to 6 June 2027',x:'The campsite sits in front of Ragley Hall, with tent, accessible and live in pitches, and some of them have power. Showers, toilets, washing up area and 24 hour security. No dogs, barbecues or campfires.',l:[['Official camping','https://www.midlandsairfestival.com/camping.html'],['FAQs','https://www.midlandsairfestival.com/faq.html']]},
+ {n:'Sywell Classic Pistons and Props',p:'Sywell Aerodrome, Northamptonshire',r:'mid',t:'on',d:'2027 date to be announced',x:'You buy camping and show tickets separately. A pitch covers Friday to Monday. Raised gas barbecues only, LPG and diesel generators allowed, no petrol generators. Dogs on leads on the campsite.',l:[['Tickets and camping','https://www.sywellclassic.co.uk/tickets/'],['FAQs','https://www.sywellclassic.co.uk/faqs/']]},
+ {n:'Aero Legends Battle of Britain Airshow',p:'Woodchurch, near Ashford, Kent',r:'south',t:'on',d:'2027 date to be announced',x:'The show moved here from Headcorn in 2026 and has a camping field. I would ask the organisers by email for prices and rules.',l:[['Show website','https://bobairshow.co.uk/']]},
+ {n:'Weston Park Airshow International',p:'Weston Park, Shropshire',r:'mid',t:'on',d:'Campsite 17 to 21 June 2027',x:'This is a big model aircraft show with its own campsite. 2027 prices start at £150 for two people with show entry and parking included, under 16s free. No single night stays.',l:[['Official camping','https://airshowinternational.co.uk/index.php/camping']]},
+ {n:'IWM Duxford air shows',p:'Duxford, Cambridgeshire',r:'east',t:'near',d:'Several shows each year',x:'No camping at the airfield. Large tents and gazebos are not allowed on show days, small shade tents are fine. I would take a look at campsites around Duxford and Cambridge.',l:[['On the day advice','https://www.iwm.org.uk/airshows/advice-for-on-the-day'],['Campsites nearby','https://www.pitchup.com/campsites/England/East_Anglia/Cambridgeshire/duxford/']]},
+ {n:'The RAF Air Show',p:'Cosford, Shropshire',r:'mid',t:'near',d:'13 June 2027',x:'A one day show. Campervans up to 7m long and 7.5 tonnes are allowed in the show car parks for the day, and tents and gazebos are not allowed on the crowd line. I would stay at a campsite nearby.',l:[['Show website','https://rafairshow.co.uk/'],['Campsites nearby','https://www.pitchup.com/en-ie/campsites/England/Central/Staffordshire/shifnal']]},
+ {n:'Abingdon Air and Country Show',p:'Dalton Barracks, Oxfordshire',r:'south',t:'near',d:'12 June 2027',x:'There is no public camping on the airfield, so I would take a look at campsites around Abingdon.',l:[['Show FAQs','https://abingdonairandcountry.co.uk/frequent-questions']]},
+ {n:'Little Gransden Air and Car Show',p:'Little Gransden, Cambridgeshire',r:'east',t:'near',d:'29 August 2027',x:'A one day Sunday show with no camping listed. Dogs are welcome on leads.',l:[['Show website','https://littlegransdenairshow.co.uk/']]},
+ {n:'English Riviera Airshow',p:'Paignton, Devon',r:'sw',t:'van',d:'4 to 6 June 2027',x:'No official campsite. Campervans can park by day in listed council car parks, but sleeping overnight and cooking there are not allowed. The Camping and Caravanning Club site at California Cross may work for you.',l:[['Campervan rules','https://www.torbay.gov.uk/parking/campervans'],['California Cross campsite','https://www.campingandcaravanningclub.co.uk/campsites/uk/devon/ivybridge/california-cross-camping-and-caravanning-club-site/']]},
+ {n:'Airbourne',p:'Eastbourne, East Sussex',r:'south',t:'van',d:'12 to 15 August 2027',x:'No official campsite. The council does not allow overnight parking at Beachy Head, Butts Brow, Warren Hill or Fisherman’s Green West, and several seafront car parks have 2m height barriers.',l:[['Motorhome parking','https://lewes-eastbourne.gov.uk/article/1824/Parking-for-motorhomes'],['Official show website','https://www.visiteastbourne.com/airshow']]},
+ {n:'Wales Airshow',p:'Swansea',r:'wales',t:'van',d:'24 to 25 July 2027',x:'No camping. Event car parks do not take motorhomes or overnight parking. On motorhome bays at Fabian Way park and ride: We are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Swansea Council website.',l:[['Parking','https://www.visitswanseabay.com/wales-airshow-parking/'],['Official show website','https://www.walesnationalairshow.com/']]},
+ {n:'Blackpool Air Show',p:'Blackpool, Lancashire',r:'north',t:'van',d:'7 and 8 August 2027',x:'Motorhomes can stay overnight in six council car parks for £12.50 per 24 hours, but awnings, chairs and washing lines are not allowed.',l:[['Motorhome parking','https://www.blackpool.gov.uk/Residents/Parking-roads-and-transport/Parking/Motor-home-parking.aspx'],['Official show website','https://www.visitblackpool.com/things-to-do/events/blackpool-air-show/']]},
+ {n:'Southport Air Show',p:'Southport, Merseyside',r:'north',t:'ban',d:'Sat 26 June 2027',x:'Sefton Council bans overnight stays in vehicles anywhere in the borough without written permission, with a £75 fixed penalty. I would book a proper campsite.',l:[['Council notice','https://sefton.gov.uk/mysefton-news/latest-news/pspo-reminder-to-those-overnight-parking/'],['Official show website','https://www.visitsouthport.com/airshow']]},
+ {n:'Clacton Airshow',p:'Clacton on Sea, Essex',r:'east',t:'ban',d:'26 to 27 August 2027',x:'In 2026 a High Court order banned all camping in tents, caravans, motorhomes and campervans in set areas of the town from 20 August to 5 September. I would expect the same again.',l:[['Council notice','https://www.tendringdc.gov.uk/content/airshow-injunction-2026'],['Official show website','https://clactonairshow.com/']]},
+ {n:'International Ayr Show',p:'Ayr, South Ayrshire',r:'scot',t:'van',d:'3 to 4 September 2027',x:'The Esplanade and Battery motorhome sites are £10 a night. The Esplanade was closed until further notice when I checked in December 2026, and it also shut for show week in 2026. I would book a campsite and use the park and ride.',l:[['Motorhome sites','https://www.ayrshireroadsalliance.org/Parking-Information/Off-Street-Parking/Motorhome-and-Campervan-Parking.aspx'],['Official show website','https://destinationsouthayrshire.co.uk/ayrshow/']]},
+ {n:'Scarborough Armed Forces Day',p:'Scarborough, North Yorkshire',r:'north',t:'ban',d:'Late June',x:'Air displays in 2026 included the Typhoon and Spitfire. Overnight motorhome parking is banned 11pm to 7am on North Bay.',l:[['Council notice','https://www.northyorks.gov.uk/news/2026/ban-overnight-campervan-parking-be-made-permanent']]},
+ {n:'Old Buckenham Airshow',p:'Old Buckenham, Norfolk',r:'east',t:'break',d:'Back in 2028',x:'Taking a break after 15 years.',l:[['Show website','https://www.oldbuckenhamairshow.com/']]},
+ {n:'Northern Ireland International Airshow',p:'Portrush, County Antrim',r:'ni',t:'break',d:'Awaiting official confirmation',x:'We are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Causeway Coast and Glens Council website.',l:[]},
+ {n:'Bournemouth Air Festival',p:'Bournemouth, Dorset',r:'sw',t:'break',d:'No 2027 date',x:'Did not run in 2026 after the council paused it to save money.',l:[['Visit Bournemouth','https://www.bournemouth.co.uk/whats-on/festivals/bournemouth-air-festival']]}
+];
+var ICO={toilet:'<path d="M7 4h10v7H7zM5 11h14c0 4-3 6-7 6s-7-2-7-6zM10 17l-1 4h6l-1-4"/>',shower:'<path d="M6 21V7a4 4 0 0 1 8 0M10 7h8l-2 4h-4zM12 14v1M15 14v2M18 14v1"/>',dog:'<path d="M5 11l2-6 3 3h4l3-3 2 6v5a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4z"/><path d="M10 13h.01M14 13h.01"/>',flame:'<path d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 3 2 4 5 4 7 1-1 2-2 2-4 2 2 2 5 2 7 0 3-2 6-6 6z"/>',plug:'<path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/>',water:'<path d="M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z"/>',elsan:'<path d="M6 4h12l-1 16H7zM9 9h6"/>'};
+function ico(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[k]+'</svg>'}
+var AMEN={
+'Shuttleworth Air Shows':[['toilet','Toilets',1],['water','Drinking water',1],['elsan','Elsan point',1],['shower','Showers at air shows',2],['dog','Dogs on leads',1],['plug','No hook up',0]],
+'Headcorn International Airshow':[['toilet','Toilets',1],['shower','Showers',1],['water','Fresh water',1],['elsan','Elsan point',1],['flame','Gas BBQ only',2],['plug','No hook up',0]],
+'Midlands Air Festival':[['toilet','Toilets',1],['shower','Showers',1],['elsan','Elsan point',1],['plug','Powered pitches',1],['flame','No BBQs',0],['dog','No dogs',0]],
+'Sywell Classic Pistons and Props':[['dog','Dogs on leads',1],['flame','Raised gas BBQ only',2],['plug','LPG or diesel generators',2]]};
+var RIATCAMPS=[];
+var PITCHES=[
+ ['Other airshow campsites',[
+  ['Shuttleworth, Old Warden','10m by 10m','Including your car. Pitches are first come, first served.','https://www.shuttleworth.org/visit/help-faqs/camping'],
+  ['Headcorn International Airshow','Not published','Sold as packages for up to 2 or up to 4 people, with show entry.','https://headcornairshow.com/camping'],
+  ['Midlands Air Festival','Not published','Standard tent, accessible tent, live in and a few extra large live in pitches.','https://www.midlandsairfestival.com/camping.html'],
+  ['Weston Park Airshow International','Not published','Pitches for 2 to 6 people. You can add an extra car for £25.','https://airshowinternational.co.uk/index.php/camping'],
+  ['Sywell Pistons and Props','8m by 8m','All pitches are the same size. Show tickets are sold separately.','https://www.sywellclassic.co.uk/faqs/'],
+  ['Aero Legends, Woodchurch','Not published','A camping field is available. I would email the organisers for details.','https://bobairshow.co.uk/']]]];
+var TYPES={on:['Camp at the show',''],near:['Day show, camp nearby','alt'],van:['Motorhome rules','alt'],ban:['Overnight ban','warn'],break:['Taking a break','dim']};
+var REG={all:'All of the UK',south:'South East and South',east:'East of England',mid:'Midlands',sw:'South West',wales:'Wales',north:'North of England',scot:'Scotland',ni:'Northern Ireland'};
+var CLIM=[['Western Scotland','International Ayr Show','Under 1000mm on the Ayrshire coast, over 3500mm on the high west Highlands','About 5 gale days inland, over 25 in the Hebrides','Over 19°C in the Clyde valley'],
+ ['Northern Scotland','Touring before or after a show','About 700mm by the Moray Firth, over 4000mm north west of Fort William','The windiest part of the UK','About 19°C by the Moray Firth'],
+ ['Eastern England','Duxford, Shuttleworth, Clacton','Under 700mm across much of the region, the driest parts about 500mm','2 gale days or fewer in most of East Anglia','20 to 23°C'],
+ ['Southern England','Headcorn, Eastbourne, Abingdon','Under 550mm on the Thames Estuary, over 950mm on the South Downs','1 to 2 inland, about 10 on the exposed south coast','About 21°C, London area 23.5°C']];
+/* packing list: changes with nights and group size */
+function tentFor(a,c,n){var p=a+c;if(p<=1)return n>=4?'2 to 3 berth tent':'2 berth tent';if(p===2)return n>=5?'4 berth tent, or a 6 berth for space in the rain':'4 berth tent';if(p<=4)return '6 to 8 berth tent';if(p<=6)return 'one 8 berth tent, or two 4 to 6 berth tents';if(p<=8)return 'two family tents, or one large tent plus a smaller one';return 'two or three tents, so early sleepers get some peace'}
+function windbreaks(p){return p<=2?'4 to 6':p<=4?'6 to 8':p<=6?'8 to 10':'10 to 12'}
+function shelters(p,n){if(n<=2&&p<=2)return null;if(p<=3)return 'small gazebo or porch awning';if(p<=5)return 'one gazebo or event shelter';if(p<=8)return 'two shelters: one kitchen, one for sitting';return 'two or three shelters: kitchen, seating and storage'}
+function packList(a,c,n){var p=a+c,L=[],long=n>=4,short=n<=2;
+ function g(t,items){L.push([t,items.filter(Boolean)])}
+ g('Shelter',[['Tent',tentFor(a,c,n)],['Groundsheet or footprint',''],['Mallet',Math.max(1,Math.ceil(p/4))+(p>4?' mallets, so more than one person can peg':'')],['Spare pegs','at least 10'],shelters(p,n)?['Gazebo or shelter',shelters(p,n)]:null,(p>2||!short)?['Windbreak panels',windbreaks(p)+' panels']:null]);
+ g('Sleeping',[['Sleeping bags',p+(p>1?' sleeping bags':' sleeping bag')],[long?'Raised camp beds':'Sleeping mats or airbeds',p+(long?' camp beds, off the cold ground':' in total, plus a pump for airbeds')],['Pillows',p+' pillows'],['Extra blanket','one each, nights get cold'],['Ear plugs','jets start early'],long?['Rug or carpet for the tent','']:null]);
+ g('Kitchen',[['Stove',p>4?'two burner stove, or two single burners':'single burner stove, the type most shows allow'],['Gas',(n<=2?'1 to 2':n<=4?'2 to 4':'4 or more')+' cartridges, more if you boil lots of water'],['Lighter and matches','two of each'],['Kettle',''],['Frying pan and saucepan',''],['Plates, bowls, mugs and cutlery',p+' sets'],['Sharp knife and chopping board',''],['Spatula, tongs and a big spoon',''],['Tin opener','easy to forget'],['Cool box and ice packs',p>4||long?'two: one for food, one for drinks':'one'],['Water carrier',p<=2?'one 10 litre carrier':p<=4?'two 10 litre carriers, or one rolling 23 litre':'one rolling 40 litre carrier, or several 10 litre'],['Folding table',p>4?'two':'one'],['Foil, food bags and tubs',''],long?['Kitchen storage unit','keeps food off the ground']:null]);
+ g('Washing up',[['Washing up bowl','collapsible packs flat'],['Washing up liquid and sponges',''],['Tea towels',n<=2?'two':'three or four'],['Kitchen roll',''],['Bin bags','one roll at least'],['Hand gel and wipes','']]);
+ g('Clothes, per person',[['T shirts or tops',(n+1)+' each'],['Underwear and socks',(n+1)+' each, socks get wet'],['Warm jumper or fleece','one each'],['Waterproof jacket and trousers','one each'],['Wellies or boots','one pair each'],['Trainers or sliders','for dry days'],['Hat for sun and a warm hat',''],['Pyjamas or warm night clothes','']]);
+ g('Wash bag and health',[['Toothbrush and toothpaste',''],['Towels',long?'one each plus a spare':'one each, quick dry is best'],['Flip flops for showers',''],['Toilet roll','two rolls at least'],['Sun cream','SPF 30 or more'],['First aid kit','plus any medicines you take'],['Insect repellent','']]);
+ g('Light and power',[['Head torch',p+(p>1?' head torches':' head torch')],['Lantern',p>4?'two':'one'],['Spare batteries',''],['Power bank','for phones and e tickets'],long?['Portable power station','or solar lights for the windbreaks']:null]);
+ g('Airshow extras',[['Show tickets','printed or on your phone'],['Binoculars',''],['Camping chairs',p+' chairs'],['Small backpack','for the walk in'],['Refillable water bottles','one each'],['Packed lunch box',''],c>0?['Ear defenders',c+(c>1?' pairs for the children':' pair for the child')]:null,['Flag or light pole','so you can find your pitch at night']]);
+ g('Tools and spares',[['Duct tape',''],['Cable ties',''],['Spare guy lines',''],['Tent repair patches',''],['Pocket knife or multitool',''],['Pegs for a washing line','and the line']]);
+ if(c>0)g('For the children',[['Spotting sheet or colouring',''],['Their own torch',''],['Potty or bucket with a lid','for night time'],['Wristband with your number',''],['Favourite cuddly toy','helps them settle']]);
+ return L}
+var U={dsc:'https://www.decathlon.co.uk/shop-in-shop/summer-camping',dcook:'https://www.decathlon.co.uk/sports/camping/camping-cooking-equipment',dstove:'https://www.decathlon.co.uk/C-529857-camping-stoves',dhead:'https://www.decathlon.co.uk/sports/camping/camping-head-lamps',dkit:'https://www.decathlon.co.uk/vc/camping-kit',dwater:'https://www.decathlon.co.uk/vc/water-carrier',dq:'https://www.decathlon.co.uk/brands/quechua',dlow:'https://www.decathlon.co.uk/deals/new-lower-prices-camping',dcol:'https://www.decathlon.co.uk/sports/camping/shelters-and-gazebos/f-brand_coleman',tow:'https://towsure.com/products/deluxe-windbreak-5-pole-green',jack:'https://www.jacksonsofoldarley.co.uk/products/blue-diamond-5-pole-green-stripe-windbreak'};
+/* each item: label, then budget / mid range / premium as [product, price, source] */
+var KIT={
+ tent2:['Tent for 1 or 2 people (a 4 berth, as I advise)',['Quechua MH100 4 person tent',69.99,U.dlow],['Quechua Arpenaz 4.2, two bedrooms',129.99,U.dsc],['Quechua Air Seconds 4.1 Fresh and Black air tent',349.99,U.dsc]],
+ tent4:['Tent for 3 or 4 people (6 berth)',['Trail 5 man tent, 5000mm',249.99,U.dsc],['Vango Sorrento 600XL, 6 berth',359.00,U.dsc],['Quechua Air Seconds 6.3 Fresh and Black air tent',599.99,U.dsc]],
+ tent6:['Tent for 5 or 6 people (8 berth)',['Two Quechua MH100 XXL 4 person tents',239.98,U.dsc],['Quechua Arpenaz 8.4, four bedrooms',499.99,U.dsc],['Vango Tacoma Air 800XL package',799.99,U.dsc]],
+ bag:['Sleeping bag, each',['Trail Alpine 250 sleeping bag',22.99,U.dsc],['Trail Alpine 400 hooded, 3 to 4 season',29.74,U.dsc],['Quechua Arpenaz 0°C cotton sleeping bag',79.99,U.dsc]],
+ mat:['Bed, each',['Quechua Air Basic single airbed',7.99,U.dq],['Quechua Air Comfort single airbed',19.99,U.dsc],['Quechua Camp Bed Air, raised',79.99,U.dsc]],
+ chair:['Camping chair, each',['Quechua folding chair with armrests',12.99,U.dsc],['Quechua wide folding chair with armrests',24.99,U.dsc],['Vango Samson 2 oversized chair',49.99,U.dsc]],
+ table:['Folding table',['Quechua folding coffee table',14.99,U.dsc],['Quechua folding table, 2 to 4 people',19.99,U.dsc],['Quechua folding table, 2 to 4 people',19.99,U.dsc]],
+ shelter:['Gazebo or shelter',['Quechua 2 Seconds Easy awning',59.99,U.dlow],['Quechua Arpenaz Base M living room, 6 person',119.99,U.dsc],['Coleman large event shelter, 3.65m by 3.65m',176.99,U.dcol]],
+ windbreak:['Windbreak, 5 pole',['Towsure Deluxe 5 pole windbreak (sale price)',39.95,U.tow],['Blue Diamond 5 pole windbreak',46.99,U.jack],['Blue Diamond 5 pole windbreak',46.99,U.jack]],
+ stove:['Stove',['Mestic MKT-120 single burner',19.95,U.dstove],['Quechua single burner stove 100, piezo',29.99,U.dcook],['Cadac 2 Cook 2 Pro Deluxe',105.99,U.dcook]],
+ gas:['Gas',['Campingaz CP250 cartridges, pack of 4',11.99,U.dcook],['Campingaz CP250 cartridges, pack of 4',11.99,U.dcook],['Campingaz CP250 cartridges, pack of 12',29.99,U.dcook]],
+ kettle:['Kettle',['Trail 2 litre whistling kettle',12.99,U.dcook],['Quechua 3 in 1 coffee maker and kettle',16.99,U.dcook],['Outdoor Revolution low wattage electric kettle (needs hook up)',29.61,U.dcook]],
+ cookset:['Pots, pans, plates and cutlery',['Trail 11 piece set for 2 people',19.99,U.dcook],['Quechua 500 cookset for 2, 15 pieces',39.99,U.dcook],['Trail 27 piece set for 4 people',49.99,U.dcook]],
+ coolbox:['Cool box',['Quechua 10 litre soft cool box',9.99,U.dcook],['Quechua 25 litre Fresh cool box 500',34.99,U.dsc],['Vango Pinnacle 57 litre, 80 hour',79.99,U.dcook]],
+ water:['Water carrier',['Highlander Accordion 10 litre',10.95,U.dwater],['Highlander Accordion 15 litre',11.49,U.dcook],['Aquaroll 40 litre rolling carrier',54.99,U.dwater]],
+ bowl:['Washing up bowl',['Summit pop up collapsible bowl',12.49,U.dcook],['Summit pop up collapsible bowl',12.49,U.dcook],['Summit pop up collapsible bowl',12.49,U.dcook]],
+ torch:['Head torch, each',['Quechua HL50 head torch',3.99,U.dhead],['Forclaz HL100 USB rechargeable',12.99,U.dhead],['Simond HL500 USB rechargeable',24.99,U.dhead]],
+ lantern:['Lantern',['Quechua BL100 lamp',9.99,U.dlow],['Quechua BL100 lamp',9.99,U.dlow],['Quechua BL400 rechargeable lamp and power bank',49.99,U.dlow]],
+ mallet:['Mallet and spare pegs',['Trail 20 hard ground pegs with mallet',15.99,U.dsc],['Trail 20 hard ground pegs with mallet',15.99,U.dsc],['Trail 20 hard ground pegs with mallet',15.99,U.dsc]],
+ firstaid:['First aid kit',['Camping first aid kit',38.99,U.dkit],['Camping first aid kit',38.99,U.dkit],['Camping first aid kit',38.99,U.dkit]]
+};
+var POWER=[['Bluetti Elite 10 Mini, 128Wh','Phones, lights and a camera battery for a weekend',129.00],['Bluetti Elite 30 V2, 288Wh','A full week of phones and lights, or a small fan',179.00],['Bluetti Elite 100 V2, 1024Wh','Big groups, a 12V cool box or laptops',399.00]];
+var TIERN={b:'Budget',m:'Mid range',p:'Premium'};
+var FOODP=[['Back bacon, 10 rashers',1.49],['Pork sausages, 8',1.79],['White batch rolls, 6',0.45],['Hot dog rolls, 6',0.99],['Baked beans, 415g',1.40],['Free range eggs, 6',1.80],['UHT milk, 1 litre',1.35],['Porridge pot',1.30],['Fusilli pasta, 500g',0.75],['Bolognese sauce, 500g jar',0.69],['Beef mince 20% fat, 500g',3.25],['Chopped tomatoes, 400g',0.47],['Kidney beans, 400g',0.39],['Microwave rice, 250g',0.70],['Tortilla wraps, 8',1.40],['Beef quarter pounders, 4',2.79],['Crisps, 6 bags',1.10],['Still water, 6 x 2 litres',2.25]];
+var MEALS=[
+ {s:'b',n:'Bacon rolls',c:0.37,w:'2 rashers in a roll'},
+ {s:'b',n:'Sausage and egg rolls',c:0.82,w:'2 sausages and an egg in a roll'},
+ {s:'b',n:'Porridge pots',c:1.30,w:'Just add boiling water'},
+ {s:'b',n:'Full camp breakfast',c:1.82,w:'Sausages, bacon, egg, beans and a roll'},
+ {s:'l',n:'Sausage wraps and crisps',c:0.80,w:'Cook extra sausages at breakfast'},
+ {s:'l',n:'Bacon wraps and crisps',c:0.65,w:'Wrap them in foil for the show'},
+ {s:'d',n:'Chilli and rice',c:1.38,w:'Cooked and frozen at home, it doubles as an ice pack'},
+ {s:'d',n:'Pasta bolognese',c:1.13,w:'One pan for the mince, one for the pasta'},
+ {s:'d',n:'Burgers in rolls with crisps',c:0.96,w:'On a raised gas barbecue where allowed'},
+ {s:'d',n:'Hot dogs and beans',c:1.31,w:'Easy for children, one pan'}];
+var SNACK=0.56; /* 2 litres of bottled water and a bag of crisps per person per day */
+function mealTotal(p,n){var tot=0,days=n+1;var B=MEALS.filter(function(m){return m.s==='b'}),L=MEALS.filter(function(m){return m.s==='l'}),D=MEALS.filter(function(m){return m.s==='d'});
+ for(var d=0;d<days;d++){if(d>0)tot+=B[(d-1)%B.length].c;tot+=L[d%L.length].c;if(d<days-1)tot+=D[d%D.length].c;tot+=SNACK}return tot*p}
+function kitCost(level,a,c){if(level==='own')return {t:0,rows:[]};var p=a+c,tier=level==='used'?1:{b:1,m:2,p:3}[level],mult=level==='used'?0.5:1,rows=[];
+ function add(name,key,qty){var it=KIT[key];if(!it||qty<1)return;var v=it[tier][1]*qty*mult;rows.push([name+(qty>1?' x'+qty:''),v])}
+ if(p<=2)add('Tent','tent2',1);else if(p<=4)add('Tent','tent4',1);else if(p<=6)add('Tent','tent6',1);else if(p<=8)add('Tents','tent4',2);else add('Tents','tent6',2);
+ add('Sleeping bags','bag',p);add('Beds','mat',p);add('Chairs','chair',p);add('Table','table',1);
+ if(p>2)add('Gazebo or shelter','shelter',p>6?2:1);if(p>2)add('Windbreaks','windbreak',Math.ceil(p/4));
+ add('Stove','stove',p>4?2:1);add('Gas','gas',1);add('Kettle','kettle',1);add('Pots, plates and cutlery','cookset',Math.ceil(p/2));
+ add('Cool box','coolbox',p>4?2:1);add('Water carrier','water',1);add('Washing up bowl','bowl',1);
+ add('Head torches','torch',p);add('Lantern','lantern',1);add('Mallet and pegs','mallet',1);add('First aid kit','firstaid',1);
+ var t=0;rows.forEach(function(r){t+=r[1]});return {t:t,rows:rows}}
+/* ---------- the ten guides, written in Jack's voice ---------- */
+var P={};
+P.pitch=function(){return [
+ {id:'spot',t:'Pick the right spot',lvl:['b','Basics'],h:'<p class="pp">Before you unload a single bag, have a walk around your pitch. Five minutes here can save you a miserable week.</p>'+check([['Is it flat?','A tiny slope is fine. Put your head at the top end, or you will spend the night slowly sliding down the bed.'],['Any holes, stones or dips?','I feel the ground with my feet, as dips turn into puddles.'],['Are you under a big tree?','I would move. More on that below.'],['Are you at the bottom of a slope?','Rain runs downhill and finds its way under your groundsheet.'],['Too close to the toilets or bins?','Close enough to walk at night is good. Right next to them is not.'],['Where will the car go?','I would mark it out now, or the pitch slowly swallows the space.']])+'<div class="tip"><b>Why I always check for trees.</b> In 2023 a storm hit the campsites around RAF Fairford on the Friday. A large tree in the Rainbow Field at Townsend Farm came down and missed a tent by a few metres. Nobody was hurt, but I have never pitched under a big tree since.</div>'+photo('pitch','pitch-spot')},
+ {id:'view',t:'Think about the view',lvl:['b','Basics'],h:'<p class="pp">This is the bit that makes airshow camping different. Before the first peg goes in, I would work out where the aircraft will be. Then face your door, or your gazebo, towards the runway or the display line.</p><p class="pp">Honestly, there is nothing better than sitting in the doorway with a coffee while the aircraft arrive overhead. Some people even turn the tent sideways so the seating area gets the view. Both work.</p>'},
+ {id:'size',t:'Know your pitch size before you go',lvl:['b','Basics'],h:'<p class="pp">This one catches people out every year. Some campsites give you a set pitch, others let you spread out. You don’t want to turn up with a setup like mine, all windbreaks, shelters and flags, and find you have been given a small allocation with your car squeezed in beside the tent.</p>'+photo('pitch','group-basecamp')+'<p class="pp">If your pitch is fixed, I would measure your tent, gazebo and car at home and check it all fits, including the guy lines. They take up far more room than you think.</p><p class="pp">I have gathered every campsite pitch size I could find below. Most campsites don’t publish a size, so where it says not published, I would advise messaging them with your tent and shelter sizes before you book.</p>'+pitchList()+''+photo('pitch','car-pitches')+'<div class="tip"><b>Big group at RIAT?</b> RIAT moves to MOD Boscombe Down from 2027, and the new official campsite hasn’t published its pitch sizes yet. I will add them here as soon as they come out, so you can plan a big group camp with the right sizes.</div>'},
+ {id:'steps',t:'Putting the tent up, step by step',lvl:['b','Basics'],h:'<p class="pp">If this is your first time, I would suggest a practice run in the garden or a park before the show. You do not want to be reading the instructions for the first time in the rain with a queue of cars behind you.</p>'+photoSteps([['Lay it out flat','I spread the tent where I want it and stand back. Check which way the door faces, where the bedrooms go and where the guy lines will reach. It is much easier to turn it now than once it is up.','step-1'],['Put the poles in or pump it up','I would follow your tent’s instructions. With a pole tent, laying the poles out first helps you see which goes where. With an air tent, make sure it is in the right place before you start pumping.','step-2'],['One person in charge','If a few of you are helping, I would let one person lead. Four people pulling in four directions never ends well.','step-3'],['Peg the corners','I push pegs in at 45 degrees, leaning away from the tent. I would peg it properly even if it is calm, because the weather at airshows changes fast.','step-4'],['Use every guy line','I know they are annoying to walk around, but they hold the tent up when the wind picks up. I would peg them out in line with the seams.','step-5'],['Check it again','I tighten everything after an hour, and again before bed, because the fabric stretches as it settles.','step-6']])+'<p class="src">The six step photos are AI generated examples, made to show each step clearly.</p><figure class="fig">'+SVGWIND+'<figcaption>Face the narrow end into the wind and keep the doors on the sheltered sides.</figcaption></figure><figure class="fig">'+SVGPEG+'<figcaption>Angle every peg away from the tent for the best grip.</figcaption></figure>'},
+ {id:'order',t:'What order to set up camp',lvl:['b','Basics'],h:'<p class="pp">After a long drive it is tempting to unload everything at once. I would advise putting up somewhere dry first, so if the weather turns, you have a place to throw everything.</p>'+photoSteps([['Tent up and pegged','Your tent is the anchor, and everything else builds around it.','tent-and-kit'],['Gazebo or awning','Your dry space outside.','shelter-day'],['Windbreaks','Mark the edge of your pitch and your parking space.','pitch-windbreaks'],['Beds','I like to get them sorted before I am tired.','order-beds'],['Kitchen and seating','Cool box in the shade, stove on a stable table.',['kitchen-shelter','event-shelter-night']],['Everything else','The small bits can just wait until you have had a brew.','order-brew']])+'<p class="src">Steps 1, 2 and 3 and the night time kitchen in step 5 are my own photos from RIAT. Steps 4 and 6 are AI generated examples.</p>'},
+ {id:'base',t:'Build a base camp',lvl:['c','Comfort'],h:'<p class="pp">If you are staying more than a couple of nights, I would split your pitch into areas. It sounds a bit over organised, but otherwise everything ends up in one giant pile in the middle of the tent.</p>'+pitchMap()+'<h4 class="bh" style="margin-top:30px">Fitting it on a 10m by 10m pitch</h4><p class="pp">Shuttleworth gives you 10m by 10m, with your car on the pitch. This is how I would fit a family setup into that space. It is drawn to scale, and every square is 1 metre.</p><figure class="fig plan10">'+SVGPLAN10+'<figcaption>A 4 berth tunnel tent, a 3m by 3m gazebo, a car and a seating area on a 10m by 10m pitch. I would measure your own kit, as tents vary a lot.</figcaption></figure>'+check([['Tent at the back left','A 3m by 5m tent with 1m all round for guy lines, door facing the seating area.'],['Gazebo at the back right','3m by 3m, with the kitchen along the back and the cool box in the shade.'],['Car down the right side','Parked beside the gazebo, nose out, so you can leave without moving anything.','park'],['Seating in front of the tent','Chairs and a table where you can see the flying.'],['Windbreaks on two sides only','Along the front and the left. The back and the car side do not need them, which saves space and money.'],['A walkway down the middle','About 1m between the tent and the gazebo, so you can get round in the dark.']])+'<div class="tip"><b>Pitch smaller than this?</b> On a 10m by 8m pitch, like Official RIAT Camping had at Fairford, I would drop the seating area into the gazebo and park the car across the front instead of down the side. Please see your campsite’s rules before you go, as some ask for the car to stay at the front.</div><div class="cols"><div class="col"><b>Windbreaks</b><p>My favourite cheap upgrade. They block the wind, give you privacy and make a little driveway for the car.</p></div><div class="col sign"><span class="mcs">'+mc('park')+'</span><b>Car space</b><p>I would section it off early. I learned the hard way that if you don’t, you get boxed in by neighbours.</p></div><div class="col"><b>Gazebo security</b><p>I would never trust the frame’s weight to hold it down. Peg it and guy it, and drop the canopy if strong wind is forecast.</p></div></div>'+'<p class="pp" style="margin-top:26px">Here are a few base camps from my trips, so you can see how other campers set up. Take the bits that might work for you and your family.</p>'+gallery([['base-row','Our group base camp, with the barbecue going'],['base-storm','Cars on the outside, windbreaks between us and the track'],['base-IMG_8731','A tidy blue base camp tucked in by the hedge'],['base-IMG_8730','A smaller pitch, windbreak up and the car beside it'],['base-IMG_8729','Caravans and awnings make their own little streets']])+seeAlso('kit','How much kit to bring for 2, 4, 6 or more people is in')},
+ {id:'lux',t:'Making it your own',lvl:['l','Luxury'],h:'<p class="pp">Once the basics are done, add a bit of character. Solar lights along the windbreaks, a flag on a pole with a light at the top, or a festival kite all make your pitch easy to find when you walk back in the dark. They are cheap, and I find they make the campsite feel like a little village.</p>'+photo('pitch','lit-pitches')+seeAlso('lux','Event shelters, power and lighting are covered in')}
+]};
+
+P.where=function(){return [
+ {id:'types',t:'Three ways to camp',lvl:['b','Basics'],h:'<p class="pp">Not every airshow lets you camp. Before you book anything, find out which of these three your show is, because it changes everything else in this guide.</p><div class="tiles t3 trays"><div class="tile"><h3><span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0E7C78" stroke-width="3" stroke-linecap="square"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>At the show</h3><p>A campsite on or right next to the airfield. You wake up with the aircraft and walk in.</p><ul class="ls"><li>RIAT</li><li>Shuttleworth</li><li>Headcorn</li><li>Midlands Air Festival</li><li>Sywell</li></ul></div><div class="tile"><h3><span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#13293C" stroke-width="3" stroke-linecap="square"><path d="M12 5v9"/><path d="M12 19h.01"/></svg></span>Nearby campsites</h3><p>Day events. You stay at a normal campsite and drive, cycle or catch the park and ride.</p><div class="mchs">'+mch('car','Drive')+mch('cycle','Cycle')+mch('park','Park and ride')+'</div><ul class="ls"><li>Duxford</li><li>RAF Cosford</li><li>Most seaside shows</li></ul></div><div class="tile"><h3><span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#D74949" stroke-width="3" stroke-linecap="square"><path d="M7 7l10 10M17 7L7 17"/></svg></span>Rules and bans</h3><p>Places where sleeping over is limited, so please see the rules before you go.</p><ul class="ls"><li>Many seaside towns stop people sleeping in vans on the seafront</li><li>Clacton bans camping in parts of the town during show week</li></ul></div></div>'+photo('where')},
+ {id:'finder',t:'Show finder',lvl:['b','Basics'],h:'<p class="pp">This is how each show handled camping when I last checked in October 2026. Pick how you want to camp, or your region, and the list narrows down. Then you can tap through to the official page to book. Dates and rules change every year, so please check again before you travel.</p>'+finder()},
+ {id:'riat',t:'Camping at RIAT',lvl:['c','Comfort'],h:'<p class="pp">RIAT is where my camping story started, back in 2014, and it is still the biggest airshow camping event in the UK. For years I stayed at Townsend Farm in the fields around RAF Fairford, from the Monday to the following Monday.</p><p class="pp">That changes for 2027. RIAT is moving to MOD Boscombe Down, near Amesbury in Wiltshire, and the organisers have secured an official campsite right beside the airfield, big enough for everyone who used to camp on and around Fairford. Rollover bookings get first pick, then the waitlist, then general sale.</p><p class="pp">If you had a non refundable booking at an unofficial Fairford campsite, the organisers will give you a standard plot at the new official site once your existing booking is confirmed. How to claim is still to come. Pitch sizes, cooking rules, power and prices haven’t been released yet, so I will update this section in due course.</p><div class="facts"><div><b>Where</b>Beside MOD Boscombe Down</div><div><b>Pitch sizes</b>Still to be announced</div><div><b>Rules and prices</b>Still to be announced</div><div><b>2027</b>16 to 18 July</div></div>'+photo('where','kempsford-camping')+'<div class="chips"><a class="chip pu" target="_blank" rel="noopener" href="'+RIATG+'">What we know about RIAT 2027</a><a class="chip lt" target="_blank" rel="noopener" href="https://www.airtattoo.com/camping/">Official RIAT camping</a></div>'},
+ {id:'compare',t:'How I compare campsites',lvl:['c','Comfort'],h:'<div class="cols"><div class="sbx" style="--op:#00A6E2"><div class="sgn"><h3>How far is the gate?</h3><span class="sbc walk">Walk</span><span class="sbc bus">Bus</span></div><p>A short walk or a shuttle bus matters more than anything else on show day.</p></div><div class="col"><b>What are the toilets like?</b><p>Farm fields usually hire in portable toilets and showers. Official sites often have flushing toilets. Neither is a Premier Inn.</p></div><div class="col"><b>How noisy is it?</b><p>Aircraft arrivals and practice can start early. I would pack ear plugs if you like a lie in.</p></div><div class="col"><b>What are the rules?</b><p>Cars per pitch, dogs, generators, barbecues and quiet hours are different at every show.</p></div></div>'},
+ {id:'wild',t:'Can I just wild camp near a show?',lvl:['b','Basics'],h:'<p class="pp">Short answer: in most of the UK, no.</p><div class="cols"><div class="col"><b>Scotland</b><p>The Scottish Outdoor Access Code allows lightweight wild camping for two or three nights, away from roads, buildings and fields with crops or animals. A town seafront like Ayr is not the place for it.</p></div><div class="col"><b>England and Wales</b><p>Not without the landowner’s permission, even in National Parks. The one exception is the Dartmoor commons, confirmed by the Supreme Court in May 2025.</p></div><div class="col"><b>Northern Ireland</b><p>Only with the landowner’s permission. There is no general right to camp.</p></div></div>'},
+ {id:'src',t:'Sources',lvl:null,h:''}
+]};
+
+P.book=function(){return [
+ {id:'look',t:'Where to look',lvl:['b','Basics'],h:'<p class="pp">I would always start with the show’s own website. If the show runs a campsite, that is as close as you can get, and the show finder links straight to each one. For day shows, these are the sites I would compare.</p><div class="cols"><div class="col"><b>Pitchup</b><p>A big campsite directory with a map, handy for finding fields close to an airfield.</p></div><div class="col"><b>Campsites.co.uk</b><p>You can search by area, and it shows sites near attractions.</p></div><div class="col"><b>UKcampsite.co.uk</b><p>Reviews from real campers, which are good for honest views on mud and noise.</p></div><div class="col"><b>Club sites</b><p>The Camping and Caravanning Club and the Caravan and Motorhome Club both run small, quiet members only sites.</p></div></div><div class="chips"><a class="chip lt" target="_blank" rel="noopener" href="https://www.pitchup.com">Pitchup</a><a class="chip lt" target="_blank" rel="noopener" href="https://campsites.co.uk">Campsites.co.uk</a><a class="chip lt" target="_blank" rel="noopener" href="https://www.ukcampsite.co.uk">UKcampsite</a></div>'+photo('book')},
+ {id:'links',t:'Campsite booking links',lvl:['b','Basics'],h:'<p class="pp">To make booking easier, here are all the campsite links I have. I would tap through, check the dates and rules, and book direct. When I last checked in October 2026, some were already taking 2027 bookings and others said they would open soon.</p><h4 class="bh">Camping at RIAT</h4><p class="pp">RIAT moves to MOD Boscombe Down from 2027, so I have taken down my list of campsites around RAF Fairford. The new official campsite sits beside the airfield, and I will add booking links here in due course.</p>'+RIATCAMPS.map(function(c){return '<div class="show"><div><b>'+c[0]+'</b><small>'+c[1]+'</small></div><div><p>'+c[2]+'</p></div><div class="slinks">'+c[3].map(function(l){return '<a class="chip '+(/thebigguidetoriat/.test(l[1])?'lt':'dk')+'" target="_blank" rel="noopener" href="'+l[1]+'">'+l[0]+'</a>'}).join('')+'</div></div>'}).join('')+'<h4 class="bh">Airshows with their own campsite</h4>'+SHOWS.filter(function(x){return x.t==='on'&&x.n.indexOf('RIAT')<0}).map(function(x){return '<div class="show"><div><b>'+x.n+'</b><small>'+x.p+'</small></div><div><p>'+x.d+'</p></div><div class="slinks"><a class="chip dk" target="_blank" rel="noopener" href="'+x.l[0][1]+'">Book or find out more</a></div></div>'}).join('')+'<h4 class="bh">Day shows: campsites nearby</h4><div class="chips">'+SHOWS.filter(function(x){return x.t==='near'&&x.l.length}).map(function(x){var l=x.l[x.l.length-1];return '<a class="chip lt" target="_blank" rel="noopener" href="'+l[1]+'">'+x.n+'</a>'}).join('')+'</div><p class="src">Please see each campsite’s rules before you go. I am not paid by any of these campsites.</p>'},
+ {id:'timing',t:'When to book',lvl:['b','Basics'],h:'<p class="pp">As soon as the show announces its dates. From what I have seen over the years, on site camping always sells out first. Headcorn only sells camping in advance, never on the gate, and RIAT is still working out its 2027 camping, and you can register your interest on its website.</p><div class="tip"><b>My tip.</b> I would sign up to the show’s newsletter and follow its social media, so you hear the moment camping opens. It also helps to have a second campsite in mind, so if your first choice is full you can book the backup the same evening.</div>'},
+ {id:'check',t:'Questions to ask before you pay',lvl:['b','Basics'],h:check([['Is show entry included?','Headcorn and Weston Park include it. RIAT camping didn’t at Fairford, so check again when the Boscombe Down campsite opens.'],['What time can I arrive and leave?','Shuttleworth takes arrivals 10:00 to 20:00.','car'],['How big is the pitch?','And does the car go on it?'],['Can I bring the dog?','The Midlands Air Festival says no.'],['Can I use a barbecue or generator?','Every show is different. The food and drink guide lists the main ones.'],['Is there electric hook up?','Most airshow campsites have none.'],['Showers, flushing toilets, water?','I would ask, rather than assume.']])},
+ {id:'cost',t:'What it costs',lvl:['b','Basics'],h:'<div class="facts"><div><b>Club certificated sites</b>From £10 per night</div><div><b>Shuttleworth</b>£27.50 per pitch per night</div><div><b>Headcorn 2027</b>£149 for 2 people, show entry included</div><div><b>Weston Park 2027</b>£150 for 2 people, show entry included</div></div><p class="pp">When comparing, I would add up the whole stay including show tickets. A package with entry can work out cheaper than a cheap field plus tickets.</p>'+seeAlso('save','Work out the full cost of your trip with the calculator in')},
+ {id:'src',t:'Sources',lvl:null,h:''}
+]};
+
+P.kids=function(){return [
+ {id:'lost',t:'Make a lost child plan',lvl:['b','Basics'],h:'<p class="pp">Airshows draw huge crowds, and on a busy crowd line a child can vanish in seconds while everyone is looking up. I would sort this out at the tent, before you walk to the show.</p>'+steps([['Pick a meeting point','I would pick somewhere big and easy to find, like the main entrance or a named hangar. I would walk past it together when you arrive.'],['Show them who to ask','I would point out the stewards, police and the information point.'],['Put your number on them','A wristband with your mobile number, or written on their arm in pen.'],['Dress them brightly','A bright hat or top is so much easier to spot in a crowd.'],['Take a photo that morning','If you do need help, you can show exactly what they are wearing.']])+'<div class="tip"><b>Ask at the gate.</b> At the 2022 Blackpool Air Show, police and the coastguard handed out wristbands for children. I would ask whether your show does something similar.</div>'},
+ {id:'noise',t:'Noise, sun and heat',lvl:['b','Basics'],h:'<p class="pp">Fast jets are loud, really loud. I would advise ear defenders for young children, and a quiet spot back at the tent for when it all gets a bit much.</p><p class="pp">Airfields have very little shade. I would use sun cream of at least SPF 30 with 4 stars, put on 30 minutes before going out and again every 2 hours. Babies under 6 months should be kept out of direct strong sun, and I would stay in the shade between 11am and 3pm when you can.</p>'+photo('kids')},
+ {id:'sleep',t:'Sleep and night time',lvl:['c','Comfort'],h:'<div class="cols"><div class="col"><b>Keep them warm</b><p>A warm afternoon can turn into a cold night. A sleeping bag that fits, a hat and a blanket underneath make a big difference.</p></div><div class="col"><b>Night time toilet trips</b><p>A potty or bucket with a lid saves a walk across a dark field. I keep a head torch by the door.</p></div><div class="col"><b>Guy lines</b><p>Children run between tents. Glow guy lines or bright covers stop trips, especially after dark.</p></div><div class="col"><b>Early mornings</b><p>I would pack quiet things for dawn, like books, colouring and a spotter’s guide, before the flying starts.</p></div></div>'},
+ {id:'fun',t:'Keeping them busy',lvl:['c','Comfort'],h:check([['Aircraft spotting sheet','Tick them off as they fly over.'],['Their own camera','Even a cheap one makes them feel part of it.'],['A ball or frisbee','For the space at the back of the field.'],['The static display','Children love this, and they can often sit in cockpits.'],['Meet the pilots','Many are happy to sign a programme.']])+'<div class="tip"><b>Check first.</b> Many shows ban drones and some ban kites near the airfield. Please see the rules before you pack them.</div>'+photo('kids','pitching-tent')},
+ {id:'safe',t:'Safety around the pitch',lvl:['b','Basics'],h:'<p class="pp">I would keep stoves and barbecues well away from where the children play. Windbreaks can give them a safe little area inside your pitch, and this might work well for your family.</p>'+seeAlso('food','Carbon monoxide and cooking safety are covered in')},
+ {id:'src',t:'Sources',lvl:null,h:''}
+]};
+
+P.hygiene=function(){return [
+ {id:'expect',t:'What to expect',lvl:['b','Basics'],h:'<p class="pp">Let’s be honest, it is not your local Premier Inn. Most airshow campsites are working farms for the rest of the year, so they hire in portable toilets and shower units. The Midlands Air Festival has toilets, showers and a washing up area. RIAT had flushing toilets and showers at Fairford, and its new site is still to be confirmed. In my experience they are cleaned regularly, but queues build at busy times.</p>'+photo('hygiene')},
+ {id:'toilets',t:'Toilet tips',lvl:['b','Basics'],h:'<div class="tip"><b>My advice.</b> I would go before the flying display starts. If you are not waiting for a particular display, use it as your toilet break, because the queues disappear while everyone is watching.</div>'+check([['Your own toilet roll','They do run out.'],['Hand gel','In every bag.'],['Head torch','For the night time walk.'],['A bucket or potty with a lid','For little ones at night.']])},
+ {id:'showers',t:'Showers',lvl:['b','Basics'],h:'<p class="pp">You’ll find showers are limited at a lot of airshow campsites. Shuttleworth has them at every Air Show, but not at its other events. The quietest times are early morning before the gates open, or during the flying.</p>'+check([['Flip flops','Shower floors on a field get muddy.'],['Quick dry towel',''],['Wash bag with a hook','There is rarely a shelf.'],['Coins or a card','Some showers are paid.']])+photo('hygiene','shower-block')},
+ {id:'wash',t:'Washing up kit',lvl:['b','Basics'],h:'<p class="pp">It is the boring bit, but it really makes a big difference. I would wash up soon after eating, so food does not attract wasps and you are ready for breakfast.</p>'+check([['Washing up bowl','Collapsible ones pack flat.'],['Washing up liquid',''],['Sponges and a scourer',''],['Two tea towels','One will be wet by day two.'],['Kitchen roll',''],['A kettle for hot water','Cold water and grease do not mix.'],['Bin bags','One for rubbish, one for recycling.'],['Hand soap and gel','Wash hands before cooking and after touching raw meat.']])+'<div class="tip"><b>A sink unit is worth it for a few days.</b> If you are camping for three nights or more, I would suggest a folding camping sink unit. I really rate them. You get a bowl at a good height, a shelf for drying, and space underneath for your washing up liquid, sponges and tea towels. It keeps your kit tidy and off the grass, and it saves your back too. For one or two nights, a collapsible bowl on the table is fine.</div>'+photo('hygiene','sink-unit')+photo('hygiene','wash-trough')},
+ {id:'chem',t:'Chemical toilets and Elsan points',lvl:['c','Comfort'],h:'<p class="pp">If you bring a portable toilet, please empty it only at the Elsan or chemical disposal point. Shuttleworth, Headcorn and the Midlands Air Festival all have one. The normal toilets or a drain are never the place for it.</p>'},
+ {id:'litter',t:'Leave it as you found it',lvl:['b','Basics'],h:'<p class="pp">Please take your litter home, as leaving rubbish behind is a criminal offence. I keep a rubbish bag by the kitchen so wrappers do not wander round the pitch.</p>'},
+ {id:'src',t:'Sources',lvl:null,h:''}
+]};
+
+P.weather=function(){return [
+ {id:'big',t:'The big picture',lvl:['b','Basics'],h:'<p class="pp">Over the years we have been fairly lucky, but British summer weather can change in an afternoon. There is a clear pattern to it: the east and south are drier, warmer and less windy than the west and north. That is why the same weekend can feel very different at Ayr and at Eastbourne.</p>'+climTable()+''+photo('weather')},
+ {id:'regions',t:'From Scotland to the Cotswolds',lvl:['b','Basics'],h:'<div class="cols"><div class="col"><b>Scotland</b><p>Cooler nights and more wind, especially on the west coast. I would take a strong tent and full waterproofs to Ayr in September.</p></div><div class="col"><b>Wales and the North West</b><p>Swansea, Blackpool and Southport face the Atlantic weather, so I would plan for showers blowing through.</p></div><div class="col"><b>The Midlands</b><p>Mixed. I would plan for sun and a downpour on the same day at Cosford or Ragley Hall.</p></div><div class="col"><b>The Cotswolds and the south</b><p>Usually warmer and drier, but airfields like Boscombe Down are wide open, so wind and summer storms still catch campers out.</p></div><div class="col"><b>East of England</b><p>One of the driest and sunniest parts of the UK. I would plan for heat, strong sun and dust at Duxford and Shuttleworth.</p></div></div>'},
+ {id:'mud',t:'When it rains',lvl:['b','Basics'],h:'<p class="pp">The photo at the top of this page shows what a few hours of heavy rain does to a busy camping field. On the Friday of RIAT 2023, downpours like this caused carnage in the campsites around RAF Fairford.</p>'+check([['Wellies or walking boots','Even if the forecast is sunny.'],['Full waterproofs','Jacket and trousers.'],['A door mat','Keeps the mud out of the tent.'],['Bin bags','For wet and muddy kit.'],['Spare dry clothes','In a sealed bag.']])+'<p class="pp">If rain is forecast, I would pitch on higher ground and park facing the exit. I would also re proof an older tent before the season. In 2023 ours leaked because the waterproofing had worn off.</p>'+seeAlso('kit','Waterproof ratings for tents are explained in')},
+ {id:'heat',t:'When it’s hot',lvl:['b','Basics'],h:'<p class="pp">In England, the UK Health Security Agency and the Met Office issue heat health alerts from 1 June to 30 September, coloured yellow, amber and red. If an amber or red alert covers your show, I would plan shade, plenty of water and quiet time in the hottest hours.</p>'+seeAlso('kids','Sun advice for families is in')},
+ {id:'wind',t:'When it’s windy',lvl:['c','Comfort'],h:'<p class="pp">I would pitch the narrow end into the wind, use every guy line and take gazebo canopies down if strong wind is forecast. I would also keep away from tall trees.</p>'+photo('weather','storm-sky')+seeAlso('pitch','Step by step pegging is in')},
+ {id:'pack',t:'Pack for every weather',lvl:['b','Basics'],h:'<p class="pp">My group always packs a mix: waterproofs and boots, plus shorts, sliders and T shirts. There have been days when we needed all of it, sometimes in the same afternoon.</p>'},
+ {id:'src',t:'Sources',lvl:null,h:''}
+]};
+
+P.lux=function(){return [
+ {id:'start',t:'When to add the luxuries',lvl:['l','Luxury'],h:'<p class="pp">For one or two nights, I would not bother with most of this. Pack light and enjoy the show. But if you are staying four nights or more, have room in the car and the budget, a few of these things turn a tent into a proper home for the week.</p>'+seeAlso('kit','Plan what you need for your number of nights in')+photo('lux','campsite-evening')},
+ {id:'shelter',t:'An event shelter kitchen',lvl:['l','Luxury'],h:'<p class="pp">Buying an event shelter was one of the biggest changes we ever made. We now use it as our kitchen and social area, and it has made camping so much easier. It gives you room for tables, food and cooking kit, and somewhere dry for everyone when the weather turns.</p>'+steps([['Anchor it properly','I peg and guy every leg, and never rely on its weight.'],['Add side walls','I close the side facing the wind and open the side facing the display line.'],['Lower it in strong wind','Take the canopy down overnight if strong wind is forecast. It takes five minutes and can save your shelter.']])+'<p class="pp" style="margin-top:22px">Here is how a shelter kitchen can come together. Cooking down one side, food and storage down the other, and a clear walkway through the middle.</p>'+gallery([['kitchen-844e3f44','Inside the shelter: cooking on the left, storage on the right and the tent at the back'],['kitchen-93dce173','Kitchen units, a prep table and a solar panel to keep things charged'],['event-shelter-night','Our Coleman event shelter kitchen, lit up for the evening']])},
+ {id:'power',t:'Power and lighting',lvl:['l','Luxury'],h:'<p class="pp">Camping fields get very dark at night, and if you have a camera, phones and lights to charge, power soon matters. Not many airshow campsites offer hook up. RIAT sold a 6 amp hook up per plot at Fairford, with Boscombe Down still to be confirmed, and the Midlands Air Festival has powered pitches, but Shuttleworth and Headcorn have none.</p><p class="pp">A portable power station with a solar panel is quiet and keeps lights, phones and a fan going all week. These are the sizes I would look at, with Decathlon UK prices from when I last checked on 18 October 2026.</p>'+photo('lux','jackery-solar')+'<p class="pp">This is our Jackery solar generator: the power station, a folding solar panel and the carry bag. I lay the panel facing the sun in the morning and it tops the power station up while I am at the show, so I come back to charged phones, camera batteries and lights. I would keep the power station itself in the shade, as they don’t like getting hot.</p><div class="table-wrap"><table class="rt"><thead><tr><th>Power station</th><th>Good for</th><th>Price</th></tr></thead><tbody>'+POWER.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td class="pr">£'+x[2].toFixed(2)+'</td></tr>'}).join('')+'</tbody></table></div><div class="cols"><div class="col"><b>Generators</b><p>Shuttleworth allows them 10:00 to 19:00 at the back of the site. Headcorn allows quiet ones with an extinguisher. Sywell bans petrol ones.</p></div><div class="col"><b>Lighting</b><p>Festoon lights around the shelter and solar lights on the windbreaks look great and help everyone find their way back.</p></div></div>'+photo('lux')},
+ {id:'sleep',t:'Sleep like you are at home',lvl:['l','Luxury'],h:check([['Raised camp bed','Off the cold ground, easier to get out of, and storage underneath.'],['Proper duvet and pillows',''],['Carpet or rug for the tent',''],['Electric blanket','Only with hook up.'],['Blackout bedroom','Sunrise is before 5am in summer.']])},
+ {id:'fridge',t:'Fridges and camp kitchens',lvl:['l','Luxury'],h:'<p class="pp">A 3 way fridge runs on gas, mains or 12V, so it keeps working without hook up. I pair it with a folding kitchen unit, a sink unit and a two burner stove, where the show’s rules allow it. Mine was a second hand bargain, and the story is in the saving money guide.</p>'+seeAlso('food','Check each show’s cooking rules in')},
+ {id:'glamp',t:'Glamping and bell tents',lvl:['l','Luxury'],h:'<p class="pp">If you would rather not pitch at all, glamping is worth a look. Bell tents arrive already up, with proper beds inside, and all you bring is your bag. I see more of them at the shows every year. This may work for you if you are travelling a long way, have never camped before or just want an easy weekend.</p>'+photo('lux','bell-tents')+'<div class="cols"><div class="col"><b>RIAT</b><p>RIAT moves to MOD Boscombe Down from 2027. Glamping at the new official campsite hasn’t been confirmed yet, and I will add it here in due course.</p></div><div class="col"><b>Other shows</b><p>I would search Pitchup or Campsites.co.uk for bell tents and pods near your show, as they sell out early.</p></div></div>'+photo('lux','bell-tent')+''},
+ {id:'src',t:'Sources',lvl:null,h:''}
+]};
+var SVGKIT='<svg viewBox="0 0 1000 760" role="img" aria-label="Birds eye view of a starter camping kit laid out on the grass: tent, pegs, mallet, windbreak, sleeping bags, mats, stove, kettle, cool box, water carrier, washing up bowl, towels and more"><defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="4" stdDeviation="3" flood-color="#0b1a10" flood-opacity=".35"/></filter><pattern id="gr" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#78AB62"/><path d="M2 12l2-6M8 13l1-7M11 9l2-5" stroke="#8DBF74" stroke-width="1.4"/></pattern></defs><rect width="1000" height="760" fill="url(#gr)"/><line x1="500" y1="20" x2="500" y2="740" stroke="#fff" stroke-opacity=".35" stroke-dasharray="6 8" stroke-width="2"/><line x1="20" y1="380" x2="980" y2="380" stroke="#fff" stroke-opacity=".35" stroke-dasharray="6 8" stroke-width="2"/><rect x="24" y="22" width="162" height="36" fill="#13293C"/><text x="39" y="48" font-family="Barlow,sans-serif" font-weight="700" font-size="19" fill="#fff">Set up camp</text><rect x="524" y="22" width="90" height="36" fill="#6950A1"/><text x="539" y="48" font-family="Barlow,sans-serif" font-weight="700" font-size="19" fill="#fff">Sleep</text><rect x="24" y="402" width="174" height="36" fill="#D74949"/><text x="39" y="428" font-family="Barlow,sans-serif" font-weight="700" font-size="19" fill="#fff">Cook and eat</text><rect x="524" y="402" width="258" height="36" fill="#32B4AF"/><text x="539" y="428" font-family="Barlow,sans-serif" font-weight="700" font-size="19" fill="#fff">Wash and stay clean</text><rect x="40" y="80" width="250" height="62" rx="30" fill="#2F5D50" filter="url(#sh)" /><rect x="60" y="80" width="12" height="62" fill="#1E3F36"/><rect x="258" y="80" width="12" height="62" fill="#1E3F36"/><text x="165" y="165" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Tent in its bag</text><rect x="320" y="78" width="150" height="92" rx="4" fill="#5E6B73" filter="url(#sh)" /><path d="M320 108h150M320 138h150" stroke="#4B565D" stroke-width="2"/><text x="395" y="192" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Footprint groundsheet</text><rect x="44" y="205" width="6" height="64" rx="2" fill="#C9CFD4" filter="url(#sh)"/><rect x="42" y="203" width="10" height="8" rx="2" fill="#E0A030"/><rect x="59" y="205" width="6" height="64" rx="2" fill="#C9CFD4" filter="url(#sh)"/><rect x="57" y="203" width="10" height="8" rx="2" fill="#D74949"/><rect x="74" y="205" width="6" height="64" rx="2" fill="#C9CFD4" filter="url(#sh)"/><rect x="72" y="203" width="10" height="8" rx="2" fill="#E0A030"/><rect x="89" y="205" width="6" height="64" rx="2" fill="#C9CFD4" filter="url(#sh)"/><rect x="87" y="203" width="10" height="8" rx="2" fill="#D74949"/><rect x="104" y="205" width="6" height="64" rx="2" fill="#C9CFD4" filter="url(#sh)"/><rect x="102" y="203" width="10" height="8" rx="2" fill="#E0A030"/><rect x="119" y="205" width="6" height="64" rx="2" fill="#C9CFD4" filter="url(#sh)"/><rect x="117" y="203" width="10" height="8" rx="2" fill="#D74949"/><rect x="134" y="205" width="6" height="64" rx="2" fill="#C9CFD4" filter="url(#sh)"/><rect x="132" y="203" width="10" height="8" rx="2" fill="#E0A030"/><rect x="149" y="205" width="6" height="64" rx="2" fill="#C9CFD4" filter="url(#sh)"/><rect x="147" y="203" width="10" height="8" rx="2" fill="#D74949"/><rect x="164" y="205" width="6" height="64" rx="2" fill="#C9CFD4" filter="url(#sh)"/><rect x="162" y="203" width="10" height="8" rx="2" fill="#E0A030"/><rect x="179" y="205" width="6" height="64" rx="2" fill="#C9CFD4" filter="url(#sh)"/><rect x="177" y="203" width="10" height="8" rx="2" fill="#D74949"/><text x="115" y="295" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Spare pegs</text><g filter="url(#sh)"><rect x="200" y="232" width="110" height="16" rx="6" fill="#A0672E"/><rect x="290" y="214" width="34" height="52" rx="8" fill="#2B2B2B"/></g><text x="262" y="295" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Mallet</text><g filter="url(#sh)"><rect x="338" y="208" width="150" height="10" rx="3" fill="#B8864B"/><rect x="352" y="200" width="122" height="28" rx="14" fill="#2E6E9E"/></g><rect x="362" y="200" width="12" height="28" fill="#E9EEF1" opacity=".85"/><rect x="390" y="200" width="12" height="28" fill="#E9EEF1" opacity=".85"/><rect x="418" y="200" width="12" height="28" fill="#E9EEF1" opacity=".85"/><rect x="446" y="200" width="12" height="28" fill="#E9EEF1" opacity=".85"/><g filter="url(#sh)"><rect x="338" y="248" width="150" height="10" rx="3" fill="#B8864B"/><rect x="352" y="240" width="122" height="28" rx="14" fill="#D74949"/></g><rect x="362" y="240" width="12" height="28" fill="#E9EEF1" opacity=".85"/><rect x="390" y="240" width="12" height="28" fill="#E9EEF1" opacity=".85"/><rect x="418" y="240" width="12" height="28" fill="#E9EEF1" opacity=".85"/><rect x="446" y="240" width="12" height="28" fill="#E9EEF1" opacity=".85"/><text x="413" y="296" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Windbreaks and poles</text><circle cx="90" cy="328" r="22" fill="#2B2B2B" filter="url(#sh)" /><circle cx="90" cy="328" r="10" fill="#F5E9A6" filter="url(#sh)" /><path d="M68 328c-20-30 64-30 44 0" fill="none" stroke="#32B4AF" stroke-width="6"/><text x="95" y="372" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Head torches</text><circle cx="250" cy="326" r="26" fill="#E9EEF1" filter="url(#sh)" /><circle cx="250" cy="326" r="14" fill="#F7D774" filter="url(#sh)" /><path d="M226 326a24 24 0 0 1 48 0" fill="none" stroke="#555" stroke-width="3"/><text x="250" y="372" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Lantern</text><rect x="370" y="305" width="92" height="52" rx="8" fill="#3A3A3A" filter="url(#sh)" /><rect x="380" y="315" width="72" height="14" rx="3" fill="#E57A2E"/><text x="416" y="372" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Power bank</text><rect x="540" y="80" width="96" height="150" rx="40" fill="#6950A1" filter="url(#sh)" /><path d="M548 120h80M548 160h80M548 200h80" stroke="#00000033" stroke-width="3"/><rect x="660" y="80" width="96" height="150" rx="40" fill="#2E6E9E" filter="url(#sh)" /><path d="M668 120h80M668 160h80M668 200h80" stroke="#00000033" stroke-width="3"/><text x="650" y="252" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Sleeping bags</text><rect x="790" y="82" width="180" height="60" rx="30" fill="#E0A030" filter="url(#sh)" /><rect x="790" y="154" width="180" height="60" rx="30" fill="#E0A030" filter="url(#sh)" /><path d="M820 82v60M940 82v60M820 154v60M940 154v60" stroke="#C48A22" stroke-width="3"/><text x="880" y="236" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Mats or airbeds</text><rect x="560" y="285" width="90" height="58" rx="22" fill="#F2F2F2" filter="url(#sh)" /><rect x="670" y="285" width="90" height="58" rx="22" fill="#F2F2F2" filter="url(#sh)" /><text x="660" y="365" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Pillows</text><rect x="790" y="268" width="96" height="80" rx="10" fill="#4B5E78" filter="url(#sh)" /><path d="M790 300h96" stroke="#3C4B60" stroke-width="3"/><text x="838" y="365" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Warm hoodies</text><circle cx="925" cy="300" r="14" fill="#F5C542" filter="url(#sh)" /><circle cx="950" cy="300" r="14" fill="#F5C542" filter="url(#sh)" /><text x="938" y="338" text-anchor="middle" font-family="Caveat,cursive" font-size="17" fill="#fff" font-weight="700">Ear plugs</text><g filter="url(#sh)"><rect x="40" y="465" width="130" height="90" rx="8" fill="#3A3A3A"/><circle cx="105" cy="510" r="30" fill="#222"/><circle cx="105" cy="510" r="16" fill="none" stroke="#777" stroke-width="4"/><circle cx="105" cy="510" r="5" fill="#32B4AF"/></g><text x="105" y="578" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Stove</text><circle cx="205" cy="500" r="16" fill="#2C67B1" filter="url(#sh)" /><circle cx="205" cy="500" r="5" fill="#ccc"/><circle cx="241" cy="500" r="16" fill="#2C67B1" filter="url(#sh)" /><circle cx="241" cy="500" r="5" fill="#ccc"/><circle cx="277" cy="500" r="16" fill="#2C67B1" filter="url(#sh)" /><circle cx="277" cy="500" r="5" fill="#ccc"/><text x="240" y="538" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Gas</text><circle cx="345" cy="505" r="34" fill="#C9CFD4" filter="url(#sh)" /><circle cx="345" cy="505" r="16" fill="#AEB5BB" filter="url(#sh)" /><rect x="315" y="468" width="60" height="9" rx="4" fill="#2B2B2B"/><text x="345" y="560" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Kettle</text><circle cx="430" cy="505" r="30" fill="#2B2B2B" filter="url(#sh)" /><rect x="458" y="500" width="34" height="10" rx="4" fill="#2B2B2B"/><text x="440" y="560" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Pan</text><rect x="40" y="600" width="170" height="110" rx="14" fill="#2E8FC9" filter="url(#sh)" /><rect x="40" y="600" width="170" height="30" rx="14" fill="#F2F2F2"/><text x="125" y="732" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Cool box</text><rect x="232" y="606" width="92" height="104" rx="16" fill="#5BA4D9" filter="url(#sh)" /><circle cx="278" cy="620" r="9" fill="#F2F2F2" filter="url(#sh)" /><text x="278" y="732" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Water carrier</text><circle cx="360" cy="620" r="15" fill="#32B4AF" filter="url(#sh)" /><circle cx="400" cy="620" r="15" fill="#D74949" filter="url(#sh)" /><circle cx="440" cy="620" r="15" fill="#6950A1" filter="url(#sh)" /><text x="400" y="654" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Mugs</text><circle cx="372" cy="688" r="24" fill="#F2F2F2" filter="url(#sh)" /><circle cx="430" cy="688" r="24" fill="#F2F2F2" filter="url(#sh)" /><path d="M455 670v38M465 670v38M475 670v38" stroke="#AEB5BB" stroke-width="4" stroke-linecap="round"/><text x="420" y="734" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Plates and cutlery</text><circle cx="585" cy="515" r="50" fill="#2E6E9E" filter="url(#sh)" /><circle cx="585" cy="515" r="38" fill="#5BA4D9" filter="url(#sh)" /><text x="585" y="595" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Washing up bowl</text><rect x="668" y="468" width="26" height="72" rx="8" fill="#4CC38A" filter="url(#sh)" /><rect x="674" y="460" width="14" height="12" rx="3" fill="#fff"/><rect x="708" y="505" width="44" height="28" rx="4" fill="#F5C542" filter="url(#sh)" /><rect x="708" y="505" width="44" height="9" rx="3" fill="#2E8B57"/><text x="712" y="566" text-anchor="middle" font-family="Caveat,cursive" font-size="17" fill="#fff" font-weight="700">Liquid and sponge</text><rect x="795" y="465" width="62" height="92" rx="4" fill="#F2F2F2" filter="url(#sh)" /><path d="M795 485h62M795 537h62" stroke="#D74949" stroke-width="5"/><text x="826" y="582" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Tea towels</text><rect x="884" y="470" width="92" height="84" rx="16" fill="#6950A1" filter="url(#sh)" /><path d="M930 470v84" stroke="#58428A" stroke-width="3"/><text x="930" y="578" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Wash bag</text><rect x="540" y="620" width="150" height="80" rx="12" fill="#32B4AF" filter="url(#sh)" /><path d="M560 620v80M670 620v80" stroke="#2A9893" stroke-width="3"/><text x="615" y="724" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Towels</text><circle cx="745" cy="655" r="30" fill="#FFFFFF" filter="url(#sh)" /><circle cx="745" cy="655" r="10" fill="#D9D9D9" filter="url(#sh)" /><text x="745" y="712" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Toilet roll</text><rect x="800" y="622" width="70" height="72" rx="10" fill="#2B2B2B" filter="url(#sh)" /><text x="835" y="718" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">Bin bags</text><rect x="890" y="620" width="84" height="74" rx="10" fill="#2E9E5B" filter="url(#sh)" /><path d="M932 640v34M915 657h34" stroke="#fff" stroke-width="9"/><text x="932" y="718" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fff" font-weight="700">First aid kit</text></svg>';
+P.kit=function(){return [
+ {id:'starter',t:'A starter kit, laid out',lvl:['b','Basics'],h:'<p class="pp">If you have never camped before, this is roughly what I would lay out on the lawn before your first trip. It covers setting up camp, sleeping, cooking and keeping clean for a couple of nights. Nothing fancy, and you can add the comfort bits later once you know you enjoy it.</p><p class="pp">I always lay it all out like this at home and check it off before it goes in the car. It is much easier to spot what is missing on the grass than in the boot.</p>'+photo('kit','starter-kit-flatlay')+'<p class="pp">Not sure what something is? Here is the same kit again, grouped and labelled.</p><figure class="fig flatlay">'+SVGKIT+'<figcaption>A first timer kit for two people for one or two nights. Your own list will change with how many of you there are and how long you stay, so use the packing list below to build yours.</figcaption></figure>'},
+ 
+ {id:'plan',t:'Your packing list, built for your trip',lvl:['b','Basics'],h:'<p class="pp">The biggest mistake I made on my first camping trip was not planning. I forgot things, I packed things I never used, and I learned a lot the hard way. Now I keep a list every year: what I used, what I didn’t, and what I wish I’d brought.</p><p class="pp">This is that list. Tell it how many of you are going and for how many nights, and it changes to suit you. You can tick things off as you pack.</p>'+planner()},
+ {id:'length',t:'One night or a whole week?',lvl:['b','Basics'],h:'<div class="cols"><div class="col"><b>One or two nights</b><p>I would pack light. A tent, beds, a small stove, chairs and warm clothes is plenty. You don’t need a full kitchen for two breakfasts.</p></div><div class="col"><b>Three or four nights</b><p>This is where a gazebo starts to earn its space. Somewhere dry to sit outside the tent changes everything when it rains.</p></div><div class="col"><b>Five nights or more</b><p>Like a full RIAT week. Your list gets longer, and that’s fine if you have the car space and budget. A shelter kitchen, raised beds and a power station all make sense now.</p></div></div>'},
+ {id:'groups',t:'How much kit for your group',lvl:['c','Comfort'],h:'<p class="pp">These are the setups I would suggest, based on the groups I’ve camped with. I would use them as a starting point and change them to suit your group.</p><div class="table-wrap"><table class="rt"><thead><tr><th>Group</th><th>Tent</th><th>Shelter</th><th>Windbreaks</th><th>Good to know</th></tr></thead><tbody><tr><td>2 people</td><td>4 berth, or 6 berth for 5 nights or more</td><td>Small gazebo or porch awning</td><td>4 to 6 panels</td><td>A “4 berth” fills up fast once two beds, bags and boots are in.</td></tr><tr><td>4 people</td><td>6 to 8 berth</td><td>One gazebo or event shelter</td><td>6 to 8 panels</td><td>I would bring at least two torches, as phone torches are not enough.</td></tr><tr><td>6 people</td><td>One 8 berth, or two 4 to 6 berth</td><td>Two: kitchen and seating</td><td>8 to 10 panels</td><td>Two tents means you are not waking six people every toilet trip.</td></tr><tr><td>8 people</td><td>Two family tents</td><td>Two or three</td><td>10 to 12 panels</td><td>A third shelter is great for storage and wet days.</td></tr><tr><td>10 to 12</td><td>Several tents</td><td>Two shelters plus a cooking area</td><td>12 or more</td><td>I would bring several mallets. Watching ten people wait while one person hammers 40 pegs is not how you want to start.</td></tr></tbody></table></div>'+photo('kit','group-pitch')+seeAlso('pitch','How to lay all this out on your pitch is in')},
+ {id:'prices',t:'What kit costs, budget to premium',lvl:['c','Comfort'],h:'<p class="pp">This is what I would look at at each level, with the real price when I checked. Budget will get you camping safely, mid range lasts a bit longer and is more comfortable, and premium is for when you know you love it. You can tap a product to see it in the shop.</p>'+priceTable()},
+ {id:'sleep',t:'Don’t skimp on sleep',lvl:['b','Basics'],h:'<p class="pp">You can build the best looking camp at the show, but if you sleep badly every night, you won’t enjoy it. I would spend more attention on your bed than you think you need.</p><div class="cols"><div class="col"><b>Raised camp bed</b><p>My favourite. Warmer than lying on the ground, easier to get out of after a day walking the showground, and storage underneath.</p></div><div class="col"><b>Airbed</b><p>Comfy, but cold underneath. I would put a blanket on top of it, under you.</p></div><div class="col"><b>Self inflating mat</b><p>Packs small. Great for one or two nights.</p></div><div class="col"><b>Sleeping bag</b><p>Even in July, I would bring a proper one. I check the comfort temperature rather than the extreme one.</p></div></div>'},
+ {id:'hh',t:'Waterproof ratings explained',lvl:['b','Basics'],h:'<p class="pp">The number on a tent, like 3000mm, is its hydrostatic head: how much water the fabric holds back. Around 1200mm to 2000mm is a typical three season tent, and 2000mm to 2500mm copes with heavy rain and wind. Groundsheets need more, at least 3000mm, because you kneel and sleep on them.</p><p class="pp">For airshow camping, I look for 3000mm or more on the flysheet, and 4000mm to 5000mm is even better.</p><div class="tip"><b>Learn from me.</b> In 2023 our tent leaked because the waterproofing had worn off. Most leaks come through seams and zips anyway, so I would re proof an older tent before the season and check the seams.</div>'},
+ {id:'pack',t:'Packing the car',lvl:['b','Basics'],h:board('I pack in reverse. Whatever you need first goes in last, so it comes out first.',[['Tent and mallet last in','So you can pitch straight away, even if it is raining.'],['Shelter and windbreaks next','Your dry space and your boundary.'],['Beds and bedding','In vacuum bags to save space.'],['Kitchen box','Stove, gas, pans, mugs, cutlery and washing up kit, all in one box.'],['Cool box last of all','Packed at home, straight from the fridge.'],['A car bag on the front seat','Tickets, keys, chargers, sun cream and snacks for the drive.']])+'<div class="tip"><b>Label your boxes.</b> Clear stackable boxes with lids, labelled on the end, mean you can find the tin opener without unpacking the whole car.</div>'},
+ {id:'store',t:'Storage at camp',lvl:['c','Comfort'],h:'<p class="pp">Once you are set up, I would keep storage off the ground in case of rain. A hanging organiser in the tent roof is great for torches, phones and glasses. Under raised beds is perfect for bags. I lock valuables and camera kit in the car.</p>'+photo('kit','tent-storage')+'<p class="pp">I also keep a little spares box somewhere easy to reach: spare pegs, guy lines, duct tape, repair patches, cable ties, a torch and batteries. None of it is exciting, but duct tape and cable ties have rescued more camping trips than some expensive bits of kit.</p>'},
+ {id:'forget',t:'Small things first timers forget',lvl:['b','Basics'],h:check([['Tin opener',''],['A lighter that works','and a spare'],['Tea towels','more than you think'],['Bin bags',''],['Toilet roll',''],['Door mat','keeps the mud out'],['Washing line and pegs','for wet towels'],['Phone charger and power bank',''],['Cash','some campsite showers and stalls'],['Ear plugs','jets start early'],['Spare car key','kept somewhere separate'],['Medication','enough for the whole trip']])},
+ {id:'src',t:'Sources',lvl:null,h:''}
+]};
+P.food=function(){return [
+ {id:'simple',t:'Keep it simple',lvl:['b','Basics'],h:'<p class="pp">My biggest bit of advice for camp food is keep it simple. After a day walking the showground, the last thing you want is to come back and start a complicated meal.</p><p class="pp">You don’t need a different dinner every night either. Burgers one evening, pasta the next and chilli another is more than enough, and nobody has ever complained about a bacon roll.</p>'+photo('food')},
+ {id:'co',t:'Never cook in a tent',lvl:['b','Basics'],h:'<div class="warnbox"><b>Carbon monoxide kills</b>Never light, use or bring a barbecue into a tent, awning or campervan, even when it has finished and looks cold. Don’t use gas stoves or heaters inside either. Carbon monoxide has no smell and can build up to deadly levels quickly. Headaches, dizziness, sickness and drowsiness are the warning signs. Get into fresh air and call NHS 111, or 999 in an emergency.</div>'},
+ {id:'plan',t:'Plan your meals and what they cost',lvl:['b','Basics'],h:'<p class="pp">Before you leave home, I would roughly plan what you are eating each day. You don’t need every sausage accounted for, but a plan saves money and stops you buying far too much. Pick how many of you there are and how many nights, and this builds a plan with real supermarket prices.</p>'+mealPlanner()+'<p class="src">Costs use Tesco online prices from when I last checked on 18 October 2026. Prices in store and at other supermarkets will be a little different.</p>'},
+ {id:'meals',t:'Camp meals that work',lvl:['b','Basics'],h:'<p class="pp">These are the meals I keep coming back to. They are quick, filling and don’t create a mountain of washing up. The price is per person, worked out from real pack prices.</p><div class="meals">'+MEALS.map(function(m){return '<div class="mealc"><span class="mslot">'+{b:'Breakfast',l:'Show day lunch',d:'Evening meal'}[m.s]+'</span><b>'+m.n+'</b><span class="mprice">£'+m.c.toFixed(2)+' each</span><p>'+m.w+'</p></div>'}).join('')+'</div><div class="kitrows"><h4 class="bh">The supermarket prices behind these meals</h4><div class="table-wrap"><table class="rt two"><tbody>'+FOODP.map(function(f){return '<tr><td>'+f[0]+'</td><td class="pr">£'+f[1].toFixed(2)+'</td></tr>'}).join('')+'</tbody></table></div></div>'+photo('food','camping-setup')},
+ {id:'groups',t:'Cooking for 2, 4 or a big group',lvl:['c','Comfort'],h:'<div class="cols"><div class="col"><b>Two of you</b><p>A single burner stove, one frying pan, one saucepan and a small cool box covers everything on the menu above.</p></div><div class="col"><b>Four of you</b><p>Two burners save a lot of waiting. I would use one cool box for food and one for drinks, because drinks fill a box fast.</p></div><div class="col"><b>Eight or more</b><p>This is where a shelter kitchen comes in: tables for prep, a sink unit, more than one stove and someone in charge of each meal. I would take it in turns so nobody misses the evening flying.</p></div></div>'+seeAlso('lux','My shelter kitchen setup is in')},
+ {id:'shop',t:'Where and when to shop',lvl:['b','Basics'],h:'<p class="pp">I do my main food shop before arriving, so I can set up the pitch and not head straight back out. For a long stay, I would not buy a week of fresh food in one go. Take enough for the first few days and top up locally.</p><p class="pp">Some campsites run small shops, food trucks or bars. Official RIAT Camping had food trucks every morning and evening at Fairford. I would treat these as handy extras rather than relying on them for every meal.</p><div class="tip"><b>Show days.</b> I make sandwiches or wraps the night before and take snacks and drinks in with me. Then buying something at the show is a treat, not a necessity, and it saves a lot if you are going as a family for more than one day.</div>'},
+ {id:'rules',t:'Check the show’s cooking rules',lvl:['b','Basics'],h:'<div class="cols"><div class="col"><b>RIAT</b><p>RIAT moves to MOD Boscombe Down from 2027, and the rules for the new campsite haven’t been released yet. I will add them here in due course.</p></div><div class="col"><b>Shuttleworth</b><p>Charcoal barbecues raised at least 1ft, not until the flying ends on show days, and out by 22:00.</p></div><div class="col"><b>Headcorn and Sywell</b><p>Gas barbecues only. Sywell asks for them to stand off the ground, and Headcorn asks for a fire extinguisher.</p></div><div class="col"><b>Midlands Air Festival</b><p>No barbecues or campfires at all.</p></div></div>'},
+ {id:'cool',t:'Your cool box',lvl:['b','Basics'],h:'<p class="pp">If you are bringing meat, milk or cheese, a decent cool box becomes one of the most useful things at camp. Chilled food should stay between 0 and 5°C, and I would not leave food out for more than 2 hours in warm weather. A cool box is not a fridge, so:</p>'+check([['Freeze water bottles','Ice packs you can drink later.'],['Freeze your first dinner','A frozen chilli keeps the box cold for the first day.'],['Keep it in the shade','Under the table or in the porch, and never in a hot tent.'],['Open it less','One box for food, one for drinks.'],['Raw meat at the bottom','Sealed, away from ready to eat food.']])+'<p class="pp">Some campsites have a freezer for campers’ ice packs, so I would ask when you check in.</p>'+photo('food','freezer')},
+ {id:'bbq',t:'Barbecue safety',lvl:['c','Comfort'],h:steps([['Cook it through','Meat should reach 75°C at the thickest part, with juices running clear. I would never rush burgers and sausages.'],['Separate kit','Different tongs, boards and plates for raw and cooked food.'],['Wash hands','Every time you touch raw meat.'],['Cool down safely','Let ashes go cold before you bin them, and keep children well away.']])},
+ {id:'drink',t:'Drinks and staying hydrated',lvl:['b','Basics'],h:'<p class="pp">I would aim for 6 to 8 glasses of fluid a day, and more in hot weather. On a hot airfield with little shade, I would suggest a refillable bottle each and drinking before you feel thirsty. Bottled water is cheap: 6 two litre bottles cost £2.25 at Tesco when I checked.</p>'},
+ {id:'gas',t:'Gas bottle safety',lvl:['c','Comfort'],h:'<p class="pp">Gas bottles are best kept upright, outside, in a well ventilated place away from heat and doorways. I turn the valve off when I am not cooking, and I would never store gas inside the tent.</p>'+seeAlso('hygiene','My washing up kit list is in')},
+ {id:'src',t:'Sources',lvl:null,h:''}
+]};
+P.save=function(){return [
+ {id:'calc',t:'Is camping worth it for you?',lvl:['b','Basics'],h:'<p class="pp">Let’s face it, airshows can be expensive once you add tickets, travel and kit. If you have never camped before, it is fair to ask whether buying a tent is worth it, or whether a hotel makes more sense.</p><p class="pp">This calculator uses the real kit prices from my kit guide and the meal costs from my food guide. The trick is the kit: you pay for it once, then every trip after that only costs the pitch and the food.</p>'+calcUI()},
+ {id:'used',t:'My best bargain',lvl:['b','Basics'],h:'<p class="pp">A few years ago I set myself a challenge: keep costs down by buying second hand. eBay, Vinted, Gumtree and Facebook Marketplace have helped me save a lot. Camping kit is often used a handful of times and then sold.</p><div class="tip"><b>The £20 fridge.</b> In 2024 I was browsing a little shop called The Tool Shed at Battlesbridge antiques centre, and found a three way gas fridge, exactly the kind I had planned to buy new for around £300. It cost me £20, and it still works perfectly.</div><p class="pp">I would check every pole and peg is there, look for mould on the fabric, and put a second hand tent up in the garden before the trip.</p>'+photo('save')},
+ {id:'spend',t:'Where to spend and where to save',lvl:['b','Basics'],h:'<div class="cols"><div class="col"><b>Spend a bit more</b><p>Your tent, your bed and your sleeping bag. A leaking tent or a cold night ruins a weekend. A good airbed is still only £19.99, and a 3 to 4 season sleeping bag £29.74 at Decathlon when I checked.</p></div><div class="col"><b>Save here</b><p>Chairs, tables, lanterns and cookware. A folding chair with armrests is £12.99 and a full cook set for two is £19.99. They don’t need to be fancy.</p></div><div class="col"><b>Buy later</b><p>Event shelters, power stations and gas fridges. I would wait until you know you love it, then add them one at a time.</p></div></div>'+seeAlso('kit','Every price, from budget to premium, is in')},
+ {id:'pitch',t:'Pay less for your pitch',lvl:['b','Basics'],h:check([['Book early','Early bird prices, like Headcorn’s, are the cheapest.'],['Compare packages','Some include show entry, which can work out cheaper.'],['Join a club','Camping and Caravanning Club sites start from £10 a night.'],['Share with friends','Check the pitch rules on people and cars first.'],['Stay a little further out','A short drive can save a lot.']])+'<div class="tip"><b>Club membership.</b> The Camping and Caravanning Club costs £56.95 a year online and the Caravan and Motorhome Club £72 by Direct Debit. It pays for itself if you camp more than a few nights a year.</div>'},
+ {id:'food',t:'Save on food and drink',lvl:['b','Basics'],h:'<p class="pp">To be honest, food is where most of the money goes at a show. A bacon roll made at the tent costs about 37p, and a burger in a roll with crisps under £1. I would bring a packed lunch for the show and a refillable bottle each, and treat show food as a treat.</p>'+seeAlso('food','The full meal planner is in')},
+ {id:'fuel',t:'Travel costs',lvl:['c','Comfort'],h:travelBoard()},
+ {id:'src',t:'Sources',lvl:null,h:''}
+]};
+
+/* ---------- show finder: the type and region filters sit in the side panel ---------- */
+var FT = 'all';
+function finder() { return '<div id="slot-m"></div><div class="shows" id="flist"></div>'; }
+function amen(n) { var a = AMEN[n]; if (!a) return ''; return '<ul class="amen">' + a.map(function (x) { return '<li class="am' + x[2] + '">' + ico(x[0]) + '<span>' + x[1] + '</span></li>'; }).join('') + '</ul>'; }
+function slink(x) {
+ if (/parking|campervan|motorhome/i.test(x[0])) return '<a class="tb" target="_blank" rel="noopener" href="' + x[1] + '">' + mc('park') + '<span>' + x[0] + '</span>' + ARROW + '</a>';
+ return '<a class="chip' + (x[1] === RIATG ? ' pu' : '') + '" target="_blank" rel="noopener" href="' + x[1] + '">' + x[0] + OUT + '</a>';
+}
+function renderShows() {
+ var rs = $('freg'), fl = $('flist'); if (!rs || !fl) return;
+ var t = FT, r = rs.value, n = 0, h = '';
+ SHOWS.forEach(function (s) {
+  if ((t === 'all' || s.t === t) && (r === 'all' || s.r === r)) {
+   n++; var ty = TYPES[s.t];
+   h += '<article class="shw"><div><h3>' + s.n + '</h3><p class="pl">' + s.p + '</p><p class="bdg ' + s.t + '">' + (s.t === 'van' ? '<i aria-hidden="true">P</i>' : '') + ty[0] + '</p><p class="when">' + s.d + '</p></div><div class="sx"><p>' + s.x + '</p>' + amen(s.n) + (s.l.length ? '<div class="sk">' + s.l.map(slink).join('') + '</div>' : '') + '</div></article>';
+  }
+ });
+ fl.innerHTML = h || '<p class="pp">No shows match that filter yet.</p>';
+ var c = n + ' of ' + SHOWS.length + ' shows shown';
+ if ($('fcount')) $('fcount').textContent = c;
+ APP.querySelectorAll('[data-ft]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-ft') === FT); });
+ pb('Show finder', c);
+}
+function climTable() { return '<div class="tw"><table class="rt"><thead><tr><th>Region</th><th>Shows</th><th>Rain a year</th><th>Gales</th><th>Summer highs</th></tr></thead><tbody>' + CLIM.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; }
+function pitchList() {
+ return PITCHES.map(function (g) {
+  return '<h4 class="bh">' + g[0] + '</h4><div class="psz">' + g[1].map(function (c) {
+   var known = c[1] !== 'Not published';
+   return '<div><b>' + c[0] + '</b><span class="sz' + (known ? '' : ' unk') + '">' + c[1] + '</span><p>' + c[2] + '</p><a class="chip" target="_blank" rel="noopener" href="' + c[3] + '">' + (/thebigguidetoriat/.test(c[3]) ? 'My RIAT campsite list' : 'Official website') + OUT + '</a></div>';
+  }).join('') + '</div>';
+ }).join('');
+}
+
+/* ---------- packing list: the trip settings sit in the side panel, the list in the guide ---------- */
+function planner() { return '<div id="slot-m"></div><p class="calc-note" id="pnote"></p><div id="plist"></div>'; }
+function renderPlanner() {
+ var A = $('pa'); if (!A || !$('plist')) return;
+ var a = +A.value, c = +$('pc').value, n = +$('pn').value;
+ var note = n <= 2 ? 'One or two nights: travel light. You can skip the shelter and most of the kitchen if your campsite has food, and come back to the luxuries another time.' : n <= 4 ? 'Three or four nights: this is where a gazebo and a proper kitchen start to earn their space in the car.' : 'Five nights or more, like a full RIAT week: the list grows. I would plan a top up shop part way through rather than packing a week of fresh food.';
+ $('pnote').textContent = note;
+ var L = packList(a, c, n), h = '', done = {};
+ try { done = JSON.parse(store('packdone') || '{}') || {}; } catch (e) {}
+ L.forEach(function (g) {
+  h += '<div class="pgroup"><h3>' + g[0] + '</h3><div class="chk">';
+  g[1].forEach(function (it) { var id = (g[0] + it[0]).replace(/\W/g, ''); h += '<label><input type="checkbox" data-pk="' + id + '"' + (done[id] ? ' checked' : '') + '><span><b>' + it[0] + '</b>' + (it[1] ? '<small>' + it[1] + '</small>' : '') + '</span></label>'; });
+  h += '</div></div>';
+ });
+ $('plist').innerHTML = h;
+ packed();
+}
+function packed() {
+ var bx = $('plist') ? $('plist').querySelectorAll('input[data-pk]') : [], t = bx.length, d = 0;
+ bx.forEach(function (b) { if (b.checked) d++; });
+ if ($('kpt')) $('kpt').textContent = d + ' of ' + t + ' packed';
+ if ($('kpg')) $('kpg').style.width = (t ? d / t * 100 : 0) + '%';
+ pb('Packed so far', d + ' of ' + t);
+}
+
+/* ---------- kit prices by level ---------- */
+function priceTable() {
+ return '<div class="ctl"><div class="sw" role="toolbar" aria-label="Choose a kit level">' + ['b', 'm', 'p'].map(function (t, i) { return '<button type="button" data-tier="' + t + '" aria-pressed="' + (i === 0) + '">' + TIERN[t] + '</button>'; }).join('') + '</div></div>' +
+  '<div class="tw"><table class="rt ptable"><thead><tr><th>What you need</th><th>What I would look at</th><th>Price</th></tr></thead><tbody id="ptbody"></tbody></table></div><p class="src">Prices checked on 18 October 2026, mostly at Decathlon UK, which also sells Vango, Coleman, Trail and other brands. Prices and stock change, so I would tap through and check before you buy.</p>';
+}
+function renderPrices() {
+ var tb = $('ptbody'); if (!tb) return;
+ var on = APP.querySelector('[data-tier][aria-pressed="true"]'), t = on ? on.getAttribute('data-tier') : 'b', i = {b: 1, m: 2, p: 3}[t];
+ tb.innerHTML = Object.keys(KIT).map(function (k) { var it = KIT[k], x = it[i]; return '<tr><td>' + it[0] + '</td><td><a target="_blank" rel="noopener" href="' + x[2] + '">' + x[0] + '</a></td><td class="pr">£' + x[1].toFixed(2) + '</td></tr>'; }).join('');
+ labels();
+}
+
+/* ---------- meal planner ---------- */
+function mealPlanner() { return '<div id="slot-m"></div><div id="mplan"></div>'; }
+function renderMeals() {
+ var M = $('ma'); if (!M || !$('mplan')) return;
+ var p = +M.value, n = +$('mn').value, days = n + 1;
+ var h = '<div class="tw"><table class="rt meal"><thead><tr><th>Day</th><th>Breakfast</th><th>Show day lunch</th><th>Evening meal</th><th>Cost for ' + p + '</th></tr></thead><tbody>';
+ var B = MEALS.filter(function (m) { return m.s === 'b'; }), L = MEALS.filter(function (m) { return m.s === 'l'; }), D = MEALS.filter(function (m) { return m.s === 'd'; });
+ for (var d = 0; d < days; d++) {
+  var first = d === 0, last = d === days - 1, b = first ? null : B[(d - 1) % B.length], l = L[d % L.length], e = last ? null : D[d % D.length];
+  var day = ((b ? b.c : 0) + l.c + (e ? e.c : 0) + SNACK) * p;
+  h += '<tr><td>Day ' + (d + 1) + (first ? ' <small>Arrive</small>' : last ? ' <small>Go home</small>' : '') + '</td><td>' + (b ? b.n : 'Eat before you set off') + '</td><td>' + l.n + '</td><td>' + (e ? e.n : 'Home time') + '</td><td class="pr">£' + day.toFixed(2) + '</td></tr>';
+ }
+ var tot = mealTotal(p, n);
+ h += '</tbody></table></div><div class="outs"><div><b>Food for the whole trip</b><span class="big">£' + tot.toFixed(2) + '</span><small>about £' + (tot / p / days).toFixed(2) + ' per person per day</small></div><div><b>Shopping plan</b><span>' + (n >= 4 ? 'I would shop for the first three days before you arrive, then top up at a local shop on day 3 or 4.' : 'One shop before you leave home is enough.') + '</span></div><div><b>What is included</b><span>Every meal in the table, 2 litres of bottled water and a bag of crisps per person per day. Add tea, coffee, butter, sauces and treats from your cupboard.</span></div></div>';
+ $('mplan').innerHTML = h;
+ if ($('mtot')) { $('mtot').textContent = '£' + tot.toFixed(2); $('mper').textContent = 'about £' + (tot / p / days).toFixed(2) + ' per person per day'; }
+ pb('Food for the whole trip', '£' + tot.toFixed(2));
+ labels();
+}
+
+/* ---------- is camping worth it? cost calculator ---------- */
+function calcUI() { return '<div id="slot-m"></div><div id="cout"></div>'; }
+function renderCalc() {
+ var A = $('ca'); if (!A || !$('cout')) return;
+ var a = +A.value, c = +$('cc').value, n = +$('cn').value, lvl = $('ck').value, trips = +$('ct').value, pitch = Math.max(0, +$('cp').value || 0), hotel = Math.max(0, +$('ch').value || 0), per = +$('cr').value, eat = Math.max(0, +$('ce').value || 0), p = a + c;
+ var kit = kitCost(lvl, a, c), kitShare = kit.t / trips, pitchT = pitch * n, food = mealTotal(p, n), camp = kitShare + pitchT + food;
+ var rooms = Math.ceil(p / per), roomT = rooms * hotel * n, eatT = eat * p * (n + 1), hotelT = roomT + eatT, diff = hotelT - camp, maxv = Math.max(camp, hotelT, 1);
+ function bar(lbl, parts, tot) {
+  var h = '<div class="cbar"><b>' + lbl + '<span>' + money(tot) + '</span></b><div class="track">';
+  parts.forEach(function (x) { if (x[1] > 0) h += '<i class="' + x[2] + '" style="width:' + (x[1] / maxv * 100) + '%"></i>'; });
+  return h + '</div><div class="keys">' + parts.map(function (x) { return '<span><i class="' + x[2] + '"></i>' + x[0] + ' ' + money(x[1]) + '</span>'; }).join('') + '</div></div>';
+ }
+ var verdict = diff >= 0 ? 'Camping saves you about <b>' + money(diff) + '</b> on this trip' + (lvl !== 'own' && trips > 1 ? ', with the kit cost shared over ' + trips + ' trips.' : '.') : 'On these numbers a hotel is about <b>' + money(-diff) + '</b> cheaper for this trip. You could try borrowing kit, buying second hand, or sharing the cost over more trips.';
+ var h = '<div class="cbars">' + bar('Camping', [['Kit share', kitShare, 'k1'], ['Pitch', pitchT, 'k2'], ['Food', food, 'k3']], camp) + bar('Hotel', [['Rooms', roomT, 'k4'], ['Eating out', eatT, 'k5']], hotelT) + '</div><p class="verdict">' + verdict + '</p>';
+ h += '<div class="outs"><div><b>Money you need for the first trip</b><span class="big">' + money(kit.t + pitchT + food) + '</span><small>kit ' + money(kit.t) + ', pitch ' + money(pitchT) + ', food ' + money(food) + '</small></div><div><b>Each trip after that</b><span class="big">' + money(pitchT + food) + '</span><small>once the kit is paid for</small></div><div><b>Hotel rooms needed</b><span class="big">' + rooms + '</span><small>' + n + (n > 1 ? ' nights' : ' night') + ' at ' + money(hotel) + ' a room</small></div></div>';
+ if (kit.rows.length) h += '<div class="kitrows"><h4 class="bh" style="margin-top:32px">The kit list behind this price</h4><div class="tw"><table class="rt two"><tbody>' + kit.rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="pr">' + money(r[1]) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+ $('cout').innerHTML = h;
+ if ($('ctc')) { $('ctc').textContent = money(camp); $('cth').textContent = money(hotelT); }
+ pb('This trip', diff >= 0 ? 'Camping saves ' + money(diff) : 'Hotel ' + money(-diff) + ' cheaper');
+}
+
+/* ---------- side panels ---------- */
+var TOOL = {where: 1, kit: 1, food: 1, save: 1};
+function fld(id, lbl, o, w) { return '<label class="fld' + (w ? ' w2' : '') + '"><span>' + lbl + '</span><select id="' + id + '">' + o + '</select></label>'; }
+function nfld(id, lbl, v, w) { return '<label class="fld' + (w ? ' w2' : '') + '"><span>' + lbl + '</span><input id="' + id + '" type="number" min="0" step="1" value="' + v + '" inputmode="numeric"></label>'; }
+function panel(k, secs) {
+ var i = idx(k), nx = T[(i + 1) % T.length];
+ var go = function (lbl, id) { return '<div class="go"><a class="b sec" href="#' + id + '" data-sec="' + id + '">' + lbl + DOWN + '</a></div>'; };
+ if (k === 'hub') {
+  var showOpts = SHOWS.filter(function (x) { return x.t !== 'break'; }).map(function (x) { return '<option value="' + esc(x.n) + '">' + x.n + '</option>'; }).join('');
+  return '<section class="stay" id="panel" aria-label="Plan your camping trip"><div class="h"><h2>Plan your camping trip</h2><p>Which show, how many of you and how many nights</p></div><div class="frm">' +
+   '<label class="fld w2"><span>Which show?</span><select id="pbshow"><option value="">Not sure yet</option>' + showOpts + '</select></label>' + fld('pbp', 'People', opts(1, 12, 2)) + fld('pbn', 'Nights', opts(1, 9, 2)) +
+   '</div><div class="kvd" id="pbk"></div><div class="go" style="padding-top:16px"><button type="button" class="b pri" data-plan="kit">Build my packing list' + ARROW + '</button><button type="button" class="b sec" data-plan="where">Find camping' + ARROW + '</button></div></section>';
+ }
+ if (k === 'where') {
+  var ty = [['all', 'All shows']].concat(Object.keys(TYPES).map(function (t) { return [t, TYPES[t][0]]; }));
+  return '<section class="stay" id="panel" aria-label="Show finder"><div class="h"><h2>Show finder</h2><p>Pick how you want to camp, or your region</p></div><div class="cab" role="group" aria-label="Filter shows by camping">' +
+   ty.map(function (x) { return '<button type="button" data-ft="' + x[0] + '" aria-pressed="' + (x[0] === FT) + '"><i></i><b>' + x[1] + '</b></button>'; }).join('') +
+   '</div><div class="frm">' + fld('freg', 'Region', Object.keys(REG).map(function (r) { return '<option value="' + r + '">' + REG[r] + '</option>'; }).join(''), 1) +
+   '</div><div class="kvd"><span>In the list</span><b id="fcount"></b></div><p class="cnote">Dates and rules change every year, so please check again before you travel.</p>' + go('See the shows', 'flist') + '</section>';
+ }
+ if (k === 'kit') {
+  return '<section class="stay" id="panel" aria-label="Your packing list"><div class="h"><h2>Your packing list</h2><p>Built for your trip</p></div><div class="frm f3">' + fld('pa', 'Adults', opts(1, 12, 2)) + fld('pc', 'Children', opts(0, 8, 0)) + fld('pn', 'Nights', opts(1, 9, 2)) +
+   '</div><div class="prog"><div class="t"><i id="kpg"></i></div><span id="kpt"></span></div><p class="cnote">You can tick things off as you pack. Your ticks stay on this device.</p>' + go('Go to your list', 'plist') + '</section>';
+ }
+ if (k === 'food') {
+  return '<section class="stay" id="panel" aria-label="Plan your meals"><div class="h"><h2>Plan your meals</h2><p>With real supermarket prices</p></div><div class="frm">' + fld('ma', 'People eating', opts(1, 12, 2)) + fld('mn', 'Nights', opts(1, 9, 2)) +
+   '</div><div class="tot"><span>Food for the whole trip</span><b id="mtot"></b></div><p class="cnote" id="mper"></p>' + go('See the day by day plan', 'mplan') + '</section>';
+ }
+ if (k === 'save') {
+  return '<section class="stay" id="panel" aria-label="Is camping worth it for you?"><div class="h"><h2>Is camping worth it?</h2><p>Camping or a hotel, for your trip</p></div><div class="frm">' +
+   fld('ca', 'Adults', opts(1, 8, 2)) + fld('cc', 'Children', opts(0, 6, 0)) + fld('cn', 'Nights', opts(1, 9, 2)) +
+   fld('cr', 'People per hotel room', '<option value="2" selected>2</option><option value="3">3</option><option value="4">4</option>') +
+   fld('ck', 'Your kit', '<option value="own">I already have it, or can borrow it</option><option value="used">Second hand, about half the budget price</option><option value="b" selected>Budget, bought new</option><option value="m">Mid range, bought new</option><option value="p">Premium, bought new</option>', 1) +
+   fld('ct', 'Trips you will use the kit for', '<option value="1">Just this one</option><option value="2">2 trips</option><option value="3">3 trips</option><option value="5" selected>5 trips</option><option value="10">10 trips</option>', 1) +
+   nfld('cp', 'Pitch per night £', 25) + nfld('ch', 'Hotel room per night £', 100) + nfld('ce', 'Eating out, per person per day £', 25, 1) +
+   '</div><div class="tot cv"><div><span>Camping</span><b id="ctc"></b></div><div><span>Hotel</span><b id="cth"></b></div></div><p class="cnote">The hotel and eating out numbers are only a starting guess. I would put in a real quote for the hotel you would use near your show to get a fair answer. Show tickets and fuel cost the same either way, so they are left out.</p>' + go('See the full answer', 'cout') + '</section>';
+ }
+ return '<section class="stay" id="panel" aria-label="In this guide"><div class="h"><h2>In this guide</h2><p>' + T[i].n + '</p></div><ul class="rlist">' +
+  secs.map(function (x) { return '<li><a href="#s-' + x.id + '" data-sec="s-' + x.id + '">' + x.t + DOWN + '</a></li>'; }).join('') +
+  '</ul><div class="go"><button type="button" class="b sec" data-go="' + nx.k + '">Next guide: ' + nx.n + ARROW + '</button><button type="button" class="b ter" data-go="hub">Back to the camping hub' + ARROW + '</button></div></section>';
+}
+function hubKvd() {
+ var s = $('pbshow'), k = $('pbk'); if (!s || !k) return;
+ var sh = SHOWS.filter(function (x) { return x.n === s.value; })[0];
+ k.innerHTML = sh ? '<span>' + esc(sh.n) + '</span><b>' + TYPES[sh.t][0] + '</b><p>' + esc(sh.d) + '. ' + esc(sh.p) + '</p>' : '';
+ pb('Your trip', $('pbp').value + ($('pbp').value === '1' ? ' person, ' : ' people, ') + $('pbn').value + ($('pbn').value === '1' ? ' night' : ' nights'));
+}
+
+/* ---------- views ---------- */
+var LV = {b: 'lv-b', c: 'lv-c', l: 'lv-l'};
+function closing(k) {
+ var left = k === 'hub'
+  ? '<div class="acts"><button type="button" class="b pri" data-go="kit">Start with the basics' + ARROW + '</button><button type="button" class="b inv" data-go="save">Is it worth it?' + ARROW + '</button></div>'
+  : '<div class="acts"><button type="button" class="b pri" data-go="hub">Back to the camping hub' + ARROW + '</button></div>';
+ return '<section class="view" aria-label="All camping guides"><div class="w"><div><h2>Camping rules, prices and dates change every year, so please check the official show website and your campsite before you travel.</h2>' + left + '</div>' +
+  '<div><h3>All camping guides</h3><ul class="ul">' + T.map(function (g) { return '<li><button type="button" data-go="' + g.k + '"' + (g.k === k ? ' aria-current="page"' : '') + '>' + g.n + ARROW + '</button></li>'; }).join('') + '</ul></div></div></section>';
+}
+function crumbs(last) {
+ return '<p><a href="https://www.ukairshowguide.co.uk/">Home</a> / <a href="https://www.ukairshowguide.co.uk/visitorplanningguides">Planning guides</a> / ' + last + '</p>';
+}
+function hubView() {
+ var h = '<section class="hero" aria-label="Camping at airshows"><div class="ph"><img src="' + PIC['hero-flyby'] + '" alt="' + esc(ALT['hero-flyby']) + '">' + crumbs('Camping at airshows') + '</div><div class="pn">' +
+  '<div class="who"><p class="tag">Camping at airshows: ten guides<span class="hl">New</span></p></div>' +
+  '<div><h1>Camp confidently at UK airshows</h1><p class="lead" style="margin-top:14px">From your first tent to a full base camp. I have written these guides from years of camping at the shows, so you know where to stay and how to set up.</p></div>' +
+  '<dl class="kf" aria-label="Key details"><div><dt>Shows checked</dt><dd data-cu>22 across the UK</dd></div><div><dt>Camp at the show</dt><dd data-cu>7 shows</dd></div><div><dt>RIAT 2027</dt><dd>16 to 18 July</dd></div><div><dt>Club sites</dt><dd><b>from £10 a night</b></dd></div></dl>' +
+  '<div class="acts"><button type="button" class="b pri" data-plan="kit">Build my packing list' + ARROW + '</button><button type="button" class="b sec" data-plan="where">Find camping' + ARROW + '</button><a class="b ter" href="#h-guides" data-sec="h-guides">Choose a camping guide' + DOWN + '</a></div></div></section>';
+ var toc = [['h-new', 'New to camping'], ['h-guides', 'Choose a guide'], ['h-howto', 'How to, step by step'], ['h-levels', 'Start simple, build up'], ['h-shops', 'Where to buy your kit']];
+ h += '<nav class="toc" aria-label="On this page"><div class="w">' + toc.map(function (x) { return '<a href="#' + x[0] + '" data-sec="' + x[0] + '">' + x[1] + '</a>'; }).join('') + '</div></nav>';
+ h += '<div class="w pg"><main><div id="slot-m"></div>';
+ h += '<section class="s" id="h-new"><h2>New to camping at an airshow?</h2><div class="two"><figure><img class="zm" src="' + PIC['pitch-spot'] + '" alt="' + esc(ALT['pitch-spot']) + '"><figcaption class="cap">' + CAP['pitch-spot'] + '</figcaption></figure>' +
+  '<div class="txt"><p>My first airshow camping trip was RIAT in 2014, and I got plenty wrong: forgotten kit, no plan and far too little research. These guides are everything I wish someone had told me. I would start with the basics, and if you are not sure camping is for you, the calculator shows what it really costs compared with a hotel.</p>' +
+  '<div class="acts"><button type="button" class="b pri" data-go="kit">Start with the basics' + ARROW + '</button><button type="button" class="b ter" data-go="save">Is it worth it?' + ARROW + '</button></div><p class="sig">Jack Skedge</p></div></div>' +
+  '<div class="nums"><div><b data-cu>10</b><span>camping guides, each on its own page</span></div><div><b data-cu>22</b><span>shows checked across the UK</span></div><div><b data-cu>7</b><span>shows where you camp at the show</span></div><div><b><em>2014</em></b><span>my first airshow camping trip, at RIAT</span></div></div></section>';
+ h += '<section class="s" id="h-guides"><h2>Choose a camping guide</h2><p class="st">Each guide opens on its own page and links back here.</p><div class="gl">' +
+  ['where', 'book', 'pitch', 'kit', 'kids', 'hygiene', 'food', 'save', 'weather', 'lux'].map(function (k) { var t = T[idx(k)]; return '<button type="button" class="gt" data-go="' + k + '"><img class="zm" src="' + pic(IMG[k]) + '" alt="" loading="lazy" style="object-position:' + (POS[k] || 'center') + '"><div><h3>' + t.n + '</h3><p>' + t.s + '</p><span class="go2">Open this guide' + ARROW + '</span></div></button>'; }).join('') + '</div></section>';
+ h += '<section class="s" id="h-howto"><h2>How to, step by step</h2><p class="in">The bits first timers ask me about most. Pitching a tent properly, and keeping everyone fed without spending the whole show at the stove.</p><div class="nx n2">' +
+  '<button type="button" data-go="pitch"><img class="zm" src="' + PIC['tent-and-kit'] + '" alt="' + esc(ALT['tent-and-kit']) + '" loading="lazy"><div><h3>Pitching your tent</h3><span class="go2">Read the guide' + ARROW + '</span></div></button>' +
+  '<button type="button" data-go="food"><img class="zm" src="' + PIC['bbq-pitch'] + '" alt="' + esc(ALT['bbq-pitch']) + '" loading="lazy" style="object-position:50% 60%"><div><h3>Camp meals that work</h3><span class="go2">Read the guide' + ARROW + '</span></div></button></div></section>';
+ h += '<section class="s" id="h-levels"><h2>Start simple, build up</h2><p class="in">Every guide works the same way. I would begin with what keeps you safe and dry, then add comfort, then the luxuries.</p><ol class="lvls">' +
+  '<li style="--c:var(--teal-ink);--i:0"><span class="n">Level 1</span><b>Basics</b><p>Tent, mat, bag, torch and a mallet. Enough for a dry, safe night.</p></li>' +
+  '<li style="--c:var(--navy);--i:1"><span class="n">Level 2</span><b>Comfort</b><p>Gazebo, raised beds, windbreaks and a proper kitchen table.</p></li>' +
+  '<li style="--c:var(--red);--i:2"><span class="n">Level 3</span><b>Luxury</b><p>Event shelter kitchen, gas fridge, portable power and lighting.</p></li></ol>' +
+  '<ukag-kit-link data-list="camping"></ukag-kit-link></section>';
+ h += '<section class="s" id="h-shops"><h2>Where to buy your kit</h2><p class="in">Brands and kit are linked inside each guide. These are the main UK shops I would start with. Prices and stock change, so I would check each shop before you buy.</p><div class="acts">' +
+  SH.map(function (s) { return '<a class="b pri" target="_blank" rel="noopener" href="' + s[1] + '">' + s[0] + OUT + '</a>'; }).join('') + '</div></section>';
+ h += '</main><aside class="rail" id="slot-r">' + panel('hub') + '</aside></div>' + closing('hub');
+ return h;
+}
+function guideView(k) {
+ var t = T[idx(k)], secs = P[k]().filter(function (x) { return x.id !== 'src'; }), br = brandBlock(k);
+ if (br) secs.push(br);
+ var i = idx(k), pv = T[(i + T.length - 1) % T.length], nx = T[(i + 1) % T.length];
+ var words = secs.map(function (x) { return x.h; }).join(' ').replace(/<[^>]+>/g, ' ').split(/\s+/).length, mins = Math.max(2, Math.round(words / 220));
+ var tl = {where: 'Show finder', kit: 'Your packing list', food: 'Plan your meals', save: 'Is camping worth it?'}[k];
+ var h = '<section class="hero" aria-label="' + esc(t.n) + '"><div class="ph"><img src="' + pic(IMG[k]) + '" alt="' + esc(ALT[IMG[k]] || '') + '" style="object-position:' + (POS[k] || 'center') + '">' + crumbs('<button type="button" data-go="hub">Camping at airshows</button> / ' + t.n) + '</div><div class="pn">' +
+  '<div class="who"><p class="tag"><b>Written by Jack Skedge</b><br>Camping at airshows since 2014. About ' + mins + ' minutes to read</p></div>' +
+  '<div><p class="gno">Camping guide ' + (i + 1) + ' of ' + T.length + '</p><h1>' + t.n + '</h1><p class="sub">' + t.s + '</p><p class="lead" style="margin-top:14px">' + t.b + '</p></div>' +
+  '<dl class="kf" aria-label="' + esc(t.n) + ' at a glance">' + t.f.map(function (r, j) { return '<div><dt>' + r[0] + '</dt><dd>' + (j === t.hot ? '<b>' + r[1] + '</b>' : r[1]) + '</dd></div>'; }).join('') + '</dl>' +
+  '<div class="acts">' + (tl ? '<a class="b pri" href="#panel" data-sec="panel">' + tl + DOWN + '</a>' : '') + '<button type="button" class="b sec" data-go="' + nx.k + '">Next guide: ' + nx.n + ARROW + '</button><button type="button" class="b ter" data-go="hub">All camping guides' + ARROW + '</button></div></div></section>';
+ h += '<nav class="toc" aria-label="In this guide"><div class="w">' + secs.map(function (x) { return '<a href="#s-' + x.id + '" data-sec="s-' + x.id + '">' + x.t + '</a>'; }).join('') + '</div></nav>';
+ h += '<div class="w pg"><main>';
+ secs.forEach(function (x) { h += '<section class="s" id="s-' + x.id + '"><h2>' + x.t + '</h2>' + (x.lvl ? '<p class="lv ' + LV[x.lvl[0]] + '">' + x.lvl[1] + '</p>' : '') + '<div class="bd">' + fix(x.h) + '</div></section>'; });
+ if (!TOOL[k]) h += '<div id="slot-m"></div>';
+ var card = function (g, lbl) { return '<button type="button" data-go="' + g.k + '"><img class="zm" src="' + pic(IMG[g.k]) + '" alt="" loading="lazy" style="object-position:' + (POS[g.k] || 'center') + '"><div><small>' + lbl + '</small><h3>' + g.n + '</h3><p>' + g.s + '</p><span class="go2">Read the guide' + ARROW + '</span></div></button>'; };
+ h += '<section class="s" id="s-more"><h2>Keep reading</h2><div class="nx">' + card(pv, 'Previous guide') + card(nx, 'Next guide') +
+  '<button type="button" class="hubc" data-go="hub"><div><small>See all ten</small><h3>Back to the camping hub</h3><span class="go2">Open the hub' + ARROW + '</span></div></button></div></section>';
+ h += '</main><aside class="rail" id="slot-r">' + panel(k, secs) + '</aside></div>' + closing(k);
+ return h;
+}
+
+/* ---------- side panel placement, phone bar, contents highlight, reveals ---------- */
+const mq = matchMedia('(max-width:1056px)');
+function place() { var p = $('panel'), m = $('slot-m'), r = $('slot-r'); if (p && m && r) (mq.matches ? m : r).appendChild(p); }
+mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+var PB = null;
+function pb(l, t) { PB = [l, t]; $('pbl').textContent = l; $('pbt').textContent = t; }
+var obs = [], past = false, over = false;
+function watch() {
+ obs.forEach(function (o) { o.disconnect(); }); obs = []; past = false; over = false;
+ var bar = $('pbar'); bar.classList.remove('on');
+ var panelEl = $('panel'), hero = APP.querySelector('.hero');
+ if (!('IntersectionObserver' in window)) return;
+ var up = function () { bar.classList.toggle('on', !!PB && past && !over); };
+ if (hero && panelEl && PB) {
+  var o1 = new IntersectionObserver(function (e) { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; up(); }); o1.observe(hero);
+  var o2 = new IntersectionObserver(function (e) { over = e.some(function (x) { return x.isIntersecting; }); up(); }); o2.observe(panelEl);
+  obs.push(o1, o2);
+ }
+ var links = APP.querySelectorAll('.toc a[data-sec], .rlist a[data-sec]');
+ var spy = new IntersectionObserver(function (es) {
+  es.forEach(function (e) { if (e.isIntersecting) { var id = e.target.id; links.forEach(function (a) { var on = a.getAttribute('data-sec') === id; a.classList.toggle('on', on); if (on && a.closest('.toc')) { var row = a.parentNode; if (row.scrollWidth > row.clientWidth) row.scrollTo({left: a.offsetLeft - 40, behavior: 'smooth'}); } }); } });
+ }, {rootMargin: '-30% 0px -60% 0px'});
+ APP.querySelectorAll('main>section.s[id]').forEach(function (s) { spy.observe(s); });
+ obs.push(spy);
+}
+/* table cells carry their column name, so phones can show each row as a labelled card */
+function labels() {
+ APP.querySelectorAll('table.rt').forEach(function (t) {
+  var th = [].map.call(t.querySelectorAll('thead th'), function (x) { return x.textContent; }); if (!th.length) return;
+  t.querySelectorAll('tbody tr').forEach(function (tr) { [].forEach.call(tr.children, function (td, j) { if (j > 0 && th[j]) td.setAttribute('data-l', th[j]); }); });
+ });
+}
+function countUp(el) {
+ if (el.dataset.cuDone) return; el.dataset.cuDone = 1; if (still) return;
+ var nodes = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+ while (tw.nextNode()) nodes.push([tw.currentNode, tw.currentNode.nodeValue]);
+ var t0 = performance.now();
+ var step = function (now) {
+  var k = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
+  nodes.forEach(function (x) { x[0].nodeValue = x[1].replace(/\d+(?:\.\d+)?/g, function (m) { var d = (m.split('.')[1] || '').length; return (parseFloat(m) * e).toFixed(d); }); });
+  if (k < 1) requestAnimationFrame(step); else nodes.forEach(function (x) { x[0].nodeValue = x[1]; });
+ };
+ requestAnimationFrame(step);
+}
+/* after the first view, motion.js has already run, so new views get the same photo frames and scroll reveals here */
+const RSEL = '.s>h2,.s>.st,.s>.in,.s>.lv,.bd>*,.two,.nums,.gl>.gt,.nx>button,.lvls>li,.s>.acts,.view .w>*';
+function reveal() {
+ APP.querySelectorAll('img.zm').forEach(function (im) { if (im.parentNode.classList.contains('zw')) return; var w = document.createElement('span'); w.className = 'zw'; im.parentNode.insertBefore(w, im); w.appendChild(im); });
+ APP.querySelectorAll('.hero [data-cu]').forEach(function (el) { setTimeout(function () { countUp(el); }, 350); });
+ if (still || !('IntersectionObserver' in window)) { APP.querySelectorAll('[data-cu]').forEach(countUp); return; }
+ var els = [].filter.call(APP.querySelectorAll(RSEL), function (el) { return !el.closest('.hero') && !el.closest('#panel'); });
+ els.forEach(function (el) { var sib = [].filter.call(el.parentNode.children, function (x) { return els.indexOf(x) > -1; }); var i = Math.min(sib.indexOf(el), 5); el.classList.add('rv'); if (i > 0) el.style.transitionDelay = i * 90 + 'ms'; });
+ var show = function (el) { el.classList.add('on'); el.querySelectorAll('[data-cu]').forEach(countUp); setTimeout(function () { el.style.transitionDelay = ''; }, 1400); };
+ var io = new IntersectionObserver(function (es) {
+  es.forEach(function (x) { if (x.isIntersecting) { show(x.target); io.unobserve(x.target); } });
+  /* a fast jump down the page can skip past a part: anything already above the screen is shown too */
+  els.forEach(function (el) { if (!el.classList.contains('on') && el.getBoundingClientRect().bottom < 0) { show(el); io.unobserve(el); } });
+ }, {rootMargin: '0px 0px -6% 0px', threshold: .06});
+ els.forEach(function (el) { io.observe(el); });
+ obs.push(io);
+ setTimeout(function () { els.forEach(function (el) { if (!el.classList.contains('on') && el.getBoundingClientRect().top < innerHeight) show(el); }); }, 2200);
+}
+var first = true;
+function go(k) {
+ PB = null; $('pbar').classList.remove('on');
+ APP.innerHTML = k === 'hub' ? hubView() : guideView(k);
+ if (k === 'hub') hubKvd();
+ renderShows(); renderPlanner(); renderPrices(); renderMeals(); renderCalc(); labels(); place(); watch();
+ if (!first) { reveal(); window.scrollTo(0, 0); }
+ first = false;
+}
+function planGo(t) {
+ var p = +$('pbp').value, n = +$('pbn').value, show = $('pbshow').value;
+ go(t);
+ if (t === 'kit') { if ($('pa')) { $('pa').value = Math.min(12, p); $('pc').value = 0; $('pn').value = n; renderPlanner(); var el = $('s-plan'); if (el) el.scrollIntoView({behavior: 'smooth'}); } }
+ else { var sh = SHOWS.filter(function (x) { return x.n === show; })[0]; if (sh && $('freg')) { $('freg').value = sh.r; renderShows(); } var f = $('s-finder'); if (f) f.scrollIntoView({behavior: 'smooth'}); }
+}
+
+/* ---------- events, all inside the page so they also work in the live site's shadow root ---------- */
+APP.addEventListener('input', function (e) { if (/^c[phe]$/.test(e.target.id)) renderCalc(); });
+APP.addEventListener('change', function (e) {
+ var id = e.target.id;
+ if (id === 'freg') renderShows();
+ if (id === 'pa' || id === 'pc' || id === 'pn') renderPlanner();
+ if (id === 'ma' || id === 'mn') renderMeals();
+ if (/^c[acnktpre]$/.test(id)) renderCalc();
+ if (id === 'pbshow' || id === 'pbp' || id === 'pbn') hubKvd();
+ var k = e.target.getAttribute('data-pk');
+ if (k) { var d = {}; try { d = JSON.parse(store('packdone') || '{}') || {}; } catch (x) {} d[k] = e.target.checked; store('packdone', JSON.stringify(d)); packed(); }
+});
+APP.addEventListener('click', function (e) {
+ var f = e.target.closest('[data-ft]'); if (f) { FT = f.getAttribute('data-ft'); renderShows(); return; }
+ var pg = e.target.closest('[data-plan]'); if (pg) { planGo(pg.getAttribute('data-plan')); return; }
+ var b = e.target.closest('[data-go]'); if (b) { go(b.getAttribute('data-go')); return; }
+ var pt = e.target.closest('[data-tier]'); if (pt) { APP.querySelectorAll('[data-tier]').forEach(function (x) { x.setAttribute('aria-pressed', x === pt); }); renderPrices(); return; }
+ var sw = e.target.closest('.pst li.swap'); if (sw) { sw.classList.toggle('flip'); return; }
+ var s = e.target.closest('[data-sec]'); if (s) { var el = $(s.getAttribute('data-sec')); if (el) { e.preventDefault(); el.scrollIntoView({behavior: 'smooth', block: 'start'}); } }
+});
+APP.addEventListener('keydown', function (e) { var sw = e.target.closest && e.target.closest('.pst li.swap'); if (sw && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sw.classList.toggle('flip'); } });
+$('pbb').addEventListener('click', function (e) { var p = $('panel'); if (p) { e.preventDefault(); p.scrollIntoView({behavior: 'smooth', block: 'start'}); } });
+$('totop').addEventListener('click', function () { window.scrollTo({top: 0, behavior: 'smooth'}); });
+window.addEventListener('scroll', function () { $('totop').classList.toggle('show', window.scrollY > 900); }, {passive: true});
+
+go('hub');
+}
+</script>
+<script>
+{{MOTION_JS}}
+</script>
+</body>
+</html>

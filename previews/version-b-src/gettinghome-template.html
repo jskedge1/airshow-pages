@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting home, version B</title>
+<meta name="claude:search" content="A preview redesign of the UK airshow guide's Getting home page in the square-cornered version B design, keeping the guide's clean transport look throughout. It covers leaving early or staying late, how car parks empty, last trains and buses, shuttles and Park and Ride, taxis, meeting points, tired children, driving when tired and what to do if you miss the last train. Visitors answer three questions to get a leaving plan on a departure board in the side panel, which is remembered on their device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+{{BCSS}}
+/* getting home page: the version B frame with the guide's clean transport look for the content (23 Dec 2026) */
+/* hover keeps every box and text colour: only lifts, zooms and arrow nudges */
+.toc a:hover{color:var(--body);border-bottom-color:transparent;text-decoration:underline;text-underline-offset:6px}
+footer a:hover{color:#C9D6DF}
+.who .tag{font-size:15px;color:var(--mute)}
+.hero .sub{margin-top:10px;font-size:20px;font-weight:500;color:var(--teal-ink);line-height:1.3}
+.lead b{color:var(--ink);font-weight:600}
+.hero .kf dd{font-size:20px}
+.hero .kf div:last-child:nth-child(odd){grid-column:1/-1;padding-right:0;border-right:0}
+.hero .acts .b{flex:1 1 180px;gap:12px;padding:0 14px}
+.hero .ph img{object-position:50% 78%}
+@media(max-width:672px){.hero .kf dd{font-size:18px}.rib span{display:none}}
+.txt b{color:var(--ink);font-weight:600}
+.txt a,.note a{font-weight:600;text-underline-offset:2px}
+figure{margin:0}
+.cap{margin-top:8px;font-size:15px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;margin-top:32px;align-items:start}
+.two.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.two.rev>figure{order:-1}
+.two img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:860px){.two,.two.rev{grid-template-columns:1fr}.two.rev>figure{order:0}}
+.s>.txt{margin-top:24px;max-width:68ch}
+.s h3.sh{margin-top:40px;margin-bottom:12px}
+
+/* clean section bars: the transport look from the page before, shown open, with each section's sign */
+.gb{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:1px solid #DCE5EB;box-shadow:inset 5px 0 0 var(--mc,#D74949);padding:16px 20px 16px 22px}
+.gb h2{color:#13293C;font-size:clamp(24px,2.4vw,30px);font-weight:700;line-height:1.15}
+.gb p{color:#41586B;font-size:17px;font-weight:500;margin-top:3px;line-height:1.35}
+.ms{flex:none;width:48px;height:48px;display:grid;place-items:center;font:800 26px/1 "Barlow",sans-serif;color:#fff;background:var(--mc,#13293C)}
+.ms svg{width:28px;height:28px}
+.ms.park{background:#1D70B8;font-size:32px;box-shadow:inset 0 0 0 2px #1D70B8,inset 0 0 0 4px #fff}
+.ms.road{background:#00703C;color:#FFD200;box-shadow:inset 0 0 0 2px #00703C,inset 0 0 0 4px #fff}
+.ms.taxi{background:#0B0D10;color:#FFD200;font-size:14px}
+.ms.pr{background:#6950A1;font-size:17px}
+@media(max-width:672px){.gb{grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 14px 14px 18px}.ms{width:40px;height:40px;font-size:22px}.ms svg{width:24px;height:24px}.ms.park{font-size:26px}.ms.taxi{font-size:12px}.ms.pr{font-size:14px}.gb p{font-size:16px}}
+.s>.in{margin-top:20px}
+
+/* mode chips */
+.mc{display:inline-block;font:700 13px/1.5 "Barlow",sans-serif;padding:1px 7px;white-space:nowrap}
+.mc.trn{background:#D74949;color:#fff}.mc.bus{background:#00A6E2;color:#06111A}.mc.pr{background:#6950A1;color:#fff}
+.mc.road{background:#00703C;color:#FFD200}.mc.park{background:#1D70B8;color:#fff}.mc.taxi{background:#0B0D10;color:#FFD200}
+.mc.walk{background:var(--l2);color:var(--ink)}
+
+/* transport buttons, the departure board buttons from the live page, squared */
+.tbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+a.tbn{display:inline-flex;align-items:stretch;min-height:54px;max-width:100%;background:#13293C;color:#F2B233;text-decoration:none;transition:transform .2s}
+a.tbn:hover{transform:translateY(-1px)}
+a.tbn .ic{flex:none;width:54px;display:grid;place-items:center;background:var(--tb);color:#fff;font:800 15px/1 "Barlow",sans-serif}
+a.tbn .ic svg{width:26px;height:26px}
+a.tbn .tx{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 14px;min-width:0}
+a.tbn .tx b{font:700 16px/1.2 "Barlow",sans-serif;color:#F2B233}
+a.tbn .tx small{font:500 13px/1.2 "Barlow",sans-serif;color:#C9D6E0}
+a.tbn .go{flex:none;width:44px;display:grid;place-items:center;border-left:1px solid #22415A;color:#fff}
+a.tbn .go svg{width:18px;height:18px;transition:transform .2s}
+a.tbn:hover .go svg{transform:translateX(3px)}
+@media(max-width:640px){a.tbn{display:flex;width:100%}}
+
+/* the stand-out line */
+.say{margin-top:32px;background:var(--navy);color:#C9D6DF;padding:24px 28px;box-shadow:inset 6px 0 0 var(--red);font-size:clamp(22px,2.2vw,28px);line-height:1.3;font-weight:300}
+.say b{display:block;color:#fff;font-weight:500}
+@media(max-width:672px){.say{padding:20px 18px}}
+
+/* leave early, stay late boards */
+.lb2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.brd{background:var(--l1);color:var(--body)}
+.brd .bh{display:flex;align-items:center;gap:10px;padding:12px 16px 10px;background:var(--navy);border-bottom:4px solid var(--bc,#32B4AF)}
+.brd .bh b{color:#fff;font-size:20px;font-weight:700}
+.brd .bh .mc{margin-left:auto}
+.brd ul{list-style:none;margin:0;padding:4px 16px 10px}
+.brd li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);line-height:1.4}
+.brd li:first-child{border-top:0}
+.brd li svg{width:18px;height:18px;margin-top:2px;color:var(--bc,#32B4AF)}
+@media(max-width:760px){.lb2{grid-template-columns:1fr}}
+
+/* departure boards for the step lists */
+.dbd{margin-top:32px;background:var(--l1);color:var(--body)}
+.dbd-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:14px 18px 12px;background:var(--navy);border-bottom:4px solid #F2B233}
+.dbd .dbd-h>b{color:#fff;font-size:21px;font-weight:700}
+.dbd .dbd-h>span:not(.mc){font-size:15px;color:#B9C6D0}
+.dbd-h .mc{margin-left:auto}
+.dbd ol{list-style:none;margin:0;padding:0;counter-reset:d}
+.dbd li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:16px 18px;border-top:1px solid var(--line);align-items:start}
+.dbd li:first-child{border-top:0}
+.dbd li::before{counter-increment:d;content:counter(d);width:44px;height:44px;display:grid;place-items:center;background:#F2B233;color:#0B0D10;font:800 24px/1 "Barlow",sans-serif}
+.dbd li.key{box-shadow:inset 4px 0 0 var(--red)}
+.dbd li.key::before{background:var(--red);color:#fff}
+.dbd b{display:block;color:var(--ink);font-size:19px;font-weight:600;line-height:1.3}
+.dbd p{color:var(--body);font-size:16px;margin-top:4px;max-width:60ch}
+@media(max-width:672px){.dbd li{grid-template-columns:38px minmax(0,1fr);gap:12px;padding:14px}.dbd li::before{width:36px;height:36px;font-size:20px}.dbd-h{padding:12px 14px}.dbd-h .mc{margin-left:0}}
+
+/* fill and empty, and the road sign stand-outs */
+.vs .q b{color:var(--red);font-weight:500}
+.rsg{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;margin-top:24px;background:#1D70B8;color:#fff;padding:20px 22px;box-shadow:inset 0 0 0 4px #1D70B8,inset 0 0 0 7px #fff}
+.rsg .pp{width:64px;height:64px;background:#fff;color:#1D70B8;font:800 30px/1 "Barlow",sans-serif;display:grid;place-items:center}
+.rsg .pp svg{width:40px;height:40px}
+.rsg b{display:block;font-size:clamp(21px,2.1vw,27px);font-weight:700;line-height:1.2;color:#fff}
+.rsg span{display:block;margin-top:6px;font-size:17px;color:#E3EEF8}
+.rsg.grn{background:#00703C;box-shadow:inset 0 0 0 4px #00703C,inset 0 0 0 7px #fff}
+.rsg.grn .pp{color:#00703C}
+.rsg.grn b em{font-style:normal;color:#FFD200}
+@media(max-width:520px){.rsg{grid-template-columns:1fr;gap:12px;padding:20px 18px}.rsg .pp{width:52px;height:52px;font-size:24px}}
+
+/* work backwards from the last train: a route line */
+.wb{margin-top:32px;background:var(--l1);padding:22px 22px 6px}
+.wb h3{font-size:19px}
+.wb .line{margin-top:18px}
+.wb .line i{border-color:#D74949}
+.wb .line i:last-child{border-color:#13293C}
+.wb .line span{height:0;background:none;border-top:6px dashed #D74949}
+.wb .lab{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}
+.wb .lab .mid{color:#D74949}
+.wb .lab .mid small{display:block;font-weight:500;color:var(--mute)}
+@media(max-width:520px){.wb .lab{grid-template-columns:1fr 1fr}.wb .lab .mid{grid-column:1/-1;grid-row:2;text-align:left;margin-top:4px}}
+
+/* station signs */
+.stns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.stns.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stn{background:var(--l1);color:var(--body);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.stn:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.stn .sgn{display:flex;align-items:center;gap:10px;padding:11px 14px 9px;background:var(--navy);border-bottom:4px solid var(--op,#32B4AF)}
+.stn .sgn .n{width:30px;height:30px;display:grid;place-items:center;background:#F2B233;color:#0B0D10;font:800 17px/1 "Barlow",sans-serif;flex:none}
+.stn h3{color:#fff;font-weight:700;font-size:19px;line-height:1.2}
+.stn .sgn .mc{margin-left:auto}
+.stn p{padding:12px 14px 4px;font-size:16px;line-height:1.5}
+.stn p:last-child{padding-bottom:16px}
+.stn p a{color:var(--teal-ink)}
+.stn .tbs{padding:4px 14px 16px;margin-top:0}
+.stn a.tbn{background:var(--navy)}
+@media(max-width:1180px){.stns.t3{grid-template-columns:1fr}}
+@media(max-width:760px){.stns{grid-template-columns:1fr}}
+
+/* plain B tiles and steps for the non transport parts */
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.tiles.t2{grid-template-columns:1fr}}
+.tile>p{margin-top:8px;font-size:16px;color:var(--ink)}
+.tile .ti{width:40px;height:40px;display:grid;place-items:center;background:var(--navy);color:#fff;margin-bottom:12px}
+.tile .ti svg{width:22px;height:22px}
+.stp{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line);counter-reset:q}
+.stp li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.stp li::before{counter-increment:q;content:counter(q);font-size:28px;line-height:1;font-weight:300;color:var(--ink)}
+.stp b{display:block;font-size:18px;color:var(--ink);font-weight:600}
+.stp p{margin-top:4px;max-width:66ch}
+/* station sign boxes (shared in brand.css): the warning triangle sits in the sign, and the awaiting tag in the body */
+.sbx>.sgn svg{flex:none;width:30px;height:27px}
+.sbx .ckt{margin:0}
+
+/* when should I leave: three questions as tabs (owner's comment, 23 Dec 2026: "clean look with tabs and transport look").
+   A navy station-sign tab strip with numbered stops, one question showing at a time on a light grey body. */
+.lpq{margin-top:28px;background:var(--l1);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.lpt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--navy);border-bottom:4px solid var(--teal)}
+.lpt button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:14px 16px;color:#B9C6D0;border-right:1px solid #2A4458;min-height:64px;transition:transform .2s}
+.lpt button:last-child{border-right:0}
+.lpt button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.lpt i{font-style:normal;flex:none;width:26px;height:26px;display:grid;place-items:center;background:#F2B233;color:var(--navy);font-weight:800;font-size:15px}
+.lpt b{display:block;color:#fff;font-weight:700;font-size:15px;line-height:1.25}
+.lpt small{display:block;font-size:13px;color:#8FD6D2;margin-top:3px;line-height:1.3}
+.lpt button[aria-selected=true]{background:var(--l1);box-shadow:inset 0 -4px 0 var(--teal)}
+.lpt button[aria-selected=true] b{color:var(--ink)}
+.lpt button[aria-selected=true] small{color:var(--teal-ink)}
+.lpq fieldset{border:0;margin:0;padding:18px 18px 8px;min-width:0}
+.lpq fieldset[hidden]{display:none}
+.lpq legend{float:left;width:100%;font-weight:700;font-size:18px;color:var(--ink);margin:0 0 12px;padding:0}
+.lpq .ch{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lpq .ch button{font:500 16px/1.25 "Barlow",sans-serif;background:#fff;color:var(--ink);border:0;box-shadow:inset 0 0 0 1px var(--line);padding:12px 14px;min-height:52px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:transform .2s}
+.lpq .ch button:hover{transform:translateY(-1px)}
+.lpq .ch button[aria-pressed=true]{font-weight:700;box-shadow:inset 0 0 0 2px var(--ink),inset 6px 0 0 var(--bm,var(--teal))}
+.lpq .ch button[aria-pressed=true]::after{content:"";flex:none;margin-left:auto;width:12px;height:7px;border-left:3px solid var(--teal-ink);border-bottom:3px solid var(--teal-ink);transform:rotate(-45deg) translate(1px,-2px)}
+.lpq .ch button .mc{flex:none}
+.lpf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 18px 16px;font-size:14px;color:var(--mute)}
+.lpf button{all:unset;cursor:pointer;font-weight:700;color:var(--teal-ink);display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.lpf button:focus-visible{outline:2px solid var(--red)}
+.lpf button[hidden]{display:none}
+.lpf svg{width:16px;height:16px;transition:transform .2s}
+.lpf button:hover svg{transform:translateX(4px)}
+.side{margin-top:16px;font-weight:600;color:var(--teal-ink)}
+@media(max-width:1056px){.side{display:none}#slot-m{margin-top:24px}}
+@media(max-width:672px){.lpt button{flex-direction:column;gap:6px;padding:10px 8px}.lpt b{font-size:13px}.lpt small{display:none}.lpq fieldset{padding:14px 12px 4px}.lpq .ch{grid-template-columns:1fr}.lpq .ch button{font-size:15px}.lpf{padding:6px 12px 12px}}
+
+/* side panel: my leaving plan, a station sign over a departure board */
+.lp{background:#fff;box-shadow:0 0 0 1px var(--line)}
+.lp .sgh{display:flex;align-items:flex-start;gap:12px;background:var(--navy);padding:14px 16px 12px;border-bottom:5px solid var(--bm,#32B4AF);transition:border-color .25s}
+.lp .sgh .ms{width:40px;height:40px;font-size:20px}
+.lp .sgh .ms svg{width:24px;height:24px}
+.lp .sgh .ms.taxi{font-size:11px}.lp .sgh .ms.pr{font-size:13px}
+.lp .sgh h2{color:#fff;font-size:22px;font-weight:700;line-height:1.2}
+.lp .sgh p{color:#B9C6D0;font-size:14px;margin-top:2px;line-height:1.35}
+.ans{display:flex;flex-wrap:wrap;gap:4px;padding:12px 16px 0}
+.ans span{font-size:13px;font-weight:600;background:var(--l1);color:var(--ink);padding:3px 8px}
+.ans span.mc{font-weight:700}
+.lpr{margin:12px 16px 0;background:var(--l1);color:var(--body);box-shadow:inset 0 0 0 1px var(--line)}
+.lpr .rh{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--navy);font-size:13px;font-weight:600;color:#C9D6DF}
+.lpr h3{padding:12px 12px 0;color:var(--ink);font-size:22px;font-weight:700;line-height:1.2}
+.lpr h3 em{font-style:normal;color:var(--teal-ink)}
+#lpo>p{padding:8px 12px 0;font-size:15px;line-height:1.45}
+.lpr ol{list-style:none;margin:12px 0 0;padding:0;counter-reset:p}
+.lpr ol li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:9px 12px;border-top:1px solid var(--line);color:var(--ink);font-size:15px;line-height:1.4}
+.lpr ol li::before{counter-increment:p;content:counter(p);width:28px;height:28px;display:grid;place-items:center;background:#F2B233;color:#0B0D10;font:800 16px/1 "Barlow",sans-serif}
+.lpr .ex{padding:10px 12px 12px;border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--body)}
+.lp .lpn{margin:12px 16px 0}
+.lp .lpn .sbx>.sgn h3{font-size:17px}
+.lp .lpn .sbx p{font-size:15px}
+.lp .go{padding:12px 16px 16px}
+.lp .go .b{width:100%}
+@media(min-width:1057px){.rail .lp{max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin}}
+@media(max-width:1056px){.lp .go{display:none}.lp .lpn{margin-bottom:16px}}
+
+.pbar p{flex:1;min-width:0}
+.pbar b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar .b{flex:none;min-width:0}
+/* previous and next guide */
+.nxp{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.nxp a{display:flex;flex-direction:column;gap:2px;background:var(--l1);padding:20px 22px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.nxp a:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.nxp small{font-size:15px;color:var(--mute)}
+.nxp b{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-size:21px;font-weight:600}
+.nxp b svg{width:18px;height:18px;color:var(--red);transition:transform .2s}
+.nxp a:hover b svg{transform:translateX(4px)}
+.nxp a.pv b svg{transform:rotate(180deg)}
+.nxp a.pv:hover b svg{transform:rotate(180deg) translateX(4px)}
+.nxp a.nt{text-align:right;align-items:flex-end}
+.kr{padding-block:48px}
+@media(max-width:600px){.nxp{grid-template-columns:1fr}.nxp a.nt{text-align:left;align-items:flex-start}}
+
+/* closing band */
+.view{background:var(--navy);color:#C9D6DF}
+.view .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;padding-block:64px}
+.view .tag{font-size:15px;color:#B9C6D0}
+.view h2{color:#fff;font-size:clamp(28px,3vw,40px);line-height:1.2;font-weight:300;margin-top:6px}
+.view p.in{margin-top:14px;font-size:18px}
+.view p.in b{color:#fff;font-weight:500}
+.view .tbs{margin-top:28px}
+.view a.tbn{background:#0B1A27}
+.view h3{color:#fff;font-size:20px;font-weight:600;margin-bottom:12px}
+.ul{list-style:none;margin:0;padding:0;border-top:1px solid #2A4458}
+.ul a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 0;border-bottom:1px solid #2A4458;color:#fff;text-decoration:none;font-size:18px}
+.ul a svg{width:18px;height:18px;flex:none;color:var(--teal);transition:transform .2s}
+.ul a:hover svg{transform:translateX(4px)}
+@media(max-width:860px){.view .w{grid-template-columns:1fr;gap:40px;padding-block:48px}}
+</style>
+</head>
+<body>
+<div class="rib"><div class="w"><a href="index.html">All designs</a><span>Preview: getting home in the version B design</span><a href="visitor-planning-guides.html">Planning guides</a></div></div>
+
+<section class="hero" aria-label="Getting home from an airshow">
+  <div class="ph">
+    <img src="img/gettinghome/car-park-field.jpg" alt="Visitors walking back across a grass car park to rows of cars at the end of a show">
+    <p><a href="https://www.ukairshowguide.co.uk/" target="_top">Home</a> / <a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top">Planning guides</a> / Getting home</p>
+  </div>
+  <div class="pn">
+    <div class="who"><p class="tag">Planning guide, the last leg</p></div>
+    <div>
+      <h1>Getting home from an airshow</h1>
+      <p class="sub">Car parks, last trains, taxis and tired children at the end of a long day</p>
+      <p class="lead" style="margin-top:14px">Everybody plans the drive there. Hardly anyone plans the trip home, and that is when people get stuck. <b>Decide before the finale how and when you are leaving, and the last hour of the day stays a good one.</b></p>
+    </div>
+    <dl class="kf" aria-label="Key details">
+      <div><dt>Busiest time</dt><dd>First hour after the finale</dd></div>
+      <div><dt>Last train</dt><dd>Screenshot it in the morning</dd></div>
+      <div><dt>Taxis</dt><dd>Book before you go</dd></div>
+      <div><dt>Phone</dt><dd>Keep <span data-cu>30</span>% for the trip home</dd></div>
+      <div><dt>My advice</dt><dd><b>Stay an hour, or go early</b></dd></div>
+    </dl>
+    <div class="acts">
+      <a class="b pri" href="#plan">When should I leave? {{DOWN}}</a>
+      <a class="b ter" href="#trains">Last trains and buses {{ARROW}}</a>
+      <a class="b sec" href="#missed">Missed the last train {{ARROW}}</a>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="On this page"><div class="w">
+  <a href="#plan">Leaving plan</a><a href="#early">Early or late</a><a href="#carparks">Car parks</a><a href="#trains">Trains and buses</a><a href="#shuttles">Shuttles</a><a href="#taxis">Taxis</a><a href="#meet">Meeting points</a><a href="#children">Tired children</a><a href="#driving">Driving tired</a><a href="#missed">Missed the last train</a>
+</div></nav>
+
+<div class="w pg">
+<main>
+  <section class="s" id="plan">
+    <div class="gb" style="--mc:#D74949"><span class="ms" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h2>When should I leave?</h2><p>Three quick questions and I will suggest a plan</p></div></div>
+    <p class="in">Pick one answer for each question. The plan on the right changes as you go. It is only a starting point, so have a think about how into aviation you are and what will suit you and your family on the day.</p>
+    <div class="lpq" id="lpq">
+      <div class="lpt" role="tablist" aria-label="Your three answers"><button type="button" role="tab" id="lpt-who" aria-controls="lpp-who" aria-selected="true" tabindex="0" data-t="who"><i>1</i><span><b>Who are you with?</b><small data-ans="who"></small></span></button><button type="button" role="tab" id="lpt-how" aria-controls="lpp-how" aria-selected="false" tabindex="-1" data-t="how"><i>2</i><span><b>How did you travel?</b><small data-ans="how"></small></span></button><button type="button" role="tab" id="lpt-wait" aria-controls="lpp-wait" aria-selected="false" tabindex="-1" data-t="wait"><i>3</i><span><b>What are you waiting to see?</b><small data-ans="wait"></small></span></button></div>
+      <fieldset id="lpp-who" role="tabpanel" aria-labelledby="lpt-who"><legend>Who are you with?</legend><div class="ch" data-q="who">
+        <button type="button" data-v="solo" aria-pressed="true">On my own</button>
+        <button type="button" data-v="friends" aria-pressed="false">Partner or friends</button>
+        <button type="button" data-v="kids" aria-pressed="false">Young children</button>
+        <button type="button" data-v="older" aria-pressed="false">Older relatives or a wheelchair user</button>
+      </div></fieldset>
+      <fieldset id="lpp-how" role="tabpanel" aria-labelledby="lpt-how" hidden><legend>How did you travel?</legend><div class="ch how" data-q="how">
+        <button type="button" data-v="car" aria-pressed="true" style="--bm:#00703C"><span class="mc road" aria-hidden="true">Car</span>Car</button>
+        <button type="button" data-v="train" aria-pressed="false" style="--bm:#D74949"><span class="mc trn" aria-hidden="true">Rail</span>Train or local bus</button>
+        <button type="button" data-v="pr" aria-pressed="false" style="--bm:#6950A1"><span class="mc pr" aria-hidden="true">P+R</span>Park and Ride or show shuttle</button>
+        <button type="button" data-v="taxi" aria-pressed="false" style="--bm:#FFD200"><span class="mc taxi" aria-hidden="true">Taxi</span>Taxi or a lift</button>
+        <button type="button" data-v="camp" aria-pressed="false" style="--bm:#32B4AF"><span class="mc walk" aria-hidden="true">Walk</span>Camping or walked in</button>
+      </div></fieldset>
+      <fieldset id="lpp-wait" role="tabpanel" aria-labelledby="lpt-wait" hidden><legend>What are you waiting to see?</legend><div class="ch" data-q="wait">
+        <button type="button" data-v="finale" aria-pressed="true">The finale or the last big jet</button>
+        <button type="button" data-v="nothing" aria-pressed="false">Nothing in particular</button>
+        <button type="button" data-v="after" aria-pressed="false">Aircraft taxiing in and the quiet end</button>
+      </div></fieldset>
+      <div class="lpf"><span id="lpst">Question 1 of 3</span><button type="button" id="lpnx">Next question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <p class="side">Your leaving plan is on the departure board in the panel at the side.</p>
+    <div id="slot-m"></div>
+  </section>
+
+  <section class="s" id="early">
+    <div class="gb" style="--mc:#13293C"><span class="ms" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></span><div><h2>Leaving early or staying late</h2><p>The two ways to beat the rush, and which one I pick</p></div></div>
+    <div class="two">
+      <div class="txt">
+        <p>There are really only two good times to leave an airshow. Before the last display, or a good while after it. The worst time is the ten minutes after the finale, when thousands of people fold their chairs at once and head for the same gates.</p>
+        <p><b>Leaving early</b> works well when you have young children who are flagging, a long drive ahead or a train you cannot miss. Pack up during the second to last display, watch the last one standing near the exit, then walk out. You miss a little of the flying. You also miss most of the queue.</p>
+        <p><b>Staying late</b> is what I do at nearly every show. The static aircraft are still there, the trade stalls are quieter and some shows have aircraft taxiing back in or departing after the flying. Some of the best photographs of the day come in that last hour. By the time I walk back, the car park is half empty.</p>
+        <p>If you do stay for departures, keep the ear defenders handy. Your child's ears are delicate, so try to protect them as much as possible, and a jet spooling up on the taxiway is loud.</p>
+      </div>
+      <figure><img class="zm" src="img/gettinghome/biplanes-after-flying.jpg" alt="Vintage biplanes parked on the grass after the flying with the crowds gone" loading="lazy"><figcaption class="cap">The quiet hour after the flying. Aircraft parked up and room to walk around.</figcaption></figure>
+    </div>
+    <div class="lb2">
+      <div class="brd" style="--bc:#32B4AF"><div class="bh"><b>Leave early if</b><span class="mc walk">Before the finale</span></div><ul><li>You have a train or bus you cannot afford to miss</li><li>The children are tired and the mood is turning</li><li>You face a long drive and started at dawn</li><li>You have seen what you came for</li></ul></div>
+      <div class="brd" style="--bc:#D74949"><div class="bh"><b>Stay late if</b><span class="mc walk">A good while after</span></div><ul><li>You came by car and hate sitting in queues</li><li>You enjoy the static show and photography</li><li>The show has departures after the flying</li><li>You are camping nearby or walking home</li></ul></div>
+    </div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Decide before the finale</h3><span class="sbc walk">Walk</span></div><p><b>I would suggest</b> deciding which one you are doing before the finale starts. The people who get stuck in the worst of it are usually the ones who could not make their minds up and left at exactly the wrong moment.</p></div></div>
+    <div class="nums">
+      <div><b data-cu>10</b><span>minutes after the finale, the worst time to leave</span></div>
+      <div><b data-cu>1</b><span>hour after the finale and the car park is half empty</span></div>
+      <div><b data-cu>20</b><span>extra minutes for the crowds on the walk to the station</span></div>
+      <div><b><em data-cu>30%</em></b><span>phone battery kept for the trip home</span></div>
+    </div>
+  </section>
+
+  <section class="s" id="carparks">
+    <div class="gb" style="--mc:#1D70B8"><span class="ms park" aria-hidden="true">P</span><div><h2>How car parks empty</h2><p>Why it takes so long and what a typical wait looks like</p></div></div>
+    <div class="two rev">
+      <figure><img class="zm" src="img/gettinghome/cars-queue-grass.jpg" alt="Rows of cars waiting to leave a grass car park" loading="lazy"><figcaption class="cap">Grass car parks empty a row at a time. Be patient, the marshals will get to you.</figcaption></figure>
+      <div class="txt">
+        <p>Most airshow car parks are fields. They fill in the morning over three or four hours, and then everyone tries to leave in about thirty minutes. The field exits feed onto country lanes, the lanes feed onto one or two main roads, and the police or marshals often hold traffic so the roads stay safe.</p>
+        <p>So it goes in waves. The rows nearest the exit move first. The rest of the field sits still with engines running, then suddenly moves.</p>
+        <p>In my experience you can expect anything from 30 minutes to an hour and a half to get out of a big show car park if you leave with the crowd. Some shows are worse. Duxford has a long wait because so much traffic goes out onto one junction, and the seafront shows are slow because the town roads reopen and everybody heads for the same few routes. I cover the slowest ones on the <a href="https://www.ukairshowguide.co.uk/first-airshow-on-the-day#leaving" target="_top">On the day</a> guide.</p>
+      </div>
+    </div>
+    <div class="vs">
+      <div><b>3 or 4 hours</b><span>for a field car park to fill in the morning</span></div>
+      <div class="q"><b>About 30 minutes</b><span>for everyone to try to leave it</span></div>
+    </div>
+    <div class="rsg"><span class="pp" aria-hidden="true">P</span><div><b>30 minutes to an hour and a half</b><span>to get out of a big show car park if you leave with the crowd, in my experience</span></div></div>
+    <div class="dbd">
+      <div class="dbd-h"><b>Before you drive out</b><span>Five things that make the car park easier</span><span class="mc park">Parking</span></div>
+      <ol>
+        <li class="key"><div><b>Photograph where you parked</b><p>Take a picture of the row marker or a landmark in the morning. Fields look identical at 18:00, I promise you.</p></div></li>
+        <li><div><b>Park facing the way out if you can</b><p>Follow the marshals, but if you get a choice, reversing in makes leaving quicker and a lot less stressful.</p></div></li>
+        <li><div><b>Keep drinks and snacks in the car</b><p>Something for the queue makes a huge difference, especially with children. A full bottle of water each is my minimum.</p></div></li>
+        <li><div><b>Turn the engine off if you are not moving</b><p>When the field is standing still, there is no point burning fuel. Wind the windows down and wait for the row in front to go.</p></div></li>
+        <li><div><b>Check the roads before you set off</b><p>A quick look at a traffic map tells you whether the motorway is clear or whether a different route home would be better.</p></div></li>
+      </ol>
+    </div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#00703C"><div class="sgn"><h3>Getting there first</h3><span class="sbc road">Car</span></div><p>Where to park and how the roads work on the way in is in the <a href="https://www.ukairshowguide.co.uk/first-airshow-getting-there" target="_top">Getting there</a> guide, and each show page has the exits for that show.</p></div></div>
+  </section>
+
+  <section class="s" id="trains">
+    <div class="gb" style="--mc:#D74949"><span class="ms" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="5" y="3" width="14" height="13"/><path d="M5 10h14M8 20l2-4M16 20l-2-4M9 13h.01M15 13h.01"/></svg></span><div><h2>Last trains and buses</h2><p>Check before you go, screenshot the times and work backwards</p></div></div>
+    <div class="txt s-txt" style="margin-top:24px;max-width:68ch">
+      <p>This is the bit I feel most strongly about. Sunday evening services are often thinner than people expect, and engineering work is usually booked for weekends. The last train home can be a lot earlier than you think, or it can be a rail replacement bus.</p>
+    </div>
+    <p class="say">Check your last train or bus the night before, and again on the morning of the show. <b>Then screenshot it.</b></p>
+    <div class="txt" style="margin-top:24px;max-width:68ch">
+      <p>Signal at a big show is poor once thousands of phones are in one field, and you do not want to be refreshing a journey planner that will not load while the queue for the station builds.</p>
+      <p>Then work backwards. How long is the walk or shuttle to the station? Add twenty minutes for the crowds. That is the time you need to be leaving the crowd line, and it is often before the finale.</p>
+    </div>
+    <div class="wb" aria-label="Work backwards from your last train">
+      <h3>Work backwards</h3>
+      <div class="line"><i></i><span></span><i></i></div>
+      <div class="lab"><div><b>Leave the crowd line</b>Often before the finale</div><div class="mid">Walk or shuttle time<small>plus twenty minutes for the crowds</small></div><div class="rt"><b>Your last train or bus</b>Screenshot it in the morning</div></div>
+    </div>
+    <div class="dbd">
+      <div class="dbd-h"><b>Last departures</b><span>Four checks for the trip home</span><span class="mc trn">Rail</span><span class="mc bus" style="margin-left:0">Bus</span></div>
+      <ol>
+        <li class="key"><div><b>Screenshot the last two departures</b><p>The last one and the one before it. If the last one is cancelled, you want to know what your options were.</p></div></li>
+        <li><div><b>Check for engineering works</b><p>Look at the whole journey home, not just the first train. A replacement bus on the second leg can add an hour.</p></div></li>
+        <li><div><b>Set an alarm on your phone</b><p>When the flying is good, time goes quickly. An alarm for "start walking now" saves a lot of running.</p></div></li>
+        <li><div><b>Buy your ticket before you leave the showground</b><p>Ticket machines at small stations get a queue after a show. Use an app or buy a return in the morning.</p></div></li>
+      </ol>
+    </div>
+    <div class="stns">
+      <div class="stn" style="--op:#00A6E2"><div class="sgn"><h3>Bus passes</h3><span class="mc bus">Bus</span></div><p>In England, the older person's bus pass is free on local buses from 09:30 to 23:00 on weekdays and all day at weekends and on bank holidays, so a Saturday or Sunday show is fine. Scotland and Wales have their own passes, so please check yours before you go.</p></div>
+      <div class="stn" style="--op:#D74949"><div class="sgn"><h3>Times for your show</h3><span class="mc trn">Rail</span></div><p>I keep the stations, buses and shuttles for each show on the Public Transport page. I would advise checking it before you set off, then checking the live times on the day.</p>
+        <div class="tbs"><a class="tbn" style="--tb:#D74949" href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="5" y="3" width="14" height="13"/><path d="M5 10h14M8 20l2-4M16 20l-2-4M9 13h.01M15 13h.01"/></svg></span><span class="tx"><b>Public Transport page</b><small>Trains and buses · Our guide</small></span><span class="go" aria-hidden="true">{{ARROW}}</span></a></div></div>
+    </div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Watch the clock at seafront shows</h3><span class="sbc trn">Rail</span></div><p>The flying often runs into the early evening and the whole town heads for the station at once. If your last train is tight, I would leave before the last display rather than gamble on it.</p></div></div>
+  </section>
+
+  <section class="s" id="shuttles">
+    <div class="gb" style="--mc:#6950A1"><span class="ms pr" aria-hidden="true">P+R</span><div><h2>Shuttles and Park and Ride</h2><p>The queue is longest in the first half hour</p></div></div>
+    <div class="two">
+      <div class="txt">
+        <p>Shuttle buses and Park and Ride are brilliant in the morning. You skip the traffic, get dropped near the gate and walk straight in. In the evening, they have a queue, because every bus fills with the same crowd that just watched the finale.</p>
+        <p>The buses usually keep running for a while after the flying ends, and the queue goes down steadily. Plenty of the smaller shows run a minibus from the nearest station. At RAF Fairford, RIAT ran Park and Ride sites plus a shuttle bus from Swindon.</p>
+      </div>
+      <figure><img class="zm" src="img/gettinghome/queue-hedge.jpg" alt="A long queue of visitors waiting along a hedge at the edge of a field" loading="lazy"><figcaption class="cap">Queues like this clear faster than they look. Give it twenty minutes.</figcaption></figure>
+    </div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#6950A1"><div class="sgn"><h3>Boscombe Down in 2027</h3><span class="sbc pr">P+R</span></div><p><span class="ckt">Awaiting official confirmation</span></p><p>For Boscombe Down in 2027, the organisers say there will be Park and Ride and Rail and Ride services, with free shuttles from Swindon, Salisbury or Andover stations. We are awaiting official confirmation of the sites and times. As soon as it is available, this will be updated, so please check airtattoo.com. Times change every year, so check the show's own website before you go.</p></div></div>
+    <div class="rsg grn"><span class="pp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>If you want a short queue, go <em>before the finale</em> or wait <em>an hour after it</em>.</b><span>If you are happy to queue, bring a drink, keep a layer on and enjoy the chat.</span></div></div>
+    <div class="txt" style="margin-top:24px;max-width:68ch"><p>Unfortunately the weather on the day will be what it will be, so plan accordingly. If it's fresh, dress in layers to keep warm, as standing in a queue at 18:00 can feel a lot colder than sitting in the sun at 14:00.</p></div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#6950A1"><div class="sgn"><h3>The last bus back</h3><span class="sbc pr">P+R</span></div><p><b>I would advise</b> asking the driver in the morning what time the last bus back leaves, and where it goes from. The pickup point at the end of the day is not always where you were dropped off.</p></div></div>
+  </section>
+
+  <section class="s" id="taxis">
+    <div class="gb" style="--mc:#0B0D10"><span class="ms taxi" aria-hidden="true">TAXI</span><div><h2>Taxis and booking ahead</h2><p>Book before the day, and pick a pickup point away from the gate</p></div></div>
+    <div class="txt s-txt" style="margin-top:24px;max-width:68ch">
+      <p>Local taxi firms near an airshow are small. They might have six cars, and on show day every one of them is booked. Waving at a passing cab will not work in a country lane, and ride hailing apps often show nothing at all in rural areas.</p>
+      <p><b>Book your taxi home before the day.</b> Ring the firm a week or two ahead, give them the show name and agree a time and a meeting place. Then ring again on the morning to confirm. If you need a wheelchair accessible car, book even earlier, because most firms only have one or two.</p>
+      <p>Agree a pickup point away from the main gate, such as a pub, a village hall or a named lay by. The roads by the gate are often closed to cars or jammed solid. Walking ten minutes to a quieter spot will save you far more than ten minutes.</p>
+    </div>
+    <div class="stns t3">
+      <div class="stn" style="--op:#FFD200"><div class="sgn"><span class="n">1</span><h3>Book</h3><span class="mc taxi">Taxi</span></div><p>A week or two ahead for a big show. Give the firm the show name, your pickup point and a mobile number.</p></div>
+      <div class="stn" style="--op:#FFD200"><div class="sgn"><span class="n">2</span><h3>Confirm</h3><span class="mc taxi">Taxi</span></div><p>Ring on the morning of the show. Plans change, and a quick call makes sure your car is still on the sheet.</p></div>
+      <div class="stn" style="--op:#FFD200"><div class="sgn"><span class="n">3</span><h3>Be flexible</h3><span class="mc taxi">Taxi</span></div><p>Ask for a time an hour after the finale. The driver gets through the traffic easier, and you get a quieter walk out.</p></div>
+    </div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#FFD200"><div class="sgn"><h3>Taxis for your show</h3><span class="sbc taxi">Taxi</span></div><p>Where I have found local firms, including wheelchair accessible ones, they are listed in the Getting there part of each show page on <a href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Featured Airshows</a>.</p></div></div>
+  </section>
+
+  <section class="s" id="meet">
+    <div class="gb" style="--mc:#0E7C78"><span class="ms" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><h2>Meeting points and phone battery</h2><p>If the group splits up on the way out</p></div></div>
+    <div class="two rev">
+      <figure><img class="zm" src="img/gettinghome/crowd-line-end.jpg" alt="A busy crowd line with chairs, bags and visitors standing at the fence" loading="lazy"><figcaption class="cap">At the end of the day everyone stands up at once. It is easy to lose each other.</figcaption></figure>
+      <div class="txt">
+        <p>Groups tend to split on the way out. Someone goes for a last toilet trip, someone else wants one more look at the stalls, and suddenly you are four people in four places with no signal.</p>
+        <p><b>Agree a meeting point for going home as well as one for the day.</b> Make it something fixed and easy to find near your exit, like a named gate, a numbered car park sign or a big static aircraft that is not moving. Agree a time too. "The blue gate at 18:15" works far better than "see you by the car".</p>
+        <p>Children should know the plan as well. I would suggest writing your mobile number on their arm or a wristband, and telling them to find a steward or a first aid tent if they get lost. Stewards deal with this every show and they are very good at it.</p>
+      </div>
+    </div>
+    <div class="tiles t2">
+      <div class="tile"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="7" y="2" width="10" height="20"/><path d="M10 6h4M10 18h4M10 14h4v-4h-4z"/></svg></span><h3>Phone battery</h3><p>Your phone is your ticket, your map, your train times and your torch. Photos, videos and searching for a signal all drain it fast. I keep at least 30% for the trip home, turn the brightness down after lunch and pack a charged power bank. The <a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack" target="_top">What to pack</a> guide has more on that.</p></div>
+      <div class="tile"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>If the signal goes</h3><p>Texts often get through when calls and data will not. Send a short text with where you are, then stay put at the meeting point rather than walking about looking for each other.</p></div>
+    </div>
+  </section>
+
+  <section class="s" id="children">
+    <div class="gb" style="--mc:#0E7C78"><span class="ms" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/></svg></span><div><h2>Tired children</h2><p>The walk back is the hardest part of their day</p></div></div>
+    <div class="txt s-txt" style="margin-top:24px;max-width:68ch">
+      <p>Children love to see the Red Arrows and the big jets. They do not love the walk back to a field a mile away at the end of a hot day. That walk is often when the tears start, so I would plan for it the same way you plan for the morning.</p>
+      <p>A folding trolley or a pushchair is worth its weight on the way out. It carries the chairs in the morning and a sleepy child in the evening. Keep one snack hidden for the walk back. Honestly, it works.</p>
+    </div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#00703C"><div class="sgn"><h3>Leave before the finale</h3><span class="sbc road">Car</span></div><p><b>If your little ones are flagging by mid afternoon, this might work for your family:</b> leave before the finale, let them watch the last display from near the exit, and be on the road before the rush. You have still had a great day, and nobody has a meltdown in a car park queue.</p></div></div>
+    <ol class="stp">
+      <li><div><b>Change them into something comfy for the drive</b><p>A clean top and a pair of soft trousers in the car turns a long drive into a nap.</p></div></li>
+      <li><div><b>Toilet before you leave the showground</b><p>The car park queue is no place to find out someone needs to go. Make it the last stop on the way out.</p></div></li>
+      <li><div><b>Something for the queue</b><p>A tablet, a book or a game kept back for the journey. Children who have been looking up at the sky all day are happy to look down at a screen for a bit.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="s" id="driving">
+    <div class="gb" style="--mc:#00703C"><span class="ms road" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M5 16l5.3-3M19 16l-5.3-3"/></svg></span><div><h2>Driving when you are tired</h2><p>A long day in the sun, then a long drive home</p></div></div>
+    <div class="two">
+      <div class="txt">
+        <p>This is the bit people underestimate. You were up at five, you have been on your feet in the sun or the wind for ten hours, and now you have two or three hours of motorway in front of you. That is a lot.</p>
+        <p>The Highway Code recommends a break of at least 15 minutes after every two hours of driving. If you feel sleepy, stop somewhere safe. Never on the hard shoulder of a motorway. A caffeine drink and a short nap of about 15 minutes help, but they only buy you a little time.</p>
+        <p><b>If you can, share the driving, or let someone who did not drive there take the wheel.</b> And keep drinking water through the afternoon, because being dried out makes tiredness a lot worse.</p>
+      </div>
+      <figure><img class="zm" src="img/gettinghome/airfield-road-walk.jpg" alt="Visitors walking out along an airfield road at the end of the show" loading="lazy"><figcaption class="cap">It has been a long day. Be honest with yourself about how tired you are.</figcaption></figure>
+    </div>
+    <div class="rsg"><span class="pp" aria-hidden="true">15</span><div><b>A break of at least 15 minutes after every two hours of driving</b><span>What the Highway Code recommends</span></div></div>
+    <div class="sbxs"><div class="sbx" style="--op:#00703C"><div class="sgn"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M17 2L32 28H2z" fill="#fff" stroke="#D74949" stroke-width="4" stroke-linejoin="miter"/><path d="M17 11v8M17 22v2" stroke="#13293C" stroke-width="2.6"/></svg><h3>Signs to pull over</h3><span class="sbc road">Car</span></div><p>Yawning a lot, heavy eyes, drifting in the lane or not remembering the last few miles. If you notice any of those, find the next services or a safe place to stop. Do not push on to get home.</p></div><div class="sbx" style="--op:#00703C"><div class="sgn"><h3>Drive home in the morning</h3><span class="sbc road">Car</span></div><p><b>How about this.</b> If you live a long way from the show, book a room nearby for the night and drive home in the morning. Camping is another option and you skip the car park altogether. The <a href="https://www.ukairshowguide.co.uk/camping-at-airshows" target="_top">camping guide</a> covers that.</p></div></div>
+  </section>
+
+  <section class="s" id="missed">
+    <div class="gb" style="--mc:#D74949"><span class="ms" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg></span><div><h2>If you miss the last train</h2><p>Stay calm, it happens, and there is usually a way home</p></div></div>
+    <div class="txt s-txt" style="margin-top:24px;max-width:68ch">
+      <p>It happens to plenty of people, so please do not panic. What you do next depends on why you missed it.</p>
+    </div>
+    <div class="stns">
+      <div class="stn" style="--op:#D74949"><div class="sgn"><h3>Late or cancelled train</h3><span class="mc trn">Rail</span></div><p><b style="color:var(--ink)">If an earlier train was late or cancelled</b> and that made you miss your last connection, speak to the station staff or ring the train company. The train companies are expected to get stranded passengers to their destination, sometimes with a bus or a taxi, or find them somewhere to stay. Keep your ticket and any receipts.</p></div>
+      <div class="stn" style="--op:#F2B233"><div class="sgn"><h3>Simply missed it</h3></div><p><b style="color:var(--ink)">If you simply missed it</b>, because the queue was long or the finale ran late, it is down to you to get home. That is when a bit of planning in the morning pays off.</p></div>
+    </div>
+    <div class="dbd">
+      <div class="dbd-h"><b>Missed the last train</b><span>What to do next</span><span class="mc trn">Rail</span></div>
+      <ol>
+        <li class="key"><div><b>Check for a later route</b><p>Sometimes a different station or a bus to a bigger town gets you onto a later train. Station staff know these well, so ask.</p></div></li>
+        <li><div><b>Ring a local taxi firm</b><p>Have two or three numbers saved before the day. A taxi to a bigger station with later trains can cost far less than a taxi all the way home.</p></div></li>
+        <li><div><b>Look for a room nearby</b><p>On a show weekend rooms go quickly, but late cancellations do come up. A night in a local pub or a budget hotel is better than a two hour taxi.</p></div></li>
+        <li><div><b>Let someone know</b><p>Text family with your plan and how much battery you have left. Then keep your phone for calls.</p></div></li>
+      </ol>
+    </div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#FFD200"><div class="sgn"><h3>Numbers to save</h3><span class="sbc taxi">Taxi</span></div><p><b>I would recommend</b> saving the number of a local taxi firm and the nearest hotel in your phone before you leave home. You will probably never use them. If you do, you will be very glad you did.</p></div></div>
+    <div class="tbs">
+      <a class="tbn" style="--tb:#D74949" href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="5" y="3" width="14" height="13"/><path d="M5 10h14M8 20l2-4M16 20l-2-4M9 13h.01M15 13h.01"/></svg></span><span class="tx"><b>Public Transport page</b><small>Trains and buses · Our guide</small></span><span class="go" aria-hidden="true">{{ARROW}}</span></a>
+      <a class="tbn" style="--tb:#00703C" href="https://www.ukairshowguide.co.uk/first-airshow-getting-there" target="_top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD200" stroke-width="1.8" stroke-linecap="square"><path d="M5 16V11l2-4h10l2 4v5"/><path d="M3 16h18v3H3zM7 13h.01M17 13h.01"/></svg></span><span class="tx"><b>Getting there</b><small>Roads and parking · Our guide</small></span><span class="go" aria-hidden="true">{{ARROW}}</span></a>
+    </div>
+  </section>
+</main>
+
+<aside class="rail" id="slot-r">
+  <section class="lp" id="lp" aria-label="Your leaving plan">
+    <div class="sgh" id="lpsg"><span class="ms" id="lpms" aria-hidden="true"></span><div><h2>Your leaving plan</h2><p>From your three answers. It stays on this device.</p></div></div>
+    <div class="ans" id="lpa"></div>
+    <div class="lpr" aria-live="polite">
+      <div class="rh"><span>Your leaving plan</span><span id="lpm"></span></div>
+      <div id="lpo"></div>
+    </div>
+    <div class="sbxs t1 lpn"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Times for your show</h3><span class="sbc trn">Rail</span></div><p>Stations, buses and shuttles for each show are on the <a href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top">Public Transport page</a>. Please check them before you go.</p></div></div>
+    <div class="go"><a class="b sec" href="#plan">Change my answers {{ARROW}}</a></div>
+  </section>
+</aside>
+</div>
+
+<section class="kr" aria-label="Previous and next guide"><div class="w">
+  <div class="nxp">
+    <a class="pv" href="https://www.ukairshowguide.co.uk/first-airshow-on-the-day" target="_top"><small>Previous guide</small><b>{{ARROW}}On the day</b></a>
+    <a class="nt" href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top"><small>Next guide</small><b>Public transport {{ARROW}}</b></a>
+  </div>
+</div></section>
+
+<section class="view" aria-label="Our view"><div class="w">
+  <div>
+    <p class="tag">Our view</p>
+    <h2>Make the call before the finale and stick to it.</h2>
+    <p class="in">Sitting in a field with the engine off for an hour is nobody's idea of fun, and neither is running for a train with a camera bag. Make the call before the finale and stick to it. For me that usually means staying an hour, wandering the static line and driving out of a half empty field. With tired children or a tight train, going early is just as good a choice.</p>
+    <div class="tbs">
+      <a class="tbn" style="--tb:#D74949" href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="5" y="3" width="14" height="13"/><path d="M5 10h14M8 20l2-4M16 20l-2-4M9 13h.01M15 13h.01"/></svg></span><span class="tx"><b>Public transport</b><small>Trains and buses · Our guide</small></span><span class="go" aria-hidden="true">{{ARROW}}</span></a>
+      <a class="tbn" style="--tb:#00703C" href="https://www.ukairshowguide.co.uk/first-airshow-getting-there" target="_top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD200" stroke-width="1.8" stroke-linecap="square"><path d="M5 16V11l2-4h10l2 4v5"/><path d="M3 16h18v3H3zM7 13h.01M17 13h.01"/></svg></span><span class="tx"><b>Getting there</b><small>Roads and parking · Our guide</small></span><span class="go" aria-hidden="true">{{ARROW}}</span></a>
+    </div>
+  </div>
+  <div>
+    <h3>Useful links</h3>
+    <ul class="ul">
+      <li><a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top">Planning guides {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top">Public transport {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-getting-there" target="_top">Getting there {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-on-the-day" target="_top">On the day {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack" target="_top">What to pack {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/camping-at-airshows" target="_top">Camping at airshows {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Featured Airshows {{ARROW}}</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div class="small" style="padding-top:0"><p>The UK’s independent airshow guide. The Big Guide to UK Airshows is not affiliated with individual airshow organisers unless expressly stated. Arrangements, prices, aircraft, parking and facilities change from year to year, so please check the official airshow website before you travel.</p></div>
+</div></footer>
+
+<div class="pbar" id="pbar"><p><span>Your leaving plan</span><b id="pbt"></b></p><a class="b pri" href="#plan">Change {{ARROW}}</a></div>
+
+<script>
+{
+/* All text is from the live Getting home page. The leaving plan is the page's "When should I leave?" picker,
+   word for word; the answers are kept on this device (the page before did not save them). */
+const $ = i => document.getElementById(i);
+const store = {get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+document.querySelectorAll('.brd li').forEach(li => { li.innerHTML = TICK + `<span>${esc(li.textContent.trim())}</span>`; });
+
+const KEY = 'home-b-leave';
+const OPT = {who: ['solo', 'friends', 'kids', 'older'], how: ['car', 'train', 'pr', 'taxi', 'camp'], wait: ['finale', 'nothing', 'after']};
+const saved = store.get(KEY) || {};
+const state = {who: 'solo', how: 'car', wait: 'finale'};
+Object.keys(OPT).forEach(k => { if (OPT[k].includes(saved[k])) state[k] = saved[k]; });
+
+/* the sign for each way home */
+const MODE = {
+  car: {c: '#00703C', t: 'Car', cls: 'road', s: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 16V11l2-4h10l2 4v5"/><path d="M3 16h18v3H3zM7 13h.01M17 13h.01"/></svg>'},
+  train: {c: '#D74949', t: 'Rail', cls: 'trn', s: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="5" y="3" width="14" height="13"/><path d="M5 10h14M8 20l2-4M16 20l-2-4M9 13h.01M15 13h.01"/></svg>'},
+  pr: {c: '#6950A1', t: 'P+R', cls: 'pr', s: 'P+R'},
+  taxi: {c: '#0B0D10', t: 'Taxi', cls: 'taxi', s: 'TAXI'},
+  camp: {c: '#13293C', t: 'Walk', cls: 'walk', s: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="13" cy="4" r="1.8"/><path d="M11 8l-3 4 3 1 1 8M12 9l3 4h3M11 13l-3 8"/></svg>'}
+};
+
+function plan(s) {
+  let h = '', lead = '', steps = [];
+  if (s.how === 'camp') {
+    h = 'No rush. <em>Enjoy the quiet end</em>';
+    lead = 'You have the best seat in the house for the end of the day. Nobody needs to hurry anywhere.';
+    steps = ['Stay for the finale and anything that departs afterwards.', 'Wander the static show and the stalls while the car parks empty.', 'Head back when you are ready, not when everyone else is.'];
+  } else if (s.how === 'train') {
+    if (s.wait === 'finale') { h = 'Check the finale fits <em>your last train</em>';
+      lead = 'Look at the finish time and your last train side by side. If the gap is under an hour, I would advise watching the second to last display and then going.'; }
+    else if (s.wait === 'after') { h = 'Stay late only if <em>a later train runs</em>';
+      lead = 'The quiet end of the day is lovely, but it is no good if the last train has gone. Only stay on if there is a service at least an hour after the finale.'; }
+    else { h = 'Leave before the finale and <em>beat the platform crowd</em>';
+      lead = 'With nothing to wait for, you can walk out during the last display and be on a quiet platform before the rush arrives.'; }
+    steps = ['Screenshot your last two trains or buses in the morning.', 'Work backwards: walk or shuttle time plus twenty minutes for crowds.', 'Set a phone alarm for the time you need to start walking.'];
+  } else if (s.how === 'pr') {
+    if (s.wait === 'finale') { h = 'Watch the finale, then <em>wait out the first rush</em>';
+      lead = 'The bus queue is longest in the first half hour after the flying ends. Have a look round the stalls, grab a drink, then join the queue once it has shrunk.'; }
+    else if (s.wait === 'after') { h = 'Stay late and <em>take a quiet bus</em>';
+      lead = 'This will work well for you. By the time the aircraft are parked up the queue is short, but check the time of the last bus back first.'; }
+    else { h = 'Go before the finale for <em>an empty bus</em>';
+      lead = 'If you are not waiting for anything, catching a bus during the last display is the quickest way back to your car.'; }
+    steps = ['Ask in the morning when the last bus back leaves.', 'Check where the evening pickup point is, as it can move.', 'Keep a warm layer for the queue.'];
+  } else if (s.how === 'taxi') {
+    h = 'Book your pickup <em>for an hour after the finale</em>';
+    lead = s.wait === 'nothing' ? 'If you would rather go early, book a pickup during the last display instead. Either way, avoid the ten minutes after the finale, when the roads by the gate are jammed.' : 'The roads around the gate are jammed straight after the flying. A pickup an hour later is easier for your driver and for you.';
+    steps = ['Book a week or two ahead and confirm on the morning.', 'Pick a meeting point away from the main gate, like a pub or village hall.', 'Save two other taxi numbers in case your car is held up.'];
+  } else {
+    if (s.wait === 'nothing') { h = 'Leave during <em>the last display</em>';
+      lead = 'Pack up during the second to last display, watch the last one standing near the exit and be out of the field before the rush.'; }
+    else if (s.wait === 'after') { h = 'Stay an hour and <em>drive out easy</em>';
+      lead = 'This is what I do. Watch the aircraft taxi in, walk the static show, then stroll back to a half empty car park.'; }
+    else { h = 'Watch the finale, <em>then stay an hour</em>';
+      lead = 'There is no point rushing for the car straight after the finale. You will only sit still in the field. Give it an hour and you drive straight out.'; }
+    steps = ['Photograph where you parked in the morning.', 'Keep drinks and snacks in the car for the queue.', 'Check a traffic map before you set off for home.'];
+  }
+  let extra = '';
+  if (s.who === 'kids') {
+    if (s.how === 'car' && s.wait === 'finale') { h = 'Watch the finale from <em>near the exit</em>'; lead = 'With little ones, the walk back and the queue are the hard part. Move your chairs nearer the exit for the last display, then go straight after the finale, or stay an hour if they still have energy.'; }
+    extra = 'Your child’s ears are delicate, so try to protect them as much as possible, especially if anything departs after the show. Toilet stop before you leave, and keep one snack hidden for the walk back.';
+  } else if (s.who === 'older') {
+    extra = 'The walk back is often longer than it felt in the morning. I would suggest leaving a little earlier, or waiting until the crowds have gone so you can take it slowly. If you need accessible parking or transport, check the show page for where it is.';
+  } else if (s.who === 'friends') {
+    extra = 'Agree a meeting point and a time for going home, not just for the day. Groups split up on the way out more than at any other time.';
+  } else {
+    extra = 'On your own you can be flexible. Keep 30% on your phone for the trip home and you can change the plan as the day goes.';
+  }
+  return {h, lead, steps, extra};
+}
+
+const groups = [...$('lpq').querySelectorAll('.ch')];
+function draw() {
+  groups.forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === state[g.dataset.q])));
+  const p = plan(state), m = MODE[state.how];
+  /* h holds only the fixed headings above, with <em> for the highlighted words */
+  $('lpo').innerHTML = `<h3>${p.h}</h3><p>${esc(p.lead)}</p><ol>${p.steps.map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ol><p class="ex">${esc(p.extra)}</p>`;
+  $('lpms').innerHTML = m.s;
+  $('lpms').className = 'ms' + (state.how === 'taxi' ? ' taxi' : state.how === 'pr' ? ' pr' : state.how === 'car' ? ' road' : '');
+  $('lpms').style.setProperty('--mc', m.c);
+  $('lpsg').style.setProperty('--bm', state.how === 'taxi' ? '#FFD200' : m.c);
+  const lab = (q) => { const b = groups.find(g => g.dataset.q === q).querySelector(`[data-v="${state[q]}"]`); return b.lastChild.textContent.trim(); };
+  $('lpa').innerHTML = `<span class="mc ${m.cls}">${esc(lab('how'))}</span><span>${esc(lab('who'))}</span><span>${esc(lab('wait'))}</span>`;
+  $('lpm').textContent = m.t;
+  $('pbt').textContent = $('lpo').querySelector('h3').textContent;
+  store.set(KEY, state);
+}
+/* the three questions are tabs: one shows at a time, and picking an answer moves on to the next */
+const ORDER = ['who', 'how', 'wait'];
+const tabs = [...$('lpq').querySelectorAll('[role=tab]')];
+let tabAt = 'who';
+function showTab(q, focus) {
+  tabAt = q;
+  tabs.forEach(t => { const on = t.dataset.t === q; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $('lpp-' + t.dataset.t).hidden = !on; if (on && focus) t.focus(); });
+  const i = ORDER.indexOf(q);
+  $('lpst').textContent = `Question ${i + 1} of 3`;
+  $('lpnx').hidden = i === ORDER.length - 1;
+}
+function answers() {
+  document.querySelectorAll('#lpq [data-ans]').forEach(sm => { const b = groups.find(g => g.dataset.q === sm.dataset.ans).querySelector(`[data-v="${state[sm.dataset.ans]}"]`); sm.textContent = b ? b.lastChild.textContent.trim() : ''; });
+}
+tabs.forEach(t => {
+  t.addEventListener('click', () => showTab(t.dataset.t));
+  t.addEventListener('keydown', e => {
+    const i = ORDER.indexOf(t.dataset.t);
+    if (e.key === 'ArrowRight') { e.preventDefault(); showTab(ORDER[(i + 1) % 3], true); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); showTab(ORDER[(i + 2) % 3], true); }
+  });
+});
+$('lpnx').addEventListener('click', () => { const i = ORDER.indexOf(tabAt); if (i < ORDER.length - 1) showTab(ORDER[i + 1]); });
+groups.forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state[g.dataset.q] = b.dataset.v; draw(); answers();
+  const i = ORDER.indexOf(g.dataset.q);
+  if (i < ORDER.length - 1) setTimeout(() => showTab(ORDER[i + 1]), 260);
+}));
+answers();
+draw();
+
+/* on narrow screens the plan sits under the questions */
+const mq = matchMedia('(max-width:1056px)');
+function place() { (mq.matches ? $('slot-m') : $('slot-r')).appendChild($('lp')); }
+mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+place();
+
+/* phone bar */
+const bar = $('pbar'); let past = false, over = false;
+const up = () => bar.classList.toggle('on', past && !over);
+new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; up(); }).observe(document.querySelector('.hero'));
+new IntersectionObserver(e => { over = e.some(x => x.isIntersecting); up(); }).observe($('plan'));
+}
+</script>
+<script>
+{{MOTION_JS}}
+</script>
+<script>{{TRANSPORT_CLEAN_JS}}</script>
+</body>
+</html>

@@ -87,7 +87,7 @@ td a.lk svg{width:15px;height:15px}
 .qb button{all:unset;cursor:pointer;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
 .qb button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .qb i{display:block;background:var(--l2);transition:background .2s}
-.qb button:hover i{background:var(--line-s)}
+
 .qb button[aria-pressed=true] i{background:var(--red)}
 .ql{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:8px;text-align:center;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
 .ql span[aria-current]{font-weight:700;color:var(--red)}
@@ -111,7 +111,7 @@ td a.lk svg{width:15px;height:15px}
 /* lunch panel */
 .cab{display:grid;gap:2px;padding:16px 20px 0}
 .cab button{all:unset;cursor:pointer;display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:12px;background:var(--l1);align-items:start}
-.cab button:hover{background:var(--l2)}
+
 .cab button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
 .cab button i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-s);margin-top:2px}
 .cab button[aria-pressed=true]{background:#E1F4F3}
@@ -122,6 +122,7 @@ td a.lk svg{width:15px;height:15px}
 .cmp{padding:16px 20px 0}
 .cmp .r{display:grid;grid-template-columns:110px minmax(0,1fr) 64px;gap:10px;align-items:center;padding:6px 0;font-size:15px}
 .cmp .r i{display:block;height:20px}
+.cmp .r span{font-weight:600;color:var(--ink)}
 .cmp .r b{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
 .cmp .home i{background:var(--teal-ink)}.cmp .site i{background:var(--red)}
 .cnote{padding:12px 20px 20px;font-size:14px;color:var(--mute);line-height:1.45}
@@ -163,10 +164,10 @@ td a.lk svg{width:15px;height:15px}
       <p class="lead" style="margin-top:14px">There is a smell at every airshow I go to. Bacon rolls and fresh coffee drifting across the grass at 8am, with a hint of jet fuel on the breeze. Here is how I make the most of it without spending a fortune or missing the flying.</p>
     </div>
     <dl class="kf">
-      <div><dt>Burger from</dt><dd>£6</dd></div>
-      <div><dt>Pizza</dt><dd>£12 to £15</dd></div>
-      <div><dt>Coffee</dt><dd>£3.50 to £4.80</dd></div>
-      <div><dt>Busiest time</dt><dd>12:00 to 14:00</dd></div>
+      <div><dt>Burger from</dt><dd data-cu>£6</dd></div>
+      <div><dt>Pizza</dt><dd data-cu>£12 to £15</dd></div>
+      <div><dt>Coffee</dt><dd data-cu>£3.50 to £4.80</dd></div>
+      <div><dt>Busiest time</dt><dd><b>12:00 to 14:00</b></dd></div>
     </dl>
     <p style="font-size:14px;color:var(--mute);margin-top:-12px">Typical prices I have seen at shows, not official ones.</p>
     <div class="acts">
@@ -186,8 +187,9 @@ td a.lk svg{width:15px;height:15px}
     <h2>Part of what makes the day</h2>
     <div class="quote">
       <div><blockquote>Some of my best airshow memories have a cup of tea in them. Standing at the fence on a cold morning, hands wrapped round a flask, waiting for the first engine to start. Or sharing a bag of chips on the grass while the Red Arrows paint the sky. The food is never the main event, but it is part of what makes the day feel special.</blockquote><cite>Jack</cite></div>
-      <img src="img/food/riat-crowd-line.jpg" alt="Rows of picnic chairs and families along the crowd line at RIAT">
+      <img class="zm" src="img/food/riat-crowd-line.jpg" alt="Rows of picnic chairs and families along the crowd line at RIAT">
     </div>
+    <div class="nums" id="fnums"></div>
   </section>
 
   <section class="s" id="own">
@@ -195,10 +197,10 @@ td a.lk svg{width:15px;height:15px}
     <p class="in">Yes. Most shows in my guide say you can bring your own food, and it’s one of the cheapest ways to eat on the day. Pack what you like and keep a bit back for one treat from the vans.</p>
     <div class="two">
       <div class="txt">
-        <p>Leave the barbecue at home, as most shows ban them. If you are camping on site, please check the show’s official website to see if they are allowed at the campsite.</p>
+        <p class="note warn" style="margin-top:0"><b>Leave the barbecue at home</b>, as most shows ban them. If you are camping on site, please check the show’s official website to see if they are allowed at the campsite.</p>
         <p>Most of the seafront shows are free to get into, which leaves a bit more for chips.</p>
       </div>
-      <img src="img/food/family-picnic-rug.jpg" alt="A family laying out a tartan picnic rug beside their folding chairs at the airshow crowd line" loading="lazy">
+      <img class="zm" src="img/food/family-picnic-rug.jpg" alt="A family laying out a tartan picnic rug beside their folding chairs at the airshow crowd line" loading="lazy">
     </div>
     <h3 style="margin-top:40px">Food rules at each show</h3>
     <div class="ctl">
@@ -215,7 +217,7 @@ td a.lk svg{width:15px;height:15px}
 
   <section class="s" id="bag">
     <h2>Baggage allowance</h2>
-    <p class="in">Most of the shows are happy for you to bring a picnic, and honestly it is one of the nicest and cheapest ways to spend the day. Just please don't bring in prohibited items like metal knives or gas canisters. A plastic knife does the job just as well.</p>
+    <p class="in">Most of the shows are happy for you to bring a picnic, and honestly it is one of the nicest and cheapest ways to spend the day. Just please don't bring in prohibited items like metal knives or gas canisters. A plastic knife does the job just as well. The full list of what gets through the gate is in my <a href="https://www.ukairshowguide.co.uk/airshow-security" target="_top">security and bag searches guide</a>.</p>
     <div class="bag" id="bagt"></div>
   </section>
 
@@ -229,7 +231,7 @@ td a.lk svg{width:15px;height:15px}
         <div><dt>At your pitch</dt><dd>Park it out of the walkways so people can get past.</dd></div>
         <div><dt>Before you go</dt><dd>Check your show’s own rules before you bring one, as some limit size or luggage.</dd></div>
       </dl>
-      <img src="img/food/trolley-cool-box.jpg" alt="A grey folding trolley loaded with a cool box and a rucksack, parked behind a folding chair at the crowd line" loading="lazy">
+      <img class="zm" src="img/food/trolley-cool-box.jpg" alt="A grey folding trolley loaded with a cool box and a rucksack, parked behind a folding chair at the crowd line" loading="lazy">
     </div>
   </section>
 
@@ -240,7 +242,7 @@ td a.lk svg{width:15px;height:15px}
       <div><dt>Spread the ice out</dt><dd>Put ice or frozen gel packs all the way through the cool box, not just underneath. Frozen drinks help too.</dd></div>
       <div><dt>Find some shade</dt><dd>Keep the box out of direct sun for as long as you can.</dd></div>
       <div><dt>Keep the lid shut</dt><dd>Every time you open it the cold gets out. If you have two bags, put drinks in one and chilled food in the other.</dd></div>
-      <div><dt>Know when to bin it</dt><dd>Chilled food that has been warm for four hours or more may not be safe. In very hot weather, eat it within two hours of it leaving the cold.</dd></div>
+      <div class="warn"><dt>Know when to bin it</dt><dd>Chilled food that has been warm for four hours or more may not be safe. In very hot weather, eat it within two hours of it leaving the cold.</dd></div>
     </dl>
     <p class="src">From the <a href="https://www.gov.uk/government/publications/keeping-food-safe-on-a-picnic" target="_blank" rel="noopener">Food Standards Agency picnic advice</a>.</p>
   </section>
@@ -249,11 +251,13 @@ td a.lk svg{width:15px;height:15px}
     <h2>Free water</h2>
     <p class="in">Bring a bottle you can refill. A bottle of water is £2 to £3 from the vans, so filling your own soon adds up.</p>
     <div class="two">
-      <dl class="sl">
+      <div><dl class="sl">
         <div><dt>Where to fill up</dt><dd>The Air Tattoo, Duxford, Eastbourne, Swansea and Ayr all say they have free water points. Ask a steward if you can’t see one.</dd></div>
         <div><dt>On a hot day</dt><dd>Drink more than usual and keep to the shade between 11am and 3pm where you can. That is the <a href="https://www.nhs.uk/live-well/seasonal-health/heatwave-how-to-cope-in-hot-weather/" target="_blank" rel="noopener">NHS advice</a>.</dd></div>
       </dl>
-      <img src="img/food/water-station.jpg" alt="A tall white flag marking the water station at the Cosford air show" loading="lazy">
+        <div class="vs"><div class="free"><b>Free</b><span>refill points at five shows</span></div><div><b data-cu>£2 to £3</b><span>a bottle of water from the vans</span></div></div>
+      </div>
+      <img class="zm" src="img/food/water-station.jpg" alt="A tall white flag marking the water station at the Cosford air show" loading="lazy">
     </div>
   </section>
 
@@ -273,14 +277,14 @@ td a.lk svg{width:15px;height:15px}
       <div class="gate">Gate</div>
     </div>
     <p class="tnote">An example layout. Every show is a little different, so have a look at the site map when you arrive.</p>
-    <img src="img/food/food-vans.jpg" alt="A burger stand, an ice cream van and more food vans in a row on the grass at Little Gransden" loading="lazy" style="margin-top:24px;width:100%;aspect-ratio:8/3;object-fit:cover">
+    <img class="zm" src="img/food/food-vans.jpg" alt="A burger stand, an ice cream van and more food vans in a row on the grass at Little Gransden" loading="lazy" style="margin-top:24px;width:100%;aspect-ratio:8/3;object-fit:cover">
   </section>
 
   <section class="s" id="menu">
     <h2>The in-flight menu</h2>
     <p class="in">These are typical prices I have seen at shows, not official ones. They are much the same wherever I go, even at the smaller shows, so I would plan your budget around them.</p>
     <div class="rng" id="rng"></div>
-    <img src="img/food/food-stalls.jpg" alt="Visitors at a drinks stall with takeaway cups and chalkboard menus, with food vans behind, at Shuttleworth" loading="lazy" style="margin-top:32px;width:100%;aspect-ratio:7/3;object-fit:cover">
+    <img class="zm" src="img/food/food-stalls.jpg" alt="Visitors at a drinks stall with takeaway cups and chalkboard menus, with food vans behind, at Shuttleworth" loading="lazy" style="margin-top:32px;width:100%;aspect-ratio:7/3;object-fit:cover">
   </section>
 
   <section class="s" id="special">
@@ -315,7 +319,7 @@ td a.lk svg{width:15px;height:15px}
 
   <section class="s" id="lunch">
     <h2>Choose your cabin</h2>
-    <p class="in">There is no wrong way to do it. Some days I go full economy with a flask and sandwiches, other days I treat myself. If you are going on your own, have a think first. Leaving your camera gear at your pitch is risky, and carrying it all to the food vans is a pain, so for solo visitors a packed lunch is always the easier choice. That was a lesson I learnt the hard way this year, visiting shows to build this website.</p>
+    <p class="in">There is no wrong way to do it. Some days I go full economy with a flask and sandwiches, other days I treat myself. If you are going on your own, have a think first. Leaving your camera gear at your pitch is risky, and carrying it all to the food vans is a pain, so for solo visitors a packed lunch is always the easier choice. That was a lesson I learnt the hard way last season, visiting shows to build this website.</p>
     <p class="side">Add your passengers in the panel at the side to see what each cabin costs.</p>
     <div id="slot-m"></div>
   </section>
@@ -347,10 +351,10 @@ td a.lk svg{width:15px;height:15px}
     <p>I would advise flying economy for lunch and first class for one little treat. You will spend less, queue less, and be right there at the fence when the next display starts.</p>
     <div class="acts">
       <a class="b pri" href="https://www.ukairshowguide.co.uk/visitorplanningguides">Back to visitor planning guides {{ARROW}}</a>
-      <a class="b inv" href="https://www.ukairshowguide.co.uk/air-shows-guides">Find your airshow {{ARROW}}</a>
+      <a class="b inv" href="https://www.ukairshowguide.co.uk/air-shows-guides">Featured Airshows {{ARROW}}</a>
     </div>
   </div>
-  <img src="img/food/hurricanes-deckchairs.jpg" alt="Two Hawker Hurricanes parked behind a crowd of visitors in deckchairs at Little Gransden" loading="lazy">
+  <img class="zm" src="img/food/hurricanes-deckchairs.jpg" alt="Two Hawker Hurricanes parked behind a crowd of visitors in deckchairs at Little Gransden" loading="lazy">
 </div></section>
 
 <footer><div class="w">
@@ -383,10 +387,10 @@ const BAG = [
   ['Not allowed', 'no', '#D74949', ['Metal knives', 'Gas canisters, stoves and camping kettles', 'Barbecues, even disposables', 'Open flames', 'Selling food without permission']]
 ];
 const MENU = [
-  ['Hot food', 'nothing beats a bacon roll at 8am', '#D74949', [['Bacon roll', 5, 7], ['Beef burger', 6, 10], ['Hot dog', 5, 8], ['Loaded fries', 8, 11], ['Wood fired pizza', 12, 15], ['Fish and chips', 12, 16]]],
-  ['Hot drinks', 'the first coffee is always the best', '#13293C', [['Tea', 2.5, 3.5], ['Americano', 3.5, 4], ['Latte', 3.8, 4.8], ['Hot chocolate', 3.8, 4.5]]],
-  ['Cold drinks', 'you will need more than you think', '#0E7C78', [['Bottled water', 2, 3], ['Can of pop', 2, 3], ['Smoothie', 4.5, 6], ['Pint', 6, 8]]],
-  ['Sweet treats', 'worth every penny on a hot day', '#6950A1', [['Ice cream', 4, null], ['Doughnuts', 4, 6], ['Churros', 5, 7], ['Slushie', 3, 4.5]]]
+  ['Hot food', 'nothing beats a bacon roll at 8am', '#D74949', 'Crew pick', [['Bacon roll', 5, 7], ['Beef burger', 6, 10], ['Hot dog', 5, 8], ['Loaded fries', 8, 11], ['Wood fired pizza', 12, 15], ['Fish and chips', 12, 16]]],
+  ['Hot drinks', 'the first coffee is always the best', '#13293C', '', [['Tea', 2.5, 3.5], ['Americano', 3.5, 4], ['Latte', 3.8, 4.8], ['Hot chocolate', 3.8, 4.5]]],
+  ['Cold drinks', 'you will need more than you think', '#0E7C78', '', [['Bottled water', 2, 3], ['Can of pop', 2, 3], ['Smoothie', 4.5, 6], ['Pint', 6, 8]]],
+  ['Sweet treats', 'worth every penny on a hot day', '#6950A1', 'Kids love', [['Ice cream', 4, null], ['Doughnuts', 4, 6], ['Churros', 5, 7], ['Slushie', 3, 4.5]]]
 ];
 const SM = [
   ['VGML', 'Vegetarian and vegan', 'Easy to find now at most shows. Pizza, veggie burgers and noodle boxes are a safe bet.'],
@@ -429,13 +433,15 @@ $('rsw').innerHTML = RT.map((t, i) => `<button type="button" data-t="${t[0]}" ar
 function rules() {
   const q = $('rq').value.trim().toLowerCase();
   const rows = RULES.filter(r => (rf === 'All' || (rf === 'Bring your own') === !!r[1]) && (!q || r[0].toLowerCase().includes(q)));
-  $('rtb').innerHTML = rows.map(r => `<tr><td>${esc(r[0])}</td><td><span class="tg ${r[1] ? 'y' : 'a'}">${r[1] ? 'Yes, bring it' : 'Awaiting official confirmation'}</span></td><td class="dt">${esc(r[2])}</td><td><a class="lk" href="${r[4]}" target="_blank" rel="noopener">${esc(r[3])} ${OUT}</a></td><td class="vh"></td></tr>`).join('')
+  $('rtb').innerHTML = rows.map(r => `<tr${r[1] ? '' : ' class="aw"'}><td>${esc(r[0])}</td><td><span class="tg ${r[1] ? 'y' : 'a'}">${r[1] ? 'Yes, bring it' : 'Awaiting official confirmation'}</span></td><td class="dt">${esc(r[2])}</td><td><a class="lk" href="${r[4]}" target="_blank" rel="noopener">${esc(r[3])} ${OUT}</a></td><td class="vh"></td></tr>`).join('')
     || '<tr><td colspan="5">No show matches that name. Try part of the name, such as "Duxford".</td></tr>';
   $('rcnt').textContent = `Showing ${rows.length} of ${RULES.length} shows`;
 }
 $('rsw').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; rf = b.dataset.t; [...$('rsw').children].forEach(x => x.setAttribute('aria-pressed', x === b)); rules(); });
 $('rq').addEventListener('input', rules);
 rules();
+const NB = RULES.filter(r => /no barbecues/i.test(r[2])).length;
+$('fnums').innerHTML = [[RULES.filter(r => r[1]).length, `of ${RULES.length} shows say you can bring your own food`], [NB, `of ${RULES.length} shows say no barbecues`], [5, 'shows say they have free water points'], ['20 to 30', 'minutes in the longest lunch queues, around 12:30']].map(n => `<div><b data-cu>${n[0]}</b><span>${n[1]}</span></div>`).join('');
 
 /* baggage */
 const IC = {'': 'M4 12.5l5 5L20 6.5', mid: 'M12 6v8M12 18v.5', no: 'M6 6l12 12M18 6L6 18'};
@@ -444,13 +450,13 @@ $('bagt').innerHTML = BAG.map(b => `<div class="tile ${b[1]}"><h3><i style="back
 /* menu: price ranges on a £0 to £16 scale */
 const MAX = 16, pc = v => v / MAX * 100;
 $('rng').innerHTML = `<div class="ax"><span>Item</span><div class="sc">${[0, 2, 4, 6, 8, 10, 12, 14, 16].map(v => `<span${v % 4 ? ' class="od"' : ''} style="left:${pc(v)}%">£${v}</span>`).join('')}</div><span style="text-align:right">Typical price</span></div>` +
-  MENU.map(g => `<p class="gp">${g[0]} <small>${g[1]}</small></p>` + g[3].map(it => {
+  MENU.map(g => `<p class="gp">${g[0]} <small>${g[1]}</small>${g[3] ? `<span class="tag" style="background:${g[2]}">${g[3]}</span>` : ''}</p>` + g[4].map(it => {
     const hi = it[2] == null ? it[1] + 0.25 : it[2];
     return `<div class="row"><span class="nm">${it[0]}</span><div class="tr"><i style="left:${pc(it[1])}%;width:${pc(hi) - pc(it[1])}%;background:${g[2]}${it[2] == null ? ';box-shadow:6px 0 0 -2px ' + g[2] + '' : ''}"></i></div><span class="v">${it[2] == null ? 'From ' + gbp(it[1]) : gbp(it[1]) + ' to ' + gbp(it[2])}</span></div>`;
   }).join('')).join('');
 
 /* special meals */
-$('sm').innerHTML = SM.map(s => `<div><dt><span class="code">${s[0]}</span></dt><dd><b style="color:var(--ink)">${s[1]}</b><br>${esc(s[2])}</dd></div>`).join('');
+$('sm').innerHTML = SM.map(s => `<div${s[0] === 'ALRG' ? ' class="warn"' : ''}><dt><span class="code">${s[0]}</span></dt><dd><b style="color:var(--ink)">${s[1]}</b><br>${esc(s[2])}</dd></div>`).join('');
 
 /* queues */
 let qi = 2;
@@ -459,7 +465,7 @@ function queue() {
   [...$('qb').children].forEach((b, i) => b.setAttribute('aria-pressed', i === qi));
   $('ql').innerHTML = Q.map((q, i) => `<span${i === qi ? ' aria-current="true"' : ''}>${q[0]}</span>`).join('');
   const lv = Q[qi][1] > 40 ? 'Long queues' : Q[qi][1] > -20 ? 'Busy' : 'Short queues';
-  $('qlv').textContent = `${Q[qi][0]} · ${lv}`; $('qh').textContent = Q[qi][2]; $('qp').textContent = Q[qi][3];
+  $('qlv').textContent = `${Q[qi][0]} · ${lv}`; $('qh').textContent = Q[qi][2]; $('qp').innerHTML = esc(Q[qi][3]).replace('20 to 30 minutes', '<b>20 to 30 minutes</b>');
 }
 $('qb').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; qi = +b.dataset.i; queue(); });
 queue();
@@ -523,6 +529,9 @@ const up = () => bar.classList.toggle('on', past && !over);
 new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; up(); }).observe(document.querySelector('.hero'));
 new IntersectionObserver(e => { over = e.some(x => x.isIntersecting); up(); }).observe($('cabin'));
 }
+</script>
+<script>
+{{MOTION_JS}}
 </script>
 </body>
 </html>

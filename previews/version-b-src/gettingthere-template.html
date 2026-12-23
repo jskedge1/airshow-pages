@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting there, version B</title>
+<meta name="claude:search" content="A preview redesign of the UK airshow guide's Getting there planning page in the square-cornered version B design, keeping its transport look. It covers park and ride, parking on site, public transport, a five minute check before you travel, and taxis, drop offs and accessible parking. Visitors pick how they are travelling in a station sign side panel to see the key points, and tick off the five checks on a departure board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+{{BCSS}}
+/* getting there page: the version B frame with the guide's transport look for the content (23 Dec 2026) */
+.hero .sub{margin-top:10px;font-size:20px;font-weight:500;color:var(--teal-ink);line-height:1.3}
+.lead b{color:var(--ink);font-weight:600}
+.hero .kf dd{font-size:20px}
+.hero .acts .b{flex:1 1 180px;gap:12px;padding:0 14px}
+.who .stop{background:#6950A1;color:#fff;font-weight:600;font-size:15px;line-height:1;padding:8px 10px}
+@media(max-width:672px){.hero .kf dd{font-size:18px}.rib span{display:none}}
+.txt b{color:var(--ink)}
+.s>.st{margin-top:8px;font-size:19px;font-weight:500;color:var(--teal-ink);line-height:1.35;max-width:60ch}
+.s h3.sh{margin-top:40px}
+figure{margin:0}
+.cap{margin-top:8px;font-size:15px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:32px;align-items:start}
+.two img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.s>.txt{margin-top:24px;max-width:66ch}
+
+/* section signs: each heading carries its transport sign (mode colours as on the show pages) */
+.s>h2.sg{display:flex;align-items:center;gap:16px;max-width:none}
+.ms{flex:none;width:48px;height:48px;display:grid;place-items:center;font:800 26px/1 "Barlow",sans-serif;color:#fff}
+.ms svg{width:28px;height:28px}
+.ms.pnr{background:#6950A1;font-size:18px}
+.ms.park{background:#1D70B8;font-size:32px;box-shadow:inset 0 0 0 2px #1D70B8,inset 0 0 0 4px #fff}
+.ms.trn{background:#D74949}
+.ms.road{background:#00703C;color:#FFD200;box-shadow:inset 0 0 0 2px #00703C,inset 0 0 0 4px #fff}
+.ms.taxi{background:#0B0D10;color:#FFD200;font-size:15px}
+@media(max-width:672px){.ms{width:40px;height:40px;font-size:22px}.ms.park{font-size:26px}.ms.pnr{font-size:15px}.ms.taxi{font-size:12px}.ms svg{width:24px;height:24px}.s>h2.sg{gap:12px}}
+/* small mode chips */
+.mc{display:inline-block;font:700 13px/1.5 "Barlow",sans-serif;padding:1px 7px;margin-right:8px;vertical-align:2px;white-space:nowrap}
+.mc.road{background:#00703C;color:#FFD200}.mc.trn{background:#D74949;color:#fff}.mc.bus{background:#00A6E2;color:#06111A}
+.mc.info{background:#F2B233;color:#0B0D10}.mc.park{background:#1D70B8;color:#fff}.mc.pnr{background:#6950A1;color:#fff}
+
+/* park and ride route line */
+.prl{margin-top:32px}
+.prl .line i{border-color:#6950A1}
+.prl .line span{background:#6950A1}
+.prl .lab .mid{color:#6950A1}
+.ckt{margin-left:0;margin-top:6px}
+@media(max-width:520px){.prl .lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.prl .lab .mid{grid-column:1/-1;grid-row:2;text-align:left;margin-top:4px}}
+
+/* road sign stand-out */
+.rsg{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;margin-top:32px;background:#1D70B8;color:#fff;padding:20px 22px;box-shadow:inset 0 0 0 4px #1D70B8,inset 0 0 0 7px #fff}
+.rsg .pp{width:64px;height:64px;background:#fff;color:#1D70B8;font:800 46px/1 "Barlow",sans-serif;display:grid;place-items:center}
+.rsg b{display:block;font-size:clamp(22px,2.2vw,28px);font-weight:700;line-height:1.2;color:#fff}
+.rsg span{display:block;margin-top:6px;font-size:17px;color:#E3EEF8}
+@media(max-width:520px){.rsg{grid-template-columns:1fr;gap:12px;padding:20px 18px}.rsg .pp{width:52px;height:52px;font-size:38px}}
+
+/* station sign boxes: every transport box, card and note on the page (owner, 23 Dec 2026) */
+.sbxs.pc{margin-top:32px}
+.prl .sbxs{margin-top:20px}
+.sbx>.sgn .sk{flex:none;margin-left:auto;color:#B9C6D0;font:600 14px/1.2 "Barlow",sans-serif;white-space:nowrap}
+.sbx>.sgn .sk+.sbc,.sbx>.sgn .sbc+.sbc{margin-left:0}
+.sbx>.sgn h3 i{display:inline-block;width:14px;height:14px;margin-right:10px}
+.sbx>p.sbk{margin-top:auto;padding:4px 14px 16px;font-weight:700;color:#0E7C78}
+.sbx>p.sbk small{font-weight:500;color:var(--mute)}
+.sbx>p.sbk.lim{color:var(--red)}
+.sbc.drop{background:#fff;color:#13293C}
+.sbc.bb{padding:3px 5px;line-height:0}.sbc.bb svg{width:18px;height:18px}
+.sbx>ul.ls{margin:0;padding:6px 14px 14px}
+.sbx .ls li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #D3DAE0;color:var(--ink);line-height:1.4}
+.sbx .ls li:first-child{border-top:0}
+.sbx .ls li svg{width:18px;height:18px;margin-top:2px;color:var(--ok)}
+.sbx.no .ls li svg{color:var(--red)}
+/* station signs */
+.stns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.stn{background:var(--l1);color:var(--body)}
+.stn .sgn{display:flex;align-items:center;gap:10px;padding:11px 12px 9px;background:var(--navy);border-bottom:4px solid var(--op)}
+.stn .sgn svg{flex:none;width:26px;height:26px}
+.stn h4{color:#fff;font-weight:800;font-size:19px;line-height:1.2}
+.stn .tag{margin-left:auto;background:var(--op);color:var(--opi,#fff);font:700 12px/1 "Barlow",sans-serif;padding:6px 8px;white-space:nowrap}
+.stn p{padding:10px 12px 14px;font-size:16px;line-height:1.45}
+@media(max-width:1180px){.stns{grid-template-columns:1fr}}
+.ptpics{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.ptpics img{width:100%;aspect-ratio:3/2;object-fit:cover}
+@media(max-width:672px){.ptpics{grid-template-columns:1fr}}
+/* the red route button, as on the page before */
+a.ptgo{display:inline-flex;align-items:center;gap:14px;min-height:48px;margin-top:24px;padding:12px 20px;background:#BF3636;color:#fff;text-decoration:none;transition:transform .25s ease}
+a.ptgo:hover{transform:translateY(-1px)}
+.ptgo .pt-ic,.ptgo .pt-btn{display:none}
+.ptgo .pt-tx{font-weight:400;font-size:16px;line-height:1.5;color:#fff}
+.ptgo .pt-tx b{display:block;font-weight:700;font-size:19px;color:#fff}
+
+/* good and not so good lists, now inside the station sign boxes */
+.ls{list-style:none;padding:0;margin:12px 0 0}
+
+/* the five minute routine, as a departure board */
+.dbd{margin-top:32px;background:var(--l1);color:var(--body)}
+.dbd-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:14px 18px 12px;background:var(--navy);border-bottom:4px solid #F2B233}
+.dbd .dbd-h>b{color:#fff;font-size:21px;font-weight:800}
+.dbd .dbd-h>span:not(.mc){font-size:15px;color:#B9C6D0}
+.clk{margin-left:auto;font-size:14px;color:#B9C6D0}
+.clk b{display:inline-block;margin-left:6px;background:#F2B233;color:#0B0D10;font:700 15px/1 "Barlow",sans-serif;padding:5px 7px;font-variant-numeric:tabular-nums}
+.dbd-c{display:flex;justify-content:space-between;gap:12px;padding:8px 18px;background:var(--l2);border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--body)}
+.drw{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;padding:16px 18px;border-bottom:1px solid var(--line);align-items:start}
+.drw:last-child{border-bottom:0}
+.drw .pl{width:48px;height:48px;display:grid;place-items:center;background:#F2B233;color:#0B0D10;font:800 26px/1 "Barlow",sans-serif;font-variant-numeric:tabular-nums;transition:background .2s}
+.drw h3{color:var(--ink);font-size:19px;font-weight:600;line-height:1.35}
+.drw p{color:var(--body);font-size:16px;margin-top:4px;max-width:58ch}
+.drw p a{color:var(--teal-ink)}
+.drw.key{box-shadow:inset 4px 0 0 var(--red)}
+.drw.key h3::after{content:"On the morning";margin-left:10px;font-size:13px;font-weight:600;background:var(--red);color:#fff;padding:2px 8px;vertical-align:2px;white-space:nowrap}
+.dn{font:600 15px/1 "Barlow",sans-serif;min-height:40px;min-width:104px;padding:0 12px;background:transparent;color:var(--teal-ink);border:1px solid var(--teal-ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s}
+.dn:hover{transform:translateY(-1px)}
+.dn svg{width:16px;height:16px}
+.dn[aria-pressed=true]{background:#1E8540;border-color:#1E8540;color:#fff}
+.drw.on .pl{background:#1E8540;color:#fff}
+.drw.on h3{color:#1E7A35}
+.dbd-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:12px 18px;border-top:1px solid var(--line);background:var(--l2)}
+.dbd-f p{font-weight:700;color:var(--ink);font-size:15px}
+.lnk{font:600 15px "Barlow",sans-serif;background:none;border:0;padding:0;min-height:40px;color:var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:672px){.drw{grid-template-columns:40px minmax(0,1fr);gap:10px 12px;padding:14px}.drw .pl{width:40px;height:40px;font-size:22px}.drw .dn{grid-column:2;justify-self:start}.dbd-h,.dbd-c,.dbd-f{padding-left:14px;padding-right:14px}.clk{margin-left:0}}
+
+/* side panel: my travel plan, a station sign over a departure board */
+.tp{background:#fff;box-shadow:0 0 0 1px var(--line)}
+.tp .sgn{display:flex;align-items:flex-start;gap:12px;background:var(--navy);padding:14px 16px 12px;border-bottom:5px solid var(--mc,#6950A1);transition:border-color .25s}
+.tp .sgn h2{color:#fff;font-size:22px;font-weight:800;line-height:1.2}
+.tp .sgn p{color:#B9C6D0;font-size:14px;margin-top:2px;line-height:1.35}
+.tp .sgn .clk{flex:none;margin-top:2px}
+.mds{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:16px 16px 0}
+.mds button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;background:var(--l1);min-height:56px;transition:transform .2s}
+.mds button:hover{transform:translateY(-1px)}
+.mds button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.mds button i{width:40px;height:32px;display:grid;place-items:center;font:800 14px/1 "Barlow",sans-serif;font-style:normal}
+.mds button i svg{width:20px;height:20px}
+.mds b{color:var(--ink);font-weight:600;font-size:15px;line-height:1.25}
+.mds button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--navy)}
+.brd{margin:16px 16px 0;background:var(--l1);color:var(--body);box-shadow:inset 0 0 0 1px var(--line)}
+.brd .bh{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--navy);font-size:13px;font-weight:600;color:#C9D6DF}
+.brd .bt{padding:10px 12px 4px;color:var(--ink);font-size:19px;font-weight:700;line-height:1.25}
+.brd dl{margin:0;padding:0 0 4px}
+.brd dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:8px 12px;border-top:1px solid var(--line)}
+.brd dt{color:var(--teal-ink);font-weight:700;font-size:14px;line-height:1.35}
+.brd dd{margin:0;color:var(--ink);font-size:15px;line-height:1.35}
+.rtn{margin:16px 16px 0}
+.rtn .rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rtn .rh b{color:var(--ink);font-weight:600}
+.rtn .rh span{font-size:14px;color:var(--mute)}
+.segs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:8px}
+.segs i{height:10px;background:var(--l2);transition:background .25s}
+.segs i.on{background:#1E8540}
+.tp .go{padding:16px;display:grid;gap:1px}
+.tp .nt{padding:0 16px 16px;font-size:14px;color:var(--mute);line-height:1.45}
+@media(max-width:1056px){#slot-m{margin-top:32px}}
+@media(max-width:400px){.mds{grid-template-columns:1fr}}
+
+/* keep reading */
+.kr{border-top:1px solid var(--line)}
+.kr .w{padding-block:56px}
+.kr h2{font-size:clamp(30px,3vw,40px);line-height:1.15;font-weight:400}
+.krt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:24px}
+.krt a{display:block;background:var(--l1);text-decoration:none;color:var(--body);transition:transform .25s,box-shadow .25s}
+.krt a:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.krt img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.krt span.t{display:block;padding:16px 16px 18px}
+.krt small{display:block;font-size:14px;color:var(--mute)}
+.krt b{display:block;color:var(--ink);font-size:21px;font-weight:600;margin-top:2px}
+.krt em{display:flex;align-items:center;gap:8px;font-style:normal;font-weight:600;color:var(--teal-ink);margin-top:10px}
+.krt em svg{width:16px;height:16px;transition:transform .2s}
+.krt a:hover em svg{transform:translateX(4px)}
+@media(max-width:860px){.krt{grid-template-columns:1fr}}
+
+/* closing band */
+.view{background:var(--navy);color:#C9D6DF}
+.view .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;padding-block:64px}
+.view h2{color:#fff;font-size:clamp(28px,3vw,40px);line-height:1.2;font-weight:300}
+.view p{margin-top:14px;font-size:18px}
+.view p b{color:#fff;font-weight:500}
+.view .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
+.view .acts .b{flex:1 1 220px}
+.view h3{color:#fff;font-size:20px;font-weight:600;margin-bottom:12px}
+.ul{list-style:none;margin:0;padding:0;border-top:1px solid #2A4458}
+.ul a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 0;border-bottom:1px solid #2A4458;color:#fff;text-decoration:none;font-size:18px}
+.ul a svg{width:18px;height:18px;flex:none;color:var(--teal);transition:transform .2s}
+.ul a:hover svg{transform:translateX(4px)}
+@media(max-width:860px){.view .w{grid-template-columns:1fr;gap:40px;padding-block:48px}}
+</style>
+</head>
+<body>
+<div class="rib"><div class="w"><a href="index.html">All designs</a><span>Preview: getting there in the version B design</span><a href="visitor-planning-guides.html">Planning guides</a></div></div>
+
+<section class="hero" aria-label="Getting there">
+  <div class="ph">
+    <img src="img/gettingthere/park-and-ride-bus.jpg" alt="A double decker shuttle bus at an airshow park and ride">
+    <p><a href="https://www.ukairshowguide.co.uk/" target="_top">Home</a> / <a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top">Planning guides</a> / Getting there</p>
+  </div>
+  <div class="pn">
+    <div class="who"><p class="stop">Step 07 of 13</p><p>Planning guide</p></div>
+    <div>
+      <h1>Getting there</h1>
+      <p class="sub">Park and ride, parking, public transport and the checks that save your day</p>
+      <p class="lead" style="margin-top:14px">Getting to the show is where most of the stress of the day lives. <b>Decide how you are travelling before you book anything else,</b> and check the live picture before you set off.</p>
+    </div>
+    <dl class="kf" aria-label="Key details">
+      <div><dt>Park and ride</dt><dd>At the bigger shows</dd></div>
+      <div><dt>Arrive</dt><dd><b>About an hour before the gates</b></dd></div>
+      <div><dt>Public transport</dt><dd>Great for seafront shows</dd></div>
+      <div><dt>Check before you travel</dt><dd>Always</dd></div>
+    </dl>
+    <div class="acts">
+      <a class="b pri" href="#pr">Park and ride {{DOWN}}</a>
+      <a class="b ter" href="#parking">Parking on site {{DOWN}}</a>
+      <a class="b sec" href="#check">Check before you travel {{DOWN}}</a>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="On this page"><div class="w">
+  <a href="#choose">Driving or public transport</a><a href="#pr">Park and ride</a><a href="#parking">Parking on site</a><a href="#public">Public transport</a><a href="#check">Check before you travel</a><a href="#taxis">Taxis, drop offs and accessibility</a>
+</div></nav>
+
+<div class="w pg">
+<main>
+  <section class="s" id="choose" aria-label="Driving or public transport">
+    <ukag-travel-choice data-hide="guide"></ukag-travel-choice>
+    <div class="nums">
+      <div><b data-cu>1</b><span>hour before the car parks open is when I would arrive</span></div>
+      <div><b><em>08:00</em></b><span>is when I would arrive at Shuttleworth, rather than 09:00</span></div>
+      <div><b data-cu>25</b><span>minutes, the longest walk from a seaside station, at Swansea</span></div>
+      <div><b data-cu>5</b><span>minute routine to check before you travel</span></div>
+    </div>
+    <div id="slot-m"></div>
+  </section>
+
+  <section class="s" id="pr">
+    <h2 class="sg"><span class="ms pnr" aria-hidden="true">P+R</span>Park and ride</h2>
+    <p class="st">How it works, and whether it suits you</p>
+    <div class="txt" style="margin-top:20px;max-width:66ch"><p>Several of the bigger shows run a park and ride. <b>You park in a field or car park some way from the showground, then a bus takes you to the gate and back again at the end.</b> Other shows use it when parking near the site is limited.</p></div>
+    <div class="prl">
+      <div class="line" aria-hidden="true"><i></i><span></span><i></i></div>
+      <div class="lab" aria-hidden="true"><p><b>Park</b>A field or car park some way from the showground</p><p class="mid">Bus to the gate<br>and back at the end</p><p class="rt"><b>The gate</b>The showground</p></div>
+      <div class="sbxs t3">
+        <div class="sbx" style="--op:#6950A1"><div class="sgn"><h3>Book it ahead</h3><span class="sbc pr">P+R</span></div><p>You usually book it in advance with your ticket, and the buses run in a loop all day.</p><p class="sbk">With your ticket <small>usually</small></p></div>
+        <div class="sbx" style="--op:#00A6E2"><div class="sgn"><h3>On the way in</h3><span class="sbc bus">Bus</span></div><p>It is quick, because everyone arrives spread over a couple of hours.</p><p class="sbk">Quick</p></div>
+        <div class="sbx" style="--op:#00A6E2"><div class="sgn"><h3>On the way out</h3><span class="sbc bus">Bus</span></div><p>It is the bus queue that decides how long you wait, because everyone leaves at once.</p><p class="sbk lim">The bus queue <small>decides your wait</small></p></div>
+      </div>
+    </div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#6950A1"><div class="sgn"><h3>RIAT moves to MOD Boscombe Down in 2027</h3><span class="sbc pr">P+R</span><span class="sbc trn">Rail</span></div><p>The organisers say there will be Park and Ride and Rail and Ride services, with free shuttles from Swindon, Salisbury or Andover stations, but the sites and times are not out yet. We are awaiting official confirmation. As soon as it is available, this will be updated. Please check the official RIAT website, airtattoo.com, for the latest.</p><p><span class="ckt">Awaiting official confirmation</span></p></div></div>
+    <div class="sbxs pc">
+      <div class="sbx" style="--op:#6950A1"><div class="sgn"><h3><i style="background:#1E8540"></i>The good points</h3><span class="sbc pr">P+R</span></div><ul class="ls" data-ic="y"><li>No long walk from a distant car park with your chairs and bags</li><li>You avoid the slow crawl out of the on site car parks</li><li>Cheaper than premium parking at some shows</li><li>Buses can use roads that are closed to cars</li><li>Good if you have children, buggies or anyone who finds walking hard</li></ul></div>
+      <div class="sbx no" style="--op:#6950A1"><div class="sgn"><h3><i style="background:#D74949"></i>The not so good points</h3><span class="sbc pr">P+R</span></div><ul class="ls" data-ic="n"><li>A queue for the bus after the finale, sometimes a long one</li><li>You are tied to the bus timetable and the last bus</li><li>Chairs, cool boxes and camera bags have to come on the bus with you</li><li>No nipping back to the car for a forgotten jacket</li><li>The park and ride field can be as muddy as any other</li></ul></div>
+    </div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#6950A1"><div class="sgn"><h3>When park and ride works well</h3><span class="sbc pr">P+R</span></div><p><b>This will work well when</b> you are happy to stay after the flying ends, let the first rush go and catch a later bus. If you want to leave the moment the last aircraft lands, parking on site may suit you better.</p></div></div>
+  </section>
+
+  <section class="s" id="parking">
+    <h2 class="sg"><span class="ms park" aria-hidden="true">P</span>Parking on site</h2>
+    <p class="st">Arrive early, know your car park and expect a walk</p>
+    <div class="two">
+      <div class="txt">
+        <p>Most airfield shows park you in fields around the site, with a walk of anything from five minutes to half an hour to the crowd line.</p>
+        <p>Parking is often pre booked and priced by how close it is.</p>
+      </div>
+      <figure><img class="zm" src="img/gettingthere/cars-in-field.jpg" alt="Cars parked in a grass field at an airshow" loading="lazy"><figcaption class="cap">Thousands of cars in a field look the same at 18:00.</figcaption></figure>
+    </div>
+    <p class="rsg"><span class="pp" aria-hidden="true">P</span><span><b>Check when the car parks open and arrive about an hour before.</b><span>For Shuttleworth I would arrive around 08:00 rather than 09:00.</span></span></p>
+    <div class="sbxs t3">
+      <div class="sbx" style="--op:#1D70B8"><div class="sgn"><h3>Premium parking</h3><span class="sbc park">P</span></div><p>Gets you nearer the gate, and sometimes a faster exit lane.</p><p class="sbk">Nearer the gate</p></div>
+      <div class="sbx" style="--op:#1D70B8"><div class="sgn"><h3>Standard parking</h3><span class="sbc park">P</span></div><p>Further out and cheaper.</p><p class="sbk">Cheaper</p></div>
+      <div class="sbx" style="--op:#1D70B8"><div class="sgn"><h3>Accessible parking</h3><span class="sbc park bb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6h5l2 6M12 10H8M9 13a5 5 0 1 0 6 6"/></svg></span></div><p>Usually needs a Blue Badge, and some shows ask you to contact them before the day, so check the show page.</p><p class="sbk">Blue Badge</p></div>
+    </div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#1D70B8"><div class="sgn"><h3>Seafront shows are different</h3><span class="sbc park">P</span><span class="sbc road">Car</span></div><p>Some have an official event car park, but many people use the town's car parks, park and ride schemes and side streets. They fill early, and the promenade roads close, so <b>plan to arrive mid morning at the latest.</b></p></div></div>
+    <div class="sbxs t3">
+      <div class="sbx" style="--op:#1D70B8"><div class="sgn"><h3>Before you book</h3><span class="sk">Plan</span><span class="sbc park">P</span></div><p>Read the parking section of the show page. It lists the car parks, prices, what3words and postcodes, and whether you need a pass on your windscreen.</p></div>
+      <div class="sbx" style="--op:#1D70B8"><div class="sgn"><h3>On arrival</h3><span class="sk">Arrive</span><span class="sbc park">P</span></div><p>Follow the marshals, not your sat nav. Note the car park and row, and take a photo of a landmark. Thousands of cars in a field look the same at 18:00.</p></div>
+      <div class="sbx" style="--op:#1D70B8"><div class="sgn"><h3>Wet weather</h3><span class="sk">Weather</span><span class="sbc park">P</span></div><p>Grass car parks get churned up in rain. Tractors tow cars out at the big shows, but it is slow. Keep your speed steady and do not stop on a slope.</p></div>
+    </div>
+  </section>
+
+  <section class="s" id="public">
+    <h2 class="sg"><span class="ms trn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="5" y="3" width="14" height="13"/><path d="M5 10h14M8 20l2-4M16 20l-2-4M9 13h.01M15 13h.01"/></svg></span>Public transport</h2>
+    <p class="st">A great option, with each show page giving you the detail</p>
+    <div class="txt" style="margin-top:20px;max-width:66ch">
+      <p>Public transport is a great way to get to many shows. <b>Seafront shows are often easier by train than by car,</b> because the station is in the town and the roads are closed anyway.</p>
+      <p>Every featured show page has a detailed public transport section with the stations, the train companies, the bus routes and the operators, and where possible the times around the end of the show. Open the show page for the detail, because it changes every year.</p>
+    </div>
+    <h3 class="sh">A station by the show, or a shuttle bus</h3>
+    <div class="stns">
+      <div class="stn" style="--op:#D74949"><div class="sgn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="13"/><path d="M5 10h14M8 20l2-4M16 20l-2-4"/></svg><h4>RAF Cosford</h4><span class="tag">Train</span></div><p>RAF Cosford has its own station right by the showground. The station has no step free access, so it won’t suit everyone.</p></div>
+      <div class="stn" style="--op:#00A6E2;--opi:#06111A"><div class="sgn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="14"/><path d="M4 11h16M7 17v3M17 17v3"/></svg><h4>Biggleswade</h4><span class="tag">Shuttle bus</span></div><p>Some shows run shuttle buses from a station too, such as Shuttleworth from Biggleswade.</p></div>
+      <div class="stn" style="--op:#00A6E2;--opi:#06111A"><div class="sgn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="14"/><path d="M4 11h16M7 17v3M17 17v3"/></svg><h4>Cambridge</h4><span class="tag">Shuttle bus</span></div><p>The big Duxford Air Shows run shuttle buses from Cambridge.</p></div>
+    </div>
+    <div class="ptpics">
+      <figure><img class="zm" src="img/gettingthere/greater-anglia-train.jpg" alt="A Greater Anglia train waiting at a station platform" loading="lazy" style="object-position:60% 55%"></figure>
+      <figure><img class="zm" src="img/gettingthere/eastbourne-beach-crowd.jpg" alt="Crowds on the shingle beach at Eastbourne watching the flying display" loading="lazy"></figure>
+    </div>
+    <a class="ptgo" href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top">
+      <span class="pt-ic" aria-hidden="true"></span>
+      <span class="pt-tx"><b>Every bus and train route, show by show</b><span>Pick your show and see each bus and train I have mapped, the stop to get off at and how far you have to walk. You can search by your town too.</span></span>
+      <span class="pt-btn">Open public transport</span>
+    </a>
+    <div class="sbxs pc">
+      <div class="sbx" style="--op:#D74949"><div class="sgn"><h3><i style="background:#1E8540"></i>Why it works</h3><span class="sbc trn">Rail</span><span class="sbc bus">Bus</span></div><ul class="ls" data-ic="y"><li>No car park queue at the end of the day</li><li>You can have a drink if you want one</li><li>Often cheaper than fuel and parking for one or two people</li><li>Stations in most seaside towns are a short walk from the seafront. Swansea is the longest, at about 25 minutes</li></ul></div>
+      <div class="sbx no" style="--op:#D74949"><div class="sgn"><h3><i style="background:#D74949"></i>What to watch for</h3><span class="sbc trn">Rail</span></div><ul class="ls" data-ic="n"><li>Engineering work and rail replacement buses on summer weekends</li><li>Packed trains after the finale, sometimes queued onto the platform</li><li>Carrying chairs and cool boxes all day</li><li>The last train home may be earlier than the flying finishes</li></ul></div>
+    </div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>The last train home</h3><span class="sbc trn">Rail</span></div><p><b>I would advise</b> checking the train operator's app the night before and again in the morning, and <b>knowing the time of the last train home before you leave the house.</b></p></div></div>
+  </section>
+
+  <section class="s" id="check">
+    <h2 class="sg"><span class="ms road" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Check before you travel</h2>
+    <p class="st">The five minute routine</p>
+    <div class="dbd" aria-label="The five minute routine">
+      <div class="dbd-h"><b>Before you set off</b><span>Five checks, about five minutes</span><p class="clk">Time now<b data-clock>--:--</b></p></div>
+      <div class="dbd-c" aria-hidden="true"><span>Check</span><span id="dcount">0 of 5 done</span></div>
+      <div id="drows">
+        <div class="drw" data-i="0"><span class="pl">1</span><div><h3><span class="mc road">Road</span>Open Google Maps from the show page</h3><p>Each featured show page has a button that opens the car park or entrance in Google Maps. Open it before you leave and check live traffic.</p></div><button type="button" class="dn" aria-pressed="false">Tick</button></div>
+        <div class="drw" data-i="1"><span class="pl">2</span><div><h3><span class="mc trn">Rail</span>Check train disruption</h3><p>National Rail Enquiries or the operator's app. Look for engineering work, strikes and any cancellations on your line.</p></div><button type="button" class="dn" aria-pressed="false">Tick</button></div>
+        <div class="drw" data-i="2"><span class="pl">3</span><div><h3><span class="mc road">Road</span>Check road closures</h3><p>The official show website and the local council traffic page. Seafront shows close the promenade and nearby roads from early morning.</p></div><button type="button" class="dn" aria-pressed="false">Tick</button></div>
+        <div class="drw" data-i="3"><span class="pl">4</span><div><h3><span class="mc bus">Bus</span>Check bus diversions</h3><p>Local buses are often diverted or stop short on show days. The operator's website usually has a show day notice.</p></div><button type="button" class="dn" aria-pressed="false">Tick</button></div>
+        <div class="drw key" data-i="4"><span class="pl">5</span><div><h3><span class="mc info">Show</span>Check the official page on the morning</h3><p>Any change to parking, timings or aircraft appears on the organiser's website and Facebook page first. Our <a href="https://www.ukairshowguide.co.uk/airshow-news" target="_top">airshow news page</a> tracks the changes for you.</p></div><button type="button" class="dn" aria-pressed="false">Tick</button></div>
+      </div>
+      <div class="dbd-f"><p id="dleft"></p><button type="button" class="lnk" id="dclr">Clear my ticks</button></div>
+    </div>
+  </section>
+
+  <section class="s" id="taxis">
+    <h2 class="sg"><span class="ms taxi" aria-hidden="true">Taxi</span>Taxis, drop offs and accessibility</h2>
+    <p class="st">The other ways in</p>
+    <div class="sbxs t3">
+      <div class="sbx" style="--op:#FFD200"><div class="sgn"><h3>Taxis and private hire</h3><span class="sk">Book ahead</span><span class="sbc taxi">Taxi</span></div><p>Each show page lists local taxi firms with numbers, including wheelchair accessible private hire. Book the return the day before, and agree a pick up point away from the closed roads.</p></div>
+      <div class="sbx" style="--op:#8A97A1"><div class="sgn"><h3>Drop off points</h3><span class="sk">Ask</span><span class="sbc drop">Drop</span></div><p>Some shows have a drop off zone near the gate for people who cannot manage the walk from the car park. It is usually signed, and marshals will direct you. Check the show page.</p></div>
+      <div class="sbx" style="--op:#1D70B8"><div class="sgn"><h3>Accessible parking</h3><span class="sk">Check first</span><span class="sbc park bb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6h5l2 6M12 10H8M9 13a5 5 0 1 0 6 6"/></svg></span></div><p>Blue Badge parking is closer to the gate and limited. Some shows need you to contact them in advance with proof, others are first come first served. The show page says which.</p></div>
+    </div>
+    <div style="margin-top:32px"><ukag-kit-link data-list="tickets-and-travel"></ukag-kit-link></div>
+  </section>
+</main>
+
+<aside class="rail" id="slot-r">
+  <section class="tp" id="plan" aria-label="My travel plan">
+    <div class="sgn"><div><h2>My travel plan</h2><p>Pick how you are going, then tick off the five minute routine</p></div><p class="clk"><b data-clock>--:--</b></p></div>
+    <div class="mds" id="mds" role="group" aria-label="How I am travelling"></div>
+    <div class="brd" aria-live="polite"><div class="bh"><span id="bhl">Park and ride</span><span>Key points</span></div><p class="bt" id="bt"></p><dl id="bdl"></dl></div>
+    <div class="rtn"><div class="rh"><b>Five minute routine</b><span id="rcount"></span></div><div class="segs" id="segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="go"><a class="b sec" id="bgo" href="#pr">Park and ride {{DOWN}}</a><a class="b pri" href="#check">Check before you travel {{DOWN}}</a></div>
+    <p class="nt">Whatever you choose, open the show page, check the travel section and check again before you leave. Your choices stay on this device.</p>
+  </section>
+</aside>
+</div>
+
+<section class="kr" aria-label="Keep reading"><div class="w">
+  <h2>Keep reading</h2>
+  <div class="krt">
+    <a href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top"><img class="zm" src="img/gettingthere/greater-anglia-train.jpg" alt="" loading="lazy"><span class="t"><small>Next step</small><b>Public transport</b><small>Trains, buses and coaches by show</small><em>Read more {{ARROW}}</em></span></a>
+    <a href="https://www.ukairshowguide.co.uk/airshow-questions" target="_top"><img class="zm" src="img/gettingthere/flyby.jpg" alt="" loading="lazy"><span class="t"><small>Previous step</small><b>Questions and answers</b><small>Chairs, dogs, tickets and more</small><em>Read more {{ARROW}}</em></span></a>
+    <a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top"><img class="zm" src="img/gettingthere/all-guides.jpg" alt="" loading="lazy"><span class="t"><small>Every step</small><b>All 13 planning guides</b><small>The whole day, step by step</small><em>Read more {{ARROW}}</em></span></a>
+  </div>
+</div></section>
+
+<section class="view" aria-label="My view"><div class="w">
+  <div>
+    <h2>My view</h2>
+    <p>For the big airfield shows, <b>I would advise park and ride if you are happy to wait for the rush to pass,</b> and on site parking if you want to be away quickly. For seafront shows, take the train if you can. Whatever you choose, open the show page, check the travel section and check again before you leave.</p>
+    <div class="acts">
+      <a class="b pri" href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top">Public transport {{ARROW}}</a>
+      <a class="b inv" href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Featured Airshows {{ARROW}}</a>
+    </div>
+  </div>
+  <div>
+    <h3>Useful links</h3>
+    <ul class="ul">
+      <li><a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top">Planning guides {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Featured Airshows {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/uk-airshow-calendar" target="_top">UK airshow calendar {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/airshow-news" target="_top">Airshow news {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/" target="_top">The Big Guide to UK Airshows {{ARROW}}</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div class="small" style="padding-top:0"><p>The UK’s independent airshow guide. The Big Guide to UK Airshows is not affiliated with individual airshow organisers unless expressly stated. Arrangements, prices, aircraft, parking and facilities change from year to year, so please check the official airshow website before you travel.</p></div>
+</div></footer>
+
+<div class="pbar" id="pbar"><p><span id="pbl">My plan: park and ride</span><b id="pbt">0 of 5 checks done</b></p><a class="b pri" href="#check">Checks {{DOWN}}</a></div>
+
+<script>{{TRAVEL_CHOICE_JS}}</script>
+<script>{{KIT_LINK_JS}}</script>
+<script>
+{
+/* All text is from the live Getting there page. The side panel's key points are short lines taken from the sections below. */
+const $ = i => document.getElementById(i);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const store = {get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+const svg = (d, w) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w || 2.2}" aria-hidden="true"><path d="${d}"/></svg>`;
+const TICK = svg('M4 12.5l5 5L20 6.5'), CROSS = svg('M6 6l12 12M18 6L6 18');
+
+/* tick and cross marks on the good and not so good lists */
+document.querySelectorAll('.ls li').forEach(li => {
+  const no = li.closest('[data-ic="n"]');
+  li.innerHTML = (no ? CROSS : TICK) + `<span>${esc(li.textContent.trim())}</span>`;
+});
+
+/* clocks on the boards */
+const tick = () => { const d = new Date(), t = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); document.querySelectorAll('[data-clock]').forEach(c => { c.textContent = t; }); };
+tick(); setInterval(tick, 15000);
+
+/* my travel plan: how I am going, and the five minute routine. Saved as {m: mode, c: [checks done]} */
+const KEY = 'gt-b-plan';
+const st = store.get(KEY) || {};
+if (!Array.isArray(st.c)) st.c = [];
+const save = () => store.set(KEY, st);
+const MODES = [
+  {k: 'pr', n: 'Park and ride', c: '#6950A1', chip: 'P+R', fg: '#fff', sec: 'pr',
+   v: 'Park in a field, then a bus to the gate and back again at the end',
+   rows: [['Book', 'Usually in advance with your ticket'], ['Way in', 'Quick, as everyone arrives spread over a couple of hours'], ['Way out', 'The bus queue decides how long you wait'], ['Works when', 'You are happy to stay after the flying ends and catch a later bus']]},
+  {k: 'car', n: 'Parking on site', c: '#1D70B8', chip: 'P', fg: '#fff', sec: 'parking',
+   v: 'Arrive early, know your car park and expect a walk',
+   rows: [['Arrive', 'About an hour before the car parks open'], ['Book', 'Often pre booked and priced by how close it is'], ['On arrival', 'Follow the marshals, not your sat nav. Note the car park and row'], ['Seafront', 'Plan to arrive mid morning at the latest']]},
+  {k: 'pt', n: 'Train and bus', c: '#D74949', chip: svg('M5 3h14v13H5zM5 10h14M8 20l2-4M16 20l-2-4', 2), fg: '#fff', sec: 'public',
+   v: 'Often easier than the car for seafront shows',
+   rows: [['Night before', 'Check the train operator\'s app, and again in the morning'], ['Last train', 'Know its time before you leave the house'], ['Watch for', 'Engineering work and rail replacement buses on summer weekends'], ['Detail', 'Every featured show page has the stations, bus routes and operators']]},
+  {k: 'tx', n: 'Taxi or drop off', c: '#0B0D10', chip: 'Taxi', fg: '#FFD200', sec: 'taxis',
+   v: 'The other ways in',
+   rows: [['Taxis', 'Book the return the day before'], ['Pick up', 'Agree a point away from the closed roads'], ['Drop off', 'Some shows have a zone near the gate. Check the show page'], ['Blue Badge', 'Closer to the gate and limited. The show page says if you need to contact them first']]}
+];
+if (!MODES.some(m => m.k === st.m)) st.m = MODES[0].k;
+$('mds').innerHTML = MODES.map(m => `<button type="button" data-k="${m.k}" aria-pressed="false"><i style="background:${m.c};color:${m.fg}" aria-hidden="true">${m.chip}</i><b>${esc(m.n)}</b></button>`).join('');
+const DOWN = $('bgo').querySelector('svg').outerHTML;
+
+function plan() {
+  const m = MODES.find(x => x.k === st.m);
+  [...$('mds').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.k === m.k));
+  $('plan').style.setProperty('--mc', m.c === '#0B0D10' ? '#FFD200' : m.c);
+  $('bhl').textContent = m.n;
+  $('bt').textContent = m.v;
+  $('bdl').innerHTML = m.rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('');
+  $('bgo').innerHTML = `${esc(m.n)} ${DOWN}`;
+  $('bgo').setAttribute('href', '#' + m.sec);
+  $('pbl').textContent = `My plan: ${m.n.toLowerCase()}`;
+}
+$('mds').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.m = b.dataset.k; save(); plan(); } });
+
+const rows = [...$('drows').children];
+function checks() {
+  const on = new Set(st.c), n = on.size, all = rows.length;
+  rows.forEach((r, i) => {
+    const d = on.has(i), b = r.querySelector('.dn');
+    r.classList.toggle('on', d);
+    b.setAttribute('aria-pressed', d);
+    b.innerHTML = d ? svg('M4 12.5l5 5L20 6.5', 3) + 'Checked' : 'Tick';
+    b.setAttribute('aria-label', (d ? 'Checked: ' : 'Tick off: ') + r.querySelector('h3').lastChild.textContent);
+  });
+  [...$('segs').children].forEach((s, i) => s.classList.toggle('on', i < n));
+  $('dcount').textContent = `${n} of ${all} done`;
+  $('rcount').textContent = `${n} of ${all} checked`;
+  $('pbt').textContent = `${n} of ${all} checks done`;
+  $('dleft').textContent = n === all ? 'All five checked. Have a great day at the show.' : `${all - n} still to check. Your ticks stay on this device.`;
+  $('dclr').hidden = !n;
+}
+$('drows').addEventListener('click', e => {
+  const b = e.target.closest('.dn'); if (!b) return;
+  const i = +b.closest('.drw').dataset.i, on = new Set(st.c);
+  on.has(i) ? on.delete(i) : on.add(i);
+  st.c = [...on].sort((a, b2) => a - b2); save(); checks();
+});
+$('dclr').addEventListener('click', () => { st.c = []; save(); checks(); });
+plan();
+checks();
+
+/* on narrow screens the plan sits under the travel choice */
+const mq = matchMedia('(max-width:1056px)');
+function place() { (mq.matches ? $('slot-m') : $('slot-r')).appendChild($('plan')); }
+mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+place();
+
+/* phone bar */
+const bar = $('pbar'); let past = false, over = false;
+const up = () => bar.classList.toggle('on', past && !over);
+new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; up(); }).observe(document.querySelector('.hero'));
+new IntersectionObserver(e => { over = e.some(x => x.isIntersecting); up(); }).observe($('check'));
+}
+</script>
+<script>
+{{MOTION_JS}}
+</script>
+<script>{{TRANSPORT_CLEAN_JS}}</script>
+</body>
+</html>

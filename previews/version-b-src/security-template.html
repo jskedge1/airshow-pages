@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security and bag searches, version B</title>
+<meta name="claude:search" content="A preview redesign of the UK airshow guide's security and bag searches page in the square-cornered version B design. It explains how strict the gate is at different kinds of show, walks through the six steps from the queue to the showground, and sets out what Martyn's Law may change from spring 2027. Visitors see what usually goes through the search, how to pack a bag and a trolley wagon in layers, and tick off a twelve point gate checklist that a side panel tracks along with the kind of show they are going to.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+{{BCSS}}
+/* security and bag searches page (23 Dec 2026) */
+/* hover keeps every colour: only lifts, zooms and arrow nudges */
+.toc a:hover{color:var(--body)}
+.tiles .tile:hover{box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.qtl .tile:hover{box-shadow:inset 0 4px 0 var(--c,var(--navy)),0 14px 26px -18px rgba(19,41,60,.55)}
+.chk label:hover{background:var(--l1)}
+footer a:hover{color:#C9D6DF}
+.who .stop{background:var(--navy);color:#fff;font-weight:600;font-size:15px;line-height:1;padding:8px 10px}
+.hero .ph img{object-position:70% 70%}
+.hero .sub{margin-top:10px;font-size:20px;font-weight:500;color:var(--teal-ink);line-height:1.3}
+.lead b{color:var(--ink);font-weight:600}
+.hero .kf dd{font-size:20px}
+.hero .kf div:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
+.hero .acts .b{flex:1 1 180px;gap:12px;padding:0 14px}
+@media(max-width:672px){.hero .kf dd{font-size:18px}.rib span{display:none}}
+.txt b{color:var(--ink)}
+.s>.st{margin-top:8px;font-size:19px;font-weight:500;color:var(--teal-ink);line-height:1.35;max-width:60ch}
+.s>.txt{margin-top:20px;max-width:66ch}
+.s h3.sh{margin-top:40px}
+figure{margin:0}
+.cap{margin-top:8px;font-size:15px;color:var(--mute)}
+.wide{margin-top:32px}
+.wide img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:center 40%}
+@media(max-width:672px){.wide img{aspect-ratio:16/9}}
+@media(max-width:1056px){footer .w{padding-bottom:96px}}
+.ls{list-style:none;padding:0;margin:12px 0 0}
+.ls li{position:relative;padding:8px 0 8px 20px;border-top:1px solid var(--line);color:var(--ink);line-height:1.4;font-size:16px}
+.ls li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;background:var(--teal-ink)}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.tiles.t2,.tiles.t3{grid-template-columns:1fr}}
+.tiles .tile p{margin-top:8px;font-size:16px;color:var(--ink)}
+
+/* how strict is the gate */
+.mtr{display:inline-flex;gap:4px;align-items:center}
+.mtr i{width:22px;height:8px;background:var(--line)}
+.mtr i.f{background:var(--red)}
+.lvs{display:grid;gap:2px;margin-top:32px}
+.lv{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;background:var(--l1);padding:20px;transition:transform .25s,box-shadow .25s}
+.lv:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.lv .lk{font-size:15px;font-weight:600;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.lv h3{margin-top:10px;font-size:20px}
+.lv p{color:var(--ink);font-size:16px}
+.lv.nv{background:var(--navy);color:#C9D6DF}
+.lv.nv h3,.lv.nv .lk{color:#fff}
+.lv.nv p,.lv.nv li{color:#DDE5EB}
+.lv.nv .mtr i{background:#2A4458}.lv.nv .mtr i.f{background:var(--red)}
+.lv.nv .ls li{border-top-color:#2A4458}
+.lv.nv .ls li::before{background:var(--teal)}
+@media(max-width:760px){.lv{grid-template-columns:1fr;gap:12px}}
+
+/* the gate step by step */
+.gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:start}
+.gsl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.gsl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;width:100%;padding:14px 4px 14px 0;border-bottom:1px solid var(--line);transition:transform .2s}
+.gsl button:hover{transform:translateX(4px)}
+.gsl button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.gsl .n{width:40px;height:40px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 3px var(--teal-ink);color:var(--ink);font-weight:700;font-size:18px;transition:background .25s,color .25s}
+.gsl li.on .n{background:var(--teal-ink);color:#fff}
+.gsl li.cur .n{background:var(--red);box-shadow:none;color:#fff}
+.gsl b{display:block;color:var(--ink);font-size:18px;font-weight:600;line-height:1.3}
+.gsl p{font-size:16px;margin-top:4px;color:var(--body)}
+.gsl .wh{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;background:var(--l2);color:var(--ink);padding:2px 8px}
+.gsl .ckt{margin:8px 0 0 8px}
+.stg{position:sticky;top:16px;background:var(--navy);color:#C9D6DF;padding:22px 22px 18px;box-shadow:inset 0 4px 0 var(--teal)}
+.stg .sn{font-size:15px;color:#B9C6D0}
+.stg h3{color:#fff;font-size:clamp(24px,2.4vw,30px);font-weight:300;line-height:1.2;margin-top:4px}
+.stg p{margin-top:10px;font-size:16px}
+.stg .tm{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid #2A4458;font-weight:600;font-size:15px}
+.stg .tm b{background:var(--red);color:#fff;padding:3px 10px;white-space:nowrap}
+.stg svg{display:block;width:100%;height:auto;margin-top:16px;background:#1B3549}
+.stg .nx{display:flex;gap:1px;margin-top:16px}
+.stg .nx button{flex:1;min-height:44px;font:500 15px "Barlow",sans-serif;background:#fff;color:var(--navy);border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.stg .nx button svg{width:16px;height:16px;margin:0;background:none;transition:transform .2s}
+.stg .nx button:hover svg{transform:translateX(3px)}
+.stg .nx button:first-child:hover svg{transform:translateX(-3px)}
+.stg .nx button:disabled{opacity:.45;cursor:default}
+@media(max-width:860px){.gate{grid-template-columns:1fr}.stg{position:static}}
+
+/* Martyn's Law */
+.law{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:32px;align-items:start}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.tier{background:var(--l1);padding:20px 16px;box-shadow:inset 0 4px 0 var(--c)}
+.tier .tn{font-size:clamp(34px,3.6vw,46px);font-weight:300;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.tier .tn small{font-size:20px;color:var(--teal-ink);font-weight:500}
+.tier h3{margin-top:10px;font-size:18px}
+.tier p{margin-top:6px;font-size:16px;color:var(--ink)}
+.now{background:var(--navy);color:#C9D6DF;padding:18px 18px 16px;box-shadow:inset 0 4px 0 var(--teal)}
+.now h3{color:#fff;font-size:20px}
+.now dl{margin:10px 0 0}
+.now dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #2A4458;font-size:15px}
+.now dt{color:#B9C6D0}
+.now dd{margin:0;color:#fff;font-weight:600;text-align:right}
+.now dd.hlr span{background:var(--red);padding:2px 8px}
+.lbar{height:8px;background:#2A4458;margin-top:16px}
+.lbar i{display:block;height:100%;width:0;background:var(--teal);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.lbl{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:13px;color:#B9C6D0}
+.mean{margin-top:8px;border-top:1px solid var(--line)}
+.mean>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.mean .mi{width:44px;height:44px;display:grid;place-items:center;background:var(--navy);color:var(--teal)}
+.mean .mi svg{width:22px;height:22px}
+.mean b{display:block;color:var(--ink);font-size:18px;font-weight:600}
+.mean p{margin-top:2px;font-size:16px}
+.mean .rd .mi{background:#00703C;color:#FFD200;box-shadow:inset 0 0 0 2px #00703C,inset 0 0 0 4px #fff}
+.mc{display:inline-block;font:700 13px/1.5 "Barlow",sans-serif;padding:1px 7px;margin-right:8px;vertical-align:2px;white-space:nowrap}
+.mc.road{background:#00703C;color:#FFD200}.mc.park{background:#1D70B8;color:#fff}.mc.coach{background:var(--teal);color:#06111A}.mc.pr{background:#6950A1;color:#fff}.mc.bus{background:#00A6E2;color:#06111A}
+@media(max-width:1180px){.law{grid-template-columns:1fr}.now{max-width:520px}}
+@media(max-width:520px){.tiers{grid-template-columns:1fr}}
+
+/* into the tray */
+.trs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:24px}
+.tr{background:var(--l1);transition:transform .25s,box-shadow .25s}
+.tr:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.tr .th{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--c);color:var(--f,#fff)}
+.tr .th svg{width:22px;height:22px;flex:none}
+.tr .th h3{color:inherit;font-size:19px}
+.tr ul{list-style:none;margin:0;padding:4px 16px 12px}
+.tr li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:500;font-size:16px;line-height:1.4}
+.tr li:last-child{border-bottom:0}
+.tr li small{display:block;color:var(--body);font-weight:400;font-size:15px;margin-top:2px}
+@media(max-width:860px){.trs{grid-template-columns:1fr}}
+
+/* pack your bag: the layers */
+.bagt{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:24px;margin-top:32px;align-items:center}
+.pinf{position:relative;overflow:hidden;background:var(--navy)}
+.pinf img{width:100%;height:auto;transition:filter .4s}
+.pinf .ai{position:absolute;left:0;bottom:0;background:rgba(11,26,39,.82);color:#fff;font-size:14px;padding:6px 12px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border:2px solid #fff;background:var(--teal-ink);color:#fff;font:700 16px "Barlow",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .25s,opacity .25s,background .25s;padding:0}
+.pin:hover{transform:translate(-50%,-50%) scale(1.12)}
+.pin:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.pinf.dim img{filter:brightness(.8)}
+.pinf.dim .pin{opacity:.35}
+.pinf.dim .pin.lit{opacity:1;background:var(--red)}
+.lyr{display:grid;gap:2px}
+.lyr button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:16px;background:var(--l1);transition:transform .2s,box-shadow .2s}
+.lyr button:hover{transform:translateX(4px)}
+.lyr button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.lyr .nb{width:36px;height:36px;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:700;font-size:17px}
+.lyr b{display:block;color:var(--ink);font-weight:600;font-size:17px;line-height:1.3}
+.lyr span span{display:block;font-size:15px;margin-top:4px;color:var(--body)}
+.lyr button[aria-pressed=true]{box-shadow:inset 4px 0 0 var(--red)}
+.lyr button[aria-pressed=true] .nb{background:var(--red)}
+.hint{margin-top:10px;font-size:15px;color:var(--mute)}
+@media(max-width:860px){.bagt{grid-template-columns:1fr}}
+
+/* checklists */
+.cgs{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:16px}
+.cg .ch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--c,var(--navy));color:#fff;font-weight:600;font-size:17px}
+.cg .ch small{font-size:14px;font-weight:600;color:#DDE5EB}
+.cg .chk{grid-template-columns:1fr;margin-top:2px}
+.chk small{display:block;font-size:15px;color:var(--mute);margin-top:2px}
+.chk input:checked+span b{text-decoration:line-through;text-decoration-thickness:1px}
+.first{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:600;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.chkf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:12px}
+.chkf p{font-weight:600;color:var(--teal-ink)}
+.lnk{font:600 15px "Barlow",sans-serif;background:none;border:0;padding:0;min-height:40px;color:var(--teal-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:760px){.cgs{grid-template-columns:1fr;gap:16px}}
+.chk.c2{grid-template-columns:1fr 1fr}
+@media(max-width:672px){.chk.c2{grid-template-columns:1fr}}
+
+/* pack your trolley */
+.trl{display:grid;grid-template-columns:1fr;gap:20px;margin-top:32px;background:var(--navy);color:#C9D6DF;padding:24px}
+.trl>figure{order:-1}
+.tll2{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+@media(max-width:672px){.tll2{grid-template-columns:1fr}}
+.trl h3{color:#fff;font-size:24px;font-weight:500}
+.trl>div>p{margin-top:6px;font-size:16px}
+.tll2{list-style:none;margin:14px 0 0;padding:0}
+.tll2 button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;width:100%;padding:12px 0;border-top:1px solid #2A4458;transition:transform .2s}
+.tll2 button:hover{transform:translateX(4px)}
+.tll2 button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.tll2 .d{width:28px;height:28px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--teal);color:#fff;font-weight:700;font-size:14px;transition:background .25s}
+.tll2 li.on .d{background:var(--teal);color:#06111A}
+.tll2 b{display:block;color:#fff;font-weight:600}
+.tll2 span span{display:block;color:#B9C6D0;font-size:15px;margin-top:2px}
+@media(max-width:860px){.trl{padding:20px 16px}}
+
+/* beat the queue */
+.qtl .tile h3{font-size:19px}
+.qtl .tile{box-shadow:inset 0 4px 0 var(--c,var(--navy))}
+/* park and ride, in the transport look */
+.prt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;margin-top:2px;background:#fff}
+.stn{background:var(--navy);color:#C9D1D8;display:flex;flex-direction:column}
+.stn .sgn{display:flex;align-items:center;gap:12px;padding:14px 16px 12px;border-bottom:5px solid #6950A1}
+.stn .sgn i{flex:none;width:48px;height:40px;display:grid;place-items:center;background:#6950A1;color:#fff;font:800 15px/1 "Barlow",sans-serif;font-style:normal}
+.stn h3{color:#fff;font-weight:800;font-size:21px;line-height:1.2}
+.stn .tag{margin-left:auto;background:#F2B233;color:#0B0D10;font:700 13px/1 "Barlow",sans-serif;padding:6px 8px;white-space:nowrap}
+.stn .rw{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 16px;border-top:1px solid var(--line);background:var(--l1)}
+.stn .rw:first-of-type{border-top:0}
+.stn dt{color:var(--teal-ink);font-weight:700;font-size:14px}
+.stn dd{margin:0;color:var(--ink);font-size:16px;line-height:1.4}
+.stn dl{margin:0;flex:1;background:var(--l1)}
+.prt figure{position:relative}
+.prt img{width:100%;height:100%;object-fit:cover;min-height:240px}
+.prt figcaption{position:absolute;left:0;bottom:0;background:rgba(11,26,39,.82);color:#fff;font-size:14px;padding:6px 12px}
+@media(max-width:860px){.prt{grid-template-columns:1fr}.prt img{aspect-ratio:16/9;min-height:0}}
+@media(max-width:400px){.stn .rw{grid-template-columns:1fr;gap:2px}.stn .tag{display:none}}
+
+/* side panel */
+.gp .cab{display:grid;grid-template-columns:1fr;gap:2px;padding:16px 20px 0}
+.cab button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;background:var(--l1);transition:transform .2s}
+.cab button:hover{transform:translateX(3px)}
+.cab button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.cab b{color:var(--ink);font-weight:600;font-size:15px;line-height:1.3}
+.cab button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--navy)}
+.gvd{margin:16px 20px 0;padding:12px 14px;background:var(--l1);box-shadow:inset 4px 0 0 var(--red)}
+.gvd span{display:block;font-size:14px;color:var(--mute)}
+.gvd b{display:block;font-size:19px;color:var(--ink);font-weight:600;line-height:1.25}
+.gvd ul{list-style:none;margin:8px 0 0;padding:0}
+.gvd li{position:relative;padding:6px 0 6px 18px;border-top:1px solid var(--line);font-size:15px;color:var(--ink);line-height:1.35}
+.gvd li::before{content:"";position:absolute;left:0;top:12px;width:7px;height:7px;background:var(--teal-ink)}
+.gp .prog{margin:16px 20px 0}
+.gp h3{padding:16px 20px 0;font-size:17px}
+.nxl{padding:8px 20px 0;display:grid;gap:2px}
+.nxl label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:10px 12px;background:var(--l1);cursor:pointer;font-size:15px;color:var(--ink);line-height:1.35}
+.nxl input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--teal-ink)}
+.nxl small{display:block;color:var(--mute);font-size:13px}
+.nxl p{font-size:15px;color:var(--teal-ink);font-weight:600;padding:6px 0}
+.gp .go{padding:16px 20px 20px;display:grid;gap:1px}
+.gp .go .b{width:100%}
+@media(max-width:1056px){#slot-m{margin-top:32px}}
+
+/* closing band */
+.view{background:var(--navy);color:#C9D6DF}
+.view .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;padding-block:64px}
+.view h2{color:#fff;font-size:clamp(28px,3vw,40px);line-height:1.2;font-weight:300}
+.view p{margin-top:14px;font-size:18px}
+.view p b{color:#fff;font-weight:500}
+.view .sig{color:var(--teal);font-weight:600;font-size:17px}
+.view h3{color:#fff;font-size:20px;font-weight:600;margin-bottom:12px}
+.ul{list-style:none;margin:0;padding:0;border-top:1px solid #2A4458}
+.ul a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 0;border-bottom:1px solid #2A4458;color:#fff;text-decoration:none;font-size:18px}
+.ul a>span{display:block}
+.ul a b{display:block;color:#fff;font-weight:500}
+.ul a span span{display:block;font-size:15px;color:#B9C6D0}
+.ul a svg{width:18px;height:18px;flex:none;color:var(--teal);transition:transform .2s}
+.ul a:hover svg{transform:translateX(4px)}
+@media(max-width:860px){.view .w{grid-template-columns:1fr;gap:40px;padding-block:48px}}
+.pbar .b{flex:none;gap:10px}
+.pbar p{flex:1}
+</style>
+</head>
+<body>
+<div class="rib"><div class="w"><a href="index.html">All designs</a><span>Preview: security and bag searches in the version B design</span><a href="visitor-planning-guides.html">Planning guides</a></div></div>
+
+<section class="hero" aria-label="Security and bag searches">
+  <div class="ph">
+    <img src="img/security/queue-trees.jpg" alt="Visitors queuing along the trees to get into an airshow">
+    <p><a href="https://www.ukairshowguide.co.uk/" target="_top">Home</a> / <a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top">Planning guides</a> / Security and bag searches</p>
+  </div>
+  <div class="pn">
+    <div class="who"><p class="stop">Step 9 of 13</p><p>Visitor planning guide</p></div>
+    <div>
+      <h1>Getting through airshow security</h1>
+      <p class="sub">What happens at the gate and how to get through it quicker</p>
+      <p class="lead" style="margin-top:14px">Some shows search every bag that comes through the gate, others wave you straight in. <b>With Martyn's Law expected to come into force in spring 2027, more shows may bring in checks, so I would advise planning for a bag search wherever you go.</b> In this guide I go through what you can expect, how I pack so the queue keeps moving, and how I load a trolley so it doesn't have to come apart at the table.</p>
+    </div>
+    <dl class="kf" aria-label="Key details">
+      <div><dt>Bag searches</dt><dd>Most big ticketed shows</dd></div>
+      <div><dt>Free seafront shows</dt><dd>Usually no gate checks</dd></div>
+      <div><dt>Martyn's Law</dt><dd><b>Expected spring 2027</b></dd></div>
+      <div><dt>Quickest way in</dt><dd>Arrive with no bag</dd></div>
+      <div><dt>Best packing trick</dt><dd>Pack in layers</dd></div>
+    </dl>
+    <div class="acts">
+      <a class="b pri" href="#gate">See the gate step by step {{DOWN}}</a>
+      <a class="b ter" href="#pack">Pack my bag {{DOWN}}</a>
+      <a class="b sec" href="#trolley">Pack my trolley {{DOWN}}</a>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="On this page"><div class="w">
+  <a href="#start">Start here</a><a href="#gate">At the gate</a><a href="#law">Martyn's Law</a><a href="#trays">What goes through</a><a href="#pack">Pack your bag</a><a href="#trolley">Pack your trolley</a><a href="#queue">Beat the queue</a>
+</div></nav>
+
+<div class="w pg">
+<main>
+  <section class="s" id="start">
+    <h2>How strict is the gate?</h2>
+    <p class="st">How security works at different UK airshows</p>
+    <div class="txt">
+      <p>The first time I queued for a bag search at an airshow, I had a rucksack stuffed with lenses, a picnic and a camping chair strapped to the side. It took me a long time to get through, and I held up everyone behind me.</p>
+      <p>Security changes a lot from show to show. It mostly comes down to whether the show is ticketed, how many people go, and whether it is held on a military base. <b>Take a look below at the type of show you are heading to, as it will give you a good idea of what to expect.</b></p>
+    </div>
+    <div class="lvs" id="lvs">
+      <article class="lv nv" data-k="full">
+        <div><p class="lk"><span class="mtr" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span>Full checks</p><h3>Big ticketed shows and military bases</h3></div>
+        <div><p>By this I mean shows like the Royal International Air Tattoo or RAF Cosford. The Air Tattoo says to expect strict, airport style security at MOD Boscombe Down in 2027, similar to what it had at RAF Fairford. It will publish the full details closer to the show.</p>
+        <ul class="ls"><li>Every bag searched by hand or scanned</li><li>Ticket scanned after the bag search</li><li>Prohibited items list in the ticket terms</li><li>Queues build fast at opening time</li></ul></div>
+      </article>
+      <article class="lv" data-k="some">
+        <div><p class="lk"><span class="mtr" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span>Some checks</p><h3>Smaller airfield and museum shows</h3></div>
+        <div><p>Duxford says your bags will be searched at the entrance, and that it is a condition of entry. At smaller shows like Old Warden it may be a quick look or no check at all. I would still suggest packing as if there will be one, as this has worked for me in the past.</p>
+        <ul class="ls"><li>Spot checks or a quick look in bags</li><li>Car checks at some gates</li><li>Rules can change between days</li></ul></div>
+      </article>
+      <article class="lv" data-k="light">
+        <div><p class="lk"><span class="mtr" aria-hidden="true"><i class="f"></i><i></i><i></i></span>Light touch</p><h3>Free seafront shows</h3></div>
+        <div><p>It's rare to have your bag searched at a free seafront airshow like Eastbourne or Clacton, as they are held on public ground with no single entrance, so you normally walk straight in. Southport is different. In 2026 it had gates, and the organisers could search bags and vehicles at random. In 2027, elements of the show will be part of the Armed Forces Day National Event in Southport on Saturday 26 June. Ticket and gate details for 2027 have not been published. We are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Visit Southport website. Martyn's Law covers events that check tickets or passes on the way in, so a free show with no entrance may not be covered. I will keep an eye on it and update this page if anything changes.</p>
+        <p><span class="ckt" style="margin:10px 0 0">Southport 2027: awaiting official confirmation</span></p></div>
+      </article>
+    </div>
+    <p class="note warn"><b>I would advise</b> taking a look at your show's own rules page for its prohibited items list before you go. Lists change from year to year, and something that is fine at one show can be turned away at another.</p>
+    <div class="nums">
+      <div><b data-cu>6</b><span>steps from the queue to the showground at a full security gate</span></div>
+      <div><b data-cu>5 to 45</b><span>minutes is the typical wait in the queue</span></div>
+      <div><b data-cu>12</b><span>things to get ready before you reach the table</span></div>
+      <div><b><em>2027</em></b><span>Martyn's Law is expected to come into force in the spring</span></div>
+    </div>
+    <div id="slot-m"></div>
+  </section>
+
+  <section class="s" id="gate">
+    <h2>From queue to showground</h2>
+    <p class="st">What happens at the gate</p>
+    <p class="in">This is how a full security gate usually works at a big show. You can tap a step to see what happens and roughly how long it takes when the queue is moving well.</p>
+    <figure class="wide"><img class="zm" src="img/security/gate-queue.jpg" alt="Families with rucksacks queuing in roped lanes towards white search tents at an airfield gate, with stewards in hi-vis guiding them" loading="lazy"><figcaption class="cap">AI illustration</figcaption></figure>
+    <div class="gate">
+      <ol class="gsl" id="gsl">
+        <li><button type="button" data-s="0"><span class="n">1</span><span><b>Join the right queue</b><p>Staff often split the queue into bag and no bag lanes, with a separate lane for wheelchairs, scooters and buggies.</p><span class="wh">You</span></span></button></li>
+        <li><button type="button" data-s="1"><span class="n">2</span><span><b>Get your bag ready</b><p>I would suggest unzipping the main pocket and pulling anything bulky to the top before you reach the table.</p><span class="wh">You</span></span></button></li>
+        <li><button type="button" data-s="2"><span class="n">3</span><span><b>Bag search or scanner</b><p>Your bag goes through an X-ray scanner or a steward looks through it by hand. Chairs, cool boxes and trolleys are checked too.</p><span class="wh">Security team</span></span></button></li>
+        <li><button type="button" data-s="3"><span class="n">4</span><span><b>Personal check</b><p>At some gates you may walk through an arch or be checked with a hand wand. This tends to happen at military bases. If you would feel more comfortable, you can ask for a member of staff of the same sex to carry out a search.</p><span class="wh">Security team</span></span></button></li>
+        <li><button type="button" data-s="4"><span class="n">5</span><span><b>Ticket scan</b><p>The Air Tattoo has not yet published its 2027 entry arrangements. We are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Air Tattoo website. I find it helps to have your ticket on your phone with the brightness up.</p><span class="wh">Gate staff</span><span class="ckt">Awaiting official confirmation</span></span></button></li>
+        <li><button type="button" data-s="5"><span class="n">6</span><span><b>You're in</b><p>If you want a front row pitch, I would head there first, then take a look around the static park and trade stalls.</p><span class="wh">You</span></span></button></li>
+      </ol>
+      <div class="stg" id="stage" aria-live="polite">
+        <p class="sn" id="stN">Step 1 of 6</p>
+        <h3 id="stT">Join the right queue</h3>
+        <p id="stP">I would look out for the signs above the lanes. If you have no bag at all, some shows let you skip the search line.</p>
+        <div class="tm"><span>Typical time at this step</span><b id="stM">5 to 45 min</b></div>
+        <svg viewBox="0 0 400 120" aria-hidden="true"><g id="dots"></g><rect x="0" y="100" width="400" height="20" fill="#13293C"/><rect id="stBar" x="0" y="106" width="60" height="8" fill="#32B4AF"/></svg>
+        <div class="nx"><button type="button" id="stPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Back</button><button type="button" id="stNext">Next step<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+    </div>
+    <figure class="wide"><img class="zm" src="img/security/wand-check.jpg" alt="A steward checks a visitor with a hand wand while a family waits behind with a trolley wagon of folding chairs" loading="lazy"><figcaption class="cap">AI illustration</figcaption></figure>
+    <p class="note"><b>Accessible entry.</b> If you use a wheelchair or scooter, please check which gate to use before you go. The Air Tattoo will announce its entry points for 2027 closer to the show, and other shows may only have one accessible gate.</p>
+  </section>
+
+  <section class="s" id="law">
+    <h2>What is Martyn's Law?</h2>
+    <p class="st">The new security law and what it could change at shows</p>
+    <div class="txt">
+      <p>Martyn's Law is the name people use for the Terrorism (Protection of Premises) Act 2025. It is named after Martyn Hett, one of the 22 people killed in the Manchester Arena attack in 2017, and it follows years of campaigning by his mum, Figen Murray.</p>
+      <p>The law puts a duty on whoever runs a venue or event to plan for an attack and keep people safe if one happens. <b>As a visitor, nothing new is asked of you, but it may change what you see at the gate.</b></p>
+    </div>
+    <div class="law">
+      <div class="tiers">
+        <div class="tier" style="--c:#0E7C78"><p class="tn"><span data-cu>200</span><small> to 799</small></p><h3>Standard tier</h3><p>Venues expecting this many people at once need procedures for staff to follow, so they can evacuate, lock down, move people to safety and tell them what is happening. This tier is for premises only, so an event expecting fewer than 800 people is not covered.</p></div>
+        <div class="tier" style="--c:#D74949"><p class="tn"><span data-cu>800</span><small>+</small></p><h3>Enhanced tier</h3><p>Bigger venues, and events with entry checks that expect 800 or more people including staff, must also look at how to reduce the risk itself. That could mean bag search policies, CCTV and vehicle checks, all written down and sent to the regulator.</p></div>
+      </div>
+      <aside class="now" aria-label="Where it stands now">
+        <h3>Where it stands now</h3>
+        <dl>
+          <div><dt>Became law</dt><dd>3 April 2025</dd></div>
+          <div><dt>Statutory guidance</dt><dd>Published April 2026</dd></div>
+          <div><dt>Expected in force</dt><dd class="hlr"><span>Spring 2027</span></dd></div>
+          <div><dt>Regulator</dt><dd>Security Industry Authority</dd></div>
+          <div><dt>Applies to</dt><dd>England, Wales, Scotland, NI</dd></div>
+        </dl>
+        <div class="lbar"><i id="lawBar"></i></div>
+        <div class="lbl"><span>April 2025</span><span>Today</span><span>Spring 2027</span></div>
+      </aside>
+    </div>
+    <h3 class="sh">What it could mean on show day</h3>
+    <div class="mean">
+      <div><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="7" width="16" height="12"/><path d="M9 7V5h6v2"/></svg></span><div><b>More shows searching bags</b><p>Shows that only did spot checks may move to searching most or all bags, so I would pack as if every show will check.</p></div></div>
+      <div><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></span><div><b>Clearer exits and announcements</b><p>I expect we will see more signs, briefed stewards and safety messages over the speakers. When you set up your pitch, I would take a look at where your nearest exit is.</p></div></div>
+      <div><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div><b>Longer queues at first</b><p>New checks usually slow things down in the first season while staff and visitors get used to them. I would suggest leaving yourself some extra time in 2027.</p></div></div>
+      <div class="rd"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 15l1.5-6h11L19 15M3 15h18v4H3zM7 19v2M17 19v2"/></svg></span><div><b><span class="mc road">Car</span><span class="mc coach">Coach</span>Car and coach checks</b><p>Some shows may check vehicles coming into car parks or close to the crowd, which can add a little time to your arrival.</p></div></div>
+    </div>
+    <p class="note"><b>I will keep this updated.</b> The exact start date is still to be confirmed. As each show publishes its plans for 2027, I will add what it means for you and your family on that show's own page.</p>
+  </section>
+
+  <section class="s" id="trays">
+    <h2>Into the tray</h2>
+    <p class="st">What's usually fine, what to check and what gets turned away</p>
+    <p class="in">This is a general guide built from what I see at most UK shows. Every show has its own list, so please see the rules before you go, especially if you are thinking of bringing alcohol or a gazebo.</p>
+    <figure class="wide"><img class="zm" src="img/security/bag-check.jpg" alt="A steward in gloves looks through an open rucksack on a table while the visitor holds a clear bag of snacks and a water bottle" loading="lazy"><figcaption class="cap">AI illustration</figcaption></figure>
+    <div class="trs">
+      <div class="tr" style="--c:#0E7C78">
+        <div class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><h3>Usually fine</h3></div>
+        <ul>
+          <li>Picnic food and soft drinks<small>Most shows allow your own food. Sealed bottles go through quicker</small></li>
+          <li>Camera bags and lenses</li>
+          <li>Folding chairs and blankets</li>
+          <li>Small cool boxes</li>
+          <li>Pushchairs</li>
+          <li>Ear defenders and sun cream</li>
+        </ul>
+      </div>
+      <div class="tr" style="--c:#13293C">
+        <div class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 5v9M12 18v1"/></svg><h3>Check first</h3></div>
+        <ul>
+          <li>Alcohol<small>Some shows allow it, others don't</small></li>
+          <li>Gazebos, windbreaks and tents</li>
+          <li>Trolley wagons. The Air Tattoo no longer allows camping trolleys on show days</li>
+          <li>Tall stepladders and big tripods</li>
+          <li>Glass bottles and jars. Some shows ban them, so I would leave them at home</li>
+          <li>Pets. If you have an assistance dog, contact the show before you book, as the Air Tattoo has its own policy</li>
+        </ul>
+      </div>
+      <div class="tr" style="--c:#D74949">
+        <div class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><h3>Not allowed</h3></div>
+        <ul>
+          <li>Weapons, including knives</li>
+          <li>Fireworks, flares and smoke grenades</li>
+          <li>Drones of any size</li>
+          <li>Barbecues, gas stoves and cooking equipment</li>
+          <li>Loudhailers and amplified speakers</li>
+          <li>Leaflets or items to hand out</li>
+          <li>Anything staff think is unsafe</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note warn"><b>Worth knowing.</b> Items that get turned away may be taken off you, or you will have to walk them back to the car. A pocket knife you forgot about can cost you a long walk, so I would give your bag a quick check before you leave home.</p>
+  </section>
+
+  <section class="s" id="pack">
+    <h2>Pack for a quicker search</h2>
+    <p class="st">Pack in layers so the search takes seconds</p>
+    <p class="in">The stewards want to see inside your bag quickly. If the things they need to check are at the top, the search is over in a few seconds and the whole queue moves. You can tap a number on the photo or a layer in the list to see where I put everything.</p>
+    <div class="bagt">
+      <figure class="pinf" id="bagF">
+        <img src="img/security/packed-bag.jpg" alt="A rucksack packed in layers for an airshow bag search, with the camera and a clear pouch of batteries on top, food boxes and water in the middle and a jacket and blanket at the bottom" loading="lazy">
+        <button type="button" class="pin" data-l="0" style="left:52%;top:17%" aria-label="Top layer">1</button>
+        <button type="button" class="pin" data-l="0" style="left:81%;top:24%" aria-label="Clear pouch for batteries">1</button>
+        <button type="button" class="pin" data-l="1" style="left:40%;top:54%" aria-label="Middle layer">2</button>
+        <button type="button" class="pin" data-l="1" style="left:77%;top:56%" aria-label="Sealed water bottles">2</button>
+        <button type="button" class="pin" data-l="2" style="left:44%;top:81%" aria-label="Bottom layer">3</button>
+        <figcaption class="ai">AI illustration</figcaption>
+      </figure>
+      <div>
+        <div class="lyr" id="lyr">
+          <button type="button" data-l="0" aria-pressed="false"><span class="nb">1</span><span><b>Top layer: what they need to see</b><span>Camera and lenses, power banks, spare batteries, medicines and anything with a blade like scissors in a first aid kit. I would suggest putting batteries and cables in one clear pouch.</span></span></button>
+          <button type="button" data-l="1" aria-pressed="false"><span class="nb">2</span><span><b>Middle layer: food and drink</b><span>Sandwiches and snacks in see-through boxes or bags, and sealed bottles stood upright. A quick look is all they need.</span></span></button>
+          <button type="button" data-l="2" aria-pressed="false"><span class="nb">3</span><span><b>Bottom layer: soft things</b><span>Waterproofs, a spare jumper, hats and a blanket. These rarely need checking, so they can stay packed.</span></span></button>
+        </div>
+      </div>
+    </div>
+    <h3 class="sh" id="ready">Ready for the gate</h3>
+    <div class="prog"><div class="t"><i id="pg"></i></div><span id="pgt">0 of 12 ready</span></div>
+    <div class="cgs" id="checks">
+      <div class="cg" style="--c:#13293C">
+        <p class="ch">Before you leave home <small data-left>6 left</small></p>
+        <div class="chk">
+          <label><input type="checkbox" data-i="0"><span><b>Bring one bag per person <span class="first">Do first</span></b><small>I find several small bags take longer than one.</small></span></label>
+          <label><input type="checkbox" data-i="1"><span><b>Choose a bag that opens wide</b><small>A top zip or wide opening works much better than a drawstring sack.</small></span></label>
+          <label><input type="checkbox" data-i="2"><span><b>Check the show's prohibited list</b><small>Especially alcohol, glass and gazebos.</small></span></label>
+          <label><input type="checkbox" data-i="3"><span><b>Take out anything you won't need</b><small>Old receipts, tools and that forgotten pocket knife.</small></span></label>
+          <label><input type="checkbox" data-i="4"><span><b>Pack food in clear boxes</b><small>Staff can see inside without opening them.</small></span></label>
+          <label><input type="checkbox" data-i="5"><span><b>Leave padlocks off</b><small>Locked bags slow the table down.</small></span></label>
+        </div>
+      </div>
+      <div class="cg" style="--c:#0E7C78">
+        <p class="ch">In the queue <small data-left>6 left</small></p>
+        <div class="chk">
+          <label><input type="checkbox" data-i="6"><span><b>Ticket open on your phone <span class="first">Do first</span></b><small>Brightness up, or a printed copy ready.</small></span></label>
+          <label><input type="checkbox" data-i="7"><span><b>Unzip the main pocket</b><small>I do this a few people before the table.</small></span></label>
+          <label><input type="checkbox" data-i="8"><span><b>Empty your coat pockets into the bag</b><small>Keys, phone and coins in one spot.</small></span></label>
+          <label><input type="checkbox" data-i="9"><span><b>Take your camera off your shoulder</b><small>Put it in the tray or hold it out ready.</small></span></label>
+          <label><input type="checkbox" data-i="10"><span><b>Unfold nothing</b><small>Chairs and blankets stay folded unless asked.</small></span></label>
+          <label><input type="checkbox" data-i="11"><span><b>Keep children with you</b><small>I would agree a meeting point past the gate.</small></span></label>
+        </div>
+      </div>
+    </div>
+    <div class="chkf"><p id="left"></p><button type="button" class="lnk" id="clr">Clear my ticks</button></div>
+    <p class="note"><b>For photographers.</b> I keep my lenses in a bag with a wide top so a steward can see the whole kit in one look. Having batteries in a clear pouch also saves me getting everything out each year.</p>
+  </section>
+
+  <section class="s" id="trolley">
+    <h2>Load it in layers</h2>
+    <p class="st">Load a wagon so it can be checked without unpacking</p>
+    <p class="note warn" style="margin-top:20px"><b>Check your show allows a trolley before you load one.</b> The Air Tattoo no longer allows camping trolleys on show days, and only lets you bring a bag with two wheels on one axle.</p>
+    <p class="in" style="margin-top:20px">Where they are allowed, a trolley wagon is brilliant for a long day with children and chairs, but a badly packed one has to be emptied on the grass at the search tent. I see others do this every year. <b>I would recommend loading it so a steward can lift one layer and see the rest.</b></p>
+    <div class="trl">
+      <div>
+        <h3>Wagon packing order</h3>
+        <p>You can tap a step or a number on the photo to see where each part sits.</p>
+        <ol class="tll2" id="tl">
+          <li><button type="button" data-t="0"><span class="d">1</span><span><b>Chairs flat on the bottom</b><span>Folded chairs make a firm base and stop the wagon tipping.</span></span></button></li>
+          <li><button type="button" data-t="1"><span class="d">2</span><span><b>Cool box at the back</b><span>Heavy weight over the back wheels makes it easier to pull. I would leave the lid free to open.</span></span></button></li>
+          <li><button type="button" data-t="2"><span class="d">3</span><span><b>Soft bags in the gaps</b><span>Blankets and coats fill spaces so nothing rattles about.</span></span></button></li>
+          <li><button type="button" data-t="3"><span class="d">4</span><span><b>Search bag on top</b><span>I put my rucksack with the camera, medicines and power banks on top, where it can be lifted off.</span></span></button></li>
+          <li><button type="button" data-t="4"><span class="d">5</span><span><b>One strap or net over it all</b><span>Easy to unclip at the table. I would avoid wrapping it in rope or bungees you need two hands to undo.</span></span></button></li>
+        </ol>
+      </div>
+      <figure class="pinf" id="trolF">
+        <img src="img/security/packed-trolley.jpg" alt="A steward lifts a rucksack off the top of a trolley wagon packed in layers with a cool box, blankets and one teal strap" loading="lazy">
+        <button type="button" class="pin" data-t="0" style="left:33%;top:62%" aria-label="Chairs on the bottom">1</button>
+        <button type="button" class="pin" data-t="1" style="left:37%;top:46%" aria-label="Cool box at the back">2</button>
+        <button type="button" class="pin" data-t="2" style="left:58%;top:53%" aria-label="Soft bags in the gaps">3</button>
+        <button type="button" class="pin" data-t="3" style="left:52%;top:30%" aria-label="Search bag on top">4</button>
+        <button type="button" class="pin" data-t="4" style="left:48%;top:74%" aria-label="One strap">5</button>
+        <figcaption class="ai">AI illustration</figcaption>
+      </figure>
+    </div>
+    <div class="cgs" style="grid-template-columns:1fr;margin-top:24px">
+      <div class="cg" style="--c:#13293C">
+        <p class="ch">Trolley tips from me <small>Good to know</small></p>
+        <div class="chk c2" id="ttips">
+          <label><input type="checkbox" data-i="0"><span><b>Check your wagon fits the lanes</b><small>Very wide wagons can struggle between the barriers, and I find narrow ones move through easier.</small></span></label>
+          <label><input type="checkbox" data-i="1"><span><b>Pull it in front, not behind you</b><small>So you can see it and staff can reach it.</small></span></label>
+          <label><input type="checkbox" data-i="2"><span><b>Children walk, not ride, through the gate</b><small>Staff may need to look underneath them.</small></span></label>
+          <label><input type="checkbox" data-i="3"><span><b>Keep the ticket in your pocket, not the wagon</b><small>Digging for it at the scan point holds up the queue behind you.</small></span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="queue">
+    <h2>Keep it moving</h2>
+    <p class="st">When to arrive and how to keep it moving</p>
+    <p class="in">The queue is at its longest just before the gates open and again mid morning. Think about what you are after on the day, and pick an arrival time that suits you and your family.</p>
+    <div class="tiles t2 qtl">
+      <div class="tile" style="--c:#0E7C78"><h3>Want a front row pitch?</h3><p>I would suggest getting there before the gates open so you are near the front of the queue, as this has worked for me in the past. Then head to the crowd line first and save your pitch, before you take a look around the static show and trade stalls.</p></div>
+      <div class="tile" style="--c:#D74949"><h3>Bringing young children?</h3><p>I would suggest arriving a little after opening when the first rush has gone through. Children love to see the static aircraft up close, and you won't be stood still in a long line with them.</p></div>
+      <div class="tile"><h3>Travel light</h3><p>I would leave the extras in the car. One bag between two people is quicker than two half full bags.</p></div>
+      <div class="tile" style="--c:#32B4AF"><h3>No bag lane</h3><p>If you can carry everything in your pockets, I would look out for a no bag lane. It can save you a lot of time.</p></div>
+    </div>
+    <div class="prt">
+      <div class="stn">
+        <div class="sgn"><i aria-hidden="true">P+R</i><h3>Park and ride</h3><span class="tag">At some shows</span></div>
+        <dl>
+          <div class="rw"><dt>Checks</dt><dd>At some shows the checks happen before you board the bus</dd></div>
+          <div class="rw"><dt>Arrive</dt><dd>So you can walk straight onto the showground at the other end</dd></div>
+        </dl>
+      </div>
+      <figure><img class="zm" src="img/security/park-and-ride.jpg" alt="Families with rucksacks and a pushchair stepping off a park and ride shuttle bus while a steward points the way to the showground" loading="lazy"><figcaption>AI illustration</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<aside class="rail" id="slot-r">
+  <section class="stay gp" id="gp" aria-label="Ready for the gate">
+    <div class="h"><h2>Ready for the gate</h2><p>Pick your kind of show, then tick off the checks as you go</p></div>
+    <div class="cab" id="cab" role="group" aria-label="The kind of show"></div>
+    <div class="gvd" id="gvd" aria-live="polite"><span id="gvl"></span><b id="gvb"></b><ul id="gvu"></ul></div>
+    <div class="prog"><div class="t"><i id="rpg"></i></div><span id="rpgt"></span></div>
+    <h3 id="nxh">Next up</h3>
+    <div class="nxl" id="nxl"></div>
+    <div class="go"><a class="b sec" href="#ready">The full checklist {{DOWN}}</a><a class="b pri" href="#gate">The gate step by step {{DOWN}}</a></div>
+  </section>
+</aside>
+</div>
+
+<section class="view" aria-label="My view"><div class="w">
+  <div>
+    <h2>My view</h2>
+    <p>Bag searches can feel like a hassle at the start of a long day, but they are there to keep everyone safe, and the stewards are usually friendly and quick when you are ready for them. <b>If you pack in layers and keep your ticket handy, I find you are through before you know it.</b></p>
+    <p>With Martyn's Law on the way, I expect checks to become normal at most big shows from 2027. I will update each show's page when its plans are announced.</p>
+    <p class="sig">Jack Skedge, Founder and Managing Editor</p>
+  </div>
+  <div>
+    <h3>More planning guides</h3>
+    <ul class="ul">
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack" target="_top"><span><b>What to pack</b><span>Top ten lists for every kind of show</span></span>{{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-safety" target="_top"><span><b>Safety and show rules</b><span>What shows expect and keeping everyone safe</span></span>{{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/foodanddrinkatairshows" target="_top"><span><b>Food and drink</b><span>What is on offer and bringing your own</span></span>{{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/visitorplanningguides" target="_top"><span><b>All planning guides</b><span>Everything you need before show day</span></span>{{ARROW}}</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div class="small" style="padding-top:0"><p>This guide gives general advice for UK airshows. Every show sets its own security rules and prohibited items list, and these can change at short notice. Please see the rules for your show before you go, and I would always follow what the staff ask on the day.</p></div>
+</div></footer>
+
+<div class="pbar" id="pbar"><p><span id="pbl">Ready for the gate</span><b id="pbt">0 of 12 ready</b></p><a class="b pri" href="#ready">Checklist {{DOWN}}</a></div>
+
+<script>
+{
+/* All text is from the live security and bag searches page. The side panel reads its show types and checks from the HTML above. */
+const $ = i => document.getElementById(i);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const store = {get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+
+/* the gate, step by step (stage text as on the live page) */
+const GATE = [
+  ['Join the right queue', 'I would look out for the signs above the lanes. If you have no bag at all, some shows let you skip the search line.', '5 to 45 min', 60, 14],
+  ['Get your bag ready', 'I like to use the waiting time. I open the main zip, move my camera and power banks to the top, and empty my coat pockets into the bag. You can try it yourself as it may suit you.', 'While you wait', 120, 10],
+  ['Bag search or scanner', 'A steward looks through your bag or it rides through the X-ray machine. A well packed bag takes seconds. A stuffed one can take a few minutes.', '30 sec to 3 min', 200, 6],
+  ['Personal check', 'You may walk through an arch or stand still for a hand wand. I would suggest taking big metal items like keys out of your pockets first. You can ask for a member of staff of the same sex if a search is needed.', 'Under a minute', 260, 4],
+  ['Ticket scan', 'I would have your ticket on your phone with the brightness up, or a printed copy ready. One person can scan for the group if all the tickets are on one phone.', 'Under a minute', 330, 3],
+  ["You're in", 'If you want a front row seat, I would head there first and save your pitch. I would also advise visiting the toilet before the flying display starts.', 'Enjoy the show', 400, 0]
+];
+const gli = [...$('gsl').children];
+let gi = 0;
+function gate(i) {
+  gi = i;
+  const d = GATE[i];
+  gli.forEach((li, k) => { li.classList.toggle('on', k < i); li.classList.toggle('cur', k === i); li.querySelector('button').setAttribute('aria-pressed', k === i); });
+  $('stN').textContent = `Step ${i + 1} of ${GATE.length}`;
+  $('stT').textContent = d[0]; $('stP').textContent = d[1]; $('stM').textContent = d[2];
+  $('stBar').setAttribute('width', d[3]);
+  let h = '';
+  for (let k = 0; k < d[4]; k++) h += `<g transform="translate(${385 - k * 24},40)"><circle r="9" fill="#9FD9D6"/><rect x="-9" y="12" width="18" height="34" fill="#32B4AF"/></g>`;
+  h += `<g transform="translate(${Math.max(20, d[3] - 14)},40)"><circle r="10" fill="#fff"/><rect x="-10" y="12" width="20" height="36" fill="#D74949"/></g>`;
+  $('dots').innerHTML = h;
+  $('stPrev').disabled = i === 0; $('stNext').disabled = i === GATE.length - 1;
+}
+$('gsl').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  gate(+b.dataset.s);
+  /* on phones the stage sits under the list, so bring it into view */
+  const r = $('stage').getBoundingClientRect();
+  if (matchMedia('(max-width:860px)').matches && (r.top > innerHeight - 120 || r.bottom < 0)) $('stage').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+});
+$('stPrev').addEventListener('click', () => gate(Math.max(0, gi - 1)));
+$('stNext').addEventListener('click', () => gate(Math.min(GATE.length - 1, gi + 1)));
+gate(0);
+
+/* Martyn's Law: how far from becoming law to coming into force */
+const lawBar = () => { const a = new Date('2025-04-03'), b = new Date('2027-04-01'), n = new Date(); $('lawBar').style.width = Math.min(100, Math.max(0, (n - a) / (b - a) * 100)) + '%'; };
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { lawBar(); o.disconnect(); } }).observe($('lawBar'));
+
+/* bag layers: tap a layer or a number on the photo */
+const bagF = $('bagF'), lyr = [...$('lyr').children];
+function layer(l) {
+  const on = lyr.find(b => b.dataset.l === l && b.getAttribute('aria-pressed') === 'true');
+  lyr.forEach(b => b.setAttribute('aria-pressed', !on && b.dataset.l === l));
+  bagF.classList.toggle('dim', !on);
+  bagF.querySelectorAll('.pin').forEach(p => p.classList.toggle('lit', !on && p.dataset.l === l));
+}
+$('lyr').addEventListener('click', e => { const b = e.target.closest('button'); if (b) layer(b.dataset.l); });
+bagF.addEventListener('click', e => { const p = e.target.closest('.pin'); if (p) layer(p.dataset.l); });
+
+/* trolley packing order: tap a step or a number on the photo */
+const trolF = $('trolF'), tli = [...$('tl').children];
+function trolley(i) {
+  tli.forEach((li, k) => { li.classList.toggle('on', k <= i); li.querySelector('button').setAttribute('aria-pressed', k === i); });
+  trolF.classList.add('dim');
+  trolF.querySelectorAll('.pin').forEach(p => p.classList.toggle('lit', +p.dataset.t <= i));
+}
+$('tl').addEventListener('click', e => { const b = e.target.closest('button'); if (b) trolley(+b.dataset.t); });
+trolF.addEventListener('click', e => { const p = e.target.closest('.pin'); if (p) trolley(+p.dataset.t); });
+
+/* saved: {b: [gate checks ticked], t: [trolley tips ticked]} and the kind of show */
+const KEY = 'security-b-check';
+const st = store.get(KEY) || {};
+if (!Array.isArray(st.b)) st.b = [];
+if (!Array.isArray(st.t)) st.t = [];
+const save = () => store.set(KEY, st);
+const boxes = [...$('checks').querySelectorAll('input')];
+const ITEMS = boxes.map(b => { const l = b.closest('label'); return {t: l.querySelector('b').firstChild.textContent.trim(), s: l.querySelector('small').textContent, g: l.closest('.cg').querySelector('.ch').firstChild.textContent.trim()}; });
+
+/* the kind of show, from the three rows under How strict is the gate */
+const TYPES = [...$('lvs').children].map(a => ({k: a.dataset.k, lvl: a.querySelector('.lk').lastChild.textContent.trim(), n: a.querySelector('h3').textContent, m: a.querySelector('.mtr').outerHTML,
+  items: [...a.querySelectorAll('.ls li')].map(li => li.textContent)}));
+TYPES[2].items = ['Usually no gate checks', 'Held on public ground with no single entrance, so you normally walk straight in', 'Southport is different. In 2026 it had gates, and the organisers could search bags and vehicles at random'];
+let tk = store.get('security-b-type');
+if (!TYPES.some(t => t.k === tk)) tk = TYPES[0].k;
+$('cab').innerHTML = TYPES.map(t => `<button type="button" data-k="${t.k}" aria-pressed="false">${t.m}<b>${esc(t.n)}</b></button>`).join('');
+function type(k) {
+  tk = k; store.set('security-b-type', k);
+  const t = TYPES.find(x => x.k === k);
+  [...$('cab').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  $('gvl').textContent = t.n; $('gvb').textContent = t.lvl;
+  $('gvu').innerHTML = t.items.map(x => `<li>${esc(x)}</li>`).join('');
+}
+$('cab').addEventListener('click', e => { const b = e.target.closest('button'); if (b) type(b.dataset.k); });
+
+function checks() {
+  const on = new Set(st.b), n = on.size, all = boxes.length;
+  boxes.forEach(b => { b.checked = on.has(+b.dataset.i); });
+  document.querySelectorAll('#checks .cg').forEach(g => { const c = [...g.querySelectorAll('input')], d = c.filter(x => x.checked).length; g.querySelector('[data-left]').textContent = c.length - d ? `${c.length - d} left` : 'All done'; });
+  [$('pg'), $('rpg')].forEach(p => { p.style.width = n / all * 100 + '%'; });
+  $('pgt').textContent = $('rpgt').textContent = $('pbt').textContent = `${n} of ${all} ready`;
+  $('left').textContent = n === all ? 'All ready. Enjoy the show.' : `${all - n} still to do. Your ticks stay on this device.`;
+  $('clr').hidden = !n;
+  const next = ITEMS.map((x, i) => ({...x, i})).filter(x => !on.has(x.i)).slice(0, 3);
+  $('nxh').textContent = next.length ? 'Next up' : 'All twelve done';
+  $('nxl').innerHTML = next.length ? next.map(x => `<label><input type="checkbox" data-i="${x.i}"><span>${esc(x.t)}<small>${esc(x.g)}</small></span></label>`).join('') : '<p>Have a great day at the show.</p>';
+}
+const tick = (i, v) => { const on = new Set(st.b); v ? on.add(i) : on.delete(i); st.b = [...on].sort((a, b) => a - b); save(); checks(); };
+$('checks').addEventListener('change', e => tick(+e.target.dataset.i, e.target.checked));
+$('nxl').addEventListener('change', e => tick(+e.target.dataset.i, e.target.checked));
+$('clr').addEventListener('click', () => { st.b = []; save(); checks(); });
+const tips = [...$('ttips').querySelectorAll('input')];
+tips.forEach(b => { b.checked = st.t.includes(+b.dataset.i); });
+$('ttips').addEventListener('change', () => { st.t = tips.filter(b => b.checked).map(b => +b.dataset.i); save(); });
+type(tk);
+checks();
+
+/* on narrow screens the panel sits under the show types */
+const mq = matchMedia('(max-width:1056px)');
+function place() { (mq.matches ? $('slot-m') : $('slot-r')).appendChild($('gp')); }
+mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+place();
+
+/* phone bar */
+const bar = $('pbar'); let past = false, over = false;
+const up = () => bar.classList.toggle('on', past && !over);
+new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; up(); }).observe(document.querySelector('.hero'));
+new IntersectionObserver(e => { over = e.some(x => x.isIntersecting); up(); }).observe($('checks'));
+}
+</script>
+<script>
+{{MOTION_JS}}
+</script>
+</body>
+</html>

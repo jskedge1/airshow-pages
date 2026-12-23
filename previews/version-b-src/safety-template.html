@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety and show rules, version B</title>
+<meta name="claude:search" content="A preview redesign of the UK airshow guide's safety and show rules page, step 12 of 13 of the planning guides, in the square-cornered version B design. It explains who keeps an airshow safe, what you can usually bring, check first or leave at home, the six rules shows expect visitors to follow on the crowd line, and how to look after yourself in sun, noise, storms and long days. A side panel lets visitors tick off what to sort before they reach the gate, saved on their device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+{{BCSS}}
+/* safety and show rules page */
+.who .tag{font-size:15px;color:var(--mute)}
+.hero .sub{margin-top:10px;font-size:20px;font-weight:500;color:var(--teal-ink);line-height:1.3}
+.lead b{color:var(--ink);font-weight:600}
+.hero .kf dd{font-size:20px}
+.hero .acts .b{flex:1 1 180px;gap:12px;padding:0 14px}
+.hero .ph img{object-position:50% 55%}
+@media(max-width:672px){.hero .kf dd{font-size:18px}}
+.s>.st{margin-top:8px;font-size:19px;font-weight:500;color:var(--teal-ink);line-height:1.35;max-width:60ch}
+.txt b{color:var(--ink)}
+.s>.txt{margin-top:24px;max-width:66ch}
+.s h3.sh{margin-top:40px}
+/* hover keeps every colour as it is: only lifts, zooms and arrow nudges */
+.toc a:hover{color:var(--body)}
+footer a:hover{color:#C9D6DF}
+/* the stand-out line */
+.say{margin-top:32px;background:var(--navy);color:#C9D6DF;padding:28px 32px;box-shadow:inset 6px 0 0 var(--red);font-size:clamp(24px,2.4vw,32px);line-height:1.3;font-weight:300}
+.say b{display:block;color:#fff;font-weight:500}
+@media(max-width:672px){.say{padding:22px 20px}}
+/* who keeps the show safe */
+.s .sl{margin-top:32px}
+.sl.who2 dt{font-size:17px}
+.sl.who2 div.you{background:#E1F4F3;box-shadow:inset 4px 0 0 var(--teal-ink);padding-inline:12px;margin-inline:-12px}
+@media(min-width:521px){.sl.who2 div{grid-template-columns:240px minmax(0,1fr)}}
+/* what you can bring */
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.tiles.t3{grid-template-columns:1fr}}
+.tile .mt{display:inline-block;font-size:13px;font-weight:600;color:#fff;padding:2px 8px;margin-bottom:10px}
+.bring .tile{box-shadow:inset 0 4px 0 var(--c)}
+.tiles.bring .tile:hover{box-shadow:inset 0 4px 0 var(--c),0 14px 26px -18px rgba(19,41,60,.55)}
+.bring .tile h3{font-size:22px;font-weight:500}
+.ls{list-style:none;padding:0;margin:14px 0 0}
+.ls li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink);line-height:1.4}
+.ls li svg{width:18px;height:18px;margin-top:2px;color:var(--c,var(--ok))}
+.bag{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start;margin-top:24px;background:var(--l1);padding:20px 22px;box-shadow:inset 4px 0 0 var(--teal-ink)}
+.bag .ic{width:56px;height:56px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.bag .ic svg{width:30px;height:30px}
+.bag b{display:block;font-size:19px;color:var(--ink);font-weight:600}
+.bag p{margin-top:4px;color:var(--ink)}
+.bag a{font-weight:600}
+@media(max-width:520px){.bag{grid-template-columns:1fr;gap:12px}}
+.side{margin-top:16px;font-weight:600;color:var(--teal-ink)}
+@media(max-width:1056px){.side{display:none}}
+/* the six rules */
+.rl{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;counter-reset:r}
+.rl li{background:var(--l1);padding:20px 20px 22px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 16px;align-items:start;transition:transform .25s,box-shadow .25s}
+.rl li:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.rl li::before{counter-increment:r;content:counter(r);width:48px;height:48px;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:24px;font-weight:500}
+.rl li.key{background:#E1F4F3;box-shadow:inset 0 4px 0 var(--teal-ink)}
+.rl li.key:hover{box-shadow:inset 0 4px 0 var(--teal-ink),0 14px 26px -18px rgba(19,41,60,.55)}
+.rl li.key::before{background:var(--teal-ink)}
+.rl li.no::before{background:var(--red)}
+.rl h3{font-size:20px;font-weight:600;line-height:1.3}
+.rl p{margin-top:6px;color:var(--ink);font-size:16px}
+.rl p b{color:var(--red);font-weight:600}
+@media(max-width:760px){.rl{grid-template-columns:1fr}}
+@media(max-width:400px){.rl li{grid-template-columns:40px minmax(0,1fr);gap:0 12px;padding:16px}.rl li::before{width:40px;height:40px;font-size:20px}}
+/* looking after yourself */
+.tiles.wb{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1180px){.tiles.wb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tiles.wb{grid-template-columns:1fr}}
+@media(min-width:521px){.wb .tile.big{grid-column:span 2}}
+.wb .tile>p{margin-top:8px;font-size:16px;color:var(--ink)}
+.wb .tile h3{font-size:20px}
+.wb .tile.storm{background:#FCEDED;box-shadow:inset 0 4px 0 var(--red)}
+.tiles .tile.storm:hover{box-shadow:inset 0 4px 0 var(--red),0 14px 26px -18px rgba(19,41,60,.55)}
+.lim{display:block;color:var(--red);font-weight:600;margin-top:8px}
+/* keep reading */
+.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:32px}
+.nx a{display:flex;flex-direction:column;background:var(--l1);text-decoration:none;color:var(--body);transition:transform .25s,box-shadow .25s}
+.nx a:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
+.nx img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.nx a>div{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.nx small{font-size:14px;color:var(--mute)}
+.nx h3{font-size:22px;font-weight:500;margin-top:2px}
+.nx p{font-size:16px;margin-top:4px}
+.nx .go{margin-top:auto;padding-top:12px;color:var(--teal-ink);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.nx .go svg{width:16px;height:16px;transition:transform .2s}
+.nx a:hover .go svg{transform:translateX(4px)}
+@media(max-width:860px){.nx{grid-template-columns:1fr}.nx img{aspect-ratio:16/9}}
+/* side panel: ready for the gate */
+.rd .prog{margin:16px 20px 0}
+.kl{padding:12px 20px 0;display:grid;gap:2px}
+.kl label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:10px 12px;background:var(--l1);cursor:pointer;font-size:15px;color:var(--ink);line-height:1.35}
+.kl input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--teal-ink)}
+.kl input:checked+span{color:var(--teal-ink);font-weight:600}
+.kl small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.chkf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding:10px 20px 6px}
+.chkf p{font-size:14px;font-weight:600;color:var(--teal-ink)}
+.lnk{font:600 14px "Barlow",sans-serif;background:none;border:0;padding:0;min-height:36px;color:var(--teal-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rd .go{padding:6px 20px 20px;display:grid;gap:1px}
+.rd .go .b{width:100%}
+@media(max-width:1056px){#slot-m{margin-top:32px}}
+/* closing band */
+.view{background:var(--navy);color:#C9D6DF}
+.view .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;padding-block:64px}
+.view .tag{font-size:15px;color:#B9C6D0}
+.view h2{color:#fff;font-size:clamp(28px,3vw,40px);line-height:1.2;font-weight:300;margin-top:6px}
+.view p.in{margin-top:14px;font-size:18px}
+.view p.in b{color:#fff;font-weight:500}
+.view .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
+.view .acts .b{flex:1 1 220px}
+.view h3{color:#fff;font-size:20px;font-weight:600;margin-bottom:12px}
+.ul{list-style:none;margin:0;padding:0;border-top:1px solid #2A4458}
+.ul a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 0;border-bottom:1px solid #2A4458;color:#fff;text-decoration:none;font-size:18px}
+.ul a svg{width:18px;height:18px;flex:none;color:var(--teal);transition:transform .2s}
+.ul a:hover svg{transform:translateX(4px)}
+@media(max-width:860px){.view .w{grid-template-columns:1fr;gap:40px;padding-block:48px}}
+@media(max-width:672px){.rib span{display:none}}
+</style>
+</head>
+<body>
+<div class="rib"><div class="w"><a href="index.html">All designs</a><span>Preview: safety and show rules in the version B design</span><a href="visitor-planning-guides.html">Planning guides</a></div></div>
+
+<section class="hero" aria-label="Safety and show rules">
+  <div class="ph">
+    <img src="img/safety/chinook-marshals.jpg" alt="A Chinook helicopter taxiing past marshals and vehicles">
+    <p><a href="https://www.ukairshowguide.co.uk/">Home</a> / <a href="https://www.ukairshowguide.co.uk/visitorplanningguides">Planning guides</a> / Safety and show rules</p>
+  </div>
+  <div class="pn">
+    <div class="who"><p class="tag">Planning guide, step 12 of 13</p></div>
+    <div>
+      <h1>Safety and show rules</h1>
+      <p class="sub">What airshows expect from their visitors, and why</p>
+      <p class="lead" style="margin-top:14px">An airshow puts live aircraft and thousands of people in the same field, and it works because everyone follows the same few rules. <b>Stay behind the crowd line, listen to the marshals and check what your show lets you bring.</b></p>
+    </div>
+    <dl class="kf" aria-label="Key details">
+      <div><dt>Bag searches</dt><dd>At most ticketed shows</dd></div>
+      <div><dt>Drones</dt><dd><b>Leave them at home</b></dd></div>
+      <div><dt>Crowd line</dt><dd><b>Never crossed</b></dd></div>
+      <div><dt>Check the show's own rules</dt><dd>Before you pack</dd></div>
+    </dl>
+    <div class="acts">
+      <a class="b pri" href="#rules">The rules {{ARROW}}</a>
+      <a class="b ter" href="#bags">What you can bring {{DOWN}}</a>
+      <a class="b sec" href="#ready">Ready for the gate {{ARROW}}</a>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="On this page"><div class="w">
+  <a href="#why">Why safety matters</a><a href="#bags">What you can bring</a><a href="#rules">The rules</a><a href="#wellbeing">Looking after yourself</a><a href="#more">Keep reading</a>
+</div></nav>
+
+<div class="w pg">
+<main>
+  <section class="s" id="why">
+    <h2>Why safety matters at an airshow</h2>
+    <p class="st">Everyone has a part to play</p>
+    <dl class="sl who2">
+      <div><dt>The Civil Aviation Authority</dt><dd>Sets the rules for civilian displays.</dd></div>
+      <div><dt>The military</dt><dd>Has its own rules for its aircraft and airfields.</dd></div>
+      <div><dt>Display pilots</dt><dd>Have to be authorised to fly.</dd></div>
+      <div><dt>The flying display director</dt><dd>Runs the flying and can change or stop it.</dd></div>
+      <div><dt>Marshals, stewards and the police</dt><dd>Are there to help, so if something looks wrong, tell one of them.</dd></div>
+      <div class="you"><dt>You</dt><dd>Visitors have a part to play too.</dd></div>
+    </dl>
+    <p class="say">The rules also set how far the aircraft must stay from the crowd. <b>That is why the crowd line is where it is, and why nobody is allowed past it.</b></p>
+    <div class="txt"><p>The rules in the sections below are the ones you will find at almost every show. They are there so that thousands of people can share a field with live aircraft and go home safely.</p></div>
+  </section>
+
+  <section class="s" id="bags">
+    <h2>What you can bring</h2>
+    <p class="st">What is usually fine, what to check and what to leave at home</p>
+    <p class="in">Every show has its own list, so <b>please see the rules for your show before you go.</b> This is roughly how it works at most of them.</p>
+    <div class="tiles t3 bring">
+      <div class="tile" style="--c:#1E8540"><span class="mt" style="background:#1E8540">Usually fine</span><h3>Bring these</h3><ul class="ls" data-ic="y"><li>Folding chairs and picnic blankets</li><li>Food, which the shows I have checked allow, plus soft drinks and flasks</li><li>Cameras, lenses and binoculars</li><li>Small cool bags and rucksacks</li><li>Sun cream, hats and waterproofs</li><li>Ear defenders for children</li></ul></div>
+      <div class="tile" style="--c:#6950A1"><span class="mt" style="background:#6950A1">Check first</span><h3>Depends on the show</h3><ul class="ls" data-ic="c"><li>Alcohol, allowed at some shows and banned at others</li><li>Large cool boxes, trolleys and wagons</li><li>Gazebos, windbreaks and large umbrellas</li><li>Tripods and step ladders outside the enclosures</li><li>Dogs, which some shows allow and most do not</li></ul></div>
+      <div class="tile" style="--c:#D74949"><span class="mt" style="background:#D74949">Usually not allowed</span><h3>Leave these at home</h3><ul class="ls" data-ic="n"><li>Glass bottles and jars. Some shows ban them, so I would leave them at home</li><li>Barbecues, which the shows I have checked do not allow on the showground, and anything with a flame</li><li>Knives, tools and anything that could be a weapon</li><li>Laser pens and flares</li><li>Drones and model aircraft</li><li>Anything you would not take through an airport</li></ul></div>
+    </div>
+    <div class="bag">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+      <div><b>Bag searches at the gate.</b><p>I've put the full list of what gets through, plus everything about the queue, the search and packing your bag or trolley so you get through quicker in my <a href="https://www.ukairshowguide.co.uk/airshow-security">security and bag searches guide</a>.</p></div>
+    </div>
+    <p class="side">Tick off what to sort before you go in the panel at the side.</p>
+    <div id="slot-m"></div>
+  </section>
+
+  <section class="s" id="rules">
+    <h2>The rules shows expect you to follow</h2>
+    <p class="st">The ones you will find at almost every show</p>
+    <ol class="rl">
+      <li class="key"><div><h3>Stay behind the crowd line</h3><p>The rope or fence keeps you a safe distance from the flying. Nobody crosses it, nothing is thrown over it and children are kept back from it. If something lands beyond it, tell a marshal. Do not go and fetch it.</p></div></li>
+      <li><div><h3>Keep clear of aircraft and vehicles</h3><p>Taxiing aircraft, tugs, fuel bowsers and emergency vehicles use the showground all day. Keep to the marked walkways, never touch an aircraft on the static display unless the crew says you can, and never duck under a barrier for a better photograph.</p></div></li>
+      <li><div><h3>Look after children</h3><p>Agree a meeting point, write your mobile number on a wristband or a piece of paper in their pocket, keep them back from the crowd line fence and give them ear defenders for the jets. Most shows have a lost children point near the main entrance.</p></div></li>
+      <li class="no"><div><h3>No drones, no lasers</h3><p>Flying is often banned by law around an airshow, you must never fly a drone over a crowd, and putting an aircraft in danger can mean <b>up to five years in prison</b>. Shining a laser at an aircraft can also mean <b>up to five years</b>. Leave both at home.</p></div></li>
+      <li><div><h3>Alcohol and smoking</h3><p>Some shows allow you to bring alcohol, others sell it on site and ban you bringing your own, and a few are dry. Smoking and vaping are usually restricted to marked areas, and never near aircraft or fuel. Check the show page.</p></div></li>
+      <li class="key"><div><h3>Listen to the marshals</h3><p>Marshals, stewards and the commentary team will tell you if anything changes, including if the flying is paused. Follow their directions straight away, especially around the car parks and the crowd line.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="s" id="wellbeing">
+    <h2>Looking after yourself</h2>
+    <p class="st">Sun, heat, noise and long days</p>
+    <div class="tiles wb">
+      <div class="tile big"><span class="mt" style="background:var(--teal-ink)">Summer</span><h3>Sun and heat</h3><p>There is almost no shade on an airfield. Hat, sun cream, a long sleeved top and more water than you think. Use at least factor 30 sun cream with 4 stars or more, and put more on every two hours. The sun is strongest between 11am and 3pm. If someone feels dizzy, sick or has a headache in the heat, get them somewhere cool and give them water. <span class="lim">If they are no better after 30 minutes, call 999.</span></p></div>
+      <div class="tile"><span class="mt" style="background:var(--navy)">Jets</span><h3>Noise</h3><p>Fast jets are loud enough to hurt. Ear defenders for children and ear plugs for anyone who is sensitive. Stand back from the display centre if the noise is too much.</p></div>
+      <div class="tile"><span class="mt" style="background:#6950A1">Coast</span><h3>Cold and wet</h3><p>Seafront shows can be cold even in August. Layers, a waterproof and something to sit on that keeps the damp out.</p></div>
+      <div class="tile storm"><span class="mt" style="background:var(--red)">Storms</span><h3>Thunder and lightning</h3><p>If you hear thunder, the lightning is already close enough to reach you. Follow the marshals. Your car with the windows up is a good place to wait.</p></div>
+      <div class="tile"><span class="mt" style="background:var(--teal-ink)">Help</span><h3>First aid</h3><p>Big shows have first aid on site, usually marked on the site map. Tell a marshal if someone is unwell, and call 999 if it is an emergency.</p></div>
+      <div class="tile"><span class="mt" style="background:var(--navy)">Plan</span><h3>Medication</h3><p>Bring what you need for a long day and keep it with you, not in the car. The RAF Air Show at Cosford says it has nowhere to store medication, so I would bring a cool pouch for insulin and ask your show before you go.</p></div>
+      <div class="tile"><span class="mt" style="background:#6950A1">Signal</span><h3>Mobile signal</h3><p>Signal drops when thousands of people share one mast. Agree your meeting point before you need it and do not rely on finding each other by phone.</p></div>
+    </div>
+    <div class="nums">
+      <div><b data-cu>30</b><span>at least factor 30 sun cream, with 4 stars or more</span></div>
+      <div><b data-cu>2</b><span>hours, then put more sun cream on</span></div>
+      <div><b><em>11am</em></b><span>to 3pm, when the sun is strongest</span></div>
+      <div><b data-cu>999</b><span>if someone is no better after 30 minutes, or in an emergency</span></div>
+    </div>
+  </section>
+
+  <section class="s" id="more">
+    <h2>Keep reading</h2>
+    <div class="nx">
+      <a href="https://www.ukairshowguide.co.uk/foodanddrinkatairshows"><img class="zm" src="img/safety/next-food.jpg" alt="" loading="lazy"><div><small>Next step</small><h3>Food and drink</h3><p>What is on offer and what to bring</p><span class="go">Read more {{ARROW}}</span></div></a>
+      <a href="https://www.ukairshowguide.co.uk/first-airshow-on-the-day"><img class="zm" src="img/safety/prev-on-the-day.jpg" alt="" loading="lazy"><div><small>Previous step</small><h3>On the day</h3><p>Arriving, the static show and the flying</p><span class="go">Read more {{ARROW}}</span></div></a>
+      <a href="https://www.ukairshowguide.co.uk/visitorplanningguides"><img class="zm" src="img/safety/all-guides.jpg" alt="" loading="lazy"><div><small>Every step</small><h3>All 13 planning guides</h3><p>The whole day, step by step</p><span class="go">Read more {{ARROW}}</span></div></a>
+    </div>
+  </section>
+</main>
+
+<aside class="rail" id="slot-r">
+  <section class="stay rd" id="ready" aria-label="Ready for the gate">
+    <div class="h"><h2>Ready for the gate</h2><p>The things on this page to sort before you go</p></div>
+    <div class="prog"><div class="t"><i id="rpg"></i></div><span id="rpgt"></span></div>
+    <div class="kl" id="rkl">
+      <label><input type="checkbox" data-i="0"><span>Read the show's own list of what you can bring</span></label>
+      <label><input type="checkbox" data-i="1"><span>Pack so your bag can be checked in seconds</span></label>
+      <label><input type="checkbox" data-i="2"><span>No drones, no lasers<small>Leave both at home</small></span></label>
+      <label><input type="checkbox" data-i="3"><span>Agree a meeting point<small>Before you need it</small></span></label>
+      <label><input type="checkbox" data-i="4"><span>Your mobile number on a wristband or a piece of paper in their pocket</span></label>
+      <label><input type="checkbox" data-i="5"><span>Ear defenders for children</span></label>
+      <label><input type="checkbox" data-i="6"><span>Hat, sun cream, a long sleeved top and more water than you think</span></label>
+      <label><input type="checkbox" data-i="7"><span>Medication with you, not in the car</span></label>
+    </div>
+    <div class="chkf"><p id="rclr"></p><button type="button" class="lnk" id="rreset">Clear my ticks</button></div>
+    <div class="go"><a class="b sec" href="https://www.ukairshowguide.co.uk/airshow-security">Security and bag searches {{ARROW}}</a></div>
+  </section>
+</aside>
+</div>
+
+<section class="view" aria-label="My view"><div class="w">
+  <div>
+    <p class="tag">My view</p>
+    <h2>Nothing here is difficult.</h2>
+    <p class="in"><b>Read the show's own list of what you can bring, pack so your bag can be checked in seconds, and keep children back from the fence.</b> Do that and the stewards will barely notice you.</p>
+    <div class="acts">
+      <a class="b pri" href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack">What to pack {{ARROW}}</a>
+      <a class="b inv" href="https://www.ukairshowguide.co.uk/air-shows-guides">Featured Airshows {{ARROW}}</a>
+    </div>
+  </div>
+  <div>
+    <h3>Useful links</h3>
+    <ul class="ul">
+      <li><a href="https://www.ukairshowguide.co.uk/visitorplanningguides">Planning guides {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/air-shows-guides">Featured Airshows {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/uk-airshow-calendar">UK airshow calendar {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack">What to pack {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/">The Big Guide to UK Airshows {{ARROW}}</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div class="small" style="padding-top:0"><p>The UK’s independent airshow guide. The Big Guide to UK Airshows is not affiliated with individual airshow organisers unless expressly stated. Arrangements, prices, aircraft, parking and facilities change from year to year, so please check the official airshow website before you travel.</p></div>
+</div></footer>
+
+<div class="pbar" id="pbar"><p><span>Ready for the gate</span><b id="pbt"></b></p><a class="b pri" href="#ready">Checklist {{ARROW}}</a></div>
+
+<script>
+{
+/* All text is from the live safety and show rules page. The side panel list gathers the page's own advice
+   (my view, the rules and looking after yourself) into one place to tick off. */
+const $ = i => document.getElementById(i);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const store = {get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+const svg = (d, w) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w || 2.2}" stroke-linecap="square" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICON = {y: svg('M4 12.5l5 5L20 6.5'), c: svg('M12 4v10M12 18.5v1.5', 2.6), n: svg('M6 6l12 12M18 6L6 18')};
+
+/* ticks, checks and crosses on the three bring lists */
+document.querySelectorAll('.ls').forEach(ul => {
+  const ic = ICON[ul.dataset.ic] || ICON.y;
+  ul.querySelectorAll('li').forEach(li => { li.innerHTML = ic + `<span>${esc(li.textContent.trim())}</span>`; });
+});
+
+/* ready for the gate: saved ticks */
+const KEY = 'safety-b-check';
+let on = new Set((store.get(KEY) || []).filter(n => Number.isInteger(n)));
+const boxes = [...$('rkl').querySelectorAll('input')];
+function prog() {
+  boxes.forEach(b => { b.checked = on.has(+b.dataset.i); });
+  $('rpg').style.width = on.size / boxes.length * 100 + '%';
+  $('rpgt').textContent = `${on.size} of ${boxes.length} sorted`;
+  const left = boxes.length - on.size;
+  $('rclr').textContent = left ? 'Your ticks stay on this device.' : 'All sorted. Enjoy the show.';
+  $('rreset').hidden = !on.size;
+  $('pbt').textContent = `${on.size} of ${boxes.length} sorted`;
+}
+$('rkl').addEventListener('change', e => {
+  const i = +e.target.dataset.i;
+  e.target.checked ? on.add(i) : on.delete(i);
+  store.set(KEY, [...on].sort((a, b) => a - b)); prog();
+});
+$('rreset').addEventListener('click', () => { on = new Set(); store.set(KEY, []); prog(); });
+prog();
+
+/* on narrow screens the panel sits under what you can bring */
+const mq = matchMedia('(max-width:1056px)');
+function place() { (mq.matches ? $('slot-m') : $('slot-r')).appendChild($('ready')); }
+mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+place();
+
+/* phone bar */
+const bar = $('pbar'); let past = false, over = false;
+const up = () => bar.classList.toggle('on', past && !over);
+new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; up(); }).observe(document.querySelector('.hero'));
+new IntersectionObserver(e => { over = e.some(x => x.isIntersecting); up(); }).observe($('ready'));
+}
+</script>
+<script>
+{{MOTION_JS}}
+</script>
+</body>
+</html>

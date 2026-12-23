@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan your 2027 airshow, version B</title>
+<meta name="claude:search" content="A preview redesign of the UK airshow guide's Plan your 2027 airshow page in the square-cornered version B design. Eight steps run down one season-long line, from picking shows in winter and booking early to the journey, packing, the night before, show day and getting home, each with the owner's advice, screenshots of the guides and buttons to them. A tick list planner in a side panel saves its ticks on the device, highlights your next step on the line and counts down to RIAT 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+{{BCSS}}
+/* plan your 2027 airshow page */
+.who .tag{font-size:15px;color:var(--mute)}
+.hero .sub{margin-top:10px;font-size:20px;font-weight:500;color:var(--teal-ink);line-height:1.3}
+.hero .lead b{color:var(--ink);font-weight:600}
+.kf small{display:block;margin-top:4px;font-size:14px;color:var(--mute);line-height:1.3}
+.hero .acts .b{flex:1 1 180px;gap:12px;padding:0 14px}
+.hero .ain{font-size:14px;color:var(--mute);margin-top:-8px}
+@media(max-width:672px){.hero .ain{margin-top:0}}
+/* when to do what */
+.fp{margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.fp li{list-style:none;position:relative;border-top:6px solid var(--c)}
+.fp li::before{content:"";position:absolute;top:-14px;left:0;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 5px var(--c);transition:transform .2s}
+.fp li:hover::before{transform:scale(1.15)}
+.fp a{display:block;padding:18px 10px 4px 0;color:var(--ink);text-decoration:none;line-height:1.3}
+.fp small{display:block;font-size:14px;color:var(--mute)}
+.fp b{display:block;font-size:16px;font-weight:600;margin-top:2px}
+.fp li.next::before{box-shadow:inset 0 0 0 11px var(--red)}
+.fp li.next b::after{content:"Next step";display:table;white-space:nowrap;margin-top:6px;font-size:13px;font-weight:600;background:var(--red);color:#fff;padding:2px 8px}
+@media(max-width:860px){.fp{grid-template-columns:1fr;margin-left:8px}.fp li{border-top:0;border-left:6px solid var(--c)}.fp li::before{top:0;left:-14px}.fp a{padding:0 0 16px 24px}.fp b{margin-top:0}}
+/* the season line */
+.jl{margin-top:40px;--x:72px;--c:26px}
+.stg{position:relative;padding-left:var(--x)}
+.stg::before{content:"";position:absolute;left:calc(var(--c) - 3px);top:0;bottom:0;width:6px;background:var(--sc)}
+.stg:first-child::before{top:26px}
+.stg:last-child::before{bottom:34px}
+.stg:last-child::after{content:"";position:absolute;left:calc(var(--c) - 18px);bottom:28px;width:36px;height:6px;background:var(--sc)}
+.stg-h{position:relative;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-start;padding:0 0 24px}
+.stg-h>div{flex:1 1 300px}
+.stg-h .sm{position:absolute;left:calc(var(--c) - 26px - var(--x));top:0;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 11px var(--sc)}
+.stg-h h3{font-size:clamp(26px,2.6vw,32px);font-weight:400;line-height:1.15;padding-top:6px}
+.stg-h p{margin-top:6px;max-width:62ch}
+.stg-h .sk{flex:none;font-size:15px;color:var(--mute);padding-top:12px}
+.stops{list-style:none;margin:0;padding:0 0 40px}
+.stop{position:relative;display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;padding:24px 16px;border-top:1px solid var(--line);transition:background .3s,box-shadow .3s}
+.stop .mk{position:absolute;left:calc(var(--c) - 17px - var(--x));top:24px;width:34px;height:34px;border-radius:50%;background:#fff;border:5px solid var(--sc);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--ink);transition:background .3s,color .3s,border-color .3s}
+.stop.last .mk{background:var(--sc);color:#fff}
+.pic{position:relative;margin:0;align-self:start}
+.pic img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pic .ai{position:absolute;left:0;bottom:0;z-index:1;background:rgba(242,244,245,.94);color:var(--ink);font-size:13px;padding:3px 8px}
+.stop .no{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:15px}
+.stop .wn{display:inline-flex;align-items:center;gap:6px;color:var(--teal-ink);font-weight:600}
+.stop .wn svg{width:16px;height:16px}
+.stop .rt:empty{display:none}
+.stop .rt{font-size:13px;font-weight:600;background:var(--red);color:#fff;padding:2px 8px}
+.stop h4{font-size:24px;font-weight:500;line-height:1.2;margin-top:4px;color:var(--ink)}
+.stop .sub{margin-top:6px;max-width:62ch;color:var(--body)}
+.adv{list-style:none;margin:14px 0 0;padding:0;border-bottom:1px solid var(--l2)}
+.adv li{position:relative;padding:8px 0 8px 22px;border-top:1px solid var(--l2);color:var(--ink);font-size:16px;line-height:1.45}
+.adv li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:8px;background:var(--sc)}
+.adv b{font-weight:600}
+.stop .note{margin-top:16px}
+.stop.onr{background:#E1F4F3;box-shadow:inset 4px 0 0 var(--red)}
+.stop.onr .mk{background:var(--red);border-color:var(--red);color:#fff}
+.stop:target{box-shadow:inset 4px 0 0 var(--red)}
+/* transport look: departure board rows, mode chips and road sign touches */
+.mc{display:inline-grid;place-items:center;min-width:56px;height:32px;padding:0 8px;font:700 13px/1 "Barlow",sans-serif;white-space:nowrap}
+.mc.rail{background:var(--red);color:#fff}
+.mc.pr{background:#1D70B8;color:#fff}
+.mc.car{background:#00703C;color:#FFD200;box-shadow:inset 0 0 0 2px #00703C,inset 0 0 0 4px #fff}
+.mc.wait{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--line-s)}
+.brd{margin-top:14px;background:var(--l1);color:var(--body);box-shadow:inset 0 0 0 1px var(--line)}
+.brd .bh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:var(--navy);color:#fff;font-weight:600;font-size:16px}
+.brd .bh span{color:var(--teal);font-weight:500;font-size:14px}
+.brd .br{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:12px 16px;border-top:1px solid var(--line);align-items:start;font-size:16px;line-height:1.45}
+.brd .br .mc{margin-top:1px}
+.brd .bh+.br{border-top:0}
+.brd .br p{color:var(--body)}
+.brd .br b{color:var(--teal-ink);font-weight:600}
+.adv li.pk{padding-left:32px}
+.adv li.pk::before{content:"P";top:9px;width:22px;height:22px;background:#1D70B8;color:#fff;font:700 14px/22px "Barlow",sans-serif;text-align:center}
+.gl.tr a{grid-template-columns:auto minmax(0,1fr) 18px;background:var(--l1);color:var(--ink);box-shadow:inset 0 3px 0 var(--teal-ink),inset 0 0 0 1px var(--line)}
+.gl.tr a:hover{box-shadow:inset 0 3px 0 var(--teal-ink),inset 0 0 0 1px var(--line),0 12px 22px -16px rgba(19,41,60,.7)}
+.gl.tr a .mc{grid-column:1;grid-row:1/span 2}
+.gl.tr b{grid-column:2;grid-row:1}
+.gl.tr small{grid-column:2;grid-row:2;color:var(--teal-ink)}
+.gl.tr svg{grid-column:3;grid-row:1/span 2}
+.ul .mc{font-style:normal;min-width:44px;height:24px;font-size:12px;margin-right:auto;margin-left:10px}
+.ul a span{display:flex;align-items:center;gap:0}
+@media(max-width:672px){.brd .br{grid-template-columns:56px minmax(0,1fr);gap:12px;padding:12px}}
+/* the step's own ticks */
+.onp{margin-top:16px}
+.onp>p{font-size:15px;font-weight:600;color:var(--ink)}
+.onp>p small{font-weight:400;color:var(--mute);margin-left:6px}
+.onp .chk{grid-template-columns:1fr;margin-top:8px}
+.onp .chk label{padding:10px 12px;gap:10px;grid-template-columns:20px minmax(0,1fr);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.onp .chk label:hover{background:#fff}
+.onp .chk input{width:18px;height:18px;margin-top:1px}
+.onp .chk b{font-weight:500}
+/* from the guides */
+.fg{grid-column:1/-1;border-top:1px solid var(--l2);padding-top:16px}
+.fg>p{font-size:15px;font-weight:600;color:var(--mute)}
+.fgw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px}
+.shot{all:unset;box-sizing:border-box;display:block;min-width:0;max-width:100%;cursor:zoom-in}
+.shot:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.shot .url{display:block;background:var(--l2);color:var(--mute);font-size:13px;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot .sv{display:block;overflow:hidden;box-shadow:inset 0 0 0 1px var(--l2)}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.045)}
+.shot .cp{display:block;margin-top:8px;font-size:15px;line-height:1.4;color:var(--body)}
+.shot .cp b{color:var(--ink);font-weight:600}
+.pic .shot img{aspect-ratio:3/2}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:2px;margin-top:16px}
+.gl a{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:2px 12px;align-items:center;padding:14px 16px;min-height:64px;background:var(--navy);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.gl a:hover{transform:translateY(-2px);box-shadow:0 12px 22px -16px rgba(19,41,60,.7)}
+.gl b{font-size:17px;font-weight:600;line-height:1.3}
+.gl small{grid-column:1;font-size:15px;color:#B9C6D0;line-height:1.35}
+.gl svg{grid-column:2;grid-row:1/span 2;width:18px;height:18px;transition:transform .2s}
+.gl a:hover svg{transform:translateX(4px)}
+@media(max-width:860px){.stop{grid-template-columns:180px minmax(0,1fr);gap:16px}}
+@media(max-width:672px){
+ .jl{--x:44px;--c:14px}
+ .stg-h .sm{width:30px;height:30px;left:calc(var(--c) - 15px - var(--x));top:4px;box-shadow:inset 0 0 0 7px var(--sc)}
+ .stg:first-child::before{top:18px}
+ .stg-h h3{padding-top:2px}
+ .stg-h .sk{padding-top:0}
+ .stop{grid-template-columns:1fr;gap:14px;padding:20px 12px}
+ .stop .mk{width:28px;height:28px;left:calc(var(--c) - 14px - var(--x));top:20px;border-width:4px;font-size:13px}
+ .pic img,.pic .shot img{aspect-ratio:16/9}
+ .stop h4{font-size:21px}
+}
+@media(max-width:520px){.fgw{grid-template-columns:1fr}}
+/* more help */
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+@media(max-width:520px){.gal{grid-template-columns:1fr}}
+.acts2{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
+@media(max-width:520px){.acts2 .b{flex:1 1 100%}}
+/* planner panel */
+@media(min-width:1057px){.rail{max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin}}
+.plan .pb{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:16px 20px 0;font-size:15px;color:var(--mute)}
+.plan .pb b{font-size:44px;font-weight:500;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.plan .prog{margin:10px 20px 0}
+.plan .msg{padding:10px 20px 0;color:var(--ink);font-weight:500;line-height:1.4}
+.nxt{margin:14px 20px 0;padding:12px 14px;background:#FCEDED;box-shadow:inset 4px 0 0 var(--red)}
+.nxt span{display:block;font-size:14px;color:var(--mute)}
+.nxt b{display:block;font-size:19px;color:var(--ink);font-weight:600;line-height:1.3;margin-top:2px}
+.nxt a{display:inline-flex;align-items:center;gap:6px;margin-top:6px;color:#A32A2A;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.nxt a svg{width:16px;height:16px;transition:transform .2s}
+.nxt a:hover svg{transform:translateX(4px)}
+.nxt.done{background:#E1F4F3;box-shadow:inset 4px 0 0 var(--teal-ink)}
+.kg{padding:16px 20px 0}
+.kg h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-left:12px;box-shadow:inset 4px 0 0 var(--sc);font-size:17px;font-weight:600}
+.kg h3 small{font-size:14px;font-weight:400;color:var(--mute);white-space:nowrap}
+.kg .chk{grid-template-columns:1fr;margin-top:8px}
+.kg .chk label{padding:9px 12px;gap:10px;grid-template-columns:20px minmax(0,1fr)}
+.kg .chk input{width:18px;height:18px;margin-top:1px}
+.kg .chk b{font-weight:500;font-size:16px;line-height:1.35}
+@media(max-width:1056px) and (min-width:673px){.kg .chk{grid-template-columns:1fr 1fr}}
+.cdn{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:18px 20px 0;padding:12px 14px;background:var(--navy);color:#B9C6D0;font-size:15px}
+.cdn b{color:#fff;font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}
+.pf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding:8px 20px 16px;font-size:14px;color:var(--mute)}
+.lnk{font:600 15px "Barlow",sans-serif;background:none;border:0;padding:0;min-height:40px;color:var(--teal-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:1056px){#slot-m:not(:empty){padding:40px 0 16px;border-bottom:1px solid var(--line)}}
+/* closing band */
+.view{background:var(--navy);color:#C9D6DF}
+.view .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start;padding-block:64px}
+.view h2{color:#fff;font-size:clamp(28px,3vw,40px);line-height:1.2;font-weight:300}
+.view p{margin-top:14px;font-size:18px}
+.view p b{color:#fff;font-weight:500}
+.view .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
+.view .acts .b{flex:1 1 220px}
+.view h3{color:#fff;font-size:20px;font-weight:600;margin-bottom:12px}
+.ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px;border-top:1px solid #2A4458}
+.ul a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 0;border-bottom:1px solid #2A4458;color:#fff;text-decoration:none;font-size:17px}
+.ul a svg{width:18px;height:18px;flex:none;color:var(--teal);transition:transform .2s}
+.ul a:hover svg{transform:translateX(4px)}
+@media(max-width:860px){.view .w{grid-template-columns:1fr;gap:40px;padding-block:48px}}
+@media(max-width:520px){.ul{grid-template-columns:1fr}.view .acts .b{flex:1 1 100%}}
+footer .small b{color:#fff;font-weight:600}
+@media(max-width:672px){.rib span{display:none}}
+</style>
+</head>
+<body>
+<div class="rib"><div class="w"><a href="index.html">All designs</a><span>Preview: plan your 2027 airshow in the version B design</span><a href="visitor-planning-guides.html">Planning guides</a></div></div>
+
+<section class="hero" aria-label="Plan your 2027 airshow">
+  <div class="ph">
+    <img src="img/plan2027/hero-red-arrows.jpg" alt="The Red Arrows flying in formation with red and blue smoke trails">
+    <p><a href="https://www.ukairshowguide.co.uk/" target="_top">Home</a> / Plan your 2027 airshow</p>
+  </div>
+  <div class="pn">
+    <div class="who"><p class="tag">The 2027 season</p></div>
+    <div>
+      <h1>Plan your 2027 airshow</h1>
+      <p class="sub">Step by step</p>
+      <p class="lead" style="margin-top:14px">Most of the big 2027 dates are out, so now is the time to start. <b>Here is how I plan a season, from picking shows in winter to the walk back to the car,</b> with each step linked to the full guide on this site.</p>
+    </div>
+    <dl class="kf" aria-label="Key details">
+      <div><dt>On the calendar</dt><dd>60+ shows</dd><small>More are added over the winter</small></div>
+      <div><dt>Season opens</dt><dd>Sat 8 May</dd><small>IWM Duxford Flying Day</small></div>
+      <div><dt>Biggest show</dt><dd><b>16 to 18 July</b></dd><small>RIAT, the Air Tattoo</small></div>
+      <div><dt>Steps to plan</dt><dd>8 steps</dd><small>About ten minutes to read</small></div>
+    </dl>
+    <div class="acts">
+      <a class="b pri" href="#steps">Start planning {{DOWN}}</a>
+      <a class="b ter" href="https://www.ukairshowguide.co.uk/uk-airshow-calendar" target="_top">See the 2027 dates {{ARROW}}</a>
+    </div>
+    <p class="ain">Pictures marked AI illustration are not photos. Screenshots are from my guides.</p>
+  </div>
+</section>
+
+<nav class="toc" aria-label="On this page"><div class="w">
+  <a href="#path">When to do what</a><a href="#ph1">Months before</a><a href="#ph2">The run up</a><a href="#ph3">Show day</a><a href="#planner">My 2027 planner</a><a href="#more">More help</a>
+</div></nav>
+
+<div class="w pg">
+<main>
+  <section class="s" id="path" aria-labelledby="path-h">
+    <h2 id="path-h">When to do what</h2>
+    <p class="in">Most of the planning happens months before you see a single aircraft. Tap a stop to jump to it.</p>
+    <ol class="fp" id="fp" aria-label="Your flight path">
+      <li style="--c:#13293C" data-s="1"><a href="#s1"><small>Nov to Feb</small><b>Pick your shows</b></a></li>
+      <li style="--c:#13293C" data-s="2"><a href="#s2"><small>Jan to Apr</small><b>Budget and book</b></a></li>
+      <li style="--c:#0E7C78" data-s="3"><a href="#s3"><small>Spring</small><b>Plan the journey</b></a></li>
+      <li style="--c:#0E7C78" data-s="4"><a href="#s4"><small>Week before</small><b>Pack the kit</b></a></li>
+      <li style="--c:#0E7C78" data-s="5"><a href="#s5"><small>Night before</small><b>Final checks</b></a></li>
+      <li style="--c:#D74949" data-s="6"><a href="#s6"><small>Show day</small><b>Arrive early</b></a></li>
+      <li style="--c:#D74949" data-s="7"><a href="#s7"><small>Show day</small><b>Find your spot</b></a></li>
+      <li style="--c:#D74949" data-s="8"><a href="#s8"><small>After the finale</small><b>Get home</b></a></li>
+    </ol>
+    <div class="nums">
+      <div><b data-cu>60<em>+</em></b><span>shows on the calendar, and more are added over the winter</span></div>
+      <div><b data-cu>8</b><span>stops, from picking shows in winter to the walk back to the car</span></div>
+      <div><b data-cu>14</b><span>things to tick off in my 2027 planner</span></div>
+      <div><b data-cu>38</b><span>point checklist in my night before guide</span></div>
+    </div>
+    <p class="note warn"><b>Dates checked 12 December 2026.</b> Always check the show's own site before you travel.</p>
+  </section>
+
+  <section class="s" id="steps" aria-labelledby="steps-h">
+    <h2 id="steps-h">Your 2027 season, step by step</h2>
+    <p class="in">Each stop has my advice and the guide behind it. Tick things off as you go and your next step lights up on the line.</p>
+    <div class="jl" id="jl">
+
+    <section class="stg" id="ph1" style="--sc:#13293C" aria-labelledby="ph1-h">
+      <div class="stg-h"><span class="sm" aria-hidden="true"></span><div><h3 id="ph1-h">Months before</h3><p>November to April. Pick your shows, set a budget and book the things that sell out.</p></div><span class="sk">2 steps</span></div>
+      <ol class="stops">
+        <li class="stop" id="s1"><span class="mk" aria-hidden="true">1</span>
+          <figure class="pic"><img class="zm" src="img/plan2027/ai-plan.jpg" alt="A kitchen table with a laptop, a 2027 calendar, tickets and a road map" loading="lazy"><span class="ai">AI illustration</span></figure>
+          <div class="sb">
+            <p class="no"><span class="wn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>November to February</span><span class="rt"></span></p>
+            <h4>Choose your 2027 shows</h4>
+            <p class="sub">Start with the big dates that are already fixed, then fill the gaps. I pick one main show for the summer and one or two smaller ones around it.</p>
+            <ul class="adv">
+              <li><b>Lock in the big ones first.</b> RIAT is 16 to 18 July, and Cosford, Duxford and Shuttleworth have named their dates.</li>
+              <li><b>Check the seaside show dates.</b> Eastbourne, Clacton and Blackpool have all named their August dates. Blackpool is on 7 and 8 August 2027.</li>
+              <li><b>Match the show to you.</b> Fast jets and big crowds, warbirds on grass, or a free seafront day all suit different people.</li>
+            </ul>
+            <div class="onp" data-s="1"></div>
+          </div>
+          <div class="fg"><p>From the guides</p>
+            <div class="fgw">
+              <button type="button" class="shot"><span class="url">ukairshowguide.co.uk/uk-airshow-calendar</span><span class="sv"><img src="img/plan2027/ss-calendar.jpg" alt="Screenshot of the UK Airshow Dates 2027 page" loading="lazy"></span><span class="cp"><b>UK Airshow Dates 2027.</b> Every show by month, with filters and an Add to my calendar button.</span></button>
+              <button type="button" class="shot"><span class="url">ukairshowguide.co.uk/first-airshow-which-show</span><span class="sv"><img src="img/plan2027/ss-which-show.jpg" alt="Screenshot of the Which airshow suits you guide" loading="lazy"></span><span class="cp"><b>Which show suits you?</b> Airfield, seaside and vintage shows compared side by side.</span></button>
+            </div>
+            <div class="gl">
+              <a href="https://www.ukairshowguide.co.uk/uk-airshow-calendar" target="_top"><b>2027 airshow dates</b><small>Every confirmed show in one list</small>{{ARROW}}</a>
+              <a href="https://www.ukairshowguide.co.uk/first-airshow-which-show" target="_top"><b>Which show suits you?</b><small>Find the right kind of day</small>{{ARROW}}</a>
+            </div>
+          </div>
+        </li>
+        <li class="stop" id="s2"><span class="mk" aria-hidden="true">2</span>
+          <div class="pic"><button type="button" class="shot"><span class="url">ukairshowguide.co.uk/airshows-on-a-budget</span><span class="sv"><img src="img/plan2027/ss-budget.jpg" alt="Screenshot of the airshow budget calculator" loading="lazy"></span><span class="cp"><b>Airshows on a budget.</b> Add up tickets, travel, food and extras before you book.</span></button></div>
+          <div class="sb">
+            <p class="no"><span class="wn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>January to April</span><span class="rt"></span></p>
+            <h4>Set a budget, then book early</h4>
+            <p class="sub">Tickets are only part of the cost. Work out the whole day first, then book the things that sell out.</p>
+            <ul class="adv">
+              <li><b>Early bird tickets save the most.</b> The big shows put prices up as the date gets closer, and some days sell out.</li>
+              <li><b>Book the bed before the ticket rush.</b> RIAT moves to MOD Boscombe Down for 2027, so look around Amesbury and Salisbury. Hotels there and near Cosford go early. Campsites at the show go fastest.</li>
+              <li class="pk"><b>Car park or enclosure passes</b> are often sold separately and in limited numbers, so buy them with your ticket.</li>
+            </ul>
+            <p class="note"><b>My advice:</b> put the date tickets go on sale in your phone calendar. That one reminder has saved me more money than anything else.</p>
+            <div class="onp" data-s="2"></div>
+          </div>
+          <div class="fg"><p>From the guides</p>
+            <div class="fgw">
+              <button type="button" class="shot"><span class="url">ukairshowguide.co.uk/first-airshow-accommodation</span><span class="sv"><img src="img/plan2027/ss-accommodation.jpg" alt="Screenshot of the where to stay guide" loading="lazy"></span><span class="cp"><b>Places to stay.</b> Camping at the show, hotels, inns, B&amp;Bs and the other options.</span></button>
+            </div>
+            <div class="gl">
+              <a href="https://www.ukairshowguide.co.uk/first-airshow-accommodation" target="_top"><b>Places to stay</b><small>Camping, hotels and the rest</small>{{ARROW}}</a>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="stg" id="ph2" style="--sc:#0E7C78" aria-labelledby="ph2-h">
+      <div class="stg-h"><span class="sm" aria-hidden="true"></span><div><h3 id="ph2-h">The run up</h3><p>From spring to the night before. Plan the journey, pack the kit and do the final checks.</p></div><span class="sk">3 steps</span></div>
+      <ol class="stops">
+        <li class="stop" id="s3"><span class="mk" aria-hidden="true">3</span>
+          <figure class="pic"><img class="zm" src="img/plan2027/train-platform.jpg" alt="A Greater Anglia train waiting at a station platform" loading="lazy"></figure>
+          <div class="sb">
+            <p class="no"><span class="wn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Spring, once you have tickets</span><span class="rt"></span></p>
+            <h4>Plan the journey</h4>
+            <p class="sub">The roads into a big show are the slowest part of most days. Pick how you travel before you pick what time to leave.</p>
+            <div class="brd" role="list" aria-label="Ways to travel">
+              <p class="bh">Getting there<span>Pick how you travel first</span></p>
+              <div class="br" role="listitem"><span class="mc rail">Train</span><p><b>Train and shuttle bus</b> often beats the car queue, and you can have a drink at the show.</p></div>
+              <div class="br" role="listitem"><span class="mc pr">P+R</span><p><b>Park and ride</b> can still mean a walk at the show end, about 1,000 m at the Wales Airshow, and a queue for the bus after the finale.</p></div>
+              <div class="br" role="listitem"><span class="mc car">Car</span><p><b>Driving?</b> Pre-book parking, and print the route the show sends you rather than trusting the sat nav.</p></div>
+            </div>
+            <div class="onp" data-s="3"></div>
+          </div>
+          <div class="fg"><p>From the guides</p>
+            <div class="fgw">
+              <button type="button" class="shot"><span class="url">ukairshowguide.co.uk/first-airshow-getting-there</span><span class="sv"><img src="img/plan2027/ss-getting-there.jpg" alt="Screenshot of the getting there guide showing park and ride" loading="lazy"></span><span class="cp"><b>Getting there.</b> The good and not so good points of park and ride, car, train and coach.</span></button>
+            </div>
+            <div class="gl tr">
+              <a href="https://www.ukairshowguide.co.uk/first-airshow-getting-there" target="_top"><span class="mc car">Car</span><b>Getting there</b><small>Car, train, bus or park and ride</small>{{ARROW}}</a>
+              <a href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top"><span class="mc rail">Train</span><b>Public transport</b><small>Trains and buses to every show</small>{{ARROW}}</a>
+            </div>
+          </div>
+        </li>
+        <li class="stop" id="s4"><span class="mk" aria-hidden="true">4</span>
+          <figure class="pic"><img class="zm" src="img/plan2027/ai-pack.jpg" alt="Airshow kit laid out: rucksack, folding chairs, blanket, waterproof, sun cream, water bottles, ear defenders" loading="lazy"><span class="ai">AI illustration</span></figure>
+          <div class="sb">
+            <p class="no"><span class="wn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>The week before</span><span class="rt"></span></p>
+            <h4>Pack for sun and rain</h4>
+            <p class="sub">An airfield is a big open field with no shade and not much shelter. You carry most things yourself, although RIAT has a free Drop Zone for picnics and heavy items, so pack light but pack right.</p>
+            <ul class="adv">
+              <li><b>Low folding chairs and a blanket.</b> Higher chairs block the people behind you on the crowd line.</li>
+              <li><b>Sun cream and a waterproof.</b> You will often need both on the same day.</li>
+              <li><b>Ear defenders for children,</b> plus a power bank, water and a packed lunch to skip the food queues.</li>
+            </ul>
+            <div class="onp" data-s="4"></div>
+          </div>
+          <div class="fg"><p>From the guides</p>
+            <div class="fgw">
+              <button type="button" class="shot"><span class="url">ukairshowguide.co.uk/first-airshow-what-to-pack</span><span class="sv"><img src="img/plan2027/ss-what-to-pack.jpg" alt="Screenshot of the what to pack tick list" loading="lazy"></span><span class="cp"><b>What to pack.</b> Top ten lists by kind of show, with tick boxes.</span></button>
+              <button type="button" class="shot"><span class="url">ukairshowguide.co.uk/build-your-kit-calculator</span><span class="sv"><img src="img/plan2027/ss-kit-calculator.jpg" alt="Screenshot of the build your kit calculator" loading="lazy"></span><span class="cp"><b>Build your kit calculator.</b> Make a list and cost it before you buy.</span></button>
+            </div>
+            <div class="gl">
+              <a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack" target="_top"><b>What to pack</b><small>Tick lists for every kind of show</small>{{ARROW}}</a>
+              <a href="https://www.ukairshowguide.co.uk/build-your-kit-calculator" target="_top"><b>Kit calculator</b><small>Build and cost your list</small>{{ARROW}}</a>
+            </div>
+          </div>
+        </li>
+        <li class="stop" id="s5"><span class="mk" aria-hidden="true">5</span>
+          <figure class="pic"><img class="zm" src="img/plan2027/ai-night.jpg" alt="A packed rucksack and folding chairs by the front door at night with a phone charging" loading="lazy"><span class="ai">AI illustration</span></figure>
+          <div class="sb">
+            <p class="no"><span class="wn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>The evening before the show</span><span class="rt"></span></p>
+            <h4>The night before</h4>
+            <p class="sub">An early start goes wrong in the morning when the tickets are lost or the phone is flat. Do it all the night before.</p>
+            <ul class="adv">
+              <li><b>Check the forecast and the show news.</b> Rain rarely cancels a show, but cloud changes the flying.</li>
+              <li><b>Save the tickets to your phone and print a copy.</b> Signal at the gate is often poor.</li>
+              <li><b>Charge everything and leave the bag by the door,</b> with the car keys on top.</li>
+            </ul>
+            <div class="onp" data-s="5"></div>
+          </div>
+          <div class="fg"><p>From the guides</p>
+            <div class="fgw">
+              <button type="button" class="shot"><span class="url">ukairshowguide.co.uk/night-before-an-airshow</span><span class="sv"><img src="img/plan2027/ss-night-before.jpg" alt="Screenshot of the night before checklist" loading="lazy"></span><span class="cp"><b>The night before.</b> My 38 point checklist you can tick, print or save.</span></button>
+              <button type="button" class="shot"><span class="url">ukairshowguide.co.uk/first-airshow-weather</span><span class="sv"><img src="img/plan2027/ss-weather.jpg" alt="Screenshot of the weather guide" loading="lazy"></span><span class="cp"><b>Weather and will it fly?</b> What rain, wind and cloud really mean for the display.</span></button>
+            </div>
+            <div class="gl">
+              <a href="https://www.ukairshowguide.co.uk/night-before-an-airshow" target="_top"><b>The night before</b><small>Tick it off and get some sleep</small>{{ARROW}}</a>
+              <a href="https://www.ukairshowguide.co.uk/first-airshow-weather" target="_top"><b>Weather guide</b><small>Will it fly?</small>{{ARROW}}</a>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="stg" id="ph3" style="--sc:#D74949" aria-labelledby="ph3-h">
+      <div class="stg-h"><span class="sm" aria-hidden="true"></span><div><h3 id="ph3-h">Show day</h3><p>From the gates to the walk back to the car. Arrive early, find your spot and beat the rush home.</p></div><span class="sk">3 steps</span></div>
+      <ol class="stops">
+        <li class="stop" id="s6"><span class="mk" aria-hidden="true">6</span>
+          <figure class="pic"><img class="zm" src="img/plan2027/gate-queue.jpg" alt="Visitors queuing along the trees to get into an airshow" loading="lazy"></figure>
+          <div class="sb">
+            <p class="no"><span class="wn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Show day morning</span><span class="rt"></span></p>
+            <h4>Arrive early, walk the static</h4>
+            <p class="sub">The gates open hours before the flying. That quiet first part of the day is when the show is at its best.</p>
+            <ul class="adv">
+              <li><b>Get there as the gates open.</b> The queues are shorter and you get the pick of the crowd line.</li>
+              <li><b>Find the toilets and a meeting point first,</b> then put your chairs down.</li>
+              <li><b>Walk the static display before the flying.</b> The crews are free to chat and the aircraft are clear of people.</li>
+            </ul>
+          </div>
+          <div class="fg"><p>From the guides</p>
+            <div class="fgw">
+              <button type="button" class="shot"><span class="url">ukairshowguide.co.uk/first-airshow-on-the-day</span><span class="sv"><img src="img/plan2027/ss-on-the-day.jpg" alt="Screenshot of the on the day guide" loading="lazy"></span><span class="cp"><b>Your day.</b> What to do first when you arrive, step by step.</span></button>
+            </div>
+            <div class="gl">
+              <a href="https://www.ukairshowguide.co.uk/first-airshow-on-the-day" target="_top"><b>Your day</b><small>From the gate to the finale</small>{{ARROW}}</a>
+            </div>
+          </div>
+        </li>
+        <li class="stop" id="s7"><span class="mk" aria-hidden="true">7</span>
+          <figure class="pic"><img class="zm" src="img/plan2027/crowd-line-tripod.jpg" alt="A camera on a tripod at the crowd line fence" loading="lazy"></figure>
+          <div class="sb">
+            <p class="no"><span class="wn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Before the flying starts</span><span class="rt"></span></p>
+            <h4>Find the best place to watch</h4>
+            <p class="sub">The display is flown to the middle of the crowd line. Where you sit decides what you see and what your photos look like.</p>
+            <ul class="adv">
+              <li><b>Aim for the centre.</b> The best passes and the formation breaks happen in front of the commentary box.</li>
+              <li><b>Check where the sun is.</b> Shooting into it all afternoon makes every jet a silhouette.</li>
+              <li><b>Paid enclosures</b> give you a seat, shade and a toilet with no queue, if the budget allows.</li>
+            </ul>
+          </div>
+          <div class="fg"><p>From the guides</p>
+            <div class="fgw">
+              <button type="button" class="shot"><span class="url">ukairshowguide.co.uk/first-airshow-where-to-watch</span><span class="sv"><img src="img/plan2027/ss-where-to-watch.jpg" alt="Screenshot of the where to watch guide" loading="lazy"></span><span class="cp"><b>Where to watch.</b> The crowd line, paid enclosures, and photo spots and the sun.</span></button>
+            </div>
+            <div class="gl">
+              <a href="https://www.ukairshowguide.co.uk/first-airshow-where-to-watch" target="_top"><b>Where to watch</b><small>The best seats on the crowd line</small>{{ARROW}}</a>
+            </div>
+          </div>
+        </li>
+        <li class="stop last" id="s8"><span class="mk" aria-hidden="true">8</span>
+          <figure class="pic"><img class="zm" src="img/plan2027/walk-out.jpg" alt="Visitors walking out along an airfield road at the end of the show" loading="lazy"></figure>
+          <div class="sb">
+            <p class="no"><span class="wn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>After the finale</span><span class="rt"></span></p>
+            <h4>Beat the rush home</h4>
+            <p class="sub">Everyone leaves at once. You either go before the last display or settle in and leave an hour later.</p>
+            <div class="brd" role="list" aria-label="Ways to get home">
+              <p class="bh">Getting home<span>After the finale</span></p>
+              <div class="br" role="listitem"><span class="mc car">Car</span><p><b>Leaving early?</b> Go before the finale and you will miss the worst of the car park.</p></div>
+              <div class="br" role="listitem"><span class="mc wait">Later</span><p><b>Staying late?</b> Keep food and a drink back, let the queue clear and enjoy the quiet field.</p></div>
+              <div class="br" role="listitem"><span class="mc rail">Train</span><p><b>On the train?</b> Check the last shuttle and train times before the day, not in the queue.</p></div>
+            </div>
+            <div class="onp" data-s="8"></div>
+          </div>
+          <div class="fg"><p>From the guides</p>
+            <div class="fgw">
+              <button type="button" class="shot"><span class="url">ukairshowguide.co.uk/getting-home-from-an-airshow</span><span class="sv"><img src="img/plan2027/ss-getting-home.jpg" alt="Screenshot of the getting home guide" loading="lazy"></span><span class="cp"><b>Getting home.</b> Watch the finale, then stay an hour, or leave early. Your choice, planned.</span></button>
+            </div>
+            <div class="gl tr">
+              <a href="https://www.ukairshowguide.co.uk/getting-home-from-an-airshow" target="_top"><span class="mc car">Car</span><b>Getting home</b><small>When to leave and how to get away</small>{{ARROW}}</a>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+    </div>
+  </section>
+
+  <div id="slot-m"></div>
+
+  <section class="s" id="more" aria-labelledby="more-h">
+    <h2 id="more-h">More help on the site</h2>
+    <p class="in">Every step above has a full guide behind it. These are a few more of the pages I built to help you plan. Tap a screenshot to see it bigger.</p>
+    <div class="gal">
+      <button type="button" class="shot"><span class="url">planning-your-first-airshow</span><span class="sv"><img src="img/plan2027/ss-first-airshow.jpg" alt="Screenshot of the Your first airshow page" loading="lazy"></span><span class="cp"><b>Your first airshow,</b> planned step by step.</span></button>
+      <button type="button" class="shot"><span class="url">planning guides</span><span class="sv"><img src="img/plan2027/ss-planning-line.jpg" alt="Screenshot of the planning line of guides" loading="lazy"></span><span class="cp"><b>The planning line.</b> Every guide in the order I would read them.</span></button>
+      <button type="button" class="shot"><span class="url">find-your-airshow</span><span class="sv"><img src="img/plan2027/ss-find-your-airshow.jpg" alt="Screenshot of the Find your airshow page" loading="lazy"></span><span class="cp"><b>Find your airshow.</b> Line up news, weekends and boarding passes.</span></button>
+      <button type="button" class="shot"><span class="url">my-airshow-hub</span><span class="sv"><img src="img/plan2027/ss-my-airshow-hub.jpg" alt="Screenshot of My Airshow Hub" loading="lazy"></span><span class="cp"><b>My Airshow Hub.</b> Save your shows and plans in one place.</span></button>
+    </div>
+    <div class="acts2"><a class="b pri" href="https://www.ukairshowguide.co.uk/planning-your-first-airshow" target="_top">Read the first airshow guide {{ARROW}}</a></div>
+  </section>
+</main>
+
+<aside class="rail" id="slot-r">
+  <section class="stay plan" id="planner" aria-labelledby="pl-h">
+    <div class="h"><h2 id="pl-h">Your 2027 planner</h2><p>Tick it off as you go. Your ticks are saved on this device, so you can come back to the list all winter.</p></div>
+    <p class="pb"><b id="done">0</b><span>of <span id="total">0</span> ticked</span></p>
+    <div class="prog"><div class="t"><i id="bar"></i></div><span id="pct"></span></div>
+    <p class="msg" id="msg" aria-live="polite">Start with your shows. Everything else follows from the dates.</p>
+    <div class="nxt" id="nxt"><span id="nxl">Your next step</span><b id="nxb"></b><a href="#s1" id="nxa"></a></div>
+    <div id="groups"></div>
+    <p class="cdn"><span>RIAT 2027 starts in</span><b id="cd">-</b></p>
+    <div class="pf"><span>Saved on this device</span><button type="button" class="lnk" id="clear">Clear my ticks</button></div>
+  </section>
+</aside>
+</div>
+
+<section class="view" aria-label="Keep planning"><div class="w">
+  <div>
+    <h2>Most of the big 2027 dates are out, so now is the time to start.</h2>
+    <p><b>Every step above has a full guide behind it.</b> Dates checked 12 December 2026. Always check the show's own site before you travel.</p>
+    <div class="acts">
+      <a class="b pri" href="https://www.ukairshowguide.co.uk/uk-airshow-calendar" target="_top">See the 2027 dates {{ARROW}}</a>
+      <a class="b inv" href="https://www.ukairshowguide.co.uk/planning-your-first-airshow" target="_top">Read the first airshow guide {{ARROW}}</a>
+    </div>
+  </div>
+  <div>
+    <h3>The guides behind each step</h3>
+    <ul class="ul">
+      <li><a href="https://www.ukairshowguide.co.uk/uk-airshow-calendar" target="_top">2027 airshow dates {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-which-show" target="_top">Which show suits you? {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-accommodation" target="_top">Places to stay {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-getting-there" target="_top"><span>Getting there<i class="mc car">Car</i></span>{{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top"><span>Public transport<i class="mc rail">Train</i></span>{{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack" target="_top">What to pack {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/build-your-kit-calculator" target="_top">Kit calculator {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/night-before-an-airshow" target="_top">The night before {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-weather" target="_top">Weather guide {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-on-the-day" target="_top">Your day {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-where-to-watch" target="_top">Where to watch {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/getting-home-from-an-airshow" target="_top"><span>Getting home<i class="mc car">Car</i></span>{{ARROW}}</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div class="small" style="padding-top:0"><p><b>The Big Guide to UK Airshows</b> &middot; How to plan your 2027 airshow</p><p>Dates checked 12 December 2026. Always check the show's own site before you travel.</p></div>
+</div></footer>
+
+<div class="pbar" id="pbar"><p><span>Your 2027 planner</span><b id="pbt"></b></p><a class="b pri" href="#planner">Planner {{ARROW}}</a></div>
+
+<dialog class="lb" id="lb" aria-label="Screenshot">
+  <figure id="lbf"><figcaption id="lbc"></figcaption></figure>
+  <button type="button" class="x" id="lbx" aria-label="Close">&times;</button>
+  <button type="button" class="pv" id="lbp" aria-label="Previous screenshot">&lsaquo;</button>
+  <button type="button" class="nx" id="lbn" aria-label="Next screenshot">&rsaquo;</button>
+</dialog>
+
+<script>
+{
+/* All text is from the live Plan your 2027 airshow page. The tick list keeps the same items and the same saved name
+   (ukag-plan-2027, ticks stored as {"p0-0": 1}), so visitors keep the ticks they made on the old page. */
+const $ = i => document.getElementById(i);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="${d}"/></svg>`;
+const ARR = svg('M4 12h15M13 6l6 6-6 6');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const go = el => { if (el) window.scrollTo({top: el.getBoundingClientRect().top + window.pageYOffset - 16, behavior: still ? 'auto' : 'smooth'}); };
+
+/* checklist: the four groups from the page; s is the stop on the line each tick belongs to */
+const G = [
+  {t: 'Pick your shows', c: '#13293C', i: ['Look through the 2027 dates', 'Choose a main show and a backup', 'Put ticket sale dates in my calendar'], s: [1, 1, 1]},
+  {t: 'Budget and book', c: '#13293C', i: ['Work out the whole day cost', 'Buy tickets at the early bird price', 'Book parking, camping or a hotel'], s: [2, 2, 2]},
+  {t: 'Journey and kit', c: '#0E7C78', i: ['Choose how I travel and check times', 'Make my packing list', 'Buy anything missing, like ear defenders'], s: [3, 4, 4]},
+  {t: 'Night before and show day', c: '#D74949', i: ['Check the forecast and show news', 'Save and print the tickets', 'Charge phones and power banks', 'Leave the bag by the front door', 'Plan when to leave for home'], s: [5, 5, 5, 5, 8]}
+];
+const KEY = 'ukag-plan-2027';
+let s = {};
+try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (x) {} };
+const ITEMS = [];
+G.forEach((g, gi) => g.i.forEach((x, xi) => ITEMS.push({id: 'p' + gi + '-' + xi, t: x, g: gi, s: g.s[xi]})));
+const n = ITEMS.length;
+const box = it => `<label><input type="checkbox" data-id="${it.id}"><span><b>${esc(it.t)}</b></span></label>`;
+
+/* side panel groups */
+$('groups').innerHTML = G.map((g, gi) => `<div class="kg" style="--sc:${g.c}"><h3>${esc(g.t)}<small data-left="${gi}"></small></h3><div class="chk">${ITEMS.filter(it => it.g === gi).map(box).join('')}</div></div>`).join('');
+/* the same ticks inside each stop */
+document.querySelectorAll('.onp').forEach(el => {
+  const mine = ITEMS.filter(it => it.s === +el.dataset.s);
+  el.innerHTML = `<p>On your 2027 planner<small>Saved with your planner</small></p><div class="chk">${mine.map(box).join('')}</div>`;
+});
+$('total').textContent = n;
+const inputs = () => [...document.querySelectorAll('input[data-id]')];
+const title = k => document.querySelector(`#s${k} h4`).textContent;
+
+function upd() {
+  inputs().forEach(b => { b.checked = !!s[b.dataset.id]; });
+  const d = ITEMS.filter(it => s[it.id]).length;
+  $('done').textContent = d;
+  $('bar').style.width = d / n * 100 + '%';
+  $('pct').textContent = Math.round(d / n * 100) + '%';
+  $('msg').textContent = d === 0 ? 'Start with your shows. Everything else follows from the dates.' : d === n ? 'All done. Enjoy the show, and wave at the pilots.' : d < n / 2 ? 'Good start. Keep going over the winter.' : 'Nearly there. The fun part is coming.';
+  G.forEach((g, gi) => { const left = ITEMS.filter(it => it.g === gi && !s[it.id]).length; document.querySelector(`[data-left="${gi}"]`).textContent = left ? left + ' to do' : 'All done'; });
+  /* the next step: the first thing not yet ticked */
+  const nx = ITEMS.find(it => !s[it.id]);
+  $('nxt').classList.toggle('done', !nx);
+  if (nx) {
+    $('nxl').textContent = 'Your next step';
+    $('nxb').textContent = nx.t;
+    $('nxa').hidden = false;
+    $('nxa').setAttribute('href', '#s' + nx.s);
+    $('nxa').innerHTML = `Stop ${nx.s}: ${esc(title(nx.s))} ${svg('M4 12h15M13 6l6 6-6 6')}`;
+  } else {
+    $('nxl').textContent = 'Your 2027 plan';
+    $('nxb').textContent = 'All done. Enjoy the show, and wave at the pilots.';
+    $('nxa').hidden = true;
+  }
+  document.querySelectorAll('#jl .stop').forEach(li => {
+    const on = !!nx && li.id === 's' + nx.s;
+    li.classList.toggle('onr', on);
+    li.querySelector('.rt').textContent = on ? 'Your next step' : '';
+  });
+  document.querySelectorAll('#fp li').forEach(li => li.classList.toggle('next', !!nx && +li.dataset.s === nx.s));
+  $('pbt').textContent = `${d} of ${n} ticked`;
+}
+document.addEventListener('change', e => {
+  const b = e.target;
+  if (!b.matches || !b.matches('input[data-id]')) return;
+  if (b.checked) s[b.dataset.id] = 1; else delete s[b.dataset.id];
+  save(); upd();
+});
+$('clear').addEventListener('click', () => { s = {}; try { localStorage.removeItem(KEY); } catch (x) {} upd(); });
+$('nxa').addEventListener('click', e => { e.preventDefault(); go($(e.currentTarget.getAttribute('href').slice(1))); });
+upd();
+
+/* countdown to RIAT */
+const riat = new Date(2027, 6, 16), days = Math.ceil((riat - new Date()) / 864e5);
+$('cd').textContent = days > 0 ? days + ' days' : "It's on now";
+
+/* screenshots open bigger, with previous and next */
+const shots = [...document.querySelectorAll('.shot')], lb = $('lb');
+let at = 0;
+function show(i) {
+  at = (i + shots.length) % shots.length;
+  const im = shots[at].querySelector('img');
+  let big = $('lbf').querySelector('img');
+  if (!big) { big = document.createElement('img'); $('lbf').prepend(big); }
+  big.src = im.src; big.alt = im.alt;
+  $('lbc').innerHTML = shots[at].querySelector('.cp').innerHTML;
+}
+shots.forEach((b, i) => b.addEventListener('click', () => { show(i); if (lb.showModal) { if (!lb.open) lb.showModal(); } else lb.setAttribute('open', ''); }));
+const shut = () => { if (lb.close) lb.close(); else lb.removeAttribute('open'); };
+$('lbx').addEventListener('click', shut);
+$('lbp').addEventListener('click', () => show(at - 1));
+$('lbn').addEventListener('click', () => show(at + 1));
+lb.addEventListener('click', e => { if (e.target === lb) shut(); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+
+/* on narrow screens the planner sits after the stops */
+const mq = matchMedia('(max-width:1056px)');
+function place() { (mq.matches ? $('slot-m') : $('slot-r')).appendChild($('planner')); }
+mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+place();
+/* the panel scrolls on its own on wide screens, so its lists show with the panel rather than waiting to be scrolled into view */
+setTimeout(() => $('planner').querySelectorAll('.rv').forEach(el => el.classList.add('on')), 0);
+
+/* phone bar */
+const pb = $('pbar'); let past = false, over = false;
+const up = () => pb.classList.toggle('on', past && !over);
+new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; up(); }).observe(document.querySelector('.hero'));
+new IntersectionObserver(e => { over = e.some(x => x.isIntersecting); up(); }).observe($('planner'));
+}
+</script>
+<script>
+{{MOTION_JS}}
+</script>
+</body>
+</html>
