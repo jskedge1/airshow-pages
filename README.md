@@ -712,6 +712,9 @@ Control room look (22 Dec 2026): navy side menu, white pages, thin ruled boxes. 
 - Next shows reads the dates from `uk-airshow-calendar.html`, so they change when the calendar does.
 - The Wix box is 1000px high and scrolls inside, so do not add fit-frame.js: the menu would no longer stay on screen.
   Messages show beside the last tap (`--tap`), because the bottom of the box can be off a laptop screen.
+- `/team-admin` has the same look since 23 Dec 2026: `team-admin.html` uses `admin/hq.css`, and `team-more.js` adds Profiles and uploads (every upload
+  each volunteer has sent), Show cover (against the dates in `uk-airshow-calendar.html`), Numbers, and ready written notes. It reads the same
+  answers as `team-admin.js` and needs no Wix change. Do not add fit-frame.js here either.
 - Found 22 Dec 2026: the live /site-admin page code is still the November one. It loads `admin/command.html` and only answers
   `ukag-command` and `ukag-admin`, and `hq.web.js` has never been in Wix. So `admin/command.html` now opens `hq.html?via=command`, and
   hq.js (`older()`, `READ`) turns the one old read into the answers its pages need. In that mode Members, Volunteers, Emails, adverts,
