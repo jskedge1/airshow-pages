@@ -6042,11 +6042,8 @@ var DATA = {
       "Whittlesford Parkway to London Liverpool Street",
       "Arrives 17:42"
      ],
-     [
-      "Then",
-      "At 06 and 29 minutes past the hour",
-      "Last train 22:29, arrives 23:42"
-     ]
+     ["Then", "At 06 and 29 minutes past the hour", "Until the last train"],
+     ["22:29", "Last train to London Liverpool Street", "Arrives 23:42"]
     ],
     "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel.",
     "source": [
@@ -6247,7 +6244,7 @@ var DATA = {
      [
       "08:11",
       "King's Cross to Biggleswade, arrives 08:55",
-      "Thameslink, a tight change for the 09:00 shuttle; the 07:30 Great Northern arrives 08:16"
+      "Thameslink, a tight change for the 09:00 shuttle; or take the 07:30 Great Northern, in at 08:16"
      ],
      [
       "09:11",
@@ -7369,7 +7366,7 @@ var DATA = {
      [
       "22:52",
       "6A to St Osyth and Point Clear",
-      "6 hourly to 17:39, then 19:52, 20:52 and 21:52"
+      "Route 6 runs hourly to 17:39, then 19:52, 20:52 and 21:52"
      ],
      [
       "21:57",
@@ -9462,6 +9459,7 @@ window.UKAG_TT={data:DATA,render:render};
     + '.lwhb-m svg{width:16px;height:16px}'
     + '.lwhb-card b{font-weight:700;font-size:16.5px;line-height:1.25;color:#13293C}'
     + '.lwhb-card small{font-size:14px;line-height:1.35;color:#4A5A66}'
+    + '.lwhb-card strong{font-weight:700;color:#13293C}.lwhb-card .lwhb-also{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px solid #D3D8DC}.lwhb-also strong,.lwhb-also span{display:block}'
     + '.lwhb-card .lwhb-go{grid-column:2;font-weight:600;font-size:14px;color:#13293C;margin-top:4px}'
     + '.lwhb-card .lwhb-go:after{content:"\\2192";display:inline-block;padding-left:6px;transition:transform .25s ease}'
     + '.lwhb-card:hover .lwhb-go:after{transform:translateX(3px)}'
@@ -9477,21 +9475,33 @@ window.UKAG_TT={data:DATA,render:render};
     var cards = [];
     Object.keys(D).forEach(function (id) {
       if (id === 'checked' || !D[id] || !D[id].forEach) return;
-      var best = null;
+      /* Every table for this way in is read, so each show day and each direction gets its own last service.
+         A row counts when its table is a home table, it starts at the show end, or it says "Last train to ...". */
+      var best = null, found = [];
       D[id].forEach(function (tb) {
-        var homeTable = /home|last/i.test(tb.title || '');
+        var title = tb.title || '', homeTable = /home|last/i.test(title), top = null;
+        var day = (title.match(/(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day(?:( and | to )(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)?/) || [''])[0];
         (tb.rows || []).forEach(function (r) {
-          var v = hm(r[0]); if (v === null) return;
-          if (/opens/i.test(r[1] || '')) return;
-          var isHome = homeTable || (rx && rx.test(r[1] || '') && v >= 900);
-          if (isHome && (!best || v > best.v)) best = {v: v, t: r[0], s: r[1], d: r[2]};
+          var v = hm(r[0]), sv = r[1] || '', dt = r[2] || ''; if (v === null) return;
+          if (/opens/i.test(sv) || /^last\b.* from /i.test(sv)) return;
+          var isLast = /\blast (direct |high speed )?(train|bus|coach|tram)/i.test(sv + '. ' + dt);
+          var isHome = homeTable || (v >= 900 && ((rx && rx.test(sv)) || /^last (direct )?(train|bus|coach|tram)/i.test(sv)));
+          if (!isHome) return;
+          var o = {v: v, t: r[0], s: sv, d: dt, day: /day/.test(sv) ? '' : day};
+          /* "hourly, last train 22:29, arrives 23:42" in the details means the 22:29 is the one to show */
+          var lt = /\blast(?: train| bus)?,? (\d\d:\d\d)/i.exec(dt);
+          if (lt && hm(lt[1]) > v) { o.v = v = hm(lt[1]); o.t = lt[1]; o.d = 'Last one'; isLast = true; }
+          if (isLast && v >= 900) found.push(o);
+          if (!top || v > top.v) top = o;
         });
+        if (top) { if (found.indexOf(top) < 0) found.push(top); if (!best || top.v > best.v) best = top; }
       });
       if (!best) return;
       var m = MODE.filter(function (x) { return x[0].test(id); })[0];
       var btn = document.querySelector('#parkList button[data-id="' + id + '"]');
       var name = btn && btn.querySelector('span') ? (btn.querySelector('span').firstChild || {}).textContent : '';
-      cards.push({id: id, v: best.v, t: best.t, s: best.s, d: best.d, c: m[1], lb: m[2], ic: m[3], name: (name || '').trim() || m[2], open: !!btn});
+      found.sort(function (a, b) { return b.v - a.v; });
+      cards.push({id: id, v: best.v, t: best.t, s: best.s, d: best.d, day: best.day, more: found.filter(function (o) { return o !== best; }), c: m[1], lb: m[2], ic: m[3], name: (name || '').trim() || m[2], open: !!btn});
     });
     if (!cards.length) return true;
     cards.sort(function (a, b) { return a.v - b.v; });
@@ -9506,7 +9516,8 @@ window.UKAG_TT={data:DATA,render:render};
           + '<span class="lwhb-t">' + esc(c.t) + '</span>'
           + '<span class="lwhb-m">' + svg(c.ic) + esc(c.lb) + '</span>'
           + '<b>' + esc(c.name) + '</b>'
-          + '<small>' + esc(c.s) + (c.d ? '. ' + esc(c.d) : '') + '</small>'
+          + '<small>' + (c.day ? '<strong>' + esc(c.day) + ':</strong> ' : '') + esc(c.s) + (c.d ? '. ' + esc(c.d) : '') + '</small>'
+          + (c.more.length ? '<small class="lwhb-also"><strong>Other last services</strong>' + c.more.map(function (o) { return '<span>' + esc(o.t) + (o.day ? ' ' + esc(o.day) : '') + ', ' + esc(o.s) + (/last/i.test(o.d) ? '. ' + esc(o.d) : '') + '</span>'; }).join('') + '</small>' : '')
           + (c.open ? '<span class="lwhb-go">See this way in</span>' : '')
           + '</button>';
       }).join('') + '</div>'
@@ -9679,7 +9690,7 @@ window.UKAG_TT={data:DATA,render:render};
     ['Avanti West Coast', 'Euston to Birmingham and Wolverhampton', [['EUS', 0], ['MKC', 32], ['RUG', 50], ['COV', 60], ['BHI', 70], ['BHM', 82], ['WVH', 102]]],
     ['Avanti West Coast', 'Euston to Manchester', [['EUS', 0], ['MKC', 32], ['SOT', 85], ['MAC', 100], ['SPT', 112], ['MAN', 125]]],
     ['Avanti West Coast', 'Euston to Liverpool', [['EUS', 0], ['MKC', 32], ['STA', 75], ['CRE', 95], ['RUN', 110], ['LIV', 130]]],
-    ['Avanti West Coast', 'Euston to Blackpool North', [['EUS', 0], ['MKC', 32], ['CRE', 95], ['WGN', 125], ['PRE', 140], ['KKM', 152], ['BPN', 165]]],
+    ['Avanti West Coast', 'Euston to Preston', [['EUS', 0], ['MKC', 32], ['CRE', 95], ['WGN', 125], ['PRE', 140]]],
     ['Avanti West Coast', 'Birmingham to Edinburgh', [['BHM', 0], ['WVH', 18], ['CRE', 55], ['PRE', 105], ['LAN', 120], ['OXN', 135], ['PNR', 160], ['CAR', 175], ['LOC', 195], ['EDB', 250]]],
     ['Avanti West Coast', 'Birmingham to Glasgow', [['BHM', 0], ['WVH', 18], ['CRE', 55], ['PRE', 105], ['LAN', 120], ['OXN', 135], ['PNR', 160], ['CAR', 175], ['GLC', 245]]],
     ['East Midlands Railway', 'Norwich to Liverpool', [['NRW', 0], ['TTF', 30], ['ELY', 55], ['PBO', 85], ['GRA', 110], ['NOT', 145], ['SHF', 195], ['SPT', 245], ['MAN', 255], ['LIV', 310]]],
@@ -10714,7 +10725,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
       <div><span>Parking</span><b>Free, via Alder Drive</b></div>
       <button type="button" class="cg-go" data-goto="lineup">Aircraft line-up</button>
       <button type="button" class="cg-go alt" data-goto="timeline">Plan your day</button>
-    </div><!-- sx-checked --><p class="sx-checked"><b>Last checked</b> 3 November 2026. Where a time or price says 2026, it&rsquo;s from last year&rsquo;s show until the 2027 details are out.</p><!-- /sx-checked -->
+    </div><!-- sx-checked --><p class="sx-checked"><b>Last checked</b> 3 November 2026. Where a time or price says 2026, it&rsquo;s from the 2026 show until the 2027 details are out.</p><!-- /sx-checked -->
   </div>
 </header>
 <section class="bo" aria-label="Up Close">
@@ -10869,7 +10880,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
         ],
         /* cat: show | lineup | visit. Dates are the day each story was checked on the official site */
         items:[
-          {date:"2026-10-15",cat:"show",title:"The 2027 air show season is on sale",summary:"There are seven shows this year, from Sunday 9 May to Saturday 25 September 2027. That includes the new Season Finale, which ends the evening with fireworks and pyrotechnics, and an American theme at the Summer Air Show for the 80th anniversary of the US Air Force.",source:"Shuttleworth",url:"https://www.shuttleworth.org/about/about-shuttleworth/news/2027-air-show-season-now-on-sale"},
+          {date:"2026-10-15",cat:"show",title:"The 2027 air show season is on sale",summary:"There are seven shows in 2027, from Sunday 9 May to Saturday 25 September. That includes the new Season Finale, which ends the evening with fireworks and pyrotechnics, and an American theme at the Summer Air Show for the 80th anniversary of the US Air Force.",source:"Shuttleworth",url:"https://www.shuttleworth.org/about/about-shuttleworth/news/2027-air-show-season-now-on-sale"},
           {date:"2026-10-15",cat:"show",title:"Festival of Flight 2027 tickets on sale",summary:"Early bird tickets for the two day Festival of Flight are on sale now, and you can camp on site again. The aircraft line-up is still to be announced, so take a look again nearer the time.",source:"Shuttleworth",url:"https://www.shuttleworth.org/about/about-shuttleworth/news/shuttleworth-launches-festival-of-flight-2027-tickets"},
           {date:"2026-10-11",cat:"visit",title:"Show day parking has changed",summary:"To meet Martyn\u2019s Law, from 2027 visitor parking moves from the Front Paddocks to the parkland behind Shuttleworth House, with marked walking routes to the event site. Blue Badge parking stays next to the event site. Hill Lane is just for daily admission.",source:"Shuttleworth",url:"https://www.shuttleworth.org/about/about-shuttleworth/news/2027-ground-layout"}
         ]
@@ -11209,7 +11220,7 @@ window.photoImg=function(k){var o=document.querySelector('img[data-pic="'+k+'"]'
           <span class="st-year">1940</span>
           <div class="st-card">
             <h3>A Life Cut Short</h3>
-            <p>Richard joined the RAF Volunteer Reserve in 1939. In 1940, aged just 31, he was killed in a training flight in a Fairey Battle.</p>
+            <p>Richard joined the RAF Volunteer Reserve in 1939. In 1940, aged just 31, he was killed on a training flight in a Fairey Battle.</p>
           </div>
         </li>
         <li class="st-item">
@@ -13349,7 +13360,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
       var p=build();
       res.innerHTML='<h3>'+esc(p.s.event)+' <em>'+esc(p.s.day)+'</em></h3>'
         +'<div class="pl-sum"><span>'+L.who[st.who]+'</span><span>'+L.travel[st.travel]+'</span><span>'+L.spot[st.spot]+'</span><span>'+L.arrive[st.arrive]+' arrival</span>'+(st.step?'<span>Step-free route</span>':'')+'</div>'
-        +'<ol class="pl-steps">'+p.steps.map(function(s){return '<li'+(s[3]?' class="key"':'')+'><time>'+swFmt(s[0])+'</time><div><b>'+esc(s[1])+'</b><p>'+esc(s[2])+'</p></div></li>';}).join('')+'</ol>'
+        +'<ol class="pl-steps">'+p.steps.map(function(s){return '<li'+(s[3]?' class="key"':'')+'><time>'+(/^(Leave early|Head for your|Back to the campsite)/.test(s[1])?'Near the end':/^(Head home|Heading home)/.test(s[1])?'After flying':swFmt(s[0]))+'</time><div><b>'+esc(s[1])+'</b><p>'+esc(s[2])+'</p></div></li>';}).join('')+'</ol>'
         +(p.warn?'<p class="pl-warn">'+esc(p.warn)+'</p>':'')
         +'<div class="pl-cols"><div><h4>Bring</h4><ul>'+p.bring.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div><div><h4>Good to know</h4><ul>'+p.tips.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div></div>'
         +'<div class="pl-actions"><button type="button" class="btn" id="plPrint">Print or save as PDF</button><button type="button" class="btn ghost" id="plCopy">Copy plan</button><span class="pl-copied" id="plCopied">Copied</span></div>'
@@ -13357,7 +13368,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
       document.getElementById('plPrint').onclick=function(){var pp=document.getElementById('planPrint');if(!pp){pp=document.createElement('div');pp.id='planPrint';document.body.appendChild(pp);}pp.className='pl-result';pp.innerHTML=res.innerHTML;document.body.classList.add('print-plan');window.print();};
       document.getElementById('plCopy').onclick=function(){
         var t=p.s.event+': '+p.s.date+'\n'+[L.who[st.who],L.travel[st.travel],L.spot[st.spot]].join(' · ')+'\n\n'
-          +p.steps.map(function(s){return swFmt(s[0])+'  '+s[1]+': '+s[2];}).join('\n')
+          +p.steps.map(function(s){return (/^(Leave early|Head for your|Back to the campsite|Head home|Heading home)/.test(s[1])?'':swFmt(s[0])+'  ')+s[1]+': '+s[2];}).join('\n')
           +(p.warn?'\n\nNote: '+p.warn:'')+'\n\nBring: '+p.bring.join(', ')+'\n\nGood to know:\n- '+p.tips.join('\n- ');
         var done=function(){var c=document.getElementById('plCopied');c.classList.add('on');setTimeout(function(){c.classList.remove('on');},1800);};
         try{navigator.clipboard.writeText(t).then(done,function(){});}catch(e){}
@@ -13368,11 +13379,11 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
     function renderTimeline(s){
       document.getElementById('tlTitle').textContent='A sample day at the '+s.event;
       var rows=[[s.gates[0]-60,'Arrive at Alder Drive by car','Try to arrive about an hour before the gates open. From 2027 the car parks are behind Shuttleworth House, with marked walking routes to the event site.'],[s.gates[0],'Gates open','I’d save your pitch on the crowd line first, then explore the hangars, the aircraft on the grass and the stalls.'],[s.fly[0][0]-60,'Lunch and a toilet stop','This way you beat the queues before the flying starts.']];
-      s.fly.forEach(function(f,n){rows.push([f[0],n?'Evening display':'Flying begins',(n?'The second display runs':'The first display runs')+' to about '+swFmt(f[1])+'.'+(n&&s.pyro?' The fireworks follow the display. The exact time is still to come.':''),true]);});
+      s.fly.forEach(function(f,n){rows.push([f[0],n?'Evening display':'Flying begins',(n?'The second display runs':s.fly.length>1?'The first display runs':'The display runs')+' to about '+swFmt(f[1])+'.'+(n&&s.pyro?' The fireworks follow the display. The exact time is still to come.':''),true]);});
       
       rows.push([s.gates[1],'Gates close','I would take your time leaving, as the lanes are busy straight after the flying.']);
       rows.sort(function(a,b){return a[0]-b[0];});
-      document.getElementById('tlList').innerHTML=rows.map(function(r){return '<div class="tl-item'+(r[3]?' key':'')+' reveal in"><span class="tl-time">'+swFmt(r[0])+'</span><div class="tl-body"><h3>'+esc(r[1])+'</h3><p>'+esc(r[2])+'</p></div></div>';}).join('');
+      document.getElementById('tlList').innerHTML=rows.map(function(r){return '<div class="tl-item'+(r[3]?' key':'')+' reveal in"><span class="tl-time">'+(/^(Leave early|Head for your|Back to the campsite)/.test(r[1])?'Near the end':/^(Head home|Heading home)/.test(r[1])?'After flying':swFmt(r[0]))+'</span><div class="tl-body"><h3>'+esc(r[1])+'</h3><p>'+esc(r[2])+'</p></div></div>';}).join('');
     }
     document.querySelectorAll('#planner .pl-chips').forEach(function(g){
       var q=g.dataset.q, btns=[].slice.call(g.querySelectorAll('button'));
@@ -13469,10 +13480,10 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
         var p=sunAt(s.iso,m), a=Math.abs(p.rel);
         if(p.alt<=0){ if(set===null&&m>720) set=m; continue; }
         var k=a<=45?into:a<=90?side:best;
-        if(k[0]===null)k[0]=m; k[1]=m;
+        if(k[0]===null)k[0]=m; k.w=k.w||[]; if(k[1]!==m-1)k.w.push([m,m]); else k.w[k.w.length-1][1]=m; k[1]=m;
       }
       for(var q=s.gates[1];q<=1320&&set===null;q++){ if(sunAt(s.iso,q).alt<=0) set=q; }
-      function span(k){return k[0]===null?'None':swFmt(r5(k[0]))+' to '+swFmt(r5(k[1]));}
+      function span(k){return k[0]===null?'None':k.w.map(function(w){return swFmt(r5(w[0]))+' to '+swFmt(r5(w[1]));}).join(' and ');}
       return '<article class="sun-card"><h4>'+esc(s.event)+'</h4><small>'+esc(s.date)+'</small><ul>'
         +'<li><i style="background:#D74949"></i><span>Into the sun</span><b>'+span(into)+'</b></li>'
         +'<li><i style="background:#6950A1"></i><span>Side light</span><b>'+span(side)+'</b></li>'
@@ -14467,7 +14478,7 @@ var KIT={
       c.classList.toggle('xf-off',!hit); c.classList.toggle('xf-match',hit&&k!=='all');
     });
     chips.forEach(function(b){var on=b.getAttribute('data-xf')===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
-    if(cnt) cnt.textContent=k==='all'?cards.length+' ways to fly from Old Warden':(n===1?'1 flight fits that':n+' flights fit that');
+    if(cnt) cnt.textContent=k==='all'?cards.filter(function(c){return !c.classList.contains('xf-hero');}).length+' ways to fly from Old Warden':(n===1?'1 flight fits that':n+' flights fit that');
     document.getElementById('xfEmpty').hidden=n>0;
   }
   chips.forEach(function(b){b.addEventListener('click',function(){pick(b.getAttribute('data-xf'));});});
@@ -17459,7 +17470,7 @@ body.part .fold-body,body.part .fold-in{transition:none}
   </section>
   </div>
 
-  <p class="small wrap"><b>What's confirmed and what isn't.</b> Facts are from the Shuttleworth Collection and the other details on this guide, checked on 3 November 2026. Display times are approximate and the 2027 line-ups are announced show by show. The new parking arrangements were the plan when I checked. The ratings and the match score are my own opinion.</p>
+  <p class="small wrap"><b>What's confirmed and what isn't.</b> I last checked these facts on 3 November 2026. Display times are approximate and the 2027 line-ups are announced show by show. The new parking arrangements were the plan when I checked. The ratings and the match score are my own opinion.</p>
 </div>
 
 <script>
@@ -18905,7 +18916,7 @@ t.parentNode.insertBefore(h,t);})();})();
 
 <script id="ind-js">
 (function(){
-  var D={overview:'The show at a glance',matchcheck:'Six quick questions to see if it suits you',travel:'Trains, buses, Park and Ride and parking',scores:'How Clacton rates for families and enthusiasts',compare:'How it stacks up against other seaside shows',lineup:'Confirmed aircraft and display teams',whatyousee:'What the flying looks like from the beach',stay:'Hotels and campsites nearby',days:'Thursday or Friday, which suits you',timeline:'Your day planner and the weather',dayruns:'How a show day runs, hour by hour',help:'First aid, lost children and stewards',ground:'Stalls, static aircraft and things to do',watch:'The best spots along the seafront',seafront:'The map, the tides and the beach',photo:'Sun guide and camera settings',kids:'Things the children will love',support:'How you can help keep the show free',postcard:'Make a postcard from your day',facilities:'Food, toilets and access'};
+  var D={overview:'The show at a glance',matchcheck:'Six quick questions to see if it suits you',travel:'Trains, buses, Park and Ride and parking',scores:'How Shuttleworth rates for families and enthusiasts',compare:'How it stacks up against other airfield shows',lineup:'Confirmed aircraft and display teams',whatyousee:'What the flying looks like from the beach',stay:'Hotels and campsites nearby',days:'Seven shows, which suits you',timeline:'Your day planner and the weather',dayruns:'How a show day runs, hour by hour',help:'First aid, lost children and stewards',ground:'Stalls, static aircraft and things to do',watch:'The best spots along the seafront',seafront:'The map, the tides and the beach',photo:'Sun guide and camera settings',kids:'Things the children will love',support:'How you can help keep the show free',postcard:'Make a postcard from your day',facilities:'Food, toilets and access'};
   var C=['#13293C','#6950A1','#D74949','#32B4AF','#44AED6','#2BA84A','#C2255C'];
   var P={plane:'<path d="M2 14l8-2 4-8 2 1-2 7 7-1 2 2-19 5z"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',train:'<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 20l2-4M16 20l-2-4"/>',cal:'<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',bed:'<path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',cam:'<rect x="3" y="7" width="18" height="13"/><path d="M8 7l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v1"/>',heart:'<path d="M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>',food:'<path d="M4 11h16M5 11c0 5 3 8 7 8s7-3 7-8M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>',wave:'<path d="M2 14c3-3 5 3 8 0s5 3 8 0 3-1 4 0M2 19c3-3 5 3 8 0s5 3 8 0 3-1 4 0"/><circle cx="17" cy="6" r="3"/>',kid:'<circle cx="12" cy="6" r="3"/><path d="M12 9v7M8 12h8M9 21l3-5 3 5"/>',card:'<rect x="3" y="5" width="18" height="14"/><path d="M14 9h4v4h-4zM6 10h5M6 14h5"/>',check:'<path d="M4 12l5 5L20 6"/>',scale:'<path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',tent:'<path d="M3 20l9-15 9 15zM12 5v15"/>'};
   var IC={overview:'plane',matchcheck:'check',travel:'train',scores:'star',compare:'scale',lineup:'plane',whatyousee:'plane',stay:'bed',days:'cal',timeline:'clock',dayruns:'list',help:'help',ground:'tent',watch:'pin',seafront:'wave',photo:'cam',kids:'kid',support:'heart',postcard:'card',facilities:'food'};
