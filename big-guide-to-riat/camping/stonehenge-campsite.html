@@ -440,6 +440,24 @@ tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--teal)}
 @keyframes radar{to{transform:rotate(360deg)}}
 @keyframes ping{0%{opacity:0;transform:scale(1)}1%{opacity:1;transform:scale(1)}22%{opacity:0;transform:scale(2.8)}100%{opacity:0;transform:scale(2.8)}}
 @media(prefers-reduced-motion:reduce){.rmap .sweep,.rmap .ping{display:none}}
+/* header bar boxes on the campsite page (owner, 23 Dec 2026): on site tiles, good to know and the line-up note use the
+   shared sign box from brand.css, no chip. Scoped to the campsite sections here, after the shared CSS, so no other page changes. */
+#onsite .sbxs.cs{margin-top:32px}
+#onsite .cs .sbx>p.c{font-size:14px;color:var(--mute);padding-bottom:0}
+#onsite .cs .sbx>ul{list-style:none;margin:0;padding:6px 14px 14px}
+#onsite .cs .sbx li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid #D3DAE0;font-size:16px;color:var(--ink);line-height:1.35}
+#onsite .cs .sbx li:first-child{border-top:0}
+#onsite .cs .sbx li svg{width:18px;height:18px;color:var(--ok);margin-top:1px}
+#onsite .cs .sbx li small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+#onsite .sbxs.gk{margin-top:40px}
+#onsite .gk .sgn h3{margin:0}
+#onsite .gk .sbx>.sl{margin:0;padding:2px 14px 6px;border-top:0}
+#onsite .gk .sbx>.sl div{border-bottom-color:#D3DAE0}
+#onsite .gk .sbx>.sl div:last-child{border-bottom:0}
+#lineup .sbxs.lu2{margin-top:24px}
+#lineup .lu2 .lui{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:14px 14px 18px}
+#lineup .lu2 .lui b{display:block;font-size:28px;color:var(--ink);font-weight:500}
+@media(max-width:672px){#lineup .lu2 .lui{grid-template-columns:1fr;gap:16px}}
 
 /* brand type and theme (23 Dec 2026, the owner's ask: "brand text and font, headings bold, brand colours and theme on all pages").
    Added last in every version B page's styles, so it wins over the lighter Carbon-style headings.
@@ -459,9 +477,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
 .st{color:var(--teal-ink);font-weight:600}
 .b{font-weight:600}
 .rib+.shell,.shell{border-bottom:3px solid var(--teal)}
-/* stand-out lines (.say): softer, still clear (owner's comment on Getting home, 23 Dec 2026: "less harsh but still informative") */
-.say{background:#E8F5F4!important;color:var(--body)!important;box-shadow:inset 5px 0 0 var(--teal-ink)!important;font-weight:400!important;font-size:clamp(19px,1.8vw,22px)!important;line-height:1.4!important;padding:18px 22px 18px 26px!important}
-.say b,.say strong{color:var(--ink)!important;font-weight:700!important}
+/* the old soft stand-out lines (.say) became sign boxes on 23 Dec 2026 ("I never want to see this green box again") */
 /* station sign box: the standard look for any transport information shown as a box (owner, 23 Dec 2026).
    <div class="sbxs"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Heading</h3><span class="sbc trn">Rail</span></div><p>Text</p><div class="sbb">buttons</div></div></div>
    chips: trn (Rail) bus (Bus) pr (P+R) road (Car/Road) park (P) taxi (Taxi) walk (Walk) cyc (Cycle) air (Air) */
@@ -580,11 +596,11 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
 
   <section class="s" id="onsite">
     <h2>On site in show week</h2>
-    <div class="tiles" id="tiles"></div>
-    <div class="gk">
-      <h3>Good to know</h3>
+    <div class="sbxs cs" id="tiles"></div>
+    <div class="sbxs t1 gk"><div class="sbx" style="--op:#32B4AF">
+      <div class="sgn"><h3>Good to know</h3></div>
       <dl class="sl" id="gk"></dl>
-    </div>
+    </div></div>
   </section>
 
   <section class="s" id="week">
@@ -627,7 +643,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
   <section class="s" id="lineup">
     <h2>Who is coming to RIAT 2027?</h2>
     <p class="in">RIAT usually starts its weekly line-up updates in February, with the Tiger Gathering as the headline theme for 2027. I will list every aircraft as it is confirmed, by the air force or operator sending it.</p>
-    <div class="lu"><p><b>February</b>When weekly line-up updates usually start</p><a class="b sec" href="https://jskedge1.github.io/airshow-pages/big-guide-to-riat/camping/aircraft.html">See the line-up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <div class="sbxs t1 lu2"><div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Weekly line-up updates</h3></div><div class="lui"><p><b>February</b>When weekly line-up updates usually start</p><a class="b sec" href="https://jskedge1.github.io/airshow-pages/big-guide-to-riat/camping/aircraft.html">See the line-up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div></div>
   </section>
 
   <section class="s" id="more">
@@ -787,7 +803,7 @@ $('tb').addEventListener('click', e => {
 });
 
 /* on site */
-$('tiles').innerHTML = TILES.map(t => `<div class="tile"><h3>${t[0]}</h3><p class="c">${t[1]}</p><ul>${t[2].map(i => `<li>${TICK}<span>${esc(i[0])}${i[1] ? `<small>${esc(i[1])}</small>` : ''}</span></li>`).join('')}</ul></div>`).join('');
+$('tiles').innerHTML = TILES.map(t => `<div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>${t[0]}</h3></div><p class="c">${t[1]}</p><ul>${t[2].map(i => `<li>${TICK}<span>${esc(i[0])}${i[1] ? `<small>${esc(i[1])}</small>` : ''}</span></li>`).join('')}</ul></div>`).join('');
 $('gk').innerHTML = GK.map(g => `<div><dt>${g[0]}</dt><dd>${esc(g[1])}${g[2] ? '<span class="ckt">Check when you book</span>' : ''}</dd></div>`).join('');
 
 /* show week timeline (desktop) and list (phone) */

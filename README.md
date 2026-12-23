@@ -155,6 +155,12 @@ Since 23 Dec 2026 `public-transport.html` is built in the version B design from 
 
 ## Train and bus times (29 Oct 2026)
 
+`transport-look.js` (live 23 Dec 2026) sits on top of `transport-clean.js` on the 12 feature show pages: navy heading bars with an icon square, the
+navy Fares table from the Overseas Visitors Hub, round topped buttons and tabs, and load and scroll animations (off for reduced motion). It sets
+`window.__hubNavy`, the list of navy bars that `transport-clean.js` must not repaint, and marks boxes with `data-jks` so the phone script leaves them
+alone. Clacton now carries the "Last way home" script inside the page like the other shows, because Wix dropped the `data-show` name when it was loaded
+by address and the board never showed there.
+
 `transport-clean.js` (20 Dec 2026) is the clean transport look, reviewed in the Site preview: Key places colours, train company chips, bus boxes and "Buses to" panels in each bus company's colours, road numbers as road signs, the Public transport page opening on Plan from your door, and white section bars on the Getting there and Getting home guides. It is loaded by a script tag on the 12 show pages in camping-layout/ (not RIAT), Public transport, every train, bus and road route page, the bus route list and those two guides. On these pages phones keep the desktop look, so mobile-look.js is not loaded there. Run `python3 tools-transport-clean.py` to put the tag on (safe to run again); `tools-transport-back.py` and `layouts-pt/apply_pt_layout.py` keep it on rebuilt pages.
 
 `transport-times.js` holds the train and bus timetable tables for every feature show page (camping-layout/<show>.html, both Midlands versions included). Each page loads it in its head and shows the tables inside the matching Getting There topic (the topic ids, such as `rail` or `bus-74`, are the keys). Edit only the `DATA` block: one entry per show, `checked` date, then per topic a list of tables `{title, rows:[[time, service, details]], note, source:[name, url]}`. No dashes in text, 24 hour times.

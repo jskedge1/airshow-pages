@@ -418,7 +418,6 @@ tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--teal)}
 /* hover keeps every colour: only lifts, zooms and arrow nudges */
 .toc a:hover{color:var(--body)}
 .tiles .tile:hover{box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
-.qtl .tile:hover{box-shadow:inset 0 4px 0 var(--c,var(--navy)),0 14px 26px -18px rgba(19,41,60,.55)}
 .chk label:hover{background:var(--l1)}
 footer a:hover{color:#C9D6DF}
 .who .stop{background:var(--navy);color:#fff;font-weight:600;font-size:15px;line-height:1;padding:8px 10px}
@@ -451,19 +450,11 @@ figure{margin:0}
 .mtr{display:inline-flex;gap:4px;align-items:center}
 .mtr i{width:22px;height:8px;background:var(--line)}
 .mtr i.f{background:var(--red)}
-.lvs{display:grid;gap:2px;margin-top:32px}
-.lv{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;background:var(--l1);padding:20px;transition:transform .25s,box-shadow .25s}
-.lv:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
-.lv .lk{font-size:15px;font-weight:600;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
-.lv h3{margin-top:10px;font-size:20px}
-.lv p{color:var(--ink);font-size:16px}
-.lv.nv{background:var(--navy);color:#C9D6DF}
-.lv.nv h3,.lv.nv .lk{color:#fff}
-.lv.nv p,.lv.nv li{color:#DDE5EB}
-.lv.nv .mtr i{background:#2A4458}.lv.nv .mtr i.f{background:var(--red)}
-.lv.nv .ls li{border-top-color:#2A4458}
-.lv.nv .ls li::before{background:var(--teal)}
-@media(max-width:760px){.lv{grid-template-columns:1fr;gap:12px}}
+/* plain boxes take the header bars of the shared sign box, with no transport chip (owner, 23 Dec 2026) */
+.sbxs.lvs{margin-top:32px}
+.lv>p.lk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:15px;font-weight:600;color:var(--ink)}
+.lv>p{color:var(--ink)}
+.sbx>ul.ls{margin:0;padding:4px 14px 14px}
 
 /* the gate step by step */
 .gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:start}
@@ -496,21 +487,19 @@ figure{margin:0}
 /* Martyn's Law */
 .law{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:32px;align-items:start}
 .tiers{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.tier{background:var(--l1);padding:20px 16px;box-shadow:inset 0 4px 0 var(--c)}
 .tier .tn{font-size:clamp(34px,3.6vw,46px);font-weight:300;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
 .tier .tn small{font-size:20px;color:var(--teal-ink);font-weight:500}
-.tier h3{margin-top:10px;font-size:18px}
-.tier p{margin-top:6px;font-size:16px;color:var(--ink)}
-.now{background:var(--navy);color:#C9D6DF;padding:18px 18px 16px;box-shadow:inset 0 4px 0 var(--teal)}
-.now h3{color:#fff;font-size:20px}
-.now dl{margin:10px 0 0}
-.now dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #2A4458;font-size:15px}
-.now dt{color:#B9C6D0}
-.now dd{margin:0;color:#fff;font-weight:600;text-align:right}
-.now dd.hlr span{background:var(--red);padding:2px 8px}
-.lbar{height:8px;background:#2A4458;margin-top:16px}
-.lbar i{display:block;height:100%;width:0;background:var(--teal);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
-.lbl{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:13px;color:#B9C6D0}
+.sbxs.tiers{margin-top:0}
+.tier>p{color:var(--ink)}
+.now dl{margin:0;padding:4px 14px 0}
+.now dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #D3DAE0;font-size:15px}
+.now dl div:first-child{border-top:0}
+.now dt{color:var(--mute)}
+.now dd{margin:0;color:var(--ink);font-weight:600;text-align:right}
+.now dd.hlr span{background:var(--red);color:#fff;padding:2px 8px}
+.lbar{height:8px;background:#D3DAE0;margin:12px 14px 0}
+.lbar i{display:block;height:100%;width:0;background:var(--teal-ink);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.lbl{display:flex;justify-content:space-between;gap:8px;margin:6px 14px 16px;font-size:13px;color:var(--mute)}
 .mean{margin-top:8px;border-top:1px solid var(--line)}
 .mean>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .mean .mi{width:44px;height:44px;display:grid;place-items:center;background:var(--navy);color:var(--teal)}
@@ -524,17 +513,13 @@ figure{margin:0}
 @media(max-width:520px){.tiers{grid-template-columns:1fr}}
 
 /* into the tray */
-.trs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:24px}
-.tr{background:var(--l1);transition:transform .25s,box-shadow .25s}
-.tr:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
-.tr .th{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--c);color:var(--f,#fff)}
-.tr .th svg{width:22px;height:22px;flex:none}
-.tr .th h3{color:inherit;font-size:19px}
-.tr ul{list-style:none;margin:0;padding:4px 16px 12px}
-.tr li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:500;font-size:16px;line-height:1.4}
+.sbxs.trs{margin-top:24px}
+.tr>.sgn svg{width:22px;height:22px;flex:none;color:var(--op)}
+.sbx.tr>ul{list-style:none;margin:0;padding:4px 14px 12px}
+.tr li{padding:10px 0;border-bottom:1px solid #D3DAE0;color:var(--ink);font-weight:500;font-size:16px;line-height:1.4}
 .tr li:last-child{border-bottom:0}
 .tr li small{display:block;color:var(--body);font-weight:400;font-size:15px;margin-top:2px}
-@media(max-width:860px){.trs{grid-template-columns:1fr}}
+@media(max-width:860px){.sbxs.trs{grid-template-columns:1fr}}
 
 /* pack your bag: the layers */
 .bagt{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:24px;margin-top:32px;align-items:center}
@@ -592,8 +577,7 @@ figure{margin:0}
 @media(max-width:860px){.trl{padding:20px 16px}}
 
 /* beat the queue */
-.qtl .tile h3{font-size:19px}
-.qtl .tile{box-shadow:inset 0 4px 0 var(--c,var(--navy))}
+
 /* park and ride, in the transport look */
 .prt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;margin-top:2px;background:#fff}
 .stn{background:var(--navy);color:#C9D1D8;display:flex;flex-direction:column}
@@ -673,9 +657,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
 .st{color:var(--teal-ink);font-weight:600}
 .b{font-weight:600}
 .rib+.shell,.shell{border-bottom:3px solid var(--teal)}
-/* stand-out lines (.say): softer, still clear (owner's comment on Getting home, 23 Dec 2026: "less harsh but still informative") */
-.say{background:#E8F5F4!important;color:var(--body)!important;box-shadow:inset 5px 0 0 var(--teal-ink)!important;font-weight:400!important;font-size:clamp(19px,1.8vw,22px)!important;line-height:1.4!important;padding:18px 22px 18px 26px!important}
-.say b,.say strong{color:var(--ink)!important;font-weight:700!important}
+/* the old soft stand-out lines (.say) became sign boxes on 23 Dec 2026 ("I never want to see this green box again") */
 /* station sign box: the standard look for any transport information shown as a box (owner, 23 Dec 2026).
    <div class="sbxs"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Heading</h3><span class="sbc trn">Rail</span></div><p>Text</p><div class="sbb">buttons</div></div></div>
    chips: trn (Rail) bus (Bus) pr (P+R) road (Car/Road) park (P) taxi (Taxi) walk (Walk) cyc (Cycle) air (Air) */
@@ -755,24 +737,24 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       <p>The first time I queued for a bag search at an airshow, I had a rucksack stuffed with lenses, a picnic and a camping chair strapped to the side. It took me a long time to get through, and I held up everyone behind me.</p>
       <p>Security changes a lot from show to show. It mostly comes down to whether the show is ticketed, how many people go, and whether it is held on a military base. <b>Take a look below at the type of show you are heading to, as it will give you a good idea of what to expect.</b></p>
     </div>
-    <div class="lvs" id="lvs">
-      <article class="lv nv" data-k="full">
-        <div><p class="lk"><span class="mtr" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span>Full checks</p><h3>Big ticketed shows and military bases</h3></div>
-        <div><p>By this I mean shows like the Royal International Air Tattoo or RAF Cosford. The Air Tattoo says to expect strict, airport style security at MOD Boscombe Down in 2027, similar to what it had at RAF Fairford. It will publish the full details closer to the show.</p>
-        <ul class="ls"><li>Every bag searched by hand or scanned</li><li>Ticket scanned after the bag search</li><li>Prohibited items list in the ticket terms</li><li>Queues build fast at opening time</li></ul></div>
+    <div class="sbxs t1 lvs" id="lvs">
+      <article class="sbx lv" data-k="full" style="--op:#D74949"><div class="sgn"><h3>Big ticketed shows and military bases</h3></div>
+        <p class="lk"><span class="mtr" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span>Full checks</p>
+        <p>By this I mean shows like the Royal International Air Tattoo or RAF Cosford. The Air Tattoo says to expect strict, airport style security at MOD Boscombe Down in 2027, similar to what it had at RAF Fairford. It will publish the full details closer to the show.</p>
+        <ul class="ls"><li>Every bag searched by hand or scanned</li><li>Ticket scanned after the bag search</li><li>Prohibited items list in the ticket terms</li><li>Queues build fast at opening time</li></ul>
       </article>
-      <article class="lv" data-k="some">
-        <div><p class="lk"><span class="mtr" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span>Some checks</p><h3>Smaller airfield and museum shows</h3></div>
-        <div><p>Duxford says your bags will be searched at the entrance, and that it is a condition of entry. At smaller shows like Old Warden it may be a quick look or no check at all. I would still suggest packing as if there will be one, as this has worked for me in the past.</p>
-        <ul class="ls"><li>Spot checks or a quick look in bags</li><li>Car checks at some gates</li><li>Rules can change between days</li></ul></div>
+      <article class="sbx lv" data-k="some" style="--op:#F2B233"><div class="sgn"><h3>Smaller airfield and museum shows</h3></div>
+        <p class="lk"><span class="mtr" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span>Some checks</p>
+        <p>Duxford says your bags will be searched at the entrance, and that it is a condition of entry. At smaller shows like Old Warden it may be a quick look or no check at all. I would still suggest packing as if there will be one, as this has worked for me in the past.</p>
+        <ul class="ls"><li>Spot checks or a quick look in bags</li><li>Car checks at some gates</li><li>Rules can change between days</li></ul>
       </article>
-      <article class="lv" data-k="light">
-        <div><p class="lk"><span class="mtr" aria-hidden="true"><i class="f"></i><i></i><i></i></span>Light touch</p><h3>Free seafront shows</h3></div>
-        <div><p>It's rare to have your bag searched at a free seafront airshow like Eastbourne or Clacton, as they are held on public ground with no single entrance, so you normally walk straight in. Southport is different. In 2026 it had gates, and the organisers could search bags and vehicles at random. In 2027, elements of the show will be part of the Armed Forces Day National Event in Southport on Saturday 26 June. Ticket and gate details for 2027 have not been published. We are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Visit Southport website. Martyn's Law covers events that check tickets or passes on the way in, so a free show with no entrance may not be covered. I will keep an eye on it and update this page if anything changes.</p>
-        <p><span class="ckt" style="margin:10px 0 0">Southport 2027: awaiting official confirmation</span></p></div>
+      <article class="sbx lv" data-k="light" style="--op:#32B4AF"><div class="sgn"><h3>Free seafront shows</h3></div>
+        <p class="lk"><span class="mtr" aria-hidden="true"><i class="f"></i><i></i><i></i></span>Light touch</p>
+        <p>It's rare to have your bag searched at a free seafront airshow like Eastbourne or Clacton, as they are held on public ground with no single entrance, so you normally walk straight in. Southport is different. In 2026 it had gates, and the organisers could search bags and vehicles at random. In 2027, elements of the show will be part of the Armed Forces Day National Event in Southport on Saturday 26 June. Ticket and gate details for 2027 have not been published. We are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Visit Southport website. Martyn's Law covers events that check tickets or passes on the way in, so a free show with no entrance may not be covered. I will keep an eye on it and update this page if anything changes.</p>
+        <p><span class="ckt" style="margin:10px 0 0">Southport 2027: awaiting official confirmation</span></p>
       </article>
     </div>
-    <p class="note warn"><b>I would advise</b> taking a look at your show's own rules page for its prohibited items list before you go. Lists change from year to year, and something that is fine at one show can be turned away at another.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Prohibited items list</h3></div><p><b>I would advise</b> taking a look at your show's own rules page for its prohibited items list before you go. Lists change from year to year, and something that is fine at one show can be turned away at another.</p></div></div>
     <div class="nums">
       <div><b data-cu>6</b><span>steps from the queue to the showground at a full security gate</span></div>
       <div><b data-cu>5 to 45</b><span>minutes is the typical wait in the queue</span></div>
@@ -806,7 +788,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       </div>
     </div>
     <figure class="wide"><img class="zm" src="https://jskedge1.github.io/airshow-pages/security-img/wand-check.jpg" alt="A steward checks a visitor with a hand wand while a family waits behind with a trolley wagon of folding chairs" loading="lazy"><figcaption class="cap">AI illustration</figcaption></figure>
-    <p class="note"><b>Accessible entry.</b> If you use a wheelchair or scooter, please check which gate to use before you go. The Air Tattoo will announce its entry points for 2027 closer to the show, and other shows may only have one accessible gate.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Accessible entry</h3></div><p>If you use a wheelchair or scooter, please check which gate to use before you go. The Air Tattoo will announce its entry points for 2027 closer to the show, and other shows may only have one accessible gate.</p></div></div>
   </section>
 
   <section class="s" id="law">
@@ -817,12 +799,12 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       <p>The law puts a duty on whoever runs a venue or event to plan for an attack and keep people safe if one happens. <b>As a visitor, nothing new is asked of you, but it may change what you see at the gate.</b></p>
     </div>
     <div class="law">
-      <div class="tiers">
-        <div class="tier" style="--c:#0E7C78"><p class="tn"><span data-cu>200</span><small> to 799</small></p><h3>Standard tier</h3><p>Venues expecting this many people at once need procedures for staff to follow, so they can evacuate, lock down, move people to safety and tell them what is happening. This tier is for premises only, so an event expecting fewer than 800 people is not covered.</p></div>
-        <div class="tier" style="--c:#D74949"><p class="tn"><span data-cu>800</span><small>+</small></p><h3>Enhanced tier</h3><p>Bigger venues, and events with entry checks that expect 800 or more people including staff, must also look at how to reduce the risk itself. That could mean bag search policies, CCTV and vehicle checks, all written down and sent to the regulator.</p></div>
+      <div class="sbxs tiers">
+        <div class="sbx tier" style="--op:#0E7C78"><div class="sgn"><h3>Standard tier</h3></div><p class="tn"><span data-cu>200</span><small> to 799</small></p><p>Venues expecting this many people at once need procedures for staff to follow, so they can evacuate, lock down, move people to safety and tell them what is happening. This tier is for premises only, so an event expecting fewer than 800 people is not covered.</p></div>
+        <div class="sbx tier" style="--op:#D74949"><div class="sgn"><h3>Enhanced tier</h3></div><p class="tn"><span data-cu>800</span><small>+</small></p><p>Bigger venues, and events with entry checks that expect 800 or more people including staff, must also look at how to reduce the risk itself. That could mean bag search policies, CCTV and vehicle checks, all written down and sent to the regulator.</p></div>
       </div>
-      <aside class="now" aria-label="Where it stands now">
-        <h3>Where it stands now</h3>
+      <aside class="sbx now" aria-label="Where it stands now" style="--op:#32B4AF">
+        <div class="sgn"><h3>Where it stands now</h3></div>
         <dl>
           <div><dt>Became law</dt><dd>3 April 2025</dd></div>
           <div><dt>Statutory guidance</dt><dd>Published April 2026</dd></div>
@@ -841,7 +823,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       <div><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div><b>Longer queues at first</b><p>New checks usually slow things down in the first season while staff and visitors get used to them. I would suggest leaving yourself some extra time in 2027.</p></div></div>
       <div class="rd"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 15l1.5-6h11L19 15M3 15h18v4H3zM7 19v2M17 19v2"/></svg></span><div><b><span class="mc road">Car</span><span class="mc coach">Coach</span>Car and coach checks</b><p>Some shows may check vehicles coming into car parks or close to the crowd, which can add a little time to your arrival.</p></div></div>
     </div>
-    <p class="note"><b>I will keep this updated.</b> The exact start date is still to be confirmed. As each show publishes its plans for 2027, I will add what it means for you and your family on that show's own page.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#F2B233"><div class="sgn"><h3>I will keep this updated</h3></div><p>The exact start date is still to be confirmed. As each show publishes its plans for 2027, I will add what it means for you and your family on that show's own page.</p></div></div>
   </section>
 
   <section class="s" id="trays">
@@ -849,9 +831,9 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
     <p class="st">What's usually fine, what to check and what gets turned away</p>
     <p class="in">This is a general guide built from what I see at most UK shows. Every show has its own list, so please see the rules before you go, especially if you are thinking of bringing alcohol or a gazebo.</p>
     <figure class="wide"><img class="zm" src="https://jskedge1.github.io/airshow-pages/security-img/bag-check.jpg" alt="A steward in gloves looks through an open rucksack on a table while the visitor holds a clear bag of snacks and a water bottle" loading="lazy"><figcaption class="cap">AI illustration</figcaption></figure>
-    <div class="trs">
-      <div class="tr" style="--c:#0E7C78">
-        <div class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><h3>Usually fine</h3></div>
+    <div class="sbxs t3 trs">
+      <div class="sbx tr" style="--op:#32B4AF">
+        <div class="sgn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><h3>Usually fine</h3></div>
         <ul>
           <li>Picnic food and soft drinks<small>Most shows allow your own food. Sealed bottles go through quicker</small></li>
           <li>Camera bags and lenses</li>
@@ -861,8 +843,8 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
           <li>Ear defenders and sun cream</li>
         </ul>
       </div>
-      <div class="tr" style="--c:#13293C">
-        <div class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 5v9M12 18v1"/></svg><h3>Check first</h3></div>
+      <div class="sbx tr" style="--op:#F2B233">
+        <div class="sgn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 5v9M12 18v1"/></svg><h3>Check first</h3></div>
         <ul>
           <li>Alcohol<small>Some shows allow it, others don't</small></li>
           <li>Gazebos, windbreaks and tents</li>
@@ -872,8 +854,8 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
           <li>Pets. If you have an assistance dog, contact the show before you book, as the Air Tattoo has its own policy</li>
         </ul>
       </div>
-      <div class="tr" style="--c:#D74949">
-        <div class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><h3>Not allowed</h3></div>
+      <div class="sbx tr" style="--op:#D74949">
+        <div class="sgn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><h3>Not allowed</h3></div>
         <ul>
           <li>Weapons, including knives</li>
           <li>Fireworks, flares and smoke grenades</li>
@@ -885,7 +867,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
         </ul>
       </div>
     </div>
-    <p class="note warn"><b>Worth knowing.</b> Items that get turned away may be taken off you, or you will have to walk them back to the car. A pocket knife you forgot about can cost you a long walk, so I would give your bag a quick check before you leave home.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Worth knowing</h3></div><p>Items that get turned away may be taken off you, or you will have to walk them back to the car. A pocket knife you forgot about can cost you a long walk, so I would give your bag a quick check before you leave home.</p></div></div>
   </section>
 
   <section class="s" id="pack">
@@ -937,13 +919,13 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       </div>
     </div>
     <div class="chkf"><p id="left"></p><button type="button" class="lnk" id="clr">Clear my ticks</button></div>
-    <p class="note"><b>For photographers.</b> I keep my lenses in a bag with a wide top so a steward can see the whole kit in one look. Having batteries in a clear pouch also saves me getting everything out each year.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>For photographers</h3></div><p>I keep my lenses in a bag with a wide top so a steward can see the whole kit in one look. Having batteries in a clear pouch also saves me getting everything out each year.</p></div></div>
   </section>
 
   <section class="s" id="trolley">
     <h2>Load it in layers</h2>
     <p class="st">Load a wagon so it can be checked without unpacking</p>
-    <p class="note warn" style="margin-top:20px"><b>Check your show allows a trolley before you load one.</b> The Air Tattoo no longer allows camping trolleys on show days, and only lets you bring a bag with two wheels on one axle.</p>
+    <div class="sbxs t1" style="margin-top:20px"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Check your show allows a trolley before you load one</h3></div><p>The Air Tattoo no longer allows camping trolleys on show days, and only lets you bring a bag with two wheels on one axle.</p></div></div>
     <p class="in" style="margin-top:20px">Where they are allowed, a trolley wagon is brilliant for a long day with children and chairs, but a badly packed one has to be emptied on the grass at the search tent. I see others do this every year. <b>I would recommend loading it so a steward can lift one layer and see the rest.</b></p>
     <div class="trl">
       <div>
@@ -984,11 +966,11 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
     <h2>Keep it moving</h2>
     <p class="st">When to arrive and how to keep it moving</p>
     <p class="in">The queue is at its longest just before the gates open and again mid morning. Think about what you are after on the day, and pick an arrival time that suits you and your family.</p>
-    <div class="tiles t2 qtl">
-      <div class="tile" style="--c:#0E7C78"><h3>Want a front row pitch?</h3><p>I would suggest getting there before the gates open so you are near the front of the queue, as this has worked for me in the past. Then head to the crowd line first and save your pitch, before you take a look around the static show and trade stalls.</p></div>
-      <div class="tile" style="--c:#D74949"><h3>Bringing young children?</h3><p>I would suggest arriving a little after opening when the first rush has gone through. Children love to see the static aircraft up close, and you won't be stood still in a long line with them.</p></div>
-      <div class="tile"><h3>Travel light</h3><p>I would leave the extras in the car. One bag between two people is quicker than two half full bags.</p></div>
-      <div class="tile" style="--c:#32B4AF"><h3>No bag lane</h3><p>If you can carry everything in your pockets, I would look out for a no bag lane. It can save you a lot of time.</p></div>
+    <div class="sbxs qtl">
+      <div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>Want a front row pitch?</h3></div><p>I would suggest getting there before the gates open so you are near the front of the queue, as this has worked for me in the past. Then head to the crowd line first and save your pitch, before you take a look around the static show and trade stalls.</p></div>
+      <div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>Bringing young children?</h3></div><p>I would suggest arriving a little after opening when the first rush has gone through. Children love to see the static aircraft up close, and you won't be stood still in a long line with them.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Travel light</h3></div><p>I would leave the extras in the car. One bag between two people is quicker than two half full bags.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>No bag lane</h3></div><p>If you can carry everything in your pockets, I would look out for a no bag lane. It can save you a lot of time.</p></div>
     </div>
     <div class="prt">
       <div class="stn">

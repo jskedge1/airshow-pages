@@ -546,11 +546,12 @@ a.tbn:hover .go svg{transform:translateX(3px)}
 @media(max-width:760px){.stns{grid-template-columns:1fr}}
 
 /* plain B tiles and steps for the non transport parts */
-.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:760px){.tiles.t2{grid-template-columns:1fr}}
-.tile>p{margin-top:8px;font-size:16px;color:var(--ink)}
-.tile .ti{width:40px;height:40px;display:grid;place-items:center;background:var(--navy);color:#fff;margin-bottom:12px}
-.tile .ti svg{width:22px;height:22px}
+/* header bar boxes (owner, 23 Dec 2026): phone battery and signal tips use the shared sign box, no chip */
+.sbxs.mt2{margin-top:32px}
+@media(max-width:760px){.sbxs.mt2{grid-template-columns:1fr}}
+.mt2 .sbx>p{color:var(--ink)}
+.sbx>.sgn .ti{flex:none;display:grid;place-items:center;color:#fff}
+.sbx>.sgn .ti svg{width:24px;height:24px}
 .stp{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line);counter-reset:q}
 .stp li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;padding:16px 0;border-bottom:1px solid var(--line)}
 .stp li::before{counter-increment:q;content:counter(q);font-size:28px;line-height:1;font-weight:300;color:var(--ink)}
@@ -671,9 +672,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
 .st{color:var(--teal-ink);font-weight:600}
 .b{font-weight:600}
 .rib+.shell,.shell{border-bottom:3px solid var(--teal)}
-/* stand-out lines (.say): softer, still clear (owner's comment on Getting home, 23 Dec 2026: "less harsh but still informative") */
-.say{background:#E8F5F4!important;color:var(--body)!important;box-shadow:inset 5px 0 0 var(--teal-ink)!important;font-weight:400!important;font-size:clamp(19px,1.8vw,22px)!important;line-height:1.4!important;padding:18px 22px 18px 26px!important}
-.say b,.say strong{color:var(--ink)!important;font-weight:700!important}
+/* the old soft stand-out lines (.say) became sign boxes on 23 Dec 2026 ("I never want to see this green box again") */
 /* station sign box: the standard look for any transport information shown as a box (owner, 23 Dec 2026).
    <div class="sbxs"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Heading</h3><span class="sbc trn">Rail</span></div><p>Text</p><div class="sbb">buttons</div></div></div>
    chips: trn (Rail) bus (Bus) pr (P+R) road (Car/Road) park (P) taxi (Taxi) walk (Walk) cyc (Cycle) air (Air) */
@@ -832,7 +831,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
     <div class="txt s-txt" style="margin-top:24px;max-width:68ch">
       <p>This is the bit I feel most strongly about. Sunday evening services are often thinner than people expect, and engineering work is usually booked for weekends. The last train home can be a lot earlier than you think, or it can be a rail replacement bus.</p>
     </div>
-    <p class="say">Check your last train or bus the night before, and again on the morning of the show. <b>Then screenshot it.</b></p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Check your last train or bus</h3></div><p>Check your last train or bus the night before, and again on the morning of the show. <b>Then screenshot it.</b></p></div></div>
     <div class="txt" style="margin-top:24px;max-width:68ch">
       <p>Signal at a big show is poor once thousands of phones are in one field, and you do not want to be refreshing a journey planner that will not load while the queue for the station builds.</p>
       <p>Then work backwards. How long is the walk or shuttle to the station? Add twenty minutes for the crowds. That is the time you need to be leaving the crowd line, and it is often before the finale.</p>
@@ -899,9 +898,9 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
         <p>Children should know the plan as well. I would suggest writing your mobile number on their arm or a wristband, and telling them to find a steward or a first aid tent if they get lost. Stewards deal with this every show and they are very good at it.</p>
       </div>
     </div>
-    <div class="tiles t2">
-      <div class="tile"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="7" y="2" width="10" height="20"/><path d="M10 6h4M10 18h4M10 14h4v-4h-4z"/></svg></span><h3>Phone battery</h3><p>Your phone is your ticket, your map, your train times and your torch. Photos, videos and searching for a signal all drain it fast. I keep at least 30% for the trip home, turn the brightness down after lunch and pack a charged power bank. The <a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack" target="_top">What to pack</a> guide has more on that.</p></div>
-      <div class="tile"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>If the signal goes</h3><p>Texts often get through when calls and data will not. Send a short text with where you are, then stay put at the meeting point rather than walking about looking for each other.</p></div>
+    <div class="sbxs mt2">
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="7" y="2" width="10" height="20"/><path d="M10 6h4M10 18h4M10 14h4v-4h-4z"/></svg></span><h3>Phone battery</h3></div><p>Your phone is your ticket, your map, your train times and your torch. Photos, videos and searching for a signal all drain it fast. I keep at least 30% for the trip home, turn the brightness down after lunch and pack a charged power bank. The <a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack" target="_top">What to pack</a> guide has more on that.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>If the signal goes</h3></div><p>Texts often get through when calls and data will not. Send a short text with where you are, then stay put at the meeting point rather than walking about looking for each other.</p></div>
     </div>
   </section>
 

@@ -449,13 +449,9 @@ figure{margin:0}
 @media(min-width:861px){.cmp{gap:0 2px}.cmp .tile{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.cmp dl{display:contents}.cmp dl div{margin:0 16px}}
 .side{margin-top:16px;font-weight:600;color:var(--teal-ink)}
 @media(max-width:1056px){.side{display:none}}
-/* booking timing */
-.when{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;margin-top:16px}
-.when div{background:var(--l1);padding:18px 20px;box-shadow:inset 0 4px 0 var(--teal-ink)}
-.when div:first-child{background:#E1F4F3}
-.when span{display:block;font-size:15px;color:var(--mute)}
-.when b{display:block;margin-top:4px;font-size:clamp(20px,2vw,24px);line-height:1.25;color:var(--ink);font-weight:500}
-@media(max-width:672px){.when{grid-template-columns:1fr}}
+/* booking timing: two steps in the shared sign box (header bars, owner 23 Dec 2026) */
+.sbxs.when{margin-top:16px}
+.when .sbx>p b{display:block;font-size:clamp(20px,2vw,24px);line-height:1.25;font-weight:500}
 .acts2{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
 /* tiles */
 .tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -463,20 +459,18 @@ figure{margin:0}
 @media(max-width:860px){.tiles.t2,.tiles.t3{grid-template-columns:1fr}}
 .tiles.t3 .tile p{margin-top:8px;font-size:16px}
 .tile .mt,.sbx .mt{display:inline-block;font-size:13px;font-weight:600;background:var(--teal-ink);color:#fff;padding:2px 8px;margin-bottom:10px}
-.tile .mt.nv{background:var(--navy)}
-.tile .mt.rd{background:var(--red)}
-.tile.nv{background:var(--navy);color:#C9D6DF}
-.tile.nv h3{color:#fff}
-.tile.nv li{color:#fff;border-top-color:#2A4458}
-.tile.nv li svg{color:var(--teal)}
-.tile.nv p b{color:#fff;font-weight:600}
-.tile.nv .mt{background:var(--red)}
-/* station sign box for the one travel option in the tiles (owner, 23 Dec 2026) */
+.sbx .mt.nv{background:var(--navy)}
+.sbx .mt.rd{background:var(--red)}
+/* the shared sign box: the travel option keeps its Car chip, every other box has the header bar only (owner, 23 Dec 2026) */
 .sbx .mt{margin-bottom:0}
 .sbx>p.sbt{padding-bottom:0}
 .sbx>.sbb .rs{margin-top:0}
+.sbxs.t3>.sbx>p:not(.sbt){font-size:16px}
 .ls{list-style:none;padding:0;margin:12px 0 0}
-.ls li svg{color:var(--teal-ink)}
+.sbx>ul.ls{margin:0;padding:6px 14px 14px}
+.sbx .ls li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid #D3DAE0;font-size:16px;color:var(--ink);line-height:1.35}
+.sbx .ls li:first-child{border-top:0}
+.ls li svg{width:18px;height:18px;margin-top:1px;color:var(--teal-ink)}
 /* road sign touches for the driving options */
 .rs{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:5px 10px;font:600 15px/1.2 "Barlow",sans-serif}
 .rs.p{background:#00703C;color:#FFD200;box-shadow:inset 0 0 0 2px #00703C,inset 0 0 0 4px #fff}
@@ -489,7 +483,6 @@ figure{margin:0}
 .sl.cs div.no{background:#FCEDED;padding-inline:12px}
 .sl.cs div.no dt{color:#A32A2A}
 @media(max-width:520px){.sl.cs div{grid-template-columns:1fr}}
-.cols .tile.nv{padding:20px 20px 14px}
 /* side panel: where should I stay */
 .kit .h{padding:14px 20px}
 .kit .h h2{font-size:22px}
@@ -567,9 +560,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
 .st{color:var(--teal-ink);font-weight:600}
 .b{font-weight:600}
 .rib+.shell,.shell{border-bottom:3px solid var(--teal)}
-/* stand-out lines (.say): softer, still clear (owner's comment on Getting home, 23 Dec 2026: "less harsh but still informative") */
-.say{background:#E8F5F4!important;color:var(--body)!important;box-shadow:inset 5px 0 0 var(--teal-ink)!important;font-weight:400!important;font-size:clamp(19px,1.8vw,22px)!important;line-height:1.4!important;padding:18px 22px 18px 26px!important}
-.say b,.say strong{color:var(--ink)!important;font-weight:700!important}
+/* the old soft stand-out lines (.say) became sign boxes on 23 Dec 2026 ("I never want to see this green box again") */
 /* station sign box: the standard look for any transport information shown as a box (owner, 23 Dec 2026).
    <div class="sbxs"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Heading</h3><span class="sbc trn">Rail</span></div><p>Text</p><div class="sbb">buttons</div></div></div>
    chips: trn (Rail) bus (Bus) pr (P+R) road (Car/Road) park (P) taxi (Taxi) walk (Walk) cyc (Cycle) air (Air) */
@@ -651,7 +642,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       </div>
       <figure><img class="zm" src="https://jskedge1.github.io/airshow-pages/first-airshow-img/riat-flyby-camping.jpg" alt="Tents and cars on the Flyby campsite at RIAT under a big summer sky" loading="lazy"><figcaption class="cap">The Flyby campsite at RIAT under a big summer sky.</figcaption></figure>
     </div>
-    <p class="say">The downside is cost and availability. <b>Hotels near the big shows book up months ahead and prices rise for the weekend, so the earlier you decide, the more choice you have.</b></p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>Book early near the big shows</h3></div><p>The downside is cost and availability. <b>Hotels near the big shows book up months ahead and prices rise for the weekend, so the earlier you decide, the more choice you have.</b></p></div></div>
     <div class="nums">
       <div><b data-cu>25</b><span>miles: the hotels, inns and bed and breakfasts on each featured show page are within this</span></div>
       <div><b data-cu>2</b><span>day shows: staying over is the only sensible way to do both days</span></div>
@@ -693,17 +684,17 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
     <h2>Hotels, inns and bed and breakfasts</h2>
     <p class="st">Linked from every featured show page to make booking easier</p>
     <div class="txt" style="margin-top:16px;max-width:66ch"><p><b>Every featured show page has an accommodation section with hotels, inns and bed and breakfasts within 25 miles,</b> with links to Booking.com, Airbnb, Premier Inn, Travelodge and Holiday Inn, so you can compare and book in a couple of clicks. I have set it up that way to make booking easier for you, rather than repeating the list here.</p></div>
-    <div class="tiles t3">
-      <div class="tile"><span class="mt">Reliable</span><h3>Budget chains</h3><p>Premier Inn, Travelodge and Holiday Inn Express near the motorway junctions. Predictable, often the cheapest, and usually with parking.</p><span class="rs m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>Motorway junctions</span></div>
-      <div class="tile"><span class="mt nv">Character</span><h3>Inns and pubs with rooms</h3><p>Village pubs close to the airfield shows. Dinner downstairs, a short drive in the morning and a good atmosphere on show weekend.</p></div>
-      <div class="tile"><span class="mt rd">Families</span><h3>Bed and breakfast and Airbnb</h3><p>Rooms and whole houses in the villages around the site. Good for families and groups. Book early for the big shows.</p></div>
+    <div class="sbxs t3">
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Budget chains</h3></div><p class="sbt"><span class="mt">Reliable</span></p><p>Premier Inn, Travelodge and Holiday Inn Express near the motorway junctions. Predictable, often the cheapest, and usually with parking.</p><div class="sbb"><span class="rs m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>Motorway junctions</span></div></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Inns and pubs with rooms</h3></div><p class="sbt"><span class="mt nv">Character</span></p><p>Village pubs close to the airfield shows. Dinner downstairs, a short drive in the morning and a good atmosphere on show weekend.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Bed and breakfast and Airbnb</h3></div><p class="sbt"><span class="mt rd">Families</span></p><p>Rooms and whole houses in the villages around the site. Good for families and groups. Book early for the big shows.</p></div>
     </div>
     <h3 class="sh">How I would book</h3>
-    <div class="when">
-      <div><span>As soon as the show date is announced</span><b>Book something with free cancellation</b></div>
-      <div><span>Once the line up is out</span><b>Shop around</b></div>
+    <div class="sbxs when">
+      <div class="sbx" style="--op:#0E7C78"><div class="sgn"><span class="n">1</span><h3>As soon as the show date is announced</h3></div><p><b>Book something with free cancellation</b></p></div>
+      <div class="sbx" style="--op:#0E7C78"><div class="sgn"><span class="n">2</span><h3>Once the line up is out</h3></div><p><b>Shop around</b></p></div>
     </div>
-    <p class="note warn"><b>I would advise</b> booking something with free cancellation as soon as the show date is announced, then shopping around once the line up is out. <b>You can always cancel, but you cannot always find a room in July.</b></p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>You can always cancel</h3></div><p><b>I would advise</b> booking something with free cancellation as soon as the show date is announced, then shopping around once the line up is out. <b>You can always cancel, but you cannot always find a room in July.</b></p></div></div>
     <div class="acts2"><a class="b pri" href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top">Hotels on the show pages <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </section>
 
@@ -727,20 +718,20 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
     </dl>
     <div class="cols">
       <div class="txt"><p>The camping guide covers everything in detail.</p><div class="acts2"><a class="b pri" href="https://www.ukairshowguide.co.uk/camping-at-airshows" target="_top">Camping at airshows guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div>
-      <div class="tile nv"><h3>What the camping guide covers</h3><ul class="ls"><li>Which shows have camping</li><li>Local sites not attached to a show</li><li>What to pack and what to buy</li><li>Budgets</li><li>Where to find second hand kit</li></ul></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>What the camping guide covers</h3></div><ul class="ls"><li>Which shows have camping</li><li>Local sites not attached to a show</li><li>What to pack and what to buy</li><li>Budgets</li><li>Where to find second hand kit</li></ul></div>
     </div>
   </section>
 
   <section class="s" id="other">
     <h2>Other options</h2>
     <p class="st">Caravans, motorhomes, glamping and staying further out</p>
-    <div class="tiles t3">
-      <div class="tile"><span class="mt">Touring</span><h3>Caravans and motorhomes</h3><p>Most show campsites take them, and Caravan and Motorhome Club and Camping and Caravanning Club sites are often within a few miles. Book early for the big weekends.</p></div>
-      <div class="tile"><span class="mt nv">Comfort</span><h3>Glamping and pods</h3><p>Bell tents, pods and shepherd's huts on farms near the airfields. All the campsite atmosphere with a proper bed. Popular, so book in spring.</p></div>
-      <div class="tile"><span class="mt rd">Value</span><h3>Stay further out</h3><p>Hotels in the nearest city, twenty or thirty miles away, can be a lot cheaper than those near the show and have more choice of food. Trade the saving for an earlier start.</p><span class="rs p">Nearest city <i>20 to 30 miles</i></span></div>
+    <div class="sbxs t3">
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Caravans and motorhomes</h3></div><p class="sbt"><span class="mt">Touring</span></p><p>Most show campsites take them, and Caravan and Motorhome Club and Camping and Caravanning Club sites are often within a few miles. Book early for the big weekends.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Glamping and pods</h3></div><p class="sbt"><span class="mt nv">Comfort</span></p><p>Bell tents, pods and shepherd's huts on farms near the airfields. All the campsite atmosphere with a proper bed. Popular, so book in spring.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Stay further out</h3></div><p class="sbt"><span class="mt rd">Value</span></p><p>Hotels in the nearest city, twenty or thirty miles away, can be a lot cheaper than those near the show and have more choice of food. Trade the saving for an earlier start.</p><div class="sbb"><span class="rs p">Nearest city <i>20 to 30 miles</i></span></div></div>
       <div class="sbx" style="--op:#00703C"><div class="sgn"><h3>Travel the night before, drive home after</h3><span class="sbc road">Car</span></div><p class="sbt"><span class="mt">Mixed</span></p><p>A hotel the night before gets you to the gate fresh. Driving home after the show is fine if you stay for the quieter car park and share the driving.</p><div class="sbb"><span class="rs p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>Home after the show</span></div></div>
-      <div class="tile nv"><span class="mt">Make a week of it</span><h3>Two shows, one trip</h3><p>Duxford, Shuttleworth and Little Gransden are close together. Cosford and the Midlands Air Festival are both in the West Midlands. <b>In 2027 the Midlands is on 4 to 6 June and Cosford is on Sunday 13 June</b>, so you could do both in one longer trip.</p></div>
-      <div class="tile"><span class="mt nv">Free</span><h3>Friends and family</h3><p>The cheapest option of all if you have someone within an hour of the show. Offer to bring the breakfast.</p></div>
+      <div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>Two shows, one trip</h3></div><p class="sbt"><span class="mt rd">Make a week of it</span></p><p>Duxford, Shuttleworth and Little Gransden are close together. Cosford and the Midlands Air Festival are both in the West Midlands. <b>In 2027 the Midlands is on 4 to 6 June and Cosford is on Sunday 13 June</b>, so you could do both in one longer trip.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Friends and family</h3></div><p class="sbt"><span class="mt nv">Free</span></p><p>The cheapest option of all if you have someone within an hour of the show. Offer to bring the breakfast.</p></div>
     </div>
     <ukag-kit-link data-list="tickets-and-travel"></ukag-kit-link>
   </section>

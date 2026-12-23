@@ -442,13 +442,18 @@ td a.lk svg{width:15px;height:15px}
  .srch input{width:100%}
  .ctl .srch{flex:1 1 100%}
 }
-.bag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:32px}
-.bag .tile li svg{color:var(--ok)}
-.bag .tile.mid li svg{color:#A66A00}
-.bag .tile.no li svg{color:var(--red)}
-.bag .tile h3{display:flex;align-items:center;gap:10px}
-.bag .tile h3 i{width:14px;height:14px;display:inline-block}
-@media(max-width:860px){.bag{grid-template-columns:1fr}}
+/* header bar boxes (owner, 23 Dec 2026): baggage allowance, barbecue note and weather tips use the shared sign box, no chip */
+.sbxs.bag{margin-top:32px}
+.bag .sgn h3{display:flex;align-items:center;gap:10px}
+.bag .sgn h3 i{width:14px;height:14px;display:inline-block;flex:none}
+.bag .sbx>ul{list-style:none;margin:0;padding:6px 14px 14px}
+.bag .sbx li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #D3DAE0;color:var(--ink);line-height:1.4}
+.bag .sbx li:first-child{border-top:0}
+.bag .sbx li svg{width:18px;height:18px;margin-top:2px;color:var(--ok)}
+.bag .sbx.mid li svg{color:#A66A00}
+.bag .sbx.no li svg{color:var(--red)}
+@media(min-width:673px) and (max-width:860px){.sbxs.bag{grid-template-columns:1fr}}
+.txt>.sbxs:first-child{margin-top:0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:32px;align-items:start}
 .two img{width:100%;aspect-ratio:4/3;object-fit:cover}
 @media(max-width:860px){.two{grid-template-columns:1fr}}
@@ -502,12 +507,9 @@ td a.lk svg{width:15px;height:15px}
 @media(max-width:860px){.qc{grid-template-columns:1fr}.qb{height:160px}}
 /* weather */
 .wxs{margin-top:32px}
-.wxt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:16px}
-.wxt .tile h3{font-size:19px}
-.wxt .tile p{margin-top:8px;font-size:16px}
-.wxt .tile{box-shadow:inset 0 3px 0 var(--c)}
+.sbxs.wxt{margin-top:16px}
 .sw svg{width:18px;height:18px}
-@media(max-width:860px){.wxt{grid-template-columns:1fr}}
+@media(min-width:673px) and (max-width:860px){.sbxs.wxt{grid-template-columns:1fr}}
 /* pre-flight checklist */
 .chk em{display:block;font-style:normal;font-size:14px;color:var(--mute)}
 .chk input:checked+span em{color:var(--teal-ink);font-weight:600}
@@ -570,9 +572,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
 .st{color:var(--teal-ink);font-weight:600}
 .b{font-weight:600}
 .rib+.shell,.shell{border-bottom:3px solid var(--teal)}
-/* stand-out lines (.say): softer, still clear (owner's comment on Getting home, 23 Dec 2026: "less harsh but still informative") */
-.say{background:#E8F5F4!important;color:var(--body)!important;box-shadow:inset 5px 0 0 var(--teal-ink)!important;font-weight:400!important;font-size:clamp(19px,1.8vw,22px)!important;line-height:1.4!important;padding:18px 22px 18px 26px!important}
-.say b,.say strong{color:var(--ink)!important;font-weight:700!important}
+/* the old soft stand-out lines (.say) became sign boxes on 23 Dec 2026 ("I never want to see this green box again") */
 /* station sign box: the standard look for any transport information shown as a box (owner, 23 Dec 2026).
    <div class="sbxs"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Heading</h3><span class="sbc trn">Rail</span></div><p>Text</p><div class="sbb">buttons</div></div></div>
    chips: trn (Rail) bus (Bus) pr (P+R) road (Car/Road) park (P) taxi (Taxi) walk (Walk) cyc (Cycle) air (Air) */
@@ -657,7 +657,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
     <p class="in">Yes. Most shows in my guide say you can bring your own food, and it’s one of the cheapest ways to eat on the day. Pack what you like and keep a bit back for one treat from the vans.</p>
     <div class="two">
       <div class="txt">
-        <p class="note warn" style="margin-top:0"><b>Leave the barbecue at home</b>, as most shows ban them. If you are camping on site, please check the show’s official website to see if they are allowed at the campsite.</p>
+        <div class="sbxs t1"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>No barbecues</h3></div><p><b>Leave the barbecue at home</b>, as most shows ban them. If you are camping on site, please check the show’s official website to see if they are allowed at the campsite.</p></div></div>
         <p>Most of the seafront shows are free to get into, which leaves a bit more for chips.</p>
       </div>
       <img class="zm" src="https://jskedge1.github.io/airshow-pages/food-img/family-picnic-rug.jpg" alt="A family laying out a tartan picnic rug beside their folding chairs at the airshow crowd line" loading="lazy">
@@ -678,7 +678,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
   <section class="s" id="bag">
     <h2>Baggage allowance</h2>
     <p class="in">Most of the shows are happy for you to bring a picnic, and honestly it is one of the nicest and cheapest ways to spend the day. Just please don't bring in prohibited items like metal knives or gas canisters. A plastic knife does the job just as well. The full list of what gets through the gate is in my <a href="https://www.ukairshowguide.co.uk/airshow-security" target="_top">security and bag searches guide</a>.</p>
-    <div class="bag" id="bagt"></div>
+    <div class="sbxs t3 bag" id="bagt"></div>
   </section>
 
   <section class="s" id="trolley">
@@ -766,7 +766,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
   <section class="s" id="weather">
     <h2>The weather menu</h2>
     <p class="in">British airshow weather can change your whole day, and what you eat should change with it. Pick the forecast and I will tell you what I would pack.</p>
-    <div class="wxs"><div class="sw" role="toolbar" aria-label="Pick the forecast" id="wsw"></div><div class="wxt" id="wxt" aria-live="polite"></div></div>
+    <div class="wxs"><div class="sw" role="toolbar" aria-label="Pick the forecast" id="wsw"></div><div class="sbxs t3 wxt" id="wxt" aria-live="polite"></div></div>
   </section>
 
   <section class="s" id="check">
@@ -867,9 +867,9 @@ const Q = [
   ['16:00', -55, 'Last orders', 'Short queues, though some vans start to sell out. Grab a few snacks for the drive home.']
 ];
 const WX = [
-  ['Sunny', 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', [['Freeze your water', 'Frozen bottles keep the bag cold all morning and give you cold water by lunch. You will drink more than you think.', '#32B4AF'], ['Time your ice cream', 'The ice cream queues get long on a hot day. Mornings are generally quieter, so I would grab one early. Expect prices from £4.00 for a small 99.', '#6950A1'], ['Skip the mayo', 'Pack food that copes with heat. Wraps and fruit hold up far better than egg sandwiches in a warm bag, and any chocolate should be packed next to an ice block or it will melt before lunch.', '#D74949']]],
-  ['Grey and breezy', 'M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z', [['Bring a flask', 'A cup of tea warms your hands between displays. It is the best thing I ever started packing.', '#32B4AF'], ['Go hot for lunch', 'A day like this is made for a burger or a bowl of chips. Go early before everyone has the same idea.', '#6950A1'], ['Pack a treat', 'A bit of chocolate in your pocket keeps spirits up when the wind picks up.', '#D74949']]],
-  ['Wet', 'M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 15zM8 19l-1 2M12 19l-1 2M16 19l-1 2', [['Soup in a flask', 'Honestly, nothing beats hot soup under an umbrella. It turns a soggy morning around.', '#32B4AF'], ['Expect hot drink queues', 'Everyone wants a hot chocolate when it rains. Buy yours before the downpour, not during it.', '#6950A1'], ['Keep it in a bag', 'Wrap food in a sealed box. Soggy sandwiches are a sad lunch, I speak from experience.', '#D74949']]]
+  ['Sunny', 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', [['Freeze your water', 'Frozen bottles keep the bag cold all morning and give you cold water by lunch. You will drink more than you think.', '#32B4AF'], ['Time your ice cream', 'The ice cream queues get long on a hot day. Mornings are generally quieter, so I would grab one early. Expect prices from £4.00 for a small 99.', '#0E7C78'], ['Skip the mayo', 'Pack food that copes with heat. Wraps and fruit hold up far better than egg sandwiches in a warm bag, and any chocolate should be packed next to an ice block or it will melt before lunch.', '#D74949']]],
+  ['Grey and breezy', 'M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z', [['Bring a flask', 'A cup of tea warms your hands between displays. It is the best thing I ever started packing.', '#32B4AF'], ['Go hot for lunch', 'A day like this is made for a burger or a bowl of chips. Go early before everyone has the same idea.', '#0E7C78'], ['Pack a treat', 'A bit of chocolate in your pocket keeps spirits up when the wind picks up.', '#32B4AF']]],
+  ['Wet', 'M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 15zM8 19l-1 2M12 19l-1 2M16 19l-1 2', [['Soup in a flask', 'Honestly, nothing beats hot soup under an umbrella. It turns a soggy morning around.', '#32B4AF'], ['Expect hot drink queues', 'Everyone wants a hot chocolate when it rains. Buy yours before the downpour, not during it.', '#F2B233'], ['Keep it in a bag', 'Wrap food in a sealed box. Soggy sandwiches are a sad lunch, I speak from experience.', '#32B4AF']]]
 ];
 const PF = [['Sandwiches or wraps', 'Packed'], ['Snacks for the waits', 'Packed'], ['Frozen water bottles', 'Frozen'], ['Empty bottle to refill', 'Packed'], ['Flask of tea or coffee', 'Filled'], ['Small bit of cash', 'Checked'], ['Bin bag', 'Packed'], ['Show bag rules', 'Read']];
 /* cabin: [show per adult, show per child, home per adult, home per child] */
@@ -906,7 +906,8 @@ $('fnums').innerHTML = [[RULES.filter(r => r[1]).length, `of ${RULES.length} sho
 
 /* baggage */
 const IC = {'': 'M4 12.5l5 5L20 6.5', mid: 'M12 6v8M12 18v.5', no: 'M6 6l12 12M18 6L6 18'};
-$('bagt').innerHTML = BAG.map(b => `<div class="tile ${b[1]}"><h3><i style="background:${b[2]}"></i>${b[0]}</h3><ul>${b[3].map(t => `<li>${svg(IC[b[1]])}<span>${esc(t)}</span></li>`).join('')}</ul></div>`).join('');
+const BOP = {'': '#32B4AF', mid: '#F2B233', no: '#D74949'};
+$('bagt').innerHTML = BAG.map(b => `<div class="sbx ${b[1]}" style="--op:${BOP[b[1]]}"><div class="sgn"><h3><i style="background:${b[2]}"></i>${b[0]}</h3></div><ul>${b[3].map(t => `<li>${svg(IC[b[1]])}<span>${esc(t)}</span></li>`).join('')}</ul></div>`).join('');
 
 /* menu: price ranges on a £0 to £16 scale */
 const MAX = 16, pc = v => v / MAX * 100;
@@ -936,7 +937,7 @@ let wi = 0;
 $('wsw').innerHTML = WX.map((w, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}">${svg(w[1])}${w[0]}</button>`).join('');
 function wx() {
   [...$('wsw').children].forEach((b, i) => b.setAttribute('aria-pressed', i === wi));
-  $('wxt').innerHTML = WX[wi][2].map(c => `<div class="tile" style="--c:${c[2]}"><h3>${c[0]}</h3><p>${esc(c[1])}</p></div>`).join('');
+  $('wxt').innerHTML = WX[wi][2].map(c => `<div class="sbx" style="--op:${c[2]}"><div class="sgn"><h3>${c[0]}</h3></div><p>${esc(c[1])}</p></div>`).join('');
 }
 $('wsw').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; wi = +b.dataset.i; wx(); });
 wx();

@@ -431,17 +431,20 @@ tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--teal)}
 .fp li::before{content:"";position:absolute;top:-14px;left:0;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 5px var(--teal-ink)}
 .fp li:last-child::before{box-shadow:inset 0 0 0 11px var(--red)}
 @media(max-width:860px){.fp{grid-template-columns:1fr;border-top:0;border-left:6px solid var(--teal-ink);margin-left:8px}.fp li{padding:0 0 16px 24px}.fp li::before{top:0;left:-14px}}
+/* header bar boxes (owner, 23 Dec 2026): link tiles as sign boxes with no chip */
+a.sbx{text-decoration:none}
+.sbl>.sgn svg{flex:none;width:18px;height:18px;color:#fff}
+.sbl>.sgn svg:first-child:not(:last-child){width:24px;height:24px}
+.sbl>.sgn svg:last-child{margin-left:auto;transition:transform .2s}
+.sbl:hover>.sgn svg:last-child{transform:translateX(4px)}
+.sbl>.sgn .sbc+.sbc,.sbl>.sgn .sbc+svg{margin-left:0}
+.sbl>.sgn h3{font-size:18px}
+.sbl>p{padding-bottom:16px;font-size:15px;color:var(--mute)}
+.sbxs.kits{margin-top:32px}.sbxs.kp{margin-top:16px}
+@media(max-width:860px){.sbxs.t3.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sbxs.t3.kp{grid-template-columns:1fr}}
 /* kit calculator lists */
-.kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:32px}
-.kits a{display:grid;grid-template-columns:28px minmax(0,1fr) 20px;gap:4px 14px;align-items:center;padding:18px 16px;background:var(--l1);color:var(--ink);text-decoration:none;transition:background .2s}
 
-.kits a>svg:first-child{width:26px;height:26px;color:var(--teal-ink);grid-column:1;grid-row:1/span 2}
-.kits b,.kits small{grid-column:2}
-.kits a>svg:last-child{width:18px;height:18px;grid-column:3;grid-row:1/span 2;color:var(--navy);transition:transform .2s}
-.kits a:hover>svg:last-child{transform:translateX(4px)}
-.kits b{font-size:18px;font-weight:600;line-height:1.25}
-.kits small{font-size:15px;color:var(--mute);line-height:1.35}
-@media(max-width:600px){.kits{grid-template-columns:1fr}}
 /* the planning line */
 .clk{font-size:15px;color:var(--mute);display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 .clk b{font-size:24px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;background:var(--l1);padding:2px 10px}
@@ -512,7 +515,7 @@ tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--teal)}
 }
 @media(max-width:760px){#stages{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}#stages::-webkit-scrollbar{display:none}#stages button{flex:none;white-space:nowrap}.ctl .clk{flex:1 1 100%}}
 .lfoot{margin-top:8px}
-.lfoot .acts2{margin-top:14px}
+.lfoot .sbb{padding-top:14px}
 /* your route */
 .rk{font-size:17px;color:var(--teal-ink);font-weight:600}
 #rTitle{margin-top:4px}
@@ -528,9 +531,7 @@ tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--teal)}
 .leg p{margin-top:4px}
 .leg .adv{--sc:var(--c)}
 .leg .b{margin-top:14px}
-.rnotes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;margin-top:24px}
-.rnotes .note{margin-top:0}
-@media(max-width:760px){.rnotes{grid-template-columns:1fr}}
+.rnotes #rShow{display:flex}.rnotes #rShow .qa{flex:1}
 .qa{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:24px;padding:20px 24px;background:var(--navy);color:#fff;text-decoration:none;transition:background .2s}
 
 .qa b{display:block;font-size:20px;font-weight:600;line-height:1.25}
@@ -565,15 +566,7 @@ tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--teal)}
 .cbtns{display:flex;flex-wrap:wrap;gap:1px;margin-top:24px}
 @media(max-width:520px){.cbtns .b{flex:1 1 100%}}
 /* keep planning */
-.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:16px}
-.kp a{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:2px 12px;align-items:center;padding:16px;background:var(--l1);color:var(--ink);text-decoration:none;transition:background .2s}
 
-.kp b{font-size:17px;font-weight:600;line-height:1.3}
-.kp small{grid-column:1;font-size:15px;color:var(--mute);line-height:1.35}
-.kp svg{grid-column:2;grid-row:1/span 2;width:18px;height:18px;transition:transform .2s}
-.kp a:hover svg{transform:translateX(4px)}
-@media(max-width:860px){.kp{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.kp{grid-template-columns:1fr}}
 /* route planner panel */
 .pl{padding:14px 20px 0;display:grid;gap:12px}
 .pl .lb{font-size:14px;color:var(--mute);margin-bottom:6px}
@@ -629,9 +622,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
 .st{color:var(--teal-ink);font-weight:600}
 .b{font-weight:600}
 .rib+.shell,.shell{border-bottom:3px solid var(--teal)}
-/* stand-out lines (.say): softer, still clear (owner's comment on Getting home, 23 Dec 2026: "less harsh but still informative") */
-.say{background:#E8F5F4!important;color:var(--body)!important;box-shadow:inset 5px 0 0 var(--teal-ink)!important;font-weight:400!important;font-size:clamp(19px,1.8vw,22px)!important;line-height:1.4!important;padding:18px 22px 18px 26px!important}
-.say b,.say strong{color:var(--ink)!important;font-weight:700!important}
+/* the old soft stand-out lines (.say) became sign boxes on 23 Dec 2026 ("I never want to see this green box again") */
 /* station sign box: the standard look for any transport information shown as a box (owner, 23 Dec 2026).
    <div class="sbxs"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Heading</h3><span class="sbc trn">Rail</span></div><p>Text</p><div class="sbb">buttons</div></div></div>
    chips: trn (Rail) bus (Bus) pr (P+R) road (Car/Road) park (P) taxi (Taxi) walk (Walk) cyc (Cycle) air (Air) */
@@ -712,11 +703,11 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
     <h2 id="kc-h">Build your kit calculator</h2>
     <p class="in">Before you book anything, I would run your trip through this. Tick what you need, say who is coming, and it adds up the kit, food, tickets and travel so you know the cost per person before the day.</p>
     <div class="acts2"><a class="b pri" href="https://www.ukairshowguide.co.uk/build-your-kit-calculator" target="_top">Open the calculator <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
-    <div class="kits">
-      <a href="https://www.ukairshowguide.co.uk/build-your-kit-calculator?list=tickets-and-travel" target="_top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><b>Tickets and travel</b><small>Tickets, fuel, parking and a room</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      <a href="https://www.ukairshowguide.co.uk/build-your-kit-calculator?list=food-and-drink" target="_top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-1.7 1-2.5 3-2.5 6s1 3.5 2.5 3.5V21"/></svg><b>Food and drink</b><small>Buy at the show or pack your own</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      <a href="https://www.ukairshowguide.co.uk/build-your-kit-calculator?list=photography" target="_top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><b>Photography</b><small>Bodies, lenses and bags by brand</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      <a href="https://www.ukairshowguide.co.uk/build-your-kit-calculator?list=camping" target="_top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20 12 4l9 16H3z"/><path d="M12 20v-6"/></svg><b>Camping</b><small>Tent, beds and cooking kit</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <div class="sbxs kits">
+      <a class="sbx sbl" style="--op:#32B4AF" href="https://www.ukairshowguide.co.uk/build-your-kit-calculator?list=tickets-and-travel" target="_top"><div class="sgn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><h3>Tickets and travel</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><p>Tickets, fuel, parking and a room</p></a>
+      <a class="sbx sbl" style="--op:#32B4AF" href="https://www.ukairshowguide.co.uk/build-your-kit-calculator?list=food-and-drink" target="_top"><div class="sgn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-1.7 1-2.5 3-2.5 6s1 3.5 2.5 3.5V21"/></svg><h3>Food and drink</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><p>Buy at the show or pack your own</p></a>
+      <a class="sbx sbl" style="--op:#32B4AF" href="https://www.ukairshowguide.co.uk/build-your-kit-calculator?list=photography" target="_top"><div class="sgn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><h3>Photography</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><p>Bodies, lenses and bags by brand</p></a>
+      <a class="sbx sbl" style="--op:#32B4AF" href="https://www.ukairshowguide.co.uk/build-your-kit-calculator?list=camping" target="_top"><div class="sgn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20 12 4l9 16H3z"/><path d="M12 20v-6"/></svg><h3>Camping</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><p>Tent, beds and cooking kit</p></a>
     </div>
   </section>
 
@@ -765,9 +756,9 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       </ol>
     </section>
     </div>
-    <div class="note lfoot"><b>Bringing a camera or making a weekend of it?</b>
-      <div class="acts2"><a class="b pri" href="https://www.ukairshowguide.co.uk/airshow-photography-hub" target="_top">Airshow Photography Hub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="b sec" href="https://www.ukairshowguide.co.uk/camping-at-airshows" target="_top">Camping at airshows <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
-    </div>
+    <div class="sbxs t1 lfoot"><div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Bringing a camera or making a weekend of it?</h3></div>
+      <div class="sbb"><a class="b pri" href="https://www.ukairshowguide.co.uk/airshow-photography-hub" target="_top">Airshow Photography Hub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="b sec" href="https://www.ukairshowguide.co.uk/camping-at-airshows" target="_top">Camping at airshows <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    </div></div>
   </section>
 
   <section class="s" id="route" aria-labelledby="rTitle">
@@ -775,10 +766,10 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
     <p class="rk" style="margin-top:8px">Your route</p>
     <h2 id="rTitle">First time visitor</h2>
     <p class="in" id="rIntro"></p>
-    <p class="note"><b>My advice.</b> <span id="rTip"></span></p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>My advice</h3></div><p><span id="rTip"></span></p></div></div>
     <ol class="legs" id="legs" aria-live="polite"></ol>
-    <div class="rnotes">
-      <p class="note warn"><b>Always check before you travel.</b> Aircraft, timings, parking and roads can change right up to the morning of the show, so check the official website the night before and again before you set off.</p>
+    <div class="sbxs rnotes">
+      <div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Always check before you travel</h3></div><p>Aircraft, timings, parking and roads can change right up to the morning of the show, so check the official website the night before and again before you set off.</p></div>
       <div id="rShow"></div>
     </div>
   </section>
@@ -795,7 +786,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       <div class="drow"><time>Afternoon<small>The main displays</small></time><div><h3>Enjoy the show</h3><p>If you are not waiting to see a particular display, use it as your toilet or food break.</p></div><span></span></div>
       <div class="drow"><time>17:00<small>Flying usually ends 17:00 to 18:00</small></time><div><h3>Plan your exit</h3><p>Pack up gradually, then leave just before the end or wait for the traffic to ease. Some shows are known for a slow exit, so I stay a while and walk out when it is quieter.</p></div><span class="tg">Getting home</span></div>
     </div>
-    <p class="note">Unfortunately the weather on the day will be what it will be, so plan accordingly. If it's fresh, dress in layers to keep warm.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>The weather on the day</h3></div><p>Unfortunately the weather on the day will be what it will be, so plan accordingly. If it's fresh, dress in layers to keep warm.</p></div></div>
   </section>
 
   <section class="s" id="checks" aria-labelledby="ck-h">
@@ -827,13 +818,13 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
     <p class="in">Can I take chairs? Are dogs allowed? Will my bag be searched? I have answered these and plenty more on one page.</p>
     <a class="qa" href="https://www.ukairshowguide.co.uk/airshow-questions" target="_top"><span><b>Read the questions and answers</b><small>Next step, tickets, children, accessibility, food and weather</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     <h3 style="margin-top:48px">Keep planning</h3>
-    <div class="kp">
-      <a href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top"><b>Featured Airshows</b><small>Every featured show, with its own page</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      <a href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top"><b>Public transport</b><small>Every train, bus and coach by show</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      <a href="https://www.ukairshowguide.co.uk/airshow-photography-hub" target="_top"><b>Airshow Photography Hub</b><small>Settings, kit and where to stand</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      <a href="https://www.ukairshowguide.co.uk/camping-at-airshows" target="_top"><b>Camping at airshows</b><small>Make a weekend of it</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      <a href="https://www.ukairshowguide.co.uk/uk-airshow-calendar" target="_top"><b>UK airshow calendar</b><small>What is on and when</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      <a href="https://www.ukairshowguide.co.uk/airshow-news" target="_top"><b>Airshow news</b><small>What changed on the official sites</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <div class="sbxs t3 kp">
+      <a class="sbx sbl" style="--op:#32B4AF" href="https://www.ukairshowguide.co.uk/air-shows-guides" target="_top"><div class="sgn"><h3>Featured Airshows</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><p>Every featured show, with its own page</p></a>
+      <a class="sbx sbl" style="--op:#D74949" href="https://www.ukairshowguide.co.uk/airshow-public-transport" target="_top"><div class="sgn"><h3>Public transport</h3><span class="sbc trn">Rail</span><span class="sbc bus">Bus</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><p>Every train, bus and coach by show</p></a>
+      <a class="sbx sbl" style="--op:#32B4AF" href="https://www.ukairshowguide.co.uk/airshow-photography-hub" target="_top"><div class="sgn"><h3>Airshow Photography Hub</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><p>Settings, kit and where to stand</p></a>
+      <a class="sbx sbl" style="--op:#32B4AF" href="https://www.ukairshowguide.co.uk/camping-at-airshows" target="_top"><div class="sgn"><h3>Camping at airshows</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><p>Make a weekend of it</p></a>
+      <a class="sbx sbl" style="--op:#32B4AF" href="https://www.ukairshowguide.co.uk/uk-airshow-calendar" target="_top"><div class="sgn"><h3>UK airshow calendar</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><p>What is on and when</p></a>
+      <a class="sbx sbl" style="--op:#32B4AF" href="https://www.ukairshowguide.co.uk/airshow-news" target="_top"><div class="sgn"><h3>Airshow news</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><p>What changed on the official sites</p></a>
     </div>
   </section>
 </main>
