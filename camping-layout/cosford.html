@@ -5661,7 +5661,7 @@ var DATA = {
       "Last train of the night, arrives 23:14"
      ]
     ],
-    "note": "From the West Midlands Railway show day timetable for Sunday 14 June 2026. On a normal Sunday trains are hourly. Flying usually ends about 17:00, so the 17:00 to 18:30 trains are the busiest.",
+    "note": "From the West Midlands Railway show day timetable for Sunday 14 June 2026. On a normal Sunday trains are hourly. Flying usually ends about 17:30, so the trains straight after that are the busiest.",
     "source": [
      "West Midlands Railway Cosford Air Show timetable 2026",
      "https://cosfordairshow.co.uk/wp-content/uploads/2026/04/WMR-Cosford-Air-Show-Timetable-Poster-2026-V1.pdf"
@@ -6290,11 +6290,8 @@ var DATA = {
       "Whittlesford Parkway to London Liverpool Street",
       "Arrives 17:42"
      ],
-     [
-      "Then",
-      "At 06 and 29 minutes past the hour",
-      "Last train 22:29, arrives 23:42"
-     ]
+     ["Then", "At 06 and 29 minutes past the hour", "Until the last train"],
+     ["22:29", "Last train to London Liverpool Street", "Arrives 23:42"]
     ],
     "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel.",
     "source": [
@@ -7617,7 +7614,7 @@ var DATA = {
      [
       "22:52",
       "6A to St Osyth and Point Clear",
-      "6 hourly to 17:39, then 19:52, 20:52 and 21:52"
+      "Route 6 runs hourly to 17:39, then 19:52, 20:52 and 21:52"
      ],
      [
       "21:57",
@@ -9710,6 +9707,7 @@ window.UKAG_TT={data:DATA,render:render};
     + '.lwhb-m svg{width:16px;height:16px}'
     + '.lwhb-card b{font-weight:700;font-size:16.5px;line-height:1.25;color:#13293C}'
     + '.lwhb-card small{font-size:14px;line-height:1.35;color:#4A5A66}'
+    + '.lwhb-card strong{font-weight:700;color:#13293C}.lwhb-card .lwhb-also{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px solid #D3D8DC}.lwhb-also strong,.lwhb-also span{display:block}'
     + '.lwhb-card .lwhb-go{grid-column:2;font-weight:600;font-size:14px;color:#13293C;margin-top:4px}'
     + '.lwhb-card .lwhb-go:after{content:"\\2192";display:inline-block;padding-left:6px;transition:transform .25s ease}'
     + '.lwhb-card:hover .lwhb-go:after{transform:translateX(3px)}'
@@ -9725,21 +9723,33 @@ window.UKAG_TT={data:DATA,render:render};
     var cards = [];
     Object.keys(D).forEach(function (id) {
       if (id === 'checked' || !D[id] || !D[id].forEach) return;
-      var best = null;
+      /* Every table for this way in is read, so each show day and each direction gets its own last service.
+         A row counts when its table is a home table, it starts at the show end, or it says "Last train to ...". */
+      var best = null, found = [];
       D[id].forEach(function (tb) {
-        var homeTable = /home|last/i.test(tb.title || '');
+        var title = tb.title || '', homeTable = /home|last/i.test(title), top = null;
+        var day = (title.match(/(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day(?:( and | to )(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)?/) || [''])[0];
         (tb.rows || []).forEach(function (r) {
-          var v = hm(r[0]); if (v === null) return;
-          if (/opens/i.test(r[1] || '')) return;
-          var isHome = homeTable || (rx && rx.test(r[1] || '') && v >= 900);
-          if (isHome && (!best || v > best.v)) best = {v: v, t: r[0], s: r[1], d: r[2]};
+          var v = hm(r[0]), sv = r[1] || '', dt = r[2] || ''; if (v === null) return;
+          if (/opens/i.test(sv) || /^last\b.* from /i.test(sv)) return;
+          var isLast = /\blast (direct |high speed )?(train|bus|coach|tram)/i.test(sv + '. ' + dt);
+          var isHome = homeTable || (v >= 900 && ((rx && rx.test(sv)) || /^last (direct )?(train|bus|coach|tram)/i.test(sv)));
+          if (!isHome) return;
+          var o = {v: v, t: r[0], s: sv, d: dt, day: /day/.test(sv) ? '' : day};
+          /* "hourly, last train 22:29, arrives 23:42" in the details means the 22:29 is the one to show */
+          var lt = /\blast(?: train| bus)?,? (\d\d:\d\d)/i.exec(dt);
+          if (lt && hm(lt[1]) > v) { o.v = v = hm(lt[1]); o.t = lt[1]; o.d = 'Last one'; isLast = true; }
+          if (isLast && v >= 900) found.push(o);
+          if (!top || v > top.v) top = o;
         });
+        if (top) { if (found.indexOf(top) < 0) found.push(top); if (!best || top.v > best.v) best = top; }
       });
       if (!best) return;
       var m = MODE.filter(function (x) { return x[0].test(id); })[0];
       var btn = document.querySelector('#parkList button[data-id="' + id + '"]');
       var name = btn && btn.querySelector('span') ? (btn.querySelector('span').firstChild || {}).textContent : '';
-      cards.push({id: id, v: best.v, t: best.t, s: best.s, d: best.d, c: m[1], lb: m[2], ic: m[3], name: (name || '').trim() || m[2], open: !!btn});
+      found.sort(function (a, b) { return b.v - a.v; });
+      cards.push({id: id, v: best.v, t: best.t, s: best.s, d: best.d, day: best.day, more: found.filter(function (o) { return o !== best; }), c: m[1], lb: m[2], ic: m[3], name: (name || '').trim() || m[2], open: !!btn});
     });
     if (!cards.length) return true;
     cards.sort(function (a, b) { return a.v - b.v; });
@@ -9754,7 +9764,8 @@ window.UKAG_TT={data:DATA,render:render};
           + '<span class="lwhb-t">' + esc(c.t) + '</span>'
           + '<span class="lwhb-m">' + svg(c.ic) + esc(c.lb) + '</span>'
           + '<b>' + esc(c.name) + '</b>'
-          + '<small>' + esc(c.s) + (c.d ? '. ' + esc(c.d) : '') + '</small>'
+          + '<small>' + (c.day ? '<strong>' + esc(c.day) + ':</strong> ' : '') + esc(c.s) + (c.d ? '. ' + esc(c.d) : '') + '</small>'
+          + (c.more.length ? '<small class="lwhb-also"><strong>Other last services</strong>' + c.more.map(function (o) { return '<span>' + esc(o.t) + (o.day ? ' ' + esc(o.day) : '') + ', ' + esc(o.s) + (/last/i.test(o.d) ? '. ' + esc(o.d) : '') + '</span>'; }).join('') + '</small>' : '')
           + (c.open ? '<span class="lwhb-go">See this way in</span>' : '')
           + '</button>';
       }).join('') + '</div>'
@@ -9927,7 +9938,7 @@ window.UKAG_TT={data:DATA,render:render};
     ['Avanti West Coast', 'Euston to Birmingham and Wolverhampton', [['EUS', 0], ['MKC', 32], ['RUG', 50], ['COV', 60], ['BHI', 70], ['BHM', 82], ['WVH', 102]]],
     ['Avanti West Coast', 'Euston to Manchester', [['EUS', 0], ['MKC', 32], ['SOT', 85], ['MAC', 100], ['SPT', 112], ['MAN', 125]]],
     ['Avanti West Coast', 'Euston to Liverpool', [['EUS', 0], ['MKC', 32], ['STA', 75], ['CRE', 95], ['RUN', 110], ['LIV', 130]]],
-    ['Avanti West Coast', 'Euston to Blackpool North', [['EUS', 0], ['MKC', 32], ['CRE', 95], ['WGN', 125], ['PRE', 140], ['KKM', 152], ['BPN', 165]]],
+    ['Avanti West Coast', 'Euston to Preston', [['EUS', 0], ['MKC', 32], ['CRE', 95], ['WGN', 125], ['PRE', 140]]],
     ['Avanti West Coast', 'Birmingham to Edinburgh', [['BHM', 0], ['WVH', 18], ['CRE', 55], ['PRE', 105], ['LAN', 120], ['OXN', 135], ['PNR', 160], ['CAR', 175], ['LOC', 195], ['EDB', 250]]],
     ['Avanti West Coast', 'Birmingham to Glasgow', [['BHM', 0], ['WVH', 18], ['CRE', 55], ['PRE', 105], ['LAN', 120], ['OXN', 135], ['PNR', 160], ['CAR', 175], ['GLC', 245]]],
     ['East Midlands Railway', 'Norwich to Liverpool', [['NRW', 0], ['TTF', 30], ['ELY', 55], ['PBO', 85], ['GRA', 110], ['NOT', 145], ['SHF', 195], ['SPT', 245], ['MAN', 255], ['LIV', 310]]],
@@ -10965,7 +10976,7 @@ window.PHOTO_ALT={"formation": "Avro Anson K6183 trailing smoke over RAF Cosford
     <div class="cg-glass"><div><span>When</span><b>Sunday 13 June 2027</b></div><div class="hl"><span>Entry</span><b>Ticket only, under 16s free</b></div><div><span>Gates</span><b>08:00</b></div><div><span>Station</span><b>Cosford, under 300m</b></div>
       <button type="button" class="cg-go" data-goto="lineup">Aircraft line-up</button>
       <button type="button" class="cg-go alt" data-goto="timeline">Plan your day</button>
-    </div><!-- sx-checked --><p class="sx-checked"><b>Last checked</b> 15 December 2026. Where a time or price says 2026, it&rsquo;s from last year&rsquo;s show until the 2027 details are out.</p><!-- /sx-checked -->
+    </div><!-- sx-checked --><p class="sx-checked"><b>Last checked</b> 15 December 2026. Where a time or price says 2026, it&rsquo;s from the 2026 show until the 2027 details are out.</p><!-- /sx-checked -->
   </div>
 </header>
 
@@ -11006,9 +11017,9 @@ window.PHOTO_ALT={"formation": "Avro Anson K6183 trailing smoke over RAF Cosford
     <div class="ov-grid">
       <div class="ov-intro reveal">
         <p>The thing that makes Cosford a bit different is that the RAF runs it. The flying display is built around the RAF&rsquo;s own teams, with the Red Arrows, the Typhoon Display Team, the Falcons parachute team and the Battle of Britain Memorial Flight, plus visiting warbirds like the B-17 Sally B. Gates open at 08:00 and the flying starts late morning, so you have a few hours to take a look around the static park and the hangars first.</p>
-        <p>There&rsquo;s quite a lot to see on the ground too. The static display sits on the airfield in front of the crowd line, the museum hangars are open, and the STEM and engineering areas are aimed at families and anyone thinking about a career in the RAF. This might work for your family if you are a mixed group, as long as everyone is happy to be on an airfield for the day.</p>
+        <p>There&rsquo;s quite a lot to see on the ground too. The static display sits on the airfield behind the crowd line, the museum hangars are open, and the STEM and engineering areas are aimed at families and anyone thinking about a career in the RAF. This might work for your family if you are a mixed group, as long as everyone is happy to be on an airfield for the day.</p>
         <p>The main things I would plan for are buying your tickets early and the queues on the A41 and at Cosford station. It’s also a one day event, so if the weather is poor there’s no second chance. I would advise arriving as the gates open, as this has worked for me in the past. If you are coming by car, parking is included in your ticket.</p>
-        <figure class="pic reveal"><img class="photo" data-k="chinookstatic" alt=""><figcaption>The static display sits on the airfield in front of the crowd line.</figcaption></figure>
+        <figure class="pic reveal"><img class="photo" data-k="chinookstatic" alt=""><figcaption>The static display sits on the airfield behind the crowd line.</figcaption></figure>
       </div>
       <aside class="ov-side reveal">
         <p class="kicker teal">Key details</p>
@@ -11100,7 +11111,7 @@ window.PHOTO_ALT={"formation": "Avro Anson K6183 trailing smoke over RAF Cosford
         /* cat: show | lineup | visit */
         items:[
           {date:"2026-11-27",cat:"show",title:"2027 date confirmed and tickets on sale",summary:"The show is on Sunday 13 June 2027. Tickets are on sale from Friday 27 November 2026 at £50 for an adult, with under 16s free with a paying adult. They are only sold online in advance and there are none at the gate.",url:"https://cosfordairshow.co.uk/"},
-          {date:"2026-06-12",cat:"visit",title:"Road closures and arrival advice for show day",summary:"Newport Road, Rectory Road, Green Lane, Bowling Green Lane and Kennel Lane closed from 07:00 to 17:30 around the airfield, the M54 hard shoulder opened westbound between junctions 2 and 3, and the advice was to arrive as early as you can.",source:"Express & Star",url:"https://www.expressandstar.com/news/raf-cosford-air-show-2026-road-closures-when-to-get-there-and-whats-on-8700939"},
+          {date:"2026-06-12",cat:"visit",title:"Road closures and arrival advice for show day",summary:"Newport Road closed from 07:00 to 17:30, with Rectory Road, Green Lane, Bowling Green Lane and Kennel Lane for residents only, the M54 hard shoulder opened westbound between junctions 2 and 3, and the advice was to arrive as early as you can.",source:"Express & Star",url:"https://www.expressandstar.com/news/raf-cosford-air-show-2026-road-closures-when-to-get-there-and-whats-on-8700939"},
           {date:"2026-06-09",cat:"lineup",title:"Line-up changes before the 2026 show",summary:"The Flying Bulls, their F-86 Sabre, two Spitfires and the P-51 Mustang dropped out. A Rolls-Royce Harvard, a P-47 Thunderbolt and a glider display were added, and the Red Arrows were still expected on the Sunday afternoon.",source:"Express & Star",url:"https://www.expressandstar.com/news/telford/albrighton-and-cosford/raf-cosford-air-show-2026-changes-8665285"},
           {date:"2026-06-05",cat:"show",title:"2026 show sold out",summary:"Every ticket for Sunday 14 June 2026 sold in advance. There were no tickets at the gates, so please don’t travel without one.",source:"Express & Star",url:"https://www.expressandstar.com/news/raf-cosford-air-show-2026-road-closures-when-to-get-there-and-whats-on-8666429"},
           {date:"2025-11-14",cat:"show",title:"Tickets for the 2026 show on sale",summary:"General admission went on sale at £44, the first price rise in three years, with under 16s free with a paying adult. Tickets are only sold in advance through the official website.",url:"https://cosfordairshow.co.uk/raf-cosford-air-show-2026-tickets-now-on-sale/"}
@@ -11470,7 +11481,7 @@ window.PHOTO_ALT={"formation": "Avro Anson K6183 trailing smoke over RAF Cosford
   <div class="wrap">
     <div class="panel-head reveal">
       <div><h2>Where <span class="sky">to stay</span></h2></div>
-      <p>RAF Cosford sits between Wolverhampton and Telford, so most beds are in those two towns, in Shifnal and Albrighton next door, or in Bridgnorth and the Ironbridge Gorge a little further out. It is a one day show, but with 50,000 visitors the nearest rooms go early, so I would advise booking as soon as the date is confirmed.</p>
+      <p>RAF Cosford sits between Wolverhampton and Telford, so most beds are in those two towns, in Shifnal and Albrighton next door, or in Bridgnorth and the Ironbridge Gorge a little further out. It is a one day show, but with 50,000 visitors the nearest rooms go early, so I would advise booking as early as you can.</p>
     </div>
 
         <div class="stay-search reveal">
@@ -11654,7 +11665,7 @@ window.PHOTO_ALT={"formation": "Avro Anson K6183 trailing smoke over RAF Cosford
   <div class="wrap">
     <div class="panel-head reveal">
       <div><h2>Pick your <span class="sky">spot</span></h2></div>
-      <p>The crowd line runs along the north side of runway 06/24, so you look south east across the runway with the display line beyond it. The things I would think about are where you are along the line, how much space you need and how near you’d like the static park, food and toilets.</p>
+      <p>The crowd line runs along the north side of runway 06/24, so you look south south east across the runway with the display line beyond it. The things I would think about are where you are along the line, how much space you need and how near you’d like the static park, food and toilets.</p>
     </div>
     <section class="ww reveal" id="wwMap" aria-label="Where to watch, on the map">
       <div class="ww-head"><div><h3>Where to watch, <em>on the map</em></h3></div><p class="note">Pick a spot and the map will show you where it is. Teal tabs are inside the show, and the purple ones are outside the airfield.</p></div>
@@ -11701,7 +11712,7 @@ window.PHOTO_ALT={"formation": "Avro Anson K6183 trailing smoke over RAF Cosford
 <div class="sg-best"><div class="l">Best light</div><div class="v" id="bestV">From 16:15</div><div class="l">Sun behind you</div></div>
 </div>
 
-<div class="sg-strip" id="strip">I’ve worked this out for mid June, the usual show weekend, looking south east across the runway from the crowd line. All times BST.</div>
+<div class="sg-strip" id="strip">I’ve worked this out for mid June, the usual show weekend, looking south south east across the runway from the crowd line. All times BST.</div>
 
 <!-- Aerial view -->
 <div class="sg-sec">
@@ -11929,7 +11940,7 @@ window.PHOTO_ALT={"formation": "Avro Anson K6183 trailing smoke over RAF Cosford
   var DEFAULT_DATE = {y:EVENTS[DEF].y, m:EVENTS[DEF].m, d:EVENTS[DEF].d};
   var SHOW_DATE = {y:DEFAULT_DATE.y, m:DEFAULT_DATE.m, d:DEFAULT_DATE.d};
   var EVENT = EVENTS[DEF];
-  var VIEW = "looking south east across the runway from the crowd line";
+  var VIEW = "looking south south east across the runway from the crowd line";
   /* UK clocks: BST from the last Sunday of March to the last Sunday of October, GMT otherwise */
   function lastSunday(y,mon){return 31-new Date(Date.UTC(y,mon,31)).getUTCDay();}
   function ukOffset(dt){
@@ -13393,7 +13404,7 @@ var KIT={
     {g:'Protection & cleaning',items:[
       ['rain','Rain cover or a dry bag','For passing showers'],
       ['cloth','Microfibre cloths','Sun cream and fingerprints smear lenses'],
-      ['blower','Blower brush','For sand and dried salt spray'],
+      ['blower','Blower brush','For dust off the airfield'],
       ['plastic','Groundsheet or plastic bag','Keeps your bag off damp grass']]},
     {g:'Carrying',items:[
       ['bag','Camera bag','Matched to how you’re travelling. See the kit planner'],
@@ -17151,7 +17162,7 @@ body.part .fold-body,body.part .fold-in{transition:none}
   </section>
   </div>
 
-  <p class="small wrap"><b>What's confirmed and what isn't.</b> Facts are from the official RAF Air Show website and RAF reports, with the 2027 date, gate times and ticket prices checked on 15 December 2026. The 2026 show sold out. The 2027 line-up and flying times hadn't been announced when I checked, so anything shown for 2026 may change. A dedicated wheelchair viewing platform is something the organisers say they're exploring, not a confirmed feature. The ratings and the match score are my own opinion.</p>
+  <p class="small wrap"><b>What's confirmed and what isn't.</b> I last checked the 2027 date, gate times and ticket prices on 15 December 2026. The 2026 show sold out. The 2027 line-up and flying times hadn't been announced when I checked, so anything shown for 2026 may change. A dedicated wheelchair viewing platform is something the organisers say they're exploring, not a confirmed feature. The ratings and the match score are my own opinion.</p>
 </div>
 
 <script>
@@ -18737,7 +18748,7 @@ t.parentNode.insertBefore(h,t);})();})();
     cards.innerHTML=
       '<button type="button" class="h1x-card" data-sec="timeline"><span class="h1x-ic">'+I.cal+'</span><h3>When to go</h3><b>'+esc(when)+'</b><span>Flying times and an hour by hour plan for the day.</span>'+(entry?'<em class="h1x-free" style="font-style:normal">Entry '+esc(entry)+'</em>':(tickets?'<em class="h1x-free" style="font-style:normal">'+esc(tickets)+'</em>':''))+'</button>'+
       '<button type="button" class="h1x-card dark" data-sec="watch"><span class="h1x-ic">'+I.pin+'</span><h3>Where to watch</h3><b>'+esc(ground)+'</b><span>The best spots along the crowd line and what you see from each.</span></button>'+
-      '<button type="button" class="h1x-card" data-sec="travel"><span class="h1x-ic">'+I.train+'</span><h3>Getting there</h3><b>'+esc(station)+'</b><span>Trains, buses, Park and Ride and parking.</span></button>';
+      '<button type="button" class="h1x-card" data-sec="travel"><span class="h1x-ic">'+I.train+'</span><h3>Getting there</h3><b>'+esc(station)+'</b><span>Trains, coaches, taxis and parking.</span></button>';
     var wrapEl=bar.querySelector('.cg-glass').parentNode;
     wrapEl.insertBefore(cards,wrapEl.firstChild);
     cards.addEventListener('click',function(e){var b=e.target.closest('.h1x-card');if(!b)return;var id=b.getAttribute('data-sec');
@@ -19826,6 +19837,7 @@ body:not(nzx):not(#s0):not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not
 <script src="https://jskedge1.github.io/airshow-pages/section-links.js" defer></script>
 
 <script src="https://jskedge1.github.io/airshow-pages/transport-clean.js" defer></script>
+<script src="https://jskedge1.github.io/airshow-pages/transport-look.js" defer></script>
 <style id="busl-css">
 body #explore .trl-top.busl .trl-tag{background:var(--busc,#00A6E2)!important;color:#fff!important}
 body #explore .trl-top.busl .trl-hero h3 span{color:var(--busc,#00A6E2)!important}
