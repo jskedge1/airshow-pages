@@ -266,6 +266,6 @@
   function add(file){ var s = document.createElement('script'); s.src = base + file; s.async = true; (document.head || document.documentElement).appendChild(s); }
   var mine = /^\/(site-admin|team-admin|trader-admin|auth\/access-restricted)\/?$/.test(location.pathname);
   var inApp = false; try{ inApp = sessionStorage.getItem('ukagAdminApp') === '1'; }catch(e){}
-  if(mine && !/^\/auth/.test(location.pathname)) add('admin-bridge.js?v=1');
+  if(mine && !/^\/auth/.test(location.pathname)) add('admin-bridge.js?v=2');
   if(mine || inApp) add('admin-app.js?v=2');
 })();

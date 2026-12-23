@@ -270,17 +270,20 @@
   var LIVE_PATHS=[['/','Home'],['/uk-airshow-calendar','Airshow calendar'],['/community-forum','Airshow Forum'],['/my-airshow-hub','My Airshow Hub'],['/my-profile','My Profile'],['/volunteer-hub','Volunteer Hub'],['/show-day-live','Show Day']];
   DRAW.health=function(){
     var h=DESK.get('health',null),P=DESK.get('problems',[]),open=P.filter(function(p){return !p.fixed;}),c=H().checks(),A=data().adverts||{},run=ui.run;
-    var parts=Object.keys(c.names).map(function(k){var g=c.got[k];return li(esc(c.names[k].charAt(0).toUpperCase()+c.names[k].slice(1)),g==='bad'?'<span class="bad">Did not answer</span>':g==='ok'?'Working':'Checking');});
+    var parts=Object.keys(c.names).map(function(k){var g=c.got[k];return li(esc(c.names[k].charAt(0).toUpperCase()+c.names[k].slice(1)),g==='bad'?'<span class="bad">Did not answer.</span> '+esc((c.why||{})[k]||''):g==='ok'?'Working':'Checking');});
     parts.push(li('Card payments',A.paymentsOpen===true?'Switched on':A.paymentsOpen===false?'Switched off':'Not known yet'));
     var bad=((h&&h.live)||[]).filter(function(x){return x.status!==200;});
     return '<p class="big">'+(open.length?plural(open.length,'problem')+' to put right':'No problems written down')+'</p><p class="st-p">'+(h?'Pages last checked '+esc(H().ago(h.at))+'.':'The pages have not been checked from here yet.')+'</p>'+
-      '<div class="cols even">'+box('Each part of the site','<ul class="line-list">'+parts.join('')+'</ul>')+
+      '<div class="cols even">'+box('Each part of the site','<ul class="line-list">'+parts.join('')+'</ul><div class="acts gap">'+b('Copy this for Claude','stateCopy')+'</div>')+
       box('Problems',list(P.slice().reverse().slice(0,20).map(function(p){return li(esc(p.t),esc(p.fixed?'Put right '+H().date(p.fixed,true):'Since '+H().date(p.at,true)),p.fixed?b('Remove','probGone',idof(p),'no'):b('It is put right','probOk',idof(p),'go')+b('Make it a job','probJob',idof(p)));}),'Nothing written down.')+form('problem',fld('Write one down','t',{max:200,req:true}),'Add the problem'))+'</div>'+
       '<div class="box gap"><div class="bar-top"><h3 class="h3" style="margin:0">Page check</h3><button type="button" class="btn small" data-x="check"'+(run?' disabled':'')+'>'+(run?'Checking '+run:'Check every page now')+'</button></div>'+
       (h?(h.live&&h.live.length?'<h4 class="h4">On the website</h4>'+list(h.live.map(function(x){return li(esc(x.n),x.status===200?'Answers in '+(x.ms/1000).toFixed(1)+' seconds':'<span class="bad">'+(x.status?'Answered with error '+x.status:'Did not answer')+'</span>');}),''):'')+
         '<h4 class="h4">To put right</h4>'+list(h.bad.map(function(x){return li(esc(x.n),esc(x.w),b('Make it a job','fixJob',' data-v="'+esc(x.n+': '+x.w)+'"'));}),bad.length?'Only the pages above.':'Nothing to put right on the '+h.n+' pages I looked at.')+
         '<h4 class="h4">Slowest to arrive</h4>'+H().bars(h.slow.map(function(x){return {name:x.n+', in ms',count:x.ms};})):'<p class="mute">This opens each page of the guide and looks for pages that do not answer, photos with no description, missing titles and very large pages. It takes under a minute.</p>')+'</div>';
   };
+  // what is working and how much each part sent, with no names in it
+  DO.stateCopy=function(){var c=H().checks(),S=data(),n=function(x){return x==null?'nothing':x;};copy('Site admin check, '+new Date().toLocaleString('en-GB')+'\n'+Object.keys(c.names).map(function(k){return c.names[k]+': '+(c.got[k]==='ok'?'working':c.got[k]==='bad'?'did not answer. '+((c.why||{})[k]||''):'still checking');}).join('\n')+
+    '\nJoined to the other pages: '+(H().joined()?'yes':'no')+'\nVolunteers: '+(S.team?team().length:'nothing')+'\nMembers listed: '+n(S.members&&S.members.list.length)+'\nMembers in all: '+n((((S.command||{}).hub)||{}).members)+'\nChats: '+n(S.dms&&S.dms.chats.length)+'\nThreads: '+n(((S.command||{}).forum||{}).threads)+'\nAdverts: '+n(S.adverts&&S.adverts.adverts&&S.adverts.adverts.length)+'\nDevice: '+navigator.userAgent,'Copied. Paste it into our chat');};
   function nice(f){f=f.replace(/-/g,' ');return f.charAt(0).toUpperCase()+f.slice(1);}
   DO.check=function(){
     if(ui.run)return;var q=FILES.slice(),out=[],slow=[],n=0;ui.run='0 of '+q.length;redraw();

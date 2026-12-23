@@ -120,6 +120,8 @@
         r[0].forEach(function(m){add(m.memberId,m.name,'',m.joined,'forum',(m.going||[]).length?'Going to '+m.going.join(', '):m.area||'');});
         var v=(r[2]&&r[2].vols)||{};Object.keys(v).forEach(function(k){add(k,v[k].name,v[k].email,v[k].joined,'volunteers',(v[k].shows||[]).join(', '));});
         var A=[['forum','Airshow Forum'],['volunteers','Volunteers']];
+        // the newest accounts are known by name even when they have no forum profile yet
+        (hub.newest||[]).forEach(function(m){if(!list.some(function(x){return x.name===m.name;}))list.push({id:'',name:m.name,email:'',joined:m.joined,lastLogin:null,uses:[]});});
         return {partial:true,total:hub.members,week:hub.membersWeek,list:list,weeks:[],areas:A.map(function(a){return {key:a[0],label:a[1],members:list.filter(function(x){return x.uses.indexOf(a[0])>-1;}).length};})};
       });
     },
@@ -170,7 +172,10 @@
   }
   if(VIA){
     document.documentElement.classList.add('via');
-    if(window.TEAMAPI){window.TEAMAPI.LIVE=true;window.TEAMAPI.call=function(a,p){return other('team',a,p);};}
+    if(window.TEAMAPI){window.TEAMAPI.LIVE=true;window.TEAMAPI.call=function(a,p){
+      // the Volunteers page says what is happening until the team arrives
+      var w=$('teamWait'),ask=a==='login'?'admin':a;if(ask==='admin'&&w&&$('adminView').hidden){w.hidden=false;w.textContent='Opening the volunteers. This can take up to 20 seconds.';$('locked').hidden=true;}
+      return other('team',ask,p).then(function(d){if(w)w.hidden=true;$('lockBtn').textContent='Try again';return d;},function(e){if(w)w.hidden=true;$('lockBtn').textContent='Try again';throw e;});};}
   }
 
   /* ---------- states ---------- */
@@ -275,7 +280,8 @@
   var got={},td={tab:'all',late:false,open:''},off={};
   try{off=JSON.parse(localStorage.getItem('ukagHqLater')||'{}')||{};}catch(e){off={};}
   function saveOff(){try{localStorage.setItem('ukagHqLater',JSON.stringify(off));}catch(e){}}
-  function checked(k,ok){got[k]=ok?'ok':'bad';drawToday();}
+  var WHY={};
+  function checked(k,ok,e){got[k]=ok?'ok':'bad';WHY[k]=ok?'':(e&&e.message)||'It did not load.';drawToday();}
   function setDot(id,n){var d=$('d-'+id);if(!d)return;d.hidden=!n;d.textContent=n?num(n):'';}
 
   // the Volunteers page reads and changes the team itself (team-admin.js), so listen to its answers instead of asking twice
@@ -283,7 +289,7 @@
     var teamCall=window.TEAMAPI.call;
     window.TEAMAPI.call=function(action,payload){
       var p=teamCall.call(window.TEAMAPI,action,payload);
-      p.then(function(d){if(d&&d.vols&&Array.isArray(d.work)&&action!=='me'){S.team=d;checked('team',true);}},function(){if(action==='admin')checked('team',false);});
+      p.then(function(d){if(d&&d.vols&&Array.isArray(d.work)&&action!=='me'){S.team=d;checked('team',true);}},function(e){if(action==='admin')checked('team',false,e);});
       return p;
     };
   }
@@ -378,7 +384,7 @@
     if(put.length)tabs.push(['off','Put off',put.length]);
     var scroll=board.querySelector('.jump');scroll=scroll?scroll.scrollLeft:0;
     board.innerHTML='<header><h2 tabindex="-1">'+(list.length?plural(list.length,td.late?'late thing needs me':'thing needs me',td.late?'late things need me':'things need me'):busy.length?'Checking the site':'Nothing needs me')+'</h2>'+(busy.length?'<p>Still checking '+esc(SOURCES[busy[0]])+'</p>':doBtn('Check again','data-td="again"','link'))+'</header>'+
-      (bad.length?'<p class="oops" role="alert">I could not check '+esc(bad.map(function(k){return SOURCES[k];}).join(', '))+'.'+doBtn('Try again','data-td="retry"')+'</p>':'')+
+      (bad.length?'<p class="oops" role="alert">I could not check '+esc(bad.map(function(k){return SOURCES[k];}).join(', '))+'. '+esc(WHY[bad[0]]||'')+' '+doBtn('Try again','data-td="retry"')+'</p>':'')+
       '<div class="jump" role="group" aria-label="Show">'+tabs.map(function(t){return '<button type="button" data-tab="'+t[0]+'" aria-pressed="'+(td.tab===t[0])+'">'+t[1]+' <span>'+num(t[2])+'</span></button>';}).join('')+'</div>'+
       (shown.length?(td.tab==='all'?Object.keys(BAYS).map(function(k){var g=shown.filter(function(x){return x.bay===k;}),first=g.slice(0,3);if(!g.length)return '';
           var op=g.filter(function(x){return x.id===td.open;})[0];if(op&&first.indexOf(op)<0)first.push(op);
@@ -474,7 +480,7 @@
   /* ---------- members ---------- */
   var memF='all',memQ='';
   function loadMembers(){
-    loading($('memTop'),'Loading members');$('memList').innerHTML='';
+    loading($('memTop'),VIA?'Opening the members. This can take up to 20 seconds.':'Loading members');$('memList').innerHTML='';
     return call('members').then(function(m){S.members=m;renderMembers();}).catch(function(e){oops($('memTop'),e,'members');});
   }
   function renderMembers(){
@@ -501,7 +507,7 @@
     var shown=list.slice(0,150);
     $('memList').innerHTML=shown.length?'<div class="scroll"><table class="tbl stackable"><thead><tr><th>Member</th><th>Joined</th>'+(m.partial?'':'<th>Last log in</th>')+'<th>Uses</th><th></th></tr></thead><tbody>'+
       shown.map(function(x){return '<tr><td><span class="nm">'+esc(x.name)+'</span><small>'+esc(x.email)+'</small>'+(x.more?'<small>'+esc(x.more)+'</small>':'')+'</td><td class="num"><span class="lbl">Joined </span>'+esc(date(x.joined,true))+'</td>'+(m.partial?'':'<td class="num"><span class="lbl">Last log in </span>'+esc(x.lastLogin?ago(x.lastLogin):'not yet')+'</td>')+'<td>'+
-        (x.uses.length?x.uses.map(function(k){return '<span class="ptag">'+esc(AREA_NAME[k]||k)+'</span>';}).join(''):'<small>Nothing yet</small>')+'</td><td><div class="acts"><button type="button" data-open-chat="'+esc(x.id)+'">Message</button></div></td></tr>';}).join('')+'</tbody></table></div>'+
+        (x.uses.length?x.uses.map(function(k){return '<span class="ptag">'+esc(AREA_NAME[k]||k)+'</span>';}).join(''):'<small>Nothing yet</small>')+'</td><td><div class="acts">'+(x.id?'<button type="button" data-open-chat="'+esc(x.id)+'">Message</button>':'')+'</div></td></tr>';}).join('')+'</tbody></table></div>'+
       (list.length>shown.length?'<p class="mute" style="margin:10px 0 0;font-size:15px">Showing 150 of '+num(list.length)+'. Search to find someone.</p>':'')
       :empty(q?'Nobody matches that search.':'Nobody here yet.');
   }
@@ -511,7 +517,7 @@
   /* ---------- messages ---------- */
   var inF='waiting';
   function loadMessages(){var ready=Promise.all([loadMyChats(),loadInbox(),loadChats()]);if(!S.members)call('members').then(function(m){S.members=m;if($('dmFind').value)drawChatList();}).catch(function(){});return ready;}
-  function loadInbox(){loading($('inbox'),'Loading messages');return call('inbox').then(function(r){S.inbox=r;drawInbox();checked('inbox',true);}).catch(function(e){oops($('inbox'),e,'inbox');checked('inbox',false);});}
+  function loadInbox(){loading($('inbox'),'Loading messages');return call('inbox').then(function(r){S.inbox=r;drawInbox();checked('inbox',true);}).catch(function(e){oops($('inbox'),e,'inbox');checked('inbox',false,e);});}
   function drawInbox(){
     var list=(S.inbox.list||[]).filter(function(m){return inF==='all'||(inF==='replied'?!!m.repliedOn:!m.repliedOn);});
     $('inbox').innerHTML=list.length?list.map(function(m){var i=S.inbox.list.indexOf(m);
@@ -546,7 +552,7 @@
           '<div class="acts"><button type="button" data-do="clearChat" data-id="'+esc(c.id)+'">Dealt with</button></div></article>';
       }).join(''):empty('No reported chats.');
       checked('chats',true);
-    }).catch(function(e){oops($('chatReports'),e,'chats');checked('chats',false);});
+    }).catch(function(e){oops($('chatReports'),e,'chats');checked('chats',false,e);});
   }
 
   /* ---------- my private chats (22 Dec 2026) ----------
@@ -558,7 +564,7 @@
     return call('myChats').then(function(r){S.dms=r;$('chOff').hidden=true;$('chatBox').hidden=false;drawChatList();checked('dms',true);}).catch(function(e){
       // the Wix half of chat goes in by hand, so until then say so plainly instead of showing an error
       if(e&&e.message==='Unknown request.'){S.dms=null;$('chOff').hidden=false;$('chatBox').hidden=true;checked('dms',true);return;}
-      if(!S.dms)oops($('chList'),e,'dms');checked('dms',false);
+      if(!S.dms)oops($('chList'),e,'dms');checked('dms',false,e);
     });
   }
   function chatRow(id,name,small,when,unread,age){
@@ -681,7 +687,7 @@
     return call('emails').then(function(r){S.emails=r;var c=r.counts||{};
       $('mailTiles').innerHTML=tiles([[c.sentMonth,'Sent in 30 days'],[c.failed,'Failed',c.failed>0],[c.held,'Held back',false,'var(--purple)'],[c.sending,'Sending now',false,'var(--navy)']]);
       drawMail();checked('emails',true);
-    }).catch(function(e){oops($('mailList'),e,'emails');checked('emails',false);});
+    }).catch(function(e){oops($('mailList'),e,'emails');checked('emails',false,e);});
   }
   function drawMail(){
     var list=(S.emails.list||[]).filter(function(m){return mailF==='all'||(mailF==='sent'?m.status==='sent':m.canRetry);});
@@ -727,7 +733,7 @@
       (d.pendingGroups||[]).forEach(function(g){items.push(modCard('Group idea','var(--purple)',g.title,'Suggested by '+(g.requestedByName||'a member'),g.description||'',fa('Approve','approveGroup',g.id,'go')+fa('Turn down','rejectGroup',g.id,'no')));});
       $('fmQueue').innerHTML=items.length?items.join(''):'<div class="clear"><b>All clear.</b> No reports, held posts or group ideas.</div>';
       checked('forumQueue',true);
-    }).catch(function(e){oops($('fmQueue'),e,'forumQueue');checked('forumQueue',false);});
+    }).catch(function(e){oops($('fmQueue'),e,'forumQueue');checked('forumQueue',false,e);});
   }
   function drawThreads(){
     var list=S.forum.threads||[];
@@ -766,7 +772,7 @@
     return Promise.all([
       call('traderAdmin').then(function(r){S.traders=r;}).catch(function(e){S.traders={error:e};}),
       call('adverts').then(function(r){S.adverts=r;}).catch(function(e){S.adverts={error:e};})
-    ]).then(function(){drawTraders();var t=S.traders,a=S.adverts;checked('traders',!t.error&&!a.error&&t.admin!==false&&a.admin!==false);});
+    ]).then(function(){drawTraders();var t=S.traders,a=S.adverts;checked('traders',!t.error&&!a.error&&t.admin!==false&&a.admin!==false,t.error||a.error||new Error('The trader page says this account is not the admin.'));});
   }
   var FIELD={title:'Name',town:'Town',category:'Category',about:'About',website:'Website',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',tags:'Tags',logo:'Logo',photos:'Photos',offer:'Offer'};
   function show(v){return String(v==null?'':Array.isArray(v)?v.join(', '):typeof v==='object'?'(changed)':v);}
@@ -1013,7 +1019,7 @@
   // what hq-more.js needs, set before the page opens
   Object.assign(window.HQ,{S:function(){return S;},call:call,joined:function(){return VIA&&BR.on;},ready:BR.ready,
     through:function(p,a,x){return BR.ready.then(function(){if(!BR.on)throw new Error('This page could not connect to the site. Refresh it to try again.');return through(p,a,x);});},
-    toast:toast,pill:pill,tiles:tiles,bars:bars,num:num,plural:plural,date:date,sure:sure,empty:empty,oops:oops,filt:filt,pick:pick,setDot:setDot,tab:function(){return tab;},checks:function(){return {got:got,names:SOURCES};},
+    toast:toast,pill:pill,tiles:tiles,bars:bars,num:num,plural:plural,date:date,sure:sure,empty:empty,oops:oops,filt:filt,pick:pick,setDot:setDot,tab:function(){return tab;},checks:function(){return {got:got,names:SOURCES,why:WHY};},
     refresh:function(){drawNotes();drawToday();},loadNextShows:loadNextShows,openChat:function(id){pick('messages',true);openChat(id);},reply:function(){return CH;},board:function(){return S.board?Promise.resolve(S.board):loadBoard().then(function(){return S.board;});},SITE:SITE,DASH:DASH});
   // once the other pages have joined up, read everything they hold. A link such as /site-admin?open=team opens that section
   if(LIVE)BR.ready.then(function(){if(!BR.on||(!VIA&&!BR.open))return;(function go(){if(!S.home){setTimeout(go,200);return;}if(LOADERS[BR.open])tab=BR.open;loaded={};checkSite();pick(tab,false,true);})();});
