@@ -5,7 +5,7 @@
    traders.web.js, business.web.js and forum.web.js), so hq.js draws them the same way.
    Changes are kept in this browser tab only (sessionStorage), and "Start the example again" puts them back. */
 (function(){
-  var KEY='ukagHqPreview4',DAY=864e5,now=Date.now();
+  var KEY='ukagHqPreview5',DAY=864e5,now=Date.now();
   function ago(days,hours){return new Date(now-(days||0)*DAY-(hours||0)*36e5).toISOString();}
   function copy(o){return JSON.parse(JSON.stringify(o));}
   var IMG='../forum-img/';
@@ -33,8 +33,7 @@
         {id:'q4',box:'contactForm',when:ago(5,1),name:'Jo Hartley',email:'jo.hartley@example.com',topic:'Volunteering',message:'Could I help with photos at Eastbourne next year?',repliedOn:ago(4)}
       ],
       // my own private chats: age is 'adult', 'young' or '' when I do not know yet
-      ages:{m10:'adult',m03:'adult',m14:'young'},says:{m13:'adult',m14:'teen',m12:'teen'},
-      parents:{m14:{state:'yes',name:'Jo Rowley',email:'jo.rowley@example.com',askedOn:ago(9),yesOn:ago(8)},m12:{state:'asked',name:'Chris Harding',email:'chris.harding@example.com',askedOn:ago(1)}},
+      ages:{m10:'adult',m03:'adult',m14:'young'},
       dms:{
         m10:{unread:true,msgs:[{id:'d1',mine:true,body:'Hi Sam, are you still OK to do photos at Eastbourne next August?',at:ago(1,3)},{id:'d2',mine:false,body:'Yes, looking forward to it. I can do Thursday and Friday.',at:ago(1,1)},{id:'d3',mine:false,body:'Do you want the seafront walk from the station again?',at:ago(0,2)}]},
         m13:{unread:true,msgs:[{id:'d4',mine:false,body:'Hi, I saw the volunteer page. Can I help with a family guide for Duxford?',at:ago(0,5)}]},
@@ -215,9 +214,7 @@
       case 'myChat':
         out=byId(D.members,p.memberId);if(!out)return no('I could not find that member.');
         if(D.dms[out.id])D.dms[out.id].unread=false;
-        return done({memberId:out.id,name:out.name,email:out.email,age:D.ages[out.id]||'',says:D.says[out.id]||'',parent:D.parents[out.id]||{state:''},more:false,messages:p.before?[]:(D.dms[out.id]||{msgs:[]}).msgs});
-      case 'young':return done({list:['m14','m12'].map(function(k){var m=byId(D.members,k);return {memberId:k,name:m.name,email:m.email,age:'young',says:'teen',parent:D.parents[k]};})});
-      case 'parentChecked':out=D.parents[p.memberId];if(!out||out.state!=='yes')return no('Their parent or guardian has to say yes first.');out.state='ok';return done({parent:out});
+        return done({memberId:out.id,name:out.name,email:out.email,age:D.ages[out.id]||'',more:false,messages:p.before?[]:(D.dms[out.id]||{msgs:[]}).msgs});
       case 'memberAge':
         if(!byId(D.members,p.memberId))return no('I could not find that member.');
         if(['adult','young',''].indexOf(p.age)<0)return no('Pick 18 or over, or under 18.');
@@ -225,9 +222,9 @@
       case 'message':
         out=byId(D.members,p.memberId);if(!out)return no('I could not find that member.');
         if(!p.ask&&String(p.body||'').trim().length<2)return no('Write the message first.');
-        if(!p.ask&&D.ages[out.id]==='young')return no(out.name+' is under 18, so no private chat. They can only email me.');
+        if(!p.ask&&D.ages[out.id]==='young')return no(out.name+' is under 18, so no private chat.');
         if(!p.ask&&D.ages[out.id]!=='adult')return no('Private chat is for 18 and over. Mark '+out.name+' as 18 or over first, or ask them.');
-        var text=p.ask?'Hi '+out.name.split(' ')[0]+', it\'s Jack from the guide. Private chat with me is only for people aged 18 and over. If you\'re 18 or over, just reply and tell me. If you\'re under 18, please email me instead at contactus@ukairshowguide.co.uk and I\'ll answer you there. Thanks!':String(p.body).trim();
+        var text=p.ask?'Hi '+out.name.split(' ')[0]+', it\'s Jack from the guide. Accounts here are for people aged 18 and over, so I check before I chat. Are you 18 or over? Just reply and tell me. Thanks!':String(p.body).trim();
         var dm=D.dms[out.id]=D.dms[out.id]||{msgs:[]},last=dm.msgs[dm.msgs.length-1];
         if(p.ask&&last&&last.mine&&last.body===text)return no('I have already asked. They have not replied yet.');
         last={id:'d'+Date.now(),mine:true,body:text,at:new Date().toISOString()};dm.msgs.push(last);

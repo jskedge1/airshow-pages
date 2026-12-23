@@ -64,7 +64,7 @@ test("every other HQ read and action refuses anyone who is not the admin, and ch
   put("ForumProfiles", [{ _id: "fp1", memberId: "m2", title: "Sam" }]);
   const before = JSON.stringify(world.tables);
   const calls = Object.keys(hq).filter((k) => k !== "getAdminHome");
-  assert.equal(calls.length, 17);
+  assert.equal(calls.length, 16);
   for (const name of calls) {
     world.member = null;
     bad(await hq[name]({ id: "u1", a: "live", memberId: "m2", blocked: true, audience: "all", heading: "Hi", kind: "thread" }), /Please log in first/);
@@ -77,7 +77,7 @@ test("every other HQ read and action refuses anyone who is not the admin, and ch
 test("the admin log in email comes from the Wix secret, and is not written in any HQ file", async () => {
   for (const f of ["velo/backend/hq.web.js", "admin/hq.html", "admin/hq.js", "velo/page-code/site-admin.js"]) {
     const src = readFileSync(join(repo, f), "utf8");
-    assert.doesNotMatch(src, /(?<![\w.+-])(?!contactus@ukairshowguide\.co\.uk)[\w.+-]+@(?!example\.com)[\w-]+\.[\w.]+/, `${f} has an email address in it`);
+    assert.doesNotMatch(src, /(?<![\w.+-])[\w.+-]+@(?!example\.com)[\w-]+\.[\w.]+/, `${f} has an email address in it`);
   }
   world.member = { _id: "j2", loginEmail: "Jack.Admin@Example.com" };
   world.admin = false;
@@ -317,7 +317,7 @@ test("every action the HQ screen asks for is on the site-admin list and in the e
 test("the example data has made up people only", () => {
   const src = read("admin/hq-demo.js");
   const emails = [...src.matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g)].map((m) => m[0]);
-  emails.forEach((e) => assert.match(e, /@example\.com$|^contactus@ukairshowguide\.co\.uk$/));
+  emails.forEach((e) => assert.match(e, /@example\.com$/));
   assert.doesNotMatch(src, /skedge/i);
 });
 
@@ -417,7 +417,7 @@ test("nobody gets a private chat until they are marked 18 or over, and under 18s
   people();
   bad(await hq.sendMemberMessage({ memberId: PAT, body: "Hello Pat" }), /18 and over/);
   good(await hq.setMemberAge({ memberId: PAT, age: "young" }));
-  bad(await hq.sendMemberMessage({ memberId: PAT, body: "Hello Pat" }), /under 18.*only email me/);
+  bad(await hq.sendMemberMessage({ memberId: PAT, body: "Hello Pat" }), /under 18/);
   assert.equal(rows("MemberMessages").length, 0);
   assert.equal(rows("MemberChats").length, 0);
   good(await hq.setMemberAge({ memberId: PAT, age: "adult" }));
@@ -445,7 +445,7 @@ test("the age question is the one message that can go to anyone, in fixed words,
   people();
   good(await hq.sendMemberMessage({ memberId: PAT, ask: true, body: "my own words" }));
   const [m] = rows("MemberMessages");
-  assert.match(m.body, /aged 18 and over.*under 18, please email me/);
+  assert.match(m.body, /Are you 18 or over/);
   assert.doesNotMatch(m.body, /my own words/);
   bad(await hq.sendMemberMessage({ memberId: PAT, ask: true }), /already asked/);
   bad(await hq.sendMemberMessage({ memberId: PAT, ask: "yes", body: "Hello" }), /18 and over/);
@@ -485,4 +485,27 @@ test("opening a chat shows both sides in order, marks it read, and pages back th
   assert.equal(b.more, false);
   assert.doesNotMatch(JSON.stringify([a, b]), /SECRET/);
   bad(await hq.getMyChat({ memberId: "jack" }), /Pick who/);
+});
+
+test("marking someone under 18 blocks them in the forum, pauses volunteering and keeps chat shut", async () => {
+  asAdmin();
+  people();
+  put("ForumProfiles", [{ _id: "fp", memberId: PAT, title: "Pat", blocked: false }]);
+  put("TeamVolunteers", [{ _id: "v1", memberId: PAT, name: "Pat", status: "active" }]);
+  good(await hq.setMemberAge({ memberId: PAT, age: "young" }));
+  assert.equal(rows("ForumProfiles")[0].blocked, true);
+  assert.equal(rows("TeamVolunteers")[0].status, "paused");
+  bad(await hq.setVolunteerSafely({ id: PAT, a: "on" }), /18 or over/);
+  bad(await hq.sendMemberMessage({ memberId: PAT, body: "Hello" }), /under 18/);
+});
+
+test("a volunteer is only switched on once marked 18 or over", async () => {
+  asAdmin();
+  people();
+  put("TeamVolunteers", [{ _id: "v1", memberId: PAT, name: "Pat", status: "waiting", joined: new Date() }]);
+  bad(await hq.setVolunteerSafely({ id: PAT, a: "on" }), /mark their age first/);
+  assert.equal(rows("TeamVolunteers")[0].status, "waiting");
+  good(await hq.setMemberAge({ memberId: PAT, age: "adult" }));
+  good(await hq.setVolunteerSafely({ id: PAT, a: "on" }));
+  assert.equal(rows("TeamVolunteers")[0].status, "active");
 });

@@ -721,18 +721,13 @@ Control room look (22 Dec 2026): navy side menu, white pages, thin ruled boxes. 
 Two way chat (22 Dec 2026): the Messages page shows the private chats Jack's own account is in (`getMyChats`, `getMyChat`) and answers
 them (`sendMemberMessage`), using the same MemberChats and MemberMessages the forum chat uses. Chats between other members are never read,
 except the last messages of a reported chat, as before.
-- Private chat is for 18 and over only; anyone under 18 can only email. The mark is kept in the `MemberCare` collection (memberId, age
-  "adult" or "young", setOn; every permission Admin) and set with `setMemberAge`. sendMemberMessage refuses anyone not marked "adult",
-  including when the mark cannot be read. The one exception is `ask: true`, a fixed message that asks if they are 18 or asks them to email.
-- Under 18s: My Profile asks every member their age once (`care` actions, velo/page-code/my-profile.js). Someone under 18 gives a parent or
-  guardian's name and email. `backend/care-core.js` emails a private link to /my-profile?parent=..., which shows only the yes or no page.
-  An email address cannot show a person's age, so after a yes Jack emails the parent himself from the Members page and marks it as done
-  (`markParentChecked`). Until then the admin's volunteer switch (`setVolunteerSafely`) stays shut. No answer in 14 days, or a no, deletes the
-  address (`careTick`, run when anyone opens My Profile or the admin). Tests: `velo/tests/care.test.mjs`.
-- Going live needs, in this order: the `MemberCare` collection (every permission Admin); three new backend files, care-core.js, care.web.js and
-  hq.web.js; the page code of /site-admin and /my-profile; publish; then merge the pages here. No existing backend file changes. The live
-  `profile.web.js` is newer than the copy here (it holds the chat functions), so never paste the one in this repository over it. Until
-  the Wix half is in, the admin says so and My Profile shows nothing new (both know by "Unknown request.").
+- Accounts are for 18 and over (23 Dec 2026; joining asks first, in my-profile.html and forum-live.js). Jack marks a member "adult" or "young" in
+  a chat (`setMemberAge`, kept in the `MemberCare` collection, every permission Admin). sendMemberMessage and `setVolunteerSafely` refuse
+  anyone not marked "adult", including when the mark cannot be read. "young" also blocks their forum profile and pauses volunteering. The one
+  exception is `ask: true`, a fixed message that asks if they are 18 or over.
+- Going live needs one new backend file, `velo/backend/hq.web.js`, and the page code of /site-admin (`velo/page-code/site-admin.js`), then publish,
+  then merge the pages here. The live `profile.web.js` is newer than the copy here (it holds the chat functions), so never paste the one
+  in this repository over it. Until then the admin says the Wix half is not in (it knows by "Unknown request.").
 
 ## London stations on every train page (3 Nov 2026)
 

@@ -14,7 +14,7 @@ import { Permissions, webMethod } from "wix-web-module";
 import wixData from "wix-data";
 import { currentMember } from "wix-members-backend";
 import { getSecret } from "wix-secrets-backend";
-import { agesOf, careTick, careView, clearParent, listYoung, markAge, rowsFor } from "backend/care-core";
+import { setVolunteer } from "backend/team.web";
 
 const ADMIN_ROLE_ID = "00000000-0000-0000-0000-000000000001";
 const ADMIN_LOGIN_SECRET = "adminLoginEmail";
@@ -53,6 +53,7 @@ const C = {
   uploads: "ProgrammeUploads",
   chats: "MemberChats",
   messages: "MemberMessages",
+  care: "MemberCare",
   log: "AdminLog"
 };
 
@@ -245,7 +246,6 @@ export const getAdminHome = webMethod(Permissions.Anyone, () => wrap(async () =>
   const a = await access();
   if (!a.member) return { loggedIn: false, admin: false };
   if (!a.admin) return { loggedIn: true, admin: false };
-  await careTick();
   const now = Date.now();
   const weekStart = startOfWeek(new Date());
   const monthStart = new Date(now - 30 * DAY);
@@ -635,20 +635,29 @@ function addId(list, id) {
   return out;
 }
 
-// Private chat with me is for people aged 18 and over. Anyone under 18 can only email me (my rule, 22 Dec 2026).
-// Ages and parent checks are in backend/care-core.js. Not known, or not readable, is never enough to send.
-const GUIDE_EMAIL = "contactus@ukairshowguide.co.uk";
+// The guide's accounts are for people aged 18 and over (23 Dec 2026). MemberCare holds what I have marked for a member:
+// age is "adult" (18 or over) or "young" (under 18). No row, or one that cannot be read, counts as not known, and not
+// known is never enough to send a private message or to switch a volunteer on.
 const CHAT_PAGE = 40;
 const CHATS_SHOWN = 200;
 const MEMBER_ID = /^[0-9a-f-]{36}$/i;
+
+async function agesOf(ids) {
+  const out = {};
+  if (!ids.length) return out;
+  const rows = await find(C.care, (q) => q.hasSome("memberId", ids), 1000);
+  // if a member ever has two rows, under 18 wins
+  rows.forEach((r) => { if (out[r.memberId] !== "young") out[r.memberId] = r.age === "adult" || r.age === "young" ? r.age : ""; });
+  return out;
+}
 
 function chatKeyOf(a, b) {
   return [a, b].sort().join("|");
 }
 
-// The one message that can go to someone whose age I do not know, or who is under 18. The words are fixed here.
+// The one message that can go to someone whose age I do not know. The words are fixed here.
 function ageQuestion(first) {
-  return "Hi " + first + ", it's Jack from the guide. Private chat with me is only for people aged 18 and over. If you're 18 or over, just reply and tell me. If you're under 18, please email me instead at " + GUIDE_EMAIL + " and I'll answer you there. Thanks!";
+  return "Hi " + first + ", it's Jack from the guide. Accounts here are for people aged 18 and over, so I check before I chat. Are you 18 or over? Just reply and tell me. Thanks!";
 }
 
 // The chats my own account is in. Chats between other members are private and are never read here.
@@ -689,10 +698,10 @@ export const getMyChat = webMethod(Permissions.Anyone, (input) => wrap(async () 
   const chatKey = chatKeyOf(me._id, memberId);
   let q = wixData.query(C.messages).eq("chatKey", chatKey);
   if (before) q = q.lt("_createdDate", before);
-  const [found, chats, care] = await Promise.all([
+  const [found, chats, ages] = await Promise.all([
     q.descending("_createdDate").limit(CHAT_PAGE + 1).find(OPTS),
     find(C.chats, (x) => x.eq("chatKey", chatKey), 1),
-    rowsFor([memberId]).then((r) => careView(r[memberId]), () => careView(null))
+    agesOf([memberId])
   ]);
   const page = found.items.slice(0, CHAT_PAGE);
   if (!before) await markChatRead(chats[0], page, me._id);
@@ -700,9 +709,7 @@ export const getMyChat = webMethod(Permissions.Anyone, (input) => wrap(async () 
     memberId,
     name: memberName(rows[0]),
     email: clean(rows[0].loginEmail || "", 120),
-    age: care.age,
-    says: care.says,
-    parent: care.parent,
+    age: ages[memberId] || "",
     more: found.items.length > CHAT_PAGE,
     messages: page.reverse().map((m) => ({ id: m._id, mine: m.fromId === me._id, body: clean(m.body || "", CHAT_BODY_MAX), at: m._createdDate }))
   };
@@ -721,6 +728,25 @@ async function markChatRead(chat, messages, myId) {
   }
 }
 
+// Under 18: no posting in the forum and no volunteering. Closing the account itself is done in Wix.
+async function shutOut(memberId) {
+  const profiles = (await wixData.query(C.profiles).eq("memberId", memberId).limit(10).find(OPTS)).items;
+  await Promise.all(profiles.filter((p) => !p.blocked).map((p) => wixData.update(C.profiles, Object.assign({}, p, { blocked: true }), OPTS)));
+  const vols = (await wixData.query(C.vols).eq("memberId", memberId).limit(10).find(OPTS)).items;
+  await Promise.all(vols.filter((v) => v.status === "active").map((v) => wixData.update(C.vols, Object.assign({}, v, { status: "paused" }), OPTS)));
+}
+
+// The admin's volunteer switch. Nobody is switched on until I have marked them as 18 or over.
+export const setVolunteerSafely = webMethod(Permissions.Anyone, (input) => wrap(async () => {
+  await requireAdmin();
+  const i = input || {};
+  const id = clean(String(i.id || ""), 60);
+  if (i.a === "on" && (await agesOf([id]))[id] !== "adult") fail("Volunteers have to be 18 or over. Open a chat with them in Messages and mark their age first.");
+  const r = await setVolunteer(i);
+  if (!r.ok) fail(r.error);
+  return r.data;
+}));
+
 export const setMemberAge = webMethod(Permissions.Anyone, (input) => wrap(async () => {
   await requireAdmin();
   const memberId = clean(input && input.memberId, 60);
@@ -728,7 +754,12 @@ export const setMemberAge = webMethod(Permissions.Anyone, (input) => wrap(async 
   if (!MEMBER_ID.test(memberId)) fail("Pick a member first.");
   if (age !== "adult" && age !== "young" && age !== "") fail("Pick 18 or over, or under 18.");
   if (!(await nameById(memberId))) fail("I could not find that member.");
-  return markAge(memberId, age);
+  const rows = (await wixData.query(C.care).eq("memberId", memberId).limit(50).find(OPTS)).items;
+  const setOn = new Date();
+  if (rows.length) await Promise.all(rows.map((r) => wixData.update(C.care, Object.assign({}, r, { age, setOn }), OPTS)));
+  else await wixData.insert(C.care, { title: "Age check", memberId, age, setOn }, OPTS);
+  if (age === "young") await shutOut(memberId);
+  return { memberId, age };
 }));
 
 export const sendMemberMessage = webMethod(Permissions.Anyone, (input) => wrap(async () => {
@@ -743,7 +774,7 @@ export const sendMemberMessage = webMethod(Permissions.Anyone, (input) => wrap(a
   const theirName = await nameById(toId);
   if (!theirName) fail("I could not find that member.");
   const age = (await agesOf([toId]))[toId] || "";
-  if (!ask && age === "young") fail(theirName + " is under 18, so no private chat. They can only email me.");
+  if (!ask && age === "young") fail(theirName + " is under 18, so no private chat.");
   if (!ask && age !== "adult") fail("Private chat is for 18 and over. Mark " + theirName + " as 18 or over first, or ask them.");
   if (ask) body = ageQuestion(theirName.split(" ")[0]);
   const myName = memberName(me);
@@ -780,25 +811,6 @@ export const sendMemberMessage = webMethod(Permissions.Anyone, (input) => wrap(a
   }
   const msg = await wixData.insert(C.messages, { title: myName + " to " + theirName, chatKey, fromId: myId, toId, body, read: false }, OPTS);
   return { sent: true, chatId: chat._id, message: { id: msg._id, mine: true, body, at: msg._createdDate } };
-}));
-
-// Everyone who is under 18, with where their parent check has got to.
-export const getYoungMembers = webMethod(Permissions.Anyone, () => wrap(async () => {
-  await requireAdmin();
-  const list = await listYoung();
-  const names = {};
-  (await Promise.all(list.map((x) => nameById(x.memberId)))).forEach((n, i) => (names[list[i].memberId] = n));
-  return { list: list.map((x) => Object.assign(x, { name: names[x.memberId] || "A member" })) };
-}));
-
-// After I have emailed a parent myself. Until this is marked, their child can't be switched on as a volunteer.
-export const markParentChecked = webMethod(Permissions.Anyone, (input) => wrap(async () => {
-  await requireAdmin();
-  try {
-    return await clearParent(clean(input && input.memberId, 60));
-  } catch (e) {
-    return fail((e && e.careMessage) || "That could not be saved. Please try again.");
-  }
 }));
 
 export const getReportedChats = webMethod(Permissions.Anyone, () => wrap(async () => {
