@@ -349,6 +349,7 @@ a:hover{color:var(--red)}
 <!-- mobile-fit -->
 <script src="https://jskedge1.github.io/airshow-pages/trail.js" defer></script>
 <script src="https://jskedge1.github.io/airshow-pages/back-tab.js" defer></script>
+<script src="https://jskedge1.github.io/airshow-pages/mobile-look.js" defer></script>
 </body>
 </html>
 """
