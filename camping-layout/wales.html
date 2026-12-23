@@ -6249,11 +6249,8 @@ var DATA = {
       "Whittlesford Parkway to London Liverpool Street",
       "Arrives 17:42"
      ],
-     [
-      "Then",
-      "At 06 and 29 minutes past the hour",
-      "Last train 22:29, arrives 23:42"
-     ]
+     ["Then", "At 06 and 29 minutes past the hour", "Until the last train"],
+     ["22:29", "Last train to London Liverpool Street", "Arrives 23:42"]
     ],
     "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel.",
     "source": [
@@ -7576,7 +7573,7 @@ var DATA = {
      [
       "22:52",
       "6A to St Osyth and Point Clear",
-      "6 hourly to 17:39, then 19:52, 20:52 and 21:52"
+      "Route 6 runs hourly to 17:39, then 19:52, 20:52 and 21:52"
      ],
      [
       "21:57",
@@ -9669,6 +9666,7 @@ window.UKAG_TT={data:DATA,render:render};
     + '.lwhb-m svg{width:16px;height:16px}'
     + '.lwhb-card b{font-weight:700;font-size:16.5px;line-height:1.25;color:#13293C}'
     + '.lwhb-card small{font-size:14px;line-height:1.35;color:#4A5A66}'
+    + '.lwhb-card strong{font-weight:700;color:#13293C}.lwhb-card .lwhb-also{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px solid #D3D8DC}.lwhb-also strong,.lwhb-also span{display:block}'
     + '.lwhb-card .lwhb-go{grid-column:2;font-weight:600;font-size:14px;color:#13293C;margin-top:4px}'
     + '.lwhb-card .lwhb-go:after{content:"\\2192";display:inline-block;padding-left:6px;transition:transform .25s ease}'
     + '.lwhb-card:hover .lwhb-go:after{transform:translateX(3px)}'
@@ -9684,21 +9682,33 @@ window.UKAG_TT={data:DATA,render:render};
     var cards = [];
     Object.keys(D).forEach(function (id) {
       if (id === 'checked' || !D[id] || !D[id].forEach) return;
-      var best = null;
+      /* Every table for this way in is read, so each show day and each direction gets its own last service.
+         A row counts when its table is a home table, it starts at the show end, or it says "Last train to ...". */
+      var best = null, found = [];
       D[id].forEach(function (tb) {
-        var homeTable = /home|last/i.test(tb.title || '');
+        var title = tb.title || '', homeTable = /home|last/i.test(title), top = null;
+        var day = (title.match(/(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day(?:( and | to )(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)?/) || [''])[0];
         (tb.rows || []).forEach(function (r) {
-          var v = hm(r[0]); if (v === null) return;
-          if (/opens/i.test(r[1] || '')) return;
-          var isHome = homeTable || (rx && rx.test(r[1] || '') && v >= 900);
-          if (isHome && (!best || v > best.v)) best = {v: v, t: r[0], s: r[1], d: r[2]};
+          var v = hm(r[0]), sv = r[1] || '', dt = r[2] || ''; if (v === null) return;
+          if (/opens/i.test(sv) || /^last\b.* from /i.test(sv)) return;
+          var isLast = /\blast (direct |high speed )?(train|bus|coach|tram)/i.test(sv + '. ' + dt);
+          var isHome = homeTable || (v >= 900 && ((rx && rx.test(sv)) || /^last (direct )?(train|bus|coach|tram)/i.test(sv)));
+          if (!isHome) return;
+          var o = {v: v, t: r[0], s: sv, d: dt, day: /day/.test(sv) ? '' : day};
+          /* "hourly, last train 22:29, arrives 23:42" in the details means the 22:29 is the one to show */
+          var lt = /\blast(?: train| bus)?,? (\d\d:\d\d)/i.exec(dt);
+          if (lt && hm(lt[1]) > v) { o.v = v = hm(lt[1]); o.t = lt[1]; o.d = 'Last one'; isLast = true; }
+          if (isLast && v >= 900) found.push(o);
+          if (!top || v > top.v) top = o;
         });
+        if (top) { if (found.indexOf(top) < 0) found.push(top); if (!best || top.v > best.v) best = top; }
       });
       if (!best) return;
       var m = MODE.filter(function (x) { return x[0].test(id); })[0];
       var btn = document.querySelector('#parkList button[data-id="' + id + '"]');
       var name = btn && btn.querySelector('span') ? (btn.querySelector('span').firstChild || {}).textContent : '';
-      cards.push({id: id, v: best.v, t: best.t, s: best.s, d: best.d, c: m[1], lb: m[2], ic: m[3], name: (name || '').trim() || m[2], open: !!btn});
+      found.sort(function (a, b) { return b.v - a.v; });
+      cards.push({id: id, v: best.v, t: best.t, s: best.s, d: best.d, day: best.day, more: found.filter(function (o) { return o !== best; }), c: m[1], lb: m[2], ic: m[3], name: (name || '').trim() || m[2], open: !!btn});
     });
     if (!cards.length) return true;
     cards.sort(function (a, b) { return a.v - b.v; });
@@ -9713,7 +9723,8 @@ window.UKAG_TT={data:DATA,render:render};
           + '<span class="lwhb-t">' + esc(c.t) + '</span>'
           + '<span class="lwhb-m">' + svg(c.ic) + esc(c.lb) + '</span>'
           + '<b>' + esc(c.name) + '</b>'
-          + '<small>' + esc(c.s) + (c.d ? '. ' + esc(c.d) : '') + '</small>'
+          + '<small>' + (c.day ? '<strong>' + esc(c.day) + ':</strong> ' : '') + esc(c.s) + (c.d ? '. ' + esc(c.d) : '') + '</small>'
+          + (c.more.length ? '<small class="lwhb-also"><strong>Other last services</strong>' + c.more.map(function (o) { return '<span>' + esc(o.t) + (o.day ? ' ' + esc(o.day) : '') + ', ' + esc(o.s) + (/last/i.test(o.d) ? '. ' + esc(o.d) : '') + '</span>'; }).join('') + '</small>' : '')
           + (c.open ? '<span class="lwhb-go">See this way in</span>' : '')
           + '</button>';
       }).join('') + '</div>'
@@ -9886,7 +9897,7 @@ window.UKAG_TT={data:DATA,render:render};
     ['Avanti West Coast', 'Euston to Birmingham and Wolverhampton', [['EUS', 0], ['MKC', 32], ['RUG', 50], ['COV', 60], ['BHI', 70], ['BHM', 82], ['WVH', 102]]],
     ['Avanti West Coast', 'Euston to Manchester', [['EUS', 0], ['MKC', 32], ['SOT', 85], ['MAC', 100], ['SPT', 112], ['MAN', 125]]],
     ['Avanti West Coast', 'Euston to Liverpool', [['EUS', 0], ['MKC', 32], ['STA', 75], ['CRE', 95], ['RUN', 110], ['LIV', 130]]],
-    ['Avanti West Coast', 'Euston to Blackpool North', [['EUS', 0], ['MKC', 32], ['CRE', 95], ['WGN', 125], ['PRE', 140], ['KKM', 152], ['BPN', 165]]],
+    ['Avanti West Coast', 'Euston to Preston', [['EUS', 0], ['MKC', 32], ['CRE', 95], ['WGN', 125], ['PRE', 140]]],
     ['Avanti West Coast', 'Birmingham to Edinburgh', [['BHM', 0], ['WVH', 18], ['CRE', 55], ['PRE', 105], ['LAN', 120], ['OXN', 135], ['PNR', 160], ['CAR', 175], ['LOC', 195], ['EDB', 250]]],
     ['Avanti West Coast', 'Birmingham to Glasgow', [['BHM', 0], ['WVH', 18], ['CRE', 55], ['PRE', 105], ['LAN', 120], ['OXN', 135], ['PNR', 160], ['CAR', 175], ['GLC', 245]]],
     ['East Midlands Railway', 'Norwich to Liverpool', [['NRW', 0], ['TTF', 30], ['ELY', 55], ['PBO', 85], ['GRA', 110], ['NOT', 145], ['SHF', 195], ['SPT', 245], ['MAN', 255], ['LIV', 310]]],
@@ -10940,7 +10951,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="cg-glass"><div><span>When</span><b>Sat 24 and Sun 25 July 2027</b></div><div class="hl"><span>Entry</span><b>Free</b></div><div><span>Showground</span><b>Swansea promenade, 10:00 to 18:00 (2026)</b></div><div><span>Park and Ride</span><b>Fabian Way, &pound;10 a car (2026)</b></div>
       <button type="button" class="cg-go" data-goto="lineup">Aircraft line-up</button>
       <button type="button" class="cg-go alt" data-goto="timeline">Plan your day</button>
-    </div><!-- sx-checked --><p class="sx-checked"><b>Last checked</b> 3 November 2026. Where a time or price says 2026, it&rsquo;s from last year&rsquo;s show until the 2027 details are out.</p><!-- /sx-checked -->
+    </div><!-- sx-checked --><p class="sx-checked"><b>Last checked</b> 3 November 2026. Where a time or price says 2026, it&rsquo;s from the 2026 show until the 2027 details are out.</p><!-- /sx-checked -->
   </div>
 </header>
 
@@ -11746,7 +11757,7 @@ document.addEventListener('DOMContentLoaded',function(){
             <li><span class="n">4</span><div><b>The Marina end</b><p>A different angle from the eastern end of the promenade, looking along the bay towards Mumbles. <span>Light:</span> in the afternoon you&rsquo;re looking west towards the sun, so it suits silhouettes and smoke more than close ups.</p></div></li>
             <li><span class="n">5</span><div><b>Mumbles</b><p>A view back across the whole bay, about 5 km away, good for wide shots with the city behind. <span>Light:</span> in the afternoon the sun is behind you here, but the aircraft will be small, so your longest lens is worth bringing.</p></div></li>
           </ol>
-          <p class="pmap-note">For the Saturday evening show the sun sets behind your right shoulder over Mumbles, at about 21:10 in late July. The promenade near the Civic Centre gives you the clearest view of the afterburners, pyrotechnics and the drone display.</p>
+          <p class="pmap-note">For the Saturday evening show the sun sets behind your right shoulder, over the city, at about 21:15 in late July. The promenade near the Civic Centre gives you the clearest view of the afterburners, pyrotechnics and the drone display.</p>
         </div>
       </div>
       <div class="pmap-key"><span><i style="background:#32B4AF"></i>Viewing spots along the seafront</span><span><i style="background:#FFC23A"></i>Where the sun is, Saturday of the show</span></div>
@@ -11938,7 +11949,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="wrap">
     <div class="panel-head reveal">
       <div><h2>Shooting <span class="sky">at Swansea</span></h2></div>
-      <p>The crowd looks out across the bay, roughly south south east, so you&rsquo;re shooting into the sun around the middle of the day and it swings round to your right through the afternoon. By the Saturday evening show the sun is setting low behind your right shoulder, over Mumbles. The bay is wide, so I find reach matters more here than at an airfield.</p>
+      <p>The crowd looks out across the bay, roughly south south east, so you&rsquo;re shooting into the sun around the middle of the day and it swings round to your right through the afternoon. By the Saturday evening show the sun is setting low behind your right shoulder, over the city. The bay is wide, so I find reach matters more here than at an airfield.</p>
     </div>
     <figure class="pic wide reveal"><img decoding="async" class="photo" data-k="typhoon2" alt="RAF Typhoon banking with its afterburners lit"><figcaption>An RAF Typhoon banking with its afterburners lit.</figcaption></figure>
     <nav class="ph-jump reveal" aria-label="In this section"><a href="#phSun">Sun guide</a><a href="#photoMap">Photographers&rsquo; map</a><a href="#phCreative">Get creative</a><a href="#phCalc">Settings calculator</a><a href="#phKit">Kit planner</a><a href="#phPack">Packing list</a><a href="#phCheck">Settings checklist</a><a href="#phDl">Print</a></nav>
@@ -12858,7 +12869,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="wrap">
     <div class="panel-head reveal">
       <div><h2>Food, toilets <span class="sky">&amp; access</span></h2></div>
-      <p>One thing I really like about Swansea is that a whole city sits right behind the display line. You can eat from the food trucks on the promenade, bring a picnic, or step back into town for a sit down meal.</p>
+      <p>One thing I really like about Swansea is that a whole city sits right behind the crowd line. You can eat from the food trucks on the promenade, bring a picnic, or step back into town for a sit down meal.</p>
     </div>
     <!-- sx-gtk --><h3 class="sx-gtk-h">Good To Know</h3><p class="sx-gtk-p">The quick answers I get asked most about Wales Airshow. I last checked these on 3 November 2026, so I would still look at the show&rsquo;s own rules before you go.</p><div class="gtk2"><div class="g-key"><span class="g-yes"><i aria-hidden="true"></i>Yes</span><span class="g-check"><i aria-hidden="true"></i>Check first</span><span class="g-no"><i aria-hidden="true"></i>No</span><button type="button" class="g-all" data-open="0">Open all answers</button></div><div class="g-cols"><ol class="g-line"><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Pushchairs And Buggies</b><em><span class="g-k">Yes</span>Fine on the prom</em></span><span class="g-x" aria-hidden="true"></span></summary><p>There&rsquo;s no rule against pushchairs on the promenade, and there are ramps and dropped kerbs along Oystermouth Road. In 2026 there were baby changing facilities and baby feeding areas by the information points at the Civic Centre and the Cenotaph.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Dogs</b><em><span class="g-k">Check first</span>Advised against</em></span><span class="g-x" aria-hidden="true"></span></summary><p>Dogs aren&rsquo;t banned from the seafront, but the show advises against bringing them because of the aircraft noise and the crowds. I would leave yours at home, and only guide dogs are allowed in the Flight Deck.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Your Own Food And Drink</b><em><span class="g-k">Yes</span>Welcome, no BBQs</em></span><span class="g-x" aria-hidden="true"></span></summary><p>You can bring your own food, and it&rsquo;s one of the cheapest ways to eat on the day, but BBQs aren&rsquo;t allowed. I couldn&rsquo;t find a rule on bringing alcohol onto the prom, so I would check the FAQs before you pack any drink. Alcohol can&rsquo;t be taken into the Flight Deck, and in 2026 there were bars at the Civic Centre and near the Cenotaph.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Gazebos, Windbreaks And Chairs</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find a rule on gazebos, windbreaks or chairs for the seafront. Low chairs or a blanket are what I would bring, and I would ask the show before you take a gazebo, as the prom gets tight.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Water Refill Points</b><em><span class="g-k">Yes</span>Refill stations</em></span><span class="g-x" aria-hidden="true"></span></summary><p>In 2026 there were dedicated water stations where you could refill bottles. I would bring a refillable bottle and top it up before the flying starts.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Changing Places Toilet</b><em><span class="g-k">Yes</span>Yes, Civic Centre</em></span><span class="g-x" aria-hidden="true"></span></summary><p>The Civic Centre Changing Places toilet is about 50 metres from the accessible viewing area there. There&rsquo;s another at the Secret Bar and Caf&eacute;, about 250 metres from the Cenotaph viewing area.</p></details></li></ol><ol class="g-line"><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Carers&#x27; Tickets</b><em><span class="g-k">Yes</span>Free for everyone</em></span><span class="g-x" aria-hidden="true"></span></summary><p>The show is free, so there&rsquo;s no carer ticket to sort out. In 2026 the two accessible viewing areas had folding chairs for companions if needed, first come first served.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>Hearing Support</b><em><span class="g-k">Check first</span>Not confirmed yet</em></span><span class="g-x" aria-hidden="true"></span></summary><p>I couldn&rsquo;t find anything on hearing loops or BSL. If you rely on either, I would ring the show&rsquo;s accessibility line on 01792 635428 before you go.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Quiet Area</b><em><span class="g-k">Yes</span>Library nearby</em></span><span class="g-x" aria-hidden="true"></span></summary><p>The Civic Centre viewing area is close to Swansea Library inside the building, which is somewhere quieter if the noise gets too much. In 2026 the National Autistic Society Swansea branch were at both accessible viewing areas to help families.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>Re-entry</b><em><span class="g-k">Yes</span>Free to come and go</em></span><span class="g-x" aria-hidden="true"></span></summary><p>It&rsquo;s a public seafront with no gates, so you can pop into town and come back. Just bear in mind the event car parks had no re-admittance in 2026.</p></details></li><li class="g-yes"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span class="g-q"><b>First Aid And Lost Children</b><em><span class="g-k">Yes</span>Two points on site</em></span><span class="g-x" aria-hidden="true"></span></summary><p>St John Ambulance ran first aid points at the Civic Centre and on the prom near the Cenotaph in 2026. Lost children are taken to the information points in the same two places, so I would pick up a free Stay Safe wristband when you arrive.</p></details></li><li class="g-check"><details><summary><span class="g-rd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v8M12 18h.01"/></svg></span><span class="g-q"><b>If It Rains</b><em><span class="g-k">Check first</span>Pack a waterproof</em></span><span class="g-x" aria-hidden="true"></span></summary><p>Unfortunately the weather on the day will be what it will be, so plan accordingly. If it&rsquo;s fresh, dress in layers to keep warm. The Flight Deck has marquee cover if you&rsquo;ve booked it.</p></details></li></ol></div></div><!-- /sx-gtk -->
     <div class="food reveal">
@@ -16284,8 +16295,8 @@ function rising(day,m){return level(day,m+5)>level(day,m-5);}
 function beachFrac(loc,h){var b=loc.beach;var r=(b.Hw-h)/(b.Hw-b.Lw);r=Math.max(0,Math.min(1,r));return Math.pow(r,b.p);}
 function beachWord(f){
   if(f<0.03)return {w:'No beach',c:'c-none',s:'the sea is at the wall'};
-  if(f<0.14)return {w:'A narrow strip',c:'c-narrow',s:'only a narrow strip of beach left'};
-  if(f<0.35)return {w:'Some beach',c:'c-some',s:'some beach left, but not much room'};
+  if(f<0.14)return {w:'A narrow strip',c:'c-narrow',s:'only a narrow strip of beach'};
+  if(f<0.35)return {w:'Some beach',c:'c-some',s:'some beach, but not much room'};
   if(f<0.62)return {w:'Plenty of beach',c:'c-plenty',s:'plenty of beach to sit on'};
   return {w:'Lots of beach',c:'c-lots',s:'lots of beach, with the sea well out'};}
 function springWord(s){s=Math.max(0,Math.min(1,s));if(s<0.25)return 'Neap tides, so a smaller rise and fall';if(s<0.6)return 'In between neaps and springs';return 'Close to spring tides, so a big rise and fall';}
@@ -16308,7 +16319,7 @@ function wallLine(loc,day){
   var top=hi.reduce(function(a,e){return e.h>a.h?e:a;});
   var f=beachFrac(loc,top.h),w=beachWord(f);
   if(f<0.03)return 'On '+day.label.replace(/ \(.*\)/,'')+' the high tide around '+hm(top.m)+' looks big enough to reach the sea wall, so I would expect no beach for a while.';
-  return 'On '+day.label.replace(/ \(.*\)/,'')+' the daytime high tide around '+hm(top.m)+' should leave '+w.s+'.';}
+  return 'On '+day.label.replace(/ \(.*\)/,'')+' the '+(top.m>=1080?'evening':'daytime')+' high tide around '+hm(top.m)+' should leave '+w.s+'.';}
 
 /* ---------- picker scoring ---------- */
 function ranked(){var loc=L(),sc={};loc.spots.forEach(function(s){sc[s.id]=0;});['who','want','when'].forEach(function(q){var w=loc.w[q][S.ans[q]]||{};for(var k in w)if(k in sc)sc[k]+=w[k];});
@@ -17740,7 +17751,7 @@ body.part .fold-body,body.part .fold-in{transition:none}
   </section>
   </div>
 
-  <p class="small wrap"><b>What's confirmed and what isn't.</b> Facts are from Swansea Council and the other details on this guide, checked on 3 November 2026. The 2027 show is confirmed for 24 and 25 July, but anything shown for 2026, including Afterburn, may change. The council hopes the Red Arrows will be back, but they weren't confirmed. The ratings and the match score are my own opinion.</p>
+  <p class="small wrap"><b>What's confirmed and what isn't.</b> I last checked these facts on 3 November 2026. The 2027 show is confirmed for 24 and 25 July, but anything shown for 2026, including Afterburn, may change. The council hopes the Red Arrows will be back, but they weren't confirmed. The ratings and the match score are my own opinion.</p>
 </div>
 
 <script>
@@ -17816,7 +17827,7 @@ body.part .fold-body,body.part .fold-in{transition:none}
   var SCORE=[{"t":"Flying displays","sc":"#D74949","ic":"plane","r":4,"p":"The Typhoon, an Apache, warbirds and display teams over a wide bay that gives everyone a view.","tags":["Typhoon","Apache"]},{"t":"Afterburn","sc":"#C2255C","ic":"clock","r":5,"p":"On the 2026 Saturday night, afterburners, pyrotechnics, 200 drones and fireworks. Something you won't see at many other UK shows.","tags":["Saturday night","May change for 2027"]},{"t":"Crowds","sc":"#6950A1","ic":"people","r":2,"p":"More than 200,000 people, with big queues after the fireworks.","tags":["Very large","Late finish"]},{"t":"Getting there","sc":"#2BA84A","ic":"car","r":4,"p":"The M4 and A483 bring you in, with the Park and Ride at Fabian Way and free weekend buses in 2026. Oystermouth Road and Mumbles Road close for the show.","tags":["Park and Ride","Road closures"]},{"t":"Food and facilities","sc":"#F2B233","ic":"food","r":4,"p":"Food trucks and the city behind you, water stations in 2026, two Changing Places toilets near the accessible viewing areas.","tags":["Water stations","No BBQs"]},{"t":"Value for money","sc":"#00A6E2","ic":"ticket","r":5,"p":"Free to watch, with paid Flight Deck seating if you want it.","tags":["Free entry","24 and 25 July 2027"]}];
 
     var CMP_HEADS=["Wales Airshow, Swansea","Eastbourne","Blackpool","Southport"];
-  var CMP=[["Best for","A free weekend show over the bay","A free four day seaside show","A big free day out on the prom","A North West seaside weekend"],["Main flying","Typhoon, Apache, warbirds and teams","Warbirds, classic jets and display teams","Typhoon, BBMF, US warbirds","Red Arrows, BBMF and the Typhoon"],["Show days","Two days, 24 and 25 July 2027","Four days, Thursday to Sunday","Two days in August, dates to be confirmed","Sat 26 June 2027, with Armed Forces Day"],["Entry","Free","Free","Free","Free for 2027"],["Crowds","200,000+","Hundreds of thousands","350,000+ over the weekend","Tens of thousands"],["On the ground","Military displays, funfair, music","RAF Village, stalls, funfair","Air Show Village and the resort","Military Village, stalls, rides"],["Best arrival","Park and Ride, bus or train","Train or bus","Train, or car before 11:00","Train"]];
+  var CMP=[["Best for","A free weekend show over the bay","A free four day seaside show","A big free day out on the prom","A North West seaside weekend"],["Main flying","Typhoon, Apache, warbirds and teams","Warbirds, classic jets and display teams","Typhoon, BBMF, US warbirds","Red Arrows, BBMF and the Typhoon"],["Show days","Two days, 24 and 25 July 2027","Four days, Thursday to Sunday","Sat 7 and Sun 8 August 2027","Sat 26 June 2027, with Armed Forces Day"],["Entry","Free","Free","Free","Free for 2027"],["Crowds","200,000+","Hundreds of thousands","350,000+ over the weekend","Tens of thousands"],["On the ground","Military displays, funfair, music","RAF Village, stalls, funfair","Air Show Village and the resort","Military Village, stalls, rides"],["Best arrival","Park and Ride, bus or train","Train or bus","Train, or car before 11:00","Train"]];
     var READ={who:"Who it suits",see:"What you'll see",travel:"Getting there and parking",day:"How the day runs",score:"How it scores",cmp:"How it compares"};
   var PIC={};
   /* ---- end of per show content ---- */
@@ -19277,7 +19288,7 @@ t.parentNode.insertBefore(h,t);})();})();
     'rail':hero({to:'Swansea',board:'SWANSEA',dep:'06:48',arr:'09:31',via:'From London Paddington',
       p:'Swansea station is right in the city centre. GWR runs direct trains from London Paddington via Reading, Bristol Parkway, Newport and Cardiff, and Transport for Wales runs services along the South Wales main line and west to Llanelli and Carmarthen.',
       kd:[['How often','Hourly from London, around three an hour from Cardiff'],['Get off at','Swansea',1],['Then','Walk to the seafront'],['From London','About 2 hours 45 minutes'],['Run by','GWR, Transport for Wales']],
-      jr:'London Paddington to Swansea, direct, via Reading, Bristol Parkway and Cardiff. These are Saturday times from the autumn 2026 timetable, so check again nearer the show.',
+      jr:'London Paddington to Swansea, direct, via Reading, Bristol Parkway and Cardiff. These are Saturday times from the winter timetable, so check again nearer the show.',
       from:'London Paddington',at:'Swansea',mid:'GWR, direct<br>2h 43m'})
   };
   function cur(){var b=document.querySelector('#parkList button[aria-pressed="true"]');return b?b.dataset.id:'';}
@@ -20149,6 +20160,9 @@ body:not(nzx) .folds > section.fold.open .fold-btn .wrap > .cm-credit{display:no
   function go(){
     var folds=[].slice.call(document.querySelectorAll('.folds > section.fold')); if(!folds.length) return;
     var used={}, pool=[].slice.call(document.querySelectorAll('img[data-pic]:not([data-dup]),img.photo,#top .cg-bg img')).map(src).filter(Boolean);
+    /* the page's own photo list too: early on only one or two pictures may have an address, and every box got the same one (23 Dec 2026) */
+    var P=window.PHOTO||{},A=window.PHOTO_ALT||{};
+    Object.keys(P).forEach(function(k){if(/^https?:/.test(P[k])&&!/eating|food|picnic|toilet|queue|stall|truck/i.test(A[k]||''))pool.push(P[k]);});
     pool=pool.filter(function(s,i){return pool.indexOf(s)===i;});
     folds.forEach(function(f){var x=f.querySelector('.jk-ph'); if(x) used[x.getAttribute('src')]=1;});
     folds.forEach(function(f){
@@ -20393,6 +20407,7 @@ body:not(nzx):not(#s0):not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not
 <script src="https://jskedge1.github.io/airshow-pages/section-links.js" defer></script>
 
 <script src="https://jskedge1.github.io/airshow-pages/transport-clean.js" defer></script>
+<script src="https://jskedge1.github.io/airshow-pages/transport-look.js" defer></script>
 <style id="busl-css">
 body #explore .trl-top.busl .trl-tag{background:var(--busc,#00A6E2)!important;color:#fff!important}
 body #explore .trl-top.busl .trl-hero h3 span{color:var(--busc,#00A6E2)!important}

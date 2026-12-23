@@ -522,11 +522,9 @@ li.on .tg{background:var(--l2);color:var(--mute)}
 .sgl{margin-top:24px;font-size:17px;max-width:66ch}
 
 /* weather warnings */
-.wn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:16px}
-.wn div{background:var(--l1);padding:16px;box-shadow:inset 0 6px 0 var(--c)}
-.wn b{display:inline-block;font-size:14px;font-weight:600;background:var(--c);color:var(--t,#fff);padding:2px 8px;margin-top:6px}
-.wn p{margin-top:8px;font-size:16px;color:var(--ink)}
-@media(max-width:672px){.wn{grid-template-columns:1fr}}
+/* plain boxes take the header bars of the shared sign box, with no transport chip (owner, 23 Dec 2026);
+   the weather warnings keep the Met Office colours as their line */
+.sbxs.wn{margin-top:16px}
 .wl{margin-top:32px;font-size:18px;font-weight:600;color:var(--ink)}
 
 /* steps */
@@ -555,11 +553,8 @@ li.on .tg{background:var(--l2);color:var(--mute)}
 @media(max-width:600px){.drow{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.drow>div{grid-column:1/-1}.drow time{font-size:26px}}
 
 /* leave out tiles */
-.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:860px){.tiles.t3{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.tiles.t3{grid-template-columns:1fr}}
-.tile>p{margin-top:8px;font-size:16px;color:var(--ink)}
-.tile .aw{display:block;margin-top:10px;padding:8px 10px;background:#FCEDED;box-shadow:inset 3px 0 0 var(--red);font-size:15px}
+@media(max-width:860px) and (min-width:673px){.sbxs.t3.lo{grid-template-columns:1fr 1fr}}
+.sbx>p.aw.aw{margin:8px 14px 16px;padding:8px 10px;background:#FCEDED;box-shadow:inset 3px 0 0 var(--red);font-size:15px}
 
 /* side panel: tonight's checklist */
 .tn .big{padding:16px 20px 0;color:var(--ink);font-size:17px}
@@ -658,9 +653,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
 .st{color:var(--teal-ink);font-weight:600}
 .b{font-weight:600}
 .rib+.shell,.shell{border-bottom:3px solid var(--teal)}
-/* stand-out lines (.say): softer, still clear (owner's comment on Getting home, 23 Dec 2026: "less harsh but still informative") */
-.say{background:#E8F5F4!important;color:var(--body)!important;box-shadow:inset 5px 0 0 var(--teal-ink)!important;font-weight:400!important;font-size:clamp(19px,1.8vw,22px)!important;line-height:1.4!important;padding:18px 22px 18px 26px!important}
-.say b,.say strong{color:var(--ink)!important;font-weight:700!important}
+/* the old soft stand-out lines (.say) became sign boxes on 23 Dec 2026 ("I never want to see this green box again") */
 /* station sign box: the standard look for any transport information shown as a box (owner, 23 Dec 2026).
    <div class="sbxs"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Heading</h3><span class="sbc trn">Rail</span></div><p>Text</p><div class="sbb">buttons</div></div></div>
    chips: trn (Rail) bus (Bus) pr (P+R) road (Car/Road) park (P) taxi (Taxi) walk (Walk) cyc (Cycle) air (Air) */
@@ -828,7 +821,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
         </ul>
       </div>
     </div>
-    <p class="note"><b>I would suggest</b> printing it once and keeping it in the car or the airshow bag. When I last did it this way I stopped forgetting the power bank cable, which I had managed three shows in a row.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>Printing it once</h3></div><p><b>I would suggest</b> printing it once and keeping it in the car or the airshow bag. When I last did it this way I stopped forgetting the power bank cable, which I had managed three shows in a row.</p></div></div>
     <p class="side">Your progress and the do first items are in the panel at the side.</p>
     <div id="slot-m"></div>
   </section>
@@ -845,7 +838,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       </div>
       <figure><img class="zm" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/1a640b90ce48284b.webp" alt="A long queue of visitors with rucksacks waiting beside parked cars to get into an airshow" loading="lazy"><figcaption class="cap">The gate queue is not the place to find out your ticket won't load.</figcaption></figure>
     </div>
-    <p class="note"><b>I would advise</b> turning your screen brightness up before you reach the gate. Scanners struggle with a dim phone, and the stewards will thank you for it.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>Screen brightness up</h3></div><p><b>I would advise</b> turning your screen brightness up before you reach the gate. Scanners struggle with a dim phone, and the stewards will thank you for it.</p></div></div>
   </section>
 
   <section class="s" id="travel">
@@ -892,13 +885,15 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       <figure><img class="zm" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/073e95fdf41ba242.webp" alt="Visitors in chairs under umbrellas along a wooden crowd line fence on a wet grey day" loading="lazy"><figcaption class="cap">The flying still goes on in the drizzle. The people with waterproofs stay for all of it.</figcaption></figure>
     </div>
     <p class="wl">Keep an eye on Met Office warnings.</p>
-    <div class="wn">
-      <div style="--c:#F7D000;--t:#13293C"><b>Yellow</b><p>Means read the details and check whether it affects your journey.</p></div>
-      <div style="--c:#F39200;--t:#13293C"><b>Amber</b><p>Means there's a good chance of real disruption, so think about whether to change your plans.</p></div>
-      <div style="--c:#D74949"><b>Red</b><p>Means dangerous weather is expected, so avoid travelling if you can.</p></div>
+    <div class="sbxs t3 wn">
+      <div class="sbx" style="--op:#F7D000"><div class="sgn"><h3>Yellow</h3></div><p>Means read the details and check whether it affects your journey.</p></div>
+      <div class="sbx" style="--op:#F39200"><div class="sgn"><h3>Amber</h3></div><p>Means there's a good chance of real disruption, so think about whether to change your plans.</p></div>
+      <div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Red</h3></div><p>Means dangerous weather is expected, so avoid travelling if you can.</p></div>
     </div>
-    <p class="note warn"><b>Shows sometimes cancel a day for high winds</b>, and they will post it on their own website and social pages first.</p>
-    <p class="note">Sun cream goes in the bag whatever the sky looks like. Cloud doesn't stop you burning on an airfield. The full kit list for hot and wet days is on the <a class="lk" href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack">what to pack</a> page.</p>
+    <div class="sbxs">
+      <div class="sbx" style="--op:#D74949"><div class="sgn"><h3>High winds</h3></div><p><b>Shows sometimes cancel a day for high winds</b>, and they will post it on their own website and social pages first.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Sun cream</h3></div><p>Sun cream goes in the bag whatever the sky looks like. Cloud doesn't stop you burning on an airfield. The full kit list for hot and wet days is on the <a class="lk" href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack">what to pack</a> page.</p></div>
+    </div>
   </section>
 
   <section class="s" id="charging">
@@ -928,13 +923,13 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       </div>
       <figure><img class="zm" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/f4d1adaf01995772.webp" alt="A green and cream double decker bus turned into a bar on an airshow showground" loading="lazy"><figcaption class="cap">The food and drink is part of the fun. I still take my own water.</figcaption></figure>
     </div>
-    <p class="note"><b>I would advise</b> checking your show's rules on glass and alcohol before you pack your drinks. Most shows let you bring your own food, so a full picnic is usually fine.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>Glass and alcohol</h3></div><p><b>I would advise</b> checking your show's rules on glass and alcohol before you pack your drinks. Most shows let you bring your own food, so a full picnic is usually fine.</p></div></div>
   </section>
 
   <section class="s" id="kids">
     <h2>Kids' kit and ear defenders</h2>
     <p class="st">Sort it while they are still awake to try things on</p>
-    <p class="say">Your child's ears are delicate, so try to protect them as much as possible. <b>Ear defenders are the one thing I would never leave behind.</b></p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>Ear defenders</h3></div><p>Your child's ears are delicate, so try to protect them as much as possible. <b>Ear defenders are the one thing I would never leave behind.</b></p></div></div>
     <div class="two">
       <div class="txt">
         <p>A fast jet on full power is loud even for adults, and children love to see them, so they will be right at the front.</p>
@@ -983,22 +978,22 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       <div><b><em>18:00</em></b><span>everything on charge</span></div>
       <div><b><em>21:00</em></b><span>alarms set, early night</span></div>
     </div>
-    <p class="note"><b>How about this:</b> load the car tonight if it's safe to leave things in it, and leave the keys on top of the bag by the door. Tomorrow you just get dressed, grab the cool box and go.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>Load the car tonight</h3></div><p><b>How about this:</b> load the car tonight if it's safe to leave things in it, and leave the keys on top of the bag by the door. Tomorrow you just get dressed, grab the cool box and go.</p></div></div>
   </section>
 
   <section class="s" id="leaveout">
     <h2>What to leave out</h2>
     <p class="st">Take these out of the bag tonight, not at the gate</p>
     <p class="in">Every show has its own list of things it won't let in, and the stewards at the gate will take them off you. <b>Have a look at your show's list tonight and take anything on it out of the bag.</b> It's much easier at the kitchen table than in a queue.</p>
-    <div class="tiles t3">
-      <div class="tile"><h3>Drones</h3><p>Leave them at home. Airshows have restricted airspace around them. At RIAT, flying drones in or around the airfield is banned and drones can't come onto the showground at all.</p></div>
-      <div class="tile"><h3>Barbecues</h3><p>Banned at many shows, including disposable ones. RIAT bans them on the showground. Campsites have their own rules.</p></div>
-      <div class="tile"><h3>Tall shelters</h3><p>Shelters and windbreaks are often limited in height and kept back from the crowd line. RIAT has not yet published its size limits for 2027.</p><span class="aw"><b>We are awaiting official confirmation. As soon as it is available, this will be updated.</b> I would check the Air Tattoo website.</span></div>
-      <div class="tile"><h3>Dogs</h3><p>Many shows only allow assistance dogs, and RIAT doesn't allow other pets even in a car in the car park. Check before you plan to bring yours.</p></div>
-      <div class="tile"><h3>Glass and alcohol</h3><p>Some shows, often the seafront ones, have limits on glass or bringing your own alcohol. Decant into plastic bottles if you are not sure.</p></div>
-      <div class="tile"><h3>Flags and big kit</h3><p>Flags, banners, kites and step ladders are on some lists too. If it's big or tall, check first.</p></div>
+    <div class="sbxs t3 lo">
+      <div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Drones</h3></div><p>Leave them at home. Airshows have restricted airspace around them. At RIAT, flying drones in or around the airfield is banned and drones can't come onto the showground at all.</p></div>
+      <div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Barbecues</h3></div><p>Banned at many shows, including disposable ones. RIAT bans them on the showground. Campsites have their own rules.</p></div>
+      <div class="sbx" style="--op:#F2B233"><div class="sgn"><h3>Tall shelters</h3></div><p>Shelters and windbreaks are often limited in height and kept back from the crowd line. RIAT has not yet published its size limits for 2027.</p><p class="aw"><b>We are awaiting official confirmation. As soon as it is available, this will be updated.</b> I would check the Air Tattoo website.</p></div>
+      <div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Dogs</h3></div><p>Many shows only allow assistance dogs, and RIAT doesn't allow other pets even in a car in the car park. Check before you plan to bring yours.</p></div>
+      <div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Glass and alcohol</h3></div><p>Some shows, often the seafront ones, have limits on glass or bringing your own alcohol. Decant into plastic bottles if you are not sure.</p></div>
+      <div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Flags and big kit</h3></div><p>Flags, banners, kites and step ladders are on some lists too. If it's big or tall, check first.</p></div>
     </div>
-    <p class="note warn"><b>Please see the rules before you go.</b> Lists change from year to year and I can't keep up with every show's small print. The <a class="lk" href="https://www.ukairshowguide.co.uk/airshow-security">security guide</a> has the bag search in more detail, and each show page links to its own rules.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Please see the rules before you go</h3></div><p>Lists change from year to year and I can't keep up with every show's small print. The <a class="lk" href="https://www.ukairshowguide.co.uk/airshow-security">security guide</a> has the bag search in more detail, and each show page links to its own rules.</p></div></div>
   </section>
 </main>
 

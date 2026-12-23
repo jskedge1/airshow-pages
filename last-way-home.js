@@ -43,6 +43,7 @@
     + '.lwhb-m svg{width:16px;height:16px}'
     + '.lwhb-card b{font-weight:700;font-size:16.5px;line-height:1.25;color:#13293C}'
     + '.lwhb-card small{font-size:14px;line-height:1.35;color:#4A5A66}'
+    + '.lwhb-card strong{font-weight:700;color:#13293C}.lwhb-card .lwhb-also{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px solid #D3D8DC}.lwhb-also strong,.lwhb-also span{display:block}'
     + '.lwhb-card .lwhb-go{grid-column:2;font-weight:600;font-size:14px;color:#13293C;margin-top:4px}'
     + '.lwhb-card .lwhb-go:after{content:"\\2192";display:inline-block;padding-left:6px;transition:transform .25s ease}'
     + '.lwhb-card:hover .lwhb-go:after{transform:translateX(3px)}'
@@ -58,21 +59,33 @@
     var cards = [];
     Object.keys(D).forEach(function (id) {
       if (id === 'checked' || !D[id] || !D[id].forEach) return;
-      var best = null;
+      /* Every table for this way in is read, so each show day and each direction gets its own last service.
+         A row counts when its table is a home table, it starts at the show end, or it says "Last train to ...". */
+      var best = null, found = [];
       D[id].forEach(function (tb) {
-        var homeTable = /home|last/i.test(tb.title || '');
+        var title = tb.title || '', homeTable = /home|last/i.test(title), top = null;
+        var day = (title.match(/(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day(?:( and | to )(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)?/) || [''])[0];
         (tb.rows || []).forEach(function (r) {
-          var v = hm(r[0]); if (v === null) return;
-          if (/opens/i.test(r[1] || '')) return;
-          var isHome = homeTable || (rx && rx.test(r[1] || '') && v >= 900);
-          if (isHome && (!best || v > best.v)) best = {v: v, t: r[0], s: r[1], d: r[2]};
+          var v = hm(r[0]), sv = r[1] || '', dt = r[2] || ''; if (v === null) return;
+          if (/opens/i.test(sv) || /^last\b.* from /i.test(sv)) return;
+          var isLast = /\blast (direct |high speed )?(train|bus|coach|tram)/i.test(sv + '. ' + dt);
+          var isHome = homeTable || (v >= 900 && ((rx && rx.test(sv)) || /^last (direct )?(train|bus|coach|tram)/i.test(sv)));
+          if (!isHome) return;
+          var o = {v: v, t: r[0], s: sv, d: dt, day: /day/.test(sv) ? '' : day};
+          /* "hourly, last train 22:29, arrives 23:42" in the details means the 22:29 is the one to show */
+          var lt = /\blast(?: train| bus)?,? (\d\d:\d\d)/i.exec(dt);
+          if (lt && hm(lt[1]) > v) { o.v = v = hm(lt[1]); o.t = lt[1]; o.d = 'Last one'; isLast = true; }
+          if (isLast && v >= 900) found.push(o);
+          if (!top || v > top.v) top = o;
         });
+        if (top) { if (found.indexOf(top) < 0) found.push(top); if (!best || top.v > best.v) best = top; }
       });
       if (!best) return;
       var m = MODE.filter(function (x) { return x[0].test(id); })[0];
       var btn = document.querySelector('#parkList button[data-id="' + id + '"]');
       var name = btn && btn.querySelector('span') ? (btn.querySelector('span').firstChild || {}).textContent : '';
-      cards.push({id: id, v: best.v, t: best.t, s: best.s, d: best.d, c: m[1], lb: m[2], ic: m[3], name: (name || '').trim() || m[2], open: !!btn});
+      found.sort(function (a, b) { return b.v - a.v; });
+      cards.push({id: id, v: best.v, t: best.t, s: best.s, d: best.d, day: best.day, more: found.filter(function (o) { return o !== best; }), c: m[1], lb: m[2], ic: m[3], name: (name || '').trim() || m[2], open: !!btn});
     });
     if (!cards.length) return true;
     cards.sort(function (a, b) { return a.v - b.v; });
@@ -87,7 +100,8 @@
           + '<span class="lwhb-t">' + esc(c.t) + '</span>'
           + '<span class="lwhb-m">' + svg(c.ic) + esc(c.lb) + '</span>'
           + '<b>' + esc(c.name) + '</b>'
-          + '<small>' + esc(c.s) + (c.d ? '. ' + esc(c.d) : '') + '</small>'
+          + '<small>' + (c.day ? '<strong>' + esc(c.day) + ':</strong> ' : '') + esc(c.s) + (c.d ? '. ' + esc(c.d) : '') + '</small>'
+          + (c.more.length ? '<small class="lwhb-also"><strong>Other last services</strong>' + c.more.map(function (o) { return '<span>' + esc(o.t) + (o.day ? ' ' + esc(o.day) : '') + ', ' + esc(o.s) + (/last/i.test(o.d) ? '. ' + esc(o.d) : '') + '</span>'; }).join('') + '</small>' : '')
           + (c.open ? '<span class="lwhb-go">See this way in</span>' : '')
           + '</button>';
       }).join('') + '</div>'

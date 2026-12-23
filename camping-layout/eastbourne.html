@@ -6014,11 +6014,8 @@ var DATA = {
       "Whittlesford Parkway to London Liverpool Street",
       "Arrives 17:42"
      ],
-     [
-      "Then",
-      "At 06 and 29 minutes past the hour",
-      "Last train 22:29, arrives 23:42"
-     ]
+     ["Then", "At 06 and 29 minutes past the hour", "Until the last train"],
+     ["22:29", "Last train to London Liverpool Street", "Arrives 23:42"]
     ],
     "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel.",
     "source": [
@@ -6804,7 +6801,7 @@ var DATA = {
       "About 1 hour 25 minutes from Victoria, 40 minutes from Brighton"
      ]
     ],
-    "note": "From the National Rail timetable valid 13 December 2026 to 15 May 2027. The May 2027 timetable that covers the show is due out around March 2027, so check again nearer the time. Times shown are Saturday; Thursday and Friday trains run at the same times, give or take a couple of minutes. Flying starts at 13:00 on Thursday and Friday and 11:45 on Saturday.",
+    "note": "From the National Rail timetable valid 13 December 2026 to 15 May 2027. The May 2027 timetable that covers the show is due out around March 2027, so check again nearer the time. Times shown are Saturday; Thursday and Friday trains run at the same times, give or take a couple of minutes. In 2026 flying started at 13:00 on Thursday and Friday and 11:45 on Saturday.",
     "source": [
      "Network Rail timetable, Table 176",
      "https://www.networkrail.co.uk/industry-and-commercial/the-timetable/electronic-national-rail-timetable/"
@@ -7341,7 +7338,7 @@ var DATA = {
      [
       "22:52",
       "6A to St Osyth and Point Clear",
-      "6 hourly to 17:39, then 19:52, 20:52 and 21:52"
+      "Route 6 runs hourly to 17:39, then 19:52, 20:52 and 21:52"
      ],
      [
       "21:57",
@@ -9434,6 +9431,7 @@ window.UKAG_TT={data:DATA,render:render};
     + '.lwhb-m svg{width:16px;height:16px}'
     + '.lwhb-card b{font-weight:700;font-size:16.5px;line-height:1.25;color:#13293C}'
     + '.lwhb-card small{font-size:14px;line-height:1.35;color:#4A5A66}'
+    + '.lwhb-card strong{font-weight:700;color:#13293C}.lwhb-card .lwhb-also{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px solid #D3D8DC}.lwhb-also strong,.lwhb-also span{display:block}'
     + '.lwhb-card .lwhb-go{grid-column:2;font-weight:600;font-size:14px;color:#13293C;margin-top:4px}'
     + '.lwhb-card .lwhb-go:after{content:"\\2192";display:inline-block;padding-left:6px;transition:transform .25s ease}'
     + '.lwhb-card:hover .lwhb-go:after{transform:translateX(3px)}'
@@ -9449,21 +9447,33 @@ window.UKAG_TT={data:DATA,render:render};
     var cards = [];
     Object.keys(D).forEach(function (id) {
       if (id === 'checked' || !D[id] || !D[id].forEach) return;
-      var best = null;
+      /* Every table for this way in is read, so each show day and each direction gets its own last service.
+         A row counts when its table is a home table, it starts at the show end, or it says "Last train to ...". */
+      var best = null, found = [];
       D[id].forEach(function (tb) {
-        var homeTable = /home|last/i.test(tb.title || '');
+        var title = tb.title || '', homeTable = /home|last/i.test(title), top = null;
+        var day = (title.match(/(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day(?:( and | to )(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)?/) || [''])[0];
         (tb.rows || []).forEach(function (r) {
-          var v = hm(r[0]); if (v === null) return;
-          if (/opens/i.test(r[1] || '')) return;
-          var isHome = homeTable || (rx && rx.test(r[1] || '') && v >= 900);
-          if (isHome && (!best || v > best.v)) best = {v: v, t: r[0], s: r[1], d: r[2]};
+          var v = hm(r[0]), sv = r[1] || '', dt = r[2] || ''; if (v === null) return;
+          if (/opens/i.test(sv) || /^last\b.* from /i.test(sv)) return;
+          var isLast = /\blast (direct |high speed )?(train|bus|coach|tram)/i.test(sv + '. ' + dt);
+          var isHome = homeTable || (v >= 900 && ((rx && rx.test(sv)) || /^last (direct )?(train|bus|coach|tram)/i.test(sv)));
+          if (!isHome) return;
+          var o = {v: v, t: r[0], s: sv, d: dt, day: /day/.test(sv) ? '' : day};
+          /* "hourly, last train 22:29, arrives 23:42" in the details means the 22:29 is the one to show */
+          var lt = /\blast(?: train| bus)?,? (\d\d:\d\d)/i.exec(dt);
+          if (lt && hm(lt[1]) > v) { o.v = v = hm(lt[1]); o.t = lt[1]; o.d = 'Last one'; isLast = true; }
+          if (isLast && v >= 900) found.push(o);
+          if (!top || v > top.v) top = o;
         });
+        if (top) { if (found.indexOf(top) < 0) found.push(top); if (!best || top.v > best.v) best = top; }
       });
       if (!best) return;
       var m = MODE.filter(function (x) { return x[0].test(id); })[0];
       var btn = document.querySelector('#parkList button[data-id="' + id + '"]');
       var name = btn && btn.querySelector('span') ? (btn.querySelector('span').firstChild || {}).textContent : '';
-      cards.push({id: id, v: best.v, t: best.t, s: best.s, d: best.d, c: m[1], lb: m[2], ic: m[3], name: (name || '').trim() || m[2], open: !!btn});
+      found.sort(function (a, b) { return b.v - a.v; });
+      cards.push({id: id, v: best.v, t: best.t, s: best.s, d: best.d, day: best.day, more: found.filter(function (o) { return o !== best; }), c: m[1], lb: m[2], ic: m[3], name: (name || '').trim() || m[2], open: !!btn});
     });
     if (!cards.length) return true;
     cards.sort(function (a, b) { return a.v - b.v; });
@@ -9478,7 +9488,8 @@ window.UKAG_TT={data:DATA,render:render};
           + '<span class="lwhb-t">' + esc(c.t) + '</span>'
           + '<span class="lwhb-m">' + svg(c.ic) + esc(c.lb) + '</span>'
           + '<b>' + esc(c.name) + '</b>'
-          + '<small>' + esc(c.s) + (c.d ? '. ' + esc(c.d) : '') + '</small>'
+          + '<small>' + (c.day ? '<strong>' + esc(c.day) + ':</strong> ' : '') + esc(c.s) + (c.d ? '. ' + esc(c.d) : '') + '</small>'
+          + (c.more.length ? '<small class="lwhb-also"><strong>Other last services</strong>' + c.more.map(function (o) { return '<span>' + esc(o.t) + (o.day ? ' ' + esc(o.day) : '') + ', ' + esc(o.s) + (/last/i.test(o.d) ? '. ' + esc(o.d) : '') + '</span>'; }).join('') + '</small>' : '')
           + (c.open ? '<span class="lwhb-go">See this way in</span>' : '')
           + '</button>';
       }).join('') + '</div>'
@@ -9651,7 +9662,7 @@ window.UKAG_TT={data:DATA,render:render};
     ['Avanti West Coast', 'Euston to Birmingham and Wolverhampton', [['EUS', 0], ['MKC', 32], ['RUG', 50], ['COV', 60], ['BHI', 70], ['BHM', 82], ['WVH', 102]]],
     ['Avanti West Coast', 'Euston to Manchester', [['EUS', 0], ['MKC', 32], ['SOT', 85], ['MAC', 100], ['SPT', 112], ['MAN', 125]]],
     ['Avanti West Coast', 'Euston to Liverpool', [['EUS', 0], ['MKC', 32], ['STA', 75], ['CRE', 95], ['RUN', 110], ['LIV', 130]]],
-    ['Avanti West Coast', 'Euston to Blackpool North', [['EUS', 0], ['MKC', 32], ['CRE', 95], ['WGN', 125], ['PRE', 140], ['KKM', 152], ['BPN', 165]]],
+    ['Avanti West Coast', 'Euston to Preston', [['EUS', 0], ['MKC', 32], ['CRE', 95], ['WGN', 125], ['PRE', 140]]],
     ['Avanti West Coast', 'Birmingham to Edinburgh', [['BHM', 0], ['WVH', 18], ['CRE', 55], ['PRE', 105], ['LAN', 120], ['OXN', 135], ['PNR', 160], ['CAR', 175], ['LOC', 195], ['EDB', 250]]],
     ['Avanti West Coast', 'Birmingham to Glasgow', [['BHM', 0], ['WVH', 18], ['CRE', 55], ['PRE', 105], ['LAN', 120], ['OXN', 135], ['PNR', 160], ['CAR', 175], ['GLC', 245]]],
     ['East Midlands Railway', 'Norwich to Liverpool', [['NRW', 0], ['TTF', 30], ['ELY', 55], ['PBO', 85], ['GRA', 110], ['NOT', 145], ['SHF', 195], ['SPT', 245], ['MAN', 255], ['LIV', 310]]],
@@ -10694,7 +10705,7 @@ wrap(Node.prototype,'appendChild',AP);wrap(Node.prototype,'insertBefore',IB);
       <div><span>Station</span><b>Eastbourne, 10 to 15 min walk</b></div>
       <button type="button" class="cg-go" data-goto="lineup">Aircraft line-up</button>
       <button type="button" class="cg-go alt" data-goto="timeline">Plan your day</button>
-    </div><!-- sx-checked --><p class="sx-checked"><b>Last checked</b> 3 November 2026. Where a time or price says 2026, it&rsquo;s from last year&rsquo;s show until the 2027 details are out.</p><!-- /sx-checked -->
+    </div><!-- sx-checked --><p class="sx-checked"><b>Last checked</b> 3 November 2026. Where a time or price says 2026, it&rsquo;s from the 2026 show until the 2027 details are out.</p><!-- /sx-checked -->
   </div>
 </header>
 
@@ -13035,7 +13046,7 @@ wrap(Node.prototype,'appendChild',AP);wrap(Node.prototype,'insertBefore',IB);
       meta:[['Road','B2103, then Beachy Head Road'],['Postcode','BN20 7YA']],off:OFFICIAL.closures},
     {g:'On foot and by bike'},
     {"id": "foot", "name": "On foot", "sub": "10 to 15 minutes from the station", "title": "Walking to the seafront", "text": "Eastbourne station is a walk of about 10 to 15 minutes from the seafront event area, so walking is an easy way in from the town.", "place": "Eastbourne railway station", "arrive": "If you would rather not walk, bus 3 runs from opposite the station to the Winter Garden, close to the site.", "walk": "From 4pm on the Saturday and Sunday there is a queuing system at the station, so I’d allow extra time for the train home.", "meta": [["From the station", "10 to 15 minutes"], ["Or", "Bus 3 to the Winter Garden"]], "off": ["Airbourne travel", "https://www.visiteastbourne.com/airshow/travel"], "opt": ["On foot", "10 to 15 minutes from Eastbourne station to the seafront."]},
-    {"id": "bike", "name": "By bike", "sub": "Free cycle parks on Grand Parade", "title": "Cycling to Airbourne", "text": "National Cycle Network Route 21 runs into Eastbourne, and there are free cycle parks at Howard Square and Wilmington Square on Grand Parade.", "place": "Wilmington Square, Eastbourne", "arrive": "You can’t cycle through the event site or take your bike into the main site, so I would lock up at one of the cycle parks and walk on.", "walk": "I’d bring a good lock, and lights if you are staying for the evening.", "meta": [["Cycle parks", "Howard Square, Wilmington Square"], ["Cost", "Free"], ["Route", "NCN 21"]], "off": ["Airbourne travel", "https://www.visiteastbourne.com/airshow/travel"], "opt": ["Bike", "Free cycle parks at Howard Square and Wilmington Square."], "warn": "No cycling through the event site, and bikes can’t go into the main site."},
+    {"id": "bike", "name": "By bike", "sub": "Free cycle parks at Howard Square and Wilmington Square", "title": "Cycling to Airbourne", "text": "National Cycle Network Route 21 runs into Eastbourne, and there are free cycle parks at Howard Square and Wilmington Square on Grand Parade.", "place": "Wilmington Square, Eastbourne", "arrive": "You can’t cycle through the event site or take your bike into the main site, so I would lock up at one of the cycle parks and walk on.", "walk": "I’d bring a good lock, and lights if you are staying for the evening.", "meta": [["Cycle parks", "Howard Square, Wilmington Square"], ["Cost", "Free"], ["Route", "NCN 21"]], "off": ["Airbourne travel", "https://www.visiteastbourne.com/airshow/travel"], "opt": ["Bike", "Free cycle parks at Howard Square and Wilmington Square."], "warn": "No cycling through the event site, and bikes can’t go into the main site."},
     {g:'Fuel'},
     {id:'fuel',name:'Petrol stations',sub:'Fill up before the queues',title:'Petrol stations in and around Eastbourne',
       text:'I would suggest filling up on your way in rather than on the way home, when the queues are long. These are the main petrol stations in and around Eastbourne.',
@@ -16126,8 +16137,8 @@ function rising(day,m){return level(day,m+5)>level(day,m-5);}
 function beachFrac(loc,h){var b=loc.beach;var r=(b.Hw-h)/(b.Hw-b.Lw);r=Math.max(0,Math.min(1,r));return Math.pow(r,b.p);}
 function beachWord(f){
   if(f<0.03)return {w:'No beach',c:'c-none',s:'the sea is at the wall'};
-  if(f<0.14)return {w:'A narrow strip',c:'c-narrow',s:'only a narrow strip of beach left'};
-  if(f<0.35)return {w:'Some beach',c:'c-some',s:'some beach left, but not much room'};
+  if(f<0.14)return {w:'A narrow strip',c:'c-narrow',s:'only a narrow strip of beach'};
+  if(f<0.35)return {w:'Some beach',c:'c-some',s:'some beach, but not much room'};
   if(f<0.62)return {w:'Plenty of beach',c:'c-plenty',s:'plenty of beach to sit on'};
   return {w:'Lots of beach',c:'c-lots',s:'lots of beach, with the sea well out'};}
 function springWord(s){s=Math.max(0,Math.min(1,s));if(s<0.25)return 'Neap tides, so a smaller rise and fall';if(s<0.6)return 'In between neaps and springs';return 'Close to spring tides, so a big rise and fall';}
@@ -16150,7 +16161,7 @@ function wallLine(loc,day){
   var top=hi.reduce(function(a,e){return e.h>a.h?e:a;});
   var f=beachFrac(loc,top.h),w=beachWord(f);
   if(f<0.03)return 'On '+day.label.replace(/ \(.*\)/,'')+' the high tide around '+hm(top.m)+' looks big enough to reach the sea wall, so I would expect no beach for a while.';
-  return 'On '+day.label.replace(/ \(.*\)/,'')+' the daytime high tide around '+hm(top.m)+' should leave '+w.s+'.';}
+  return 'On '+day.label.replace(/ \(.*\)/,'')+' the '+(top.m>=1080?'evening':'daytime')+' high tide around '+hm(top.m)+' should leave '+w.s+'.';}
 
 /* ---------- picker scoring ---------- */
 function ranked(){var loc=L(),sc={};loc.spots.forEach(function(s){sc[s.id]=0;});['who','want','when'].forEach(function(q){var w=loc.w[q][S.ans[q]]||{};for(var k in w)if(k in sc)sc[k]+=w[k];});
@@ -17582,7 +17593,7 @@ body.part .fold-body,body.part .fold-in{transition:none}
   </section>
   </div>
 
-  <p class="small wrap"><b>What's confirmed and what isn't.</b> Facts are from Airbourne and the other details on this guide, checked on 3 November 2026. The 2027 dates are confirmed as 12 to 15 August, and Bandstand seating is on sale, but the line-up and parking hadn't been announced when I checked, so anything shown for 2026 may change. The ratings and the match score are my own opinion.</p>
+  <p class="small wrap"><b>What's confirmed and what isn't.</b> I last checked these facts on 3 November 2026. The 2027 dates are confirmed as 12 to 15 August, and Bandstand seating is on sale, but the line-up and parking hadn't been announced when I checked, so anything shown for 2026 may change. The ratings and the match score are my own opinion.</p>
 </div>
 
 <script>
@@ -18991,7 +19002,7 @@ t.parentNode.insertBefore(h,t);})();})();
 
 <script id="ind-js">
 (function(){
-  var D={overview:'The show at a glance',matchcheck:'Six quick questions to see if it suits you',travel:'Trains, buses, Park and Ride and parking',scores:'How Clacton rates for families and enthusiasts',compare:'How it stacks up against other seaside shows',lineup:'Confirmed aircraft and display teams',whatyousee:'What the flying looks like from the beach',stay:'Hotels and campsites nearby',days:'Thursday or Friday, which suits you',timeline:'Your day planner and the weather',dayruns:'How a show day runs, hour by hour',help:'First aid, lost children and stewards',ground:'Stalls, static aircraft and things to do',watch:'The best spots along the seafront',seafront:'The map, the tides and the beach',photo:'Sun guide and camera settings',kids:'Things the children will love',support:'How you can help keep the show free',postcard:'Make a postcard from your day',facilities:'Food, toilets and access'};
+  var D={overview:'The show at a glance',matchcheck:'Six quick questions to see if it suits you',travel:'Trains, buses, Park and Ride and parking',scores:'How Eastbourne rates for families and enthusiasts',compare:'How it stacks up against other seaside shows',lineup:'Confirmed aircraft and display teams',whatyousee:'What the flying looks like from the beach',stay:'Hotels and campsites nearby',days:'Thursday to Sunday, which suits you',timeline:'Your day planner and the weather',dayruns:'How a show day runs, hour by hour',help:'First aid, lost children and stewards',ground:'Stalls, static aircraft and things to do',watch:'The best spots along the seafront',seafront:'The map, the tides and the beach',photo:'Sun guide and camera settings',kids:'Things the children will love',support:'How you can help keep the show free',postcard:'Make a postcard from your day',facilities:'Food, toilets and access'};
   var C=['#13293C','#6950A1','#D74949','#32B4AF','#44AED6','#2BA84A','#C2255C'];
   var P={plane:'<path d="M2 14l8-2 4-8 2 1-2 7 7-1 2 2-19 5z"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',train:'<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 20l2-4M16 20l-2-4"/>',cal:'<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',bed:'<path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',cam:'<rect x="3" y="7" width="18" height="13"/><path d="M8 7l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v1"/>',heart:'<path d="M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>',food:'<path d="M4 11h16M5 11c0 5 3 8 7 8s7-3 7-8M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>',wave:'<path d="M2 14c3-3 5 3 8 0s5 3 8 0 3-1 4 0M2 19c3-3 5 3 8 0s5 3 8 0 3-1 4 0"/><circle cx="17" cy="6" r="3"/>',kid:'<circle cx="12" cy="6" r="3"/><path d="M12 9v7M8 12h8M9 21l3-5 3 5"/>',card:'<rect x="3" y="5" width="18" height="14"/><path d="M14 9h4v4h-4zM6 10h5M6 14h5"/>',check:'<path d="M4 12l5 5L20 6"/>',scale:'<path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',tent:'<path d="M3 20l9-15 9 15zM12 5v15"/>'};
   var IC={overview:'plane',matchcheck:'check',travel:'train',scores:'star',compare:'scale',lineup:'plane',whatyousee:'plane',stay:'bed',days:'cal',timeline:'clock',dayruns:'list',help:'help',ground:'tent',watch:'pin',seafront:'wave',photo:'cam',kids:'kid',support:'heart',postcard:'card',facilities:'food'};
@@ -19082,7 +19093,7 @@ t.parentNode.insertBefore(h,t);})();})();
     'rail':hero({to:'Eastbourne',board:'EASTBOURNE',dep:'07:24',arr:'08:49',via:'From London Victoria',
       p:'Eastbourne station is in the town centre. Southern runs direct trains from London Victoria, Gatwick Airport, Lewes and Hastings, and from Brighton, some with a change at Lewes.',
       kd:[['How often','Every 30 minutes from London Victoria and Brighton'],['Get off at','Eastbourne',1],['Then','Walk to the Western Lawns, 10 to 15 min'],['From London','About 1 hour 25 minutes'],['Run by','Southern']],
-      jr:'London Victoria to Eastbourne. These are Saturday times from the 2026 timetable, so check again nearer the show.',
+      jr:'London Victoria to Eastbourne. These are Saturday times from the winter timetable, so check again nearer the show.',
       from:'London Victoria',at:'Eastbourne',mid:'Southern<br>1h 25m'})
   };
   function cur(){var b=document.querySelector('#parkList button[aria-pressed="true"]');return b?b.dataset.id:'';}
@@ -19817,6 +19828,9 @@ body:not(nzx) .folds > section.fold.open .fold-btn .wrap > .cm-credit{display:no
   function go(){
     var folds=[].slice.call(document.querySelectorAll('.folds > section.fold')); if(!folds.length) return;
     var used={}, pool=[].slice.call(document.querySelectorAll('img[data-pic]:not([data-dup]),img.photo,#top .cg-bg img')).map(src).filter(Boolean);
+    /* the page's own photo list too: early on only one or two pictures may have an address, and every box got the same one (23 Dec 2026) */
+    var P=window.PHOTO||{},A=window.PHOTO_ALT||{};
+    Object.keys(P).forEach(function(k){if(/^https?:/.test(P[k])&&!/eating|food|picnic|toilet|queue|stall|truck/i.test(A[k]||''))pool.push(P[k]);});
     pool=pool.filter(function(s,i){return pool.indexOf(s)===i;});
     folds.forEach(function(f){var x=f.querySelector('.jk-ph'); if(x) used[x.getAttribute('src')]=1;});
     folds.forEach(function(f){
@@ -20061,6 +20075,7 @@ body:not(nzx):not(#s0):not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not
 <script src="https://jskedge1.github.io/airshow-pages/section-links.js" defer></script>
 
 <script src="https://jskedge1.github.io/airshow-pages/transport-clean.js" defer></script>
+<script src="https://jskedge1.github.io/airshow-pages/transport-look.js" defer></script>
 <style id="busl-css">
 body #explore .trl-top.busl .trl-tag{background:var(--busc,#00A6E2)!important;color:#fff!important}
 body #explore .trl-top.busl .trl-hero h3 span{color:var(--busc,#00A6E2)!important}

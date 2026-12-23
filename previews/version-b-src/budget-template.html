@@ -53,17 +53,6 @@
 @media(max-width:360px){.board{padding:6px}.board a{grid-template-columns:28px 64px minmax(0,1fr)}.board a .m{font-size:14px}.board a .d{padding-left:12px}}
 
 /* free shows */
-.fsg{grid-template-columns:repeat(3,minmax(0,1fr))}
-.fsg .tile{display:flex;flex-direction:column;gap:8px;color:inherit;text-decoration:none;min-height:200px}
-.fsg .tile .tag2{align-self:flex-start}
-.fsg .tile h3{font-size:24px;font-weight:500;line-height:1.15}
-.fsg .tile p{font-size:16px;color:var(--ink)}
-.fsg .tile .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--teal-ink)}
-.fsg .tile .go svg{width:16px;height:16px;transition:transform .2s}
-.fsg .tile:hover .go svg{transform:translateX(4px)}
-.fsg .tile.tbc{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
-@media(max-width:1180px){.fsg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.fsg{grid-template-columns:1fr}.fsg .tile{min-height:0}}
 
 /* steps */
 .stp{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line)}
@@ -83,18 +72,28 @@
 @media(max-width:860px){.two{grid-template-columns:1fr}}
 figure{margin:0}
 
+/* header bar boxes (owner, 23 Dec 2026): tiles, notes and link tiles as sign boxes with no chip */
+a.sbx{text-decoration:none}
+.sbx p a{font-weight:600}
+.sbxs.fsg .sbx h3{font-size:22px}
+.sbxs.fsg .sbx>p{color:var(--ink)}
+.sbxs .sbx>p.go{margin-top:auto;padding:10px 14px 16px;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--teal-ink)}
+.sbx>p.go svg{width:16px;height:16px;transition:transform .2s}
+.sbl:hover>p.go svg{transform:translateX(4px)}
+@media(max-width:1180px){.sbxs.t3.fsg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sbxs.t3.fsg{grid-template-columns:1fr}}
+.sbxs.food .sbx>p{color:var(--ink)}
+@media(max-width:860px){.sbxs.food,.sbxs.pc{grid-template-columns:1fr}}
+.pc .sbx>.sgn h3{display:flex;align-items:center;gap:10px}
+.pc .sbx>.sgn h3 i{width:14px;height:14px;display:inline-block;flex:none}
+.pc .sbx>ul.ls{list-style:none;margin:0;padding:6px 14px 14px}
+.pc .ls li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid #D3DAE0;font-size:16px;color:var(--ink);line-height:1.35}
+.pc .ls li:first-child{border-top:0}
+.pc .ls li svg{width:18px;height:18px;color:var(--ok);margin-top:1px}
+.pc .sbx.no li svg{color:var(--red)}
+.pc .ls li span b{display:block;color:var(--ink);font-weight:600}
+.pc .ls li span small{display:block;color:var(--mute);font-size:15px;margin-top:2px}
 /* food tiles */
-.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.t2 .tile p{margin-top:8px;font-size:16px;color:var(--ink)}
-.t2 .tile.key{background:#E1F4F3;box-shadow:inset 0 4px 0 var(--teal-ink)}
-.t2 .tile.key .tag2{margin-bottom:10px}
-@media(max-width:860px){.t2{grid-template-columns:1fr}}
-.tile li span b{display:block;color:var(--ink);font-weight:600}
-.tile li span small{font-size:15px}
-.pc .tile.no li svg{color:var(--red)}
-.pc .tile h3{display:flex;align-items:center;gap:10px}
-.pc .tile h3 i{width:14px;height:14px;display:inline-block}
-.note a{font-weight:600}
 
 /* day cost planner panel */
 .cost{background:#fff}
@@ -257,23 +256,23 @@ figure{margin:0}
     <h2>Day cost planner</h2>
     <p class="in">Before you go, have a quick play with this. Pick your show, who is coming and how you will get there, and you will see roughly what the day comes to. It also tells you whether the car or public transport works out cheaper for your group. The prices are only my rough examples, so do type in the real ones for your show.</p>
     <p class="side">Your total stays in view in the panel at the side.</p>
-    <p class="note warn"><b>These are only rough figures to help you plan.</b> Prices change every year, so please check your show's own website for tickets, parking and the programme before you go.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>These are only rough figures to help you plan</h3></div><p>Prices change every year, so please check your show's own website for tickets, parking and the programme before you go.</p></div></div>
     <div id="slot-m"></div>
   </section>
 
   <section class="s" id="free">
     <h2>Free shows</h2>
     <p class="in">If money is tight, a seaside show is the place to start. <b style="color:var(--ink)">Most have no tickets and no gates, so you can just turn up, find a spot on the prom or the beach and watch the whole display for nothing.</b></p>
-    <p class="note"><b>Southport is the exception:</b> it sold tickets and had gates in 2026. For 2027, we are awaiting official confirmation. As soon as it is available, this will be updated.</p>
-    <div class="tiles fsg">
-      <a class="tile" href="https://www.ukairshowguide.co.uk/eastbourneairshow"><span class="tag2">Free</span><h3>Eastbourne</h3><p>Four days on the seafront, with the RAF and Army in the Military Exhibition Zone.</p><span class="go">Open the guide {{ARROW}}</span></a>
-      <a class="tile" href="https://www.ukairshowguide.co.uk/walesairshow"><span class="tag2">Free</span><h3>Wales Airshow</h3><p>Swansea Bay, with the flying out over the sea and the whole beach to spread out on.</p><span class="go">Open the guide {{ARROW}}</span></a>
-      <a class="tile" href="https://www.ukairshowguide.co.uk/clactonairshow"><span class="tag2">Free</span><h3>Clacton</h3><p>Free to watch from the seafront greens and the beach.</p><span class="go">Open the guide {{ARROW}}</span></a>
-      <a class="tile" href="https://www.ukairshowguide.co.uk/blackpool-air-show"><span class="tag2">Free</span><h3>Blackpool</h3><p>Come and go as you like along the promenade.</p><span class="go">Open the guide {{ARROW}}</span></a>
-      <a class="tile" href="https://www.ukairshowguide.co.uk/international-ayr-show"><span class="tag2">Free</span><h3>Ayr Show</h3><p>Free from the seafront, you only pay for extras like rides and parking.</p><span class="go">Open the guide {{ARROW}}</span></a>
-      <a class="tile tbc" href="https://www.ukairshowguide.co.uk/southport-air-show"><span class="tag2 nv">To be confirmed</span><h3>Southport</h3><p>In 2027 it is part of the national Armed Forces Day event on Saturday 26 June. Entry for 2027 is awaiting official confirmation.</p><span class="go">Open the guide {{ARROW}}</span></a>
+    <div class="sbxs t1"><div class="sbx" style="--op:#F2B233"><div class="sgn"><h3>Southport is the exception</h3></div><p>It sold tickets and had gates in 2026. For 2027, we are awaiting official confirmation. As soon as it is available, this will be updated.</p></div></div>
+    <div class="sbxs t3 fsg">
+      <a class="sbx sbl" style="--op:#32B4AF" href="https://www.ukairshowguide.co.uk/eastbourneairshow"><div class="sgn"><h3>Eastbourne</h3></div><p class="sbt"><span class="tag2">Free</span></p><p>Four days on the seafront, with the RAF and Army in the Military Exhibition Zone.</p><p class="go">Open the guide {{ARROW}}</p></a>
+      <a class="sbx sbl" style="--op:#32B4AF" href="https://www.ukairshowguide.co.uk/walesairshow"><div class="sgn"><h3>Wales Airshow</h3></div><p class="sbt"><span class="tag2">Free</span></p><p>Swansea Bay, with the flying out over the sea and the whole beach to spread out on.</p><p class="go">Open the guide {{ARROW}}</p></a>
+      <a class="sbx sbl" style="--op:#32B4AF" href="https://www.ukairshowguide.co.uk/clactonairshow"><div class="sgn"><h3>Clacton</h3></div><p class="sbt"><span class="tag2">Free</span></p><p>Free to watch from the seafront greens and the beach.</p><p class="go">Open the guide {{ARROW}}</p></a>
+      <a class="sbx sbl" style="--op:#32B4AF" href="https://www.ukairshowguide.co.uk/blackpool-air-show"><div class="sgn"><h3>Blackpool</h3></div><p class="sbt"><span class="tag2">Free</span></p><p>Come and go as you like along the promenade.</p><p class="go">Open the guide {{ARROW}}</p></a>
+      <a class="sbx sbl" style="--op:#32B4AF" href="https://www.ukairshowguide.co.uk/international-ayr-show"><div class="sgn"><h3>Ayr Show</h3></div><p class="sbt"><span class="tag2">Free</span></p><p>Free from the seafront, you only pay for extras like rides and parking.</p><p class="go">Open the guide {{ARROW}}</p></a>
+      <a class="sbx sbl" style="--op:#F2B233" href="https://www.ukairshowguide.co.uk/southport-air-show"><div class="sgn"><h3>Southport</h3></div><p class="sbt"><span class="tag2 nv">To be confirmed</span></p><p>In 2027 it is part of the national Armed Forces Day event on Saturday 26 June. Entry for 2027 is awaiting official confirmation.</p><p class="go">Open the guide {{ARROW}}</p></a>
     </div>
-    <p class="note warn"><b>Free doesn't mean nothing to pay.</b> Parking, seating areas, the programme and the funfair all cost money, and they can add up quickly. I would suggest deciding before you go what you are happy to spend on. The free shows also rely on donations and programme sales to carry on, so if you can, do pop something in a bucket.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Free doesn't mean nothing to pay</h3></div><p>Parking, seating areas, the programme and the funfair all cost money, and they can add up quickly. I would suggest deciding before you go what you are happy to spend on. The free shows also rely on donations and programme sales to carry on, so if you can, do pop something in a bucket.</p></div></div>
   </section>
 
   <section class="s" id="tickets">
@@ -304,31 +303,31 @@ figure{margin:0}
   <section class="s" id="food">
     <h2>Food and drink</h2>
     <p class="in">This is where most of the money goes on the day. <b style="color:var(--ink)">Buying lunch, snacks and drinks for a family at a show can easily cost more than the tickets.</b></p>
-    <div class="tiles t2">
-      <div class="tile key"><span class="tag2 te">Saves quite a lot</span><h3>Bring a picnic</h3><p>Every show lets you bring your own food. Sandwiches, fruit and a few treats for the kids will save you quite a lot. I would still treat yourself to one thing from the food village, as it's part of the day.</p></div>
-      <div class="tile"><h3>Refill your water bottle</h3><p>Bring a refillable bottle each and look out for the water points. On a hot day this saves a small fortune on bottled water.</p></div>
-      <div class="tile"><h3>Check the bag rules first</h3><p>Some shows don't allow glass or alcohol, and every show has a bag search. Have a quick look at my <a href="https://www.ukairshowguide.co.uk/airshow-security">security guide</a> so nothing gets taken off you at the gate.</p></div>
-      <div class="tile"><h3>Pack for the weather</h3><p>Unfortunately the weather on the day will be what it will be, so plan accordingly. If it's fresh, dress in layers to keep warm. Bringing your own suncream and a coat saves buying them at the show.</p></div>
+    <div class="sbxs food">
+      <div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>Bring a picnic</h3></div><p class="sbt"><span class="tag2 te">Saves quite a lot</span></p><p>Every show lets you bring your own food. Sandwiches, fruit and a few treats for the kids will save you quite a lot. I would still treat yourself to one thing from the food village, as it's part of the day.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Refill your water bottle</h3></div><p>Bring a refillable bottle each and look out for the water points. On a hot day this saves a small fortune on bottled water.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Check the bag rules first</h3></div><p>Some shows don't allow glass or alcohol, and every show has a bag search. Have a quick look at my <a href="https://www.ukairshowguide.co.uk/airshow-security">security guide</a> so nothing gets taken off you at the gate.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Pack for the weather</h3></div><p>Unfortunately the weather on the day will be what it will be, so plan accordingly. If it's fresh, dress in layers to keep warm. Bringing your own suncream and a coat saves buying them at the show.</p></div>
     </div>
-    <p class="note"><b>Jack’s tip:</b> eat your lunch while a display you are not too bothered about is flying. The food queues are shorter, and you won't miss the ones you came for. My <a href="https://www.ukairshowguide.co.uk/foodanddrinkatairshows">food and drink guide</a> has more on what you can find at each show.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Jack’s tip</h3></div><p>Eat your lunch while a display you are not too bothered about is flying. The food queues are shorter, and you won't miss the ones you came for. My <a href="https://www.ukairshowguide.co.uk/foodanddrinkatairshows">food and drink guide</a> has more on what you can find at each show.</p></div></div>
   </section>
 
   <section class="s" id="worth">
     <h2>Worth paying for</h2>
     <p class="in">Saving money is great, but there are a few things I would always spend on. How would this affect you? Have a think about what matters most to your group.</p>
-    <div class="tiles t2 pc">
-      <div class="tile"><h3><i style="background:#1E8540"></i>I would pay for</h3><ul class="ls">
+    <div class="sbxs pc">
+      <div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3><i style="background:#1E8540"></i>I would pay for</h3></div><ul class="ls">
         <li><b>Ear defenders for children</b><small>Your child’s ears are delicate, so try to protect them as much as possible. A basic pair doesn't cost much and lasts for years.</small></li>
         <li><b>The programme</b><small>It tells you what is flying and when, it makes a nice keepsake, and at the free shows it helps keep them going.</small></li>
         <li><b>A good camping chair</b><small>You will be sitting for hours. Second hand ones on Facebook Marketplace or Vinted can be a real bargain.</small></li>
       </ul></div>
-      <div class="tile no"><h3><i style="background:#D74949"></i>I would happily skip</h3><ul class="ls" data-ic="n">
+      <div class="sbx no" style="--op:#D74949"><div class="sgn"><h3><i style="background:#D74949"></i>I would happily skip</h3></div><ul class="ls" data-ic="n">
         <li><b>Buying every meal at the show</b><small>Bring your own and keep one treat for the day.</small></li>
         <li><b>Bottled water</b><small>A refillable bottle does the same job for nothing.</small></li>
         <li><b>Kit you will only use once</b><small>Borrow a pair of binoculars or a camera lens from a friend before buying your own.</small></li>
       </ul></div>
     </div>
-    <p class="note"><b>A little treat:</b> some of the aircraft on the ground are opened up for you to take a look inside, and that is free. You can often buy exclusive merch in or beside the aircraft too. That might work as the one souvenir of the day, so maybe set the kids a small budget for it before you go.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>A little treat</h3></div><p>Some of the aircraft on the ground are opened up for you to take a look inside, and that is free. You can often buy exclusive merch in or beside the aircraft too. That might work as the one souvenir of the day, so maybe set the kids a small budget for it before you go.</p></div></div>
   </section>
 </main>
 

@@ -441,7 +441,10 @@ figure{margin:0}
 .tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:860px){.tiles.t2,.tiles.t3{grid-template-columns:1fr}}
 .tiles .tile p{margin-top:8px;font-size:16px;color:var(--ink)}
-.tile .mt{display:inline-block;font-size:13px;font-weight:600;background:var(--c,var(--teal-ink));color:#fff;padding:2px 8px;margin-bottom:10px}
+.tile .mt,.sbx .mt{display:inline-block;font-size:13px;font-weight:600;background:var(--c,var(--teal-ink));color:#fff;padding:2px 8px;margin-bottom:10px}
+/* plain boxes take the header bars of the shared sign box, with no transport chip (owner, 23 Dec 2026) */
+.sbx .mt{margin-bottom:0}
+.sbx>p.sbt{padding-bottom:0}
 .tiles .tile{transition:transform .25s,box-shadow .25s}
 .sl.sh2{margin-top:16px}
 .sl.sh2 div{grid-template-columns:220px minmax(0,1fr);padding-inline:12px}
@@ -572,9 +575,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
 .st{color:var(--teal-ink);font-weight:600}
 .b{font-weight:600}
 .rib+.shell,.shell{border-bottom:3px solid var(--teal)}
-/* stand-out lines (.say): softer, still clear (owner's comment on Getting home, 23 Dec 2026: "less harsh but still informative") */
-.say{background:#E8F5F4!important;color:var(--body)!important;box-shadow:inset 5px 0 0 var(--teal-ink)!important;font-weight:400!important;font-size:clamp(19px,1.8vw,22px)!important;line-height:1.4!important;padding:18px 22px 18px 26px!important}
-.say b,.say strong{color:var(--ink)!important;font-weight:700!important}
+/* the old soft stand-out lines (.say) became sign boxes on 23 Dec 2026 ("I never want to see this green box again") */
 /* station sign box: the standard look for any transport information shown as a box (owner, 23 Dec 2026).
    <div class="sbxs"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Heading</h3><span class="sbc trn">Rail</span></div><p>Text</p><div class="sbb">buttons</div></div></div>
    chips: trn (Rail) bus (Bus) pr (P+R) road (Car/Road) park (P) taxi (Taxi) walk (Walk) cyc (Cycle) air (Air) */
@@ -660,8 +661,8 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       <p>The centre of the crowd line, opposite the display centre, is where the aircraft perform their main passes. The ends are quieter and give you aircraft taxiing, taking off and landing closer. <b>I would suggest thinking about what you most want to see.</b> Loops and formations favour the centre, take offs and landings favour the ends.</p>
       <p>At a seafront show the promenade is the crowd line, with the display over the water. The beach itself is often the best spot, and the higher ground or cliff tops give a wider view of the whole display.</p>
     </div>
-    <p class="say">Loops and formations favour the centre. <b>Take offs and landings favour the ends.</b></p>
-    <p class="note"><b>I would advise</b> a low folding chair rather than a tall one if you are at the front. It keeps the view clear for the people behind you and it is lighter to carry.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>The centre or the ends</h3></div><p>Loops and formations favour the centre. <b>Take offs and landings favour the ends.</b></p></div></div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>A low folding chair</h3></div><p><b>I would advise</b> a low folding chair rather than a tall one if you are at the front. It keeps the view clear for the people behind you and it is lighter to carry.</p></div></div>
     <div id="slot-m"></div>
   </section>
 
@@ -669,9 +670,9 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
     <h2>Paid enclosures</h2>
     <p class="st">Pay extra and you get perks, but only if they suit you</p>
     <p class="in">Most of the bigger shows sell enclosures, which are fenced areas on the crowd line with extras included. They cost more than a standard ticket, and at some shows, like Cosford, the enclosure price includes show entry. <b>Whether they are worth it depends on what you want from the day.</b></p>
-    <div class="tiles t2">
-      <div class="tile" style="--c:#0E7C78"><span class="mt">Perks</span><h3>What you usually get</h3><p>A reserved area so you do not need to arrive early, seating, private toilets with shorter queues, sometimes a marquee for shade and rain, and sometimes food and a programme. The exact mix is different at every show.</p></div>
-      <div class="tile" style="--c:#D74949"><span class="mt">Trade offs</span><h3>What you give up</h3><p>Cost, first of all. Enclosures can double the price of the day. You are also fixed in one place, you may be further from the static display, and some are busy with people who are not there for the flying.</p></div>
+    <div class="sbxs">
+      <div class="sbx" style="--op:#0E7C78;--c:#0E7C78"><div class="sgn"><h3>What you usually get</h3></div><p class="sbt"><span class="mt">Perks</span></p><p>A reserved area so you do not need to arrive early, seating, private toilets with shorter queues, sometimes a marquee for shade and rain, and sometimes food and a programme. The exact mix is different at every show.</p></div>
+      <div class="sbx" style="--op:#D74949;--c:#D74949"><div class="sgn"><h3>What you give up</h3></div><p class="sbt"><span class="mt">Trade offs</span></p><p>Cost, first of all. Enclosures can double the price of the day. You are also fixed in one place, you may be further from the static display, and some are busy with people who are not there for the flying.</p></div>
     </div>
     <h3 class="sh">Enclosures at the featured shows</h3>
     <dl class="sl sh2">
@@ -682,10 +683,10 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       <div><dt>Seafront shows</dt><dd>Grandstand seats and hospitality at some of them, such as Eastbourne. The seafront shows are usually free to watch, although Southport sold tickets in 2026.</dd></div>
       <div class="pk2"><dt>Check the show page</dt><dd>The exact enclosures, prices and what is included change each year. The show page has the current list and official links.</dd></div>
     </dl>
-    <div class="tiles t3">
-      <div class="tile" style="--c:#0E7C78"><span class="mt">Yes</span><h3>It suits you if</h3><p>You want a guaranteed spot without the early start, you need a seat and nearby toilets, or you are bringing someone who cannot stand for long.</p></div>
-      <div class="tile" style="--c:#D74949"><span class="mt">Maybe not</span><h3>Think again if</h3><p>You are on a budget, you like to wander, you want to spend the day in the static display, or you are happy to arrive early and claim a free front row spot.</p></div>
-      <div class="tile" style="--c:#13293C"><span class="mt">Camera</span><h3>Photographers</h3><p>The Jerry Fray Photography Enclosure at Cosford has raised viewing platforms and is limited to 250 guests. It is £95 in 2027 including entry, and you have to be 16 or over. At RIAT, some enclosures have a front row area for photographers.</p></div>
+    <div class="sbxs t3">
+      <div class="sbx" style="--op:#0E7C78;--c:#0E7C78"><div class="sgn"><h3>It suits you if</h3></div><p class="sbt"><span class="mt">Yes</span></p><p>You want a guaranteed spot without the early start, you need a seat and nearby toilets, or you are bringing someone who cannot stand for long.</p></div>
+      <div class="sbx" style="--op:#D74949;--c:#D74949"><div class="sgn"><h3>Think again if</h3></div><p class="sbt"><span class="mt">Maybe not</span></p><p>You are on a budget, you like to wander, you want to spend the day in the static display, or you are happy to arrive early and claim a free front row spot.</p></div>
+      <div class="sbx" style="--op:#32B4AF;--c:#13293C"><div class="sgn"><h3>Photographers</h3></div><p class="sbt"><span class="mt">Camera</span></p><p>The Jerry Fray Photography Enclosure at Cosford has raised viewing platforms and is limited to 250 guests. It is £95 in 2027 including entry, and you have to be 16 or over. At RIAT, some enclosures have a front row area for photographers.</p></div>
     </div>
     <div class="nums">
       <div><b data-cu>250</b><span>guests at most in the Jerry Fray Photography Enclosure at Cosford</span></div>
@@ -698,7 +699,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
   <section class="s" id="photo">
     <h2>Photography spots and the sun</h2>
     <p class="st">The light matters more than the lens</p>
-    <p class="say">Sun behind you lights the aircraft. <b>Sun in front of you gives you silhouettes.</b></p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>Where the sun is</h3></div><p>Sun behind you lights the aircraft. <b>Sun in front of you gives you silhouettes.</b></p></div></div>
     <div class="two rev">
       <div class="txt">
         <p>If you are bringing a camera, where you stand decides your pictures. <b>Sun behind you lights the aircraft. Sun in front of you gives you silhouettes.</b> Which way you face is different at every show.</p>

@@ -434,19 +434,18 @@ figure{margin:0}
 .s[hidden],.q[hidden]{display:none}
 
 /* people often ask */
-.pop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:24px}
-a.pq{display:flex;flex-direction:column;gap:4px;padding:16px 16px 44px;background:var(--l1);text-decoration:none;position:relative;transition:transform .25s,box-shadow .25s}
-a.pq:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(19,41,60,.55)}
-a.pq small{font-size:14px;color:var(--mute)}
-a.pq b{color:var(--ink);font-size:18px;font-weight:600;line-height:1.3}
-a.pq svg{position:absolute;left:16px;bottom:16px;width:18px;height:18px;color:var(--red);transition:transform .2s}
-a.pq:hover svg{transform:translateX(4px)}
-@media(max-width:860px){.pop{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.pop{grid-template-columns:1fr}a.pq{padding-bottom:16px;padding-right:44px}a.pq svg{left:auto;right:16px;top:50%;margin-top:-9px}}
-.none{margin-top:32px;background:#FCEDED;box-shadow:inset 4px 0 0 var(--red);padding:20px 22px}
-.none h3{font-size:22px}
-.none p{margin-top:8px;max-width:66ch;color:var(--ink)}
-.none .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:16px}
+/* header bar boxes (owner, 23 Dec 2026): the people often ask cards and the no match note use the shared sign box;
+   the two getting there questions keep a road chip, as their answers do */
+.sbxs[hidden]{display:none}
+@media(min-width:673px) and (max-width:860px){.sbxs.pop{grid-template-columns:1fr 1fr}}
+a.pq{text-decoration:none}
+a.pq .sgn h3{flex:1 1 auto;min-width:0}
+a.pq>p small{font-size:15px;color:var(--mute)}
+a.pq>p.pqa{margin-top:auto;padding-top:4px;color:var(--red);line-height:0}
+a.pq>p.pqa svg{width:18px;height:18px;transition:transform .2s}
+a.pq:hover>p.pqa svg{transform:translateX(4px)}
+.none .sbx>p{max-width:66ch;color:var(--ink)}
+.none .sbb .b{flex:0 1 auto}
 .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;padding-top:40px}
 .rh b{font-size:20px;color:var(--ink);font-weight:600}
 .rh .lnk{font:600 15px "Barlow",sans-serif;background:none;border:0;padding:0;min-height:40px;color:var(--teal-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -586,9 +585,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
 .st{color:var(--teal-ink);font-weight:600}
 .b{font-weight:600}
 .rib+.shell,.shell{border-bottom:3px solid var(--teal)}
-/* stand-out lines (.say): softer, still clear (owner's comment on Getting home, 23 Dec 2026: "less harsh but still informative") */
-.say{background:#E8F5F4!important;color:var(--body)!important;box-shadow:inset 5px 0 0 var(--teal-ink)!important;font-weight:400!important;font-size:clamp(19px,1.8vw,22px)!important;line-height:1.4!important;padding:18px 22px 18px 26px!important}
-.say b,.say strong{color:var(--ink)!important;font-weight:700!important}
+/* the old soft stand-out lines (.say) became sign boxes on 23 Dec 2026 ("I never want to see this green box again") */
 /* station sign box: the standard look for any transport information shown as a box (owner, 23 Dec 2026).
    <div class="sbxs"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Heading</h3><span class="sbc trn">Rail</span></div><p>Text</p><div class="sbb">buttons</div></div></div>
    chips: trn (Rail) bus (Bus) pr (P+R) road (Car/Road) park (P) taxi (Taxi) walk (Walk) cyc (Cycle) air (Air) */
@@ -661,17 +658,17 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
   <div id="slot-m"></div>
   <section class="s" id="popular">
     <h2>People often ask</h2>
-    <div class="pop"><a class="pq" href="#q-arrive-time"><small>Getting there and parking</small><b>What time should I arrive?</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="pq" href="#q-ear-defenders"><small>Families and children</small><b>Do children need ear defenders?</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="pq" href="#q-picnic"><small>Food, drink and stalls</small><b>Can I take my own food and drink?</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="pq" href="#q-rain"><small>Weather</small><b>Does the show go ahead if it rains?</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="pq" href="#q-dogs"><small>Bags, security and show rules</small><b>Can I bring my dog?</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="pq" href="#q-exit-queue"><small>Getting there and parking</small><b>How do I avoid the queue to leave?</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <div class="sbxs t3 pop"><a class="sbx pq" style="--op:#00703C" href="#q-arrive-time"><div class="sgn"><h3>What time should I arrive?</h3><span class="sbc road">Road</span></div><p><small>Getting there and parking</small></p><p class="pqa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></a><a class="sbx pq" style="--op:#32B4AF" href="#q-ear-defenders"><div class="sgn"><h3>Do children need ear defenders?</h3></div><p><small>Families and children</small></p><p class="pqa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></a><a class="sbx pq" style="--op:#32B4AF" href="#q-picnic"><div class="sgn"><h3>Can I take my own food and drink?</h3></div><p><small>Food, drink and stalls</small></p><p class="pqa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></a><a class="sbx pq" style="--op:#32B4AF" href="#q-rain"><div class="sgn"><h3>Does the show go ahead if it rains?</h3></div><p><small>Weather</small></p><p class="pqa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></a><a class="sbx pq" style="--op:#D74949" href="#q-dogs"><div class="sgn"><h3>Can I bring my dog?</h3></div><p><small>Bags, security and show rules</small></p><p class="pqa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></a><a class="sbx pq" style="--op:#00703C" href="#q-exit-queue"><div class="sgn"><h3>How do I avoid the queue to leave?</h3><span class="sbc road">Leaving</span></div><p><small>Getting there and parking</small></p><p class="pqa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p></a></div>
   </section>
   <div class="rh" id="answers"><b id="rhl">Every answer, by topic</b><button type="button" class="lnk" id="rclr" hidden>Show every answer</button></div>
-  <div class="none" id="none" hidden>
-    <h3>Nothing matches that yet</h3>
+  <div class="sbxs t1 none" id="none" hidden><div class="sbx" style="--op:#D74949">
+    <div class="sgn"><h3>Nothing matches that yet</h3></div>
     <p>I haven't answered that one on this page. Ask in the forum, where other visitors can help, or send me a message and I'll get back to you. If it keeps coming up, I'll add it here.</p>
-    <div class="acts">
+    <div class="sbb">
       <a class="b pri" href="https://www.ukairshowguide.co.uk/community-forum" target="_top">Ask in the forum <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
       <a class="b ter" href="https://www.ukairshowguide.co.uk/contact-us" target="_top">Send me a message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
-  </div>
+  </div></div>
 
   <section class="s grp" id="plan" data-g="plan">
     <h2>Planning and tickets</h2>

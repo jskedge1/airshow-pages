@@ -6008,11 +6008,8 @@ var DATA = {
       "Whittlesford Parkway to London Liverpool Street",
       "Arrives 17:42"
      ],
-     [
-      "Then",
-      "At 06 and 29 minutes past the hour",
-      "Last train 22:29, arrives 23:42"
-     ]
+     ["Then", "At 06 and 29 minutes past the hour", "Until the last train"],
+     ["22:29", "Last train to London Liverpool Street", "Arrives 23:42"]
     ],
     "note": "From the Network Rail timetable valid 13 December 2026 to 15 May 2027. Times change again in May 2027, so please treat these as a guide and check National Rail before you travel.",
     "source": [
@@ -7335,7 +7332,7 @@ var DATA = {
      [
       "22:52",
       "6A to St Osyth and Point Clear",
-      "6 hourly to 17:39, then 19:52, 20:52 and 21:52"
+      "Route 6 runs hourly to 17:39, then 19:52, 20:52 and 21:52"
      ],
      [
       "21:57",
@@ -9428,6 +9425,7 @@ window.UKAG_TT={data:DATA,render:render};
     + '.lwhb-m svg{width:16px;height:16px}'
     + '.lwhb-card b{font-weight:700;font-size:16.5px;line-height:1.25;color:#13293C}'
     + '.lwhb-card small{font-size:14px;line-height:1.35;color:#4A5A66}'
+    + '.lwhb-card strong{font-weight:700;color:#13293C}.lwhb-card .lwhb-also{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px solid #D3D8DC}.lwhb-also strong,.lwhb-also span{display:block}'
     + '.lwhb-card .lwhb-go{grid-column:2;font-weight:600;font-size:14px;color:#13293C;margin-top:4px}'
     + '.lwhb-card .lwhb-go:after{content:"\\2192";display:inline-block;padding-left:6px;transition:transform .25s ease}'
     + '.lwhb-card:hover .lwhb-go:after{transform:translateX(3px)}'
@@ -9443,21 +9441,33 @@ window.UKAG_TT={data:DATA,render:render};
     var cards = [];
     Object.keys(D).forEach(function (id) {
       if (id === 'checked' || !D[id] || !D[id].forEach) return;
-      var best = null;
+      /* Every table for this way in is read, so each show day and each direction gets its own last service.
+         A row counts when its table is a home table, it starts at the show end, or it says "Last train to ...". */
+      var best = null, found = [];
       D[id].forEach(function (tb) {
-        var homeTable = /home|last/i.test(tb.title || '');
+        var title = tb.title || '', homeTable = /home|last/i.test(title), top = null;
+        var day = (title.match(/(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day(?:( and | to )(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)?/) || [''])[0];
         (tb.rows || []).forEach(function (r) {
-          var v = hm(r[0]); if (v === null) return;
-          if (/opens/i.test(r[1] || '')) return;
-          var isHome = homeTable || (rx && rx.test(r[1] || '') && v >= 900);
-          if (isHome && (!best || v > best.v)) best = {v: v, t: r[0], s: r[1], d: r[2]};
+          var v = hm(r[0]), sv = r[1] || '', dt = r[2] || ''; if (v === null) return;
+          if (/opens/i.test(sv) || /^last\b.* from /i.test(sv)) return;
+          var isLast = /\blast (direct |high speed )?(train|bus|coach|tram)/i.test(sv + '. ' + dt);
+          var isHome = homeTable || (v >= 900 && ((rx && rx.test(sv)) || /^last (direct )?(train|bus|coach|tram)/i.test(sv)));
+          if (!isHome) return;
+          var o = {v: v, t: r[0], s: sv, d: dt, day: /day/.test(sv) ? '' : day};
+          /* "hourly, last train 22:29, arrives 23:42" in the details means the 22:29 is the one to show */
+          var lt = /\blast(?: train| bus)?,? (\d\d:\d\d)/i.exec(dt);
+          if (lt && hm(lt[1]) > v) { o.v = v = hm(lt[1]); o.t = lt[1]; o.d = 'Last one'; isLast = true; }
+          if (isLast && v >= 900) found.push(o);
+          if (!top || v > top.v) top = o;
         });
+        if (top) { if (found.indexOf(top) < 0) found.push(top); if (!best || top.v > best.v) best = top; }
       });
       if (!best) return;
       var m = MODE.filter(function (x) { return x[0].test(id); })[0];
       var btn = document.querySelector('#parkList button[data-id="' + id + '"]');
       var name = btn && btn.querySelector('span') ? (btn.querySelector('span').firstChild || {}).textContent : '';
-      cards.push({id: id, v: best.v, t: best.t, s: best.s, d: best.d, c: m[1], lb: m[2], ic: m[3], name: (name || '').trim() || m[2], open: !!btn});
+      found.sort(function (a, b) { return b.v - a.v; });
+      cards.push({id: id, v: best.v, t: best.t, s: best.s, d: best.d, day: best.day, more: found.filter(function (o) { return o !== best; }), c: m[1], lb: m[2], ic: m[3], name: (name || '').trim() || m[2], open: !!btn});
     });
     if (!cards.length) return true;
     cards.sort(function (a, b) { return a.v - b.v; });
@@ -9472,7 +9482,8 @@ window.UKAG_TT={data:DATA,render:render};
           + '<span class="lwhb-t">' + esc(c.t) + '</span>'
           + '<span class="lwhb-m">' + svg(c.ic) + esc(c.lb) + '</span>'
           + '<b>' + esc(c.name) + '</b>'
-          + '<small>' + esc(c.s) + (c.d ? '. ' + esc(c.d) : '') + '</small>'
+          + '<small>' + (c.day ? '<strong>' + esc(c.day) + ':</strong> ' : '') + esc(c.s) + (c.d ? '. ' + esc(c.d) : '') + '</small>'
+          + (c.more.length ? '<small class="lwhb-also"><strong>Other last services</strong>' + c.more.map(function (o) { return '<span>' + esc(o.t) + (o.day ? ' ' + esc(o.day) : '') + ', ' + esc(o.s) + (/last/i.test(o.d) ? '. ' + esc(o.d) : '') + '</span>'; }).join('') + '</small>' : '')
           + (c.open ? '<span class="lwhb-go">See this way in</span>' : '')
           + '</button>';
       }).join('') + '</div>'
@@ -9645,7 +9656,7 @@ window.UKAG_TT={data:DATA,render:render};
     ['Avanti West Coast', 'Euston to Birmingham and Wolverhampton', [['EUS', 0], ['MKC', 32], ['RUG', 50], ['COV', 60], ['BHI', 70], ['BHM', 82], ['WVH', 102]]],
     ['Avanti West Coast', 'Euston to Manchester', [['EUS', 0], ['MKC', 32], ['SOT', 85], ['MAC', 100], ['SPT', 112], ['MAN', 125]]],
     ['Avanti West Coast', 'Euston to Liverpool', [['EUS', 0], ['MKC', 32], ['STA', 75], ['CRE', 95], ['RUN', 110], ['LIV', 130]]],
-    ['Avanti West Coast', 'Euston to Blackpool North', [['EUS', 0], ['MKC', 32], ['CRE', 95], ['WGN', 125], ['PRE', 140], ['KKM', 152], ['BPN', 165]]],
+    ['Avanti West Coast', 'Euston to Preston', [['EUS', 0], ['MKC', 32], ['CRE', 95], ['WGN', 125], ['PRE', 140]]],
     ['Avanti West Coast', 'Birmingham to Edinburgh', [['BHM', 0], ['WVH', 18], ['CRE', 55], ['PRE', 105], ['LAN', 120], ['OXN', 135], ['PNR', 160], ['CAR', 175], ['LOC', 195], ['EDB', 250]]],
     ['Avanti West Coast', 'Birmingham to Glasgow', [['BHM', 0], ['WVH', 18], ['CRE', 55], ['PRE', 105], ['LAN', 120], ['OXN', 135], ['PNR', 160], ['CAR', 175], ['GLC', 245]]],
     ['East Midlands Railway', 'Norwich to Liverpool', [['NRW', 0], ['TTF', 30], ['ELY', 55], ['PBO', 85], ['GRA', 110], ['NOT', 145], ['SHF', 195], ['SPT', 245], ['MAN', 255], ['LIV', 310]]],
@@ -10662,7 +10673,7 @@ window.UKAG_TT={data:DATA,render:render};
     <div class="cg-glass"><div><span>When</span><b>Sat 26 June 2027, with Armed Forces Day</b></div><div class="hl"><span>Entry</span><b>2027 to be confirmed</b></div><div><span>Showground</span><b>Seafront and Marine Drive, gates 10:00 in 2026</b></div><div><span>Station</span><b>Southport, about 10 min walk</b></div>
       <button type="button" class="cg-go" data-goto="lineup">Aircraft line-up</button>
       <button type="button" class="cg-go alt" data-goto="timeline">Plan your day</button>
-    </div><!-- sx-checked --><p class="sx-checked"><b>Last checked</b> 7 December 2026. Where a time or price says 2026, it&rsquo;s from last year&rsquo;s show until the 2027 details are out.</p><!-- /sx-checked -->
+    </div><!-- sx-checked --><p class="sx-checked"><b>Last checked</b> 7 December 2026. Where a time or price says 2026, it&rsquo;s from the 2026 show until the 2027 details are out.</p><!-- /sx-checked -->
   </div>
 </header>
 
@@ -10704,7 +10715,7 @@ window.UKAG_TT={data:DATA,render:render};
     </div>
     <div class="ov-grid">
       <div class="ov-intro reveal">
-        <p>The RAF line-up here is really strong. In 2026 the Red Arrows flew both days, billed as their only public display in the North West that year, alongside the Battle of Britain Memorial Flight, the RAF Tutor, a P-51 Mustang and a full line-up of civilian acts. The RAF Typhoon closed the show on the Sunday. For 2027 the council has said the Military Village and the displays will be part of the Armed Forces Day celebrations.</p>
+        <p>The RAF line-up here is really strong. In 2026 the Red Arrows flew both days, billed as their only public display in the North West that year, alongside the Battle of Britain Memorial Flight on the Sunday, a P-51 Mustang and a strong line-up of civilian acts. The RAF Typhoon closed the show on the Sunday. For 2027 the council has said the Military Village and the displays will be part of the Armed Forces Day celebrations.</p>
         <p>In 2026 the car parks opened at 09:00, the gates opened at 10:00 and the flying ran from about midday to 17:00. Similar times in 2027 would give you the morning to save your pitch, have a look around the Military Village and find the food traders on Marine Drive. Lord Street and the town centre are a short walk behind you, so this might work well for your family if some of your group need a break from the flying.</p>
         <p>The main things I would plan for are the big crowds, the weather coming in off the Irish Sea and the road closures. I would advise coming by train if you can, and getting there early, as this has worked for me in the past.</p>
         <figure class="pic reveal"><img loading="lazy" decoding="async" class="photo" data-k="stearman" alt=""><figcaption>An AeroSuperBatics Stearman with a wingwalker standing on the top wing.</figcaption></figure>
@@ -10794,9 +10805,9 @@ window.UKAG_TT={data:DATA,render:render};
         ],
         /* cat: show | lineup | visit */
         items:[
-          {date:"2026-11-26",cat:"show",title:"Air show to join Armed Forces Day 2027",summary:"At the full council meeting on 26 November, every councillor backed Armed Forces Day on Saturday 26 June 2027. The council has said the air show will be part of the celebrations, with the Military Village and displays brought in. The Southport Lead reports that free entry is planned, but the council hasn’t confirmed it yet.",url:"https://southport.thelead.uk/p/free-entry-planned-for-2027-southport"},
+          {date:"2026-11-26",cat:"show",title:"Air show to join Armed Forces Day 2027",summary:"At the full council meeting on 26 November, every councillor backed Armed Forces Day on Saturday 26 June 2027. The council has said the air show will be part of the celebrations, with the Military Village and displays brought in. There’s talk of free entry, but the council hasn’t confirmed it yet.",url:"https://southport.thelead.uk/p/free-entry-planned-for-2027-southport"},
           {date:"2026-09-03",cat:"show",title:"Big crowds brave the rain",summary:"Tens of thousands still came, even with the wet weather. The Red Arrows flew a full display on Saturday, but a thunderstorm stopped them after about two minutes on Sunday, and the Typhoon closed the show. The Tutor and the Wingwalkers didn’t fly on either day, and the BBMF missed its Saturday slot because of the weather.",url:"https://sefton.gov.uk/mysefton-news/latest-news/the-sky-was-the-limit-as-southport-air-show-returns-in-style/"},
-          {date:"2026-07-02",cat:"visit",title:"Southport to host Armed Forces Day 2027",summary:"The Ministry of Defence announced that Southport will host the national Armed Forces Day on Saturday 26 June 2027, with a parade, flypast and military displays. The council later told OTS News that the air show will be part of the celebrations.",url:"https://sefton.gov.uk/mysefton-news/latest-news/sefton-celebrates-national-recognition-as-southport-chosen-to-host-armed-forces-day-2027/"},
+          {date:"2026-07-02",cat:"visit",title:"Southport to host Armed Forces Day 2027",summary:"The Ministry of Defence announced that Southport will host the national Armed Forces Day on Saturday 26 June 2027, with a parade, flypast and military displays. The council later said that the air show will be part of the celebrations.",url:"https://sefton.gov.uk/mysefton-news/latest-news/sefton-celebrates-national-recognition-as-southport-chosen-to-host-armed-forces-day-2027/"},
           {date:"2026-05-18",cat:"lineup",title:"Red Arrows confirmed for both days",summary:"The Red Arrows were confirmed for 29 and 30 August 2026, alongside the Battle of Britain Memorial Flight and the RAF Tutor, as tickets went on sale.",url:"https://www.sefton.gov.uk/mysefton-news/latest-news/red-arrows-roar-back-into-2026-southport-air-show/"}
         ]
       };
@@ -11227,7 +11238,7 @@ window.UKAG_TT={data:DATA,render:render};
   <div class="wrap">
 <div class="panel-head reveal"><div><h2>Pick Your <span class="sky">Day</span></h2></div><p>In 2027 the air show joins the national Armed Forces Day on Saturday 26 June. When I last checked, it hadn&rsquo;t been confirmed whether there will be flying on the Sunday as well, so the comparison below is from the 2026 show. That year the two days were very alike, with the Red Arrows on both. The big difference was the RAF Typhoon, which only flew on the Sunday.</p></div>
 <div class="fl-facts"><div><span>Dates</span><b>Sat 26 June 2027</b></div><div class="pu"><span>Gates</span><b>10:00 (2026)</b></div><div><span>Flying</span><b>About 12:00 to 17:00</b></div><div><span>Typhoon</span><b>Sunday in 2026</b></div></div>
-<div class="wk-days"><div><b>Saturday</b><span>In 2026 the gates opened at 10:00 and the flying ran from about 12:00 to 17:00, with the Red Arrows, the Battle of Britain Memorial Flight and the full civilian line-up. No Typhoon.</span></div><div class="pu"><b>Sunday</b><span>The same times in 2026, with the Red Arrows again and the RAF Typhoon closing the show. Sunday train times will be confirmed closer to the show, so I would check them before you travel.</span></div></div>
+<div class="wk-days"><div><b>Saturday</b><span>In 2026 the gates opened at 10:00 and the flying ran from about 12:00 to 17:00, with the Red Arrows and most of the civilian line-up. The Battle of Britain Memorial Flight missed its Saturday slot because of the weather. No Typhoon.</span></div><div class="pu"><b>Sunday</b><span>The same times in 2026, with the Red Arrows again and the RAF Typhoon closing the show. Sunday train times will be confirmed closer to the show, so I would check them before you travel.</span></div></div>
 <div class="wk-tool sx-pick sw-tabs sw-pick">
   <div class="wk-q">
     <p class="pp-l">Is the Typhoon a must?</p>
@@ -11251,7 +11262,7 @@ window.UKAG_TT={data:DATA,render:render};
     </div>
   </div>
   <div class="wk-out" aria-live="polite">
-    <div class="wk-day sx-res" data-sx-day="sat" hidden><h4>In 2026 I Would Have Picked The Saturday</h4><ol><li><span>Why</span>You still got the Red Arrows and the Battle of Britain Memorial Flight, without the Typhoon, which was the loudest jet of the weekend. For 2027, Saturday 26 June is the only day confirmed so far. This might work for your family if anyone is sensitive to noise.</li><li><span>Good to know</span>Whatever day you pick, your child&rsquo;s ears are delicate, so try to protect them as much as possible. I would still pack ear defenders.</li><li class="ev"><span>Getting there</span>Merseyrail runs every 15 minutes from Liverpool on a Saturday. The station is about ten minutes&rsquo; walk from the seafront.</li></ol></div>
+    <div class="wk-day sx-res" data-sx-day="sat" hidden><h4>In 2026 I Would Have Picked The Saturday</h4><ol><li><span>Why</span>You still got a full Red Arrows display, without the Typhoon, which was the loudest jet of the weekend. For 2027, Saturday 26 June is the only day confirmed so far. This might work for your family if anyone is sensitive to noise.</li><li><span>Good to know</span>Whatever day you pick, your child&rsquo;s ears are delicate, so try to protect them as much as possible. I would still pack ear defenders.</li><li class="ev"><span>Getting there</span>Merseyrail runs every 15 minutes from Liverpool on a Saturday. The station is about ten minutes&rsquo; walk from the seafront.</li></ol></div>
     <div class="wk-day sx-res" data-sx-day="sun"><h4>In 2026 I Would Have Picked The Sunday</h4><ol><li><span>Why</span>In 2026 the RAF Typhoon closed the show on the Sunday only. If you&rsquo;re into fast jets, that&rsquo;s the one I would have gone for. For 2027, only Saturday 26 June is confirmed so far.</li><li><span>Good to know</span>In 2026 a thunderstorm stopped the Red Arrows after about two minutes that Sunday, which is just the luck of the weather.</li><li class="ev"><span>Getting there</span>Sunday train times will be confirmed closer to the show, so I would plan your train home before you settle in. There&rsquo;s more in <button type="button" class="inlink" data-goto="travel">getting there</button>.</li></ol></div>
   </div>
 </div>
@@ -11652,11 +11663,7 @@ window.UKAG_TT={data:DATA,render:render};
 <g font-size="12" font-weight="600" fill="#13293C">
 <text x="612" y="140">Pier</text><text x="100" y="220" text-anchor="middle">Pleasureland</text><text x="224" y="218" text-anchor="middle">Kings Gardens</text><text x="545" y="221" text-anchor="middle">Marine Lake</text><text x="12" y="181">Marine Drive and seawall</text><text x="160" y="152" text-anchor="middle">Beach</text>
 </g>
-<polyline points="451.1,283.0 429.4,287.8 400.9,287.6 374.8,281.1 351.7,269.6 331.7,254.2 315.2,235.8 302.1,214.9 292.8,192.2 287.4,168.1 286.4,143.1 290.2,117.8 299.3,93.1 314.5,69.9 336.5,49.9 340.8,47.2" fill="none" stroke="#E39A1F" stroke-width="2" stroke-dasharray="4 4"/>
-<g fill="#E39A1F"><circle cx="429.4" cy="287.8" r="2.5"/><circle cx="400.9" cy="287.6" r="2.5"/><circle cx="374.8" cy="281.1" r="2.5"/><circle cx="351.7" cy="269.6" r="2.5"/><circle cx="331.7" cy="254.2" r="2.5"/><circle cx="315.2" cy="235.8" r="2.5"/><circle cx="302.1" cy="214.9" r="2.5"/><circle cx="292.8" cy="192.2" r="2.5"/><circle cx="287.4" cy="168.1" r="2.5"/><circle cx="286.4" cy="143.1" r="2.5"/><circle cx="290.2" cy="117.8" r="2.5"/><circle cx="299.3" cy="93.1" r="2.5"/><circle cx="314.5" cy="69.9" r="2.5"/><circle cx="336.5" cy="49.9" r="2.5"/></g>
-<g font-size="11" font-weight="600" fill="#9A5A00">
-<text x="459.1" y="283.0">Sunrise 06:16</text><text x="382.8" y="285.1">09:00</text><text x="307.2" y="239.8" text-anchor="end">12:00</text><text x="279.4" y="157" text-anchor="end">15:00</text><text x="291.3" y="97.1" text-anchor="end">18:00</text><text x="348.8" y="43.2">Sunset 20:10</text>
-</g>
+<polyline points="485.9,231.6 481.6,237.9 458.8,254.8 434.3,263.7 409.9,265.6 387.0,261.5 366.2,252.7 348.2,240.0 333.1,224.2 321.3,206.0 313.1,186.0 308.6,164.7 308.3,142.8 312.5,120.9 321.6,99.9 335.9,80.8 355.7,65.3 380.9,55.2 402.9,53.7" fill="none" stroke="#E39A1F" stroke-width="2" stroke-dasharray="4 4"/> <g fill="#E39A1F"><circle cx="481.6" cy="237.9" r="2.5"/><circle cx="458.8" cy="254.8" r="2.5"/><circle cx="434.3" cy="263.7" r="2.5"/><circle cx="409.9" cy="265.6" r="2.5"/><circle cx="387.0" cy="261.5" r="2.5"/><circle cx="366.2" cy="252.7" r="2.5"/><circle cx="348.2" cy="240.0" r="2.5"/><circle cx="333.1" cy="224.2" r="2.5"/><circle cx="321.3" cy="206.0" r="2.5"/><circle cx="313.1" cy="186.0" r="2.5"/><circle cx="308.6" cy="164.7" r="2.5"/><circle cx="308.3" cy="142.8" r="2.5"/><circle cx="312.5" cy="120.9" r="2.5"/><circle cx="321.6" cy="99.9" r="2.5"/><circle cx="335.9" cy="80.8" r="2.5"/><circle cx="355.7" cy="65.3" r="2.5"/><circle cx="380.9" cy="55.2" r="2.5"/></g> <g font-size="11" font-weight="600" fill="#9A5A00"> <text x="493.9" y="235.6">Sunrise 04:44</text><text x="395.0" y="265.5">09:00</text><text x="325.1" y="228.2" text-anchor="end">12:00</text><text x="300.6" y="168.7" text-anchor="end">15:00</text><text x="313.6" y="103.9" text-anchor="end">18:00</text><text x="410.9" y="57.7">Sunset 21:46</text> </g>
 <!-- flypast along the display line, towards the pier: B-17 leads, then the A400M, four Typhoons in a box, the Red Arrows Diamond Nine last -->
 <g transform="translate(0 46) scale(0.55)">
 <g class="fly train-plan">
@@ -12685,7 +12692,7 @@ window.UKAG_TT={data:DATA,render:render};
       walk:'I would follow the event signs and stewards rather than your sat nav once you reach the seafront.',
       meta:[['2027 closures','Awaiting official confirmation'],['On the day','Follow the event signs']],off:OFFICIAL.show},
     {g:'On foot and by bike'},
-    {"id": "foot", "name": "On foot", "sub": "About 10 minutes from the station", "title": "Walking to the seafront", "text": "Southport station is a short walk of about 10 minutes from the show, which is on Marine Drive and Southport Beach along the seafront. There were road closures on show days in 2026, so walking in from the town is often the easiest way.", "place": "Southport railway station", "arrive": "I would allow time for the walk before the first display, as the pavements get busy from late morning.", "walk": "Anyone with access needs makes their own way to the accessible viewing enclosures, and there are stewards on site to help.", "meta": [["From the station", "About 10 minutes"], ["Show ground", "Grassed park"]], "off": ["Southport Air Show", "https://www.visitsouthport.com/airshow"], "opt": ["On foot", "About 10 minutes from Southport station to the seafront."]},
+    {"id": "foot", "name": "On foot", "sub": "About 10 minutes from the station", "title": "Walking to the seafront", "text": "Southport station is a short walk of about 10 minutes from the show, which is on Marine Drive and Southport Beach along the seafront. There were road closures on show days in 2026, so walking in from the town is often the easiest way.", "place": "Southport railway station", "arrive": "I would allow time for the walk before the first display, as the pavements get busy from late morning.", "walk": "Anyone with access needs makes their own way to the accessible viewing enclosures, and there are stewards on site to help.", "meta": [["From the station", "About 10 minutes"], ["Show ground", "Seafront and Marine Drive"]], "off": ["Southport Air Show", "https://www.visitsouthport.com/airshow"], "opt": ["On foot", "About 10 minutes from Southport station to the seafront."]},
     {g:'Fuel'},
     {id:'fuel',name:'Fuel and motorway services',sub:'Fill up before the queues',title:'Fuel and motorway services',
       text:'I would suggest filling up on your way in rather than on the way home, when the queues out of town are long. The M58 has no services, so I would plan your stop before you leave the M6.',
@@ -15799,8 +15806,8 @@ function rising(day,m){return level(day,m+5)>level(day,m-5);}
 function beachFrac(loc,h){var b=loc.beach;var r=(b.Hw-h)/(b.Hw-b.Lw);r=Math.max(0,Math.min(1,r));return Math.pow(r,b.p);}
 function beachWord(f){
   if(f<0.03)return {w:'No beach',c:'c-none',s:'the sea is at the wall'};
-  if(f<0.14)return {w:'A narrow strip',c:'c-narrow',s:'only a narrow strip of beach left'};
-  if(f<0.35)return {w:'Some beach',c:'c-some',s:'some beach left, but not much room'};
+  if(f<0.14)return {w:'A narrow strip',c:'c-narrow',s:'only a narrow strip of beach'};
+  if(f<0.35)return {w:'Some beach',c:'c-some',s:'some beach, but not much room'};
   if(f<0.62)return {w:'Plenty of beach',c:'c-plenty',s:'plenty of beach to sit on'};
   return {w:'Lots of beach',c:'c-lots',s:'lots of beach, with the sea well out'};}
 function springWord(s){s=Math.max(0,Math.min(1,s));if(s<0.25)return 'Neap tides, so a smaller rise and fall';if(s<0.6)return 'In between neaps and springs';return 'Close to spring tides, so a big rise and fall';}
@@ -15823,7 +15830,7 @@ function wallLine(loc,day){
   var top=hi.reduce(function(a,e){return e.h>a.h?e:a;});
   var f=beachFrac(loc,top.h),w=beachWord(f);
   if(f<0.03)return 'On '+day.label.replace(/ \(.*\)/,'')+' the high tide around '+hm(top.m)+' looks big enough to reach the sea wall, so I would expect no beach for a while.';
-  return 'On '+day.label.replace(/ \(.*\)/,'')+' the daytime high tide around '+hm(top.m)+' should leave '+w.s+'.';}
+  return 'On '+day.label.replace(/ \(.*\)/,'')+' the '+(top.m>=1080?'evening':'daytime')+' high tide around '+hm(top.m)+' should leave '+w.s+'.';}
 
 /* ---------- picker scoring ---------- */
 function ranked(){var loc=L(),sc={};loc.spots.forEach(function(s){sc[s.id]=0;});['who','want','when'].forEach(function(q){var w=loc.w[q][S.ans[q]]||{};for(var k in w)if(k in sc)sc[k]+=w[k];});
@@ -17255,7 +17262,7 @@ body.part .fold-body,body.part .fold-in{transition:none}
   </section>
   </div>
 
-  <p class="small wrap"><b>What's confirmed and what isn't.</b> Facts are from Southport Air Show and the other details on this guide, checked on 7 December 2026. The 2027 show is on Saturday 26 June with Armed Forces Day, but prices, times and the line-up hadn't been announced when I checked, so anything shown for 2026 may change. The ratings and the match score are my own opinion.</p>
+  <p class="small wrap"><b>What's confirmed and what isn't.</b> I last checked these facts on 7 December 2026. The 2027 show is on Saturday 26 June with Armed Forces Day, but prices, times and the line-up hadn't been announced when I checked, so anything shown for 2026 may change. The ratings and the match score are my own opinion.</p>
 </div>
 
 <script>
@@ -18687,7 +18694,7 @@ t.parentNode.insertBefore(h,t);})();})();
 
 <script id="ind-js">
 (function(){
-  var D={overview:'The show at a glance',matchcheck:'Six quick questions to see if it suits you',travel:'Trains, buses, Park and Ride and parking',scores:'How Clacton rates for families and enthusiasts',compare:'How it stacks up against other seaside shows',lineup:'Confirmed aircraft and display teams',whatyousee:'What the flying looks like from the beach',stay:'Hotels and campsites nearby',days:'Thursday or Friday, which suits you',timeline:'Your day planner and the weather',dayruns:'How a show day runs, hour by hour',help:'First aid, lost children and stewards',ground:'Stalls, static aircraft and things to do',watch:'The best spots along the seafront',seafront:'The map, the tides and the beach',photo:'Sun guide and camera settings',kids:'Things the children will love',support:'How you can help keep the show free',postcard:'Make a postcard from your day',facilities:'Food, toilets and access'};
+  var D={overview:'The show at a glance',matchcheck:'Six quick questions to see if it suits you',travel:'Trains, buses, Park and Ride and parking',scores:'How Southport rates for families and enthusiasts',compare:'How it stacks up against other seaside shows',lineup:'Confirmed aircraft and display teams',whatyousee:'What the flying looks like from the beach',stay:'Hotels and campsites nearby',days:'What the show day looks like',timeline:'Your day planner and the weather',dayruns:'How a show day runs, hour by hour',help:'First aid, lost children and stewards',ground:'Stalls, static aircraft and things to do',watch:'The best spots along the seafront',seafront:'The map, the tides and the beach',photo:'Sun guide and camera settings',kids:'Things the children will love',support:'How you can help keep the show free',postcard:'Make a postcard from your day',facilities:'Food, toilets and access'};
   var C=['#13293C','#6950A1','#D74949','#32B4AF','#44AED6','#2BA84A','#C2255C'];
   var P={plane:'<path d="M2 14l8-2 4-8 2 1-2 7 7-1 2 2-19 5z"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',train:'<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 20l2-4M16 20l-2-4"/>',cal:'<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',bed:'<path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',cam:'<rect x="3" y="7" width="18" height="13"/><path d="M8 7l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v1"/>',heart:'<path d="M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>',food:'<path d="M4 11h16M5 11c0 5 3 8 7 8s7-3 7-8M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>',wave:'<path d="M2 14c3-3 5 3 8 0s5 3 8 0 3-1 4 0M2 19c3-3 5 3 8 0s5 3 8 0 3-1 4 0"/><circle cx="17" cy="6" r="3"/>',kid:'<circle cx="12" cy="6" r="3"/><path d="M12 9v7M8 12h8M9 21l3-5 3 5"/>',card:'<rect x="3" y="5" width="18" height="14"/><path d="M14 9h4v4h-4zM6 10h5M6 14h5"/>',check:'<path d="M4 12l5 5L20 6"/>',scale:'<path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',tent:'<path d="M3 20l9-15 9 15zM12 5v15"/>'};
   var IC={overview:'plane',matchcheck:'check',travel:'train',scores:'star',compare:'scale',lineup:'plane',whatyousee:'plane',stay:'bed',days:'cal',timeline:'clock',dayruns:'list',help:'help',ground:'tent',watch:'pin',seafront:'wave',photo:'cam',kids:'kid',support:'heart',postcard:'card',facilities:'food'};
@@ -18778,7 +18785,7 @@ t.parentNode.insertBefore(h,t);})();})();
     'rail':hero({to:'Southport',board:'SOUTHPORT',dep:'09:02',arr:'09:49',via:'From Liverpool Central',
       p:'Southport is the end of the Merseyrail Northern line, with trains from Liverpool Central every 15 minutes through the day. Formby, Ainsdale, Birkdale and Hillside are on the same line.',
       kd:[['How often','Every 15 minutes on Saturdays'],['Get off at','Southport',1],['Then','Walk to the seafront, about 10 min'],['From Liverpool','About 47 minutes'],['Run by','Merseyrail']],
-      jr:'Liverpool Central to Southport, direct. These are 2026 Saturday times from the Merseytravel Northern Line booklet, so check again nearer the show.',
+      jr:'Liverpool Central to Southport, direct. These are Saturday times from the current timetable, so check again nearer the show.',
       from:'Liverpool Central',at:'Southport',mid:'Merseyrail, direct<br>47 min'}),
     'rail-manc':hero({to:'Southport',board:'SOUTHPORT',dep:'08:09',arr:'09:25',via:'From Manchester Victoria',
       p:'Northern runs from Manchester Victoria, via Atherton, and Manchester Oxford Road, via Bolton, to Southport through Wigan Wallgate. Trains arrive at the same station as Merseyrail, so you have the same walk to the seafront.',
@@ -19644,6 +19651,9 @@ body:not(nzx) .folds > section.fold.open .fold-btn .wrap > .cm-credit{display:no
   function go(){
     var folds=[].slice.call(document.querySelectorAll('.folds > section.fold')); if(!folds.length) return;
     var used={}, pool=[].slice.call(document.querySelectorAll('img[data-pic]:not([data-dup]),img.photo,#top .cg-bg img')).map(src).filter(Boolean);
+    /* the page's own photo list too: early on only one or two pictures may have an address, and every box got the same one (23 Dec 2026) */
+    var P=window.PHOTO||{},A=window.PHOTO_ALT||{};
+    Object.keys(P).forEach(function(k){if(/^https?:/.test(P[k])&&!/eating|food|picnic|toilet|queue|stall|truck/i.test(A[k]||''))pool.push(P[k]);});
     pool=pool.filter(function(s,i){return pool.indexOf(s)===i;});
     folds.forEach(function(f){var x=f.querySelector('.jk-ph'); if(x) used[x.getAttribute('src')]=1;});
     folds.forEach(function(f){
@@ -19880,6 +19890,7 @@ body:not(nzx):not(#s0):not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not
 <script src="https://jskedge1.github.io/airshow-pages/section-links.js" defer></script>
 
 <script src="https://jskedge1.github.io/airshow-pages/transport-clean.js" defer></script>
+<script src="https://jskedge1.github.io/airshow-pages/transport-look.js" defer></script>
 <style id="busl-css">
 body #explore .trl-top.busl .trl-tag{background:var(--busc,#00A6E2)!important;color:#fff!important}
 body #explore .trl-top.busl .trl-hero h3 span{color:var(--busc,#00A6E2)!important}
