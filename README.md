@@ -730,6 +730,15 @@ Control room look (22 Dec 2026): navy side menu, white pages, thin ruled boxes. 
 - `/team-admin` has the same look since 23 Dec 2026: `team-admin.html` uses `admin/hq.css`, and `team-more.js` adds Profiles and uploads (every upload
   each volunteer has sent), Show cover (against the dates in `uk-airshow-calendar.html`), Numbers, and ready written notes. It reads the same
   answers as `team-admin.js` and needs no Wix change. Do not add fit-frame.js here either.
+- One admin for everything (23 Dec 2026): `/site-admin` holds all 22 sections of the design preview. `app/admin-bridge.js` runs on the Wix page, opens
+  `/team-admin`, `/trader-admin` and `/community-forum` out of sight (with `?stay=1`), swaps their box for `admin/bridge.html`, and passes questions to
+  their page code. So members, chats, moderation, volunteers, traders, adverts, payments and failed emails work with no Wix change. Only the actions
+  listed in PAGES are passed on, only for the admin box, and only after the site has said the account is the admin. Each backend still checks every
+  request. `OTHER` in `admin/hq.js` turns the answers into the shapes the pages expect.
+- `/team-admin` and `/trader-admin` now open the same section of `/site-admin`. Add `?stay=1` to open the old page. If the bridge ever fails, that still works.
+- `admin/hq-more.js` draws matching, jobs, calendar, show day, facts, reports, money, health, automations, website drafts, log, access and settings. My own
+  lists are kept in localStorage `ukagDesk` on ukairshowguide.co.uk, on each device. They change nothing on the website. Drafts have a Copy for Claude button.
+- Still needs `velo/backend/hq.web.js` in Wix: programme photos, notices to one group, restoring hidden posts, forum bans, and the full member list with emails.
 - My admin as an app (23 Dec 2026): `app/admin-app.js` with `app/admin.webmanifest` and the icons, loaded by `search/header-search.js` on `/site-admin`,
   `/team-admin`, `/trader-admin` and the log in page only. Add `/site-admin` to the home screen and it opens full screen without the website header and
   footer. It uses the site's own log in and holds no data. Today checks again every 2 minutes (`feed` in `admin/hq.js`) and the volunteer page every
@@ -739,6 +748,17 @@ Control room look (22 Dec 2026): navy side menu, white pages, thin ruled boxes. 
   hq.js (`older()`, `READ`) turns the one old read into the answers its pages need. In that mode Members, Volunteers, Emails, adverts,
   reported chats, held posts and programme photos are left out, and Today says so. Pasting `velo/page-code/site-admin.js` and
   `velo/backend/hq.web.js` into Wix switches everything on, with no change here.
+
+Two way chat (22 Dec 2026): the Messages page shows the private chats Jack's own account is in (`getMyChats`, `getMyChat`) and answers
+them (`sendMemberMessage`), using the same MemberChats and MemberMessages the forum chat uses. Chats between other members are never read,
+except the last messages of a reported chat, as before.
+- Accounts are for 18 and over (23 Dec 2026; joining asks first, in my-profile.html and forum-live.js). Jack marks a member "adult" or "young" in
+  a chat (`setMemberAge`, kept in the `MemberCare` collection, every permission Admin). sendMemberMessage and `setVolunteerSafely` refuse
+  anyone not marked "adult", including when the mark cannot be read. "young" also blocks their forum profile and pauses volunteering. The one
+  exception is `ask: true`, a fixed message that asks if they are 18 or over.
+- Going live needs one new backend file, `velo/backend/hq.web.js`, and the page code of /site-admin (`velo/page-code/site-admin.js`), then publish,
+  then merge the pages here. The live `profile.web.js` is newer than the copy here (it holds the chat functions), so never paste the one
+  in this repository over it. Until then the admin says the Wix half is not in (it knows by "Unknown request.").
 
 ## London stations on every train page (3 Nov 2026)
 
