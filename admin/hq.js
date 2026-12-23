@@ -307,7 +307,7 @@
           var op=g.filter(function(x){return x.id===td.open;})[0];if(op&&first.indexOf(op)<0)first.push(op);
           return '<section class="bay"><div class="bay-h"><h3>'+BAYS[k]+'</h3>'+(g.length>3?'<button type="button" class="link" data-tab="'+k+'">See all '+num(g.length)+'</button>':'')+'</div>'+first.map(row).join('')+'</section>';}).join(''):shown.map(row).join('')):
         '<p class="empty" style="padding:22px 20px">'+(busy.length?'Checking the rest of the site.':bad.length?'Nothing else is waiting in the parts I could check.':'All clear. Nothing here is waiting for me.')+'</p>')+
-      '<footer><span>Late means a report after 12 hours, a person after 2 days or a decision after 5 days.</span></footer>';
+      '<footer><span>Late means a report after 12 hours, a person after 2 days or a decision after 5 days.</span><span>Live. Last checked at '+new Date(lastCheck||Date.now()).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</span></footer>';
     board.querySelector('.jump').scrollLeft=scroll;
     var x=board.querySelector('.rw-x');
     if(x&&kept.length&&was===td.open){var f=x.querySelectorAll('input,select,textarea');if(f.length===kept.length){[].forEach.call(f,function(e,i){if(e.type==='checkbox')e.checked=kept[i];else e.value=kept[i];});if(focus>-1)f[focus].focus({preventScroll:true});}}
@@ -319,11 +319,18 @@
     setDot('forum',got.forumQueue==='ok'?n(/^(fm|po|gr):/):(a.forumReports||0)+(a.groupsWaiting||0));setDot('team',got.team==='ok'?n(/^(vol|wk):/):(a.volunteerSignups||0)+(a.volunteerWork||0));
     setDot('traders',got.traders==='ok'&&S.traders?n(/^(tr|ad):/):(a.traderApplications||0)+(a.traderChanges||0)+(a.advertBookings||0));setDot('hub',got.hub==='ok'&&S.hub?n(/^up:/):a.uploadsWaiting);
   }
+  // the live feed: while Today is on screen it checks again by itself every two minutes, and when I come back to it
+  var lastCheck=0;
+  function feed(){
+    if(document.hidden||tab!=='home'||!S.home||Date.now()-lastCheck<110000)return;
+    lastCheck=Date.now();loadHome(true).then(function(){checkSite(null,true);});
+  }
+  setInterval(feed,15000);document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-lastCheck>20000){lastCheck=0;feed();}});
   // reads every part once. Traders and programme photos are only read when the site says something is waiting there
-  function checkSite(only){
+  function checkSite(only,quiet){
     if(VIA&&!only)bigRead=bigAt&&Date.now()-bigAt<4000?bigRead:null;
     var a=(S.home&&S.home.attention)||{},want=function(k){return !only||only.indexOf(k)>-1;};
-    Object.keys(SOURCES).forEach(function(k){if(want(k))delete got[k];});
+    if(!quiet)Object.keys(SOURCES).forEach(function(k){if(want(k))delete got[k];});lastCheck=Date.now();
     if(want('forumQueue'))loadForumQueue();if(want('chats'))loadChats();if(want('dms'))loadMyChats(true);if(want('inbox'))loadInbox();if(want('emails'))loadMailList();
     if(want('team'))loadTeam();
     if(want('traders')){if(a.traderApplications===0&&a.traderChanges===0&&a.advertBookings===0&&!S.traders)got.traders='ok';else loadTraders();}

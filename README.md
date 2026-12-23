@@ -715,6 +715,10 @@ Control room look (22 Dec 2026): navy side menu, white pages, thin ruled boxes. 
 - `/team-admin` has the same look since 23 Dec 2026: `team-admin.html` uses `admin/hq.css`, and `team-more.js` adds Profiles and uploads (every upload
   each volunteer has sent), Show cover (against the dates in `uk-airshow-calendar.html`), Numbers, and ready written notes. It reads the same
   answers as `team-admin.js` and needs no Wix change. Do not add fit-frame.js here either.
+- My admin as an app (23 Dec 2026): `app/admin-app.js` with `app/admin.webmanifest` and the icons, loaded by `search/header-search.js` on `/site-admin`,
+  `/team-admin`, `/trader-admin` and the log in page only. Add `/site-admin` to the home screen and it opens full screen without the website header and
+  footer. It uses the site's own log in and holds no data. Today checks again every 2 minutes (`feed` in `admin/hq.js`) and the volunteer page every
+  minute (`feed` in `team-more.js`), both only while on screen. Corners on the admin pages are square.
 - Found 22 Dec 2026: the live /site-admin page code is still the November one. It loads `admin/command.html` and only answers
   `ukag-command` and `ukag-admin`, and `hq.web.js` has never been in Wix. So `admin/command.html` now opens `hq.html?via=command`, and
   hq.js (`older()`, `READ`) turns the one old read into the answers its pages need. In that mode Members, Volunteers, Emails, adverts,
