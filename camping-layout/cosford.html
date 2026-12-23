@@ -19593,6 +19593,9 @@ body:not(nzx) .folds > section.fold.open .fold-btn .wrap > .cm-credit{display:no
   function go(){
     var folds=[].slice.call(document.querySelectorAll('.folds > section.fold')); if(!folds.length) return;
     var used={}, pool=[].slice.call(document.querySelectorAll('img[data-pic]:not([data-dup]),img.photo,#top .cg-bg img')).map(src).filter(Boolean);
+    /* the page's own photo list too: early on only one or two pictures may have an address, and every box got the same one (23 Dec 2026) */
+    var P=window.PHOTO||{},A=window.PHOTO_ALT||{};
+    Object.keys(P).forEach(function(k){if(/^https?:/.test(P[k])&&!/eating|food|picnic|toilet|queue|stall|truck/i.test(A[k]||''))pool.push(P[k]);});
     pool=pool.filter(function(s,i){return pool.indexOf(s)===i;});
     folds.forEach(function(f){var x=f.querySelector('.jk-ph'); if(x) used[x.getAttribute('src')]=1;});
     folds.forEach(function(f){
