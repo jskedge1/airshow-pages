@@ -19887,6 +19887,7 @@ body:not(nzx) .folds > section.fold.open .fold-btn .wrap > .cm-credit{display:no
 <script id="jk-foldboxes-js">
 /* a photo on each section box: the first photo inside that section, otherwise one of the page's own photos not used yet */
 (function(){
+  /* topic photos, made by tools-topic-photos.py */ var TOPIC={travel:'carpark',photo:'tripod',facilities:'shuttleworthfood',days:'calendar',timeline:'trolley',dayruns:'queue',stay:'campsite',help:'fence',matchcheck:'hurricanes',kids:'cockpit',scores:'barbus',compare:'static',watch:'crowd',flightline:'harvard',flights:'chipmunk'},topic=function(f){var t=TOPIC[(f.id||'').replace('f-','')];return t?'https://jskedge1.github.io/airshow-pages/camping-layout/img/'+(/^p-/.test(t)?'':'box-')+t+'.webp':null;};
   function src(im){var s=im&&(im.getAttribute('src')||im.getAttribute('data-src'));if(!s||!/^https?:/.test(s))return null;
     /* aircraft and crowd photos only, like the Duxford boxes: no food, picnic or facilities pictures */
     if(im.closest('section.fold[data-panel="facilities"],.food-main,.fimg,.busfig')||/eating|food|picnic|toilet|queue|stall|truck/i.test(im.alt||''))return null;
@@ -19899,10 +19900,10 @@ body:not(nzx) .folds > section.fold.open .fold-btn .wrap > .cm-credit{display:no
     folds.forEach(function(f){
       var w=f.querySelector('.fold-btn .wrap'); if(!w||w.querySelector('.jk-ph')) return;
       var own=[].slice.call(f.querySelectorAll('img.photo,img[data-pic]')).map(src).filter(function(s){return s&&!used[s];})[0];
-      var s=own||pool.filter(function(p){return !used[p];})[0]||pool[folds.indexOf(f)%Math.max(1,pool.length)]; if(!s) return;
+      var s=topic(f)||own||pool.filter(function(p){return !used[p];})[0]||pool[folds.indexOf(f)%Math.max(1,pool.length)]; if(!s) return;
       used[s]=1;
       var n=document.createElement('img'); n.className='jk-ph'; n.alt=''; n.setAttribute('aria-hidden','true'); n.loading='lazy'; n.decoding='async'; n.src=s;
-      w.insertBefore(n,w.firstChild);
+      w.insertBefore(n,w.firstChild);if(/box-map-/.test(n.src)){var c=document.createElement('span');c.className='cm-credit';c.style.cssText='position:absolute;right:8px;top:8px;bottom:auto;z-index:3;font:500 11px/1.2 Barlow,Arial,sans-serif;color:#fff;background:rgba(19,41,60,.8);padding:3px 7px;white-space:nowrap;pointer-events:none';c.textContent='© Esri, Maxar, Earthstar Geographics';w.appendChild(c);}
     });
   }
   if(document.readyState==='complete') setTimeout(go,200); else window.addEventListener('load',function(){setTimeout(go,200);});
