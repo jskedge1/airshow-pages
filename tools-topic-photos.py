@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Photos for the section boxes on the 12 feature show pages (Jack, 23 Dec 2026: they must suit the section and be from that show).
+"""Photos for the section boxes on the 12 feature show pages.
 
-Every photo below has something that says it is from that show: a caption naming it, or Chris Murgatroyd's folder name. No AI pictures.
-A section with no such photo yet gets a plain panel with its own symbol. To add one: put it in PHOTOS under the show, then run this again.
+Jack, 23 Dec 2026: they must suit the section and be from that show; where there is none, use what suits. So PHOTOS holds photos that are from the show
+(a caption or Chris Murgatroyd's folder name says so) and FILL holds photos that suit the section, for the gaps. Only the calendar on Pick your day is AI.
+To add a photo: put it in PHOTOS under the show, then run this again.
 A name starting 'keep:' uses the page's own file as it is, so the photographer's credit still shows.
 """
 import json
@@ -36,8 +37,29 @@ PHOTOS = {
         'overview': 'keep:p-5ce3c961d0bef3.webp', 'lineup': 'keep:p-7a769b4ddcae8c.webp', 'photo': 'keep:p-e7eaf6cb642900.webp'},
     'headcorn': {}, 'ayr': {}, 'clacton': {}, 'southport': {}, 'wales': {},
 }
-for show in 'ayr blackpool clacton southport wales'.split():  # each show's own seafront from above
+for show in 'ayr blackpool clacton southport wales'.split():  # each show's own seafront from above, whole and close up
     PHOTOS[show]['seafront'] = I + f'sf-map-{show}.webp'
+    PHOTOS[show]['watch'] = I + f'sf-map-{show}.webp'
+
+# photos that suit the section, for shows with none of their own
+FILL = {
+    'travel': 'home-img/day-07.webp', 'photo': I + 'box-src/tripod.jpg', 'watch': 'blog-img/crowd.jpg', 'facilities': 'food-img/food-stalls.webp',
+    'days': 'plan-2027-img/ai-plan.jpg', 'timeline': 'food-img/trolley-cool-box.webp', 'dayruns': 'blog-img/arrival.jpg',
+    'stay': 'camping-hub-img/hero-flyby.jpg', 'help': 'visitor-guides-img/safety-crowd-fence.webp', 'matchcheck': 'blog-img/crowdline.jpg',
+    'kids': 'home-img/v2/type-family.jpg', 'scores': 'home-img/day-11.webp', 'compare': 'visitor-guides-img/plan-static-display.webp',
+    'flights': I + '8827e3da8254277e.webp', 'ground': 'home-img/v2/day-static.jpg',
+}
+for show, more in {
+        'ayr': {'overview': 'keep:p-66031f822b3458.webp', 'lineup': I + 'p-76ec3c0913b40c.webp'},
+        'clacton': {'overview': I + 'p-76ec3c0913b40c.webp', 'lineup': I + 'p-510143e6da452a.webp', 'travel': 'visitor-guides-img/transport-greater-anglia.webp'},
+        'southport': {'overview': I + 'p-510143e6da452a.webp', 'lineup': I + 'p-e8e5ec33a6cf02.webp'},
+        'wales': {'overview': I + 'p-519a2419be8c6f.webp', 'lineup': I + 'p-7d1ea1f307c2eb.webp'},
+        'headcorn': {'overview': I + 'p-3d3e529171b795.webp', 'lineup': 'keep:p-89a4f39e67929e.webp', 'story': I + 'p-ead53e6b3012ce.webp'},
+        'midlands': {'story': 'keep:p-ca5be87ed27f64.webp'},
+        'gransden': {'matchcheck': I + 'p-5a5d5a25f17bb3.webp'}}.items():
+    PHOTOS[show] = {**more, **PHOTOS[show]}
+for show in PHOTOS:
+    PHOTOS[show] = {**FILL, **PHOTOS[show]}
 
 symbols = json.load(open(I + 'box-src/symbols.json'))
 symbols.update({  # these shared one 'i' symbol
@@ -62,9 +84,9 @@ for show, photos in PHOTOS.items():
         im = Image.open(src).convert('RGB')
         if 'sf-map-' in src:
             w, h = im.size
-            im = im.crop((int(w * .14), 0, int(w * .86), h))
+            im = im.crop((int(w * .14), 0, int(w * .86), h) if topic == 'seafront' else (int(w * .32), int(h * .22), int(w * .68), int(h * .72)))
         im.thumbnail((900, 900))
-        files[topic] = f"box-{show}-{topic}{'-map' if 'sf-map-' in src else ''}.webp"
+        files[topic] = f'box-{topic}.webp' if FILL.get(topic) == src else f"box-{show}-{topic}{'-map' if 'sf-map-' in src else ''}.webp"
         im.save(I + files[topic], quality=80, method=6)
     f = f'camping-layout/{show}.html'
     s = open(f, encoding='utf-8').read()
