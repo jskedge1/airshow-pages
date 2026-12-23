@@ -257,3 +257,27 @@
   s.async = true;
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* My admin pages (23 Dec 2026). app/admin-app.js makes them an app on a phone or iPad, and app/admin-bridge.js joins them into one admin.
+   Other pages load only the first, and only inside that app, to show a way back to the admin. A page opened out of sight by the bridge loads neither */
+(function(){
+  if(window.top !== window) return;
+  var base = (window.UKAG_SEARCH_BASE || 'https://jskedge1.github.io/airshow-pages/search/').replace(/search\/$/, '') + 'app/';
+  function add(file){ var s = document.createElement('script'); s.src = base + file; s.async = true; (document.head || document.documentElement).appendChild(s); }
+  var mine = /^\/(site-admin|team-admin|trader-admin|auth\/access-restricted)\/?$/.test(location.pathname);
+  var inApp = false; try{ inApp = sessionStorage.getItem('ukagAdminApp') === '1'; }catch(e){}
+  if(mine && !/^\/auth/.test(location.pathname)) add('admin-bridge.js?v=2');
+  if(mine || inApp) add('admin-app.js?v=2');
+})();
+
+/* A page in a tall box (see fit-frame.js) cannot scroll the site itself, so it asks: volunteer-uploads.js sends how far down its box to go (23 Dec 2026).
+   Only a box from my own pages that is on this page may ask */
+(function(){
+  if(window.top !== window) return;
+  window.addEventListener('message', function(e){
+    var m = e.data; if(e.origin !== 'https://jskedge1.github.io' || !m || m.source !== 'ukag-scroll' || !(m.y >= 0)) return;
+    var f = [].filter.call(document.querySelectorAll('iframe'), function(x){ return x.contentWindow === e.source; })[0]; if(!f) return;
+    var h = document.getElementById('ukag'), pin = h && /fixed|sticky/.test(getComputedStyle(h).position) ? h.offsetHeight : 0;
+    window.scrollTo(0, Math.max(0, f.getBoundingClientRect().top + window.pageYOffset + Math.min(m.y, f.offsetHeight) - pin - 16));
+  });
+})();

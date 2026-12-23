@@ -11,9 +11,9 @@ import { getCommand, hideForumItem, clearForumReports, sendMemberNotice, markRep
 import { getBoard, setPlanStatus, addPlan, addIdea, voteIdea, scheduleIdea, addLogEntry, setCheck, publishSite, unpublishSite } from 'backend/admin.web';
 import { getAdmin, approveTrader, sendBackTrader, setTraderStatus, markChecked } from 'backend/traders.web';
 import { getAdverts, acceptAdvert, declineAdvert, approveArtwork, askForChanges, resendEmail, sendPaymentLink, markPaidByHand } from 'backend/business.web';
-import { getTeamAdmin, decideTeamWork, setVolunteer, addTeamRequest, finishTeamRequest, moveTeamRequestUp, saveTeamNote } from 'backend/team.web';
+import { getTeamAdmin, decideTeamWork, addTeamRequest, finishTeamRequest, moveTeamRequestUp, saveTeamNote } from 'backend/team.web';
 import { adminOverview, adminAction } from 'backend/forum.web';
-import { getAdminHome, getMembersAdmin, sendGroupNotice, getInbox, getEmailLog, getForumAdmin, restoreForumItem, setForumBlocked, getHubAdmin, decideUpload, sendMemberMessage, getReportedChats, clearChatReported } from 'backend/hq.web';
+import { getAdminHome, getMembersAdmin, sendGroupNotice, getInbox, getEmailLog, getForumAdmin, restoreForumItem, setForumBlocked, getHubAdmin, decideUpload, sendMemberMessage, getMyChats, getMyChat, setMemberAge, setVolunteerSafely, getReportedChats, clearChatReported } from 'backend/hq.web';
 import { authentication } from 'wix-members-frontend';
 import wixLocation from 'wix-location-frontend';
 
@@ -36,6 +36,9 @@ const HQ = {
   // messages
   inbox: () => getInbox(),
   replied: (p) => markReplied(p),
+  myChats: () => getMyChats(),
+  myChat: (p) => getMyChat(p),
+  memberAge: (p) => setMemberAge(p),
   message: (p) => sendMemberMessage(p),
   groupNotice: (p) => sendGroupNotice(p),
   chatReports: () => getReportedChats(),
@@ -85,7 +88,7 @@ const TEAM = {
   admin: () => getTeamAdmin(),
   login: () => login(() => getTeamAdmin()),
   decide: (p) => decideTeamWork(p),
-  vol: (p) => setVolunteer(p),
+  vol: (p) => setVolunteerSafely(p),
   addReq: (p) => addTeamRequest(p),
   doneReq: (p) => finishTeamRequest(p),
   upReq: (p) => moveTeamRequestUp(p),

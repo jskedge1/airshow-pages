@@ -34,6 +34,9 @@ def common(s):
     s = re.sub(r'<div class="rib">.*?</div></div>\n', "", s, count=1, flags=re.S)
     s = re.sub(r'<meta name="claude:search" content="[^"]*">\n', "", s)
     s = s.replace(":root{color-scheme:light;", ":root,:host,.ae-body{color-scheme:light;", 1)
+    s = s.replace("{{MOTION_CSS}}", read("motion.css")).replace("{{MOTION_JS}}", read("motion.js"))
+    i = s.find("</style>")
+    s = s[:i] + read("brand.css") + s[i:]  # brand type and theme, last so it wins
     return s.replace("{{ARROW}}", ARROW).replace("{{DOWN}}", DOWN).replace("{{OUT}}", OUT)
 
 
@@ -110,6 +113,47 @@ def food():
     return out
 
 
+def guide(tpl, mapf, out_name):
+    """A planning guide page in the version B design, from <name>-template.html and <name>-map.json
+    (photo addresses, the page's seo block, its title and the shared scripts it loads)."""
+    import json
+    m = json.loads(read(mapf))
+    b = read("b-template.html")
+    css = b[b.find("<style>") + 7:b.find("/* radar map")]
+    s = common(read(tpl).replace("{{BCSS}}", css))
+    # the live page loads travel-choice.js from its scripts list, so the preview's inline copy is not needed
+    for k in ("{{TRAVEL_CHOICE_JS}}", "{{KIT_LINK_JS}}", "{{TRANSPORT_CLEAN_JS}}"):
+        s = s.replace(k, "")
+    s = re.sub(r"\{\{INLINE:[\w./-]+\}\}", "", s)  # the live page loads these files from its scripts list
+    s = re.sub(r"<title>.*?</title>", lambda _: "<title>" + m["title"] + "</title>", s, count=1, flags=re.S)
+    i = s.find("</head>")
+    s = s[:i] + m["seo"] + s[i:]
+    for k, v in m["images"].items():
+        s = s.replace(k, v)
+    if m.get("kit") and "ukag-kit-link" not in s:
+        s = s.replace("</main>", '<div style="margin:24px 0 48px"><ukag-kit-link data-list="%s"></ukag-kit-link></div>\n</main>' % m["kit"], 1)
+    scripts = [x for x in m["scripts"] if "mobile-look" not in x and "site-flow" not in x]
+    if "ukag-kit-link" in s and not any("kit-link" in x for x in scripts):
+        scripts.insert(0, GH + "kit-link.js")
+    i = s.rfind("</body>")
+    s = s[:i] + "".join('<script src="%s"%s></script>\n' % (x, "" if "kit-link" in x else " defer") for x in scripts) + s[i:]
+    if any("site-flow" in x for x in m["scripts"]):
+        s = s.rstrip("\n") + '\n<script src="' + GH + 'site-flow.js" defer></script>\n'
+    s = s.replace("<head>", "<head>\n<!-- Built by previews/version-b-src/build.py from %s. Edit the template and rebuild, not this file. -->" % tpl, 1)
+    assert "{{" not in s and 'src="img/' not in s, "relative photo left in " + tpl
+    out = ROOT / out_name
+    out.write_text(s, encoding="utf8")
+    return out
+
+
 if __name__ == "__main__":
-    for p in (campsite(), food()):
+    import json
+    done = [campsite(), food()]
+    for pg in json.loads(read("pages.json"))["pages"]:
+        k = pg["key"]
+        if not k or k == "food":
+            continue
+        if (HERE / (k + "-template.html")).exists() and (HERE / (k + "-map.json")).exists():
+            done.append(guide(k + "-template.html", k + "-map.json", pg["file"]))
+    for p in done:
         print("wrote", p.relative_to(ROOT))

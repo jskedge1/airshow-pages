@@ -64,7 +64,7 @@ test("every other HQ read and action refuses anyone who is not the admin, and ch
   put("ForumProfiles", [{ _id: "fp1", memberId: "m2", title: "Sam" }]);
   const before = JSON.stringify(world.tables);
   const calls = Object.keys(hq).filter((k) => k !== "getAdminHome");
-  assert.equal(calls.length, 12);
+  assert.equal(calls.length, 16);
   for (const name of calls) {
     world.member = null;
     bad(await hq[name]({ id: "u1", a: "live", memberId: "m2", blocked: true, audience: "all", heading: "Hi", kind: "thread" }), /Please log in first/);
@@ -77,7 +77,7 @@ test("every other HQ read and action refuses anyone who is not the admin, and ch
 test("the admin log in email comes from the Wix secret, and is not written in any HQ file", async () => {
   for (const f of ["velo/backend/hq.web.js", "admin/hq.html", "admin/hq.js", "velo/page-code/site-admin.js"]) {
     const src = readFileSync(join(repo, f), "utf8");
-    assert.doesNotMatch(src, /[\w.+-]+@(?!example\.com)[\w-]+\.[\w.]+/, `${f} has an email address in it`);
+    assert.doesNotMatch(src, /(?<![\w.+-])[\w.+-]+@(?!example\.com)[\w-]+\.[\w.]+/, `${f} has an email address in it`);
   }
   world.member = { _id: "j2", loginEmail: "Jack.Admin@Example.com" };
   world.admin = false;
@@ -340,8 +340,8 @@ test("the HQ escapes member text and only shows web pictures and links", () => {
 
 test("the HQ page loads its scripts in the order the Volunteers tab needs", () => {
   const html = read("admin/hq.html");
-  const order = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(order, ["../team-demo.js", "../team-api.js", "hq-demo.js", "hq.js", "../team-admin.js"]);
+  const order = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1].split("?")[0]);
+  assert.deepEqual(order, ["../team-demo.js", "../team-api.js", "hq-demo.js", "hq-more.js", "hq.js", "../team-more.js", "../team-admin.js"]);
   for (const id of ["locked", "lockMsg", "lockBtn", "adminView", "suList", "queue", "vols", "reqForm", "noteForm", "liveList", "log", "toast", "resetDemo"]) {
     assert.match(html, new RegExp(`id="${id}"`), `team-admin.js needs #${id}`);
   }
@@ -354,6 +354,7 @@ test("a message to one member lands in their chat with me, the way the site's ow
   asAdmin();
   const pat = "a1b2c3d4-0000-4000-8000-000000000001";
   put("Members/PrivateMembersData", [{ _id: pat, firstName: "Pat", lastName: "Example" }]);
+  put("MemberCare", [{ memberId: pat, age: "adult" }]);
   bad(await hq.sendMemberMessage({ memberId: pat, body: "" }), /Write the message first/);
   bad(await hq.sendMemberMessage({ memberId: "not-a-member", body: "Hello" }), /Pick who the message goes to/);
   bad(await hq.sendMemberMessage({ memberId: "a1b2c3d4-0000-4000-8000-000000000999", body: "Hello" }), /could not find that member/);
@@ -402,4 +403,120 @@ test("reported chats list both people and the last messages, and Dealt with clea
   assert.equal(list[0].messages.length, 2);
   good(await hq.clearChatReported({ chatId: "c1" }));
   assert.equal(good(await hq.getReportedChats()).length, 0);
+});
+
+/* ---------- two way chat, 18 and over only (22 Dec 2026) ---------- */
+
+const PAT = "a1b2c3d4-0000-4000-8000-000000000001";
+const KIM = "a1b2c3d4-0000-4000-8000-000000000002";
+const people = () => put("Members/PrivateMembersData", [{ _id: PAT, firstName: "Pat", lastName: "Example", loginEmail: "pat@example.com" }, { _id: KIM, firstName: "Kim", loginEmail: "kim@example.com" }]);
+const keyFor = (id) => ["jack", id].sort().join("|");
+
+test("nobody gets a private chat until they are marked 18 or over, and under 18s never do", async () => {
+  asAdmin();
+  people();
+  bad(await hq.sendMemberMessage({ memberId: PAT, body: "Hello Pat" }), /18 and over/);
+  good(await hq.setMemberAge({ memberId: PAT, age: "young" }));
+  bad(await hq.sendMemberMessage({ memberId: PAT, body: "Hello Pat" }), /under 18/);
+  assert.equal(rows("MemberMessages").length, 0);
+  assert.equal(rows("MemberChats").length, 0);
+  good(await hq.setMemberAge({ memberId: PAT, age: "adult" }));
+  assert.equal(rows("MemberCare").length, 1, "changing the mark does not add a second row");
+  const sent = good(await hq.sendMemberMessage({ memberId: PAT, body: "Hello Pat" }));
+  assert.equal(sent.message.body, "Hello Pat");
+  good(await hq.setMemberAge({ memberId: PAT, age: "" }));
+  bad(await hq.sendMemberMessage({ memberId: PAT, body: "Hello again" }), /18 and over/);
+  for (const age of ["18", null, undefined, true]) bad(await hq.setMemberAge({ memberId: PAT, age }), /Pick 18 or over/);
+  bad(await hq.setMemberAge({ memberId: "nope", age: "adult" }), /Pick a member/);
+});
+
+test("if the age cannot be read, or two marks disagree, the message is refused", async () => {
+  asAdmin();
+  people();
+  put("MemberCare", [{ memberId: PAT, age: "young" }, { memberId: PAT, age: "adult" }, { memberId: KIM, age: "adult" }]);
+  bad(await hq.sendMemberMessage({ memberId: PAT, body: "Hello Pat" }), /under 18/);
+  world.afterRead = (name) => { if (name === "MemberCare") throw new Error("down"); };
+  bad(await hq.sendMemberMessage({ memberId: KIM, body: "Hello Kim" }), /18 and over/);
+  assert.equal(rows("MemberMessages").length, 0);
+});
+
+test("the age question is the one message that can go to anyone, in fixed words, and not twice in a row", async () => {
+  asAdmin();
+  people();
+  good(await hq.sendMemberMessage({ memberId: PAT, ask: true, body: "my own words" }));
+  const [m] = rows("MemberMessages");
+  assert.match(m.body, /Are you 18 or over/);
+  assert.doesNotMatch(m.body, /my own words/);
+  bad(await hq.sendMemberMessage({ memberId: PAT, ask: true }), /already asked/);
+  bad(await hq.sendMemberMessage({ memberId: PAT, ask: "yes", body: "Hello" }), /18 and over/);
+});
+
+test("my chat list shows only my own chats, newest first, and never a chat between two members", async () => {
+  asAdmin();
+  people();
+  put("MemberCare", [{ memberId: KIM, age: "young" }]);
+  put("MemberChats", [
+    { _id: "c1", chatKey: keyFor(PAT), memberIds: ["jack", PAT].sort(), unreadFor: ["jack"], lastBody: "See you there", lastFrom: PAT, lastAt: daysAgo(2) },
+    { _id: "c2", chatKey: keyFor(KIM), memberIds: ["jack", KIM].sort(), unreadFor: [KIM], lastBody: "Thanks", lastFrom: "jack", lastAt: daysAgo(1) },
+    { _id: "c3", chatKey: [PAT, KIM].join("|"), memberIds: [PAT, KIM], unreadFor: [KIM], lastBody: "SECRET", lastFrom: PAT, lastAt: daysAgo(0) },
+    { _id: "c4", chatKey: keyFor("x"), memberIds: ["jack", "x"], hiddenFor: ["jack"], lastBody: "Hidden", lastFrom: "x", lastAt: daysAgo(0) }
+  ]);
+  const r = good(await hq.getMyChats());
+  assert.deepEqual(r.chats.map((c) => [c.name, c.unread, c.lastMine, c.age]), [["Kim", false, true, "young"], ["Pat Example", true, false, ""]]);
+  assert.doesNotMatch(JSON.stringify(r), /SECRET|Hidden/);
+});
+
+test("opening a chat shows both sides in order, marks it read, and pages back through older messages", async () => {
+  asAdmin();
+  people();
+  put("MemberChats", [{ _id: "c1", chatKey: keyFor(PAT), memberIds: ["jack", PAT].sort(), unreadFor: ["jack", PAT] }]);
+  put("MemberMessages", Array.from({ length: 45 }, (_, i) => ({ chatKey: keyFor(PAT), fromId: i % 2 ? "jack" : PAT, toId: i % 2 ? PAT : "jack", body: "m" + i, read: false, _createdDate: new Date(Date.now() - (45 - i) * 60000) })));
+  put("MemberMessages", [{ chatKey: [PAT, KIM].join("|"), fromId: PAT, toId: KIM, body: "SECRET" }]);
+  const a = good(await hq.getMyChat({ memberId: PAT }));
+  assert.equal(a.name, "Pat Example");
+  assert.equal(a.messages.length, 40);
+  assert.equal(a.more, true);
+  assert.equal(a.messages[39].body, "m44");
+  assert.equal(a.messages[39].mine, false);
+  assert.deepEqual(rows("MemberChats")[0].unreadFor, [PAT], "only my own unread mark goes");
+  assert.equal(rows("MemberMessages").filter((m) => m.read && m.toId !== "jack").length, 0);
+  const b = good(await hq.getMyChat({ memberId: PAT, before: a.messages[0].at }));
+  assert.deepEqual(b.messages.map((m) => m.body), ["m0", "m1", "m2", "m3", "m4"]);
+  assert.equal(b.more, false);
+  assert.doesNotMatch(JSON.stringify([a, b]), /SECRET/);
+  bad(await hq.getMyChat({ memberId: "jack" }), /Pick who/);
+});
+
+test("marking someone under 18 blocks them in the forum, pauses volunteering and keeps chat shut", async () => {
+  asAdmin();
+  people();
+  put("ForumProfiles", [{ _id: "fp", memberId: PAT, title: "Pat", blocked: false }]);
+  put("TeamVolunteers", [{ _id: "v1", memberId: PAT, name: "Pat", status: "active" }]);
+  good(await hq.setMemberAge({ memberId: PAT, age: "young" }));
+  assert.equal(rows("ForumProfiles")[0].blocked, true);
+  assert.equal(rows("TeamVolunteers")[0].status, "paused");
+  bad(await hq.setVolunteerSafely({ id: PAT, a: "on" }), /18 or over/);
+  bad(await hq.sendMemberMessage({ memberId: PAT, body: "Hello" }), /under 18/);
+});
+
+test("a volunteer is only switched on once marked 18 or over", async () => {
+  asAdmin();
+  people();
+  put("TeamVolunteers", [{ _id: "v1", memberId: PAT, name: "Pat", status: "waiting", joined: new Date() }]);
+  bad(await hq.setVolunteerSafely({ id: PAT, a: "on" }), /mark their age first/);
+  assert.equal(rows("TeamVolunteers")[0].status, "waiting");
+  good(await hq.setMemberAge({ memberId: PAT, age: "adult" }));
+  good(await hq.setVolunteerSafely({ id: PAT, a: "on" }));
+  assert.equal(rows("TeamVolunteers")[0].status, "active");
+});
+
+test("the admin link only passes on admin work, and only between the site and the admin box", async () => {
+  const src = await (await import("node:fs/promises")).readFile(new URL("../../app/admin-bridge.js", import.meta.url), "utf8");
+  const may = [...src.matchAll(/may:'([^']+)'/g)].flatMap((m) => m[1].split(" "));
+  assert.ok(may.length > 25);
+  ["deleteOwnPost", "logout", "login", "saveMyProfile", "blockMember", "publish", "unpublish"].forEach((a) => assert.ok(!may.includes(a), a));
+  assert.ok(src.includes("e.origin===BOX&&") && src.includes("window.top!==window"));
+  assert.ok(!/postMessage\([^;]*['"]\*['"]\)/.test(src), "never posts to any address");
+  const far = await (await import("node:fs/promises")).readFile(new URL("../../admin/bridge.html", import.meta.url), "utf8");
+  assert.ok(far.includes("e.source===top&&e.origin===SITE") && !/['"]\*['"]/.test(far));
 });

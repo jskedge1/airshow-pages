@@ -34,7 +34,7 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 | Trader admin, Jack only (Wix page /trader-admin, members only, page code velo/page-code/trader-admin.js) | https://jskedge1.github.io/airshow-pages/traders/admin.html |
 | Site Admin HQ, Jack only (Wix page /site-admin, members only, page code velo/page-code/site-admin.js; backend velo/backend/hq.web.js) | https://jskedge1.github.io/airshow-pages/admin/hq.html |
 | Admin board, Jack only (Wix page /site-admin?view=board, members only, page code velo/page-code/site-admin.js) | https://jskedge1.github.io/airshow-pages/admin/board.html |
-| Command Centre, Jack only (Wix page /site-admin?view=command, members only, page code velo/page-code/site-admin.js) | https://jskedge1.github.io/airshow-pages/admin/command.html |
+| Opens the control room through the older Wix connection (was the Command Centre until 22 Dec 2026; Wix page /site-admin, members only) | https://jskedge1.github.io/airshow-pages/admin/command.html |
 | Privacy, cookies and terms (Wix page /policies, linked from the footer). Six policies in one tabbed page in the original Our Policies design (banner photos in policies-img/), built from the text files in policies-src/ by tools-policies.py. The same text is in the CMS collection "UK Air Show Guide Policy's" for the /ourpolicys list page, so change both. | https://jskedge1.github.io/airshow-pages/policies.html |
 | Train to Clacton, Greater Anglia train route page (Wix page /train-to-clacton, hidden from the menu; opened by the "Train route details" button in the Clacton page's By train topic; built from train-routes-src/) | https://jskedge1.github.io/airshow-pages/train-routes/clacton.html |
 | Clacton by Road, road map and car park page (Wix page /clacton-by-road, hidden from the menu; opened by the "Road map and car parks" button in the Clacton page's Driving to Clacton topic; built in a Claude session from the Clacton by-road preview) | https://jskedge1.github.io/airshow-pages/road-routes/clacton.html |
@@ -52,7 +52,7 @@ Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page
 | Nikon D500 3D Camera Guide (shown inside the Airshow Photography Hub since 30 Oct 2026: the full width "Nikon D500 3D camera guide" tile opens it in a frame on the hub's own page, `d500View()` in photography-hub.html; the page sends its height and its Back to the hub clicks to the hub with postMessage. No Wix page of its own, so links.js keeps it live:false). 3D camera built with three.js from jsDelivr, every control clickable with airshow settings, set up checklist and settings by aircraft | https://jskedge1.github.io/airshow-pages/nikon-d500.html |
 | 3D camera guides (19 Nov 2026): one page with a camera picker for eleven bodies (Canon 90D, R7, R5 Mark II; Nikon D500, D7500, Z6III, Z8; Sony A6700; Fujifilm X-H2S; OM System OM-1 Mark II; Panasonic G9 II). Plain unbranded 3D bodies built from each camera's size, every control placed where it sits on the real camera, with airshow advice, a ten step set up tour per camera and settings by aircraft. Opens inside the Airshow Photography Hub from the full width tile (replacing the D500 only guide there); #camera-id or ?camera=id picks a camera. Source data and engine in this repo's history; built as one file | https://jskedge1.github.io/airshow-pages/camera-guides.html |
 | Overseas Visitors Hub (20 Dec 2026, rebuilt the same evening in the clean white feature page look after a council review): UK entry rules from GOV.UK (ETA, visas, border, customs, laws, driving, NHS, help numbers, leaving for Europe and EES), a tap to explain glossary, the big shows (RIAT, Cosford, Duxford) with travel and hotels plus every other featured show, an arrivals board of 16 airports, Eurostar, Le Shuttle and 11 ferry ports, a route finder with live National Rail links (station codes) and Google Maps, fares with a £, € and $ switch and a checked date per tab, show day cards, Heading home advice that never gives a clock time (leave before the rush wording only), If things go wrong cards, a six stop trip planner and FAQs. All words, routes and fares live in `overseas-data.js` (the second block at the end holds the 20 Dec additions). No Wix page yet (planned /overseas-visitors); links.js has it live:false, so flipping it to live:true adds it to the link band on every page that loads links.js | https://jskedge1.github.io/airshow-pages/overseas-visitors.html |
-| Food and drink at airshows (planning guide, Wix page /foodanddrinkatairshows). Since 22 Dec 2026 in the version B design (square corners, structured grid, navy, teal and red), built by `previews/version-b-src/build.py` from `food-template.html`, so edit the template and rebuild, not this file. The Stonehenge Campsite RIAT page is in the same design: that script writes it to `previews/big-guide-to-riat-src/version-b/`, which golive.py uses in place of the preview build's page | https://jskedge1.github.io/airshow-pages/food-and-drink.html |
+| Planning your visit guides in the version B design (23 Dec 2026): the visitor planning guides hub and every guide in the Plan your day journey (your first airshow, which show, plan 2027, budget, getting there, public transport, places to stay, camping at airshows, the night before, what to pack, security, where to watch, on the day, food and drink, safety, weather, calm visit, getting home) plus the rainy day plan and questions and answers, and the Stonehenge Campsite RIAT page. All are built by `previews/version-b-src/build.py` from `<key>-template.html` and `<key>-map.json` there; `pages.json` lists the pages and their Wix addresses, and the shared look is `b-template.html` (styles), `motion.css` and `motion.js` (animations, hover) and `brand.css` (bold Barlow headings, red triangle marks, teal rules). Edit the templates and rebuild, not the built pages. questions-and-answers.html now comes from `qa-template.html`, so qa-src/ no longer builds the live page. The Stonehenge Campsite page goes through `previews/big-guide-to-riat-src/golive.py`, which uses `version-b/` pages in place of the preview build's. Public transport (`publictransport-template.html`) is built the same way since 23 Dec 2026; see the note further down. | https://jskedge1.github.io/airshow-pages/visitor-planning-guides.html |
 | Planning guide 1, Which airshow suits you? (Wix page /first-airshow-which-show) | https://jskedge1.github.io/airshow-pages/first-airshow-which-show.html |
 | Which airshow suits your family? Seven question quiz with show picks (no Wix page yet; Cosford photo in family-quiz-img/) | https://jskedge1.github.io/airshow-pages/family-airshow-quiz.html |
 | Planning guide 2, Getting there (Wix page /first-airshow-getting-there) | https://jskedge1.github.io/airshow-pages/first-airshow-getting-there.html |
@@ -147,7 +147,7 @@ Every task adds a row to AdminLog for each change. Pull with rebase before pushi
 It is on Airshows on a Budget (open, in Getting there for less), Getting there (open, above Park and ride), Public Transport (open, first thing in Good to know, added by `layouts-pt/pt.js`) and the Getting There section of the twelve feature show pages in `camping-layout/` (folded, above the travel notice). The script tag is the last line of each show page file. Edit the words in the `SIDES` and `PICKS` lists at the top of the script and every page follows.
 
 Airshows on a Budget (`airshows-on-a-budget.html`, Wix page /airshows-on-a-budget, shown from this repo) has the transport look since 13 Dec 2026: a line of six numbered stops as the jump bar with a "Your day" strip that follows the planner, a "Where the savings are" board, a planner that takes a car cost and a public transport fare and says which is cheaper for the group, and the box above.
-Do not rebuild `public-transport.html` with `public-transport-src/build.py` without checking first: the live page carries a type pass (12 Dec 2026) that the source does not, so small changes go into the page and `layouts-pt/pt.js` together.
+Since 23 Dec 2026 `public-transport.html` is built in the version B design from `previews/version-b-src/publictransport-template.html` (with `publictransport-map.json`) by `python3 previews/version-b-src/build.py`, like the other Planning your visit guides. Do not rebuild it with `public-transport-src/build.py`, which still makes the old design; change the template and run build.py instead. The page still loads journey-planner.js, transport-times.js, bus-routes.js and travel-choice.js from the repository, and its show and route data inside the template came from the old page, so new bus routes or show topics have to be added to the template by hand.
 
 ## Train and bus times (29 Oct 2026)
 
@@ -673,7 +673,7 @@ Service numbers come from the National Express timetables current in November 20
 
 ## Command Centre (2 Nov 2026)
 
-`admin/command.html` is Jack's HUD command centre for the whole site: Overview (radar, alerts, headline numbers),
+Replaced on 22 Dec 2026 by the control room below (the old screen: `git show 5e959dd:admin/command.html`). `admin/command.html` was Jack's HUD command centre for the whole site: Overview (radar, alerts, headline numbers),
 Site traffic (Wix Analytics, 30 days), Airshow Hub (members, trips, must see, send a notice to every member),
 Traders (founding places, queue with Approve and Send back, plans, stalls, shows), Forum (profiles, posts, groups,
 reported items with Hide and Keep), All pages (every live page with desktop, phone and tablet checks, plus every
@@ -686,13 +686,13 @@ Traffic needs the `ukagApiKey` secret with Site Analytics read access. Opened on
 
 ## Site Admin HQ (15 Dec 2026)
 
-`admin/hq.html` is Jack's one admin page for the whole site, in the UK Airshow Guide design. Tabs: Home (everything
-waiting for Jack, sign ups, visits, newest members and forum posts), Members (every member, sign ups each week, which
+`admin/hq.html` is Jack's one admin page for the whole site, in the UK Airshow Guide design. Pages in the side menu: Today (one list of everything
+waiting for Jack, next shows, sign ups, visits, newest members and forum posts), Members (every member, sign ups each week, which
 parts each member uses), Messages (contact inbox, reported chats, message one member, notice to a group), Emails
 (business emails that failed, stuck or were held, with Send again; volunteer emails), Forum (moderation queue, threads,
 block and unblock, photos), Volunteers (the Team Admin, same ids as before), Traders (applications, advert bookings,
 payments, every trader), Airshow Hub (programme photos waiting, trips, groups, crowd reports), Pages (editors, Wix
-links, publishing, page checks, Not Live Yet) and Board (plans, ideas, log).
+links, publishing, page checks, Not live yet) and Plans and log.
 It shows on the hidden, members only Wix page /site-admin. The page code `velo/page-code/site-admin.js` points html1
 at `admin/hq.html` and routes its messages (source `ukag-hq`, plus `ukag-team` for the Volunteers tab) to
 `velo/backend/hq.web.js` and the existing web modules (command, admin, traders, business, team, forum).
@@ -701,6 +701,52 @@ Wix secret `adminLoginEmail`; no email is written in the code). Scripts: `admin/
 `admin/hq-demo.js` answers with made up example people when the page is opened outside Wix. Tests:
 `velo/tests/hq.test.mjs`. Add `#members`, `#forum` and so on to the address to open a tab.
 From forum.web.js the page code imports only adminOverview and adminAction, the same two the forum page uses. Private messages to one member and reported chats are handled in hq.web.js (sendMemberMessage, getReportedChats, clearChatReported), writing MemberChats and MemberMessages the way the site's own messaging stores them: chatKey is the two member ids in order joined by |, the chat title is "Name and Name", each message title is "Name to Name".
+
+Control room look (22 Dec 2026): navy side menu, white pages, thin ruled boxes. The styles are in `admin/hq.css` (raise the
+`?v=` numbers in hq.html when hq.css, hq.js or hq-demo.js change). Nothing changed in Wix: same page code, same actions.
+- Today is drawn by hq.js (`todayItems`, `drawToday`) from the same loaders the other pages use. Each loader reports to
+  `checked()`. A part that does not answer is named on the page with Try again, so Today never says all clear about something it
+  could not read. Traders and programme photos are only read when `home` says something is waiting there.
+- "Put it off" is saved in that browser only (localStorage `ukagHqLater`). Late is 12 hours for a report, 2 days for a person,
+  5 days for a decision (`LATE`).
+- Next shows reads the dates from `uk-airshow-calendar.html`, so they change when the calendar does.
+- The Wix box is 1000px high and scrolls inside, so do not add fit-frame.js: the menu would no longer stay on screen.
+  Messages show beside the last tap (`--tap`), because the bottom of the box can be off a laptop screen.
+- `/team-admin` has the same look since 23 Dec 2026: `team-admin.html` uses `admin/hq.css`, and `team-more.js` adds Profiles and uploads (every upload
+  each volunteer has sent), Show cover (against the dates in `uk-airshow-calendar.html`), Numbers, and ready written notes. It reads the same
+  answers as `team-admin.js` and needs no Wix change. Do not add fit-frame.js here either.
+- Volunteer Hub (new look 23 Dec 2026): `volunteer-hub.html` is drawn by `volunteer-uploads.js` with `volunteer-uploads.css`. Same questions to the same Wix
+  page code as before. Best place, credit, captions and the terms agreement go in a `Details` list at the end of the text. The page asks the site to scroll
+  with a `ukag-scroll` message, handled at the end of `search/header-search.js`. The page before is `backups/volunteer-hub-old.html` with `volunteer-hub.js`.
+- One admin for everything (23 Dec 2026): `/site-admin` holds all 22 sections of the design preview. `app/admin-bridge.js` runs on the Wix page, opens
+  `/team-admin`, `/trader-admin` and `/community-forum` out of sight (with `?stay=1`), swaps their box for `admin/bridge.html`, and passes questions to
+  their page code. So members, chats, moderation, volunteers, traders, adverts, payments and failed emails work with no Wix change. Only the actions
+  listed in PAGES are passed on, only for the admin box, and only after the site has said the account is the admin. Each backend still checks every
+  request. `OTHER` in `admin/hq.js` turns the answers into the shapes the pages expect.
+- `/team-admin` and `/trader-admin` now open the same section of `/site-admin`. Add `?stay=1` to open the old page. If the bridge ever fails, that still works.
+- `admin/hq-more.js` draws matching, jobs, calendar, show day, facts, reports, money, health, automations, website drafts, log, access and settings. My own
+  lists are kept in localStorage `ukagDesk` on ukairshowguide.co.uk, on each device. They change nothing on the website. Drafts have a Copy for Claude button.
+- Still needs `velo/backend/hq.web.js` in Wix: programme photos, notices to one group, restoring hidden posts, forum bans, and the full member list with emails.
+- My admin as an app (23 Dec 2026): `app/admin-app.js` with `app/admin.webmanifest` and the icons, loaded by `search/header-search.js` on `/site-admin`,
+  `/team-admin`, `/trader-admin` and the log in page only. Add `/site-admin` to the home screen and it opens full screen without the website header and
+  footer. It uses the site's own log in and holds no data. Today checks again every 2 minutes (`feed` in `admin/hq.js`) and the volunteer page every
+  minute (`feed` in `team-more.js`), both only while on screen. Corners on the admin pages are square.
+- Found 22 Dec 2026: the live /site-admin page code is still the November one. It loads `admin/command.html` and only answers
+  `ukag-command` and `ukag-admin`, and `hq.web.js` has never been in Wix. So `admin/command.html` now opens `hq.html?via=command`, and
+  hq.js (`older()`, `READ`) turns the one old read into the answers its pages need. In that mode Members, Volunteers, Emails, adverts,
+  reported chats, held posts and programme photos are left out, and Today says so. Pasting `velo/page-code/site-admin.js` and
+  `velo/backend/hq.web.js` into Wix switches everything on, with no change here.
+
+Two way chat (22 Dec 2026): the Messages page shows the private chats Jack's own account is in (`getMyChats`, `getMyChat`) and answers
+them (`sendMemberMessage`), using the same MemberChats and MemberMessages the forum chat uses. Chats between other members are never read,
+except the last messages of a reported chat, as before.
+- Accounts are for 18 and over (23 Dec 2026; joining asks first, in my-profile.html and forum-live.js). Jack marks a member "adult" or "young" in
+  a chat (`setMemberAge`, kept in the `MemberCare` collection, every permission Admin). sendMemberMessage and `setVolunteerSafely` refuse
+  anyone not marked "adult", including when the mark cannot be read. "young" also blocks their forum profile and pauses volunteering. The one
+  exception is `ask: true`, a fixed message that asks if they are 18 or over.
+- Going live needs one new backend file, `velo/backend/hq.web.js`, and the page code of /site-admin (`velo/page-code/site-admin.js`), then publish,
+  then merge the pages here. The live `profile.web.js` is newer than the copy here (it holds the chat functions), so never paste the one
+  in this repository over it. Until then the admin says the Wix half is not in (it knows by "Unknown request.").
 
 ## London stations on every train page (3 Nov 2026)
 

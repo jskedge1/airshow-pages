@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rainy day plan, version B</title>
+<meta name="claude:search" content="A preview redesign of the UK airshow guide's rainy day plan page in the square-cornered version B design. It explains why rain alone rarely stops the flying while low cloud and visibility change the show, and what usually happens to tickets and refunds. Visitors pick their forecast to see what to expect and tick off what to pack in a side panel, then read tips on wet weather clothing, children, indoor areas at museum shows, cameras, muddy car parks and camping in the rain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+{{BCSS}}
+/* rainy day plan page */
+.who .tag{font-size:15px;color:var(--mute)}
+.hero .sub{margin-top:10px;font-size:20px;font-weight:500;color:var(--teal-ink);line-height:1.3}
+.lead b{color:var(--ink);font-weight:600}
+.hero .kf dd{font-size:20px}
+.hero .acts .b{flex:1 1 180px;gap:12px;padding:0 14px}
+@media(max-width:672px){.hero .kf dd{font-size:18px}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:32px;align-items:start}
+.two img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.two.rev>figure{order:-1}
+@media(max-width:860px){.two{grid-template-columns:1fr}.two.rev>figure{order:0}}
+figure{margin:0}
+.cap{margin-top:8px;font-size:15px;color:var(--mute)}
+.txt b{color:var(--ink)}
+/* the stand-out line */
+.say{margin-top:32px;background:var(--navy);color:#C9D6DF;padding:28px 32px;box-shadow:inset 6px 0 0 var(--red);font-size:clamp(24px,2.4vw,32px);line-height:1.3;font-weight:300}
+.say b{display:block;color:#fff;font-weight:500}
+@media(max-width:672px){.say{padding:22px 20px}}
+/* display shapes */
+.s>.st{margin-top:8px;font-size:19px;font-weight:500;color:var(--teal-ink);line-height:1.35;max-width:60ch}
+.lead2{margin-top:48px;font-size:20px;font-weight:600;color:var(--ink)}
+.shp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:16px}
+.shp .tile{padding:0 0 18px}
+.shp svg{display:block;width:100%;height:auto;background:#E3EAEF}
+.shp h3,.shp p{padding:0 16px}
+.shp h3{margin-top:14px}
+.shp p{margin-top:6px;font-size:16px;color:var(--ink)}
+.shp .ck{display:inline-block;font-size:13px;font-weight:600;color:#fff;padding:2px 8px;margin:14px 16px 0}
+@media(max-width:860px){.shp{grid-template-columns:1fr}.shp .tile{display:grid;grid-template-columns:200px minmax(0,1fr);padding:0;align-items:start}.shp .tile>div{padding-bottom:16px}.shp .ck{margin-top:14px}}
+@media(max-width:520px){.shp .tile{grid-template-columns:1fr}}
+/* forecast */
+.wxs{margin-top:32px}
+.sw svg{width:20px;height:20px}
+@media(max-width:520px){#wsw{display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:1px;background:var(--navy);box-shadow:none}#wsw button{background:#fff;box-shadow:none;padding:0 10px}#wsw button[aria-pressed=true]{background:var(--navy)}}
+.wxp{margin-top:16px}
+.vd{background:var(--navy);color:#B9C6D0;padding:20px 24px;box-shadow:inset 6px 0 0 var(--c)}
+.vd .lv{font-size:15px}
+.vd h3{color:#fff;font-size:clamp(26px,2.6vw,34px);font-weight:300;line-height:1.2;margin-top:4px}
+.vd h3 em{font-style:normal;color:var(--c);font-weight:500}
+.vd .hl{margin:10px 0 0}
+.wxp .cols{margin-top:24px}
+.pk{background:var(--l1);padding:20px 16px 12px}
+.pk h4{font-size:18px;color:var(--ink);font-weight:600}
+.pk ul,.ls{list-style:none;padding:0;margin:12px 0 0}
+.pk li,.ls li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);line-height:1.4}
+.pk li svg,.ls li svg{width:18px;height:18px;margin-top:2px;color:var(--teal-ink)}
+.tip{margin-top:24px;padding:16px 18px;background:var(--l1);box-shadow:inset 4px 0 0 var(--teal-ink);color:var(--ink)}
+.tip b{font-weight:700}
+.side{margin-top:16px;font-weight:600;color:var(--teal-ink)}
+@media(max-width:1056px){.side{display:none}}
+/* steps and terms */
+.stp{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line)}
+.stp li{padding:16px 0;border-bottom:1px solid var(--line)}
+.stp b{display:block;font-size:18px;color:var(--ink);font-weight:600}
+.stp p{margin-top:4px}
+.stp li.key{background:#E1F4F3;padding:16px;box-shadow:inset 4px 0 0 var(--teal-ink)}
+.stp li.key b::after{content:"My advice";margin-left:10px;font-size:13px;font-weight:600;background:var(--teal-ink);color:#fff;padding:2px 8px;vertical-align:2px;white-space:nowrap}
+.s h3.sh{margin-top:40px}
+.sl.terms{margin-top:16px}
+.sl.terms div{padding-inline:12px}
+.nt2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:24px}
+.nt2 .note{margin-top:0}
+@media(max-width:860px){.nt2{grid-template-columns:1fr;gap:16px}}
+/* checklist */
+.chk small{display:block;font-size:15px;color:var(--mute);margin-top:2px}
+.chk input:checked+span small{color:var(--teal-ink)}
+.chkf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:12px}
+.chkf p{font-weight:600;color:var(--teal-ink)}
+.lnk{font:600 15px "Barlow",sans-serif;background:none;border:0;padding:0;min-height:40px;color:var(--teal-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* transport look for the car park steps */
+#mud .tbd{margin-top:32px;background:var(--l1);border:1px solid var(--line)}
+#mud .tbh{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--navy);margin:-1px -1px 0;color:#B9C6D0;font-size:15px}
+#mud .tbh b{color:#fff;font-size:19px;font-weight:600}
+#mud .tbh .mk{width:40px;height:34px;display:grid;place-items:center;font-weight:700}
+#mud .tbh em{margin-left:auto;font-style:normal;color:var(--teal);font-weight:600}
+#mud .tbd .stp{margin:0;border-top:0;counter-reset:st}
+#mud .tbd .stp li{position:relative;padding:14px 16px 14px 64px;border-bottom:1px solid var(--line);color:var(--body)}
+#mud .tbd .stp li:last-child{border-bottom:0}
+#mud .tbd .stp li::before{counter-increment:st;content:counter(st);position:absolute;left:16px;top:14px;width:34px;height:28px;display:grid;place-items:center;background:#1D70B8;color:#fff;font-weight:700}
+#mud .tbd .stp b{color:var(--ink)}
+#mud .tbd .stp p{color:var(--body)}
+#mud .tbd .stp li.key{background:#fff;box-shadow:inset 4px 0 0 var(--teal)}
+#mud .tbd .stp li.key::before{background:var(--teal);color:#06111A}
+#mud .tbd .stp li.key b::after{background:var(--teal);color:#06111A}
+/* kids, indoors, camera, camping tiles */
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.tiles.t2,.tiles.t3{grid-template-columns:1fr}}
+.tile.nv{background:var(--navy);color:#C9D6DF}
+.tile.nv h3{color:#fff}
+.tile.nv li{color:#fff;border-top-color:#2A4458}
+.tile.nv li svg{color:var(--teal)}
+.tiles.t3 .tile p,.tiles.t4 .tile p{margin-top:8px;font-size:16px}
+.tile .mt{display:inline-block;font-size:13px;font-weight:600;background:var(--teal-ink);color:#fff;padding:2px 8px;margin-bottom:10px}
+.tile h3 a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.tile h3 a svg{width:16px;height:16px;color:var(--red);transition:transform .2s}
+
+.tile h3 a:hover svg{transform:translateX(4px)}
+.pc .tile.no li svg{color:var(--red)}
+.pc .tile h3{display:flex;align-items:center;gap:10px}
+.pc .tile h3 i{width:14px;height:14px;display:inline-block}
+/* side panel */
+.kit .cab{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:16px 20px 0}
+.cab button{all:unset;cursor:pointer;display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:10px 12px;background:var(--l1);align-items:start}
+
+.cab button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.cab button i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-s);margin-top:3px}
+.cab button[aria-pressed=true]{background:#E1F4F3}
+.cab button[aria-pressed=true] i{box-shadow:inset 0 0 0 5px var(--teal-ink)}
+.cab b{display:block;color:var(--ink);font-weight:600;font-size:16px;line-height:1.3}
+.kvd{margin:16px 20px 0;padding:12px 14px;background:var(--l1);box-shadow:inset 4px 0 0 var(--c,var(--teal-ink))}
+.kvd span{display:block;font-size:14px;color:var(--mute)}
+.kvd b{display:block;font-size:20px;color:var(--ink);font-weight:600;line-height:1.25}
+.kit .prog{margin:16px 20px 0}
+.kl{padding:10px 20px 0;display:grid;gap:2px}
+.kl label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:10px 12px;background:var(--l1);cursor:pointer;font-size:15px;color:var(--ink);line-height:1.35;transition:background .2s}
+
+.kl input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--teal-ink)}
+.kl input:checked+span{color:var(--teal-ink);font-weight:600}
+.cnote{padding:12px 20px 16px;font-size:14px;color:var(--mute);line-height:1.45}
+.cnote a{color:var(--teal-ink);font-weight:600}
+.kit .go{padding:0 20px 20px}
+.kit .go .b{width:100%}
+@media(max-width:1056px){.kit .cab{display:none}}
+/* closing band */
+.view{background:var(--navy);color:#C9D6DF}
+.view .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;padding-block:64px}
+.view h2{color:#fff;font-size:clamp(28px,3vw,40px);line-height:1.2;font-weight:300}
+.view p{margin-top:14px;font-size:18px}
+.view p b{color:#fff;font-weight:500}
+.view .acts{display:flex;flex-wrap:wrap;gap:1px;margin-top:28px}
+.view .acts .b{flex:1 1 220px}
+.view h3{color:#fff;font-size:20px;font-weight:600;margin-bottom:12px}
+.ul{list-style:none;margin:0;padding:0;border-top:1px solid #2A4458}
+.ul a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 0;border-bottom:1px solid #2A4458;color:#fff;text-decoration:none;font-size:18px}
+.ul a svg{width:18px;height:18px;flex:none;color:var(--teal);transition:transform .2s}
+
+.ul a:hover svg{transform:translateX(4px)}
+@media(max-width:860px){.view .w{grid-template-columns:1fr;gap:40px;padding-block:48px}}
+@media(max-width:672px){.rib span{display:none}}
+</style>
+</head>
+<body>
+<div class="rib"><div class="w"><a href="index.html">All designs</a><span>Preview: rainy day plan in the version B design</span><a href="food-and-drink.html">Food and drink</a></div></div>
+
+<section class="hero" aria-label="Rainy day plan">
+  <div class="ph">
+    <img src="img/rainy/b17-grey-cloud.jpg" alt="A B-17 Flying Fortress flying under heavy grey cloud">
+    <p><a href="https://www.ukairshowguide.co.uk/">Home</a> / <a href="https://www.ukairshowguide.co.uk/planning-your-first-airshow">Planning your first airshow</a> / Rainy day plan</p>
+  </div>
+  <div class="pn">
+    <div class="who"><p class="tag">Planning guide</p></div>
+    <div>
+      <h1>Rainy day plan</h1>
+      <p class="sub">Staying dry and still seeing the flying</p>
+      <p class="lead" style="margin-top:14px">I have sat through plenty of wet airshows, and some of them were among my favourites. <b>A grey, drizzly day very rarely stops a show, so pack for rain, set off anyway and make a plan for the quiet bits.</b></p>
+    </div>
+    <dl class="kf" aria-label="Key details">
+      <div><dt>What matters most</dt><dd>Cloud base and visibility</dd></div>
+      <div><dt>Rain alone</dt><dd>Rarely stops the flying</dd></div>
+      <div><dt>Refunds</dt><dd><b>Usually none if the show opens</b></dd></div>
+      <div><dt>My advice</dt><dd>Pack for rain, go anyway</dd></div>
+    </dl>
+    <div class="acts">
+      <a class="b pri" href="#fly">Will it still fly? {{ARROW}}</a>
+      <a class="b ter" href="#forecast">What's the forecast? {{DOWN}}</a>
+      <a class="b sec" href="#tickets">Refunds and tickets {{ARROW}}</a>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="On this page"><div class="w">
+  <a href="#fly">Will it fly</a><a href="#forecast">The forecast</a><a href="#tickets">Refunds</a><a href="#wear">Wear and pack</a><a href="#kids">Kids</a><a href="#indoors">Indoors</a><a href="#camera">Your camera</a><a href="#mud">Muddy car parks</a><a href="#camping">Camping</a>
+</div></nav>
+
+<div class="w pg">
+<main>
+  <section class="s" id="fly">
+    <h2>Will it still fly?</h2>
+    <p class="in">This is the question I get asked more than any other. Most of the time the answer is yes.</p>
+    <p class="say">Rain is a nuisance. <b>Low cloud and poor visibility are what change the show.</b></p>
+    <div class="two">
+      <div class="txt">
+        <p>Pilots can fly in rain. <b>What they look at is how high the cloud is and how far they can see.</b> A shower that passes through in twenty minutes barely changes anything, while a steady layer of low grey cloud with murky visibility can keep the fast jets on the ground even if it isn't actually raining.</p>
+      </div>
+      <figure><img class="zm" src="img/rainy/jet-grey-cloud.jpg" alt="A fast jet banking hard in front of thick grey and white cloud" loading="lazy"><figcaption class="cap">Grey skies, still flying. The jets just stay lower.</figcaption></figure>
+    </div>
+    <p class="lead2">The display teams have a plan for this.</p>
+    <div class="shp">
+      <div class="tile">
+        <svg viewBox="0 0 240 120" role="img" aria-label="Cloud high above, the display path climbs into a full loop"><path fill="#A7B4BE" d="M0 0H240V14q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0z"/><path d="M0 112H240" stroke="#13293C" stroke-width="4"/><path d="M16 98H92C122 98 142 82 142 58C142 36 127 26 112 26C97 26 82 36 82 58C82 82 102 98 132 98H222M214 92l8 6-8 6" fill="none" stroke="#D74949" stroke-width="3"/></svg>
+        <div><span class="ck" style="background:#0E7C78">Lots of clear sky</span><h3>Full show</h3><p>With lots of clear sky above them you get the full show with the loops.</p></div>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 240 120" role="img" aria-label="Cloud lower down, the display path rolls along under it"><path fill="#A7B4BE" d="M0 0H240V44q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0z"/><path d="M0 112H240" stroke="#13293C" stroke-width="4"/><path d="M16 98C52 98 64 64 94 64C124 64 134 98 164 98C190 98 200 72 222 72M213 68l9 4-6 8" fill="none" stroke="#D74949" stroke-width="3"/></svg>
+        <div><span class="ck" style="background:#13293C">Cloud lower</span><h3>Rolling show</h3><p>When the cloud is lower they fly a rolling show, with rolls and wingovers kept under the cloud.</p></div>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 240 120" role="img" aria-label="Cloud low over the airfield, the display path runs flat along the crowd line"><path fill="#A7B4BE" d="M0 0H240V70q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0q-10 8-20 0z"/><path d="M0 112H240" stroke="#13293C" stroke-width="4"/><path d="M16 97H222M214 91l8 6-8 6" fill="none" stroke="#D74949" stroke-width="3"/></svg>
+        <div><span class="ck" style="background:#D74949">Lower again</span><h3>Flat show</h3><p>Lower again and it becomes a flat show, which is a series of fast passes and formation changes along the crowd line. It is loud and close, and great for photos.</p></div>
+      </div>
+    </div>
+    <p class="note"><b>Wind is the other one to watch.</b> The very old and lightweight aircraft, like some of the Edwardian machines at <a href="https://www.ukairshowguide.co.uk/shuttleworthairshows"><b>Shuttleworth</b></a>, need almost calm conditions, so a breezy day can ground them even under a blue sky.</p>
+    <div class="nt2">
+    <p class="note"><b>Want the numbers?</b> The cloud heights for each shape of display, the legal minimums and a slider to test your own forecast are all in my <a href="https://www.ukairshowguide.co.uk/first-airshow-weather"><b>Weather and will it fly guide</b></a>. I would read that one the night before.</p>
+    <p class="note"><b>I would suggest</b> checking the show's Facebook page or X account from about 09:00 on the day. Changes to the flying get posted there first, and the commentator will keep you updated once you are in.</p>
+    </div>
+    <div class="nums">
+      <div><b data-cu>3</b><span>shapes of display: full, rolling and flat</span></div>
+      <div><b data-cu>20</b><span>minute shower barely changes anything</span></div>
+      <div><b><em>09:00</em></b><span>check the show's Facebook page or X account from about then</span></div>
+      <div><b data-cu>3</b><span>museum shows where you can head indoors</span></div>
+    </div>
+  </section>
+
+  <section class="s" id="forecast">
+    <h2>What's the forecast?</h2>
+    <p class="in">Unfortunately the weather on the day will be what it will be, so plan accordingly. If it's fresh, dress in layers to keep warm. Pick the weather on your forecast and see what I would do.</p>
+    <div class="wxs">
+      <div class="sw" role="toolbar" aria-label="The forecast says" id="wsw">
+        <button type="button" data-k="showers" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 15zM9 19l-1 2M15 19l-1 2"/></svg>Light showers</button>
+        <button type="button" data-k="heavy" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 13h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 13zM7 16l-1.5 3M11 16l-1.5 3M15 16l-1.5 3M9 20l-1 2M13 20l-1 2M17 20l-1 2"/></svg>Heavy rain</button>
+        <button type="button" data-k="cloud" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 12h11a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.6A2.7 2.7 0 0 0 6 12zM3 16h18M5 20h14"/></svg>Low cloud</button>
+        <button type="button" data-k="wind" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg>Wind</button>
+      </div>
+      <div aria-live="polite">
+        <div class="wxp" data-k="showers" data-n="Light showers" style="--c:#32B4AF">
+          <div class="vd"><p class="lv">Light showers. On and off, sunny spells between</p><h3>Go, and <em>enjoy it</em></h3></div>
+          <div class="cols">
+            <div class="txt"><p>This is a normal British airshow day. The flying carries on through most showers and the sun often comes out for the afternoon.</p><p>I would take a light waterproof that packs into a pocket, and keep a dry layer in a bag for when the shower has passed and the wind picks up. Use the showers as your break. Food and toilet queues are shorter when everyone else is hiding.</p></div>
+            <div class="pk"><h4>What I would take</h4><ul><li>Packable waterproof and a warm layer</li><li>A bin bag to sit your chairs and bag on</li><li>Sun cream as well. Showery days burn people</li></ul></div>
+          </div>
+          <p class="tip"><b>My tip:</b> some of the best photos come right after a shower, with dark cloud behind and sun on the aircraft.</p>
+        </div>
+        <div class="wxp" data-k="heavy" data-n="Heavy rain" style="--c:#32B4AF" hidden>
+          <div class="vd"><p class="lv">Heavy rain. Wet most of the day</p><h3>Go <em>prepared</em></h3></div>
+          <div class="cols">
+            <div class="txt"><p>The show will most likely still open, and some flying usually still happens. It just won't be as comfortable, so this is where packing well pays off.</p><p>I would wear proper waterproofs top and bottom, with wellies or walking boots, and leave the jeans at home as they take forever to dry. Plan time indoors in the hangars or under cover, and check the morning updates for any changes to parking.</p></div>
+            <div class="pk"><h4>What I would take</h4><ul><li>Waterproof trousers and wellies</li><li>Spare socks for everyone, kept in a sealed bag</li><li>Towel and a change of clothes left in the car</li><li>Rain cover for your camera and the pushchair</li></ul></div>
+          </div>
+          <p class="tip"><b>My tip:</b> pay attention to updates about the car parks the night before and on the morning. Grass car parks are the first thing heavy rain affects.</p>
+        </div>
+        <div class="wxp" data-k="cloud" data-n="Low cloud" style="--c:#D74949" hidden>
+          <div class="vd"><p class="lv">Low cloud. Grey, murky, maybe drizzle</p><h3>Expect a <em>flat show</em></h3><span class="hl">The forecast that actually changes the flying</span></div>
+          <div class="cols">
+            <div class="txt"><p>Low cloud is the forecast that actually changes the flying. The teams switch to rolling or flat displays, and some of the fast jets may not fly at all if the cloud sits very low or the visibility is poor.</p><p>Warbirds and helicopters usually carry on as they fly lower anyway. I would still go. The aircraft stay close to the crowd line and the sound is huge. Cloud often lifts during the day too, so the afternoon can look quite different.</p></div>
+            <div class="pk"><h4>What I would take</h4><ul><li>A warm layer. Grey days feel colder on an open airfield</li><li>Camera settings for low light, see my photography hub</li><li>Patience, and a plan to see the static show while you wait</li></ul></div>
+          </div>
+          <p class="tip"><b>My tip:</b> run your forecast through the slider on the <a href="https://www.ukairshowguide.co.uk/first-airshow-weather">Weather and will it fly guide</a> to see which aircraft are likely to fly.</p>
+        </div>
+        <div class="wxp" data-k="wind" data-n="Wind" style="--c:#32B4AF" hidden>
+          <div class="vd"><p class="lv">Wind. Gusty, maybe dry</p><h3>Wrap up <em>warm</em></h3></div>
+          <div class="cols">
+            <div class="txt"><p>Strong wind can stop some displays, especially the older and lighter aircraft, and gusts across the runway can make take offs tricky. The big jets usually cope fine.</p><p>On the crowd line it is the cold that gets you. An open airfield has nothing to stop the wind, so I would dress for a temperature a few degrees lower than the forecast. Windbreaks need pegging properly, and if you have a small pop up shelter, think about whether it is worth putting up at all.</p></div>
+            <div class="pk"><h4>What I would take</h4><ul><li>Hat that won't blow off, gloves if it's early or late in the season</li><li>Pegs and a mallet for the windbreak</li><li>Keep light bags and blankets weighed down</li></ul></div>
+          </div>
+          <p class="tip"><b>My tip:</b> umbrellas are hard work in wind and block the view for people behind, so I leave mine at home and rely on a good hood.</p>
+        </div>
+      </div>
+    </div>
+    <p class="side">Tick off what to take for your forecast in the panel at the side.</p>
+    <div id="slot-m"></div>
+  </section>
+
+  <section class="s" id="tickets">
+    <h2>Refunds and tickets</h2>
+    <p class="st">What usually happens to your ticket when the weather turns</p>
+    <p class="in">I'll be honest with you here, as this one catches people out.</p>
+    <p class="note warn"><b>If the show opens its gates and some flying happens, you are very unlikely to get money back</b>, even if your favourite display was scrubbed.</p>
+    <div class="txt" style="margin-top:24px;max-width:66ch"><p>Almost every show I have looked at says the flying programme depends on the weather and the serviceability of the aircraft, and that a shorter or changed programme is not a cancellation.</p></div>
+    <h3 class="sh">When I last checked</h3>
+    <dl class="sl terms">
+      <div class="warn"><dt>Duxford</dt><dd>The terms said there were no refunds even if an event was cancelled.</dd></div>
+      <div class="warn"><dt>Shuttleworth</dt><dd>The terms said there were no refunds even if an event was cancelled, with Shuttleworth only refunding if you had bought its ticket protection.</dd></div>
+      <div><dt>RIAT</dt><dd>Talks about refunds or a rescheduled event only if the whole thing is cancelled or postponed.</dd></div>
+      <div><dt>Free seafront shows</dt><dd>A little different, as there is no ticket to refund. Paid grandstand seats or parking passes at those shows will have their own terms though.</dd></div>
+    </dl>
+    <h3 class="sh">Before you book</h3>
+    <ol class="stp" style="margin-top:16px">
+      <li class="key"><b>Read the terms before you buy</b><p>Look for the words cancellation, weather and refunds. It takes two minutes and you'll know where you stand.</p></li>
+      <li><b>Think about ticket protection or insurance</b><p>Some shows offer it at checkout. It may work for you if you are travelling a long way or booking a hotel.</p></li>
+      <li><b>Book flexible accommodation if you can</b><p>The ticket is often the cheapest part. A free cancellation room gives you more options if the show itself is called off.</p></li>
+      <li><b>Keep your booking emails</b><p>If a show is cancelled, the organisers usually email ticket holders with what happens next.</p></li>
+    </ol>
+    <p class="note"><b>Please see the rules before you go.</b> Every show writes its own terms and they change from year to year, so check the official page for your show rather than going on what happened last time.</p>
+  </section>
+
+  <section class="s" id="wear">
+    <h2>What to wear and pack</h2>
+    <p class="st">The wet weather extras on top of your normal day bag</p>
+    <p class="in">Your full packing list is in the <a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack"><b>What to pack guide</b></a>. These are the extras I add when rain is on the way.</p>
+    <div class="two">
+      <div class="txt">
+        <p>Layers are everything. An airfield is flat and open, and once you are wet and the wind gets up you cool down fast, even in July. <b>I would wear a warm layer under a proper waterproof</b>, then add or take off as the day goes on.</p>
+        <p>Feet matter most. <b>Wet trainers will ruin the day by lunchtime.</b> Wellies or waterproof walking boots are the way to go, and a pair of dry socks in a sandwich bag feels like luxury at three in the afternoon.</p>
+      </div>
+      <figure><img class="zm" src="img/rainy/crowd-line-coats.jpg" alt="A crowd in coats and hats sitting on the crowd line under a cloudy sky" loading="lazy"><figcaption class="cap">Coats on, chairs out. A typical British crowd line.</figcaption></figure>
+    </div>
+    <h3 class="sh">The wet weather extras</h3>
+    <div class="prog"><div class="t"><i id="pg"></i></div><span id="pgt"></span></div>
+    <div class="chk" id="chk">
+      <label><input type="checkbox" data-i="0"><span><b>Waterproof jacket with a hood</b><small>A hood beats an umbrella on a crowd line.</small></span></label>
+      <label><input type="checkbox" data-i="1"><span><b>Waterproof trousers</b><small>Cheap overtrousers are fine for one day.</small></span></label>
+      <label><input type="checkbox" data-i="2"><span><b>Wellies or waterproof boots</b><small>Grass gets muddy around the busy areas fast.</small></span></label>
+      <label><input type="checkbox" data-i="3"><span><b>Spare socks and a dry top</b><small>Kept in a sealed bag inside your rucksack.</small></span></label>
+      <label><input type="checkbox" data-i="4"><span><b>Bin bags</b><small>To sit on, and for the wet gear on the way home.</small></span></label>
+      <label><input type="checkbox" data-i="5"><span><b>Waterproof cover for your rucksack</b><small>Or a bin bag liner inside it.</small></span></label>
+      <label><input type="checkbox" data-i="6"><span><b>A flask of something hot</b><small>Soup or tea. It makes a cold afternoon much better.</small></span></label>
+      <label><input type="checkbox" data-i="7"><span><b>A change of clothes in the car</b><small>For the drive home, you will thank yourself.</small></span></label>
+    </div>
+    <div class="chkf"><p id="clr"></p><button type="button" class="lnk" id="wclr">Clear my ticks</button></div>
+    <p class="note warn"><b>I would advise</b> checking the show's rules on gazebos and large umbrellas before you pack them. Many shows don't allow them on the crowd line because they block the view for everyone behind.</p>
+  </section>
+
+  <section class="s" id="kids">
+    <h2>Keeping kids dry and busy</h2>
+    <p class="st">Small people get cold and bored quicker than we do</p>
+    <p class="in">Children cope with rain better than adults think. They don't cope with being cold, wet and bored all at once. If you can sort out the first two, the third is much easier.</p>
+    <div class="txt" style="margin-top:16px;max-width:66ch"><p>An all in one puddle suit is the best thing I have seen parents bring. It goes over their normal clothes, they can sit on wet grass and nobody minds. Wellies, a hat and spare gloves go a long way too.</p></div>
+    <div class="tiles t2">
+      <div class="tile"><h3>Keeping them dry</h3><ul class="ls"><li>Puddle suit or waterproof trousers and coat</li><li>A rain cover for the pushchair, and a blanket for underneath it</li><li>Two full sets of spare clothes in the car</li><li>A camping mat or bin bag to sit on</li></ul></div>
+      <div class="tile nv"><h3>Keeping them busy</h3><ul class="ls"><li>Plan a walk round the static aircraft between showers</li><li>A pair of cheap binoculars each</li><li>Spotter sheets or a list of aircraft to tick off</li><li>Card games or a tablet for the slow bits</li><li>Treats saved for when the display team arrives</li></ul></div>
+    </div>
+    <div class="txt" style="margin-top:28px;max-width:66ch"><p>Children love to see inside the aircraft, and on a wet day this is a good way to get them under a roof. Some aircraft on the static display are opened up for you to take a look inside, and you can often buy exclusive merch in or outside the aircraft, which goes down well with young fans.</p></div>
+    <p class="note warn">Ear defenders still matter on a grey day. A flat show keeps the jets low and close, so it can be even louder. <b>Your child's ears are delicate, so try to protect them as much as possible.</b></p>
+    <p class="note"><b>This might work for your family:</b> sit near the end of the crowd line closest to a hangar or covered area, so you can nip inside with the little ones without losing your spot for long.</p>
+  </section>
+
+  <section class="s" id="indoors">
+    <h2>Indoor things at shows</h2>
+    <p class="st">Hangars, museums and covered areas to head for</p>
+    <p class="in">The shows held at museums are the best places to be on a wet day, as you get a whole collection under cover with your ticket. Seafront shows and the big military bases have far less, so it's worth knowing what you're heading into.</p>
+    <div class="two rev">
+      <div class="txt">
+        <p>At most shows you'll find covered trade marquees, the food areas and sometimes a display team or forces village with tents. They fill up fast when it pours, so <b>I would go in at the start of a shower, not the middle of it.</b></p>
+      </div>
+      <figure><img class="zm" src="img/rainy/typhoon-static-grey.jpg" alt="A Typhoon parked on the static display under a heavy grey sky" loading="lazy"><figcaption class="cap">The static aircraft are still there whatever the weather.</figcaption></figure>
+    </div>
+    <div class="tiles t3">
+      <div class="tile"><span class="mt">Museum show</span><h3><a href="https://www.ukairshowguide.co.uk/duxfordairshows">IWM Duxford {{ARROW}}</a></h3><p>When I last checked, the hangars and exhibitions stay open all day during the air shows. Several huge buildings full of aircraft, plus cafes and the shop. Easily a couple of hours if the weather closes in.</p></div>
+      <div class="tile"><span class="mt">Museum show</span><h3><a href="https://www.ukairshowguide.co.uk/cosfordairshow">The RAF Air Show {{ARROW}}</a></h3><p>The show is held at the RAF Museum site, which has several hangars including the National Cold War Exhibition and Test Flight. On show day the museum is open to air show ticket holders, so check which buildings are open before you go.</p></div>
+      <div class="tile"><span class="mt">Museum show</span><h3><a href="https://www.ukairshowguide.co.uk/shuttleworthairshows">Shuttleworth {{ARROW}}</a></h3><p>The collection's hangars are full of vintage aircraft and cars, and some of what you see inside will be flying later. Some hangars are working areas and closed to visitors, so follow the signs.</p></div>
+    </div>
+    <p class="note"><b>At a seafront show?</b> The town is your shelter. Cafes, arcades and pubs along the front are all options, and you can still hear the jets from inside. <a href="https://www.ukairshowguide.co.uk/foodanddrinkatairshows"><b>Food and drink at airshows</b></a> has more on eating at the shows.</p>
+  </section>
+
+  <section class="s" id="camera">
+    <h2>Protecting your camera</h2>
+    <p class="st">Keeping water and condensation out of your kit</p>
+    <p class="in">I've shot plenty of airshows in the rain and the camera has always survived. A few cheap bits of kit make the difference.</p>
+    <div class="two">
+      <div class="txt">
+        <p>Weather sealing on a camera body helps, but the lens mount and some lenses are often the weak points. <b>I would use a proper rain cover</b>, and if you don't have one, a clear plastic bag with a hole for the lens and an elastic band does the job for a day.</p>
+        <p>Keep the lens hood on. It stops most drops landing on the front element. Carry a couple of microfibre cloths in a sealed bag, as a damp cloth just smears the water around.</p>
+        <p>Condensation catches people out at the end of the day. Moving a cold, wet camera into a warm car fogs everything up. I leave mine in the closed camera bag for a while to warm up slowly, and put a few silica gel sachets in the bag.</p>
+      </div>
+      <figure><img class="zm" src="img/rainy/f35-vapour.jpg" alt="An F35 pulling hard with vapour forming over its wings against a grey sky" loading="lazy"><figcaption class="cap">Damp air gives you vapour. The pay off for getting wet.</figcaption></figure>
+    </div>
+    <div class="tiles t2 pc">
+      <div class="tile"><h3><i style="background:#1E8540"></i>Worth taking</h3><ul class="ls" data-ic="y"><li>Rain cover or a clear bag and elastic band</li><li>Two or three microfibre cloths</li><li>Silica gel sachets in the camera bag</li><li>Spare batteries, as cold drains them faster</li></ul></div>
+      <div class="tile no"><h3><i style="background:#D74949"></i>Worth avoiding</h3><ul class="ls" data-ic="n"><li>Changing lenses in the open during a shower</li><li>Wiping the lens with your sleeve</li><li>Opening the bag straight away in a warm car</li></ul></div>
+    </div>
+    <p class="note"><b>Grey day settings</b> are a topic on their own. Take a look at the <a href="https://www.ukairshowguide.co.uk/airshow-photography-hub">Airshow Photography Hub</a> for shutter speeds and exposure under cloud.</p>
+  </section>
+
+  <section class="s" id="mud">
+    <h2>Muddy car parks</h2>
+    <p class="st">Getting in and, more importantly, getting out again</p>
+    <p class="in">Most airshow car parks are grass fields. After a lot of rain, thousands of cars turn the gateways into a mess, and the way out at the end of the day is always worse than the way in.</p>
+    <div class="two rev">
+      <div class="sbxs t1" style="margin-top:0"><div class="sbx" style="--op:#1D70B8"><div class="sgn"><h3>Parking after heavy rain</h3><span class="sbc park">P</span></div><p><b>If heavy rain has fallen in the days before, keep an eye on the show's social pages.</b> Organisers sometimes close a field, move parking or push people towards park and ride. The <a href="https://www.ukairshowguide.co.uk/airshow-public-transport">public transport guide</a> is worth a look as a plan B.</p></div></div>
+      <figure><img class="zm" src="img/rainy/muddy-field.jpg" alt="A grass field churned into deep mud with cars parked to one side" loading="lazy"><figcaption class="cap">What a few hours of heavy rain does to a busy grass field.</figcaption></figure>
+    </div>
+    <div class="tbd"><div class="tbh"><span class="mk park">P</span><b>Getting in and out of a wet car park</b><em>5 steps</em></div>
+    <ol class="stp">
+      <li><b>Park where the marshals tell you</b><p>They know which parts of the field drain and which don't. I see others pick their own spot and regret it later.</p></li>
+      <li><b>Leave a gap and point your wheels straight</b><p>Pulling straight out is far easier than turning on wet grass.</p></li>
+      <li class="key"><b>Drive out gently</b><p>Low gear, light on the accelerator, no sudden steering. In a manual, try pulling away in second. Spinning the wheels just digs you in deeper.</p></li>
+      <li><b>If you get stuck, stop and ask</b><p>Many shows have tractors or 4x4s on hand to tow cars out. Flag down a marshal rather than spinning the wheels.</p></li>
+      <li><b>Bring something for the boot</b><p>An old towel, a bin bag for muddy boots and a pair of shoes to drive home in.</p></li>
+    </ol></div>
+    <div class="sbxs t1"><div class="sbx" style="--op:#00703C"><div class="sgn"><h3>Leaving a wet car park</h3><span class="sbc road">Car</span></div><p><b>I would advise</b> staying a little longer after the finale on a wet day. Once the first rush has churned up the exit and gone, it is calmer, and the tow crews have time for you if you need them.</p></div></div>
+  </section>
+
+  <section class="s" id="camping">
+    <h2>Camping in the rain</h2>
+    <p class="st">Keeping your tent and your sleeping bag dry</p>
+    <p class="in">I've camped near RAF Fairford for years and had a few properly wet ones. The <a href="https://www.ukairshowguide.co.uk/camping-at-airshows"><b>Camping at airshows guide</b></a> covers the full picture, so here are just the rain bits.</p>
+    <div class="two">
+      <div class="txt">
+        <p>Pitch on the highest flat bit of your space, never in a dip, as that's where the water collects overnight. Keep your groundsheet tucked inside the edge of the tent so rain can't run down the walls and under you.</p>
+        <p>Make a wet area and a dry area. Wet coats and boots stay in the porch or a gazebo, and nothing wet goes into the sleeping area. It sounds fussy. On day three you'll be glad you did it.</p>
+        <p><b>If wind comes with the rain, peg out every guy line and take gazebo canopies down if strong gusts are forecast.</b></p>
+      </div>
+      <figure><img class="zm" src="img/rainy/storm-sky-tents.jpg" alt="Dark storm clouds over a row of tents and windbreaks on an airshow campsite" loading="lazy"><figcaption class="cap">When the sky looks like this, check your guy lines.</figcaption></figure>
+    </div>
+    <div class="tiles t4">
+      <div class="tile"><h3>Dry bags</h3><p>Pack clothes and sleeping bags in dry bags or bin bags inside your holdall.</p></div>
+      <div class="tile"><h3>Spare pegs</h3><p>Wet ground lets go of pegs easily. Longer ones hold better.</p></div>
+      <div class="tile"><h3>Towels</h3><p>One for people and an old one just for wiping the tent and the chairs.</p></div>
+      <div class="tile"><h3>Power bank</h3><p>You'll check the forecast and the show updates more than usual.</p></div>
+    </div>
+    <p class="note warn"><b>Think about</b> packing the tent away wet if you have to, then drying it out at home within a day or two. A tent left damp in its bag will go mouldy.</p>
+  </section>
+</main>
+
+<aside class="rail" id="slot-r">
+  <section class="stay kit" id="kit" aria-label="Pack for your forecast">
+    <div class="h"><h2>Pack for your forecast</h2><p>Pick the forecast, then tick things off as you pack</p></div>
+    <div class="cab" id="kcab" role="group" aria-label="Choose the forecast"></div>
+    <div class="kvd" id="kvd"><span id="kvl"></span><b id="kvb"></b></div>
+    <div class="prog"><div class="t"><i id="kpg"></i></div><span id="kpgt"></span></div>
+    <div class="kl" id="kl"></div>
+    <p class="cnote" id="knote"></p>
+    <div class="go"><a class="b sec" href="#wear">The wet weather extras {{DOWN}}</a></div>
+  </section>
+</aside>
+</div>
+
+<section class="view" aria-label="Our view"><div class="w">
+  <div>
+    <h2>Some of my best airshow memories are from grey, damp days.</h2>
+    <p><b>The crowds are thinner and the jets stay low and loud against a dramatic sky.</b> Pack well, keep your plans loose and go anyway.</p>
+    <div class="acts">
+      <a class="b pri" href="https://www.ukairshowguide.co.uk/first-airshow-weather">Weather and will it fly {{ARROW}}</a>
+      <a class="b inv" href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack">What to pack {{ARROW}}</a>
+    </div>
+  </div>
+  <div>
+    <h3>Useful links</h3>
+    <ul class="ul">
+      <li><a href="https://www.ukairshowguide.co.uk/planning-your-first-airshow">Planning your first airshow {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-weather">Weather and will it fly {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/first-airshow-on-the-day">On the day {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/camping-at-airshows">Camping at airshows {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/airshow-public-transport">Public transport {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/air-shows-guides">Find your airshow {{ARROW}}</a></li>
+      <li><a href="https://www.ukairshowguide.co.uk/">The Big Guide to UK Airshows {{ARROW}}</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div class="small" style="padding-top:0"><p>The UK’s independent airshow guide. The Big Guide to UK Airshows is not affiliated with individual airshow organisers unless expressly stated. Arrangements, prices, aircraft, parking and facilities change from year to year, so please check the official airshow website before you travel.</p></div>
+</div></footer>
+
+<div class="pbar" id="pbar"><p><span id="pbl">Packing for light showers</span><b id="pbt"></b></p><a class="b pri" href="#forecast">Change {{ARROW}}</a></div>
+
+<script>
+{
+/* All text is from the live rainy day plan page. The forecast write-ups and their packing lists live in the HTML above;
+   the side panel reads its lists from there, so the words are only in one place. */
+const $ = i => document.getElementById(i);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const store = {get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="${d}"/></svg>`;
+const TICK = svg('M4 12.5l5 5L20 6.5'), CROSS = svg('M6 6l12 12M18 6L6 18');
+
+/* tick and cross marks on the plain lists */
+document.querySelectorAll('.pk li, .ls li').forEach(li => {
+  const no = li.closest('[data-ic="n"]');
+  li.innerHTML = (no ? CROSS : TICK) + `<span>${esc(li.textContent.trim())}</span>`;
+});
+
+/* saved ticks: {w: [wet weather extras], f: {forecast key: [items]}} */
+const KEY = 'rain-b-check';
+const st = store.get(KEY) || {};
+if (!Array.isArray(st.w)) st.w = [];
+if (!st.f || typeof st.f !== 'object') st.f = {};
+const save = () => store.set(KEY, st);
+
+/* forecast */
+const panes = [...document.querySelectorAll('.wxp')];
+const FC = panes.map(p => ({k: p.dataset.k, n: p.dataset.n, c: p.style.getPropertyValue('--c'), v: p.querySelector('h3').textContent, items: [...p.querySelectorAll('.pk li')].map(li => li.textContent.trim())}));
+let fk = store.get('rain-b-forecast');
+if (!FC.some(f => f.k === fk)) fk = FC[0].k;
+$('kcab').innerHTML = FC.map(f => `<button type="button" data-k="${f.k}"><i></i><b>${esc(f.n)}</b></button>`).join('');
+
+function pick(k) {
+  fk = k;
+  [...$('wsw').children, ...$('kcab').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  panes.forEach(p => { p.hidden = p.dataset.k !== k; });
+  store.set('rain-b-forecast', k);
+  kit();
+}
+function kit() {
+  const f = FC.find(x => x.k === fk), on = new Set(st.f[fk] || []);
+  $('kvd').style.setProperty('--c', f.c);
+  $('kvl').textContent = `${f.n}, my verdict`;
+  $('kvb').textContent = f.v;
+  $('kl').innerHTML = f.items.map((t, i) => `<label><input type="checkbox" data-i="${i}"${on.has(i) ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('');
+  $('kpg').style.width = on.size / f.items.length * 100 + '%';
+  $('kpgt').textContent = `${on.size} of ${f.items.length} packed`;
+  $('knote').innerHTML = `Plus the wet weather extras on top of your normal day bag: <a href="#wear">${st.w.length} of 8 ticked</a>.`;
+  $('pbl').textContent = `Packing for ${f.n.toLowerCase()}`;
+  $('pbt').textContent = `${on.size} of ${f.items.length} packed`;
+}
+$('wsw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.k); });
+$('kcab').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.k); });
+$('kl').addEventListener('change', e => {
+  const i = +e.target.dataset.i, on = new Set(st.f[fk] || []);
+  e.target.checked ? on.add(i) : on.delete(i);
+  st.f[fk] = [...on]; save(); kit();
+});
+
+/* the wet weather extras */
+const boxes = [...$('chk').querySelectorAll('input')];
+function prog() {
+  const on = new Set(st.w);
+  boxes.forEach(b => { b.checked = on.has(+b.dataset.i); });
+  $('pg').style.width = on.size / boxes.length * 100 + '%';
+  $('pgt').textContent = `${on.size} of ${boxes.length} packed`;
+  const left = boxes.length - on.size;
+  $('clr').textContent = left ? `${left} still to pack. Your ticks stay on this device.` : 'All packed. Pack for rain, go anyway.';
+  $('wclr').hidden = !on.size;
+  kit();
+}
+$('chk').addEventListener('change', e => {
+  const on = new Set(st.w), i = +e.target.dataset.i;
+  e.target.checked ? on.add(i) : on.delete(i);
+  st.w = [...on].sort((a, b) => a - b); save(); prog();
+});
+$('wclr').addEventListener('click', () => { st.w = []; save(); prog(); });
+
+pick(fk);
+prog();
+
+/* on narrow screens the panel sits under the forecast */
+const mq = matchMedia('(max-width:1056px)');
+function place() { (mq.matches ? $('slot-m') : $('slot-r')).appendChild($('kit')); }
+mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+place();
+$('slot-m').style.marginTop = '24px';
+
+/* phone bar */
+const bar = $('pbar'); let past = false, over = false;
+const up = () => bar.classList.toggle('on', past && !over);
+new IntersectionObserver(e => { past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; up(); }).observe(document.querySelector('.hero'));
+new IntersectionObserver(e => { over = e.some(x => x.isIntersecting); up(); }).observe($('forecast'));
+}
+</script>
+<script>
+{{MOTION_JS}}
+</script>
+</body>
+</html>
