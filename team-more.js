@@ -6,6 +6,13 @@
   var $=function(id){return document.getElementById(id);};
   var call=API.call;
   API.call=function(a,p){var r=call.call(API,a,p);r.then(function(d){if(d&&d.vols&&Array.isArray(d.work)){D=d;draw();}},function(){});return r;};
+  // the live feed: checks for new sign ups and work every minute, and when I come back to the page. It waits while I am part way through something
+  var again=null,on=API.on,busy=false,last=Date.now();
+  API.on=function(f){again=f;return on.call(API,f);};
+  document.addEventListener('input',function(e){if(e.target.closest('#queue,#reqForm,#noteForm'))busy=true;});
+  document.addEventListener('click',function(e){if(e.target.closest('#queue [data-a]:not([data-a=opench]),#reqForm [type=submit],#noteForm [type=submit],#tabbar [role=tab]'))busy=false;});
+  function feed(gap){if(again&&D&&!busy&&!document.hidden&&!document.querySelector('.hidebox.on')&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')&&Date.now()-last>gap){last=Date.now();again('refresh');}}
+  setInterval(function(){feed(55000);},10000);document.addEventListener('visibilitychange',function(){feed(15000);});
   function plural(n,one,many){return n+' '+(n===1?one:many||one+'s');}
   function day(d){if(!d)return '';var x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
   function web(u){u=String(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;return /^https?:\/\/[^\s"'<>`]+$/i.test(u)?u:'';}
