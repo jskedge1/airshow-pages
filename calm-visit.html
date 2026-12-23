@@ -437,20 +437,17 @@ figure{margin:0}
 .toc a:hover{color:var(--body)}
 footer a:hover{color:#C9D6DF}
 .sw button:hover:not([aria-pressed=true]){background:transparent}
-/* tiles */
-.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:860px){.tiles.t2{grid-template-columns:1fr}}
-.tile .mt{display:inline-block;font-size:13px;font-weight:600;color:#fff;padding:2px 8px;margin-bottom:10px;background:var(--teal-ink)}
-.tile>p{margin-top:8px;font-size:16px;color:var(--ink)}
-.tile>p+p{margin-top:10px}
-.tile h3{font-size:20px}
-.tile.nv{background:var(--navy);color:#C9D6DF}
-.tile.nv h3{color:#fff}
-.tile.nv>p{color:#E3EAEF}
-.tile.nv a{color:#fff}
-.tile .go{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:600;text-underline-offset:3px}
-.tile .go svg{width:16px;height:16px;transition:transform .2s}
-.tile .go:hover svg{transform:translateX(4px)}
+/* header bar boxes (owner, 23 Dec 2026): show cards, quiet spots, notes, packing lists and quiet rooms use the shared sign box, no chip */
+.sbxs.cb{margin-top:32px}
+@media(max-width:860px){.sbxs.cb{grid-template-columns:1fr}}
+.sbx>p{color:var(--ink)}
+.sbx>.sgn h3{flex:1 1 auto;min-width:0}
+.sbx>.sgn .sk{flex:none;margin-left:auto;color:#B9C6D0;font:600 14px/1.2 "Barlow",sans-serif;white-space:nowrap}
+.sbx .go{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#0E7C78;text-underline-offset:3px}
+.sbx .go svg{width:16px;height:16px;transition:transform .2s}
+.sbx .go:hover svg{transform:translateX(4px)}
+.txt .sbxs{margin-top:14px}
+.two>.sbxs{margin-top:0}
 .note .mc,.tip2 .mc{margin-right:8px}
 /* small transport signs */
 .mc{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;font:800 15px/1 "Barlow",sans-serif;vertical-align:-3px}
@@ -463,10 +460,9 @@ footer a:hover{color:#C9D6DF}
 @media(max-width:620px){#asw{display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:1px;background:var(--navy);box-shadow:none}#asw button{background:#fff;box-shadow:none;white-space:normal;text-align:left;line-height:1.25;padding:8px 10px;min-height:52px}#asw button[aria-pressed=true]{background:var(--navy)}}
 .ap{margin-top:20px}
 .ap .two{margin-top:0}
-.pk{background:var(--l1);padding:20px 16px 12px;box-shadow:inset 0 4px 0 var(--teal-ink)}
-.pk h4{font-size:18px;color:var(--ink);font-weight:600}
-.ls{list-style:none;padding:0;margin:12px 0 0}
-.ls li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);line-height:1.4;font-size:16px}
+.sbx>ul.ls{list-style:none;margin:0;padding:6px 14px 14px}
+.ls li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #D3DAE0;color:var(--ink);line-height:1.4;font-size:16px}
+.ls li:first-child{border-top:0}
 .ls li svg{width:18px;height:18px;margin-top:2px;color:var(--teal-ink)}
 /* how loud */
 .s .sl{margin-top:16px}
@@ -619,9 +615,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
 .st{color:var(--teal-ink);font-weight:600}
 .b{font-weight:600}
 .rib+.shell,.shell{border-bottom:3px solid var(--teal)}
-/* stand-out lines (.say): softer, still clear (owner's comment on Getting home, 23 Dec 2026: "less harsh but still informative") */
-.say{background:#E8F5F4!important;color:var(--body)!important;box-shadow:inset 5px 0 0 var(--teal-ink)!important;font-weight:400!important;font-size:clamp(19px,1.8vw,22px)!important;line-height:1.4!important;padding:18px 22px 18px 26px!important}
-.say b,.say strong{color:var(--ink)!important;font-weight:700!important}
+/* the old soft stand-out lines (.say) became sign boxes on 23 Dec 2026 ("I never want to see this green box again") */
 /* station sign box: the standard look for any transport information shown as a box (owner, 23 Dec 2026).
    <div class="sbxs"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Heading</h3><span class="sbc trn">Rail</span></div><p>Text</p><div class="sbb">buttons</div></div></div>
    chips: trn (Rail) bus (Bus) pr (P+R) road (Car/Road) park (P) taxi (Taxi) walk (Walk) cyc (Cycle) air (Air) */
@@ -706,13 +700,13 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       </div>
       <figure><img class="zm" src="https://jskedge1.github.io/airshow-pages/find-img/swordfish.jpg" alt="Fairey Swordfish biplane flying low over trees" loading="lazy"><figcaption class="cap">Vintage aircraft growl rather than roar. A gentler place to start.</figcaption></figure>
     </div>
-    <div class="tiles t2">
-      <div class="tile"><span class="mt">Gentler</span><h3>Vintage and grass airfield shows</h3><p><a href="https://www.ukairshowguide.co.uk/shuttleworthairshows">Shuttleworth</a> and <a href="https://www.ukairshowguide.co.uk/headcorn-air-show">Headcorn</a> lean on older aircraft, so the sound is more of a deep growl. Fast jets are rare at Shuttleworth. I would still check the line up before you book, as it changes every year.</p></div>
-      <div class="tile"><span class="mt">Smaller crowds</span><h3>Small country shows</h3><p><a href="https://www.ukairshowguide.co.uk/little-gransden-air-and-car-show">Little Gransden</a> and the smaller airfield shows feel more relaxed. There is room to sit back from the fence, and walking out to the car takes minutes, not an hour.</p></div>
-      <div class="tile"><span class="mt" style="background:#6950A1">Room to move</span><h3>Seafront shows</h3><p>Shows like <a href="https://www.ukairshowguide.co.uk/eastbourneairshow">Eastbourne</a> and <a href="https://www.ukairshowguide.co.uk/clactonairshow">Clacton</a> stretch along miles of seafront with no gates, while <a href="https://www.ukairshowguide.co.uk/southport-air-show">Southport</a> had ticketed gates in 2026. You can walk away from the busy middle whenever you like. Fast jets do still appear, so bring ear protection.</p></div>
-      <div class="tile nv"><span class="mt" style="background:var(--red)">Loudest</span><h3>Big military shows</h3><p>RIAT, Cosford and the big Duxford days are the loudest and busiest of the lot. They are still doable with a plan, and <a href="#spaces">RIAT and Duxford both list a quiet space</a>.</p></div>
+    <div class="sbxs cb">
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Vintage and grass airfield shows</h3><span class="sk">Gentler</span></div><p><a href="https://www.ukairshowguide.co.uk/shuttleworthairshows">Shuttleworth</a> and <a href="https://www.ukairshowguide.co.uk/headcorn-air-show">Headcorn</a> lean on older aircraft, so the sound is more of a deep growl. Fast jets are rare at Shuttleworth. I would still check the line up before you book, as it changes every year.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Small country shows</h3><span class="sk">Smaller crowds</span></div><p><a href="https://www.ukairshowguide.co.uk/little-gransden-air-and-car-show">Little Gransden</a> and the smaller airfield shows feel more relaxed. There is room to sit back from the fence, and walking out to the car takes minutes, not an hour.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Seafront shows</h3><span class="sk">Room to move</span></div><p>Shows like <a href="https://www.ukairshowguide.co.uk/eastbourneairshow">Eastbourne</a> and <a href="https://www.ukairshowguide.co.uk/clactonairshow">Clacton</a> stretch along miles of seafront with no gates, while <a href="https://www.ukairshowguide.co.uk/southport-air-show">Southport</a> had ticketed gates in 2026. You can walk away from the busy middle whenever you like. Fast jets do still appear, so bring ear protection.</p></div>
+      <div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Big military shows</h3><span class="sk">Loudest</span></div><p>RIAT, Cosford and the big Duxford days are the loudest and busiest of the lot. They are still doable with a plan, and <a href="#spaces">RIAT and Duxford both list a quiet space</a>.</p></div>
     </div>
-    <p class="note"><b>I would suggest</b> watching a few videos of the aircraft at home before you go. Knowing what a Typhoon or a Spitfire sounds like takes away a lot of the surprise, and children love to see the aircraft they have been watching on screen turn up for real.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>Watch a few videos at home</h3></div><p><b>I would suggest</b> watching a few videos of the aircraft at home before you go. Knowing what a Typhoon or a Spitfire sounds like takes away a lot of the surprise, and children love to see the aircraft they have been watching on screen turn up for real.</p></div></div>
   </section>
 
   <section class="s" id="spots">
@@ -727,11 +721,11 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       </div>
       <figure><img class="zm" src="https://jskedge1.github.io/airshow-pages/camping-layout/img/680cf3a3b2e03ebe.webp" alt="Visitors spread out along a fence line at the edge of an airfield" loading="lazy"><figcaption class="cap">Towards the end of the line, the crowd thins out and there is room to breathe.</figcaption></figure>
     </div>
-    <div class="tiles">
-      <div class="tile"><h3>Ends of the line</h3><p>Fewer people, less commentary noise, and you are often closer to an exit.</p></div>
-      <div class="tile"><h3>A few rows back</h3><p>Space around you and a clear path out. The view is still good.</p></div>
-      <div class="tile"><h3>Away from the speakers</h3><p>Look for the tall speaker poles along the line and sit between them, not under them.</p></div>
-      <div class="tile"><h3>Away from food courts</h3><p>Generators, music and queues all add to the noise. Visit them, then move away.</p></div>
+    <div class="sbxs cb">
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Ends of the line</h3></div><p>Fewer people, less commentary noise, and you are often closer to an exit.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>A few rows back</h3></div><p>Space around you and a clear path out. The view is still good.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Away from the speakers</h3></div><p>Look for the tall speaker poles along the line and sit between them, not under them.</p></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Away from food courts</h3></div><p>Generators, music and queues all add to the noise. Visit them, then move away.</p></div>
     </div>
     <div class="sbxs t1"><div class="sbx" style="--op:#1D70B8"><div class="sgn"><h3>A base you control</h3><span class="sbc park">P</span></div><p>A car or a tent can be your own quiet space. Some shows have park and view areas where you watch from beside the car, and camping gives you somewhere to retreat to all weekend. The <a href="https://www.ukairshowguide.co.uk/camping-at-airshows">camping guide</a> has more on that.</p></div></div>
   </section>
@@ -755,10 +749,10 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
           <div class="two">
             <div class="txt">
               <p>Look for ear defenders made for babies, with a soft band that adjusts to a small head. They are light and most babies seem to forget they are wearing them.</p>
-              <p class="note warn" style="margin-top:14px"><b>Never put foam earplugs in a small child's ears.</b> They can be a choking risk.</p>
+              <div class="sbxs t1"><div class="sbx" style="--op:#D74949"><div class="sgn"><h3>Never put foam earplugs in a small child's ears</h3></div><p>They can be a choking risk.</p></div></div>
               <p>Put them on before the flying starts, not when the first jet arrives. A baby asleep in the pram may well stay asleep, and a sunshade over the top helps block out some of the busyness too.</p>
             </div>
-            <div class="pk"><h4>Worth packing</h4><ul class="ls"><li>Baby ear defenders, plus a spare</li><li>A pram sunshade or light cover</li><li>Their usual comforter</li><li>A quiet place in mind for feeds</li></ul></div>
+            <div class="sbxs t1"><div class="sbx" style="--op:#32B4AF"><div class="sgn"><h4>Worth packing</h4></div><ul class="ls"><li>Baby ear defenders, plus a spare</li><li>A pram sunshade or light cover</li><li>Their usual comforter</li><li>A quiet place in mind for feeds</li></ul></div></div>
           </div>
         </div>
         <div class="ap" data-a="1" hidden>
@@ -768,7 +762,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
               <p>Letting them pick a bright colour or add a few stickers can help a lot. It turns them into their own thing.</p>
               <p><b>I would suggest keeping them on for the whole flying display</b>, jets or no jets. Taking them off and on again is where the surprises happen.</p>
             </div>
-            <div class="pk"><h4>Worth packing</h4><ul class="ls"><li>Over ear defenders in a size for children</li><li>A spare pair</li><li>A name label inside the band</li><li>Something to hold or fiddle with</li></ul></div>
+            <div class="sbxs t1"><div class="sbx" style="--op:#32B4AF"><div class="sgn"><h4>Worth packing</h4></div><ul class="ls"><li>Over ear defenders in a size for children</li><li>A spare pair</li><li>A name label inside the band</li><li>Something to hold or fiddle with</li></ul></div></div>
           </div>
         </div>
         <div class="ap" data-a="2" hidden>
@@ -778,7 +772,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
               <p>If you cannot stand anything in your ear, over ear defenders are the answer. Check the SNR number on the packet, which tells you how much noise they cut. The higher the number, the more they cut.</p>
               <p>Noise cancelling headphones are great for the steady drone of a crowd and the generators. For the fast jets, I would still add earplugs or ear defenders.</p>
             </div>
-            <div class="pk"><h4>Worth packing</h4><ul class="ls"><li>Earplugs in a small case</li><li>Ear defenders if earplugs feel wrong</li><li>Headphones with music or a podcast</li><li>Sunglasses, for bright glare off the sky</li></ul></div>
+            <div class="sbxs t1"><div class="sbx" style="--op:#32B4AF"><div class="sgn"><h4>Worth packing</h4></div><ul class="ls"><li>Earplugs in a small case</li><li>Ear defenders if earplugs feel wrong</li><li>Headphones with music or a podcast</li><li>Sunglasses, for bright glare off the sky</li></ul></div></div>
           </div>
         </div>
         <div class="ap" data-a="3" hidden>
@@ -788,12 +782,12 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
               <p>If you have tinnitus, protect your ears from the start of the flying, rather than waiting for the loud ones to arrive.</p>
               <p>A long day on your feet is tiring in itself, and tired makes everything harder. A chair with a back, some shade and a spot near the toilets can make the day much more comfortable.</p>
             </div>
-            <div class="pk"><h4>Worth packing</h4><ul class="ls"><li>Ear defenders or earplugs</li><li>A folding chair with a back</li><li>Any medication, with a little extra</li><li>Spare hearing aid batteries</li></ul></div>
+            <div class="sbxs t1"><div class="sbx" style="--op:#32B4AF"><div class="sgn"><h4>Worth packing</h4></div><ul class="ls"><li>Ear defenders or earplugs</li><li>A folding chair with a back</li><li>Any medication, with a little extra</li><li>Spare hearing aid batteries</li></ul></div></div>
           </div>
         </div>
       </div>
     </div>
-    <p class="note"><b>Pack a spare pair.</b> They get dropped, sat on, and lent to the family next to you whose child forgot theirs. The <a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack">what to pack guide</a> has the full list.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Pack a spare pair</h3></div><p>They get dropped, sat on, and lent to the family next to you whose child forgot theirs. The <a href="https://www.ukairshowguide.co.uk/first-airshow-what-to-pack">what to pack guide</a> has the full list.</p></div></div>
   </section>
 
   <section class="s" id="loud">
@@ -824,24 +818,24 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       <li><div><b>You see it before you hear it</b><p>Fast jets fly close to the speed of sound, so the noise arrives very suddenly. If you see one coming in low and quick, cover ears straight away.</p></div></li>
       <li><div><b>Watch the photographers</b><p>When the long lenses along the fence all lift at once, something fast is on its way.</p></div></li>
     </ol>
-    <p class="note"><b>Seafront shows</b> have no take off, so the jets arrive from a distance with less warning. The commentary is your best clue there.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#F2B233"><div class="sgn"><h3>Less warning at seafront shows</h3></div><p><b>Seafront shows</b> have no take off, so the jets arrive from a distance with less warning. The commentary is your best clue there.</p></div></div>
   </section>
 
   <section class="s" id="spaces">
     <h2>Quiet rooms and sensory support</h2>
     <p class="st">The shows that have offered somewhere calm or extra help</p>
     <p class="in">A few shows have offered a quiet space or extra support on the day. These are the ones I could confirm when I last checked. <b>Arrangements change from year to year, so please check with the show before you go.</b></p>
-    <div class="tiles t2">
-      <div class="tile"><span class="mt">RIAT</span><h3>The Wellness Room</h3><p>If you need a quiet place to take a break and recharge, ask at the Central Information Point and a team member will direct you to the Wellness Room. Bear in mind nowhere on an airfield is fully quiet once the flying starts.</p><a class="go" href="https://www.ukairshowguide.co.uk/riat">RIAT show page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
-      <div class="tile"><span class="mt">IWM Duxford</span><h3>Quiet Room and sensory backpacks</h3><p>Duxford has a Quiet Room behind the 19 Squadron Restaurant, open to all visitors and meant for people with sensory needs among others. You can borrow a sensory backpack for free from the Visitor Centre or the Visit Planning Point in Hangar 1, with ear defenders and a sunflower lanyard inside. I would ask on the day how both work during an air show, as the site is far busier.</p><a class="go" href="https://www.ukairshowguide.co.uk/duxfordairshows">Duxford show page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
-      <div class="tile"><span class="mt" style="background:#6950A1">Wales Airshow</span><h3>National Autistic Society support</h3><p>In Swansea, supporters from the National Autistic Society Swansea branch have helped families at the accessible viewing areas by the Cenotaph and the Civic Centre. The Civic Centre area is close to Swansea Library inside the building, which is somewhere quieter if the noise gets too much.</p><a class="go" href="https://www.ukairshowguide.co.uk/walesairshow">Wales Airshow page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
-      <div class="tile"><span class="mt" style="background:#6950A1">Ayr</span><h3>A quiet space in the welfare marquee</h3><p>In 2026 TLC Welfare had a quiet space in their marquee, on your right as you come in from Wellington Square. Worth knowing about if someone needs a break from the noise.</p><a class="go" href="https://www.ukairshowguide.co.uk/international-ayr-show">Ayr show page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <div class="sbxs cb">
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>The Wellness Room</h3><span class="sk">RIAT</span></div><p>If you need a quiet place to take a break and recharge, ask at the Central Information Point and a team member will direct you to the Wellness Room. Bear in mind nowhere on an airfield is fully quiet once the flying starts.</p><div class="sbb"><a class="go" href="https://www.ukairshowguide.co.uk/riat">RIAT show page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Quiet Room and sensory backpacks</h3><span class="sk">IWM Duxford</span></div><p>Duxford has a Quiet Room behind the 19 Squadron Restaurant, open to all visitors and meant for people with sensory needs among others. You can borrow a sensory backpack for free from the Visitor Centre or the Visit Planning Point in Hangar 1, with ear defenders and a sunflower lanyard inside. I would ask on the day how both work during an air show, as the site is far busier.</p><div class="sbb"><a class="go" href="https://www.ukairshowguide.co.uk/duxfordairshows">Duxford show page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>National Autistic Society support</h3><span class="sk">Wales Airshow</span></div><p>In Swansea, supporters from the National Autistic Society Swansea branch have helped families at the accessible viewing areas by the Cenotaph and the Civic Centre. The Civic Centre area is close to Swansea Library inside the building, which is somewhere quieter if the noise gets too much.</p><div class="sbb"><a class="go" href="https://www.ukairshowguide.co.uk/walesairshow">Wales Airshow page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div>
+      <div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>A quiet space in the welfare marquee</h3><span class="sk">Ayr</span></div><p>In 2026 TLC Welfare had a quiet space in their marquee, on your right as you come in from Wellington Square. Worth knowing about if someone needs a break from the noise.</p><div class="sbb"><a class="go" href="https://www.ukairshowguide.co.uk/international-ayr-show">Ayr show page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div>
     </div>
     <div class="txt">
       <p>At Eastbourne in 2023 and 2024 there was an accessible viewing area for families with profound and multiple learning disabilities, with sunshades and beds. I have not seen it confirmed since, so I would ask the council before you go.</p>
       <p>If your show is not listed, ask anyway. Email or ring a few weeks ahead and explain what would help. Organisers are often happy to point you to a calmer corner, even if it is not on the website.</p>
     </div>
-    <p class="note"><b>On the day,</b> the first aid tent and the information point are good places to head if someone is overwhelmed. The staff there are used to helping, and it is usually calmer inside.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>If someone is overwhelmed</h3></div><p><b>On the day,</b> the first aid tent and the information point are good places to head if someone is overwhelmed. The staff there are used to helping, and it is usually calmer inside.</p></div></div>
   </section>
 
   <section class="s" id="sunflower">
@@ -854,7 +848,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
         <p>It is not a ticket or a pass, though. On its own it will not get you into a viewing area or past a queue. What it can do is help a steward or a marshal understand when you need to step out of a line, sit down or leave in a hurry.</p>
         <p>I have not seen many airshows say their staff are trained in the scheme, so I would still tell people what you need. Duxford puts one in its sensory backpacks, which is a nice touch.</p>
       </div>
-      <div class="tile" style="box-shadow:inset 0 4px 0 #00754A"><h3>Getting one</h3><p>Many places that take part in the scheme give them out free. You can also buy one from the <a href="https://hdsunflower.com/" target="_blank" rel="noopener">official Sunflower website</a>.</p><p>I would advise wearing it from the moment you join the gate queue. That is often the busiest, most crowded part of the day, and the <a href="https://www.ukairshowguide.co.uk/airshow-security">security guide</a> explains what happens at the gate so there are no surprises.</p></div>
+      <div class="sbxs t1"><div class="sbx" style="--op:#32B4AF"><div class="sgn"><h3>Getting one</h3></div><p>Many places that take part in the scheme give them out free. You can also buy one from the <a href="https://hdsunflower.com/" target="_blank" rel="noopener">official Sunflower website</a>.</p><p>I would advise wearing it from the moment you join the gate queue. That is often the busiest, most crowded part of the day, and the <a href="https://www.ukairshowguide.co.uk/airshow-security">security guide</a> explains what happens at the gate so there are no surprises.</p></div></div>
     </div>
   </section>
 
@@ -894,7 +888,7 @@ h2,h3,h4{font-weight:700!important;letter-spacing:-.005em}
       <div class="gr"><span class="t park" aria-hidden="true">P</span><div><h3>Park near the exit</h3><p>If you can, park near the exit of the car park. Packing up during a display you are not bothered about means you are walking out before the crowd moves. The <a href="https://www.ukairshowguide.co.uk/first-airshow-on-the-day#leaving">on the day guide</a> covers which shows are known for long exit queues.</p></div></div>
       <a class="ghb" href="https://www.ukairshowguide.co.uk/first-airshow-on-the-day#leaving"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M14 4h5v16h-5M9 8l-4 4 4 4M5 12h11"/></svg></i><span><b>On the day guide</b>Which shows are known for long exit queues</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
-    <p class="note"><b>I would advise</b> writing a name and a phone number on a wristband or a card in your child's pocket. If they get separated and find it hard to talk to a stranger, it does the talking for them.</p>
+    <div class="sbxs t1"><div class="sbx" style="--op:#0E7C78"><div class="sgn"><h3>A name and a phone number</h3></div><p><b>I would advise</b> writing a name and a phone number on a wristband or a card in your child's pocket. If they get separated and find it hard to talk to a stranger, it does the talking for them.</p></div></div>
   </section>
 
   <section class="s" id="plan">
