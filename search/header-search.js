@@ -264,7 +264,7 @@
   var inApp = false; try{ inApp = sessionStorage.getItem('ukagAdminApp') === '1'; }catch(e){}
   if(!inApp && !/^\/(site-admin|team-admin|trader-admin|auth\/access-restricted)\/?$/.test(location.pathname)) return;
   var s = document.createElement('script');
-  s.src = (window.UKAG_SEARCH_BASE || 'https://jskedge1.github.io/airshow-pages/search/').replace(/search\/$/, '') + 'app/admin-app.js?v=1';
+  s.src = (window.UKAG_SEARCH_BASE || 'https://jskedge1.github.io/airshow-pages/search/').replace(/search\/$/, '') + 'app/admin-app.js?v=2';
   s.async = true;
   (document.head || document.documentElement).appendChild(s);
 })();
