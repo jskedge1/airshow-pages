@@ -156,6 +156,8 @@
     b.disabled=true;call('login').then(function(h){b.disabled=false;openApp(h);}).catch(function(e){b.disabled=false;toast(e.message);});
   });
 
+  // volunteers are on their own page, in the same look, until the new Wix page is in
+  if(VIA){var vl=document.createElement('a');vl.className='go';vl.href=SITE+'/team-admin';vl.target='_top';vl.textContent='Volunteers';document.querySelector('#hqTabs [data-t=team]').before(vl);}
   if(VIA)['members','emails','team'].forEach(function(k){var b=document.querySelector('#hqTabs [data-t='+k+']');b.remove();$('t-'+k).hidden=true;});
   var tabs=[].slice.call(document.querySelectorAll('#hqTabs [role=tab]'));
   var LOADERS={home:loadHomeTab,members:loadMembers,messages:loadMessages,emails:loadEmails,forum:loadForum,team:function(){},traders:loadTraders,hub:loadHub,pages:loadBoard,board:loadBoard};
@@ -354,7 +356,7 @@
     if(t&&t.known)l.push(['<b>'+num(t.TOTAL_SESSIONS?t.TOTAL_SESSIONS.total:null)+' visits in 30 days</b>','From Wix Analytics, '+num(t.TOTAL_UNIQUE_VISITORS?t.TOTAL_UNIQUE_VISITORS.total:null)+' visitors']);
     else if(S.command)l.push(['<b>Visits are not available</b>',(t&&t.note)||'Wix did not send any figures.']);
     if(site.known)l.push([doBtn(site.live?'The site is live':'The site is offline','data-go="pages"','link'),'Publishing is on the Pages page']);
-    if(VIA)l.push(['<a href="'+SITE+'/team-admin" target="_top">Volunteers are on Team Admin</a>','Members, emails, adverts, reported chats, held posts and programme photos are not checked here yet. They need the Wix update.']);
+    if(VIA)l.push(['<a href="'+SITE+'/team-admin" target="_top">Volunteers have their own page</a>','Members, emails, adverts, reported chats, held posts and programme photos are not checked here yet. They need the Wix update.']);
     $('homeNotes').innerHTML=l.map(function(x){return '<li>'+x[0]+'<span>'+esc(x[1])+'</span></li>';}).join('')||'<li class="mute">Loading</li>';
   }
   // after any action: fresh counts for the menu and Today
