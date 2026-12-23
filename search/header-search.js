@@ -267,3 +267,14 @@
   s.async = true;
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* My admin pages can be added to a phone or iPad home screen as an app: see app/admin-app.js (23 Dec 2026).
+   Other pages load it only inside that app, to show a way back to the admin */
+(function(){
+  var inApp = false; try{ inApp = sessionStorage.getItem('ukagAdminApp') === '1'; }catch(e){}
+  if(!inApp && !/^\/(site-admin|team-admin|trader-admin|auth\/access-restricted)\/?$/.test(location.pathname)) return;
+  var s = document.createElement('script');
+  s.src = (window.UKAG_SEARCH_BASE || 'https://jskedge1.github.io/airshow-pages/search/').replace(/search\/$/, '') + 'app/admin-app.js?v=1';
+  s.async = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
