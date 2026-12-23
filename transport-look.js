@@ -1,4 +1,4 @@
-/* transport-look.js: navy headings, the navy Fares table, round topped buttons and the load and scroll animations for
+/* transport-look.js: navy headings, the navy Fares table, round topped buttons and the calm motion for
    Getting there and parking on the 12 feature show pages (look B, picked by Jack and live 23 Dec 2026). The boxes under
    the headings keep the clean transport look from transport-clean.js, so load this one after it. Design only: every word,
    price and time is the page's own. To go back, take the script tag out of the pages. */
@@ -66,6 +66,17 @@ var PH=[
 ['.nss-pen','height:auto;min-height:64px;padding:0;clip-path:none;flex-direction:row;gap:12px'],['.nss-pen b','font-size:20px'],['.nss-pen b br','display:inline'],['.nss-pen small','margin:0'],
 ['.nss-fares','grid-template-columns:minmax(0,1fr)']
 ];
+/* Jack, 23 Dec 2026: only hover effects in this section. Nothing moves on load or on scroll, and nothing loops.
+   The "not yet in" rules show parts straight away that the pages would otherwise fade or slide in. Hover rules are untouched. */
+function still(P){
+ var each=function(l,b){return l.split(',').map(function(x){return P+x;}).join(',')+'{'+b+'}';};
+ return each('*,*::before,*::after','animation:none!important')+
+  each('.reveal:not(.in),.nz-rv:not(.nz-in),.mo-t:not(.mo-in),.mo-s:not(.mo-in),.mo-i:not(.mo-in)','opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;transition:none!important')+
+  each('.trl-line::before','transform:none!important;transition:none!important')+
+  each('.cdo-track i','width:var(--w)!important;transition:none!important')+
+  each('.mo-px img','scale:1!important;translate:none!important')+  /* the photo no longer zooms or drifts */
+  each('.xd-page','transition:none!important');                       /* phones: the details open without sliding */
+}
 function css(root){
  /* one selector that outweighs the page's own rules and transport-clean.js */
  var ids=':not('+new Array(121).join('#h')+')';
@@ -74,7 +85,7 @@ function css(root){
   var s=[],d=0,cur='';for(var i=0;i<r[0].length;i++){var c=r[0][i];if(c==='(')d++;if(c===')')d--;if(c===','&&!d){s.push(cur);cur='';}else cur+=c;}s.push(cur);
   return s.map(function(x){return P+x;}).join(',')+'{'+split(r[1]).map(function(x){return x+'!important';}).join(';')+'}';}).join('\n');}
  function split(t){var a=[],d=0,q=0,cur='';for(var i=0;i<t.length;i++){var c=t[i];if(c==='"')q=!q;if(c==='(')d++;if(c===')')d--;if(c===';'&&!d&&!q){a.push(cur);cur='';}else cur+=c;}if(cur)a.push(cur);return a;}
- return out(R)+'\n@media(max-width:700px){\n'+out(PH)+'\n}\n'+P+'.xd-flags::-webkit-scrollbar,'+P+'.mf-tabs::-webkit-scrollbar{display:none}';
+ return out(R)+'\n@media(max-width:700px){\n'+out(PH)+'\n}\n'+P+'.xd-flags::-webkit-scrollbar,'+P+'.mf-tabs::-webkit-scrollbar{display:none}\n'+still(P);
 }
 var CHOICE='.box{border:0!important;border-radius:0!important;box-shadow:none!important}.bar,button.bar{background:'+NAVY+'!important;border:0!important;border-radius:0!important;padding:0 16px 0 0!important;min-height:64px!important;color:#fff!important;transition:none!important}.bar h3,.bar p,.bar span{color:#fff!important}.bar p{color:#C9D6E0!important}.bar svg{width:64px!important;height:64px!important;padding:16px!important;background:'+PIER+'!important;stroke:#fff!important;border-radius:0!important}button.bar em{border-radius:12px 12px 0 0!important;background:'+PIER+'!important;color:'+NAVY+'!important}@media(max-width:700px){button.bar{display:grid!important;grid-template-columns:52px minmax(0,1fr)!important;gap:0 12px!important;padding:0 12px 12px 0!important}.bar svg{width:52px!important;height:52px!important;padding:12px!important}button.bar em{grid-column:2!important;margin:8px 0 0!important;justify-self:start}button.bar div{padding-top:10px}}';
 /* the navy bars: transport-clean.js and the phone script both skip these */
@@ -98,24 +109,6 @@ function paint(t){
   [].forEach.call(t.querySelectorAll('.mf-tabs button'),function(b){var i=b.querySelector('i'),c=i&&i.style.getPropertyValue('--c');if(c&&b.style.getPropertyValue('--hc')!==c)b.style.setProperty('--hc',c);});
   [].forEach.call(t.querySelectorAll(NAVYBOX),function(e){if(!e.hasAttribute('data-jks'))e.setAttribute('data-jks','hub');});
 }
-/* load and scroll animations: headings wipe in, boxes and buttons rise in one after another, the parking bars grow and
-   the route stops pop. Everything is in place without them, each part moves once, and reduced motion turns them off. */
-var EASE='cubic-bezier(.22,.61,.36,1)',MOVE=window.matchMedia&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&window.IntersectionObserver&&document.body&&document.body.animate;
-var WIPE='.xd-kp-h,.arrive-head h2,.arrive-head h3,.cpk-head h3,.cdo > h3,.xd-head h2,.xd-line-h,.nss-hd,.lwhb-sign,.trl-jr-h,.tlk-sign,.ft-nav h4,.trl-kd h4,ukag-travel-choice';
-var RISE='.gt-facts dl > div,.arrive-step,.cpk-r,.cpk-box,.cdo-row,.xd-flag,.xd-hstop,.trl-hero,.trl-line,.tr-box,.br-box,.jx-steps > li,.ft-nav li,.ft-help,.ft-band,.ft-stat,.xd-tt-row,.nss-pen,.nss-tile,.nss-dr,.mf-tabs button,.mf-t,.lwhb-card,.acc details,.rail-banner';
-var GROW='.cdo-track i,.cpk-gbar i',POP='.trl-stop i,.gt-facts .xd-ri,.cpk-r > i,.xd-flag .xd-ring';
-function kind(e){return e.matches(WIPE)?'w':e.matches(GROW)?'g':e.matches(POP)?'p':'r';}
-var last=0,line=0,io=MOVE&&new IntersectionObserver(function(es){
- var now=performance.now();if(now-last>250)line=0;last=now;
- es.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);
-  var e=x.target,k=kind(e),d=Math.min(line,9)*55;
-  if(k==='w')e.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:620,easing:EASE,fill:'backwards'});
-  else if(k==='g')e.animate([{scale:'0 1',transformOrigin:'0 50%'},{scale:'1 1',transformOrigin:'0 50%'}],{duration:900,delay:260,easing:EASE,fill:'backwards'});
-  else if(k==='p')e.animate([{scale:'0'},{scale:'1.150',offset:.7},{scale:'1'}],{duration:420,delay:d+180,easing:EASE,fill:'backwards'});
-  else{line++;e.animate([{opacity:0,translate:'0 22px'},{opacity:1,translate:'0 0'}],{duration:480,delay:d,easing:EASE,fill:'backwards'});}
- });
-},{threshold:0,rootMargin:'0px 0px -6% 0px'});
-function watch(t){if(!io)return;[].forEach.call(t.querySelectorAll(WIPE+','+RISE+','+GROW+','+POP),function(e){if(!e.__hubA){e.__hubA=1;io.observe(e);}});}
 function run(){
  var roots=[[document,document.head,'body']];
  [].forEach.call(document.querySelectorAll('airshow-page'),function(h){if(h.shadowRoot&&h.shadowRoot.querySelector('.ae-body'))roots.push([h.shadowRoot,h.shadowRoot,'.ae-body']);});
@@ -124,9 +117,9 @@ function run(){
   if(n>20&&t.__hub&&r[1].querySelector('#hub-travel-css'))return;
   put(r[1],'hub-travel-css',css(r[2]));
   paint(t);
-  strip(t);watch(t);
+  strip(t);
   var c=t.querySelector('ukag-travel-choice');if(c&&c.shadowRoot)put(c.shadowRoot,'hub-choice-css',CHOICE);
-  if(!t.__hub){t.__hub=1;var wait=0;new MutationObserver(function(){if(wait)return;wait=setTimeout(function(){wait=0;strip(t);paint(t);watch(t);},30);}).observe(t,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class','aria-selected','aria-pressed','data-jks']});}
+  if(!t.__hub){t.__hub=1;var wait=0;new MutationObserver(function(){if(wait)return;wait=setTimeout(function(){wait=0;strip(t);paint(t);},30);}).observe(t,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class','aria-selected','aria-pressed','data-jks']});}
  });
 }
 var n=0;(function go(){run();if(++n<20)setTimeout(go,300);else setInterval(run,700);})(); /* the guide can be redrawn: the look goes back on */
