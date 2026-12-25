@@ -254,6 +254,15 @@ Set `live:false` on a page until its Wix page exists.
 
 Addresses checked against the live site on 19 Oct 2026.
 
+## One header, one footer and faster pages (25 Dec 2026)
+
+Jack asked for one footer on every page (the site footer, footer.html in the Wix footer), tidier headers and faster loading.
+
+- `search/page-tidy.js`, loaded on every page by `search/header-search.js`, works inside each guide (the airshow-page element's shadow root). It hides the "Back to ..." tabs (back-tab.js) above and below a guide, the second logo in The Big Guide to RIAT header, and the blocks at the very end of a guide that repeat the site footer: the guide's own footer bar, the "More air shows" band, the show pages' small print bar (`.nz-fbar`), RIAT's second footer, and the "Useful links" / "Keep planning" list beside "My view". A footer that says something only that page says (which timetable the train times come from, what the prices are based on) stays as a plain note (`.tidy-note`). A planning guide that ends with its own "Keep reading" tiles no longer also shows site-flow's "Your next step" (show pages keep "Where next"). Nothing is deleted from the page files: take the loader out of header-search.js and every page is as before.
+- `tools-perf.py` makes photos load as the visitor scrolls (`loading="lazy"` on every image after the first two on a page) and Google maps load only once they are on screen (`data-src` plus the `script#ukag-lazy-maps` loader; page-tidy.js does the same on the live site). It only changes page HTML, never scripts, and running it twice changes nothing. Run `python3 tools-perf.py` after adding photos or maps to a page. On the Duxford page this took what loads at the start from about 7.8 MB and 41 map loads to about 3.7 MB and 10.
+- Pip's loading screen (`pip/pip-loader.js`) is shorter: at least 0.3 s, at most 2 s, and 3.5 s on show pages (was 0.7 s, 4 s and 9 s).
+- Builders such as `previews/big-guide-to-riat-src/golive.py` and `riat-camping-src` do not add lazy loading yet, so run `python3 tools-perf.py` after rebuilding those pages.
+
 ## Site-wide airshow-page element (Wix Velo file public/custom-elements/airshow-page.js)
 
 A custom element in the site header turns every full-width guide box into normal page content, so the page
@@ -967,7 +976,7 @@ The official site confirmed Sunday 13 June 2027, tickets on sale from Friday 27 
 - Scripts that look for photos use `img[src]`, not `img[src^="data:"]`, because the photos are now web addresses.
 - Starting settings answer buttons (3 Dec 2026): in the Photography section's Shooting menu the six answers sat in one row beside the question, and only wrapped below 900px. The site lays tablets out 980px wide, so on iPads the words were squashed onto three lines, and onto two on desktop. From 901px the answers now sit three to a row (two for a two answer question) and from 761px two to a row, so every answer is on one line. Phones are unchanged. The rule is at the end of the Starting settings block in every `previews/<show>-new-design-src/new-design.css` and was added to the twelve `camping-layout/<show>.html` pages by hand in the same form, because a rebuild would also undo the edits made straight to those pages.
 - Ayr (3 Dec 2026): the Ayr build never ran `previews/wixsafe.py`, so the rebuild on 29 Nov put its rules back as `html.nz body ...` and the live Ayr page showed the old look inside the site. `previews/ayr-new-design-src/build.py` now runs it like the other eleven, and `camping-layout/ayr.html` was put through `wix_safe` as it stood. Quick check for any show page: `grep -c 'html.nz body' camping-layout/<show>.html` must be 0.
-- Pip's loading screen (`pip/pip-loader.js`) waits for the show page to be ready on the 13 show page addresses (up to 9 seconds) instead of hiding at 3 seconds.
+- Pip's loading screen (`pip/pip-loader.js`) waits for the show page to be ready on the 13 show page addresses (up to 9 seconds) instead of hiding at 3 seconds. Since 25 Dec 2026 it waits at most 3.5 seconds (see One header, one footer and faster pages).
 - Train page timetables are packed (16 Dec 2026): `train-routes-src/pack_data.py` stores repeated text and blocks in each page's `var DATA=` once, and a small function in front of it rebuilds exactly the same DATA when the page opens. All 12 train pages are packed (Headcorn 12.6 to 4.0 MB, Shuttleworth 10.2 to 3.4 MB, Eastbourne 11.6 to 5.8 MB, Midlands 10.3 to 5.4 MB; the rest roughly a third smaller). `build.py` packs every page it builds, so `<show>-data.json` stays plain JSON. Headcorn and Shuttleworth also drop `DATA.hubs`, a spare copy the page replaces with `byDay[0]` on load. Any tool that reads or changes a page's DATA must use `read_data()` and `write_data()` from `pack_data.py` (build_hubs.py, build_c2c.py and patch_embedded.py do), not `json.JSONDecoder().raw_decode` on the page.
 
 ## Midlands Air Festival: official facts and the "working with" panel (17 Dec 2026)

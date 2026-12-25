@@ -258,6 +258,16 @@
   (document.head || document.documentElement).appendChild(s);
 })();
 
+/* One header and one footer on every page, and maps that load when shown: see search/page-tidy.js (25 Dec 2026) */
+(function(){
+  if(window.__ukagTidyLoad) return;
+  window.__ukagTidyLoad = 1;
+  var s = document.createElement('script');
+  s.src = (window.UKAG_SEARCH_BASE || 'https://jskedge1.github.io/airshow-pages/search/') + 'page-tidy.js?v=20261225';
+  s.async = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
+
 /* Menu names (Featured Airshows, Find Your Airshow) and tabs that no longer slide sideways: see search/menu-fix.js (12 Dec 2026) */
 (function(){
   if(window.__ukagMenuFixLoad) return;
