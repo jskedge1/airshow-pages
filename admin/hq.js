@@ -215,7 +215,7 @@
 
   /* ---------- boot, log in and tabs ---------- */
   function showLocked(msg,retry){
-    $('hqBoot').hidden=true;$('hqApp').hidden=true;$('hqLocked').hidden=false;
+    $('hqBoot').hidden=true;if(menu)menu.close();$('hqApp').hidden=true;$('hqLocked').hidden=false;
     $('hqLockMsg').textContent=msg;$('hqLogin').dataset.retry=retry?'1':'';
     $('hqLogin').firstChild.nodeValue=retry?'Try again ':'Log in ';
   }
@@ -233,31 +233,48 @@
     b.disabled=true;call('login').then(function(h){b.disabled=false;openApp(h);}).catch(function(e){b.disabled=false;toast(e.message);});
   });
 
-  var tabs=[].slice.call(document.querySelectorAll('#hqTabs [role=tab]'));
+  // the side menu (side-menu.js draws it from the list in hq-menu.js). Its page buttons carry data-t
+  var menu=window.SideMenu($('hqSide'),{groups:window.HQ_MENU.groups,icons:window.HQ_MENU.icons,frame:$('hqApp'),idAttr:'data-t',controls:'t-',
+    storageKey:'ukagHqMenu',label:'Site admin sections',showSub:canGo,onPick:function(t,at){if(at)goPage(t,at,true);else pick(t,true);}});
+  var tabs=menu.pages();
+  // the older Wix connection hides some parts of a page, so the menu leaves those sub items out
+  function canGo(t,id){
+    var c=document.documentElement.classList;if(!c.contains('via')&&!c.contains('joined'))return true;
+    var e=/^tr-/.test(id)?$('trSeg').querySelector('[data-s="'+id.slice(3)+'"]'):$(id),panel=$('t-'+t);
+    for(;e&&e!==panel;e=e.parentElement)if(getComputedStyle(e).display==='none')return false;
+    return !!e;
+  }
+  function boxed(){return document.documentElement.classList.contains('boxed');}
   var LOADERS={home:loadHomeTab,members:loadMembers,messages:loadMessages,emails:loadEmails,forum:loadForum,team:function(){},traders:loadTraders,hub:loadHub,pages:loadBoard,board:loadBoard};
   // the sections drawn by hq-more.js
   if(window.HQMORE)window.HQMORE.keys.forEach(function(k){var own=LOADERS[k];LOADERS[k]=function(){var a=own&&own();window.HQMORE.open(k);return a;};});
   function pick(t,scroll,force){
     if(!LOADERS[t]||!tabs.some(function(b){return b.dataset.t===t;}))t='home';tab=t;
-    tabs.forEach(function(b){var on=b.dataset.t===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;$('t-'+b.dataset.t).hidden=!on;});
+    tabs.forEach(function(b){$('t-'+b.dataset.t).hidden=b.dataset.t!==t;});
     try{sessionStorage.setItem('ukagHqTab',t);}catch(e){}
-    var on=tabs.filter(function(b){return b.dataset.t===t;})[0],strip=$('hqTabs');$('hqTitle').textContent=on.querySelector('span').textContent;
-    if(strip.scrollWidth>strip.clientWidth)strip.scrollLeft=on.offsetLeft-strip.offsetLeft-40;
+    menu.setCurrent(t);$('hqTitle').textContent=tabs.filter(function(b){return b.dataset.t===t;})[0].querySelector('span').textContent;
     if(force||!loaded[t]){loaded[t]=LOADERS[t]()||true;}else if(window.HQMORE)window.HQMORE.open(t);
-    document.querySelector('.side').classList.remove('all');$('allTabs').setAttribute('aria-expanded','false');
-    if(scroll)window.scrollTo(0,0);
+    // in the tall Wix box only scrollIntoView can move the page around it
+    if(scroll){window.scrollTo(0,0);if(boxed())$('hqTitle').scrollIntoView({block:'nearest'});}
   }
   // brings one part of a page into view, and again once the page's lists have loaded above it
-  function bringUp(el,focus){
-    el.scrollIntoView({block:'center'});if(focus)el.focus({preventScroll:true});
-    Promise.resolve(loaded[tab]).then(function(){setTimeout(function(){if(!focus||document.activeElement===el)el.scrollIntoView({block:'center'});},60);});
+  function bringUp(el,focus,whole){
+    // whole: show the box the part sits in, heading first when it is taller than the screen
+    var box=whole&&el.closest('.tb,.box')||el;
+    var tall=boxed()?Math.min(window.innerHeight,screen.availHeight||window.innerHeight):window.innerHeight;
+    function show(){box.scrollIntoView({block:whole&&box.offsetHeight>tall*.7?'start':'center'});}
+    show();if(focus)el.focus({preventScroll:true});
+    // from the menu, the keyboard carries on from the part, not from the top of the page
+    else if(whole){if(!box.hasAttribute('tabindex'))box.tabIndex=-1;box.focus({preventScroll:true});}
+    Promise.resolve(loaded[tab]).then(function(){setTimeout(function(){if(document.activeElement===(whole?box:el)||(!focus&&!whole))show();},60);});
+  }
+  // opens a page, and goes to one part of it when given that part's id. Used by every data-go and by the menu's sub items
+  function goPage(t,id,whole){
+    pick(t,true);$('hqTitle').focus({preventScroll:true});var at=id&&$(id);
+    if(at){if(id==='tr-ads'||id==='tr-apps')$('trSeg').querySelector('[data-s="'+id.slice(3)+'"]').click();bringUp(at,false,whole);}
   }
   // the admin sits in a tall box on the site, so messages show beside the last tap, which is always on screen
   if(LIVE){document.documentElement.classList.add('boxed');document.addEventListener('click',function(e){if(e.clientY)document.documentElement.style.setProperty('--tap',Math.round(e.clientY)+'px');},true);}
-  tabs.forEach(function(b,i){
-    b.addEventListener('click',function(){pick(b.dataset.t,true);});
-    b.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=tabs[(i+1)%tabs.length];if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=tabs[(i-1+tabs.length)%tabs.length];if(n){e.preventDefault();pick(n.dataset.t);n.focus({preventScroll:true});}});
-  });
   try{tab=sessionStorage.getItem('ukagHqTab')||'home';}catch(e){}
   var hashTab=(location.hash||'').slice(1);if(LOADERS[hashTab])tab=hashTab;
 
@@ -273,7 +290,7 @@
   var SOURCES_ALL=SOURCES;
   if(VIA){
     delete SOURCES_ALL.hub;SOURCES={forumQueue:SOURCES.forumQueue,inbox:SOURCES.inbox,traders:'traders'};
-    BR.ready.then(function(){if(!BR.on)return;SOURCES=SOURCES_ALL;document.documentElement.classList.remove('via');document.documentElement.classList.add('joined');});
+    BR.ready.then(function(){if(!BR.on)return;SOURCES=SOURCES_ALL;document.documentElement.classList.remove('via');document.documentElement.classList.add('joined');menu.refresh();});
   }
   var BAYS={problem:'Reports and problems',people:'People waiting on me',check:'Ready for my decision'},BAY_TAB={problem:'Reports',people:'People',check:'Decisions'};
   var LATE={problem:12*HOUR,people:2*DAY,check:5*DAY};
@@ -986,7 +1003,7 @@
   };
   var RELOAD={dms:loadMyChats,home:loadHomeTab,members:loadMembers,inbox:loadInbox,chats:loadChats,emails:loadEmails,forum:loadForum,forumQueue:loadForumQueue,traders:loadTraders,hub:loadHub,board:loadBoard};
   document.addEventListener('click',function(e){
-    var g=e.target.closest('[data-go]');if(g){pick(g.dataset.go,true);$('hqTitle').focus({preventScroll:true});var at=g.dataset.at&&$(g.dataset.at);if(at){if(g.dataset.at==='tr-ads'||g.dataset.at==='tr-apps')$('trSeg').querySelector('[data-s="'+g.dataset.at.slice(3)+'"]').click();bringUp(at);}return;}
+    var g=e.target.closest('[data-go]');if(g){goPage(g.dataset.go,g.dataset.at);return;}
     var oc=e.target.closest('[data-open-chat]');if(oc){pick('messages',true);openChat(oc.dataset.openChat).then(function(){var h=$('chPane').querySelector('h4');if(h)h.focus({preventScroll:true});});return;}
     var r=e.target.closest('[data-retry]');if(r&&RELOAD[r.dataset.retry]){RELOAD[r.dataset.retry]();return;}
     var b=e.target.closest('[data-do]');if(!b||b.disabled||!DO[b.dataset.do])return;
@@ -1007,7 +1024,6 @@
   document.addEventListener('click',function(e){if(e.target.closest('#findList button')){$('findBox').value='';$('findList').hidden=true;}else if(!e.target.closest('#findForm'))$('findList').hidden=true;});
   $('findForm').addEventListener('keydown',function(e){if(e.key==='Escape'){$('findList').hidden=true;$('findBox').focus();}if(e.key==='ArrowDown'||e.key==='ArrowUp'){var l=[].slice.call($('findList').querySelectorAll('button')),i=l.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1);if(l.length){e.preventDefault();(l[i]||$('findBox')).focus();}}});
   document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('findBox').focus();}});
-  $('allTabs').addEventListener('click',function(){var o=document.querySelector('.side').classList.toggle('all');this.setAttribute('aria-expanded',o?'true':'false');});
   function makeMenu(on){$('makeMenu').hidden=!on;$('makeBtn').setAttribute('aria-expanded',on?'true':'false');}
   $('makeBtn').addEventListener('click',function(){makeMenu($('makeMenu').hidden);if(!$('makeMenu').hidden)$('makeMenu').querySelector('button').focus();});
   document.addEventListener('click',function(e){if(!e.target.closest('.make'))makeMenu(false);});

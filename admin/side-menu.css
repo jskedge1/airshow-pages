@@ -1,0 +1,106 @@
+/* Side menu styles, used with side-menu.js. Change the colours here. */
+.sm{
+  --sm-bg:#13293C;--sm-deep:#0E2131;--sm-teal:#32B4AF;--sm-pale-teal:#8FDCD8;--sm-text:#C9D6E0;
+  --sm-white:#fff;--sm-dark-teal:#0E5F5B;--sm-line:#2B4962;--sm-ease:.22s ease-out;
+  position:sticky;top:0;height:100vh;z-index:20;min-width:0;background:var(--sm-bg);color:var(--sm-white);
+}
+.sm-panel{height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:22px 10px 24px}
+.sm-panel::-webkit-scrollbar{display:none}
+.sm-bar,.sm-shade,.sm-close{display:none}
+.sm-head{display:block;width:160px;max-width:100%;margin:0 12px 16px}
+.sm ul{margin:0;padding:0;list-style:none}
+.sm button{margin:0;border:0;border-radius:0;background:none;color:var(--sm-text);font:500 17px/1.25 var(--b,"Barlow","Segoe UI",Arial,sans-serif);text-align:left;cursor:pointer}
+.sm button:focus-visible,.sm a:focus-visible{outline:3px solid var(--sm-teal);outline-offset:-3px}
+.sm-icon,.sm-chev{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:square;stroke-linejoin:miter}
+.sm-chev{width:16px;height:16px;transition:transform var(--sm-ease)}
+.sm [aria-expanded=true]>.sm-chev{transform:rotate(180deg)}
+
+.sm .sm-fold,.sm-foot a{position:relative;display:flex;align-items:center;gap:11px;width:100%;min-height:36px;padding:5px 12px;color:var(--sm-text);font-size:16px;text-decoration:none;transition:background var(--sm-ease),color var(--sm-ease)}
+.sm .sm-fold{margin-bottom:12px}
+.sm .sm-fold:hover,.sm-foot a:hover{background:var(--sm-deep);color:var(--sm-white)}
+.sm-foot{border-top:1px solid var(--sm-line);margin-top:20px;padding-top:12px;display:grid;gap:2px}
+
+.sm-group+.sm-group{margin-top:12px}
+.sm .sm-group-name{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:34px;padding:5px 12px;color:var(--sm-white);font-size:15px;font-weight:700;border-left:4px solid transparent;padding-left:8px}
+.sm .sm-group-name:hover{background:var(--sm-deep)}
+.sm .sm-group-name[aria-disabled=true]{cursor:default}
+.sm .sm-group-name[aria-disabled=true] .sm-chev{visibility:hidden}
+.sm-here>.sm-group-name{border-left-color:var(--sm-teal)}
+.sm .sm-here>.sm-group-name{color:var(--sm-pale-teal)}
+
+.sm-clip{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--sm-ease),visibility 0s .22s}
+.sm-clip.sm-open{grid-template-rows:1fr;visibility:inherit;transition:grid-template-rows var(--sm-ease),visibility 0s}
+.sm-clip-in{min-height:0;overflow:hidden}
+
+.sm-row{display:flex;align-items:stretch;transition:background var(--sm-ease)}
+.sm-row:hover{background:var(--sm-deep)}
+.sm .sm-page{position:relative;flex:1;display:flex;align-items:center;gap:11px;min-width:0;min-height:36px;padding:5px 8px 5px 12px;transition:color var(--sm-ease)}
+.sm .sm-page:hover{color:var(--sm-white)}
+.sm-page>span{flex:1;min-width:0}
+.sm-page em{font-style:normal;font-size:15px;font-weight:700;color:var(--sm-pale-teal);font-variant-numeric:tabular-nums}
+.sm .sm-more{flex:none;display:flex;align-items:center;justify-content:center;width:34px}
+.sm .sm-more:hover{color:var(--sm-white);background:var(--sm-line)}
+.sm-row.sm-on{background:var(--sm-white);position:relative}
+.sm-row.sm-on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--sm-teal)}
+.sm .sm-on button,.sm .sm-on button:hover{color:var(--sm-bg)}
+.sm .sm-on .sm-page{font-weight:700}
+.sm .sm-on em{color:var(--sm-dark-teal)}
+.sm .sm-on .sm-more:hover{background:#E3EDF0}
+.sm .sm-on button:focus-visible{outline-color:var(--sm-dark-teal)}
+.sm .sm-sub{display:block;width:100%;min-height:32px;padding:5px 12px 5px 43px;font-size:16px;transition:background var(--sm-ease),color var(--sm-ease)}
+.sm .sm-sub:hover{background:var(--sm-deep);color:var(--sm-white)}
+
+.sm-tip{position:absolute;left:100%;margin-left:6px;z-index:5;white-space:nowrap;background:var(--sm-deep);color:var(--sm-white);border:1px solid var(--sm-teal);padding:6px 12px;font:600 16px/1.25 var(--b,"Barlow",Arial,sans-serif);pointer-events:none}
+
+/* while folding or opening out, nothing wraps onto a second line */
+.sm.sm-moving .sm-panel span{white-space:nowrap}
+
+/* inside a very tall frame the menu is simply as tall as its contents */
+.boxed .sm{position:relative;height:auto}
+.boxed .sm-panel{height:auto;overflow:visible;overflow-x:clip}
+
+/* a slightly tighter menu on narrower desktop screens */
+@media (min-width:901px) and (max-width:1260px){
+  .sm-panel{padding-left:6px;padding-right:6px}
+  .sm .sm-page{gap:8px;padding-left:10px;padding-right:4px}
+  .sm .sm-more{width:28px}
+}
+
+/* folded to a strip of icons */
+@media (min-width:901px){
+  .sm.sm-folded .sm-panel{padding-left:8px;padding-right:8px}
+  .sm.sm-folded .sm-head{width:52px;margin:0 0 14px}
+  .sm.sm-folded .sm-group-name,.sm.sm-folded .sm-more,.sm.sm-folded .sm-subs{display:none}
+  .sm.sm-folded .sm-group-list{grid-template-rows:1fr;visibility:inherit}
+  .sm.sm-folded .sm-group+.sm-group{margin-top:8px;padding-top:8px;border-top:1px solid var(--sm-line)}
+  .sm.sm-folded .sm-page,.sm.sm-folded .sm-fold,.sm.sm-folded .sm-foot a{justify-content:center;gap:0;min-height:44px;padding:4px 0}
+  .sm.sm-folded .sm-page>span,.sm.sm-folded .sm-fold>span,.sm.sm-folded .sm-foot a>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .sm.sm-folded .sm-page em{position:absolute;top:2px;right:2px;min-width:18px;padding:0 4px;font-size:13px;line-height:17px;text-align:center;background:var(--sm-pale-teal);color:var(--sm-bg)}
+  .sm.sm-folded .sm-on em{background:var(--sm-dark-teal);color:var(--sm-white)}
+  .sm.sm-folded .sm-foot{margin-top:12px}
+  .sm.sm-folded .sm-fold .sm-icon{transform:scaleX(-1)}
+}
+
+/* phones and tablets: a Menu button, and the whole menu slides in */
+@media (max-width:900px){
+  .sm{position:static;height:auto;z-index:auto}
+  .boxed .sm{position:static}
+  .sm-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 20px;background:var(--sm-bg)}
+  .sm-bar img{width:112px;flex:none;margin:0}
+  .sm .sm-opener{display:flex;align-items:center;gap:9px;min-width:0;min-height:44px;padding:6px 14px;border:1px solid #8FA1AE;color:var(--sm-white);font-weight:700}
+  .sm-opener-page{min-width:0;padding-left:9px;border-left:1px solid #8FA1AE;color:var(--sm-pale-teal);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sm-shade{display:block;position:fixed;inset:0;z-index:60;background:rgba(14,33,49,.65);opacity:0;visibility:hidden;transition:opacity var(--sm-ease),visibility 0s .22s}
+  .sm-panel{position:fixed;left:0;top:0;bottom:0;height:auto;z-index:61;width:300px;max-width:86%;background:var(--sm-bg);padding:12px 10px 28px;transform:translateX(-100%);visibility:hidden;overscroll-behavior:contain;transition:transform var(--sm-ease),visibility 0s .22s}
+  .sm.sm-opened .sm-shade{opacity:1;visibility:visible;transition:opacity var(--sm-ease),visibility 0s}
+  .sm.sm-opened .sm-panel{transform:none;visibility:visible;transition:transform var(--sm-ease),visibility 0s}
+  html.sm-lock,html.sm-lock body{overflow:hidden}
+  /* in a tall frame: from the top of the page at its own height, and the page still scrolls */
+  .boxed .sm-shade{position:absolute}
+  .boxed .sm-panel{position:absolute;bottom:auto;height:auto;overflow:visible}
+  .sm .sm-close{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:6px 12px;margin-bottom:6px;color:var(--sm-white)}
+  .sm-panel .sm-head,.sm .sm-fold,.sm-tip{display:none}
+  .sm .sm-page,.sm .sm-group-name,.sm .sm-sub,.sm-foot a{min-height:44px}
+  .sm .sm-more{width:48px}
+}
+
+@media (prefers-reduced-motion:reduce){.sm,.sm *{transition:none!important}}
