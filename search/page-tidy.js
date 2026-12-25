@@ -8,6 +8,7 @@
    - the "Back to ..." tabs above and below a guide (back-tab.js): the menu and the page's own
      "Home / ..." trail already do that job, and on phones the top tab left a white gap under the menu
    - the second UK Airshow Guide logo in The Big Guide to RIAT header
+   - an empty Wix strip just above a guide (a white band under the menu, or a 500px gap on two pages)
    - the end of the page: the guide's own footer bar, the "More air shows" band, the show pages'
      small print bar and RIAT's second footer. Only blocks at the very end of a guide are touched.
      A footer that says something only that page says (which timetable the train times come from,
@@ -147,10 +148,36 @@
   }
 
   var seen = [];
+  /* an empty Wix strip left above the guide (16 planning pages): on phones it left a white band under the
+     menu, and on two pages (weather, Aircraft A to Z) a 500px gap on computers */
+  /* positions from the top of the page; the menu is fixed, so its bottom edge is its height */
+  function docTop(el) { return el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0); }
+  function menuLine() { var m = document.getElementById('ukag'); return m ? m.getBoundingClientRect().bottom : 0; }
+
+  function emptyStrip(ap) {
+    var sec = ap.closest('section[id^="comp-"]');
+    var prev = sec && sec.previousElementSibling;
+    var body = ap.shadowRoot.querySelector('.ae-body');
+    if (!prev || !body || prev.tagName !== 'SECTION') return;
+    if (prev.__tidyHid) {
+      /* Wix can move the guide up after this ran: if the guide would sit under the menu, put the strip back */
+      if (docTop(body) < menuLine() - 2) { prev.style.removeProperty('display'); prev.__tidyHid = 0; prev.__tidy = 1; }
+      return;
+    }
+    if (prev.__tidy) return;
+    if ((prev.innerText || '').trim() || prev.querySelector('img,iframe,video,canvas,svg,airshow-page,a,button,input')) return;
+    if (body.getBoundingClientRect().height < 50) return;                   /* not laid out yet: try again later */
+    if (docTop(body) - menuLine() < 8) return;                                /* no gap (yet): look again later */
+    prev.style.setProperty('display', 'none', 'important');
+    if (docTop(body) < menuLine() - 2) { prev.style.removeProperty('display'); prev.__tidy = 1; return; }
+    prev.__tidyHid = 1;
+  }
+
   function scan() {
     [].forEach.call(document.querySelectorAll('airshow-page'), function (ap) {
       var root = ap.shadowRoot;
       if (!root || !root.querySelector('.ae-body')) return;
+      emptyStrip(ap);
       tidy(root);
       if (seen.indexOf(root) > -1) return;
       seen.push(root);
