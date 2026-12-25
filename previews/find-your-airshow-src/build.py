@@ -16,7 +16,7 @@ OUT = SRC.parent / "find-your-airshow"
 SEO = """<meta name="description" content="Browse UK airshows and open a visitor guide for each one, with dates, getting there, parking, where to watch and photography tips.">
 <link rel="canonical" href="https://www.ukairshowguide.co.uk/air-shows-guides">
 <meta property="og:url" content="https://www.ukairshowguide.co.uk/air-shows-guides">
-<meta property="og:title" content="Find a UK Airshow | The Big Guide to UK Airshows">
+<meta property="og:title" content="Featured Airshows 2027 | The Big Guide to UK Airshows">
 <meta property="og:description" content="Browse UK airshows and open a visitor guide for each one, with dates, getting there, parking, where to watch and photography tips.">
 <meta property="og:site_name" content="The Big Guide to UK Airshows">
 <meta property="og:type" content="website">

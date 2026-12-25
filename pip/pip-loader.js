@@ -192,8 +192,9 @@
    Navy screen, Pip on her own with the propeller turning, bobbing, blinking and tilting her wings. No words on screen.
    Load it as early as possible, in the Wix head, so it covers the page before anything shows:
      <script src="https://jskedge1.github.io/airshow-pages/pip/pip-loader.js"></script>
-   It fades away once the page (and any GitHub page inside it) is ready: at least 0.7 s so it never
-   flashes, at most 4 s so nobody waits on a slow advert or widget (9 s on a show page, while its big GitHub page is still coming).
+   It fades away once the page (and any GitHub page inside it) is ready: at least 0.3 s so it never
+   flashes, at most 2 s so nobody waits on a slow advert or widget (3.5 s on a show page, while its big GitHub page is still coming).
+   25 Dec 2026: shortened from 0.7 s, 4 s and 9 s so pages show sooner (Jack asked for faster loading).
    Pip steps aside on serious pages (news, remembrance, security, medical and accessibility, policies):
    add more to STEP_ASIDE below. Pip is drawn by pip/mascot.js, copied in at the top of this file so it needs one download. Add ?pipstay to a page address to keep the screen up until you tap it. */
 (function () {
@@ -203,7 +204,7 @@
   if (STEP_ASIDE.test(location.pathname)) return;
   if (!window.UKAGMascot) return;
 
-  var MIN = 700, MAX = 4000, WAIT_MAX = 9000, FADE = 500, start = Date.now(), done = false;
+  var MIN = 300, MAX = 2000, WAIT_MAX = 3500, FADE = 300, start = Date.now(), done = false;
   var css = ''
     + '#pip-load{position:fixed;inset:0;z-index:2147483000;background:#13293C;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity ' + FADE + 'ms ease-out}'
     + '#pip-load.out{opacity:0;pointer-events:none}'
