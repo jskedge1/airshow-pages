@@ -285,7 +285,7 @@
       var r = el("div", "bf-cam"); var d = el("div"); d.appendChild(el("b", "", c[0])); d.appendChild(el("span", "", c[4])); r.appendChild(d);
       var v = el("code", "", c[1] + "  " + c[2] + "  " + c[3]); r.appendChild(v); box.appendChild(r);
     });
-    box.appendChild(el("p", "bf-tip", dull ? "Low cloud is forecast, so I have slowed the jets a little, opened up the lens and nudged the ISO up, keeping it at 1200 or below. Check your exposure on the first few shots." : "Bright skies fool the meter, so I would suggest adding a little exposure compensation, about plus two thirds."));
+    box.appendChild(el("p", "bf-tip", dull ? "Low cloud is forecast, so I have slowed the jets a little, opened up the lens and nudged the ISO up, keeping it at 1250 or below. Check your exposure on the first few shots." : "Bright skies fool the meter, so I would suggest adding a little exposure compensation, about plus two thirds."));
   }
 
   /* ---------- My Hangar ---------- */
