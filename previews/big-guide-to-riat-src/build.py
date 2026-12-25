@@ -86,13 +86,13 @@ COME = [
     ("Enclosures and the grandstand", "Packages and upgrades are paused while the new options are worked out."),
     ("Park & View enclosures", "Locations to be revealed in the coming months."),
     ("Accessible parking and viewing", "No Boscombe Down details yet. Customer Services is on 01285 713456."),
-    ("Aircraft line-up", "Weekly updates usually start in February, with the Tiger Gathering as the headline theme."),
+    ("Aircraft line-up", "Weekly updates are due to start in February, with the Tiger Gathering as one of the headline themes."),
 ]
 
 BOOKED = [
     ("Thinking about a refund?", "RIAT asks you to wait for the transport, Park & Ride, hotel and camping details first. If you still want one, use the refund form with your original booking reference."),
     ("Pre-paid parking", "This will be refunded automatically to your card (£15 a car, £7.50 a motorbike) by the end of December 2026. If parking is offered at Boscombe Down, you’ll get priority booking."),
-    ("Booked a campsite near Fairford?", "If it was a non-refundable booking at an unofficial site, you can claim a free standard plot at the official campsite. How to claim is still to come."),
+    ("Booked a campsite near Fairford?", "If it was a non-refundable booking at an unofficial site, RIAT says it will provide a standard plot at the official campsite, once you have confirmed your existing booking with RIAT by email."),
     ("Enclosure bookings", "You’ll be contacted about the changes and your options to switch or cancel."),
     ("Shuttles from the Fairford area", "RIAT says it will run a Swindon Shuttle to Boscombe Down. Nothing is confirmed from Fairford itself yet, and details will come with the transport plan. RIAT puts Swindon and Fairford at about an hour’s drive from Boscombe Down."),
 ]
@@ -426,7 +426,7 @@ def build_home():
       <p class="lede">My camping pages list the campsites around the new showground, plus the ones still running around Fairford, each with its own page of pitches, prices and facilities.</p></div>
       <div class="rowlist">
         <div class="rowi"><img src="{camp.IMG}hero-flyby.jpg" alt="Aircraft flying over an airshow campsite" loading="lazy" decoding="async"><p><b>Near Boscombe Down</b><span>RIAT from 2027.</span></p><a class="btn nv" href="{href("camping")}#campsites" target="{LINK_TARGET}">View campsites</a></div>
-        <div class="rowi"><img src="{camp.IMG}kempsford-camping.jpg" alt="Welcome to Kempsford Camping sign on the fence" loading="lazy" decoding="async"><p><b>Around Fairford</b><span>RIAT until 2026, about an hour's drive from Boscombe Down.</span></p><a class="btn or" href="{href("camping")}#campsites" target="{LINK_TARGET}">View campsites</a></div>
+        <div class="rowi"><img src="{camp.IMG}kempsford-camping.jpg" alt="Welcome to Kempsford Camping sign on the fence" loading="lazy" decoding="async"><p><b>Around Fairford</b><span>RIAT until 2025, about an hour's drive from Boscombe Down.</span></p><a class="btn or" href="{href("camping")}#campsites" target="{LINK_TARGET}">View campsites</a></div>
         <div class="rowi"><img src="{camp.IMG}base-row.jpg" alt="A row of pitches behind windbreaks under a big sky" loading="lazy" decoding="async"><p><b>On the show map</b><span>See how far each campsite is from the airfield.</span></p><a class="btn or" href="{href("camping")}#map" target="{LINK_TARGET}">Open the map</a></div>
       </div>
     </div>
