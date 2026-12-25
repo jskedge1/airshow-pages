@@ -15,7 +15,7 @@
   var DOORS = [
     {n:'Find a show', h:'/air-shows-guides', groups:[
       ['Find a show', [['All 2027 shows','/air-shows-guides','Every show we cover'],['Airshow calendar','/uk-airshow-calendar','Every date in one list'],['Airshow map','/airshow-map','Shows near you'],['Aircraft line ups','/aircraft-participation','Who is flying where']]],
-      ['Seafront, free to watch', [['Southport Air Show','/southport-air-show'],['Wales National Airshow','/walesairshow'],['Blackpool Air Show','/blackpool-air-show'],['Eastbourne Airshow','/eastbourneairshow'],['Clacton Airshow','/clactonairshow'],['International Ayr Show','/international-ayr-show']]],
+      ['Seafront shows', [['Southport Air Show','/southport-air-show'],['Wales National Airshow','/walesairshow'],['Blackpool Air Show','/blackpool-air-show'],['Eastbourne Airshow','/eastbourneairshow'],['Clacton Airshow','/clactonairshow'],['International Ayr Show','/international-ayr-show']]],
       ['Airfields and festivals', [['Royal International Air Tattoo','/riat'],['The RAF Air Show, Cosford','/cosfordairshow'],['IWM Duxford air shows','/duxfordairshows'],['Shuttleworth air shows','/shuttleworthairshows'],['Headcorn Airshow','/headcorn-air-show'],['Little Gransden Air and Car Show','/little-gransden-air-and-car-show'],['Midlands Air Festival','/midlandsairfestival']]]
     ], f:['New for 2027','Every show in one place','Use the list, the calendar or the map, with filters for seafront, free to watch and camping.','/air-shows-guides','Open the show finder']},
     {n:'Plan your day', h:'/visitorplanningguides', groups:[

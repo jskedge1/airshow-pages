@@ -77,7 +77,7 @@ shows: {
  ayr:{ lonFrom:['Euston'], name:'The International Ayr Show, Festival of Flight', short:'Ayr', where:'Ayr seafront, Scotland', slug:'international-ayr-show', gates:'10:00', ends:'17:00', crowd:40,
   from:{ GLA:[55,[['train','Glasgow Central to Ayr','ScotRail, about 55 minutes, usually every 30 minutes.']]],
          LON:[330,[['train','London Euston to Glasgow Central','Avanti West Coast, about 4 hours 30.'],['train','Glasgow Central to Ayr','ScotRail, about 55 minutes.']]] },
-  last:[['walk','Ayr station to the Low Green','About 15 to 20 minutes on foot.']], lastMins:20 },
+  last:[['walk','Ayr station to the Low Green','About 10 minutes on foot.']], lastMins:10 },
  riat:{ lonFrom:['Waterloo'], name:'Royal International Air Tattoo', short:'RIAT', where:'MOD Boscombe Down, Wiltshire', slug:'riat', gates:'07:00', ends:'17:30', crowd:75,
   from:{ LON:[90,[['train','London Waterloo to Salisbury','South Western Railway, about 1 hour 30.']]],
          BRI:[65,[['train','Bristol Temple Meads to Salisbury','GWR, about 1 hour 5.']]] },
@@ -408,15 +408,15 @@ O.big=[
 
 O.other=[
  {k:'shuttleworth',img:IMG+'swordfish.jpg',dates:'9 May to 25 September 2027',off:'https://www.shuttleworth.org/air-shows',rows:[['Entry','Ticketed, under 18s free'],['Station','Biggleswade, then the show shuttle, £10 return'],['Stay in','Biggleswade, or Bedford for more hotels'],['Fly into','Luton']]},
- {k:'midlands',img:IMG+'thunderbolt.jpg',dates:'Early June 2027, to be confirmed',off:'https://www.midlandsairfestival.com/',rows:[['Entry','Ticketed, with camping for 3 day ticket holders'],['Station','Redditch, then the 247 bus or a taxi'],['Stay in','Stratford upon Avon or Redditch'],['Fly into','Birmingham']]},
+ {k:'midlands',img:IMG+'thunderbolt.jpg',dates:'4 to 6 June 2027',off:'https://www.midlandsairfestival.com/',rows:[['Entry','Ticketed, with camping for 3 day ticket holders'],['Station','Redditch, then the 247 bus or a taxi'],['Stay in','Stratford upon Avon or Redditch'],['Fly into','Birmingham']]},
  {k:'headcorn',img:'https://jskedge1.github.io/airshow-pages/camping-layout/img/e0c95ed4bee341b0.webp',dates:'26 to 27 June 2027',off:'https://www.headcornaerodrome.co.uk/events',rows:[['Entry','Ticketed'],['Station','Headcorn, then a short taxi'],['Stay in','Ashford or Maidstone'],['Fly into','Gatwick, or come by Eurostar or Dover']]},
- {k:'southport',free:1,img:'https://static.wixstatic.com/media/a0546b_eca2a0e42f7a4b93bb8fd2e5bb4b471b~mv2.jpg',dates:'26 June 2027, with Armed Forces Day',off:'https://www.visitsouthport.com/airshow',rows:[['Entry','Free on the seafront'],['Station','Southport, about 10 minutes\u2019 walk'],['Stay in','Southport, or Liverpool by train'],['Fly into','Liverpool or Manchester']]},
+ {k:'southport',free:0,img:'https://static.wixstatic.com/media/a0546b_eca2a0e42f7a4b93bb8fd2e5bb4b471b~mv2.jpg',dates:'26 June 2027, with Armed Forces Day',off:'https://www.visitsouthport.com/airshow',rows:[['Entry','Price not announced yet'],['Station','Southport, about 10 minutes\u2019 walk'],['Stay in','Southport, or Liverpool by train'],['Fly into','Liverpool or Manchester']]},
  {k:'wales',free:1,img:IMG+'chinook.jpg',dates:'24 to 25 July 2027',off:'https://www.visitswanseabay.com/wales-airshow/',rows:[['Entry','Free on Swansea Bay'],['Station','Swansea, then local buses or Park and Ride'],['Stay in','Swansea'],['Fly into','Cardiff or Bristol, or sail into Fishguard or Pembroke']]},
  {k:'blackpool',free:1,img:'https://static.wixstatic.com/media/a0546b_a7b4f37f7bba44838efc5d671948ae61~mv2.jpg',dates:'7 to 8 August 2027',off:'https://www.visitblackpool.com/things-to-do/events/blackpool-air-show/',rows:[['Entry','Free on the promenade'],['Station','Blackpool North'],['Stay in','Blackpool'],['Fly into','Manchester']]},
  {k:'eastbourne',free:1,img:IMG+'blenheim-smoke.jpg',dates:'12 to 15 August 2027',off:'https://www.visiteastbourne.com/airshow',rows:[['Entry','Free on the seafront'],['Station','Eastbourne, then a walk or the number 3 bus'],['Stay in','Eastbourne'],['Fly into','Gatwick, or sail into Newhaven']]},
  {k:'clacton',free:1,img:IMG+'pitts.jpg',dates:'26 to 27 August 2027',off:'https://www.clactonairshow.com/',rows:[['Entry','Free on the seafront'],['Station','Clacton on Sea, 15 minutes\u2019 walk'],['Stay in','Clacton, or Colchester by train'],['Fly into','Stansted or Southend, or sail into Harwich']]},
  {k:'gransden',img:IMG+'spitfire.jpg',dates:'29 August 2027',off:'',rows:[['Entry','Ticketed'],['Station','St Neots, then a taxi'],['Stay in','St Neots or Cambridge'],['Fly into','Stansted or Luton']]},
- {k:'ayr',free:1,img:IMG+'c17.jpg',dates:'3 to 4 September 2027',off:'https://destinationsouthayrshire.co.uk/ayrshow/',rows:[['Entry','Free on the Low Green'],['Station','Ayr, 15 to 20 minutes\u2019 walk'],['Stay in','Ayr, or Glasgow by train'],['Fly into','Prestwick, ten minutes away']]}
+ {k:'ayr',free:1,img:IMG+'c17.jpg',dates:'3 to 4 September 2027',off:'https://destinationsouthayrshire.co.uk/ayrshow/',rows:[['Entry','Free on the Low Green'],['Station','Ayr, 10 minutes\u2019 walk'],['Stay in','Ayr, or Glasgow by train'],['Fly into','Prestwick, ten minutes away']]}
 ];
 
 /* Fares: checked date and today's price link per tab */

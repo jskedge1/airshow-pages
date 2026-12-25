@@ -325,8 +325,8 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
       text: "Old Warden is gentle and very special, with aircraft you won't see flying anywhere else. I would advise it for anyone who'd rather hear a rotary engine than an afterburner." },
     { name: "Little Gransden Air & Car Show", slug: "/little-gransden-air-and-car-show", free: false, price: 1, family: 3, tiny: 2, teen: 2, keen: 1, noise: 2, camp: 0, at: [52.17, -0.15], when: "Sun 29 August 2027, Little Gransden Airfield",
       text: "A friendly charity show with cars on the ground and aircraft overhead. It's smaller, so it's easier with young children, and it's lovely for a first show." },
-    { name: "Southport Air Show", slug: "/southport-air-show", free: true, price: 0, family: 3, tiny: 3, teen: 2, keen: 1, noise: 2, camp: 0, at: [53.65, -3.01], when: "Sat 26 June 2027, with Armed Forces Day, Southport seafront",
-      text: "A free seafront show with lots of space on the sands. It's an easy day out for families in the North West." },
+    { name: "Southport Air Show", slug: "/southport-air-show", tbc: true, free: false, price: 1, family: 3, tiny: 3, teen: 2, keen: 1, noise: 2, camp: 0, at: [53.65, -3.01], when: "Sat 26 June 2027, with Armed Forces Day, Southport seafront",
+      text: "A seafront show with lots of space on the sands. The 2027 entry price has not been announced yet. It's an easy day out for families in the North West." },
     { name: "Blackpool Air Show", slug: "/blackpool-air-show", free: true, price: 0, family: 3, tiny: 3, teen: 3, keen: 1, noise: 3, camp: 0, at: [53.82, -3.05], when: "Saturday 7 and Sunday 8 August 2027, Blackpool seafront",
       text: "Free flying along the prom with everything else Blackpool has around it. Teenagers who aren't fussed about planes usually still find plenty to do." },
     { name: "The International Ayr Show, Festival of Flight", slug: "/international-ayr-show", free: true, price: 0, family: 3, tiny: 3, teen: 2, keen: 1, noise: 2, camp: 0, at: [55.46, -4.63], when: "Fri 3 and Sat 4 September 2027, Low Green, Ayr",
@@ -447,7 +447,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
       const s = r.show;
       const why = r.why.length ? '<div class="why">' + r.why.map(function (w) { return "<span>" + w + "</span>"; }).join("") + "</div>" : "";
       return '<article class="pick' + (i === 0 ? " first" : "") + '">' +
-        '<div class="pick-top"><span class="label">' + (i === 0 ? "Best match" : "Also worth a look") + '</span><span class="label">' + (s.free ? "Free to watch" : "Ticketed") + "</span></div>" +
+        '<div class="pick-top"><span class="label">' + (i === 0 ? "Best match" : "Also worth a look") + '</span><span class="label">' + (s.tbc ? "Price not announced" : s.free ? "Free to watch" : "Ticketed") + "</span></div>" +
         "<h3>" + s.name + '</h3><div class="when">' + s.when + "</div>" + why +
         "<p>" + s.text + "</p>" +
         '<a class="go" href="' + SITE + s.slug + '" target="_top">Read my ' + (s.slug === "/riat" ? "RIAT" : "full") + " guide " + arrow + "</a></article>";
