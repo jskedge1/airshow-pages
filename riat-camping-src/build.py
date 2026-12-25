@@ -1301,7 +1301,7 @@ HOME_FAQ = [  # every answer is from the live RIAT page or Jack's own advice on 
      ["Yes. RIAT has secured its own campsite beside the airfield at Boscombe Down, big enough for everyone from the official Fairford site and the campsites around it.",
       "Rollover bookings get first pick, then the waitlist, then general sale. Pitch sizes, facilities and prices have not been released yet."]),
     ("I booked a campsite near Fairford. What happens now?",
-     ["If it was a non-refundable booking at an unofficial site, RIAT says you can claim a free standard plot at the official campsite. How to claim is still to come.",
+     ["If it was a non-refundable booking at an unofficial site, RIAT says you can claim a standard plot at the official campsite. RIAT asks you to email your booking confirmation to officialcamping@rafcte.com, and will explain how to get your plot later.",
       "If you are thinking about a refund, RIAT asks you to wait for the transport, Park & Ride, hotel and camping details first."]),
     ("How do I book the campsites on these pages?",
      ["You book direct with each campsite, using the details on its page. The guide does not take bookings or payments, and the campsites are run independently by local owners."]),

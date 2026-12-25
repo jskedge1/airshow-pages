@@ -267,7 +267,7 @@
       arr: [{ c: 'BPN', m: 25, how: 'walk', t: 'From Blackpool North it is about 15 minutes to the Tower and a bit further to Central Pier. The trams along the front are handy if you have little legs with you.' },
             { c: 'BPS', m: 20, how: 'walk', t: 'Blackpool South and Pleasure Beach get trains from Preston, hourly on Saturdays and every two hours on Sundays, then it is a walk or tram up the front.' }] },
     ayr: { name: 'International Ayr Show', page: 'international-ayr-show', train: 'train-to-ayr', dest: [55.4630, -4.6340], pc: 'KA7 2UP', time: '10:00',
-      arr: [{ c: 'AYR', m: 20, how: 'walk', t: 'From Ayr station it is about 15 to 20 minutes on foot to the Low Green.' }] },
+      arr: [{ c: 'AYR', m: 10, how: 'walk', t: 'From Ayr station it is about 10 minutes on foot to the Low Green.' }] },
     riat: { name: 'Royal International Air Tattoo', page: 'riat', dest: [51.1520, -1.7470], time: '08:00', soon: true,
       arr: [{ c: 'SAL', m: 30, how: 'taxi', t: 'RIAT moves to MOD Boscombe Down for 2027 and the travel plan isn’t out yet. Salisbury is the nearest big station, so I have planned to there for now. I will add the shuttles and Park and Ride as soon as they are announced.' }] }
   };

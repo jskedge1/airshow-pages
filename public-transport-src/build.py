@@ -39,7 +39,7 @@ SHOWS = [
     ('blackpool', 'Blackpool', 'Blackpool Air Show', 'Central Pier, Blackpool', 'blackpool-air-show',
      'Blackpool North is the station I would use, about 15 minutes from the Tower. The trams run along the front, and most buses finish in the town centre, between 5 and 15 minutes from Central Pier.'),
     ('ayr', 'Ayr', 'International Ayr Show', 'Low Green, Ayr', 'international-ayr-show',
-     'The train to Ayr leaves you about 15 to 20 minutes’ walk from the Low Green. In 2026 there were park and ride shuttles too, and buses come in from Glasgow and round Ayrshire.'),
+     'The train to Ayr leaves you about 10 minutes’ walk from the Low Green. In 2026 there were park and ride shuttles too, and buses come in from Glasgow and round Ayrshire.'),
 ]
 GROUP_ORDER = ['By train', 'By bus', 'By coach', 'Park and Ride']
 
@@ -130,7 +130,7 @@ for k, name, full, place, slug, intro in SHOWS:
     if station: facts.append(['Nearest station', station, 'By train'])
     facts.append(['Bus route pages', ('%d bus%s' % (len(buses), '' if len(buses) == 1 else 'es')) if buses else 'None for this show', 'By bus'])
     if ops: facts.append(['Bus companies', ' and '.join(ops) if len(ops) < 3 else '%d companies' % len(ops), 'By bus'])
-    facts.append(['Train route page', 'Yes, with live times' if train_page else 'Not yet', 'By train'])
+    facts.append(['Train route page', 'Yes, with times' if train_page else 'Not yet', 'By train'])
     if any(t['g'] == 'Park and Ride' for t in items):
         pr = [t for t in items if t['g'] == 'Park and Ride'][0]
         facts.append(['Park and Ride', pr['sub'], 'Park and Ride'])

@@ -28,7 +28,7 @@ GROUPS = [
             ], ('Which airshow suits you?', '/first-airshow-which-show')),
             ('book-early', 'Do I need to buy tickets in advance?', [
                 "For the big ticketed shows, yes. Some sell out, some don't sell on the gate at all, and advance tickets are often cheaper. Parking is usually booked at the same time.",
-                "Most seafront shows are free to watch, so there's nothing to book apart from a car park or a paid seat if the show offers one. Southport sold tickets in 2026, but entry is free for 2027.",
+                "Most seafront shows are free to watch, so there's nothing to book apart from a car park or a paid seat if the show offers one. Southport sold tickets in 2026. The 2027 entry price has not been announced yet.",
             ], None),
             ('cost', 'How much does a day at an airshow cost?', [
                 "It can vary a lot. Most seafront shows cost nothing to get in, so you are only paying for travel, parking and food.",
@@ -220,7 +220,7 @@ GROUPS = [
         'guide': ('Food and drink at airshows', '/foodanddrinkatairshows'),
         'qs': [
             ('picnic', 'Can I take my own food and drink?', [
-                "Yes. Every show in my guide lets you bring your own food, and it's one of the cheapest ways to eat on the day. Some shows limit glass and alcohol, so check before you pack.",
+                "Yes. Most shows in my guide let you bring your own food, and it's one of the cheapest ways to eat on the day. Some shows limit glass and alcohol, so check before you pack.",
             ], ('Food and drink at airshows', '/foodanddrinkatairshows')),
             ('food-prices', 'What is the food like, and is it expensive?', [
                 "You'll find burgers, chips, hog roasts, coffee vans and ice cream. Prices are higher than in town, and the queues are longest from midday.",
