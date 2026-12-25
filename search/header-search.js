@@ -263,7 +263,7 @@
   if(window.__ukagTidyLoad) return;
   window.__ukagTidyLoad = 1;
   var s = document.createElement('script');
-  s.src = (window.UKAG_SEARCH_BASE || 'https://jskedge1.github.io/airshow-pages/search/') + 'page-tidy.js?v=20261225';
+  s.src = (window.UKAG_SEARCH_BASE || 'https://jskedge1.github.io/airshow-pages/search/') + 'page-tidy.js?v=20261225b';
   s.async = true;
   (document.head || document.documentElement).appendChild(s);
 })();
