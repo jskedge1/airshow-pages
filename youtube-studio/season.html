@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#071420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="YT Studio">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>2027 Season | YouTube Studio</title>
+<!-- The 2027 season plan: phases, which shows to film and what to film there, and the week-by-week upload calendar.
+     Data: data/season.js. Show dates come from uk-airshow-calendar.html; fill in Wales, Blackpool and Southport when they are announced. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studio.css">
+<style>
+.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:1100px){.phases{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.phases{grid-template-columns:1fr}}
+.phase{border-top:5px solid var(--c);padding-top:14px}
+.phase .d{font:700 13px/1 Barlow;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.phase h3{font-size:23px;margin:8px 0}
+.phase ul{padding-left:18px;margin:6px 0;font-size:14.5px;color:var(--soft)}
+.phase .eps a{display:block;font-size:14.5px;padding:4px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.months{display:grid;grid-template-columns:repeat(7,minmax(210px,1fr));gap:10px;overflow-x:auto;padding-bottom:10px}
+.month h3{font-size:26px;margin-bottom:10px}
+.show{background:var(--panel);border:1px solid var(--line2);border-left:5px solid var(--pc);border-radius:12px;padding:12px;margin-bottom:10px}
+.show .dt{font:800 20px/1 var(--hfont);color:#fff}
+.show h4{margin:4px 0 2px;font-size:17px;line-height:1.25}
+.show .v{font-size:13px;color:var(--dim)}
+.show details{margin-top:8px;font-size:14px}
+.show summary{cursor:pointer;color:var(--teal2);font-weight:600}
+.show ul{padding-left:18px;margin:6px 0;color:var(--soft)}
+.show .films a{display:block;font-size:14px;padding:2px 0}
+.pr1{--pc:var(--red)}.pr2{--pc:var(--amber)}.pr3{--pc:#41607a}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table.up{width:100%;border-collapse:collapse;font-size:15px}
+table.up th{text-align:left;font:700 12px/1 Barlow;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:10px 8px;border-bottom:1px solid var(--line2)}
+table.up td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.up tr.now td{background:#32b4af1c}
+table.up tr.now td:first-child{box-shadow:inset 4px 0 0 var(--teal)}
+table.up .mrow td{font:800 24px/1 var(--hfont);color:var(--teal2);padding-top:22px;border-bottom:1px solid var(--line2)}
+table.up a{text-decoration:none}
+table.up .n{display:block;font-size:13px;color:var(--dim)}
+@media(max-width:700px){table.up .shortcol{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head">
+    <div class="kicker">2027 Season</div>
+    <h1>The season plan</h1>
+    <p class="lead" id="rhythm"></p>
+    <div class="btns no-print"><button class="btn go" id="calShows">Add the shows to my calendar</button><button class="btn" id="calUps">Add upload days to my calendar</button><button class="btn" onclick="print()">Print the plan</button></div>
+  </div>
+
+  <section>
+    <div class="st"><div><div class="kicker">Five phases</div><h2>How the year runs</h2><p>Tick the jobs as you go. Episode titles open the script.</p></div></div>
+    <div class="phases" id="phases"></div>
+  </section>
+
+  <section>
+    <div class="st"><div><div class="kicker">Shows</div><h2>Where to film, and what</h2><p>Plan a day sends the show's episodes to Show Day, where you get one run sheet and one shot list.</p></div>
+      <div class="legend"><span><i style="background:var(--red)"></i>Must film</span><span><i style="background:var(--amber)"></i>Good to film</span><span><i style="background:#41607a"></i>If time allows</span></div></div>
+    <div class="months" id="months"></div>
+  </section>
+
+  <section>
+    <div class="st"><div><div class="kicker">Upload calendar</div><h2>Week by week</h2><p>One long video every Monday and the week's Shorts. This week is highlighted. Ticks mark a video as live.</p></div></div>
+    <div class="panel" style="overflow-x:auto"><table class="up" id="ups"></table></div>
+  </section>
+</main>
+
+<script src="data/ideas-explainers.js"></script>
+<script src="data/ideas-more.js"></script>
+<script src="data/ideas-shows.js"></script>
+<script src="data/season.js"></script>
+<script src="studio.js"></script>
+<script>
+(function(){
+  YS.header('season');
+  var $=YS.$,$$=YS.$$,esc=YS.esc,S=window.STUDIO_SEASON;
+  if(!S){$('main').innerHTML='<div class="empty" style="margin-top:40px">The season plan file (data/season.js) is missing.</div>';return}
+  $('#rhythm').textContent=S.rhythm;
+  function ideaLink(id){var x=YS.idea(id);return x?'<a href="ideas.html#'+encodeURIComponent(id)+'">'+esc(x.title)+'</a>':''}
+
+  // Phases
+  var COLS=['#5AA9E6','#5BC68A','#32B4AF','#D74949','#8A72C9'];
+  var done=YS.store.get('phase-ticks',{});
+  $('#phases').innerHTML=S.phases.map(function(p,i){return '<div class="panel phase" style="--c:'+COLS[i%5]+'"><div class="d">'+esc(p.dates)+'</div><h3>'+esc(p.title)+'</h3><p class="small muted">'+esc(p.focus)+'</p>'+
+    (p.tasks||[]).map(function(t,j){var k=p.id+':'+j;return '<label class="tick small'+(done[k]?' done':'')+'"><input type="checkbox" data-k="'+k+'"'+(done[k]?' checked':'')+'><span class="tx">'+esc(t)+'</span></label>'}).join('')+
+    ((p.episodes||[]).length?'<div class="kicker" style="margin-top:12px">Episodes</div><div class="eps">'+p.episodes.map(ideaLink).join('')+'</div>':'')+'</div>'}).join('');
+  $$('#phases input').forEach(function(c){c.onchange=function(){done[c.dataset.k]=c.checked;YS.store.set('phase-ticks',done);c.closest('.tick').classList.toggle('done',c.checked)}});
+
+  // Shows by month
+  var MN=['May','June','July','August','September','October'],by={};MN.concat(['Date to come']).forEach(function(m){by[m]=[]});
+  S.shows.forEach(function(s){var m=s.start?new Date(s.start).toLocaleDateString('en-GB',{month:'long'}):'Date to come';(by[m]=by[m]||[]).push(s)});
+  function dateText(s){if(!s.start)return 'Usually '+(s.month||'TBC');var a=YS.fmtDate(s.start,{weekday:'short',day:'numeric'});if(s.end&&s.end!==s.start)a+=' to '+YS.fmtDate(s.end,{weekday:'short',day:'numeric',month:s.end.slice(5,7)!==s.start.slice(5,7)?'short':undefined});return a}
+  $('#months').innerHTML=Object.keys(by).filter(function(m){return by[m].length}).map(function(m){
+    return '<div class="month"><h3>'+m+'</h3>'+by[m].sort(function(a,b){return (a.start||'').localeCompare(b.start||'')}).map(function(s){
+      return '<div class="show pr'+s.priority+'"><div class="dt">'+esc(dateText(s))+'</div><h4>'+esc(s.name)+'</h4><div class="v">'+esc(s.venue||'')+'</div>'+
+        (s.note?'<p class="small muted" style="margin:6px 0 0">'+esc(s.note)+'</p>':'')+
+        ((s.film||[]).length?'<details><summary>Film here ('+s.film.length+')</summary><div class="films">'+s.film.map(ideaLink).join('')+'</div></details>':'')+
+        ((s.prep||[]).length?'<details><summary>Week before</summary><ul>'+s.prep.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></details>':'')+
+        ((s.after||[]).length?'<details><summary>After the show</summary><ul>'+s.after.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></details>':'')+
+        '<div class="btns" style="margin-top:10px"><a class="btn sm go" href="showday.html#show='+encodeURIComponent(s.key)+'">Plan the day</a></div></div>'}).join('')+'</div>'}).join('');
+
+  // Upload calendar
+  var today=YS.today(),weeks={};S.uploads.forEach(function(u){(weeks[u.week]=weeks[u.week]||{week:u.week,long:[],short:[]})[u.type==='short'?'short':'long'].push(u)});
+  var upTicks=YS.store.get('up-ticks',{}),lastMonth='',rows='<tr><th>Week of</th><th>Long video</th><th class="shortcol">Shorts</th><th>Live</th></tr>';
+  function isNow(w){var e=new Date(w);e.setDate(e.getDate()+6);return w<=today&&e.toISOString().slice(0,10)>=today}
+  Object.keys(weeks).sort().forEach(function(w){var W=weeks[w],m=YS.fmtDate(w,{month:'long',year:'numeric'});
+    if(m!==lastMonth){rows+='<tr class="mrow"><td colspan="4">'+m+'</td></tr>';lastMonth=m}
+    var L=W.long[0]||{},x=L.idea?YS.idea(L.idea):null,live=x?YS.status(x.id)==='live':!!upTicks[w];
+    rows+='<tr'+(isNow(w)?' class="now"':'')+'><td><b>'+YS.fmtDate(w,{day:'numeric',month:'short'})+'</b>'+(isNow(w)?'<span class="n">This week</span>':'')+'</td>'+
+      '<td>'+(x?'<a href="ideas.html#'+encodeURIComponent(x.id)+'">'+esc(x.title)+'</a>':esc(L.title||''))+(L.note?'<span class="n">'+esc(L.note)+'</span>':'')+'</td>'+
+      '<td class="shortcol">'+W.short.map(function(s){var sx=s.idea?YS.idea(s.idea):null;return (sx?'<a href="ideas.html#'+encodeURIComponent(sx.id)+'">'+esc(sx.title)+'</a>':esc(s.title))+(s.note?'<span class="n">'+esc(s.note)+'</span>':'')}).join('<br>')+'</td>'+
+      '<td><input type="checkbox" style="width:22px;height:22px;accent-color:var(--teal)" data-w="'+w+'" data-i="'+(x?x.id:'')+'"'+(live?' checked':'')+' aria-label="Mark week of '+w+' live"></td></tr>'});
+  $('#ups').innerHTML=rows;
+  $$('#ups input').forEach(function(c){c.onchange=function(){if(c.dataset.i)YS.setStatus(c.dataset.i,c.checked?'live':'edited');else{upTicks[c.dataset.w]=c.checked;YS.store.set('up-ticks',upTicks)}}});
+  var nowRow=$('#ups tr.now');if(nowRow&&location.hash==='#now')nowRow.scrollIntoView({block:'center'});
+
+  // Calendar files
+  $('#calShows').onclick=function(){YS.download('airshows-2027.ics',YS.ics(S.shows.filter(function(s){return s.start}).map(function(s){
+    return {title:s.name+(s.priority===1?' (must film)':''),date:s.start,end:s.end||s.start,allDay:true,desc:(s.venue||'')+'\nFilm: '+(s.film||[]).map(function(i){var x=YS.idea(i);return x?x.title:i}).join('; ')}}),'Airshows 2027'),'text/calendar')};
+  $('#calUps').onclick=function(){YS.download('uploads-2027.ics',YS.ics(Object.keys(weeks).sort().map(function(w){var L=weeks[w].long[0]||{},x=L.idea?YS.idea(L.idea):null;
+    return {title:'Upload: '+(x?x.title:L.title),date:w,time:'09:00',mins:30,alarm:0,desc:'Shorts this week: '+weeks[w].short.map(function(s){return s.title}).join('; ')}}),'YouTube uploads 2027'),'text/calendar')};
+})();
+</script>
+</body>
+</html>
