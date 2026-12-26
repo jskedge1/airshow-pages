@@ -59,6 +59,10 @@ for d in doors:
 top = f'<header class="mh nv"><a href="#top"><img src="img/logo.png" alt="UK Airshow Guide home"></a><button class="mb" type="button" aria-expanded="false" aria-controls="mnav">Menu</button><nav id="mnav" aria-label="Site menu">{menu}</nav><a class="prof" href="{S}/my-profile">My Profile</a></header>'
 ft = rd('footer.html'); foot = between(ft, '<div class="in main">', '</footer>')
 foot = foot.replace('class="tabs"', 'class="ftabs"').replace('class="riat"', 'class="riatl"').replace(GH + '/brand/ukag-header-logo.png', 'img/logo.png')
+# the small print sits in the footer block itself, under the page list (Jack, 26 Dec 2026)
+i = foot.index('<div class="base">'); small = re.sub(r'\s+$', '', foot[i:]); head = foot[:i].rstrip()
+assert head.endswith('</div>') and small.endswith('</div>')
+foot = head[:-6] + small.replace('<div class="in">', '<div>') + '\n  </div>\n'
 foot = f'<footer class="ft nv" aria-label="Site map"><svg class="trail" viewBox="0 0 1424 260" preserveAspectRatio="none" aria-hidden="true"><path d="M240,226 C700,222 1100,160 1424,30 C1100,176 700,236 240,226Z" fill="#D74949"/><path d="M290,238 C730,234 1115,172 1424,42 C1115,188 730,248 290,238Z" fill="#fff"/><path d="M340,248 C760,244 1130,184 1424,54 C1130,200 760,257 340,248Z" fill="#007CF5"/><path d="M390,257 C790,253 1145,196 1424,66 C1145,212 790,264 390,257Z" fill="#32B4AF"/></svg>{foot}</footer>'
 extra = '''
 (function(){var b=document.querySelector('.mb'),n=$('mnav');b.onclick=function(){b.setAttribute('aria-expanded',n.classList.toggle('show'))};
