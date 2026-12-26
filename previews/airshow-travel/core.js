@@ -171,11 +171,24 @@ const openWay=id=>{const W=ways(by(cur));for(const k in W){const i=W[k].findInde
 root.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openWay(b.dataset.open)});
 root.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.map||!d.open||d.querySelector('iframe'))return;const m=d.querySelector('.mp'),f=document.createElement('iframe');f.title='Google Maps';f.referrerPolicy='no-referrer-when-downgrade';f.src='https://maps.google.com/maps?q='+encodeURIComponent(d.dataset.map)+'&t=m&z=14&iwloc=near&output=embed';m.append(f)},true);
 document.addEventListener('securitypolicyviolation',e=>{if(!/maps\.google/.test(e.blockedURI))return;all('.mp iframe').forEach(f=>{const p=document.createElement('p');p.textContent='The map can’t show in this preview. Tap Directions to open it in Google Maps.';f.replaceWith(p)})});
+/* ---------- the moving scene: a train, buses and cars heading for an airfield at sunrise */
+const at=(v,x,y,w)=>v.replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" `).replace(/viewBox="0 0 (\d+) (\d+)"/,(m,a,b)=>`${m} height="${w*b/a}"`);
+const scene=(stage,box,btn)=>{box.innerHTML=`<svg class="scene" viewBox="0 0 1600 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A train, buses, cars and jets all heading for an airfield at sunrise"><circle cx="1130" cy="196" r="74" fill="#FFE6AE"/>
+<path d="M0 232C180 170 330 206 520 214S860 150 1080 206s360 10 520-18v190H0z" fill="#24617B"/><path d="M0 258c220-44 420-10 640-14s420-30 960 6v130H0z" fill="#1B4A62"/>
+<g><path d="M1180 262v-46c0-26 34-46 74-46s74 20 74 46v46z" fill="#13293C"/><path d="M1200 262v-36h108v36z" fill="#F2B45C"/><path d="M1218 226v36m18-36v36m18-36v36m18-36v36m18-36v36" stroke="#13293C" stroke-width="3"/><path d="M1370 262v-74h34v74z" fill="#E9F0F4"/><path d="M1358 160h58l8 28h-74z" fill="#17364F"/><path d="M1362 166h50l4 16h-58z" fill="#8FDCD8"/><path d="M1387 160v-26" stroke="#E9F0F4" stroke-width="4"/><path d="M1387 134h30l-8 8 8 8h-30z" fill="#D74949"/><path d="M1452 262v-66" stroke="#E9F0F4" stroke-width="4"/><path d="M1452 198l44 8v10l-44 8z" fill="#fff"/><path d="M1462 200v22M1480 203v16" stroke="#D74949" stroke-width="8"/><path d="M1040 262l22-34 22 34zM1096 262l22-34 22 34z" fill="#FBF6E9"/><path d="M1062 228v34l-8 0zM1118 228v34l-8 0z" fill="#BF3636"/></g>
+<g><path d="M90 262V204h340v58z" fill="#17364F" opacity=".55"/><path d="M70 196h380l-20 18H90z" fill="#0E2131"/><path d="M120 214v48m92-48v48m92-48v48m92-48v48" stroke="#0E2131" stroke-width="7"/><rect x="196" y="220" width="130" height="26" rx="6" fill="#fff"/><rect x="196" y="238" width="130" height="8" fill="#BF3636"/><text x="261" y="235" text-anchor="middle" font-family="Barlow,Arial" font-weight="700" font-size="15" fill="#13293C">This way</text></g>
+<path d="M0 262h1600v34H0z" fill="#0E2131"/><path d="M0 264h1600" stroke="#9FB0BC" stroke-width="4"/><path d="M0 276h1600" stroke="#3B566B" stroke-width="7" stroke-dasharray="16 14"/>
+<g class="mv" style="--d:15s;--w:-6s;--at:430px">${at(V.train(),0,179,650)}</g>
+<path d="M0 294h1600v86H0z" fill="#2B3237"/><path d="M0 296h1600" stroke="#fff" stroke-width="3" opacity=".6"/><path d="M0 339h1600" stroke="#fff" stroke-width="4" stroke-dasharray="44 34" opacity=".8"/>
+<g class="mv b" style="--d:19s;--w:-3s;--at:240px"><g transform="translate(300 0) scale(-1 1)">${at(V.coach(),0,252,196)}</g></g><g class="mv b" style="--d:13s;--w:-8s;--at:1120px"><g transform="translate(140 0) scale(-1 1)">${at(V.help(),0,276,112)}</g></g>
+<g class="mv" style="--d:21s;--w:-12s;--at:900px">${at(V.bus(),0,261,178)}</g><g class="mv" style="--d:14s;--w:-2s;--at:660px">${at(V.car(),0,306,128)}</g><g class="mv" style="--d:25s;--w:-20s;--at:1230px">${at(V.pr(),0,279,210)}</g></svg>`;
+btn.onclick=()=>{const p=stage.classList.toggle('paused');btn.setAttribute('aria-pressed',p);btn.textContent=p?'Start the scene':'Pause the scene'};if(still())btn.hidden=true;
+new IntersectionObserver(e=>{const s=box.firstChild;s.style.visibility=e[0].isIntersecting?'':'hidden'}).observe(stage);};
 const go=id=>{const e=$(id);if(e)e.scrollIntoView({behavior:still()?'auto':'smooth'})};
 root.addEventListener('click',e=>{const b=e.target.closest('[data-go]'),s=e.target.closest('[data-show]');
   if(b){const id=b.dataset.go;if(b.tagName==='A'&&!embed){if(location.hash!==b.hash)location.hash=b.hash;setTimeout(()=>go(id),60);e.preventDefault()}else go(id)}
   if(s){const w=s.dataset.way;setCur(s.dataset.show);if(w){const W=ways(by(cur));for(const k in W){const i=W[k].findIndex(q=>q.id===w);if(i>=0){mode=k;opt=i}}drawWay();if(CB.open)CB.open();setTimeout(()=>go('ways'),60)}}});
 const setCur=k=>{cur=k;opt=0;const W=ways(by(k));if(!W[mode])mode=Object.keys(W)[0];drawShow();if(CB.set)CB.set(k,W);tick()};
 const show=(m,i)=>{mode=m;opt=i||0;drawWay()};
-return {S:CB,M,by,ways,tabs,tile,road,tag,ring,go,lwBoard,choiceBox,drawChoice,wireLeave,planForm,wirePlan,plan,setCur,show,openWay};
+return {S:CB,M,by,ways,tabs,tile,road,tag,ring,go,lwBoard,choiceBox,drawChoice,wireLeave,planForm,wirePlan,plan,setCur,show,openWay,scene,bar,PH,store,veh};
 };
