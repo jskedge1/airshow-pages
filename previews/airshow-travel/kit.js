@@ -9,7 +9,7 @@ const I={train:'<path d="M7 3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6
 const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 
 /* the mark: a line leaves a stop and climbs like a display team */
-const mark='<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 64V18A18 18 0 0 1 18 0h28a18 18 0 0 1 18 18v46z" fill="#BF3636"/><path d="M14 49h11C40 49 47 34 64 12V33C51 48 42 59 27 59" fill="#32B4AF"/><path d="M14 49h12C41 49 46 33 62 10" fill="none" stroke="#fff" stroke-width="8"/><circle cx="15" cy="49" r="7.500" fill="#BF3636" stroke="#fff" stroke-width="5"/></svg>';
+const mark='<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0z" fill="#BF3636"/><path d="M14 49h11C40 49 47 34 64 12V33C51 48 42 59 27 59" fill="#32B4AF"/><path d="M14 49h12C41 49 46 33 62 10" fill="none" stroke="#fff" stroke-width="8"/><circle cx="15" cy="49" r="7.500" fill="#BF3636" stroke="#fff" stroke-width="5"/></svg>';
 
 /* vehicles in the livery: pale body, dark glass, red front and a teal curve */
 let n=0;
