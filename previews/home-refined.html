@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--navy:#13293C;--deep:#0E2131;--teal:#32B4AF;--teal-ink:#0E5F5B;--teal-pale:#8FDCD8;--red:#D74949;--amber:#FFC23A;--purple:#6950A1;--cream:#F8F4EA;--pip:#1F4E8C;--ink:#10202F;--grey:#F2F4F5;--line:#C6C6C6;--muted:#52636F;--pale:#C9D6E0;
+:root{color-scheme:light;--navy:#13293C;--deep:#0E2131;--teal:#32B4AF;--teal-ink:#0E5F5B;--teal-pale:#8FDCD8;--red:#D74949;--red-d:#BF3636;--amber:#FFC23A;--purple:#6950A1;--cream:#F8F4EA;--pip:#1F4E8C;--ink:#10202F;--grey:#F2F4F5;--line:#C6C6C6;--muted:#52636F;--pale:#C9D6E0;
 --bf:Barlow,"Helvetica Neue",Arial,sans-serif;--hf:"Barlow Condensed",Barlow,"Arial Narrow",sans-serif;--mono:"Share Tech Mono",Consolas,monospace;--gut:max(20px,calc((100vw - 1240px)/2),5vw)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -46,6 +46,11 @@ a{color:inherit;text-decoration:none}
 .btn.navy{background:var(--navy);color:#fff}.btn.navy:hover{background:var(--deep)}
 .btn.sun{background:var(--amber);color:var(--navy);border:4px solid var(--ink);border-radius:10px;font-size:19px;padding:10px 22px}.btn.sun:hover{background:#fff;transform:rotate(-1.5deg)}
 
+.btn.key{background:var(--red);color:#fff;font-size:19px}.btn.key:hover{background:var(--red-d)}
+/* colour blocks: words this size need the deeper red */
+.rd{background:var(--red-d);color:#fff}.am{background:var(--amber);color:var(--navy)}.tl{background:var(--teal);color:var(--navy)}.pu{background:var(--purple);color:#fff}.nv.rd{background:var(--red-d)}.nv.rd p{color:#fff}
+.tile{flex:none;display:grid;place-items:center;width:48px;height:48px}.tile .ic{width:28px;height:28px}
+
 /* news strip */
 .topbar{background:var(--deep);color:#fff;font-size:15px;line-height:20px;display:flex;align-items:stretch;justify-content:space-between;gap:20px;padding:0 var(--gut)}
 .ticker{position:relative;flex:1;min-height:46px;overflow:hidden}
@@ -59,9 +64,9 @@ a{color:inherit;text-decoration:none}
 .slide{position:absolute;inset:0;z-index:-2;background-size:cover;opacity:0;transition:opacity 1.2s}.slide.on{opacity:1}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,33,49,.94),rgba(14,33,49,.7) 48%,rgba(14,33,49,.14))}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.85fr);gap:48px;align-items:end;min-height:min(700px,84vh);padding:clamp(44px,6vw,84px) var(--gut)}
-.badge{display:inline-block;background:var(--deep);font-weight:600;font-size:16px;padding:7px 14px;margin-bottom:20px}
+.badge{display:inline-block;background:var(--red-d);font-weight:600;font-size:16px;padding:7px 14px;margin-bottom:20px}
 .hero .lead{margin:22px 0 28px;max-width:46ch}
-.next{background:var(--deep);padding:24px}.next label,.next small{font-size:15px;color:var(--pale)}
+.next{background:var(--deep);padding:0 24px 24px}.ct{background:var(--red-d);margin:0 -24px;padding:18px 24px 22px}.next .ct label{color:#fff;font-weight:600}.next .ct select{background-color:var(--deep);border-color:var(--deep)}.next label,.next small{font-size:15px;color:var(--pale)}
 .next select{display:block;width:100%;margin-top:6px;min-height:50px;padding:0 40px 0 14px;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.500'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/20px no-repeat;border:2px solid #4A667C;border-radius:0;color:#fff;font-weight:700;font-size:18px;appearance:none;cursor:pointer}
 .cd{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:6px;margin:14px 0}
 .cd div{background:#081722;padding:12px 2px;text-align:center;font-size:15px;line-height:1.2;color:var(--pale)}.cd b{display:block;font:400 clamp(30px,2.7vw,38px)/1 var(--mono);color:var(--amber);margin-bottom:6px}
@@ -82,9 +87,11 @@ a{color:inherit;text-decoration:none}
 .ptab b{font:800 29px/1 var(--hf);text-transform:uppercase}.ptab span{font-size:16px;line-height:1.42;margin-top:8px}.ptab em{font-style:normal;font-weight:700;color:var(--teal-pale);margin-top:12px}
 .ptab:hover{transform:translateY(-4px)}.ptab:hover>img{transform:scale(1.06)}
 
+.five .ptab{padding:0;background:none}.five .ptab::after{display:none}.five .ptab>img{height:62%}.five .pl{min-height:44%;padding:18px 20px 20px;display:flex;flex-direction:column}.five .pl em{color:inherit;margin-top:auto;padding-top:10px}.five .ptab{overflow:hidden}
+
 /* about */
 .pics{position:relative;padding-bottom:76px}.pics figure:first-child{width:80%}.pics img{width:100%}.pics .b{position:absolute;right:0;bottom:0;width:56%;border:8px solid var(--navy);background:var(--navy)}.pics .cap{margin:6px 0 0;font-size:14px}
-.stat{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:12px;font:800 24px/1 var(--hf);text-transform:uppercase}.stat b{font-size:84px;line-height:.8}
+.stat{position:absolute;left:0;bottom:0;background:var(--red-d);padding:16px 20px 16px 16px;display:flex;align-items:center;gap:12px;font:800 24px/1 var(--hf);text-transform:uppercase}.stat b{font-size:70px;line-height:.8}
 .ticks{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin:22px 0 28px;font-weight:600}.ticks li{padding-left:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2332B4AF' stroke-width='3.500'%3E%3Cpath d='m4 12.500 5 5L20 6.500'/%3E%3C/svg%3E") 0 3px/20px no-repeat}
 .by b{display:block;font-size:18px;line-height:1.2}.by{font-size:16px;color:var(--pale)}.by b{color:#fff}
 
@@ -124,7 +131,7 @@ a{color:inherit;text-decoration:none}
 /* car, hub */
 .half{display:grid;grid-template-columns:1fr 1fr}.half>figure{position:relative;min-height:420px}.half>figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.half figcaption{position:absolute;left:0;bottom:0;background:var(--deep);color:#fff;font-size:14px;line-height:1.35;padding:7px 12px}
 .half>div{padding:clamp(40px,6vw,90px) var(--gut) clamp(40px,6vw,90px) clamp(24px,5vw,72px)}.half.flip>div{order:-1;padding-left:var(--gut);padding-right:clamp(24px,5vw,72px)}
-.half p+p{margin-top:12px}.tl{background:var(--teal)}.ways{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin:26px 0;font-weight:700}.ways li{display:flex;align-items:center;gap:12px}
+.half p+p{margin-top:12px}.ways{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin:26px 0;font-weight:700}.ways li{display:flex;align-items:center;gap:12px}
 .feats{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin:28px 0}.feats li{display:flex;gap:14px}.feats .ic{color:var(--teal)}.feats b{display:block;line-height:1.3}.feats span{font-size:16px;line-height:1.4;color:var(--pale)}.nt{display:inline-block;vertical-align:middle;font:600 16px/22px var(--bf);text-transform:none;background:var(--purple);padding:3px 10px;margin-left:8px}
 
 /* RIAT */
@@ -163,8 +170,8 @@ a{color:inherit;text-decoration:none}
 body{font-size:16px}.topbar{flex-wrap:wrap;gap:0}.ticker{flex:0 0 100%;min-height:52px}.topbar .r{width:100%;border-top:1px solid #294256;justify-content:space-between}.topbar .r a{padding:12px 4px}
 .arrows{top:auto;bottom:0}.hero .in{padding-bottom:72px}
 .pick,.lists,.offer,.trio{grid-template-columns:minmax(0,1fr)}.pick>div,.pick .cr{padding:36px 20px}
-.tabs.six{grid-template-columns:minmax(0,1fr)}.tabs.five{grid-template-columns:1fr 1fr;gap:8px}.ptab::after{inset:12% 0 0}.tabs.five .ptab,.tabs.five .ptab:nth-child(-n+2){grid-column:auto;min-height:240px}.tabs.five .ptab:first-child{grid-column:1/-1}.ptab{padding:16px}.tabs.six .ptab{min-height:270px}.tabs.six .ptab::after{inset:26% 0 0}.ptab b{font-size:25px}.ptab span{font-size:15px}
-.pics{padding-bottom:0}.pics figure:first-child{width:100%}.pics .b{position:static;width:78%;margin:-36px 0 0 auto;position:relative}.stat{position:static;margin-top:18px}
+.tabs.six{grid-template-columns:minmax(0,1fr)}.tabs.five{grid-template-columns:1fr 1fr;gap:8px}.ptab::after{inset:12% 0 0}.tabs.five .ptab,.tabs.five .ptab:nth-child(-n+2){grid-column:auto;min-height:300px}.tabs.five .ptab:first-child{grid-column:1/-1}.five .pl{padding:14px;min-height:50%}.ptab{padding:16px}.tabs.six .ptab{min-height:270px}.tabs.six .ptab::after{inset:26% 0 0}.ptab b{font-size:25px}.ptab span{font-size:15px}
+.pics{padding-bottom:0}.pics figure:first-child{width:100%}.pics .b{position:static;width:78%;margin:-36px 0 0 auto;position:relative}.stat{position:static;margin-top:18px;width:max-content}
 .opts select{margin-left:0;flex:1 1 100%}
 .dep .top{padding:18px 16px}.dep a{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 16px}.dc{display:none}.dn{grid-column:1/-1;grid-row:2}.dd{grid-row:1}.tag{grid-row:1;grid-column:2}.ds{grid-column:1/-1;grid-row:3}.dep .e0{display:none}
 .headp span{width:116px;height:84px}.headp svg{width:110px}.calc{align-items:flex-start}
@@ -204,10 +211,10 @@ body{font-size:16px}.topbar{flex-wrap:wrap;gap:0}.ticker{flex:0 0 100%;min-heigh
       <span class="badge">The UK’s independent airshow guide</span>
       <h1 class="t1">Every UK airshow, one easy guide</h1>
       <p class="lead">Where to go, how to get there and how to get the most from your day, from the big military shows to seaside displays and grass field fly-ins.</p>
-      <div class="row"><a class="btn main" href="#season">Find your show</a><a class="btn line" data-href="/planning-your-first-airshow" href="#">Your first airshow</a></div>
+      <div class="row"><a class="btn key" href="#season">Find your show</a><a class="btn line" data-href="/planning-your-first-airshow" href="#">Your first airshow</a></div>
     </div>
     <aside class="next" aria-label="Countdown to a show">
-      <label for="cdShow">Countdown to</label><select id="cdShow"></select>
+      <div class="ct"><label for="cdShow">Countdown to</label><select id="cdShow"></select></div>
       <div class="cd" role="timer" aria-live="off"><div><b id="cdd">0</b>days</div><div><b id="cdh">00</b>hrs</div><div><b id="cdm">00</b>mins</div><div><b id="cds">00</b>secs</div></div>
       <p id="nextWhen">Dates added as organisers confirm</p>
       <a class="btn line" id="nextGo" href="#season">Open the show guide</a>
@@ -218,17 +225,17 @@ body{font-size:16px}.topbar{flex-wrap:wrap;gap:0}.ticker{flex:0 0 100%;min-heigh
 
 <section class="pick" aria-label="Have you been to an airshow before?">
   <div class="cr"><div><h2 class="pt">Never been before?</h2><p class="lead">Four short guides, read in order. You do not need to know anything about aircraft.</p><a class="btn sun" data-href="/planning-your-first-airshow" href="#">Start with Pip</a></div><svg xmlns="http://www.w3.org/2000/svg" class="pip" viewBox="0 20 400 350" role="img" aria-label="Pip pointing the way"><ellipse cx="200" cy="352" rx="92" ry="9" fill="#10202F" fill-opacity=".13"/><g class="pip-body"><rect x="122" y="98" width="156" height="24" rx="12" fill="#32B4AF" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="6"/><path d="M184 126l5 -62q11 -14 22 0l5 62z" fill="#1F4E8C" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="6"/><path d="M188.300 74q11.700 -14 23.400 0l1.300 16h-26z" fill="#D74949"/><path d="M184 126l5 -62q11 -14 22 0l5 62" fill="none" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="6"/><g transform="translate(135 215) scale(-1 1)"><g class="pip-wing pip-wing-l" transform="rotate(22)"><path d="M0 -27L104 -19q20 2 20 19t-20 19L0 27z" fill="#32B4AF" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="6"/><path d="M76 -21l16 1v40l-16 1z" fill="#F8F4EA"/><path d="M0 -27L104 -19q20 2 20 19t-20 19L0 27" fill="none" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="6"/></g></g><g transform="translate(265 215)"><g class="pip-wing pip-wing-r" transform="rotate(-8)"><path d="M0 -27L104 -19q20 2 20 19t-20 19L0 27z" fill="#32B4AF" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="6"/><path d="M76 -21l16 1v40l-16 1z" fill="#F8F4EA"/><path d="M0 -27L104 -19q20 2 20 19t-20 19L0 27" fill="none" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="6"/></g></g><path d="M168 292l-6 30M232 292l6 30" fill="none" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="9"/><ellipse cx="160" cy="330" rx="12" ry="18" fill="#2C2C2C" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><ellipse cx="160" cy="330" rx="4" ry="7" fill="#D74949"/><ellipse cx="240" cy="330" rx="12" ry="18" fill="#2C2C2C" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><ellipse cx="240" cy="330" rx="4" ry="7" fill="#D74949"/><path d="M158 132q42 -84 84 0z" fill="#BFE6F2" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="6"/><path d="M180 112q8 -14 20 -18" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="210" r="95" fill="#1F4E8C" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="6"/><path d="M122 190a80 80 0 0 1 52 -58" fill="none" stroke="#2C63AB" stroke-width="9" stroke-linecap="round"/><ellipse cx="200" cy="256" rx="60" ry="40" fill="#F8F4EA"/><g class="pip-eyes"><ellipse cx="168" cy="184" rx="20" ry="25" fill="#FFFFFF" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="4.5"/><circle cx="175" cy="186" r="11.5" fill="#10202F"/><circle cx="171" cy="181" r="4" fill="#FFFFFF"/><ellipse cx="232" cy="184" rx="20" ry="25" fill="#FFFFFF" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="4.5"/><circle cx="239" cy="186" r="11.5" fill="#10202F"/><circle cx="235" cy="181" r="4" fill="#FFFFFF"/></g><path d="M176 254q24 40 48 0z" fill="#7A1F2B" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="4.5"/><ellipse cx="200" cy="268" rx="9" ry="4" fill="#D74949"/><g transform="translate(200 228)"><g class="pip-prop" transform="rotate(-10)"><ellipse cx="36" cy="0" rx="30" ry="9.500" fill="#3A4450"/><ellipse cx="57" cy="0" rx="7" ry="5.500" fill="#FFC23A"/><ellipse cx="36" cy="0" rx="30" ry="9.500" fill="none" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><g transform="rotate(180)"><ellipse cx="36" cy="0" rx="30" ry="9.500" fill="#3A4450"/><ellipse cx="57" cy="0" rx="7" ry="5.500" fill="#FFC23A"/><ellipse cx="36" cy="0" rx="30" ry="9.500" fill="none" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/></g></g><circle r="22" fill="#D74949" stroke="#10202F" stroke-linejoin="round" stroke-linecap="round" stroke-width="5.500"/><circle cx="-7" cy="-8" r="6" fill="#FFFFFF" fill-opacity=".55"/></g></g></svg></div>
-  <div class="nv"><h2 class="t2">Been a few times?</h2><p class="lead">Go straight to the line ups, or the settings I use for jets and propeller aircraft.</p><div class="row"><a class="btn line" data-href="/aircraft-participation" href="#">Aircraft line ups</a><a class="btn line" data-href="/airshow-photography-hub" href="#">Photography hub</a></div></div>
+  <div class="nv rd"><h2 class="t2">Been a few times?</h2><p class="lead">Go straight to the line ups, or the settings I use for jets and propeller aircraft.</p><div class="row"><a class="btn line" data-href="/aircraft-participation" href="#">Aircraft line ups</a><a class="btn line" data-href="/airshow-photography-hub" href="#">Photography hub</a></div></div>
 </section>
 
 <section class="sec" aria-labelledby="doors-h">
   <h2 class="t2" id="doors-h" style="margin-bottom:26px">Where do you want to start?</h2>
   <div class="tabs five">
-    <a class="ptab" data-href="/air-shows-guides" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/type-military-riat25.jpg" alt=""><b>Find a show</b><span>Every 2027 show, as a list, a calendar or a map</span><em>Read more →</em></a>
-    <a class="ptab" data-href="/visitorplanningguides" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/about-family.jpg" alt=""><b>Plan your day</b><span>Before you go, on the day and getting home</span><em>Read more →</em></a>
-    <a class="ptab" data-href="/airshow-photography-hub" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/guide-photo-typhoon.jpg" alt=""><b>Photography</b><span>The photography hub, camera guides and kit</span><em>Read more →</em></a>
-    <a class="ptab" data-href="/airshow-aircraft-a-to-z" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/ac-hurricane.jpg" alt=""><b>Aircraft and family</b><span>Aircraft A to Z, spotter cards and Pip</span><em>Read more →</em></a>
-    <a class="ptab" data-href="/community" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/about-hurricanes.webp" alt=""><b>News and community</b><span>Airshow news, Show Day Live and the forum</span><em>Read more →</em></a>
+    <a class="ptab" data-href="/air-shows-guides" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/type-military-riat25.jpg" alt=""><div class="pl rd"><b>Find a show</b><span>Every 2027 show, as a list, a calendar or a map</span><em>Read more →</em></div></a>
+    <a class="ptab" data-href="/visitorplanningguides" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/about-family.jpg" alt=""><div class="pl tl"><b>Plan your day</b><span>Before you go, on the day and getting home</span><em>Read more →</em></div></a>
+    <a class="ptab" data-href="/airshow-photography-hub" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/guide-photo-typhoon.jpg" alt=""><div class="pl am"><b>Photography</b><span>The photography hub, camera guides and kit</span><em>Read more →</em></div></a>
+    <a class="ptab" data-href="/airshow-aircraft-a-to-z" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/ac-hurricane.jpg" alt=""><div class="pl pu"><b>Aircraft and family</b><span>Aircraft A to Z, spotter cards and Pip</span><em>Read more →</em></div></a>
+    <a class="ptab" data-href="/community" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/about-hurricanes.webp" alt=""><div class="pl nv"><b>News and community</b><span>Airshow news, Show Day Live and the forum</span><em>Read more →</em></div></a>
   </div>
 </section>
 
@@ -275,12 +282,12 @@ body{font-size:16px}.topbar{flex-wrap:wrap;gap:0}.ticker{flex:0 0 100%;min-heigh
 <section class="sec pg" id="budget" aria-labelledby="budget-h">
   <h2 class="t2" id="budget-h">Plan your airshow budget</h2>
   <p class="lead">Work out what your airshow trip will cost before you spend a penny. Tick what you need on four lists, set a budget for each, and see what it all adds up to.</p>
-  <div class="calc"><i data-ic="money"></i><div><h3 class="t3">Build your kit calculator</h3><p>Four lists. Your ticks are saved on your device, so you can come back and carry on planning.</p></div></div>
+  <div class="calc"><span class="tile rd"><i data-ic="money"></i></span><div><h3 class="t3">Build your kit calculator</h3><p>Four lists. Your ticks are saved on your device, so you can come back and carry on planning.</p></div></div>
   <div class="lists">
-    <a data-href="/build-your-kit-calculator?list=photography" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/bud-photo.jpg" alt=""><div><span class="n"><i data-ic="camera"></i>Photography kit</span><p>Every camera brand, with bodies, lenses and bags, priced new.</p><em>Open this list →</em></div></a>
-    <a data-href="/build-your-kit-calculator?list=camping" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/guide-camping.jpg" alt=""><div><span class="n"><i data-ic="tent"></i>Camping kit</span><p>Tent, beds, cooking and washing kit, scaled to your group.</p><em>Open this list →</em></div></a>
-    <a data-href="/build-your-kit-calculator?list=food-and-drink" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/bud-food.jpg" alt=""><div><span class="n"><i data-ic="food"></i>Food and drink</span><p>Buy at the show or pack your own, per person and per day.</p><em>Open this list →</em></div></a>
-    <a data-href="/build-your-kit-calculator?list=tickets-and-travel" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/tix-early.jpg" alt=""><div><span class="n"><i data-ic="ticket"></i>Tickets and travel</span><p>Tickets, fuel, parking and a room, with the whole trip per person.</p><em>Open this list →</em></div></a>
+    <a data-href="/build-your-kit-calculator?list=photography" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/bud-photo.jpg" alt=""><div><span class="n"><span class="tile rd"><i data-ic="camera"></i></span>Photography kit</span><p>Every camera brand, with bodies, lenses and bags, priced new.</p><em>Open this list →</em></div></a>
+    <a data-href="/build-your-kit-calculator?list=camping" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/guide-camping.jpg" alt=""><div><span class="n"><span class="tile tl"><i data-ic="tent"></i></span>Camping kit</span><p>Tent, beds, cooking and washing kit, scaled to your group.</p><em>Open this list →</em></div></a>
+    <a data-href="/build-your-kit-calculator?list=food-and-drink" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/bud-food.jpg" alt=""><div><span class="n"><span class="tile am"><i data-ic="food"></i></span>Food and drink</span><p>Buy at the show or pack your own, per person and per day.</p><em>Open this list →</em></div></a>
+    <a data-href="/build-your-kit-calculator?list=tickets-and-travel" href="#"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/tix-early.jpg" alt=""><div><span class="n"><span class="tile pu"><i data-ic="ticket"></i></span>Tickets and travel</span><p>Tickets, fuel, parking and a room, with the whole trip per person.</p><em>Open this list →</em></div></a>
   </div>
   <p class="cap">The photography, food and travel pictures are AI generated for a visual look.</p>
   <a class="btn main" data-href="/build-your-kit-calculator" href="#" style="margin-top:20px">Open the calculator</a>
@@ -357,7 +364,7 @@ body{font-size:16px}.topbar{flex-wrap:wrap;gap:0}.ticker{flex:0 0 100%;min-heigh
 <section class="close sec" aria-label="A message from the team"><img loading="lazy" src="https://jskedge1.github.io/airshow-pages/home-img/v2/band-arrows.jpg" alt="" style="object-position:70% 50%">
   <blockquote>We hope this website helps you plan for your airshow, showing you things you may have missed.</blockquote>
   <p>Fancy becoming part of the team? Contact us today to find out more.</p>
-  <div class="row nv" style="background:none"><a class="btn main" href="mailto:contactus@ukairshowguide.co.uk?subject=Joining%20the%20team" target="_top">Contact us</a><a class="btn line" href="#season">Find your 2027 show</a></div>
+  <div class="row nv" style="background:none"><a class="btn key" href="mailto:contactus@ukairshowguide.co.uk?subject=Joining%20the%20team" target="_top">Contact us</a><a class="btn line" href="#season">Find your 2027 show</a></div>
 </section>
 </div>
 
