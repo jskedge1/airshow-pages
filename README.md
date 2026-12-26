@@ -986,3 +986,8 @@ The official site confirmed Sunday 13 June 2027, tickets on sale from Friday 27 
 - The same text changes were copied into `previews/midlands-new-design-src/live-source.html`, but that file is older than the live page (it has no header option A, Kids' Corner and so on), so a rebuild from it would still lose later work. Edit `camping-layout/midlands.html` directly.
 
 GitHub Pages must stay on (Settings, Pages, Deploy from a branch, main, / root) and the repository must stay public: on 20 to 21 Dec 2026 the repository was made private, Pages switched off and every page on ukairshowguide.co.uk showed "Site not found" until both were turned back on.
+
+## Airshow Travel (preview, 26 Dec 2026)
+
+`previews/airshow-travel/` is the transport brand: `index.html` is the sample site, `core.js` the show travel page, planner and boxes, `kit.js` the signs, vehicles, seat fabric and clock, `page.css` the look. `embed.js` makes `<airshow-travel show="duxford"></airshow-travel>`, which puts the same section inside a real show page in its own shadow DOM.
+`python3 previews/duxford-travel-test/build.py` makes the Duxford test page. It reads `camping-layout/duxford.html` (never writes it), takes every way in, price and link from that page's own topic list, and writes `previews/duxford-travel-test/index.html` and `previews/airshow-travel/shows/duxford.js`. Add a folder name to get a stand-alone copy with its pictures. Timetables, the last way home board, the parking table and the questions still come from `travel-data.js`, a copy taken on 26 December 2026. Nothing live uses any of this yet.
