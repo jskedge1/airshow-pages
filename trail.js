@@ -22,6 +22,11 @@
   }
 
   var TRAILS = {
+    "lock-screen-maker": {
+      up: [HOME, GUIDES],
+      here: "Lock screen maker",
+      also: [["The night before", "night-before-an-airshow"], ["Getting home", "getting-home-from-an-airshow"], ["UK airshow calendar", "uk-airshow-calendar"]]
+    },
     "kit-calculator": {
       up: [HOME, GUIDES],
       here: "Kit calculator",
