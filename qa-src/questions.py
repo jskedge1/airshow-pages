@@ -146,7 +146,7 @@ GROUPS = [
             ], ('Safety and show rules', '/first-airshow-safety')),
             ('pushchair', 'Can I bring a pushchair?', [
                 "Yes. Airfields are mostly grass, so a buggy that copes with grass will make your day a lot easier.",
-                "A folding trolley or wagon is handy for chairs and bags, but some shows limit them. Check the rules for your show first.",
+                "A folding trolley or wagon is handy for chairs and bags, but some shows limit them, and the Air Tattoo doesn't allow camping trolleys on show days. Check the rules for your show first.",
             ], None),
             ('kids-free', 'Do children get in free?', [
                 "At many ticketed shows younger children get in free or cheaper with a paying adult. The ages and limits change from show to show, so take a look at the ticket page before you book.",
