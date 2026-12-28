@@ -837,10 +837,10 @@ const RULES = [
   ['Clacton Air Show', 1, 'West Greensward is their pick for picnics. They ask you to cut down on single use plastic and use the bins. Gas barbecues aren’t allowed on West Beach. No cash machines on site.', 'Clacton FAQ', 'https://clactonairshow.com/faqs/'],
   ['International Ayr Show', 1, 'No barbecues or gas stoves. The Low Green is alcohol free apart from the bar area. Drinking water stations on site, but no cash machine.', 'Ayr FAQ', 'https://destinationsouthayrshire.co.uk/ayrshow/ayr-show-faqs/'],
   ['Eastbourne Airshow', 1, 'No barbecues, and that includes the beaches. Marshals will take them away. Free water refill points. No cash machines on site, so bring some cash.', 'Eastbourne information', 'https://www.visiteastbourne.com/airshow/plan-your-visit/essential-information'],
-  ['Wales Airshow, Swansea', 0, 'No barbecues. Water stations where you can refill a bottle.', 'Wales FAQ', 'https://www.walesnationalairshow.com/information/faqs/'],
-  ['Headcorn International Airshow', 0, 'There are food stands on site all day. Bags are searched, and knives can be taken off you. Keep your wristband on if you pop out and want to come back in. For bringing your own food, we are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Headcorn International Airshow website.', 'Headcorn FAQ', 'https://headcornairshow.com/faq'],
-  ['Blackpool Air Show', 0, 'We are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Visit Blackpool website.', 'Blackpool page', 'https://www.visitblackpool.com/things-to-do/events/blackpool-air-show/'],
-  ['Little Gransden Air and Car Show', 0, 'There are food stalls on site. We are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Little Gransden Air and Car Show website.', 'Little Gransden site', 'https://littlegransdenairshow.co.uk/']
+  ['Wales Airshow, Swansea', 2, 'No barbecues. Water stations where you can refill a bottle. The official pages don’t give a rule on bringing food yet.', 'Wales FAQ', 'https://www.walesnationalairshow.com/information/faqs/'],
+  ['Headcorn International Airshow', 2, 'There are food stands on site all day. Bags are searched, and knives can be taken off you. Keep your wristband on if you pop out and want to come back in. The official pages don’t give a rule on bringing food yet.', 'Headcorn FAQ', 'https://headcornairshow.com/faq'],
+  ['Blackpool Air Show', 2, 'Drinking alcohol in public is banned on the promenade, and glass isn’t allowed on the beach or sea wall. The official pages don’t give a rule on bringing food yet.', 'Blackpool page', 'https://www.visitblackpool.com/things-to-do/events/blackpool-air-show/'],
+  ['Little Gransden Air and Car Show', 2, 'There are food stalls on site too. The official pages don’t give a rule on bringing food yet.', 'Little Gransden site', 'https://littlegransdenairshow.co.uk/']
 ];
 const BAG = [
   ['Hand luggage', '', '#1E8540', ['Sandwiches and picnic food', 'Snacks, fruit and cakes', 'Soft drinks and water, but no cans at Midlands', 'Flasks of tea or coffee', 'Small cool bags']],
@@ -889,11 +889,11 @@ const OUT = svg('M14 4h6v6M20 4l-9 9M18 14v6H4V6h6');
 
 /* show rules */
 let rf = 'All';
-const RT = [['All', RULES.length], ['Bring your own', RULES.filter(r => r[1]).length], ['Awaiting confirmation', RULES.filter(r => !r[1]).length]];
+const RT = [['All', RULES.length], ['Official yes', RULES.filter(r => r[1] === 1).length], ['No official rule yet', RULES.filter(r => r[1] !== 1).length]];
 $('rsw').innerHTML = RT.map((t, i) => `<button type="button" data-t="${t[0]}" aria-pressed="${!i}">${t[0]} <small>${t[1]}</small></button>`).join('');
 function rules() {
   const q = $('rq').value.trim().toLowerCase();
-  const rows = RULES.filter(r => (rf === 'All' || (rf === 'Bring your own') === !!r[1]) && (!q || r[0].toLowerCase().includes(q)));
+  const rows = RULES.filter(r => (rf === 'All' || (rf === 'Official yes') === (r[1] === 1)) && (!q || r[0].toLowerCase().includes(q)));
   $('rtb').innerHTML = rows.map(r => `<tr${r[1] ? '' : ' class="aw"'}><td>${esc(r[0])}</td><td><span class="tg ${r[1] ? 'y' : 'a'}">${r[1] ? 'Yes, bring it' : 'Awaiting official confirmation'}</span></td><td class="dt">${esc(r[2])}</td><td><a class="lk" href="${r[4]}" target="_blank" rel="noopener">${esc(r[3])} ${OUT}</a></td><td class="vh"></td></tr>`).join('')
     || '<tr><td colspan="5">No show matches that name. Try part of the name, such as "Duxford".</td></tr>';
   $('rcnt').textContent = `Showing ${rows.length} of ${RULES.length} shows`;
@@ -902,7 +902,7 @@ $('rsw').addEventListener('click', e => { const b = e.target.closest('button'); 
 $('rq').addEventListener('input', rules);
 rules();
 const NB = RULES.filter(r => /no barbecues/i.test(r[2])).length;
-$('fnums').innerHTML = [[RULES.filter(r => r[1]).length, `of ${RULES.length} shows say you can bring your own food`], [NB, `of ${RULES.length} shows say no barbecues`], [5, 'shows say they have free water points'], ['20 to 30', 'minutes in the longest lunch queues, around 12:30']].map(n => `<div><b data-cu>${n[0]}</b><span>${n[1]}</span></div>`).join('');
+$('fnums').innerHTML = [[RULES.filter(r => r[1] === 1).length, `of ${RULES.length} shows say you can bring your own food`], [NB, `of ${RULES.length} shows say no barbecues`], [5, 'shows say they have free water points'], ['20 to 30', 'minutes in the longest lunch queues, around 12:30']].map(n => `<div><b data-cu>${n[0]}</b><span>${n[1]}</span></div>`).join('');
 
 /* baggage */
 const IC = {'': 'M4 12.5l5 5L20 6.5', mid: 'M12 6v8M12 18v.5', no: 'M6 6l12 12M18 6L6 18'};
