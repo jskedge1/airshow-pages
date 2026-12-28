@@ -15,9 +15,12 @@ The words, rules and prices are the ones on the pages before the redesign. Edit 
 """
 import pathlib
 import re
+import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
+sys.path.insert(0, str(ROOT / "previews" / "pip-tips"))
+from pip_tips import fill as pip_fill  # {{PIP:key}} in a template: Pip's one small tip
 GH = "https://jskedge1.github.io/airshow-pages/"
 
 ICO = lambda d: ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
@@ -120,7 +123,7 @@ def guide(tpl, mapf, out_name):
     m = json.loads(read(mapf))
     b = read("b-template.html")
     css = b[b.find("<style>") + 7:b.find("/* radar map")]
-    s = common(read(tpl).replace("{{BCSS}}", css))
+    s = pip_fill(common(read(tpl).replace("{{BCSS}}", css)))
     # the live page loads travel-choice.js from its scripts list, so the preview's inline copy is not needed
     for k in ("{{TRAVEL_CHOICE_JS}}", "{{KIT_LINK_JS}}", "{{TRANSPORT_CLEAN_JS}}"):
         s = s.replace(k, "")
