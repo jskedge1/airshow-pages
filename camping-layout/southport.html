@@ -13669,8 +13669,9 @@ var KIT={
 <script id="ukag-lazy-maps">/* Maps load when they come into view (tools-perf.py, 25 Dec 2026). Sections that scripts rebuild or move are picked up again. */(function(){var io;function go(f){if(f.hasAttribute("data-src")){f.src=f.getAttribute("data-src");f.removeAttribute("data-src");}}function run(){var fs=document.querySelectorAll("iframe[data-src]");if(!fs.length)return;if(!("IntersectionObserver" in window)){[].forEach.call(fs,go);return;}io=io||new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.boundingClientRect.height>0){go(e.target);io.unobserve(e.target);}});},{rootMargin:"400px 0px"});[].forEach.call(fs,function(f){if(!f.__lm){f.__lm=1;io.observe(f);}});}var t;function later(){clearTimeout(t);t=setTimeout(run,100);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});})();</script>
 </body></html>
 <script>/* Southport Air Show 2027 joins the national Armed Forces Day on Saturday 26 June 2027 (MOD and Sefton Council). The Sunday is only the weekend festival proposed in the bid, so it is left out until the organisers confirm it. Times are the 2026 ones until the 2027 times are published. Checked 7 December 2026. */
+/* tbc:1 saves the day to calendars as all day. Take it off a day once its official 2027 times are in gates. */
 var SW_SHOWS=[
- {id:'sat',event:'Southport Air Show and Armed Forces Day',short:'Saturday',day:'Sat 26 Jun',iso:'2027-06-26',days:1,gates:[600,1020],fly:[[720,1020]],back:[],url:'https://www.visitsouthport.com/airshow'}
+ {id:'sat',event:'Southport Air Show and Armed Forces Day',short:'Saturday',day:'Sat 26 Jun',iso:'2027-06-26',days:1,tbc:1,gates:[600,1020],fly:[[720,1020]],back:[],url:'https://www.visitsouthport.com/airshow'}
 ];
 function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.length;i++){var d=new Date(SW_SHOWS[i].iso+'T00:00:00');if(d>=t)return SW_SHOWS[i];}return SW_SHOWS[0];}
 </script>
@@ -14153,7 +14154,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
   setInterval(function(){ if(dMin==null) render(); },30000);
 })();
 </script>
-<script>window.CG_PLACE={name:'Southport Air Show',short:'Southport',slug:'southport',addr:'Marine Drive, Southport',note:'You’ll need a ticket. There may be road closures for the show, so I would suggest the train as the easiest way in.'};
+<script>window.CG_PLACE={name:'Southport Air Show',short:'Southport',slug:'southport',addr:'Marine Drive, Southport',note:'The 2027 entry arrangements are not confirmed yet. There may be road closures for the show, so I would suggest the train as the easiest way in.'};
 window.CG_JET_MAP={overview:['delta','Red Arrows'],right:['fighter','Spitfire'],lineup:['delta','Typhoon'],travel:['heli','Helicopter'],stay:['bomber','Dakota'],timeline:['fighter','Mustang'],help:['heli','Helicopter'],watch:['bomber','Invader'],seafront:['heli','Coastguard'],photo:['camera','Say cheese'],kids:['biplane','Wingwalkers'],facilities:['fighter','Spitfire']};</script>
 
 <!-- =========================================================
@@ -14300,12 +14301,13 @@ window.CG_JET_MAP={overview:['delta','Red Arrows'],right:['fighter','Spitfire'],
         live.hidden=!(on||past);
         live.textContent=on?'It’s show time! The gates are open.'.replace('’','’'):past?'This show has been and gone for this year. You can pick another one above.':'';
       };
+      function allDay(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());}
       function gooUrl(x){
         var f=function(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';};
         var st=startOf(x), en=new Date(x.iso+'T00:00:00'); en.setMinutes(x.gates[1]);
         return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.event+' at '+((window.CG_PLACE||{}).name||'IWM Duxford'))
-          +'&dates='+f(st)+'/'+f(en)+'&ctz=Europe/London&location='+encodeURIComponent((window.CG_PLACE||{}).addr||'IWM Duxford, Cambridge CB22 4QR')
-          +'&details='+encodeURIComponent('Gates '+pad(Math.floor(x.gates[0]/60))+':'+pad(x.gates[0]%60)+'. '+((window.CG_PLACE||{}).note||'Tickets are advance only.')+' Check the official page before you travel: '+x.url)
+          +'&dates='+(x.tbc?allDay(st)+'/'+allDay(new Date(st.getFullYear(),st.getMonth(),st.getDate()+1)):f(st)+'/'+f(en))+'&ctz=Europe/London&location='+encodeURIComponent((window.CG_PLACE||{}).addr||'IWM Duxford, Cambridge CB22 4QR')
+          +'&details='+encodeURIComponent((x.tbc?'The 2027 times are not confirmed yet. ':'Gates '+pad(Math.floor(x.gates[0]/60))+':'+pad(x.gates[0]%60)+'. ')+((window.CG_PLACE||{}).note||'Tickets are advance only.')+' Check the official page before you travel: '+x.url)
           +(x.days>1?'&recur='+encodeURIComponent('RRULE:FREQ=DAILY;COUNT='+x.days):'');
       }
       function ics(x){
@@ -14314,9 +14316,9 @@ window.CG_JET_MAP={overview:['delta','Red Arrows'],right:['fighter','Spitfire'],
         for(var i=0;i<x.days;i++){
           var d0=new Date(x.iso+'T00:00:00'); d0.setDate(d0.getDate()+i);
           var s0=new Date(d0); s0.setMinutes(x.gates[0]); var e0=new Date(d0); e0.setMinutes(x.gates[1]);
-          ev.push('BEGIN:VEVENT','UID:'+x.id+'-'+i+'@ukairshowguide.co.uk','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),'DTSTART;TZID=Europe/London:'+f(s0),'DTEND;TZID=Europe/London:'+f(e0),
+          ev.push('BEGIN:VEVENT','UID:'+x.id+'-'+i+'@ukairshowguide.co.uk','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),x.tbc?'DTSTART;VALUE=DATE:'+allDay(d0):'DTSTART;TZID=Europe/London:'+f(s0),x.tbc?'DTEND;VALUE=DATE:'+allDay(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+1)):'DTEND;TZID=Europe/London:'+f(e0),
             'SUMMARY:'+x.event+' at '+((window.CG_PLACE||{}).name||'IWM Duxford')+(x.days>1?' (day '+(i+1)+')':''),'LOCATION:'+((window.CG_PLACE||{}).addr||'IWM Duxford, Cambridge CB22 4QR').replace(/,/g,'\\,'),
-            'DESCRIPTION:'+((window.CG_PLACE||{}).note||'Tickets are advance only.')+' Check the official page before you travel: '+x.url,
+            'DESCRIPTION:'+(x.tbc?'The 2027 times are not confirmed yet. ':'')+((window.CG_PLACE||{}).note||'Tickets are advance only.')+' Check the official page before you travel: '+x.url,
             'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+((window.CG_PLACE||{}).short||'Duxford')+' tomorrow. Pack the ear defenders!','END:VALARM','END:VEVENT');
         }
         return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Big Guide to UK Airshows//Duxford//EN','CALSCALE:GREGORIAN'].concat(ev,['END:VCALENDAR']).join('\r\n');
