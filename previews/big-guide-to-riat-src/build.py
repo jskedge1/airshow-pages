@@ -8,7 +8,7 @@
     previews/big-guide-to-riat/camping/index.html    the RIAT camping home page (copied from riat-camping/)
     previews/big-guide-to-riat/camping/<page>.html   one page per campsite (copied from riat-camping/)
 
-The words come from the live RIAT page, camping-layout/riat.html (checked 15 November 2026). Nothing is
+The words come from the live RIAT page, camping-layout/riat.html (checked 29 December 2026). Nothing is
 added that is not on that page. The look is the camping pages' design: this script borrows the styles,
 icons and motion from riat-camping-src/build.py, so the two always match.
 
@@ -41,7 +41,7 @@ SITE = "https://www.ukairshowguide.co.uk"
 RIAT = "https://www.airtattoo.com/"
 IMG = "img/"            # photos, copied into the preview folder by this script
 LINK_TARGET = "_self"
-CHECKED = "15 November 2026"
+CHECKED = "29 December 2026"
 
 # Jack's own photos (alt text as on the live pages)
 PHOTOS = {
@@ -60,7 +60,7 @@ PAGES = [  # key, file, name in the menu, one line
     ("home", "index.html", "Home", "Start here"),
     ("know", "what-we-know.html", "What we know", "Six things confirmed about the move to Boscombe Down."),
     ("come", "still-to-come.html", "Still to come", "Eight things the organisers have not announced yet."),
-    ("booked", "already-booked.html", "Already booked?", "Refunds, parking, campsites and enclosures."),
+    ("booked", "already-booked.html", "Already booked?", "Tickets, refunds, parking, campsites and enclosures."),
     ("camping", "camping/index.html", "Camping", "Campsites near Boscombe Down and around Fairford."),
     ("aircraft", "camping/aircraft.html", "Aircraft line-up", "Every aircraft confirmed for RIAT27."),
 ]
@@ -80,19 +80,23 @@ KNOW = [
 
 COME = [
     ("Car parking", "The transport plan is still being worked out, so there’s no parking to book yet. RIAT says the car parks will open at 06:00 each show day."),
-    ("Park & Ride and rail shuttles", "Free rail shuttles are planned from Salisbury, Andover and Swindon stations, with Park & Ride sites and times to follow. You’ll need a general admission ticket to board."),
+    ("Park & Ride and rail shuttles", "Free rail shuttles are planned from Salisbury, Andover and Swindon stations, with Park & Ride sites and times to follow. You’ll need a general admission ticket to board. If someone is giving you a lift, they’ll be able to drop you off and pick you up at these places too."),
     ("Gate and flying times", "Friday is a four hour plus display, Saturday and Sunday seven hours plus. Exact times come nearer the show."),
     ("Showground layout and the crowd line", "Where you’ll watch from, and so where the sun will sit through the day."),
     ("Enclosures and the grandstand", "Packages and upgrades are paused while the new options are worked out."),
-    ("Park & View enclosures", "Locations to be revealed in the coming months."),
-    ("Accessible parking and viewing", "No Boscombe Down details yet. Customer Services is on 01285 713456."),
+    ("Park & View enclosures", "Locations to be revealed in the coming months. Any Park & View ticket will work in any of the areas, including tickets bought for Fairford, and the hours are expected to stay the same as before."),
+    ("Accessible parking and viewing", "RIAT says there will be accessible parking on site at Boscombe Down, with details to follow. A free carer ticket is available if you have a Nimbus Access Pass and buy an adult ticket, but not for Park & View days. You book it by phone with Customer Services on 01285 713456."),
     ("Aircraft line-up", "Weekly updates are due to start in February, with the Tiger Gathering as one of the headline themes."),
 ]
 
 BOOKED = [
     ("Thinking about a refund?", "RIAT asks you to wait for the transport, Park & Ride, hotel and camping details first. If you still want one, use the refund form with your original booking reference."),
-    ("Pre-paid parking", "This will be refunded automatically to your card (£15 a car, £7.50 a motorbike) by the end of December 2026. If parking is offered at Boscombe Down, you’ll get priority booking."),
-    ("Booked a campsite near Fairford?", "If it was a non-refundable booking at an unofficial site, RIAT says it will provide a standard plot at the official campsite, once you have confirmed your existing booking with RIAT by email."),
+    ("Pre-paid parking", "This will be refunded automatically to your card (£15 a car, £7.50 a motorbike) by the end of December 2026. If it hasn’t reached you by 4 January 2027, call Customer Services on 01285 713456. If parking is offered at Boscombe Down, you’ll get priority booking."),
+    ("Booked a campsite near Fairford?", "If it was a non-refundable booking at an unofficial site, you can claim a standard plot at the official campsite, subject to availability. RIAT asks you to email your booking confirmation to officialcamping@rafcte.com, and will explain how to get your plot later."),
+    ("Does your ticket still say Fairford?", "Don’t worry, it will still work at Boscombe Down. Rolled over tickets move across by themselves and the wording should be updated in the coming weeks. If yours still says RAF Fairford by May 2027, I would give Customer Services a call."),
+    ("Changing or passing on a ticket", "The free change window has closed, so changes now cost £25. You can still pass your tickets to someone else for free. Want to add more people? Use the same email address as your first booking."),
+    ("Rolled over camping", "You are guaranteed a like for like plot, with the option to upgrade or switch. Plots haven’t been given out yet, so there is nothing you need to do for now. New plots go on sale shortly after that."),
+    ("Your free programme", "Each rolled over booking gets one souvenir programme for free, added nearer the show. If you had already paid for a 2026 programme, you’ll get a £15 credit for the merchandise store at the show instead."),
     ("Enclosure bookings", "You’ll be contacted about the changes and your options to switch or cancel."),
     ("Shuttles from the Fairford area", "RIAT says it will run a Swindon Shuttle to Boscombe Down. Nothing is confirmed from Fairford itself yet, and details will come with the transport plan. RIAT puts Swindon and Fairford at about an hour’s drive from Boscombe Down."),
 ]
@@ -545,7 +549,7 @@ def build_booked():
 <main>
 <section class="sec" aria-label="If you have already booked">
   <div class="wrap">
-    {camp.sec_head("Good to know", "Your Booking And The Move", "Bookings, including RIAT26 tickets rolled over to 2027, stay valid for Boscombe Down. This is what RIAT has said about refunds, parking, campsites and enclosures.")}
+    {camp.sec_head("Good to know", "Your Booking And The Move", "Bookings, including RIAT26 tickets rolled over to 2027, stay valid for Boscombe Down. This is what RIAT has said about tickets, refunds, parking, campsites and enclosures.")}
     <div class="bgr-grid">{boxes}<div class="bgr-box"><span class="tg">{icon("phone")}RIAT Customer Services</span><h3>01285 713456</h3><p>For anything about your own booking, go straight to RIAT.</p><a class="more" href="https://www.airtattoo.com/faqs/boscombe-down/" target="_blank" rel="noopener">RIAT Boscombe Down FAQs</a></div></div>
     <div class="bgr-advice"><h3>My advice for now</h3><p>{e(ADVICE)}</p></div>
   </div>
