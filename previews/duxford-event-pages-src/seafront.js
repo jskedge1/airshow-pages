@@ -12,7 +12,7 @@
     var box = D.getElementById('beach3d'); if (!box || box.sbReady) return; box.sbReady = true;
     function $(s) { return box.querySelector(s); }
     function $$(s) { return [].slice.call(box.querySelectorAll(s)); }
-    var st = { d: 0, m: 870, mist: 0, spot: null, view: 'whole' }, S = null, pic = $('.sb-pic'), rng = $('.sb-r');
+    var first = window.matchMedia('(max-width:640px)').matches ? 'pier' : 'whole', st = { d: 0, m: 870, mist: 0, spot: null, view: first }, S = null, pic = $('.sb-pic'), rng = $('.sb-r');
 
     /* the map and the kit list come from the live page, with their own scripts still running them */
     var sf = D.querySelector('sf-command');
@@ -74,13 +74,13 @@
 
     /* the 3D files are only fetched once the section is on screen */
     function script(name, has) { return new Promise(function (ok, no) { if (has()) { ok(); return; } var s = D.createElement('script'); s.src = P.base + name; s.onload = ok; s.onerror = no; (D.head || D.documentElement).appendChild(s); }); }
-    function fail() { S = null; box.classList.add('sb-flat'); $('.sb-load').hidden = false; $('.sb-load').textContent = 'The 3D beach could not load here, so this is a picture of it. The tide times still work.'; }
+    function fail() { S = null; box.classList.add('sb-flat'); $('.sb-load').hidden = false; $('.sb-load').textContent = 'The 3D seafront could not load here, so this is a picture of it. The tide times still work.'; }
     var asked = false;
     function start() {
       if (asked) return; asked = true; $('.sb-load').hidden = false;
       script('three-lite.js', function () { return !!window.THREE; }).then(function () { return script('seafront-3d.js', function () { return !!window.Seafront3D; }); }).then(function () {
-        S = window.Seafront3D.make($('.sb-gl'), { base: P.base, spots: P.spots, onpick: function (id) { spot(id, true); }, onfail: fail,
-          onready: function () { box.classList.add('sb-on'); $('.sb-load').hidden = true; S.mist(st.mist); if (st.spot) S.spot(st.spot); else if (st.view !== 'whole') S.view(st.view); draw(); } });
+        S = window.Seafront3D.make($('.sb-gl'), { base: P.base, spots: P.spots, start: first, onpick: function (id) { spot(id, true); }, onfail: fail,
+          onready: function () { box.classList.add('sb-on'); $('.sb-load').hidden = true; S.mist(st.mist); if (st.spot) S.spot(st.spot); else if (st.view !== first) S.view(st.view); draw(); } });
         draw();
       }).catch(fail);
     }
@@ -93,7 +93,7 @@
       if (box.isConnected) return;
       clearInterval(here); stop(); asked = true; window.removeEventListener('resize', size); if (small.removeEventListener) small.removeEventListener('change', turn); if (S) S.stop(); S = null;
     }, 4000);
-    chart(); draw(); spot(null); E3 = { state: st, api: function () { return S; } };
+    press('data-view', first); chart(); draw(); spot(null); E3 = { state: st, api: function () { return S; } };
   }
   var E3; window.EV_SEA = function () { return E3; };
   (window.EV_LIVE = window.EV_LIVE || []);

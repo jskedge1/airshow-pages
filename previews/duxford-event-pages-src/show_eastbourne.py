@@ -73,9 +73,9 @@ VIEWS = [
          tile=('On the day', 'Your day planner, the live weather and tides, food, facilities and help.'),
          related=['how-the-day-runs', 'food-and-facilities', 'help-on-the-day'], next=['where-to-watch', 'getting-here']),
     dict(id='seafront', nav='Seafront', title='The seafront', panels=['seafront'], photo='blue_smoke',
-         intro='=Airbourne is a seaside show, and that changes a lot about how you plan your day.|The tide, the shingle, the sea breeze and the mist rolling in off the Channel all play a part. Have a look round the beach in 3D before you pick your pitch.',
-         callout=('See the tide come in and out', 'Open the 3D beach', '#seafront', 'beach3d'),
-         tile=('The seafront', 'The beach in 3D, the tides on each show day, and a map to pick your pitch.'), next=['photography', 'getting-here']),
+         intro='=Airbourne is a seaside show, and that changes a lot about how you plan your day.|The tide, the shingle, the sea breeze and the mist rolling in off the Channel all play a part. Have a look round it in 3D before you pick your pitch.',
+         callout=('See the tide come in and out', 'Open the 3D seafront', '#seafront', 'beach3d'),
+         tile=('The seafront', 'The whole seafront in 3D, the tides on each show day, and a map to pick your pitch.'), next=['photography', 'getting-here']),
     dict(id='where-to-stay', nav='Where to stay', title='Where to stay', panels=['stay'], photo='ai_hotel', intro='stay',
          tile=('Where to stay', 'Hotels near the seafront, budget chains and campsites.'), next=['getting-here', 'things-to-do']),
     dict(id='things-to-do', nav='Things to do', title='Things to do', panels=[], photo='lighthouse',
@@ -202,7 +202,7 @@ JUMPS = {
     'getting-here': [('Key places', 'Key places'), ('Driving options', 'Compare Driving Options'), ('Car parks', 'Car Parks in'), ('Plan your route', 'How to get to')],
     'where-to-watch': [('Compare the spots', 'Pick your spot'), ('Photo points in 3D', '#photoMap'), ('More for your spot', 'More for your spot')],
     'on-the-day': [('Get ready', 'Get ready for the day'), ('Important information', '#important'), ('Day planner', '#dayplan')],
-    'seafront': [('The beach in 3D', '#beach3d'), ('Tides', '#tides'), ('Pick your pitch', '#pitch'), ('Other views', '#ways'), ('More by the sea', 'More for a day by the sea')],
+    'seafront': [('The seafront in 3D', '#beach3d'), ('Tides', '#tides'), ('Pick your pitch', '#pitch'), ('Other views', '#ways'), ('More by the sea', 'More for a day by the sea')],
     'where-to-stay': [('Find a place', '#stayFind'), ('Before you book', '#staytips')],
     'sun-and-light': [('Sun direction in 3D', 'Sun direction'), ('Each spot', 'The sun at each'), ('Haze and glare', '#haze')],
     'food-and-facilities': [('What you can bring', '#gtk'), ('Food and drink', 'Food & drink'), ('Toilets', 'Toilets')],
@@ -250,17 +250,21 @@ HAZE = [
 
 # ---------- The seafront: the beach in 3D and the parts under it. The facts are from his live Seafront tab ----------
 SEA_FLY = [(780, 1020), (780, 1020), (705, 1020), (780, 1020)]   # 2026 flying times, as in the show list
-SEA_TITLE = 'The beach in 3D'
-SEA_LINE = "This is the stretch from the Western Lawns to the Wish Tower. Pick a show day and drag along the tide to see how much beach you'll have. Drag the model to turn it, and tap a number to see what it's like there."
-SEA_ALT = 'A 3D model of Eastbourne seafront, with the beach, the promenade, the Western Lawns and the Wish Tower'
+SEA_TITLE = 'The seafront in 3D'
+SEA_LINE = "This is the seafront from the Western Lawns to the pier, and the beach just past it. Pick a show day and drag along the tide to see how much beach you'll have. Drag the model to turn it, and tap a number to see what it's like there."
+SEA_ALT = 'A 3D model of Eastbourne seafront, from the Western Lawns and the Wish Tower to the Bandstand and the pier'
 SEA_NOTE = 'This is a model to help you plan, so take the size of the beach as a guide. The tide times are approximate. I have worked them out for the 2027 show days and they can be out by around half an hour. Wind and air pressure can push the sea higher or lower, so please check the official tide tables nearer the time. The purple band is when the flying was on in 2026.'
 SEA_SPOTS = [
     ('lawns', 'Western Lawns', "The middle of the show, close to the commentary, the RAF Village and the food. It's grass, so it's the easiest place for chairs and pushchairs. It's also the busiest."),
     ('beach', 'The beach below the lawns', "Nothing between you and the display line. It's shingle, so bring low chairs or cushions, and look at the tide before you set up."),
-    ('prom', 'The promenade', 'Flat, with railings to lean on and a raised view out to sea. I would pick this if anyone in your group uses a wheelchair or finds shingle hard work.'),
     ('wish', 'Wish Tower slopes', 'Grass slopes that lift you above the crowd. Free, and one of the busiest places on the seafront, so get here early.'),
+    ('prom', 'Grand Parade', 'Flat, with railings to lean on, a raised view out to sea and more room than the lawns. I would pick this if anyone in your group uses a wheelchair or finds shingle hard work.'),
+    ('stand', 'The Bandstand', 'The centre of the display line. The balcony seats are reserved and paid for, and 2027 seats are on sale now. In 2026 there were toilets, first aid and a water refill point here too.'),
+    ('pier', 'Eastbourne Pier', "It's a lovely background for photos, with the show off to your right. In December 2026 the council ordered repairs at the far end and closed part of the promenade underneath, so check what's open before you plan to watch from it."),
+    ('east', 'The beach past the pier', "Further from the middle of the show, and the pier is between you and the display line. I would come this way for a walk, some food and a quieter bit of beach."),
     ('water', "The water's edge", "This moves all afternoon, so look at the tide above before you put a blanket down. Don't swim near the groynes or go in if a red flag is flying, and keep an eye on your bags as the tide comes in."),
 ]
+SEA_VIEWS = [('whole', 'The whole seafront'), ('lawns', 'The lawns side'), ('pier', 'The pier side'), ('above', 'From above')]
 SEA_TIP = ('Set up above the line', "Look for the line of seaweed and wet stones. That's roughly where the last high tide reached, so I would pitch above it if the tide is coming in.")
 SEA_MIST = [('0', 'Clear', 'A clear day. The aircraft will be easy to follow all the way along the display line.'),
             ('0.45', 'Light mist', 'A light haze over the sea. Aircraft look softer at the far ends of the display line.'),

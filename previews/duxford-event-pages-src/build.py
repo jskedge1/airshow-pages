@@ -462,7 +462,7 @@ def body_seafront(v):
     names = ['Thursday', 'Friday', 'Saturday', 'Sunday']
     days = ''.join(btn('day', n, names[n], n == 0) for n in range(len(sea['days'])))
     mist = ''.join(btn('mist', a, b, n == 0, c) for n, (a, b, c) in enumerate(S.SEA_MIST))
-    looks = ''.join(btn('view', a, b, n == 0) for n, (a, b) in enumerate((('whole', 'The whole model'), ('shore', 'Along the beach'), ('above', 'From above'))))
+    looks = ''.join(btn('view', a, b, n == 0) for n, (a, b) in enumerate(S.SEA_VIEWS))
     spots = ''.join('<li class="x1b sp" style="--op:#32B4AF" data-n="%s"><button type="button" class="xb-h" aria-pressed="false" aria-controls="ssb%d"><span class="xb-i" aria-hidden="true">%d</span><span class="sp-n">%s</span></button>'
                     '<div class="xb-b" id="ssb%d"><p>%s</p></div></li>' % (i, n, n, esc(t), n, esc(x)) for n, (i, t, x) in enumerate(S.SEA_SPOTS, 1))
     tip = '<li class="x1b" style="--op:#F2B233"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><p>%s</p></div></li>' % (svg('info'), esc(S.SEA_TIP[0]), esc(S.SEA_TIP[1]))
@@ -481,7 +481,7 @@ def body_seafront(v):
     box = lambda items: ''.join('<div class="x1b" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><p>%s</p></div></div>' % (c, svg(i), esc(n), esc(x)) for n, i, c, x in items)
     ways = ''.join('<div class="sb-way" style="--op:%s"><span class="x2-ph">%s</span><h3>%s</h3><p>%s</p></div>' % (c, img(p, v['id']), esc(n), esc(x)) for n, p, c, x in S.SEA_WAYS)
     hours = ''.join('<i style="left:%.2f%%">%s</i>' % ((h * 60 - 540) / 7.2, hm(h * 60)) for h in range(9, 22, 2))
-    return ('<section class="ev-sec ev-first" id="beach3d">%s<p class="ev-note">%s</p><div class="sbx"><div class="sb-pic"><img class="sb-post" src="duxford-event-pages-src/seafront-3d/poster.webp" alt="%s" width="1600" height="900" loading="lazy" decoding="async"><div class="sb-gl"></div><p class="sb-load" hidden>Loading the 3D beach</p></div>'
+    return ('<section class="ev-sec ev-first" id="beach3d">%s<p class="ev-note">%s</p><div class="sbx"><div class="sb-pic"><picture><source media="(max-width:640px)" srcset="duxford-event-pages-src/seafront-3d/poster-pier.webp"><img class="sb-post" src="duxford-event-pages-src/seafront-3d/poster.webp" alt="%s" width="1600" height="900" loading="lazy" decoding="async"></picture><div class="sb-gl"></div><p class="sb-load" hidden>Loading the 3D seafront</p></div>'
             '<div class="sb-c"><div class="sb-now" aria-live="off"><b class="sb-t">14:30</b><span><strong></strong><small></small></span></div>'
             '<div class="sb-ch"><svg class="sb-svg" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><span class="sb-fl">Flying</span><span class="sb-ev"></span><span class="sb-line"></span><input class="sb-r" type="range" aria-label="Time of day"></div><div class="sb-h" aria-hidden="true">%s</div>'
             '<button type="button" class="sb-play">Play the day</button>'

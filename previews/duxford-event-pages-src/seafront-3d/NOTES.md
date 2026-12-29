@@ -1,32 +1,36 @@
-# Eastbourne seafront 3D model
+# Eastbourne seafront 3D model, long version
+
+Runs from the Western Lawns to about 130 m past the pier: 1,235 m long, 270 to 480 m deep.
 
 **To use it**
-Load `three-lite.js`, then `seafront-3d.js`. `model.bin` and `ground.webp` load from `base`. If the page is on another site from the files, that site must allow cross-origin loading.
-`poster.webp` is the whole view at 11:00 with the sea at 4.4 m, taken from the viewer. `test.html` has sliders. Open it through a local web server, not as a file.
+Load `three-lite.js`, then `seafront-3d.js`. `model.bin`, `ground0.webp` and `ground1.webp` load from `base`. Same calls as before, plus:
+- Spots: lawns, beach, wish, prom, stand, pier, east, water.
+- Views: whole, lawns, pier, above, shore.
+- `start: 'whole' | 'lawns' | 'pier'`. If left out, elements under 600 px wide start on the pier and wider ones on the whole view. `spot(null)` goes back to the starting view.
+- Two fingers, shift and drag, or shift and the arrow keys slide along the shore.
+
+`poster.webp` is the whole view and `poster-pier.webp` the pier view, both at 11:00 with the sea at 4.4 m.
 
 **To rebuild**
-1. `Blender --background --factory-startup --python build_model.py -- /some/output/folder` (about 20 seconds). Add `quick` for a rough version.
-2. This writes `model.bin`, `ground.png` and `seafront.blend`.
-3. Turn `ground.png` into `ground.webp`, 2048 wide, quality about 0.62.
+1. `Blender --background --factory-startup --python build_model.py -- /some/output/folder` (about a minute). Add `quick` for a rough version.
+2. This writes `model.bin`, `ground0.png`, `ground1.png` and `seafront.blend`.
+3. Turn each ground PNG into webp, 3072 wide, quality about 0.82.
 
 **Heights**
-Ground, beach and sea are drawn 1.6 times their real height. Buildings are not stretched. The Wish Tower is drawn 1.35 times its data height, and people are about 1.25 times real size. `tide()` takes real metres above chart datum.
+Ground, beach, sea and the pier deck are drawn 1.6 times their real height, so the pier legs look taller than life. Buildings are not stretched. The Wish Tower is 1.35 times its data height.
 
-**From the real map data** (`source.json`, trimmed from Airshows in 3D)
-- Coast line, roads, paths, lawns and building footprints. Building heights come from the same data and have not been checked.
-- Wish Tower position and width.
-- Ten metre ground survey for the land.
-- Four of the trees.
-- Stalls and tents, from the 2026 and 2027 site maps. Some were placed by eye in that data.
+**From the real map data** (`source.json`)
+Coast line, roads, paths, lawns, building footprints, the pier outline and the footprints of the buildings on it, the Bandstand's outline and stage, the Wish Tower, 36 trees, and the 2026 and 2027 stalls and tents. Building heights come from the same data and have not been checked.
 
-**Estimated or set dressing**
-- Beach slope: 8.35 m at the wall to about 1.0 m at 85 m out. The real slope is not in the data, so how far the water moves is a guide only.
-- Chart datum taken as 3.6 m below Ordnance Datum. Not confirmed.
-- Lower promenade: level, 9.5 m width, bank and sea wall.
-- Extra 3.4 m mound under the Wish Tower, because the survey grid is too coarse to show it.
-- Groynes, steps, railings, lamps, benches, shrubs, other trees, beach things and people.
-- Windows, roofs, bays and colours of the buildings.
-- Very small buildings are capped at 4.4 m high.
-- Soil, shingle and chalk layers on the cut sides.
+**Shaped or placed by eye**
+- Pier: all building shapes, domes, gold and blue colours, windows, flags, legs and bracing, lamps, shelters, benches, and the deck height (11.9 m above chart datum).
+- Bandstand: dome, columns, steps, balcony, arches, seating and heights. The blue dome is from general knowledge.
+- Grand Parade: the heights of the lower, middle and upper promenades, their walls and steps. The ground survey is too coarse there.
+- Hotels: windows, bays, balconies, turrets, roofs and colours.
+- Carpet Gardens: the lawn is in the data. The beds, flowers and palms are not.
+- Beach slope, seabed, chart datum (3.6 m below Ordnance Datum), Wish Tower mound, groynes, beach steps, railings, lamps, extra trees, people and beach things.
+- Sea wall: small projections in the sea wall are smoothed off, apart from the Bandstand.
+- Low shelters on the lower promenade are held to 3.1 m high.
 
-Left out: one marquee at the west edge, because the edge of the block cuts through it.
+**Where the data runs out**
+The map picture stops just short of the north east corner. There the promenade and road strips by the shore are carried on in a straight line, and side streets behind are plain paving. Building footprints there are real.
