@@ -338,7 +338,7 @@ O.shows.riat.soon=true;
 O.shows.riat.last=[['shuttle','Rail shuttle to Boscombe Down','The organisers plan rail shuttle buses from Salisbury, Andover and Swindon, plus Park and Ride. The details are due closer to the show.']];
 O.shows.riat.note='RIAT moves to MOD Boscombe Down, near Amesbury, from 2027. The full travel plan is not out yet, so please check the official site and this page again before you book trains.';
 O.shows.riat.ends='18:00';
-O.shows.midlands.note='The 2027 dates were still to be confirmed on the official site when I last checked. The festival runs into the evening with night glows, so check the last trains from Redditch before you stay late.';
+O.shows.midlands.note='The festival runs from Friday 4 to Sunday 6 June 2027. It runs into the evening with night glows, so check the last trains from Redditch before you stay late.';
 
 O.entryChecked='Checked on GOV.UK, NHS and TfL on 20 December 2026. Rules can change, so always read the official page before you travel.';
 O.showsChecked='Dates and details checked on each show\u2019s official website on 20 December 2026. Hotel towns are my own suggestion.';
