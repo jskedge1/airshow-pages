@@ -21842,6 +21842,8 @@ body>div[aria-hidden=true]:has(>[data-i]){display:none!important}
 #evMain:not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e) .yb+.st,#evMain:not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e) .stay-search+.st{margin-top:44px!important}
 .pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.pg .ev-ph{position:relative;display:block;aspect-ratio:3/2;height:auto}.pg .ev-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-width:640px){.pg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pg .ev-ph:first-child:nth-last-child(odd){grid-column:1/-1}}
+.no-pm #photoMap{display:none!important}
+@media (min-width:1000px){#evMain:not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e) .ev-re .cal-many #calGrid .cal-card>dl{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1.6fr)}}
 
 /* 3D airfield cutout with a sun dial (sun-map.js) */
 .smap{background:#13293C;color:#fff;font:400 17px/1.45 Barlow,sans-serif;border-bottom:4px solid #32B4AF}
@@ -22406,7 +22408,7 @@ body>div[aria-hidden=true]:has(>[data-i]){display:none!important}
         var s = $('span', li).textContent, m = s.match(/([\d.]+) miles?/) || { index: s.length, 0: '' }, a = $('a', li); if (!a) return;
         var where = s.slice(0, m.index).replace(/,\s*$/, ''), more = s.slice(m.index + m[0].length).replace(/^,\s*/, '');
         if (more && where.toLowerCase().indexOf(more.toLowerCase()) > -1) more = '';
-        items.push({ n: $('b', li).textContent, w: where, more: more, full: s, d: m[1] ? +m[1] : null, k: k, u: a.href, s: a.textContent.replace(/[^\w.]+$/, '').trim() });
+        items.push({ n: $('b', li).textContent, w: where, more: more, full: s, d: m[1] ? +m[1] : /^on site/i.test(s) ? 0 : null, k: k, u: a.href, s: a.textContent.replace(/[^\w.]+$/, '').trim() });
       });
     });
     if (!items.length || items.length !== $$('li', old).length) return;   /* anything unexpected: leave the live list as it is */
@@ -22423,7 +22425,7 @@ body>div[aria-hidden=true]:has(>[data-i]){display:none!important}
     items.forEach(function (x) {
       var li = D.createElement('li'); li.style.setProperty('--op', x.k[2]); x.li = li;
       li.innerHTML = '<div class="st-h" data-jks="1"><strong></strong></div><div class="st-b"><p class="st-d"><b></b> miles</p><p class="st-w"><b></b><span></span></p><small></small><a target="_blank" rel="noopener">Check availability' + DATA.icons.out + '</a></div>';
-      $('strong', li).textContent = x.n; if (x.d == null) { $('.st-d', li).remove(); $('.st-b', li).classList.add('nod'); } else $('.st-d b', li).textContent = x.d; $('.st-w b', li).textContent = x.w; $('.st-w span', li).textContent = x.more; $('small', li).textContent = x.k[3] + ', opens ' + x.s;
+      $('strong', li).textContent = x.n; if (!x.d) { $('.st-d', li).remove(); $('.st-b', li).classList.add('nod'); } else $('.st-d b', li).textContent = x.d; $('.st-w b', li).textContent = x.w; $('.st-w span', li).textContent = x.more; $('small', li).textContent = x.k[3] + ', opens ' + x.s;
       $('a', li).href = x.u; $('a', li).setAttribute('aria-label', 'Check availability at ' + x.n + ', opens ' + x.s + ' in a new tab'); $('.st-l', box).appendChild(li);
     });
     function draw() {

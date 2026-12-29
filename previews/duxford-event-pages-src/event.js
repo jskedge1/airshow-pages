@@ -381,7 +381,7 @@
         var s = $('span', li).textContent, m = s.match(/([\d.]+) miles?/) || { index: s.length, 0: '' }, a = $('a', li); if (!a) return;
         var where = s.slice(0, m.index).replace(/,\s*$/, ''), more = s.slice(m.index + m[0].length).replace(/^,\s*/, '');
         if (more && where.toLowerCase().indexOf(more.toLowerCase()) > -1) more = '';
-        items.push({ n: $('b', li).textContent, w: where, more: more, full: s, d: m[1] ? +m[1] : null, k: k, u: a.href, s: a.textContent.replace(/[^\w.]+$/, '').trim() });
+        items.push({ n: $('b', li).textContent, w: where, more: more, full: s, d: m[1] ? +m[1] : /^on site/i.test(s) ? 0 : null, k: k, u: a.href, s: a.textContent.replace(/[^\w.]+$/, '').trim() });
       });
     });
     if (!items.length || items.length !== $$('li', old).length) return;   /* anything unexpected: leave the live list as it is */
@@ -398,7 +398,7 @@
     items.forEach(function (x) {
       var li = D.createElement('li'); li.style.setProperty('--op', x.k[2]); x.li = li;
       li.innerHTML = '<div class="st-h" data-jks="1"><strong></strong></div><div class="st-b"><p class="st-d"><b></b> miles</p><p class="st-w"><b></b><span></span></p><small></small><a target="_blank" rel="noopener">Check availability' + DATA.icons.out + '</a></div>';
-      $('strong', li).textContent = x.n; if (x.d == null) { $('.st-d', li).remove(); $('.st-b', li).classList.add('nod'); } else $('.st-d b', li).textContent = x.d; $('.st-w b', li).textContent = x.w; $('.st-w span', li).textContent = x.more; $('small', li).textContent = x.k[3] + ', opens ' + x.s;
+      $('strong', li).textContent = x.n; if (!x.d) { $('.st-d', li).remove(); $('.st-b', li).classList.add('nod'); } else $('.st-d b', li).textContent = x.d; $('.st-w b', li).textContent = x.w; $('.st-w span', li).textContent = x.more; $('small', li).textContent = x.k[3] + ', opens ' + x.s;
       $('a', li).href = x.u; $('a', li).setAttribute('aria-label', 'Check availability at ' + x.n + ', opens ' + x.s + ' in a new tab'); $('.st-l', box).appendChild(li);
     });
     function draw() {

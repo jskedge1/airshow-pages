@@ -361,6 +361,13 @@ def body_tickets_one(v):
         h2(S.TICKET_TITLE), x1s(S.TICKETS), h2(S.BUYING_TITLE), x1s(S.BUYING), slot('panels', 'ev-panels'))
 
 
+def body_tickets_many(v):
+    """Tickets for a season of shows: what a ticket covers, the live page's calendar, then its show picker."""
+    return ('<section class="ev-sec" id="ticket-info">%s%s</section><section class="ev-sec cal-many" id="calendar">%s%s</section>'
+            '<section class="ev-sec ev-picksec" id="pick">%s<p class="ev-note">%s</p></section>%s') % (
+        h2(S.TICKET_TITLE), x1s(S.TICKETS), h2(S.CAL_TITLE), slot('calendar'), h2('Pick your show'), esc(S.PICK_NOTE), slot('panels', 'ev-panels'))
+
+
 def day_strip():
     """In place of a calendar, for a show with one date: the times that matter, in order."""
     return '<ol class="ds">%s</ol>' % ''.join('<li><b>%s</b><strong>%s</strong><span>%s</span></li>' % (esc(t), esc(n), esc(x)) for t, n, x in S.DAY_STRIP)
@@ -433,12 +440,15 @@ def body_sun_sea(v):
     """Sun and light at a seafront show: the dial, when the sun comes round at each spot, and what the sea does to the light."""
     spots = ''.join('<div class="x1b lt" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><dl><div><dt>Into the sun</dt><dd>%s</dd></div>'
                     '<div><dt>Side light</dt><dd>%s</dd></div><div><dt>Sun behind you</dt><dd>%s</dd></div></dl></div></div>' % (c, svg('sun'), esc(n), esc(a), esc(b), esc(d)) for n, c, a, b, d in S.LIGHT)
+    for old, new in zip(('Into the sun', 'Side light', 'Sun behind you'), getattr(S, 'LIGHT_ROWS', ())):
+        spots = spots.replace('<dt>%s</dt>' % old, '<dt>%s</dt>' % esc(new))
     haze = ''.join('<div class="x1b" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><p>%s</p></div></div>' % (c, svg(i), esc(n), esc(x)) for n, i, c, x in S.HAZE)
     return ('<section class="ev-sec ev-first">%s</section>'
             '<section class="ev-sec" id="sun">%s<p class="ev-note">Pick %s where you want to stand and the time. The dial shows where the sun will be and which way the shadows fall.</p>%s</section>'
+            + ('<section class="ev-sec">%s%s</section>' % (h2('The sun at each show'), slot('phShows')) if 'id="phShows"' in src else '') +
             '<section class="ev-sec" id="light">%s<p class="ev-note">%s</p><div class="x1s two">%s</div></section>'
             '<section class="ev-sec" id="haze">%s<div class="x1s">%s</div></section>') % (
-        ybox(getattr(S, 'LIGHT_LEAD', 'Shooting over the sea'), body='<p>%s</p>' % note_of('phCreative')), h2('Sun direction in 3D'), '' if hasattr(S, 'DAY_STRIP') else 'your day,', sun_map(), h2('The sun at each spot'), esc(S.LIGHT_NOTE), spots, h2(getattr(S, 'HAZE_TITLE', 'Haze and glare')), haze)
+        ybox(getattr(S, 'LIGHT_LEAD', 'Shooting over the sea'), body='<p>%s</p>' % note_of('phCreative')), h2('Sun direction in 3D'), '' if hasattr(S, 'DAY_STRIP') else 'your day,', sun_map(), h2(getattr(S, 'LIGHT_TITLE', 'The sun at each spot')), esc(S.LIGHT_NOTE), spots, h2(getattr(S, 'HAZE_TITLE', 'Haze and glare')), haze)
 
 
 def body_days(v):
@@ -519,7 +529,7 @@ def body_watch(v):
     """Where to watch, then the photo points on the 3D picture. event.js joins the pins to the boxes."""
     cards = ''.join('<li class="x1b sp%s" style="--op:#32B4AF" data-n="%s"><button type="button" class="xb-h" aria-pressed="%s" aria-controls="spb%s"><span class="xb-i" aria-hidden="true">%s</span><span class="sp-n">%s</span></button>'
                     '<div class="xb-b" id="spb%s"><p>%s</p><p><b>My tip.</b> %s</p></div></li>' % ('' if i else ' on', n, 'false' if i else 'true', n, n, esc(name), n, esc(get), esc(tip)) for i, (n, name, get, tip) in enumerate(S.SPOTS))
-    return slot('panels', 'ev-panels') + '<section class="ev-sec" id="photoMap">%s<p class="ev-note">%s</p><div class="smap" id="spotMap"></div><p class="pm3-n">%s</p><ul class="x1s sps">%s</ul></section>' % (
+    return slot('panels', 'ev-panels' + (' no-pm' if 'id="photoMap"' in src else '')) + ('<section class="ev-sec" id="' + ('photoPoints' if 'id="photoMap"' in src else 'photoMap') + '">%s<p class="ev-note">%s</p><div class="smap" id="spotMap"></div><p class="pm3-n">%s</p><ul class="x1s sps">%s</ul></section>') % (
         h2(S.SPOTS_TITLE), esc(S.SPOTS_LINE), esc(S.SPOTS_FAR), cards)
 
 
@@ -559,7 +569,7 @@ if not DUX:
     BODY['where-to-watch'] = body_watch
     BODY['your-days'] = body_days
 if hasattr(S, 'TICKETS'):
-    BODY['tickets'] = body_tickets_one
+    BODY['tickets'] = body_tickets_many if hasattr(S, 'PICK_NOTE') else body_tickets_one
 for _p in getattr(S, 'PAGES', {}):
     BODY[_p] = lambda v: body_static(v)
 if hasattr(S, 'SEA_SPOTS'):
@@ -652,7 +662,7 @@ def view_html(v, first):
     inner = '<div class="ev-body">%s%s%s</div>' % (glance(vid), hubs(vid) + important() + '<section class="ev-sec" id="dayplan">%s</section>' % h2('Make your day plan') if vid == 'on-the-day' else '', body)
     rel = '' if vid in ('overview', 'photography', 'things-to-do', 'on-the-day') else hubs(vid)
     if vid == 'where-to-stay':
-        rel = '<section class="ev-sec" id="staytips">%s<div class="x1s">%s</div></section>' % (h2('Before you book'), tap_boxes(S.STAY_TIPS))
+        rel += '<section class="ev-sec" id="staytips">%s<div class="x1s">%s</div></section>' % (h2('Before you book'), tap_boxes(S.STAY_TIPS))
     nxt = flow_nav(v)
     return '<article class="ev-view%s" id="v-%s" data-view="%s"%s>%s%s%s%s%s</article>' % (
         ' ev-wait' if vid == 'getting-here' else ' ev-re', vid, vid, '' if first else ' hidden inert' if vid == 'getting-here' else ' hidden', hero, head, inner, gallery(vid) + ('<div class="ev-body">%s</div>' % rel if rel else ''), nxt)

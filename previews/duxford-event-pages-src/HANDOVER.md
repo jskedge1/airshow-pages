@@ -1,6 +1,6 @@
 # Show feature pages
 
-**Status (29 December 2026):** Duxford, Eastbourne and Cosford are finished as private previews. Next is Shuttleworth, once Jack says so. Nothing is live.
+**Status (29 December 2026):** Duxford, Eastbourne, Cosford and Shuttleworth are finished as private previews. Next is Headcorn, once Jack says so. Nothing is live.
 
 **Build folder:** /Users/jackskedge/airshow-pages-repo/previews/duxford-event-pages-src (its README.md explains the builder)
 **Backup:** GitHub branch `duxford-feature-pages` of jskedge1/airshow-pages, last commit made at handover. The main checkout is on `display-team-pages`, where this folder is untracked, so copy into a worktree of the backup branch to commit.
@@ -8,6 +8,7 @@
 - Duxford: slug d7e0ec7f-00a4-48cc-aa0c-2b4bf91abaab, https://claude.ai/artifact/Tf9CnX6C5APBRSaTkvMPnJ
 - Eastbourne: slug e8a2cf0f-be55-4e1f-bce2-34b77cc2f111, https://claude.ai/artifact/VjAEKmFjMuTg84Xyj3F5kt
 - Cosford: slug 015d4425-7b60-43f7-a4df-098599a9b5e7, https://claude.ai/artifact/1AmjwnvE7FRmWXxd8hoRE6
+- Shuttleworth: slug a0679775-3e11-43b5-a84e-75c05a9736ac, https://claude.ai/artifact/LoqGJhBQwoq5HgYncAPnb5
 **Skills:** no-slop-web. Agents: airshow-researcher for facts, 3d-builder for 3D. Codex second check after a big change.
 
 ## How a show is made
@@ -22,9 +23,10 @@
 - Both: Next and Previous, new Accessibility, Weather, What to pack and Getting home pages, his AI pictures (photos/ai-*.webp, reusable), last way home board fixed in the previews.
 
 - Cosford: 25 pages, the model for a one day airfield show (show_cosford.py: TICKETS, BUYING, DAY_STRIP, PAGES, PACK). tools/work/stage-cf.py stages it.
+- Shuttleworth: 28 pages, the model for a season of shows on one airfield (show_shuttleworth.py: PICK_NOTE turns on body_tickets_many, LIGHT_ROWS, LIGHT_TITLE, camping in PAGES). tools/work/stage-sw.py stages it. Its live Wix address is /shuttleworthairshows. It uses only Jack's own photos, apart from the live page's credited ones.
 
 ## Next steps
-1. Shuttleworth, Headcorn, Little Gransden, Midlands, then Blackpool, Clacton, Southport, Ayr, Wales. Copy show_cosford.py for an airfield, show_eastbourne.py for a seafront.
+1. Headcorn, Little Gransden, Midlands, then Blackpool, Clacton, Southport, Ayr, Wales. Copy show_cosford.py for an airfield, show_eastbourne.py for a seafront.
 2. The Mac's disk was nearly full on 29 December 2026 (about 300 MB). Check `df -h /` first and clear up test browser folders as you go.
 
 ## Waiting for Jack (don't do without his yes)
@@ -34,6 +36,8 @@
 - Putting either guide live. He should try the 3D seafront on his phone first.
 
 - Live Cosford page: the photographer day plan says the sun is behind you at 14:30 (it is about 15:40), and the walking plan gives the 2026 Newport Road closure as if it were for 2027.
+- Live Shuttleworth page: the Shuttle bus box on Getting there is blank (a script strips prices), sunsets are about 5 minutes early, the Proms child price should be from £22 (£22 to £25, ages 4 to 16), and it says the hangars are included at most shows, which Shuttleworth only confirms for the Proms.
+- Shuttleworth to confirm: Festival of Flight price (event page says from £36, ticket shop says £49 a day), hangar access on show days, wheelchair hire.
 
 ## Gotchas
 - Never show a "last checked" date. British spelling, no dashes in text, Jack's first person voice, no photo captions, square corners. Transport look only for transport information.
