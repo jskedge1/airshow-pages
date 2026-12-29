@@ -26,6 +26,10 @@ _HUB = 'https://jskedge1.github.io/airshow-pages/photography-hub-img/'
 _FIRST = 'https://jskedge1.github.io/airshow-pages/first-airshow-img/'
 # name: (address, alt text, position on wide screens, position on phones)
 PHOTOS = {
+    'weather_jet': ('https://jskedge1.github.io/airshow-pages/first-airshow-img/weather-cloud-jet.webp', 'A grey fast jet climbing against heavy cloud', '50% 50%', '50% 50%'),
+    'day_pack': ('https://jskedge1.github.io/airshow-pages/guide-img/day-pack-flatlay.jpg', 'A day bag laid out on a tartan blanket with chairs, ear defenders, water, food and waterproofs', '50% 50%', '50% 50%'),
+    'going_home': ('https://jskedge1.github.io/airshow-pages/guide-img/getting-home.jpg', 'Visitors walking back to a grass car park at sunset', '50% 60%', '50% 60%'),
+    'access_view': ('https://jskedge1.github.io/airshow-pages/guide-img/accessible-viewing.jpg', 'A raised viewing platform with a ramp and a steward beside it', '50% 50%', '50% 50%'),
     'formation': (_IMG + 'e0c95ed4bee341b0.webp', 'A Hispano Buchón, a Spitfire and a P-51 Mustang flying together in formation at Duxford', '50% 38%', '62% 40%'),
     'buchon': (_IMG + 'p-e8ee5d29918bd6.webp', 'A Hispano Buchón head on with its propeller turning', '50% 42%', '50% 50%'),
     'wildcat_front': (_IMG + 'p-0dcac55a5c25fa.webp', 'A Grumman Wildcat in invasion stripes taxiing towards the camera', '50% 45%', '50% 50%'),
@@ -127,6 +131,21 @@ VIEWS = [
          tile=('Make a postcard', 'Turn one of my photos into a postcard to share.'), next=['things-to-do', 'photography']),
 ]
 
+# Pages that used to be buried inside On the day and Getting here (Jack, 29 Dec 2026: easier to use, and every page flows to the next)
+VIEWS += [
+    dict(id='accessibility', parent='on-the-day', title='Accessibility and needs', panels=[], photo='access_view', intro='=Parking, viewing, toilets, hire and who to ask, for anyone who needs a bit more planning.',
+         tile=('Accessibility and needs', 'Parking, viewing, toilets and who to ask.')),
+    dict(id='weather', parent='on-the-day', title='Weather', panels=[], photo='weather_jet', intro='=The live forecast for the airfield, and what the weather does to the flying.',
+         tile=('Weather', 'The live forecast, and what it does to the flying.')),
+    dict(id='what-to-pack', parent='on-the-day', title='What to pack', panels=[], photo='day_pack', intro='=Ten things I would take for a comfortable day on an open airfield. Tick them off as you pack.',
+         tile=('What to pack', 'Ten things to take, and what to leave at home.')),
+    dict(id='getting-home', parent='getting-here', title='Getting home', panels=[], photo='going_home', intro='=Leaving a Duxford Air Show can take a long time, so it helps to plan it before you go.',
+         tile=('Getting home', 'The last trains and buses, and how to beat the queues.')),
+]
+# The order the guide reads in. Next and Previous at the foot of every page follow it, and so does the menu
+ORDER = ['overview', 'tickets', 'getting-here', 'where-to-stay', 'line-up', 'where-to-watch', 'photography', 'on-the-day', 'things-to-do']
+PARTS = {'on-the-day': ['accessibility', 'weather', 'what-to-pack', 'how-the-day-runs', 'food-and-facilities', 'help-on-the-day']}
+
 if not KEEP_REMOVED:
     VIEWS = [v for v in VIEWS if v['id'] not in ('make-a-postcard', 'what-youll-see')]
 REMOVED_PANELS = {'postcard': 'things-to-do', 'whatyousee': 'line-up'}   # old addresses for them land here
@@ -146,7 +165,7 @@ GLANCE_BIG = {'overview': ('What to know before you plan your day', [('calendar'
 TICKET_ROWS = [('Season', '8 May to 2 October'), ('Big Air Shows', '19 and 20 June, 11 and 12 September'), ('Children', '15 and under free with a Standard Adult ticket at the Big Air Shows')]
 
 # ---------- hub boxes: (page, icon, short line), or (page, icon, short line, title, part of the page) ----------
-HUBS_X2 = {'overview', 'tickets', 'line-up', 'where-to-watch', 'things-to-do', 'on-the-day'}   # Jack, 29 Dec 2026: photos on these boxes on every page, and on new feature pages
+HUBS_X2 = {'getting-here', 'overview', 'tickets', 'line-up', 'where-to-watch', 'things-to-do', 'on-the-day'}   # Jack, 29 Dec 2026: photos on these boxes on every page, and on new feature pages
 HUB_PHOTO = {('on-the-day', 'food-and-facilities'): 'stalls', ('on-the-day', 'how-the-day-runs'): 'takeoff', ('where-to-watch', 'food-and-facilities'): 'stalls',
              ('overview', 'quick-checker'): 'crowdline', ('overview', 'food-and-facilities'): 'stalls', ('overview', 'kids-corner'): 'hurricane_top'}   # a better match than the page's own photo  # pages whose row uses site part X2 in place of the plain boxes
 HUBS = {
@@ -159,7 +178,8 @@ HUBS = {
     'photography': ('Choose what you need', [('sun-and-light', 'sun', 'The sun at each show, and the wind'), ('camera-settings', 'dial', 'A starting point for any aircraft'),
                                              ('kit-and-checklists', 'list', 'What to pack, and tick off'), ('where-to-watch', 'pin', 'Eight spots on a map', 'Where to stand', 'photoMap'),
                                              ('flightline-walk', 'plane', 'Cockpits, nose art and engines'), (HUB_URL, 'camera', 'My guides for any airshow', 'Photography Hub', None)]),
-    'on-the-day': ('Also in this section', [('how-the-day-runs', 'clock', 'The two Big Air Shows'), ('food-and-facilities', 'cup', 'Food, toilets and access'), ('help-on-the-day', 'question', 'If something goes wrong')]),
+    'getting-here': ('More for your journey', [('getting-home', 'swap', 'Last trains and buses, and the queues'), ('accessibility', 'chair', 'Blue Badge parking and getting about'), ('where-to-stay', 'bed', 'Hotels and campsites nearby')]),
+    'on-the-day': ('Get ready for the day', [('accessibility', 'chair', 'Parking, viewing and who to ask'), ('weather', 'sun', 'The live forecast'), ('what-to-pack', 'list', 'Ten things to take'), ('how-the-day-runs', 'clock', 'The two Big Air Shows'), ('food-and-facilities', 'cup', 'Food, toilets and access'), ('help-on-the-day', 'question', 'If something goes wrong')]),
     'things-to-do': ('More to do', [('kids-corner', 'family', 'A spotting mission'), ('experience-flights', 'plane', 'Fly yourself'), ('duxfords-story', 'list', 'The airfield in nine moments'),
                                     ('flightline-walk', 'plane', 'Get close to the aircraft before they fly'), ('sun-and-light', 'sun', 'The airfield and the sun, before you travel', 'Duxford in 3D', 'sun'),
                                     ('photography', 'camera', 'Where to stand, settings and ideas')]
@@ -209,9 +229,9 @@ PHOTO_CHOOSE = 'Tap a box and it opens here on the page. Tap it again to close i
 # ---------- "On this page" links under the opening: (words on the link, the heading it goes to, or #part) ----------
 JUMPS = {
     'tickets': [('Before you book', '#ticket-info'), ('The 2027 calendar', '#calendar'), ('Pick your show', '#pick'), ('Still deciding?', 'Still deciding?')],
-    'getting-here': [('Key places', 'Key places'), ('Arriving', 'How arrival works'), ('Parking', 'Parking at IWM'), ('Plan your route', 'How to get to'), ('Last way home', 'Last way home'), ('Questions', 'Travel questions')],
+    'getting-here': [('Key places', 'Key places'), ('Arriving', 'How arrival works'), ('Parking', 'Parking at IWM'), ('Plan your route', 'How to get to'), ('Questions', 'Travel questions')],
     'where-to-watch': [('Compare the spots', 'Where to watch, on the map'), ("Photo points in 3D", '#photoMap'), ('More for your spot', 'More for your spot')],
-    'on-the-day': [('Accessibility', '#accessibility'), ('Important information', '#important'), ('Day planner', '#dayplan'), ('Weather', 'Weather at Duxford'), ('Food and help', 'Also in this section')],
+    'on-the-day': [('Get ready', 'Get ready for the day'), ('Important information', '#important'), ('Day planner', '#dayplan')],
     'where-to-stay': [('Find a place', '#stayFind'), ('Before you book', '#staytips')],
     'sun-and-light': [('Sun direction in 3D', 'Sun direction'), ('Sun at each show', 'The sun at each'), ('Wind on the runway', 'Wind on the')],
     'food-and-facilities': [('What you can bring', '#gtk'), ('Food and drink', '#food'), ('Shuttle', "Duxford's own shuttle"), ('What to expect', 'What to expect'), ('Food vans', 'Food vans'), ('Accessibility', '#access')],
@@ -387,3 +407,24 @@ IDEAS = 5
 INSIDE_TITLE, MUSEUM_NOTE_TITLE, WEEKEND_TITLE = "What's inside", 'Check before you go round', 'Make a weekend of it'
 IMPORTANT_LINK, ACCESS_SMALL_TITLE = 'IWM advice for on the day', 'At the smaller shows'
 D3_TITLE, D3_HEAD, D3_ALT = 'Duxford in 3D', 'Stand on the crowd line', 'Duxford in the 3D view, with airliners, stalls and the crowd beside the runway'
+
+
+# ---------- Weather, What to pack and Getting home ----------
+WEATHER_TITLE = 'What the weather does to the flying'
+WEATHER = [
+    ('Low cloud', 'eye', '#6950A1', "Displays need room above them, so low cloud can mean a flatter routine or a gap in the programme. It can clear, so I wouldn't leave at the first grey spell."),
+    ('Wind', 'wind', '#D74949', 'Historic aircraft are sensitive to wind, especially across the runway. If the wind is strong, the older and lighter types are the first to stay on the ground.'),
+    ('Rain', 'ear', '#00A6E2', 'A shower may only delay things. The hangars are the best shelter on site, and there is plenty to see in them while you wait.'),
+    ('Sun', 'sun', '#F2B233', "It's an open airfield with very little shade. Sun cream, a hat and water matter as much as a coat, even on a cloudy day."),
+]
+WEATHER_NOTE = "The pilots and organisers decide what flies on the day. There are no refunds if a show is called off because of the weather."
+RAINY = 'https://www.ukairshowguide.co.uk/airshow-rainy-day-plan'
+PACK_NOTE = ("What to leave at home", "Barbecues, gazebos, large tents, stepladders, stools and drones aren't allowed at the Big Air Shows, and nor are pets. Bags are searched on the way in, so the less you bring the quicker it is.")
+HOME_TITLE = 'Making it easier'
+HOME = [
+    ('Go early or stay late', 'clock', '#32B4AF', "It's very common to queue out of the car parks and back onto the M11. Either leave before the flying ends, or stay and look round the static displays and museum while it clears."),
+    ('Remember where you parked', 'pin', '#6950A1', "Take a photo of your row and anything tall nearby before you walk away. Fields look very different at the end of the day."),
+    ('Using the shuttle', 'swap', '#D74949', 'The free shuttle runs back to Cambridge at the two Big Air Shows. Expect a queue straight after the last display, so leave a gap before your train.'),
+    ('Have a drink and a snack left', 'cup', '#F2B233', 'You could be sitting in the car for a while. Keep some water back, and make sure everyone goes to the toilet before you set off.'),
+]
+HOME_LINK = 'https://www.ukairshowguide.co.uk/getting-home-from-an-airshow'

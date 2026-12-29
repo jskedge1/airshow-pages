@@ -38,6 +38,12 @@ src = read(ROOT, S.SOURCE)
 page = src
 
 # ---------- wording changes, each one must be found ----------
+# the last way home board left out services like "Last 12 to Brighton" and "Last bus from IWM Duxford". The live pages still do
+S.REPLACEMENTS = S.REPLACEMENTS + [
+    ("|| /^last\\b.* from /i.test(sv)) return;", "|| (/^last\\b.* from /i.test(sv) && !(rx && rx.test(sv.split(/ from /i)[1])))) return;", 1),
+    ("/\\blast (direct |high speed )?(train|bus|coach|tram)/i.test(sv + '. ' + dt)", "/\\blast (direct |high speed )?(\\d+\\w* to|train|bus|coach|tram)/i.test(sv + '. ' + dt)", 1),
+    ("/^last (direct )?(train|bus|coach|tram)/i.test(sv)", "/^last (direct )?(\\d+\\w* to|train|bus|coach|tram)/i.test(sv)", 1),
+]
 for old, new, times in S.REPLACEMENTS:
     n = page.count(old)
     if n != times:
@@ -115,6 +121,12 @@ def img(name, view, lazy=True):
 
 
 VIEW = {v['id']: v for v in S.VIEWS}
+# the menu, the overview tiles and Next and Previous all read in one order
+S.VIEWS = [VIEW[i] for i in S.ORDER] + [v for v in S.VIEWS if v.get('parent')]
+KIDS = {i: S.PARTS.get(i) or [v['id'] for v in S.VIEWS if v.get('parent') == i] for i in S.ORDER}
+for _i in S.ORDER:
+    if sorted(KIDS[_i]) != sorted(v['id'] for v in S.VIEWS if v.get('parent') == _i):
+        raise SystemExit('PARTS does not match the pages under ' + _i)
 
 
 OWN_SITE = 'https://www.ukairshowguide.co.uk/'
@@ -139,6 +151,34 @@ def tile(view, target, photo, title, text, to=None, cls=''):
 def page_tile(view, target, cls=''):
     v = VIEW[target]
     return tile(view, target, v['photo'], v['tile'][0], v['tile'][1], cls=cls)
+
+
+def flow_nav(v):
+    """The foot of every page: where you are, the next page and the one before. Main pages run in ORDER, and the pages
+    inside a section run one after another and then carry on to the next section."""
+    vid, p = v['id'], v.get('parent')
+    if p:
+        row, n = KIDS[p], KIDS[p].index(vid)
+        after = S.ORDER.index(p) + 1
+        nxt = row[n + 1] if n + 1 < len(row) else S.ORDER[after] if after < len(S.ORDER) else 'overview'
+        prev = row[n - 1] if n else p
+        where = '%s, page %d of %d' % (VIEW[p]['nav'], n + 1, len(row)) if len(row) > 1 else 'Part of ' + VIEW[p]['nav']
+        done, total = n + 1, len(row)
+    else:
+        n = S.ORDER.index(vid)
+        nxt, prev = S.ORDER[n + 1] if n + 1 < len(S.ORDER) else 'overview', S.ORDER[n - 1] if n else None
+        where, done, total = 'Page %d of %d' % (n + 1, len(S.ORDER)), n + 1, len(S.ORDER)
+
+    def card(t, kind):
+        used = used_photos.setdefault(vid, set())
+        photo = next((x for x in [S.HUB_PHOTO.get((vid, t)), VIEW[t]['photo']] + list(S.PHOTOS) if x and x not in used and 'kit' not in x), VIEW[t]['photo'])
+        name = 'Back to the start' if kind == 'Next' and t == 'overview' else VIEW[t]['title']
+        line = 'The overview, with every page of the guide.' if t == 'overview' else VIEW[t]['tile'][1]
+        return '<a class="fl-%s" %s><span class="ev-ph">%s</span><span class="fl-t"><em>%s</em><strong>%s</strong><small>%s</small></span><i aria-hidden="true">%s</i></a>' % (
+            'n' if kind == 'Next' else 'p', link(t), img(photo, vid), kind, esc(name), esc(line), svg('arrow' if kind == 'Next' else 'left'))
+    bars = ''.join('<i%s></i>' % (' class="on"' if k < done else '') for k in range(total)) if total > 1 else ''
+    return '<nav class="ev-next ev-flow" aria-label="Next and previous page"><div class="ev-wrap"><p class="fl-w"><b>%s</b><span aria-hidden="true">%s</span></p><div class="fl-c%s">%s%s</div></div></nav>' % (
+        esc(where), bars, '' if prev else ' one', card(nxt, 'Next'), card(prev, 'Previous') if prev else '')
 
 
 def ybox(title, rows=(), body='', cls='', tag='h2'):
@@ -187,7 +227,7 @@ def hubs(vid):
         return '<section class="ev-sec" id="phChoose"><div class="s6" style="--mc:#32B4AF"><span aria-hidden="true">%s</span><div><h2>%s</h2><p>%s</p></div></div><div class="pt-grid">%s</div></section>' % (
             svg('camera'), esc(title), esc(S.PHOTO_CHOOSE), out)
     if vid in S.HUBS_X2:  # site part X2: navy title bar, coloured line, grey body
-        for (t, i, x, *more), op in zip(items, ('#32B4AF', '#D74949', '#6950A1', '#00A6E2', '#F2B233', '#32B4AF')):
+        for (t, i, x, *more), op in zip(items, ('#32B4AF', '#D74949', '#6950A1', '#00A6E2', '#F2B233', '#32B4AF') * 3):
             name, to = more if more else (VIEW[t]['tile'][0], None)
             # with C1 on top: the photo of the page it opens, and the teal button
             out += '<a class="x2 x2c" style="--op:%s" %s><span class="x2-ph">%s</span><span class="x2-h"><strong>%s</strong></span><span class="x2-f"><span class="x2-p">%s</span><i aria-hidden="true">%s</i></span></a>' % (
@@ -391,6 +431,21 @@ def body_days(v):
     return '<section class="ev-sec" id="pick">%s<div class="x1s two">%s</div></section><section class="ev-sec" id="plan">%s</section>%s' % (h2('Which day to pick'), boxes, h2('Plan your stay'), slot('panels', 'ev-panels'))
 
 
+def eat(vid):
+    """Cafés and restaurants near the seafront, from S.EAT."""
+    from urllib.parse import quote_plus
+    out = ''
+    for n, (group, places) in enumerate(S.EAT):
+        cards = ''.join('<div class="x1b et" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h4>%s</h4></div><div class="xb-b"><p>%s</p><p class="et-a">%s<b>%s</b></p>'
+                        '<p class="et-l"><a class="ev-more" %s>Website%s</a><a class="ev-more" %s>Map%s</a></p></div></div>' % (
+            ('#32B4AF', '#6950A1')[n % 2], svg('cup'), esc(t), esc(x), esc(a), esc(o), link(u) + ' aria-label="%s website"' % esc(t), svg('out'),
+            link('https://www.google.com/maps/search/?api=1&query=' + quote_plus(t + ', ' + a + ', Eastbourne')) + ' aria-label="%s on Google Maps"' % esc(t), svg('out')) for t, a, x, o, u in places)
+        if n == len(S.EAT) - 1:
+            cards += '<div class="x1b" style="--op:#F2B233"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h4>%s</h4></div><div class="xb-b"><p>%s</p></div></div>' % (svg('clock'), esc(S.EAT_TIP[0]), esc(S.EAT_TIP[1]))
+        out += '<h3 class="et-h">%s</h3><div class="x1s">%s</div>' % (esc(group), cards)
+    return '<section class="ev-sec" id="%s">%s<p class="ev-note">%s</p>%s<div class="ev-gap">%s</div></section>' % (vid, h2(S.EAT_TITLE), esc(S.EAT_LINE), out, ybox('Before you go', body='<p>%s</p>' % esc(S.EAT_NOTE)))
+
+
 def sea_data():
     """Jack's own tide heights for the show days, out of the live page's seafront map."""
     i = page.index('var SF={"order"') + len('var SF=')
@@ -436,13 +491,12 @@ def body_seafront(v):
             '<ul class="x1s sps sb-sp">%s%s</ul></section>'
             '<section class="ev-sec" id="tides">%s<p class="ev-note">%s</p><div class="x1s two">%s</div><div class="ev-gap">%s</div></section>'
             '<section class="ev-sec" id="pitch">%s<div id="sbMap"></div></section>'
-            '<section class="ev-sec" id="mist">%s<p class="ev-note">%s</p><div class="x1s two">%s</div><div class="ev-gap">%s</div></section>'
             '<section class="ev-sec" id="ways">%s<div class="sb-ways">%s</div><div class="ev-gap">%s</div></section>'
-            '<section class="ev-sec" id="kit">%s<div class="sf" id="sbKit"></div></section><div class="sb-old">%s</div>') % (
+            '<div class="sb-old">%s</div>') % (
         h2(S.SEA_TITLE), esc(S.SEA_LINE), esc(S.SEA_ALT), hours, days, mist, looks, esc(S.SEA_MIST[0][2]), esc(S.SEA_NOTE), spots, tip,
         h2('Tides on the show days'), esc(S.SEA_TIDES), tides, ybox('Does the sea reach the sea wall? ' + sea['wall']['ans'], body='<p>%s</p>' % esc(sea['wall']['text'])),
-        h2('Pick your pitch on the map'), h2('Sea mist and wind'), esc(S.SEA_MIST_LINE), box(S.SEA_WEATHER), ybox("Jack's tip", body='<p>%s</p>' % esc(S.SEA_MIST_TIP)),
-        h2('Other ways to see it'), ways, ybox('From your own boat', body='<p>%s</p>' % esc(S.SEA_BOAT)), h2('Pack for the beach'), slot('panels'))
+        h2('Pick your pitch on the map'),
+        h2('Other ways to see it'), ways, ybox('From your own boat', body='<p>%s</p>' % esc(S.SEA_BOAT)), slot('panels'))
 
 
 def body_watch(v):
@@ -502,6 +556,26 @@ def important():
         h2('Important information'), esc(S.IMPORTANT_NOTE), tap_boxes(S.IMPORTANT), link(S.IMPORTANT_URL), esc(S.IMPORTANT_LINK), svg('out'), link('food-and-facilities', 'gtk'), svg('arrow'))
 
 
+def x1s(items, two=False):
+    return '<div class="x1s%s">%s</div>' % (' two' if two else '', ''.join('<div class="x1b" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><p>%s</p></div></div>' % (
+        c, svg(i), esc(t), esc(x)) for t, i, c, x in items))
+
+
+def body_weather(v):
+    return '<section class="ev-sec ev-first mv">%s</section><section class="ev-sec">%s%s<div class="ev-gap">%s</div><p class="ac-l"><a class="ev-more" %s>My rainy day plan%s</a></p></section>' % (
+        slot('weather', 'ev-panels'), h2(S.WEATHER_TITLE), x1s(S.WEATHER, True), ybox('Good to know', body='<p>%s</p>' % esc(S.WEATHER_NOTE)), link(S.RAINY), svg('arrow'))
+
+
+def body_pack(v):
+    return '<section class="ev-sec ev-first mv">%s</section><section class="ev-sec">%s<p class="ac-l"><a class="ev-more" %s>Everything you can and can\'t bring%s</a><a class="ev-more" %s>Kit for photographers%s</a></p></section>' % (
+        slot('packing', 'sf ev-panels'), ybox(S.PACK_NOTE[0], body='<p>%s</p>' % esc(S.PACK_NOTE[1])), link('food-and-facilities', 'gtk'), svg('arrow'), link('kit-and-checklists'), svg('arrow'))
+
+
+def body_home(v):
+    return '<section class="ev-sec ev-first mv">%s</section><section class="ev-sec">%s%s<p class="ac-l"><a class="ev-more" %s>More on getting home from any airshow%s</a></p></section>' % (
+        slot('home', 'ev-panels'), h2(S.HOME_TITLE), x1s(S.HOME, True), link(S.HOME_LINK), svg('arrow'))
+
+
 def access():
     """Accessibility and needs, on On the day. Boxes open on a computer, title bars to tap on a phone (event.js closes them)."""
     boxes = ''.join('<details class="x1b acd" open style="--op:%s"><summary class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></summary><div class="xb-b"><p>%s</p></div></details>' % (
@@ -540,15 +614,18 @@ def view_html(v, first):
             '<li><button type="button" data-jump="%s">%s</button></li>' % (esc(to), esc(name)) for name, to in S.JUMPS[vid])
     body = BODY[vid](v) if vid in BODY else slot('panels', 'folds' if vid == 'getting-here' else 'ev-panels')
     # travel, line-up and the framed parts bring their own margins, so only the new pieces get the page margins
-    inner = '<div class="ev-body">%s%s%s</div>' % (glance(vid), access() + important() + '<section class="ev-sec" id="dayplan">%s</section>' % h2('Make your day plan') if vid == 'on-the-day' else '', body)
-    rel = '' if vid in ('overview', 'photography', 'things-to-do') else hubs(vid)
+    inner = '<div class="ev-body">%s%s%s</div>' % (glance(vid), hubs(vid) + important() + '<section class="ev-sec" id="dayplan">%s</section>' % h2('Make your day plan') if vid == 'on-the-day' else '', body)
+    rel = '' if vid in ('overview', 'photography', 'things-to-do', 'on-the-day') else hubs(vid)
     if vid == 'where-to-stay':
         rel = '<section class="ev-sec" id="staytips">%s<div class="x1s">%s</div></section>' % (h2('Before you book'), tap_boxes(S.STAY_TIPS))
-    nxt = '<section class="ev-next"><div class="ev-wrap"><h2>Where next</h2><div class="ev-tiles">%s</div></div></section>' % ''.join(page_tile(vid, r) for r in v['next']) if v['next'] else ''
+    nxt = flow_nav(v)
     return '<article class="ev-view%s" id="v-%s" data-view="%s"%s>%s%s%s%s%s</article>' % (
         ' ev-wait' if vid == 'getting-here' else ' ev-re', vid, vid, '' if first else ' hidden inert' if vid == 'getting-here' else ' hidden', hero, head, inner, '<div class="ev-body">%s</div>' % rel if rel else '', nxt)
 
 
+BODY.update({'accessibility': lambda v: access(), 'weather': body_weather, 'what-to-pack': body_pack, 'getting-home': body_home})
+if hasattr(S, 'EAT'):
+    BODY['cafes-and-restaurants'] = lambda v: eat('eat')
 views = ''.join(view_html(v, i == 0) for i, v in enumerate(S.VIEWS))
 
 # every section of the live page has a home

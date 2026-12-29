@@ -17,8 +17,9 @@ OFFICIAL = 'https://www.visiteastbourne.com/airshow'
 
 _IMG = 'https://jskedge1.github.io/airshow-pages/camping-layout/img/'
 _OWN = 'duxford-event-pages-src/photos-eastbourne/'
-PHOTOS = {k: _D[k] for k in ('campsite', 'light_kit', 'heavy_kit', 'trolley', 'f16_pan', 'spitfire_pan')}
+PHOTOS = {k: _D[k] for k in ('campsite', 'light_kit', 'heavy_kit', 'trolley', 'f16_pan', 'spitfire_pan', 'weather_jet', 'day_pack')}
 PHOTOS.update({
+    'fish_chips': ('https://jskedge1.github.io/airshow-pages/guide-img/food-fish-and-chips.jpg', 'A trader handing over a tray of fish and chips from a food van', '50% 40%', '50% 40%'),
     'formation': (_IMG + 'p-510143e6da452a.webp', 'Battle of Britain Memorial Flight Dakota flanked by two Spitfires', '50% 50%', '50% 50%'),
     'dakota': (_IMG + 'p-98e89b7ba91a9a.webp', 'A Battle of Britain Memorial Flight Dakota flying past', '50% 50%', '50% 50%'),
     'spitfire': (_IMG + 'p-ead53e6b3012ce.webp', 'A Spitfire banking overhead to show the tops of its wings', '50% 50%', '50% 50%'),
@@ -73,7 +74,7 @@ VIEWS = [
     dict(id='seafront', nav='Seafront', title='The seafront', panels=['seafront'], photo='blue_smoke',
          intro='=Airbourne is a seaside show, and that changes a lot about how you plan your day.|The tide, the shingle, the sea breeze and the mist rolling in off the Channel all play a part. Have a look round the beach in 3D before you pick your pitch.',
          callout=('See the tide come in and out', 'Open the 3D beach', '#seafront', 'beach3d'),
-         tile=('The seafront', 'The beach in 3D, the tides on each show day, sea mist, and what to pack.'), next=['photography', 'getting-here']),
+         tile=('The seafront', 'The beach in 3D, the tides on each show day, and a map to pick your pitch.'), next=['photography', 'getting-here']),
     dict(id='where-to-stay', nav='Where to stay', title='Where to stay', panels=['stay'], photo='beachy', intro='stay',
          tile=('Where to stay', 'Hotels near the seafront, budget chains and campsites.'), next=['getting-here', 'things-to-do']),
     dict(id='things-to-do', nav='Things to do', title='Things to do', panels=[], photo='lighthouse',
@@ -102,6 +103,21 @@ VIEWS = [
     dict(id='kids-corner', parent='things-to-do', title="Kids' Corner", panels=['kids'], photo='beech', hero=False, intro='',
          tile=("Kids' Corner", 'A spotting mission for children, and tips for a family day.'), next=['things-to-do', 'on-the-day']),
 ]
+# Pages that used to be buried inside On the day, Getting here and The seafront
+VIEWS += [
+    dict(id='accessibility', parent='on-the-day', title='Accessibility and needs', panels=[], photo='prom', intro='=Parking, toilets, the flat parts of the seafront and who to ask, for anyone who needs a bit more planning.',
+         tile=('Accessibility and needs', 'Parking, toilets, flat routes and who to ask.')),
+    dict(id='weather', parent='on-the-day', title='Weather and tides', panels=[], photo='weather_jet', intro='=The live forecast and tides for the seafront, and what sea mist and wind do to the flying.',
+         tile=('Weather and tides', 'The live forecast, sea mist and wind.')),
+    dict(id='what-to-pack', parent='on-the-day', title='What to pack', panels=[], photo='day_pack', intro='=A day on the beach needs different kit from a day on an airfield. Tick things off as you pack.',
+         tile=('What to pack', 'A list to tick off for a day on the beach.')),
+    dict(id='cafes-and-restaurants', parent='on-the-day', title='Cafés and restaurants', panels=[], photo='fish_chips', intro='=Places to eat in town, from the station down to the seafront.',
+         tile=('Cafés and restaurants', 'Places to eat in town, near the seafront.')),
+    dict(id='getting-home', parent='getting-here', title='Getting home', panels=[], photo='reds_nine', intro='=The seafront empties all at once, so it helps to know how you are getting home before you go.',
+         tile=('Getting home', 'The last trains and buses, and how to beat the queues.')),
+]
+ORDER = ['overview', 'your-days', 'getting-here', 'where-to-stay', 'line-up', 'where-to-watch', 'seafront', 'photography', 'on-the-day', 'things-to-do']
+PARTS = {'on-the-day': ['accessibility', 'weather', 'what-to-pack', 'how-the-day-runs', 'food-and-facilities', 'cafes-and-restaurants', 'help-on-the-day']}
 REMOVED_PANELS = {'whatyousee': 'line-up'}
 
 GLANCE = {
@@ -117,7 +133,7 @@ GLANCE = {
 GLANCE_BIG = {'overview': ('What to know before you plan your day', [('calendar', '#32B4AF'), ('ticket', '#D74949'), ('pin', '#6950A1'), ('swap', '#00A6E2')])}
 TICKET_ROWS = []
 
-HUBS_X2 = {'overview', 'your-days', 'line-up', 'where-to-watch', 'things-to-do', 'on-the-day', 'seafront'}
+HUBS_X2 = {'getting-here', 'overview', 'your-days', 'line-up', 'where-to-watch', 'things-to-do', 'on-the-day', 'seafront'}
 HUB_PHOTO = {('photography', 'seafront'): 'pier', ('where-to-watch', 'seafront'): 'pier', ('things-to-do', 'seafront'): 'pier'}
 HUBS = {
     'overview': ('Extras', [('quick-checker', 'list', 'Does it suit your group?'), ('how-the-day-runs', 'clock', 'From morning to the last display'),
@@ -129,14 +145,17 @@ HUBS = {
     'photography': ('Choose what you need', [('sun-and-light', 'sun', 'When the sun comes round, and haze'), ('camera-settings', 'dial', 'A starting point for any aircraft'),
                                              ('kit-and-checklists', 'list', 'What to pack, and tick off'), ('where-to-watch', 'pin', 'Nine spots on a map', 'Where to stand', 'photoMap'),
                                              ('seafront', 'wind', 'Mist, wind and salt spray'), (HUB_URL, 'camera', 'My guides for any airshow', 'Photography Hub', None)]),
-    'on-the-day': ('Also in this section', [('how-the-day-runs', 'clock', 'From morning to the last display'), ('food-and-facilities', 'cup', 'Food, toilets and access'), ('help-on-the-day', 'question', 'If something goes wrong')]),
-    'seafront': ('More for a day by the sea', [('where-to-watch', 'eye', 'The beach, the lawns or the prom'), ('on-the-day', 'clock', 'Live weather and tides', 'Weather and tides', 'wx'), ('things-to-do', 'family', 'For a longer stay')]),
+    'getting-here': ('More for your journey', [('getting-home', 'swap', 'Last trains and buses, and the queues'), ('accessibility', 'chair', 'Disabled parking and flat routes'), ('where-to-stay', 'bed', 'Hotels and campsites nearby')]),
+    'on-the-day': ('Get ready for the day', [('accessibility', 'chair', 'Parking, toilets and flat routes'), ('weather', 'sun', 'The live forecast and sea mist'), ('what-to-pack', 'list', 'A list to tick off'), ('cafes-and-restaurants', 'cup', 'Places to eat in town'), ('seafront', 'wind', 'High and low tide each day', 'Tides on the show days', 'tides'), ('getting-home', 'swap', 'Last trains and buses'), ('how-the-day-runs', 'clock', 'From morning to the last display'), ('food-and-facilities', 'cup', 'Food, toilets and access'), ('help-on-the-day', 'question', 'If something goes wrong')]),
+    'seafront': ('More for a day by the sea', [('weather', 'sun', 'Sea mist, wind and the forecast'), ('cafes-and-restaurants', 'cup', 'Places to eat in town'), ('what-to-pack', 'list', 'A list for a day on the beach')]),
     'things-to-do': ('More to do', [('kids-corner', 'family', 'A spotting mission'), ('photography', 'camera', 'Where to stand, settings and ideas'), ('seafront', 'wind', 'The cliffs, the pier and the beach')]),
 }
 CREATIVE = []
 
 # Wording that needs putting right on the way over. The live page still has the old words.
 REPLACEMENTS = [
+    # the forecast covers seven days, not two weeks
+    ('Once the 2027 show is within forecast range, about two weeks out,', 'Once the 2027 show is within forecast range, about a week out,', 1),
     # the 2026 fireworks were planned for 21:00 and called off on the night (his own Pick Your Day words)
     ('In 2026 they started at 21:00.', 'In 2026 they were planned for 21:00, but called off because of the weather.', 1),
     # the Redoubt's military museum has closed (visiteastbourne.com/redoubt)
@@ -181,8 +200,8 @@ JUMPS = {
     'your-days': [('Which day to pick', '#pick'), ('Plan your stay', '#plan'), ('Still deciding?', 'Still deciding?')],
     'getting-here': [('Key places', 'Key places'), ('Driving options', 'Compare Driving Options'), ('Car parks', 'Car Parks in'), ('Plan your route', 'How to get to')],
     'where-to-watch': [('Compare the spots', 'Pick your spot'), ('Photo points in 3D', '#photoMap'), ('More for your spot', 'More for your spot')],
-    'on-the-day': [('Accessibility', '#accessibility'), ('Important information', '#important'), ('Day planner', '#dayplan'), ('Weather and tides', 'Show-day weather'), ('Food and help', 'Also in this section')],
-    'seafront': [('The beach in 3D', '#beach3d'), ('Tides', '#tides'), ('Pick your pitch', '#pitch'), ('Mist and wind', '#mist'), ('Other views', '#ways'), ('What to pack', '#kit')],
+    'on-the-day': [('Get ready', 'Get ready for the day'), ('Important information', '#important'), ('Day planner', '#dayplan')],
+    'seafront': [('The beach in 3D', '#beach3d'), ('Tides', '#tides'), ('Pick your pitch', '#pitch'), ('Other views', '#ways'), ('More by the sea', 'More for a day by the sea')],
     'where-to-stay': [('Find a place', '#stayFind'), ('Before you book', '#staytips')],
     'sun-and-light': [('Sun direction in 3D', 'Sun direction'), ('Each spot', 'The sun at each'), ('Haze and glare', '#haze')],
     'food-and-facilities': [('What you can bring', '#gtk'), ('Food and drink', 'Food & drink'), ('Toilets', 'Toilets')],
@@ -250,7 +269,7 @@ SEA_MIST_LINE = 'A seafront show has its own weather. It can be bright and sunny
 SEA_WEATHER = [
     ('Why mist forms', 'wind', '#32B4AF', 'When warm, damp air drifts over the cooler sea, it cools down and turns into mist or fog. It often sits just off the coast while the town stays sunny.'),
     ('It can lift quickly', 'sun', '#F2B233', "A misty morning doesn't always mean a misty afternoon. As the day warms up the mist often thins or drifts away, so I would stay put and not give up early."),
-    ('Lower cloud, different show', 'plane', '#6950A1', "Teams like the Red Arrows fly a full looping display when the cloud is high, and a rolling or flat display when it's lower. You'll still see them, just flying a different routine."),
+    ('Lower cloud, different show', 'plane', '#6950A1', "Teams like the Red Arrows fly a full looping display when the cloud is high, and a rolling or flat display when it's lower. If the cloud is very low they may not be able to fly at all."),
     ('The wind off the sea', 'wind', '#D74949', 'Strong or gusty wind can stop some displays, especially lighter historic aircraft and parachutists. It also makes the beach feel much colder, so I would bring layers.'),
 ]
 SEA_MIST_TIP = "On a misty day, keep an eye on Airbourne's social media for any changes, and look out to sea and not at the sky above you. In my experience the mist is often worse over the water than over the town."
@@ -258,6 +277,29 @@ SEA_WAYS = [
     ('From the cliffs', 'beachy', '#32B4AF', "Beachy Head gives you a view over the whole bay. The aircraft look small from up there, so it suits a picnic and a wide landscape photo more than close ups. Please stay well back from the cliff edge."),
     ('From the pier', 'pier', '#6950A1', 'It takes you out over the water, but please check it before you plan around it. In December 2026 the council closed part of the promenade under the pier and ordered repairs at the far end.'),
 ]
+# ---------- Cafés and restaurants. Each one is on its own website or The Beacon's, read on 29 December 2026 ----------
+EAT_TITLE = 'Cafés and restaurants in town'
+EAT_LINE = "Terminus Road is the main shopping street. It runs from the station, past The Beacon shopping centre, down to the seafront near the pier. The last part is called Victoria Place, and it has no traffic and plenty of places to eat."
+EAT_NOTE = "The opening days are the usual ones, not special hours for the airshow. Please check with each place before you go, and book ahead for the evening if you can, as the town gets busy that week."
+EAT = [
+    ('Coffee, breakfast and quick bites', [
+        ('Victoria Coffee Lounge', '225 Terminus Road, BN21 3DH', 'Coffee, cakes, paninis and jacket potatoes, at the seafront end.', 'Closed on Mondays', 'https://victoriacoffeelounge.com/'),
+        ('Coffee and Carrot', '42 Cornfield Road, BN21 4QH', 'A coffee shop and juice bar, just off the main street.', 'Open every day, closes mid afternoon', 'https://coffeeandcarrot.com/'),
+        ('The Art House', '34 Grove Road, BN21 4TR', 'Breakfast and lunch near the station, with plenty for vegetarians and vegans.', 'Closed on Wednesdays', 'https://www.thearthousecafe.co.uk/food'),
+        ('Costa', 'The Beacon, Terminus Road, BN21 3NW', "On the first floor, inside Next. The centre has step free entrances and lifts.", 'Open every day, from early on weekdays', 'https://thebeaconeastbourne.com/stores/costa/'),
+        ('Wimpy', 'The Beacon, Terminus Road, BN21 3NW', 'Burgers, and an easy one with children.', 'Hours vary, so check first', 'https://thebeaconeastbourne.com/stores/wimpy/'),
+        ("Harry Ramsden's", '258 to 260 Terminus Road, BN21 3DE', 'Fish and chips on the corner by the seafront, to sit down or take away. It has step free access.', 'Open every day', 'https://harryramsdens.co.uk/locations/eastbourne'),
+    ]),
+    ('Sit down meals', [
+        ('The Belgian Cafe', '11 to 23 Grand Parade, BN21 3YN', 'Mussels, seafood and Belgian beer, on the seafront.', 'Open every day from 12:00', 'https://thebelgiancafe.co.uk/'),
+        ("Gianni's", '247 Terminus Road, BN21 3DH', 'Italian, with pizza, pasta and gelato.', 'Open on all four show days', 'https://gianniseastbourne.co.uk/'),
+        ('gr/eat Greek Cuisine', '215 to 217 Terminus Road, BN21 3DH', 'Greek food for lunch and dinner.', 'Closed on Sundays and Mondays', 'https://gr-eat.co.uk/'),
+        ('Gao Vietnamese Cuisine', '219 Terminus Road, BN21 3DH', 'Vietnamese food for lunch and dinner.', 'Closed on Mondays', 'https://gaoeastbourne.co.uk/'),
+        ("Nando's", 'The Beacon, Terminus Road, BN21 3NW', "Chicken, and handy for a family after the flying. You can't book a table online.", 'Open every day', 'https://www.nandos.co.uk/restaurants/eastbourne'),
+    ]),
+]
+EAT_TIP = ('When to go', "Lunch is busiest just before the flying starts, so I would eat early or bring a picnic. After the last display, a meal in town lets the queue at the station go down. The nearest cash machines to the show are on Terminus Road too.")
+
 SEA_BOAT = "You can anchor off the seafront to watch, but there are strict rules. In 2024 that meant staying south of the safety line, about 800 metres out from the water line, as all the flying stops if a boat comes into the safety zone. The safety boat, call sign Katrina, was on VHF Channel 73, and Sovereign Harbour is on Channel 17. Please check the latest notice to mariners for 2027 before you go out. I haven't found a confirmed public boat trip to watch the show."
 
 THINGS_LEAD = ('The RAF Village',
@@ -400,3 +442,17 @@ FACTS = [['#32B4AF', 'pin'], ['#D74949', 'swap', '#fff'], ['#00703C', 'arrow', '
 STAY_KINDS = [('Search sites', 'search', '#00A6E2', 'Search site'), ('Campsites', 'camp', '#32B4AF', 'Campsite'), ('Chain hotels', 'budget', '#D74949', 'Chain hotel'), ('Hotels in Eastbourne', '.', '#6950A1', 'Hotel')]
 SUN_END = '<section class="ph-sec" id="phCreative"'
 IDEAS = 4
+
+# ---------- Weather, What to pack and Getting home. Travel facts are from visiteastbourne.com/airshow, for 2026 ----------
+WEATHER_TITLE, WEATHER = 'Sea mist and wind', SEA_WEATHER
+WEATHER_NOTE = SEA_MIST_TIP
+RAINY = 'https://www.ukairshowguide.co.uk/airshow-rainy-day-plan'
+PACK_NOTE = ('What to leave at home', "In 2026 barbecues, drones and balloons were banned, and that included barbecues on the beach. You couldn't cycle through the site, but there were free cycle parks at Wilmington Square and Howard Square. The 2027 rules aren't out yet, so please check them before you go.")
+HOME_TITLE = 'Making it easier'
+HOME = [
+    ('Eat in town first', 'cup', '#32B4AF', 'A meal in town lets the queue at the station go down, which has worked well for me. My list of cafés and restaurants has a few close to the station.'),
+    ('By train', 'swap', '#D74949', 'In 2026 there was a queuing system at the station from 16:00 on the Saturday and Sunday. I would let the first rush go, and check your last train before you leave home.'),
+    ('By bus', 'pin', '#6950A1', "In 2026 buses from Brighton ended at The Beacon and the 99 from Hastings ended in Gildredge Road, not on the seafront. If you're staying for any fireworks, check your last bus first."),
+    ('By car', 'clock', '#F2B233', 'Expect slow traffic out of town and a closed seafront road. The Five Acres Park and Bus field was open until 19:00 in 2026, so allow time to get back to it.'),
+]
+HOME_LINK = 'https://www.ukairshowguide.co.uk/getting-home-from-an-airshow'

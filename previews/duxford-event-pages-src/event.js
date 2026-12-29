@@ -100,6 +100,16 @@
     put('calendar', D.getElementById('calGrid')); put('calendar', $('.cal-note', ov));
     ['phShows', 'phCalc', 'phKit', 'phPack', 'phCheck', 'phDl'].forEach(function (id) { put(id, D.getElementById(id)); });
 
+    /* parts of the live page that have a page of their own here. Their scripts still run them */
+    put('weather', D.getElementById('wx'));
+    var kit = D.getElementById('topTen') || D.getElementById('sfp-kit');
+    if (kit && slot('packing')) { kit.hidden = false; kit.removeAttribute('role'); kit.removeAttribute('aria-labelledby'); put('packing', kit); }
+    var tries = 0, find = setInterval(function () {  /* the last way home board is drawn a moment after the page */
+      var b = $('.lwhb'); if (b && slot('home')) { put('home', b); b.addEventListener('click', function (e) { var c = e.target.closest('[data-id]'); if (!c) return;
+        E.go('getting-here', 'explore'); var o = D.querySelector('#parkList button[data-id="' + c.getAttribute('data-id') + '"]'); if (o && o.getAttribute('aria-pressed') !== 'true') o.click(); }); }
+      if (b || ++tries > 60) clearInterval(find);
+    }, 250);
+
     /* the short calendar on the overview, from the same list as the full one */
     var list = D.getElementById('evDates');
     if (list && window.SW_SHOWS) window.SW_SHOWS.forEach(function (s) {

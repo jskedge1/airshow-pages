@@ -15,7 +15,7 @@
     var st = { d: 0, m: 870, mist: 0, spot: null, view: 'whole' }, S = null, pic = $('.sb-pic'), rng = $('.sb-r');
 
     /* the map and the kit list come from the live page, with their own scripts still running them */
-    var sf = D.querySelector('sf-command'), kit = D.getElementById('sfp-kit');
+    var sf = D.querySelector('sf-command');
     if (sf) {
       D.getElementById('sbMap').appendChild(sf);
       if (sf.shadowRoot && !sf.shadowRoot.querySelector('#sbOnly')) {  /* the map only: the tides and the beach have moved into the 3D section */
@@ -24,7 +24,6 @@
         window.dispatchEvent(new Event('resize'));
       }
     }
-    if (kit) { kit.hidden = false; kit.removeAttribute('role'); kit.removeAttribute('aria-labelledby'); D.getElementById('sbKit').appendChild(kit); }
 
     function fly(i) { var s = (window.SW_SHOWS || [])[i]; return s ? [s.fly[0][0], s.fly[s.fly.length - 1][1]] : [780, 1020]; }
     function x(m) { return (m - FROM) / (TO - FROM) * 100; }
