@@ -320,7 +320,7 @@
     P.start = next ? list.indexOf(next) : 0;
     creative((next || list[0]).id);
     $$('[data-sunmap]').forEach(function (b) { window.SunMap.make(b, P); });
-    watchMap(P); spotMap(P);
+    watchMap(P); spotMap(P); packing();
   }
 
   /* Where to watch: the same eight photo points, on the 3D airfield in place of the drawing. The drawing stays hidden,
@@ -341,6 +341,18 @@
     new MutationObserver(function () {
       var li = $('.pmap-list>li.nz-on', map), n = li && $('.n', li); if (n) box.sm.pick(n.textContent.trim(), false);
     }).observe(grid, { attributes: true, attributeFilter: ['class'], subtree: true });
+  }
+
+  /* the packing list: ticks stay on this device */
+  function packing() {
+    var box = $('[data-pack]'); if (!box) return;
+    var key = 'pack-' + box.getAttribute('data-pack'), all = $$('input', box), got = [];
+    try { got = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
+    function count() { var n = all.filter(function (i) { return i.checked; }).length; $('.pk-n b', box).textContent = n === all.length ? 'All packed' : n + ' of ' + all.length + ' packed'; }
+    function save() { try { localStorage.setItem(key, JSON.stringify(all.map(function (i) { return i.checked ? 1 : 0; }))); } catch (e) {} count(); }
+    all.forEach(function (i, n) { i.checked = !!got[n]; i.addEventListener('change', save); });
+    $('.pk-n button', box).addEventListener('click', function () { all.forEach(function (i) { i.checked = false; }); save(); });
+    count();
   }
 
   /* shows with no photo point map of their own: numbered pins on the 3D picture, joined to the boxes under it */
@@ -369,18 +381,19 @@
         var s = $('span', li).textContent, m = s.match(/([\d.]+) miles?/) || { index: s.length, 0: '' }, a = $('a', li); if (!a) return;
         var where = s.slice(0, m.index).replace(/,\s*$/, ''), more = s.slice(m.index + m[0].length).replace(/^,\s*/, '');
         if (more && where.toLowerCase().indexOf(more.toLowerCase()) > -1) more = '';
-        items.push({ n: $('b', li).textContent, w: where, more: more, d: m[1] ? +m[1] : null, k: k, u: a.href, s: a.textContent.replace(/[^\w.]+$/, '').trim() });
+        items.push({ n: $('b', li).textContent, w: where, more: more, full: s, d: m[1] ? +m[1] : null, k: k, u: a.href, s: a.textContent.replace(/[^\w.]+$/, '').trim() });
       });
     });
     if (!items.length || items.length !== $$('li', old).length) return;   /* anything unexpected: leave the live list as it is */
     var miles = items.every(function (x) { return x.d != null; });  /* some shows list addresses, not distances */
+    if (!miles) items.forEach(function (x) { x.d = null; x.w = x.full; x.more = ''; });  /* a mix: keep his words whole */
     if (miles) items.sort(function (a, b) { return a.d - b.d; });
     var box = D.createElement('div'); box.className = 'st'; box.id = 'stayFind';
     box.innerHTML = '<h2>Find a place</h2><div class="st-f"><div role="group" aria-label="Type of place"><b>What are you after?</b><span class="st-k"></span></div><div role="group" aria-label="Distance"><b>How far away?</b><span class="st-m"></span></div></div><p class="st-n" role="status"></p><ul class="st-l"></ul>';
     var kind = '', max = 99;
     function chip(to, label, on, fn) { var b = D.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(on)); b.addEventListener('click', function () { $$('button', to).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); fn(); draw(); }); to.appendChild(b); }
     chip($('.st-k', box), 'Everything', true, function () { kind = ''; });
-    KIND.forEach(function (k) { chip($('.st-k', box), k[0], false, function () { kind = k[0]; }); });
+    KIND.filter(function (k) { return items.some(function (x) { return x.k[0] === k[0]; }); }).forEach(function (k) { chip($('.st-k', box), k[0], false, function () { kind = k[0]; }); });
     [['Any distance', 99], ['Within 5 miles', 5], ['Within 10 miles', 10]].forEach(function (x, i) { chip($('.st-m', box), x[0], !i, function () { max = x[1]; }); });
     items.forEach(function (x) {
       var li = D.createElement('li'); li.style.setProperty('--op', x.k[2]); x.li = li;

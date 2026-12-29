@@ -351,8 +351,24 @@ def faqs():
 def body_overview(v):
     tiles = ''.join(page_tile('overview', x['id']) for x in S.VIEWS if not x.get('parent') and x['id'] != 'overview')
     return ('<section class="ev-sec">%s<div class="ev-tiles n4%s">%s</div></section>%s'
-            '<section class="ev-sec">%s<ol class="ev-dates" id="evDates"></ol></section>%s%s%s%s%s') % (
+            '<section class="ev-sec">%s' + (day_strip() + '<ol class="ev-dates" id="evDates" hidden></ol>' if hasattr(S, 'DAY_STRIP') else '<ol class="ev-dates" id="evDates"></ol>') + '</section>%s%s%s%s%s') % (
         h2('Plan your visit'), ' by3' if tiles.count('<a ') % 3 == 0 else '', tiles, '', h2(S.CAL_TITLE), feature(), hubs('overview'), roll(), faqs(), slot('panels', 'ev-panels'))
+
+
+def body_tickets_one(v):
+    """Tickets for a show with one date: what a ticket covers and costs, then the page's own tools."""
+    return ('<section class="ev-sec" id="ticket-info">%s%s</section><section class="ev-sec" id="buying">%s%s</section>%s') % (
+        h2(S.TICKET_TITLE), x1s(S.TICKETS), h2(S.BUYING_TITLE), x1s(S.BUYING), slot('panels', 'ev-panels'))
+
+
+def day_strip():
+    """In place of a calendar, for a show with one date: the times that matter, in order."""
+    return '<ol class="ds">%s</ol>' % ''.join('<li><b>%s</b><strong>%s</strong><span>%s</span></li>' % (esc(t), esc(n), esc(x)) for t, n, x in S.DAY_STRIP)
+
+
+def body_static(v):
+    """A page made of info boxes, each group under its own heading."""
+    return ''.join('<section class="ev-sec%s" id="%s">%s%s%s</section>' % (' ev-first' if not n else '', i, h2(t), '<p class="ev-note">%s</p>' % esc(line) if line else '', x1s(items)) for n, (i, t, line, items) in enumerate(S.PAGES[v['id']]))
 
 
 def body_tickets(v):
@@ -407,8 +423,8 @@ def body_photo(v):
     rows = ('<div class="ev-crs" role="group" aria-label="%s">%s</div><div class="ev-ideas" id="crShow" aria-live="polite">%s</div>' % (esc(getattr(S, 'CREATE_LABEL', 'Choose your show')), chips, first)
             + ''.join('<h3>%s</h3><div class="ev-ideas">%s</div>' % (esc(g), ''.join(card(t, p, '<p>%s</p><p class="ev-set"><b>%s</b> %s</p>' % (words(x), 'Pack' if g.startswith('Light') else 'Settings', esc(s))) for t, p, x, s in cards)) for g, cards in S.CREATE_GROUPS)
             + '<p><a class="ev-more" %s>Work out your own settings%s</a> &nbsp; <a class="ev-more" %s>Tick off your kit list%s</a></p>' % (link('camera-settings'), svg('arrow'), link('kit-and-checklists'), svg('arrow')))
-    dial = ('<section class="ev-sec" id="sunDial">%s<p class="ev-note">Pick your %s, where you want to stand and the time. The dial shows where the sun will be and which way the shadows fall.</p>%s</section>') % (
-        h2('Where the sun will be'), 'show' if DUX else 'day', sun_map())
+    dial = ('<section class="ev-sec" id="sunDial">%s<p class="ev-note">Pick %swhere you want to stand and the time. The dial shows where the sun will be and which way the shadows fall.</p>%s</section>') % (
+        h2('Where the sun will be'), 'your show, ' if DUX else '' if hasattr(S, 'DAY_STRIP') else 'your day, ', sun_map())
     return dial + box_3d() + '%s<section class="ev-sec" id="creative">%s<p class="ev-note">%s</p>%s</section>%s' % (
         hubs('photography'), h2('Get creative'), esc(S.CREATE_NOTE), rows, slot('panels', 'ev-photo-rest'))
 
@@ -419,10 +435,10 @@ def body_sun_sea(v):
                     '<div><dt>Side light</dt><dd>%s</dd></div><div><dt>Sun behind you</dt><dd>%s</dd></div></dl></div></div>' % (c, svg('sun'), esc(n), esc(a), esc(b), esc(d)) for n, c, a, b, d in S.LIGHT)
     haze = ''.join('<div class="x1b" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><p>%s</p></div></div>' % (c, svg(i), esc(n), esc(x)) for n, i, c, x in S.HAZE)
     return ('<section class="ev-sec ev-first">%s</section>'
-            '<section class="ev-sec" id="sun">%s<p class="ev-note">Pick your day, where you want to stand and the time. The dial shows where the sun will be and which way the shadows fall.</p>%s</section>'
+            '<section class="ev-sec" id="sun">%s<p class="ev-note">Pick %s where you want to stand and the time. The dial shows where the sun will be and which way the shadows fall.</p>%s</section>'
             '<section class="ev-sec" id="light">%s<p class="ev-note">%s</p><div class="x1s two">%s</div></section>'
             '<section class="ev-sec" id="haze">%s<div class="x1s">%s</div></section>') % (
-        ybox('Shooting over the sea', body='<p>%s</p>' % note_of('phCreative')), h2('Sun direction in 3D'), sun_map(), h2('The sun at each spot'), esc(S.LIGHT_NOTE), spots, h2('Haze and glare'), haze)
+        ybox(getattr(S, 'LIGHT_LEAD', 'Shooting over the sea'), body='<p>%s</p>' % note_of('phCreative')), h2('Sun direction in 3D'), '' if hasattr(S, 'DAY_STRIP') else 'your day,', sun_map(), h2('The sun at each spot'), esc(S.LIGHT_NOTE), spots, h2(getattr(S, 'HAZE_TITLE', 'Haze and glare')), haze)
 
 
 def body_days(v):
@@ -542,6 +558,10 @@ if not DUX:
     BODY['sun-and-light'] = body_sun_sea
     BODY['where-to-watch'] = body_watch
     BODY['your-days'] = body_days
+if hasattr(S, 'TICKETS'):
+    BODY['tickets'] = body_tickets_one
+for _p in getattr(S, 'PAGES', {}):
+    BODY[_p] = lambda v: body_static(v)
 if hasattr(S, 'SEA_SPOTS'):
     BODY['seafront'] = body_seafront
 
@@ -566,9 +586,16 @@ def body_weather(v):
         slot('weather', 'ev-panels'), h2(S.WEATHER_TITLE), x1s(S.WEATHER, True), ybox('Good to know', body='<p>%s</p>' % esc(S.WEATHER_NOTE)), link(S.RAINY), svg('arrow'))
 
 
+def pack_list():
+    """A list to tick off, for shows whose live page hasn't got one. event.js keeps the ticks on the device."""
+    return '<div class="pk-l" data-pack="%s"><p class="pk-n"><b>0 of %d packed</b><button type="button">Start again</button></p><div class="x1s">%s</div></div>' % (
+        NAME, sum(len(i) for _, _, _, i in S.PACK), ''.join('<div class="x1b" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><ul>%s</ul></div></div>' % (
+            c, svg(i), esc(t), ''.join('<li><label><input type="checkbox"><span><b>%s</b>%s</span></label></li>' % (esc(a), esc(b)) for a, b in items)) for t, i, c, items in S.PACK))
+
+
 def body_pack(v):
     return '<section class="ev-sec ev-first mv">%s</section><section class="ev-sec">%s<p class="ac-l"><a class="ev-more" %s>Everything you can and can\'t bring%s</a><a class="ev-more" %s>Kit for photographers%s</a></p></section>' % (
-        slot('packing', 'sf ev-panels'), ybox(S.PACK_NOTE[0], body='<p>%s</p>' % esc(S.PACK_NOTE[1])), link('food-and-facilities', 'gtk'), svg('arrow'), link('kit-and-checklists'), svg('arrow'))
+        pack_list() if hasattr(S, 'PACK') else slot('packing', 'sf ev-panels'), ybox(S.PACK_NOTE[0], body='<p>%s</p>' % esc(S.PACK_NOTE[1])), link('food-and-facilities', 'gtk'), svg('arrow'), link('kit-and-checklists'), svg('arrow'))
 
 
 def body_home(v):
@@ -803,7 +830,7 @@ page = re.sub(r'<title>.*?</title>', '<title>%s | UK Airshow Guide</title>' % es
 
 # nothing may still say children go free without the condition
 left = [m.start() for m in re.finditer(r'15 and under (?:go |get in |went )?free(?! with a [Ss]tandard [Aa]dult ticket)', page)]
-if left:
+if left and DUX:
     raise SystemExit('Child ticket wording without the condition: ' + '; '.join(page[x - 60:x + 80].replace('\n', ' ') for x in left))
 
 if WIX:

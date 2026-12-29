@@ -23047,6 +23047,17 @@ body>div[aria-hidden=true]:has(>[data-i]){display:none!important}
 #evMain:not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e) .mv :is(#wx,#topTen,.lwhb){margin:0!important}
 #evMain:not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e) .mv #wx :is(h2,h3){color:#fff!important}#evMain:not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e) .mv #wx a{color:#13293C!important;background:#fff!important}
 #evMain:not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e) .mv #topTen :is(h2,h3){color:#fff!important}#evMain:not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e) .mv #topTen>p,#evMain:not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e) .mv #topTen p:first-of-type{color:#DCE6EC!important}
+/* a show with one date: the day in order, and a packing list */
+.ds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.ds li{background:#F2F4F5;border-top:4px solid #32B4AF;padding:18px 18px 20px}.ds li:nth-child(3){border-color:#D74949}
+.ds b{display:block;font:800 34px/1 "Barlow Condensed",Barlow,sans-serif;color:#13293C}.ds strong{display:block;margin:8px 0 4px;font:700 18px/1.25 Barlow,sans-serif;color:#13293C}.ds span{font:400 16px/1.4 Barlow,sans-serif}
+.pk-n{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#13293C;color:#fff;margin:0 0 14px!important;padding:12px 20px}.pk-n b{font:700 20px/1.2 Barlow,sans-serif;color:#fff}
+#evMain:not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e) .pk-n button{min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:0;background:none;color:#fff;font:700 16px/1 Barlow,sans-serif;cursor:pointer}
+.pk-l ul{list-style:none;margin:0;padding:0}.pk-l li+li{border-top:1px solid #D5DBDF}.pk-l label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:11px 0;cursor:pointer;color:#13293C}.pk-l label b{display:block}
+.pk-l input{width:24px;height:24px;margin:1px 0 0;accent-color:#0E5F5B}.pk-l input:checked+span{opacity:.6}
+@media(max-width:900px){.ds{grid-template-columns:minmax(0,1fr)}.ds li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 14px;padding:14px 16px;border-top:0;border-left:4px solid #32B4AF}.ds b{grid-row:1/3;align-self:center}.ds strong{margin:0 0 2px}}
+.ev-dates[hidden]{display:none!important}
+#evMain:not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e) .yb+.st,#evMain:not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e):not(#e) .stay-search+.st{margin-top:44px!important}
 
 /* 3D airfield cutout with a sun dial (sun-map.js) */
 .smap{background:#13293C;color:#fff;font:400 17px/1.45 Barlow,sans-serif;border-bottom:4px solid #32B4AF}
@@ -23550,7 +23561,7 @@ body>div[aria-hidden=true]:has(>[data-i]){display:none!important}
     P.start = next ? list.indexOf(next) : 0;
     creative((next || list[0]).id);
     $$('[data-sunmap]').forEach(function (b) { window.SunMap.make(b, P); });
-    watchMap(P); spotMap(P);
+    watchMap(P); spotMap(P); packing();
   }
 
   /* Where to watch: the same eight photo points, on the 3D airfield in place of the drawing. The drawing stays hidden,
@@ -23571,6 +23582,18 @@ body>div[aria-hidden=true]:has(>[data-i]){display:none!important}
     new MutationObserver(function () {
       var li = $('.pmap-list>li.nz-on', map), n = li && $('.n', li); if (n) box.sm.pick(n.textContent.trim(), false);
     }).observe(grid, { attributes: true, attributeFilter: ['class'], subtree: true });
+  }
+
+  /* the packing list: ticks stay on this device */
+  function packing() {
+    var box = $('[data-pack]'); if (!box) return;
+    var key = 'pack-' + box.getAttribute('data-pack'), all = $$('input', box), got = [];
+    try { got = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
+    function count() { var n = all.filter(function (i) { return i.checked; }).length; $('.pk-n b', box).textContent = n === all.length ? 'All packed' : n + ' of ' + all.length + ' packed'; }
+    function save() { try { localStorage.setItem(key, JSON.stringify(all.map(function (i) { return i.checked ? 1 : 0; }))); } catch (e) {} count(); }
+    all.forEach(function (i, n) { i.checked = !!got[n]; i.addEventListener('change', save); });
+    $('.pk-n button', box).addEventListener('click', function () { all.forEach(function (i) { i.checked = false; }); save(); });
+    count();
   }
 
   /* shows with no photo point map of their own: numbered pins on the 3D picture, joined to the boxes under it */
@@ -23599,18 +23622,19 @@ body>div[aria-hidden=true]:has(>[data-i]){display:none!important}
         var s = $('span', li).textContent, m = s.match(/([\d.]+) miles?/) || { index: s.length, 0: '' }, a = $('a', li); if (!a) return;
         var where = s.slice(0, m.index).replace(/,\s*$/, ''), more = s.slice(m.index + m[0].length).replace(/^,\s*/, '');
         if (more && where.toLowerCase().indexOf(more.toLowerCase()) > -1) more = '';
-        items.push({ n: $('b', li).textContent, w: where, more: more, d: m[1] ? +m[1] : null, k: k, u: a.href, s: a.textContent.replace(/[^\w.]+$/, '').trim() });
+        items.push({ n: $('b', li).textContent, w: where, more: more, full: s, d: m[1] ? +m[1] : null, k: k, u: a.href, s: a.textContent.replace(/[^\w.]+$/, '').trim() });
       });
     });
     if (!items.length || items.length !== $$('li', old).length) return;   /* anything unexpected: leave the live list as it is */
     var miles = items.every(function (x) { return x.d != null; });  /* some shows list addresses, not distances */
+    if (!miles) items.forEach(function (x) { x.d = null; x.w = x.full; x.more = ''; });  /* a mix: keep his words whole */
     if (miles) items.sort(function (a, b) { return a.d - b.d; });
     var box = D.createElement('div'); box.className = 'st'; box.id = 'stayFind';
     box.innerHTML = '<h2>Find a place</h2><div class="st-f"><div role="group" aria-label="Type of place"><b>What are you after?</b><span class="st-k"></span></div><div role="group" aria-label="Distance"><b>How far away?</b><span class="st-m"></span></div></div><p class="st-n" role="status"></p><ul class="st-l"></ul>';
     var kind = '', max = 99;
     function chip(to, label, on, fn) { var b = D.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(on)); b.addEventListener('click', function () { $$('button', to).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); fn(); draw(); }); to.appendChild(b); }
     chip($('.st-k', box), 'Everything', true, function () { kind = ''; });
-    KIND.forEach(function (k) { chip($('.st-k', box), k[0], false, function () { kind = k[0]; }); });
+    KIND.filter(function (k) { return items.some(function (x) { return x.k[0] === k[0]; }); }).forEach(function (k) { chip($('.st-k', box), k[0], false, function () { kind = k[0]; }); });
     [['Any distance', 99], ['Within 5 miles', 5], ['Within 10 miles', 10]].forEach(function (x, i) { chip($('.st-m', box), x[0], !i, function () { max = x[1]; }); });
     items.forEach(function (x) {
       var li = D.createElement('li'); li.style.setProperty('--op', x.k[2]); x.li = li;
