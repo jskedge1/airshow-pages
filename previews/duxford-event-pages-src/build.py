@@ -358,7 +358,12 @@ def body_overview(v):
 def body_tickets_one(v):
     """Tickets for a show with one date: what a ticket covers and costs, then the page's own tools."""
     return ('<section class="ev-sec" id="ticket-info">%s%s</section><section class="ev-sec" id="buying">%s%s</section>%s') % (
-        h2(S.TICKET_TITLE), x1s(S.TICKETS), h2(S.BUYING_TITLE), x1s(S.BUYING), slot('panels', 'ev-panels'))
+        h2(S.TICKET_TITLE), x1s(S.TICKETS), h2(S.BUYING_TITLE), x1s(S.BUYING), pick_day() + slot('panels', 'ev-panels'))
+
+
+def pick_day():
+    """A heading over the live page's day picker, for a show with more than one day."""
+    return '<section class="ev-sec ev-picksec" id="pick">%s<p class="ev-note">%s</p></section>' % (h2(S.PICK_DAY[0]), esc(S.PICK_DAY[1])) if hasattr(S, 'PICK_DAY') else ''
 
 
 def body_tickets_many(v):
@@ -445,7 +450,7 @@ def body_sun_sea(v):
     haze = ''.join('<div class="x1b" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><p>%s</p></div></div>' % (c, svg(i), esc(n), esc(x)) for n, i, c, x in S.HAZE)
     return ('<section class="ev-sec ev-first">%s</section>'
             '<section class="ev-sec" id="sun">%s<p class="ev-note">Pick %s where you want to stand and the time. The dial shows where the sun will be and which way the shadows fall.</p>%s</section>'
-            + ('<section class="ev-sec">%s%s</section>' % (h2('The sun at each show'), slot('phShows')) if 'id="phShows"' in src else '') +
+            + ('<section class="ev-sec">%s%s</section>' % (h2('The sun at each show'), slot('phShows')) if 'id="phShows"' in src and getattr(S, 'SHOW_SUN', True) else '') +
             '<section class="ev-sec" id="light">%s<p class="ev-note">%s</p><div class="x1s two">%s</div></section>'
             '<section class="ev-sec" id="haze">%s<div class="x1s">%s</div></section>') % (
         ybox(getattr(S, 'LIGHT_LEAD', 'Shooting over the sea'), body='<p>%s</p>' % note_of('phCreative')), h2('Sun direction in 3D'), '' if hasattr(S, 'DAY_STRIP') else 'your day,', sun_map(), h2(getattr(S, 'LIGHT_TITLE', 'The sun at each spot')), esc(S.LIGHT_NOTE), spots, h2(getattr(S, 'HAZE_TITLE', 'Haze and glare')), haze)
