@@ -1,12 +1,13 @@
 # Show feature pages
 
-**Status (29 December 2026):** Duxford and Eastbourne are finished as private previews. Jack has approved starting Cosford. Nothing is live.
+**Status (29 December 2026):** Duxford, Eastbourne and Cosford are finished as private previews. Next is Shuttleworth, once Jack says so. Nothing is live.
 
 **Build folder:** /Users/jackskedge/airshow-pages-repo/previews/duxford-event-pages-src (its README.md explains the builder)
 **Backup:** GitHub branch `duxford-feature-pages` of jskedge1/airshow-pages, last commit made at handover. The main checkout is on `display-team-pages`, where this folder is untracked, so copy into a worktree of the backup branch to commit.
 **Private previews (Claude artifacts, owner only):**
 - Duxford: slug d7e0ec7f-00a4-48cc-aa0c-2b4bf91abaab, https://claude.ai/artifact/Tf9CnX6C5APBRSaTkvMPnJ
 - Eastbourne: slug e8a2cf0f-be55-4e1f-bce2-34b77cc2f111, https://claude.ai/artifact/VjAEKmFjMuTg84Xyj3F5kt
+- Cosford: slug 015d4425-7b60-43f7-a4df-098599a9b5e7, https://claude.ai/artifact/1AmjwnvE7FRmWXxd8hoRE6
 **Skills:** no-slop-web. Agents: airshow-researcher for facts, 3d-builder for 3D. Codex second check after a big change.
 
 ## How a show is made
@@ -20,22 +21,19 @@
 - Duxford: 26 pages. Eastbourne: 25 pages, with the 3D seafront (seafront-3d/, made in Blender) from the Western Lawns past the pier. Jack said the pier looks right.
 - Both: Next and Previous, new Accessibility, Weather, What to pack and Getting home pages, his AI pictures (photos/ai-*.webp, reusable), last way home board fixed in the previews.
 
-## Next steps
-1. Cosford, as a private preview (new artifact, private). See the order below.
-2. Then Shuttleworth, Headcorn, Little Gransden, Midlands, then Blackpool, Clacton, Southport, Ayr, Wales. RIAT is left out, it has its own guide.
+- Cosford: 25 pages, the model for a one day airfield show (show_cosford.py: TICKETS, BUYING, DAY_STRIP, PAGES, PACK). tools/work/stage-cf.py stages it.
 
-### Cosford
-1. Copy the live page: `git show origin/main:camping-layout/cosford.html > live-cosford.html`. Wix page: ukairshowguide.co.uk/cosfordairshow.
-2. Send airshow-researcher for official facts (cosfordairshow.co.uk first, then its ticket shop and the RAF Museum Midlands): 2027 date, tickets, parking, trains, access, rules, what is allowed, what is nearby. Say what is 2026 only and what isn't confirmed.
-3. List the live page's sections, photos, Get creative ideas and quick answers (they must match show_cosford.py exactly or the build stops).
-4. Photos: Jack's own, in /Volumes/Jacks Drive/Skedge Media/site/img/cosford-2023 to cosford-2026 and /Volumes/Jacks Drive/Airshows/RAF Cosford*. Match each photo to its title. No photo twice on a page.
-5. Write show_cosford.py, build, look at every page on computer and phone, run the tools, test in Wix, Codex check, make the private artifact, commit and push to the backup branch.
+## Next steps
+1. Shuttleworth, Headcorn, Little Gransden, Midlands, then Blackpool, Clacton, Southport, Ayr, Wales. Copy show_cosford.py for an airfield, show_eastbourne.py for a seafront.
+2. The Mac's disk was nearly full on 29 December 2026 (about 300 MB). Check `df -h /` first and clear up test browser folders as you go.
 
 ## Waiting for Jack (don't do without his yes)
 - Live Eastbourne page: pier advice, Bandstand seats, fireworks and the Saturday lunchtime plan are wrong there. He has been asked once and did not answer.
 - Live last way home board misses some last services, on every show page. Asked once.
 - Taking "last checked" dates off the whole live site (undate.py, 119 files). Asked once.
 - Putting either guide live. He should try the 3D seafront on his phone first.
+
+- Live Cosford page: the photographer day plan says the sun is behind you at 14:30 (it is about 15:40), and the walking plan gives the 2026 Newport Road closure as if it were for 2027.
 
 ## Gotchas
 - Never show a "last checked" date. British spelling, no dashes in text, Jack's first person voice, no photo captions, square corners. Transport look only for transport information.
