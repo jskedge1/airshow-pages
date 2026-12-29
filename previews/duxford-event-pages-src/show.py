@@ -1,7 +1,9 @@
 """Everything that belongs to this one show. To make another show's pages, copy this file and change it:
-build.py, event.css and event.js hold nothing about Duxford."""
+build.py, event.css and event.js are shared. The few steps only Duxford needs are marked DUX in build.py."""
 
 SHOW = 'Duxford Air Shows'
+PATH = 'duxfordairshows'   # the page's address on the Wix site
+PLACE = 'Duxford'
 SOURCE = 'previews/duxford-event-pages-src/live-duxford.html'  # a copy of the live page, only ever read
 OUTPUT = 'previews/duxford-event-pages.html'    # the preview, the only file the builder writes
 
@@ -171,6 +173,7 @@ CREATIVE = [('beech_pan', 0), ('trio', 2), ('cockpit', 3)]
 # exactly the number of times given. (old, new, times)
 _CHILD = 'with a Standard Adult ticket'
 REPLACEMENTS = [
+    ('The 132 is the only route that stops at the museum', 'The 132 is the only timetabled bus that stops at the museum', 1),
     # Child tickets: free only with a Standard Adult ticket.
     ('<b>Children</b><span>15 and under free at the Big Air Shows</span>', '<b>Children</b><span>15 and under free ' + _CHILD + ' at the Big Air Shows</span>', 1),
     ('<span>Big Air Shows, 15 and under<b>Free</b></span>', '<span>Big Air Shows, 15 and under, ' + _CHILD + '<b>Free</b></span>', 1),
@@ -265,7 +268,7 @@ CREATE_SHOWS = [
     ('summer', 'Summer Air Show', [
         "This one has the biggest mix, so you can come home with very different photos. I would go for blurred propellers on the warbirds, a frozen pass of anything fast, and close ups from the flightline walk.",
         "Flightline walk first thing, crowd line centre for the start of the flying at about 13:00, then the M11 end from about 15:00, when the sun has come round to your right.",
-        "Save two set ups on your camera before you leave home. 1/320 for propellers and 1/1250 for jets. Then it's one turn of the dial when the next aircraft is something completely different."]),
+        "Save two setups on your camera before you leave home. 1/320 for propellers and 1/1250 for jets. Then it's one turn of the dial when the next aircraft is something completely different."]),
     ('americans', 'The Americans', [
         "If there is a polished metal aircraft flying, that is the one I would wait for. It picks up the colour of the sky and the grass, and it looks different on every pass.",
         "I would try the fence by the airliners for taxi shots, as the aircraft pass side on. The sun is behind you there from about 14:25, which is much earlier than at crowd line centre, where it takes until about 15:45.",
@@ -300,9 +303,9 @@ CREATE_GROUPS = [
         ('Include the people', 'crowd', "Crews getting ready, families on blankets, a pilot walking out. Take a wide shot with the crowd in front and the aircraft behind, as it shows what the day felt like.", '1/250 at f/5.6 is a good place to start.'),
         ('Backlit shapes', 'backlit', "From late morning to about 13:30 the sun is in front of you. That is hard for normal photos, but great for silhouettes and smoke. Look for a clean shape against the bright sky, and keep the sun itself well outside the frame.", 'Exposure down one or two stops for a silhouette. Never point a long lens at the sun or look at it through the viewfinder.'),
     ]),
-    ('Light or heavy set up', [
+    ('Light or heavy setup', [
         ('Travelling light', 'light_kit', "One camera, a 100 to 400mm and a small standard zoom or your phone. It suits the train and shuttle, and you can move from the flightline to the centre and then the M11 end as the light changes.", 'Bring two spare batteries, two cards, a cloth and a rain cover, all in one backpack.'),
-        ('Heavy set up', 'heavy_kit', "Two cameras, with a 500 or 600mm on one and a 24 to 70mm or 70 to 200mm on the other. It's better by car. Pick one spot and stay put, as moving through a big crowd with it isn't fun.", 'Add a monopod, a double harness and a groundsheet for the bag.'),
+        ('Heavy setup', 'heavy_kit', "Two cameras, with a 500 or 600mm on one and a 24 to 70mm or 70 to 200mm on the other. It's better by car. Pick one spot and stay put, as moving through a big crowd with it isn't fun.", 'Add a monopod, a double harness and a groundsheet for the bag.'),
         ('Whatever you bring', 'trolley', "A folding chair, water, sun cream, ear defenders and a waterproof. Stepladders and stools aren't allowed at Duxford, even at the back, and bags are searched on the way in.", 'Back up your old photos, format your cards and charge everything the night before.'),
     ]),
 ]
@@ -371,3 +374,16 @@ STAY_TIPS = [
     ('Camping', 'tent', '#32B4AF', "Check the site takes your tent, caravan or motorhome, what time you can arrive, and if there's electric hook up. The small sites fill up first."),
     ('Check the distance', 'info', '#00A6E2', "The miles here are in a straight line from the museum, so the drive will be a bit further. Look at the route on a map before you book."),
 ]
+
+
+# ---------- what build.py and event.js need to know, so they can serve any show ----------
+CAL_TITLE = 'The 2027 calendar'
+CAL = {'page': 'tickets', 'to': 'calendar', 'pick': True}     # where the calendar boxes and the countdown lead
+TRAIN = ['Every train into Cambridge, with live times', 'Any changes on the way', 'The free shuttle you are likely to catch']
+FACTS = None   # colours and icons for Key places on Getting here. None is the Duxford set
+STAY_KINDS = [('Campsites', 'camp', '#32B4AF', 'Campsite'), ('Inns and local hotels', 'b&b', '#6950A1', 'Inn or local hotel'), ('Hotel chains', '.', '#D74949', 'Hotel chain')]
+SUN_END = '<section class="ph-sec" id="phShows"'
+IDEAS = 5
+INSIDE_TITLE, MUSEUM_NOTE_TITLE, WEEKEND_TITLE = "What's inside", 'Check before you go round', 'Make a weekend of it'
+IMPORTANT_LINK, ACCESS_SMALL_TITLE = 'IWM advice for on the day', 'At the smaller shows'
+D3_TITLE, D3_HEAD, D3_ALT = 'Duxford in 3D', 'Stand on the crowd line', 'Duxford in the 3D view, with airliners, stalls and the crowd beside the runway'

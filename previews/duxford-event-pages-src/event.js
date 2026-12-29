@@ -104,15 +104,15 @@
     var list = D.getElementById('evDates');
     if (list && window.SW_SHOWS) window.SW_SHOWS.forEach(function (s) {
       var li = D.createElement('li'), a = D.createElement('a');
-      a.href = '#calendar'; a.setAttribute('data-evpage', 'tickets'); a.setAttribute('data-evpage-to', 'calendar');
+      a.href = '#' + (DATA.cal.to || DATA.cal.page); a.setAttribute('data-evpage', DATA.cal.page); if (DATA.cal.to) a.setAttribute('data-evpage-to', DATA.cal.to);
       /* site part X2: navy title bar, coloured line, grey body, lifts when you point at it */
       li.style.setProperty('--op', s.big ? '#D74949' : ['evening', 'finale'].indexOf(s.id) > -1 ? '#6950A1' : '#32B4AF');
       a.className = 'x2';
       a.innerHTML = '<span class="x2-h"><strong></strong>' + DATA.icons.arrow + '</span><b></b><span class="x2-p"></span>';
-      $('strong', a).textContent = s.event; $('b', a).textContent = s.day; $('.x2-p', a).textContent = s.price || '';
+      $('strong', a).textContent = s.event; $('b', a).textContent = s.day; $('.x2-p', a).textContent = (DATA.cal.lines || {})[s.id] || s.price || '';
       li.appendChild(a); list.appendChild(li);
     });
-    if (list && list.children.length) {  /* the eighth box: help to choose */
+    if (list && list.children.length && DATA.cal.pick) {  /* the eighth box: help to choose */
       var pick = D.createElement('li'); pick.className = 'ev-pickli';
       pick.innerHTML = '<a class="x2" href="#pick" data-evpage="tickets" data-evpage-to="pick"><span class="x2-h"><strong>Not sure which one?</strong>' + DATA.icons.arrow + '</span><b>Pick your show</b><span class="x2-p">Answer four quick questions and I will suggest one.</span></a>';
       list.appendChild(pick);
@@ -123,8 +123,10 @@
     gettingHere();
     tidy();
     stay();
-    if (window.innerWidth <= 640) $$('.acd').forEach(function (d) { d.open = false; });
-    else $$('.acd summary').forEach(function (s) { s.tabIndex = -1; });
+    /* tap to open on a phone, always open on anything wider, also when the screen turns */
+    var small = window.matchMedia('(max-width:640px)');
+    function boxes() { $$('.acd').forEach(function (d) { d.open = !small.matches; $('summary', d).tabIndex = small.matches ? 0 : -1; }); }
+    boxes(); if (small.addEventListener) small.addEventListener('change', boxes);
     calculator();
     emptyLineup();
   }
@@ -135,7 +137,7 @@
     var box = D.getElementById('evCount'), list = window.SW_SHOWS || []; if (!box) return;
     var num = function (s) { var p = s.split('-'); return Date.UTC(+p[0], p[1] - 1, +p[2]) / 864e5; };
     var today = num(iso || new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()));
-    var s = list.filter(function (x) { return !x.tbc && num(x.iso) + (x.days || 1) - 1 >= today; })[0];
+    var s = list.filter(function (x) { return (!x.tbc || DATA.cal.tbc) && num(x.iso) + (x.days || 1) - 1 >= today; })[0];
     box.hidden = !s; if (!s) return;
     var n = num(s.iso) - today;
     $('.ev-count-n b', box).textContent = n > 0 ? n : 'Today';
@@ -175,19 +177,19 @@
     function keep() { $$('.gh-bar,.gh-c1,.gh-cb', T).forEach(function (b) { b.setAttribute('data-jks', '1'); }); }
     var facts = $('.gt-facts', T);
     if (facts) swap(facts, [head('Key places', '', 'pin', '#32B4AF'), row('n5', $$('dl>div', facts).map(function (f, i) {
-      var k = [['#32B4AF', 'pin'], ['#32B4AF', 'pin'], ['#00703C', 'arrow', '#fff'], ['#1F4FA0', 'P', '#fff'], ['#6950A1', 'swap', '#fff']][i] || ['#32B4AF', 'pin'];
+      var k = (DATA.facts || [['#32B4AF', 'pin'], ['#32B4AF', 'pin'], ['#00703C', 'arrow', '#fff'], ['#1F4FA0', 'P', '#fff'], ['#6950A1', 'swap', '#fff']])[i] || ['#32B4AF', 'pin'];
       return x1(txt($('dt', f)), '<b>' + esc(txt($('dd', f))) + '</b>', k[0], k[1], k[2]);
     }))]);
 
     var banner = $('.rail-banner', T);
-    if (banner && facts) { swap(facts, [row('n2 gh-tiles', P.tiles.map(function (p) {
+    if ((banner || P.tiles) && facts) { swap(facts, [row('n2 gh-tiles', P.tiles.map(function (p) {
       var old = $('.gt-hero [data-topic="' + p.topic + '"]', T), b = D.createElement('button');
       b.type = 'button'; b.className = 'gh-c1'; b.style.setProperty('--op', p.col);
       b.innerHTML = '<span class="gh-ph"><img alt="" loading="lazy" decoding="async"></span><span class="gh-cb"><span><b></b><small></small></span><i aria-hidden="true">' + I.arrow + '</i></span>';
       $('img', b).src = p.src; $('img', b).alt = p.alt; $('img', b).style.objectPosition = p.pos; if (p.zoom) { $('img', b).style.transformOrigin = p.pos; $('img', b).style.transform = 'scale(' + p.zoom + ')'; }
       $('b', b).textContent = p.title; $('small', b).textContent = p.line;
       b.addEventListener('click', function () { if (old) old.click(); setTimeout(function () { var x = D.getElementById('explore'); if (x) jump(x, false); }, 120); }); return b;
-    }))]); banner.style.setProperty('display', 'none', 'important'); }
+    }))]); if (banner) banner.style.setProperty('display', 'none', 'important'); }
 
     /* By bus, Routes: the three local buses in the transport box, a navy bar with the bus square and a row for each route.
        The explorer draws this part again on every tap, so it is watched */
@@ -211,7 +213,7 @@
       $$('.tr-box', ex).forEach(function (old) {
         var a = $('a.tr-btn', old); if (old.evTr || !a || !/Train route map/.test(old.textContent)) return; old.evTr = true;
         var box = el('gh-bus gh-tr', '<div class="gh-bus-h" data-jks="1"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 20l2-4M16 20l-2-4M9 13h.01M15 13h.01"/></svg></span><div role="heading" aria-level="5">Train route map</div></div>'
-          + '<div class="gh-tr-b"><div><strong>Find your train to Duxford</strong><p>Pick your station and I will show you the way.</p><ul><li>Every train into Cambridge, with live times</li><li>Any changes on the way</li><li>The free shuttle you are likely to catch</li></ul></div><a target="_top">Plan my train' + I.arrow + '</a></div><p class="gh-tr-n">These are winter times. The summer ones will be different, so please check before you travel.</p>');
+          + '<div class="gh-tr-b"><div><strong>Find your train to ' + DATA.place + '</strong><p>Pick your station and I will show you the way.</p><ul>' + DATA.train.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><a target="_top">Plan my train' + I.arrow + '</a></div><p class="gh-tr-n">These are winter times. The summer ones will be different, so please check before you travel.</p>');
         $('a', box).href = a.href;
         old.parentNode.insertBefore(box, old); old.style.setProperty('display', 'none', 'important');
       });
@@ -234,11 +236,11 @@
     var ck = D.getElementById('cpk');
     if (ck) {
       swap($('.cpk-head', ck), [head(txt($('#cpkTitle', ck)), txt($('.cpk-head p', ck)), 'pin', '#1F4FA0')]);
-      swap($('.cpk-board', ck), [row('n2 odd', $$('.cpk-r', ck).map(function (r) {
+      if ($('.cpk-board', ck)) swap($('.cpk-board', ck), [row('n2 odd', $$('.cpk-r', ck).map(function (r) {
         var c = (r.getAttribute('style') || '').match(/--c:\s*(#\w+)/), col = c && c[1] !== '#13293C' ? c[1] : '#C6C6C6';
         return x1(txt($('.cpk-n', r)), '<p>' + esc(txt($('.cpk-v', r))) + '</p>', col, 'P', /2BA84A|32B4AF|00A6E2|C6C6C6/i.test(col) ? '#0E2131' : '#fff');
       }))]);
-      swap($('.cpk-grid', ck), [row('n3', $$('.cpk-box', ck).map(function (b, i) {
+      if ($('.cpk-grid', ck)) swap($('.cpk-grid', ck), [row('n3', $$('.cpk-box', ck).map(function (b, i) {
         var s = $('small', b);
         return x2(txt($('h4', b)), '<p>' + esc(txt($('p', b))) + '</p><dl>' + $$('.cpk-t>div', b).map(function (r) { return '<div><dt>' + esc(txt($('span', r))) + '</dt><dd>' + esc(txt($('b', r))) + '</dd></div>'; }).join('') + '</dl>' + (s ? '<p class="sm">' + s.innerHTML + '</p>' : ''), ['#32B4AF', '#6950A1', '#00A6E2'][i]);
       }))]);
@@ -308,7 +310,7 @@
     P.start = next ? list.indexOf(next) : 0;
     creative((next || list[0]).id);
     $$('[data-sunmap]').forEach(function (b) { window.SunMap.make(b, P); });
-    watchMap(P);
+    watchMap(P); spotMap(P);
   }
 
   /* Where to watch: the same eight photo points, on the 3D airfield in place of the drawing. The drawing stays hidden,
@@ -331,21 +333,38 @@
     }).observe(grid, { attributes: true, attributeFilter: ['class'], subtree: true });
   }
 
+  /* shows with no photo point map of their own: numbered pins on the 3D picture, joined to the boxes under it */
+  function spotMap(P) {
+    var box = $('#spotMap'); if (!box || !P.watch) return;
+    var Q = {}; for (var k in P) Q[k] = P[k]; for (k in P.watch) Q[k] = P.watch[k];
+    var small = window.matchMedia('(max-width:640px)'), cur = '1';  /* on a phone only the chosen box is open */
+    function mark(n) {
+      cur = n; $$('.sp').forEach(function (c) {
+        var on = c.getAttribute('data-n') === n, b = $('button', c); c.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+        if (small.matches) b.setAttribute('aria-expanded', String(on)); else b.removeAttribute('aria-expanded');
+      });
+    }
+    mark(cur); if (small.addEventListener) small.addEventListener('change', function () { mark(cur); });
+    Q.onpick = mark; window.SunMap.make(box, Q);
+    $$('.sp button').forEach(function (b) { b.addEventListener('click', function () { var n = b.parentNode.getAttribute('data-n'); box.sm.pick(n, false); mark(n); }); });
+  }
+
   /* Where to stay: the same places as one list, nearest first, that you can narrow down */
   function stay() {
     var old = D.getElementById('stayGroups'); if (!old) return;
-    var KIND = [['Campsites', /camp/i, '#32B4AF'], ['Inns and local hotels', /b&b/i, '#6950A1'], ['Hotel chains', /./, '#D74949']], items = [];
+    var KIND = DATA.stay.map(function (k) { return [k[0], new RegExp(k[1], 'i'), k[2], k[3]]; }), items = [];
     $$('.stay-group', old).forEach(function (g) {
       var h = $('h3', g).textContent, k = KIND.filter(function (x) { return x[1].test(h); })[0];
       $$('li', g).forEach(function (li) {
-        var s = $('span', li).textContent, m = s.match(/([\d.]+) miles?/), a = $('a', li); if (!m) return;
+        var s = $('span', li).textContent, m = s.match(/([\d.]+) miles?/) || { index: s.length, 0: '' }, a = $('a', li); if (!a) return;
         var where = s.slice(0, m.index).replace(/,\s*$/, ''), more = s.slice(m.index + m[0].length).replace(/^,\s*/, '');
         if (more && where.toLowerCase().indexOf(more.toLowerCase()) > -1) more = '';
-        items.push({ n: $('b', li).textContent, w: where, more: more, d: +m[1], k: k, u: a.href, s: a.textContent.replace(/[^\w.]+$/, '').trim() });
+        items.push({ n: $('b', li).textContent, w: where, more: more, d: m[1] ? +m[1] : null, k: k, u: a.href, s: a.textContent.replace(/[^\w.]+$/, '').trim() });
       });
     });
     if (!items.length || items.length !== $$('li', old).length) return;   /* anything unexpected: leave the live list as it is */
-    items.sort(function (a, b) { return a.d - b.d; });
+    var miles = items.every(function (x) { return x.d != null; });  /* some shows list addresses, not distances */
+    if (miles) items.sort(function (a, b) { return a.d - b.d; });
     var box = D.createElement('div'); box.className = 'st'; box.id = 'stayFind';
     box.innerHTML = '<h2>Find a place</h2><div class="st-f"><div role="group" aria-label="Type of place"><b>What are you after?</b><span class="st-k"></span></div><div role="group" aria-label="Distance"><b>How far away?</b><span class="st-m"></span></div></div><p class="st-n" role="status"></p><ul class="st-l"></ul>';
     var kind = '', max = 99;
@@ -356,13 +375,14 @@
     items.forEach(function (x) {
       var li = D.createElement('li'); li.style.setProperty('--op', x.k[2]); x.li = li;
       li.innerHTML = '<div class="st-h" data-jks="1"><strong></strong></div><div class="st-b"><p class="st-d"><b></b> miles</p><p class="st-w"><b></b><span></span></p><small></small><a target="_blank" rel="noopener">Check availability' + DATA.icons.out + '</a></div>';
-      $('strong', li).textContent = x.n; $('.st-d b', li).textContent = x.d; $('.st-w b', li).textContent = x.w; $('.st-w span', li).textContent = x.more; $('small', li).textContent = x.k[0].replace(/s$/, '').replace('Inns and local hotel', 'Inn or local hotel') + ', opens ' + x.s;
+      $('strong', li).textContent = x.n; if (x.d == null) { $('.st-d', li).remove(); $('.st-b', li).classList.add('nod'); } else $('.st-d b', li).textContent = x.d; $('.st-w b', li).textContent = x.w; $('.st-w span', li).textContent = x.more; $('small', li).textContent = x.k[3] + ', opens ' + x.s;
       $('a', li).href = x.u; $('a', li).setAttribute('aria-label', 'Check availability at ' + x.n + ', opens ' + x.s + ' in a new tab'); $('.st-l', box).appendChild(li);
     });
     function draw() {
-      var n = 0; items.forEach(function (x) { var on = (!kind || x.k[0] === kind) && x.d <= max; x.li.hidden = !on; if (on) n++; });
-      $('.st-n', box).textContent = n ? n + (n === 1 ? ' place' : ' places') + ', nearest first' : 'Nothing on my list fits that. Try a wider distance.';
+      var n = 0; items.forEach(function (x) { var on = (!kind || x.k[0] === kind) && (!miles || x.d <= max); x.li.hidden = !on; if (on) n++; });
+      $('.st-n', box).textContent = n ? n + (n === 1 ? ' place' : ' places') + (miles ? ', nearest first' : '') : 'Nothing on my list fits that. Try a wider distance.';
     }
+    if (!miles) $('.st-m', box).parentNode.remove();
     draw(); old.parentNode.insertBefore(box, old); old.style.setProperty('display', 'none', 'important');
   }
 
@@ -381,6 +401,7 @@
 
   /* Get creative: the first three cards change with the show */
   function creative(id) {
+    if (!$('[data-cr="' + id + '"]')) return;  /* some shows pick by the light, not the date */
     $$('[data-cr]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cr') === id)); });
     $$('[data-crt]').forEach(function (p) { p.hidden = p.getAttribute('data-crt') !== id; });
   }
@@ -401,7 +422,7 @@
     set(); [n, g].forEach(function (x) { new MutationObserver(set).observe(x, { childList: true, characterData: true, subtree: true }); });
     /* the page draws the show buttons again on every choice, so keep the keyboard on the one you picked */
     var s = D.getElementById('luShows');
-    s.addEventListener('click', function () { setTimeout(function () { var b = $('[aria-pressed=true]', s); if (b && !s.contains(D.activeElement)) b.focus({ preventScroll: true }); }, 0); });
+    if (s) s.addEventListener('click', function () { setTimeout(function () { var b = $('[aria-pressed=true]', s); if (b && !s.contains(D.activeElement)) b.focus({ preventScroll: true }); }, 0); });
   }
 
   /* the settings calculator: a short copy of the answer stays in view beside the choices on a phone */

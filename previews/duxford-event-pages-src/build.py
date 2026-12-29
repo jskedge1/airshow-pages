@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Builds the preview of the redesigned show pages from the live page.
 
-    python3 previews/duxford-event-pages-src/build.py
+    python3 previews/duxford-event-pages-src/build.py            Duxford
+    python3 previews/duxford-event-pages-src/build.py eastbourne  another show, from show_eastbourne.py
 
 Reads the live page named in show.py (never writes to it), keeps every section and tool in it, and puts them inside
 the new page layout. Content is moved, not retyped. It will only write to previews/duxford-event-pages.html."""
@@ -9,7 +10,10 @@ import base64, html, json, os, re, subprocess, sys, tempfile
 
 sys.dont_write_bytecode = True
 
-import show as S
+import importlib
+NAME = next((a for a in sys.argv[1:] if a.isalpha()), 'duxford')
+S = importlib.import_module('show' if NAME == 'duxford' else 'show_' + NAME)
+DUX = NAME == 'duxford'
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -19,7 +23,7 @@ if WIX:
     S.SITE_HEADER = False
     S.OUTPUT = S.OUTPUT.replace('.html', '-wix.html')
 OUT = os.path.join(ROOT, S.OUTPUT)
-ALLOWED = [os.path.join(ROOT, 'previews', n) for n in ('duxford-event-pages.html', 'duxford-event-pages-wix.html')]
+ALLOWED = [os.path.join(ROOT, 'previews', n) for n in (NAME + '-event-pages.html', NAME + '-event-pages-wix.html')]
 # a link standing in for the preview could point at the live page, so that is refused too
 if os.path.normpath(OUT) not in ALLOWED or os.path.islink(OUT) or os.path.realpath(OUT) == os.path.realpath(os.path.join(ROOT, S.SOURCE)):
     raise SystemExit('Refusing to write to %s. This builder only writes the preview.' % OUT)
@@ -266,18 +270,22 @@ def sun_map():
 
 def box_3d():
     """Duxford in 3D on Photography: the picture box, then an info box on what it is, who it's for and what it does."""
-    pic = base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'duxford-3d.webp'), 'rb').read()).decode()
+    pic = base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), NAME + '-3d.webp'), 'rb').read()).decode()
     feats = ''.join('<li>%s<span><b>%s</b>%s</span></li>' % (svg(i), esc(t), esc(x)) for i, t, x in S.D3_FEATURES)
-    return ('<section class="ev-sec" id="duxford3d">%s<a class="ev-3d" %s><span class="ev-3d-p"><img src="data:image/webp;base64,%s" width="1280" height="840" '
-            'alt="Duxford in the 3D view, with airliners, stalls and the crowd beside the runway" loading="lazy" decoding="async"></span>'
-            '<span class="ev-3d-t"><strong>Stand on the crowd line</strong><span>%s</span><b>Open Duxford in 3D%s</b></span></a>'
+    return ('<section class="ev-sec" id="%s">%s<a class="ev-3d" %s><span class="ev-3d-p"><img src="data:image/webp;base64,%s" width="1280" height="840" '
+            'alt="%s" loading="lazy" decoding="async"></span>'
+            '<span class="ev-3d-t"><strong>%s</strong><span>%s</span><b>Open %s%s</b></span></a>'
             '<div class="x1b d3i" style="--op:#F2B233"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b">'
             '<div class="d3i-t"><div><h4>What it is</h4><p>%s</p></div><div><h4>Who it is for</h4><p>%s</p></div></div><h4>Key features</h4><ul>%s</ul><p class="d3i-n">%s</p></div></div></section>') % (
-        h2('Duxford in 3D'), link(S.SUN_LINK), pic, esc(S.D3_LINE), svg('out'), svg('info'), esc('About Duxford in 3D'), esc(S.D3_WHAT), esc(S.D3_WHO), feats, esc(S.D3_NOTE))
+        'duxford3d' if DUX else 'show3d', h2(S.D3_TITLE), link(S.SUN_LINK), pic, esc(S.D3_ALT), esc(S.D3_HEAD), esc(S.D3_LINE), esc(S.D3_TITLE), svg('out'), svg('info'), esc('About ' + S.D3_TITLE), esc(S.D3_WHAT), esc(S.D3_WHO), feats, esc(S.D3_NOTE))
 
 
 def feature():
     """His own words about the flightline walk, beside his photo."""
+    if not DUX:
+        f = S.FEATURE
+        return '<section class="ev-sec"><div class="ev-feat"><div class="ev-ph">%s</div><div class="ev-feat-t">%s%s%s</div></div></section>' % (
+            img(f['photo'], 'overview'), h2(f['title']), ''.join('<p>%s</p>' % (esc(x) if n else '<b>%s</b>' % esc(x)) for n, x in enumerate(f['words'])), button(f['button'], f['page'], f.get('to'), red=True))
     m = re.search(r'<p class="ev-lead">(.*?)</p><p>(.*?)</p>', intro_for(VIEW['flightline-walk']), re.S)
     return ('<section class="ev-sec"><div class="ev-feat"><div class="ev-ph">%s</div><div class="ev-feat-t">%s<p><b>%s</b></p><p>%s</p><p>It runs on the mornings of the Summer and Battle of Britain Air Shows.</p>%s</div></div></section>') % (
         img('chipmunk', 'overview'), h2("Don't miss the flightline walk"), m.group(1), m.group(2), button('See how it works', 'flightline-walk', red=True))
@@ -302,9 +310,9 @@ def faqs():
 
 def body_overview(v):
     tiles = ''.join(page_tile('overview', x['id']) for x in S.VIEWS if not x.get('parent') and x['id'] != 'overview')
-    return ('<section class="ev-sec">%s<div class="ev-tiles n4">%s</div></section>%s'
+    return ('<section class="ev-sec">%s<div class="ev-tiles n4%s">%s</div></section>%s'
             '<section class="ev-sec">%s<ol class="ev-dates" id="evDates"></ol></section>%s%s%s%s%s') % (
-        h2('Plan your visit'), tiles, '', h2('The 2027 calendar'), feature(), hubs('overview'), roll(), faqs(), slot('panels', 'ev-panels'))
+        h2('Plan your visit'), ' by3' if tiles.count('<a ') % 3 == 0 else '', tiles, '', h2(S.CAL_TITLE), feature(), hubs('overview'), roll(), faqs(), slot('panels', 'ev-panels'))
 
 
 def body_tickets(v):
@@ -320,17 +328,20 @@ def body_tickets(v):
 
 
 def body_things(v):
-    m = re.search(r'<h3[^>]*>The museum</h3>(.*?)</div>', panel_html('overview'), re.S)
-    if not m:
-        raise SystemExit('Museum words not found')
-    ps = re.findall(r'<p[^>]*>.*?</p>', m.group(1), re.S)
+    if DUX:
+        m = re.search(r'<h3[^>]*>The museum</h3>(.*?)</div>', panel_html('overview'), re.S)
+        if not m:
+            raise SystemExit('Museum words not found')
+        lead = ybox('The museum', body=''.join(re.findall(r'<p[^>]*>.*?</p>', m.group(1), re.S)))
+    else:
+        lead = ybox(S.THINGS_LEAD[0], body=''.join('<p>%s</p>' % x for x in S.THINGS_LEAD[1:]))
     boxes = ''.join('<div class="x1b" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><p>%s</p></div></div>' % (
         c, svg(i), esc(t), esc(x)) for t, i, c, x in S.MUSEUM)
     near = ''.join('<a %s>%s<span><b>%s</b><small>%s</small></span><i aria-hidden="true">%s</i></a>' % (link(u), svg(i), esc(t), esc(x), svg('out')) for t, i, x, u in S.NEARBY)
     return ('<section class="ev-sec ev-first" id="museum">%s</section><section class="ev-sec" id="inside">%s<div class="x1s">%s</div><div class="ev-gap">%s</div></section>%s'
             '<section class="ev-sec" id="weekend">%s<p class="ev-note">%s</p><div class="ev-plan two">%s</div></section>') % (
-        ybox('The museum', body=''.join(ps)), h2("What's inside"), boxes, ybox('Check before you go round', body='<p>%s</p>' % S.MUSEUM_NOTE),
-        hubs('things-to-do'), h2('Make a weekend of it'), esc(S.NEARBY_NOTE), near)
+        lead, h2(S.INSIDE_TITLE), boxes, ybox(S.MUSEUM_NOTE_TITLE, body='<p>%s</p>' % S.MUSEUM_NOTE),
+        hubs('things-to-do'), h2(S.WEEKEND_TITLE), esc(S.NEARBY_NOTE), near)
 
 
 def photo_part(pid):
@@ -345,21 +356,47 @@ def note_of(pid):
 
 def body_photo(v):
     ideas = re.findall(r'<li>(.*?)</li>', photo_part('phCreative'), re.S)
-    if len(ideas) != 5:
-        raise SystemExit('Get creative: expected 5 ideas, found %d' % len(ideas))
+    if len(ideas) != S.IDEAS:
+        raise SystemExit('Get creative: expected %d ideas, found %d' % (S.IDEAS, len(ideas)))
     words = lambda x: ideas[x] if isinstance(x, int) else esc(x)
 
     def card(title, photo, inner, h='h4'):
         return '<div class="ev-idea"><div class="ev-ph">%s</div><%s>%s</%s>%s</div>' % (img(photo, v['id']), h, esc(title), h, inner)
     chips = ''.join('<button type="button" data-cr="%s" aria-pressed="%s">%s</button>' % (k, 'false' if j else 'true', esc(n)) for j, (k, n, _) in enumerate(S.CREATE_SHOWS))
     first = ''.join(card(t, p, ''.join('<p data-crt="%s"%s>%s</p>' % (k, ' hidden' if n else '', words(x[i])) for n, (k, _, x) in enumerate(S.CREATE_SHOWS)), 'h3') for i, (t, p) in enumerate(S.CREATE_CARDS))
-    rows = ('<div class="ev-crs" role="group" aria-label="Choose your show">%s</div><div class="ev-ideas" id="crShow" aria-live="polite">%s</div>' % (chips, first)
+    rows = ('<div class="ev-crs" role="group" aria-label="%s">%s</div><div class="ev-ideas" id="crShow" aria-live="polite">%s</div>' % (esc(getattr(S, 'CREATE_LABEL', 'Choose your show')), chips, first)
             + ''.join('<h3>%s</h3><div class="ev-ideas">%s</div>' % (esc(g), ''.join(card(t, p, '<p>%s</p><p class="ev-set"><b>%s</b> %s</p>' % (words(x), 'Pack' if g.startswith('Light') else 'Settings', esc(s))) for t, p, x, s in cards)) for g, cards in S.CREATE_GROUPS)
             + '<p><a class="ev-more" %s>Work out your own settings%s</a> &nbsp; <a class="ev-more" %s>Tick off your kit list%s</a></p>' % (link('camera-settings'), svg('arrow'), link('kit-and-checklists'), svg('arrow')))
-    dial = ('<section class="ev-sec" id="sunDial">%s<p class="ev-note">Pick your show, where you want to stand and the time of day. The dial shows where the sun will be and which way the shadows fall.</p>%s</section>') % (
-        h2('Where the sun will be'), sun_map())
+    dial = ('<section class="ev-sec" id="sunDial">%s<p class="ev-note">Pick your %s, where you want to stand and the time. The dial shows where the sun will be and which way the shadows fall.</p>%s</section>') % (
+        h2('Where the sun will be'), 'show' if DUX else 'day', sun_map())
     return dial + box_3d() + '%s<section class="ev-sec" id="creative">%s<p class="ev-note">%s</p>%s</section>%s' % (
         hubs('photography'), h2('Get creative'), esc(S.CREATE_NOTE), rows, slot('panels', 'ev-photo-rest'))
+
+
+def body_sun_sea(v):
+    """Sun and light at a seafront show: the dial, when the sun comes round at each spot, and what the sea does to the light."""
+    spots = ''.join('<div class="x1b lt" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><dl><div><dt>Into the sun</dt><dd>%s</dd></div>'
+                    '<div><dt>Side light</dt><dd>%s</dd></div><div><dt>Sun behind you</dt><dd>%s</dd></div></dl></div></div>' % (c, svg('sun'), esc(n), esc(a), esc(b), esc(d)) for n, c, a, b, d in S.LIGHT)
+    haze = ''.join('<div class="x1b" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><p>%s</p></div></div>' % (c, svg(i), esc(n), esc(x)) for n, i, c, x in S.HAZE)
+    return ('<section class="ev-sec ev-first">%s</section>'
+            '<section class="ev-sec" id="sun">%s<p class="ev-note">Pick your day, where you want to stand and the time. The dial shows where the sun will be and which way the shadows fall.</p>%s</section>'
+            '<section class="ev-sec" id="light">%s<p class="ev-note">%s</p><div class="x1s two">%s</div></section>'
+            '<section class="ev-sec" id="haze">%s<div class="x1s">%s</div></section>') % (
+        ybox('Shooting over the sea', body='<p>%s</p>' % note_of('phCreative')), h2('Sun direction in 3D'), sun_map(), h2('The sun at each spot'), esc(S.LIGHT_NOTE), spots, h2('Haze and glare'), haze)
+
+
+def body_days(v):
+    """The four days of a free show, then the live page's stay planner."""
+    boxes = ''.join('<div class="x1b" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><p>%s</p></div></div>' % (c, svg(i), esc(n), esc(x)) for n, i, c, x in S.DAYS)
+    return '<section class="ev-sec" id="pick">%s<div class="x1s two">%s</div></section><section class="ev-sec" id="plan">%s</section>%s' % (h2('Which day to pick'), boxes, h2('Plan your stay'), slot('panels', 'ev-panels'))
+
+
+def body_watch(v):
+    """Where to watch, then the photo points on the 3D picture. event.js joins the pins to the boxes."""
+    cards = ''.join('<li class="x1b sp%s" style="--op:#32B4AF" data-n="%s"><button type="button" class="xb-h" aria-pressed="%s" aria-controls="spb%s"><span class="xb-i" aria-hidden="true">%s</span><span class="sp-n">%s</span></button>'
+                    '<div class="xb-b" id="spb%s"><p>%s</p><p><b>My tip.</b> %s</p></div></li>' % ('' if i else ' on', n, 'false' if i else 'true', n, n, esc(name), n, esc(get), esc(tip)) for i, (n, name, get, tip) in enumerate(S.SPOTS))
+    return slot('panels', 'ev-panels') + '<section class="ev-sec" id="photoMap">%s<p class="ev-note">%s</p><div class="smap" id="spotMap"></div><p class="pm3-n">%s</p><ul class="x1s sps">%s</ul></section>' % (
+        h2(S.SPOTS_TITLE), esc(S.SPOTS_LINE), esc(S.SPOTS_FAR), cards)
 
 
 def body_sun(v):
@@ -393,6 +430,10 @@ def body_kit(v):
 
 BODY = {'overview': body_overview, 'tickets': body_tickets, 'things-to-do': body_things, 'photography': body_photo,
         'sun-and-light': body_sun, 'camera-settings': body_camera, 'kit-and-checklists': body_kit}
+if not DUX:
+    BODY['sun-and-light'] = body_sun_sea
+    BODY['where-to-watch'] = body_watch
+    BODY['your-days'] = body_days
 
 
 def tap_boxes(items):
@@ -401,8 +442,8 @@ def tap_boxes(items):
 
 
 def important():
-    return '<section class="ev-sec" id="important">%s<p class="ev-note">%s</p><div class="x1s">%s</div><p class="ac-l"><a class="ev-more" %s>IWM advice for on the day%s</a><a class="ev-more" %s>Everything you can and can\'t bring%s</a></p></section>' % (
-        h2('Important information'), esc(S.IMPORTANT_NOTE), tap_boxes(S.IMPORTANT), link(S.IMPORTANT_URL), svg('out'), link('food-and-facilities', 'gtk'), svg('arrow'))
+    return '<section class="ev-sec" id="important">%s<p class="ev-note">%s</p><div class="x1s">%s</div><p class="ac-l"><a class="ev-more" %s>%s%s</a><a class="ev-more" %s>Everything you can and can\'t bring%s</a></p></section>' % (
+        h2('Important information'), esc(S.IMPORTANT_NOTE), tap_boxes(S.IMPORTANT), link(S.IMPORTANT_URL), esc(S.IMPORTANT_LINK), svg('out'), link('food-and-facilities', 'gtk'), svg('arrow'))
 
 
 def access():
@@ -411,7 +452,7 @@ def access():
         c, svg(i), esc(t), esc(x)) for t, i, c, x in S.ACCESS)
     links = ''.join('<a class="ev-more" %s>%s%s</a>' % (link(u), esc(t), svg('out')) for t, u in S.ACCESS_LINKS)
     return '<section class="ev-sec" id="accessibility">%s<p class="ev-note">%s</p><div class="x1s">%s</div><div class="ev-gap">%s</div><p class="ac-l">%s</p></section>' % (
-        h2('Accessibility and needs'), esc(S.ACCESS_NOTE), boxes, ybox('At the smaller shows', body='<p>%s</p>' % esc(S.ACCESS_SMALL)), links)
+        h2('Accessibility and needs'), esc(S.ACCESS_NOTE), boxes, ybox(S.ACCESS_SMALL_TITLE, body='<p>%s</p>' % esc(S.ACCESS_SMALL)), links)
 
 
 def back(v):
@@ -424,7 +465,7 @@ def back(v):
 def countdown():
     return ('<section class="ev-count" id="evCount" aria-label="Next show" hidden><div class="ev-wrap">'
             '<p class="ev-count-n"><b></b><span></span></p><p class="ev-count-s"><span></span><strong></strong><em></em></p>'
-            '<a href="#calendar" data-evpage="tickets" data-evpage-to="calendar">Show details%s</a></div></section>') % svg('arrow')
+            '<a %s>Show details%s</a></div></section>') % (link(S.CAL['page'], S.CAL.get('to')), svg('arrow'))
 
 
 def view_html(v, first):
@@ -520,12 +561,12 @@ footer = ('<footer class="ev-ft"><div class="ev-wrap"><div><h2>Useful links</h2>
 
 # ---------- put it together ----------
 # the old sun path widget goes: the new sun page takes its place. The table of times under it is drawn elsewhere and stays.
-a, b = between(page, '<div class="sun-embed reveal" id="phSun">', '<section class="ph-sec" id="phShows"', 'sun path widget')
+a, b = between(page, '<div class="sun-embed reveal" id="phSun">', S.SUN_END, 'sun path widget')
 page = page[:a] + page[b:]
 a, b = between(page, '<section class="ph-sec" id="phCreative"', '<section class="ph-sec" id="phCalc"', 'Get creative')
 page = page[:a] + page[b:]
 
-data = {'show': S.SHOW, 'gh': S.GETTING_HERE, 'gone': {} if S.KEEP_REMOVED else S.REMOVED_PANELS, 'icons': {k: svg(k) for k in ICON}, 'views': [{k: v.get(k) for k in ('id', 'title', 'parent', 'panels', 'nav')} for v in S.VIEWS]}
+data = {'show': S.SHOW, 'cal': S.CAL, 'place': S.PLACE, 'train': S.TRAIN, 'facts': S.FACTS, 'stay': S.STAY_KINDS, 'gh': S.GETTING_HERE, 'gone': {} if S.KEEP_REMOVED else S.REMOVED_PANELS, 'icons': {k: svg(k) for k in ICON}, 'views': [{k: v.get(k) for k in ('id', 'title', 'parent', 'panels', 'nav')} for v in S.VIEWS]}
 boot, main_js = read(HERE, 'event.js').split('/* ===== SPLIT ===== */')
 sun = json.loads(read(HERE, 'sun-map/%s.json' % S.SUN_MAP))
 sun.update(img='duxford-event-pages-src/sun-map/%s-' % S.SUN_MAP, url=S.SUN_LINK)
@@ -536,40 +577,46 @@ page = once(page, '<script id="ukag-style-guard">', '@@BOOT@@<script id="ukag-st
 page = page.replace('@@BOOT@@', headjs)
 page = once(page, '<div id="hx" class="hx hx-a">', header + '<div class="ev-old" id="evOld" hidden><div id="hx" class="hx hx-a">', 'old header')
 page = once(page, '<main>', '</div><main id="evMain">' + views, 'main')
-page = once(page, '</main>', '</main>' + footer, 'end of main')
+page = page.replace('</main>', '</main>' + footer, 1)   # the first one: Eastbourne's tide table has a <main> of its own further down
 
 # the calendar's Line-up buttons open the line-up page (they called the old tabs)
-page = once(page, "show('lineup',false,true);", "if(window.EV&&EV.go)EV.go('line-up');", 'calendar line-up buttons')
+if DUX:
+    page = once(page, "show('lineup',false,true);", "if(window.EV&&EV.go)EV.go('line-up');", 'calendar line-up buttons')
 # the quick checker's reading list named a section that has gone, so it names the page it opens
 if not S.KEEP_REMOVED:
     page = once(page, 'see:"What you\'ll see"', 'see:"Aircraft line-up"', 'quick checker line-up')
 # planner: no flightline walk after it has closed
-page = once(page, "steps.push([Math.max(at+20,555),'Flightline walk',", "if(at+20>690) tips.push('The flightline closes at about 12:00, so I would arrive earlier if you want to walk it.'); else steps.push([Math.max(at+20,555),'Flightline walk',", 'planner flightline')
-page = once(page, 'Calculated for IWM Duxford on each 2027 show date, with the crowd facing south south east.', 'Calculated for IWM Duxford on each 2027 show date, with the crowd facing south south east. For the two day shows I’ve used the Saturday, and the Sunday is within about five minutes.', 'sun note')
+if DUX:
+    page = once(page, "steps.push([Math.max(at+20,555),'Flightline walk',", "if(at+20>690) tips.push('The flightline closes at about 12:00, so I would arrive earlier if you want to walk it.'); else steps.push([Math.max(at+20,555),'Flightline walk',", 'planner flightline')
+if DUX:
+    page = once(page, 'Calculated for IWM Duxford on each 2027 show date, with the crowd facing south south east.', 'Calculated for IWM Duxford on each 2027 show date, with the crowd facing south south east. For the two day shows I’ve used the Saturday, and the Sunday is within about five minutes.', 'sun note')
 
 # traders box: fill the space beside the navy card while nobody is listed
 page = once(page, "body = '<div class=\"empty\"><h3>The first traders", "body = '<style>.main{display:flex;flex-direction:column}.empty{flex:1;display:flex;flex-direction:column;justify-content:center}</style><div class=\"empty\"><h3>The first traders", 'traders box')
 
-# By train: the Park and Ride option (train, then the free shuttle) goes last (Jack, 29 Dec 2026)
-i, j = page.index("    {id:'rail-shuttle',"), page.index("    {id:'rail-", page.index("    {id:'rail-shuttle',") + 9)
-k = page.index("    {g:'By bus'", j)
-if not i < j < k or k - i > 12000 or not page[i:j].rstrip().endswith('},') or not page[j:k].rstrip().endswith('},'):
-    raise SystemExit('Train options not where expected')
-page = page[:i] + page[j:k] + page[i:j] + page[k:]
+if DUX:
+    # By train: the Park and Ride option (train, then the free shuttle) goes last (Jack, 29 Dec 2026)
+    i, j = page.index("    {id:'rail-shuttle',"), page.index("    {id:'rail-", page.index("    {id:'rail-shuttle',") + 9)
+    k = page.index("    {g:'By bus'", j)
+    if not i < j < k or k - i > 12000 or not page[i:j].rstrip().endswith('},') or not page[j:k].rstrip().endswith('},'):
+        raise SystemExit('Train options not where expected')
+    page = page[:i] + page[j:k] + page[i:j] + page[k:]
 
-# By bus: Jack asked for local buses first, then the Park and Ride shuttle (29 Dec 2026)
-i, j = page.index("    {id:'bus-pr',"), page.index("    {id:'bus-local',")
-k = page.index("    {g:", j)
-if not i < j < k or k - i > 9000 or not page[i:j].rstrip().endswith('},') or not page[j:k].rstrip().endswith('},'):
-    raise SystemExit('Bus options not where expected')
-page = page[:i] + page[j:k] + page[i:j] + page[k:]
+    # By bus: Jack asked for local buses first, then the Park and Ride shuttle (29 Dec 2026)
+    i, j = page.index("    {id:'bus-pr',"), page.index("    {id:'bus-local',")
+    k = page.index("    {g:", j)
+    if not i < j < k or k - i > 9000 or not page[i:j].rstrip().endswith('},') or not page[j:k].rstrip().endswith('},'):
+        raise SystemExit('Bus options not where expected')
+    page = page[:i] + page[j:k] + page[i:j] + page[k:]
 
 # Wix runs the page's scripts inside a function, where a plain var isn't shared. The new pages read the show list from window
 page = once(page, 'var SW_SHOWS=', 'var SW_SHOWS=window.SW_SHOWS=', 'show list for Wix') if 'var SW_SHOWS=[' in page else once(page, 'var SW_SHOWS =', 'var SW_SHOWS = window.SW_SHOWS =', 'show list for Wix')
 
 # The Americans: its own words say the 2027 times aren't confirmed, so the times say so too
-page = once(page, "swFmt(s.gates[1])+'</dd></div><div><dt>Flying</dt><dd>'+fly+' (approx.)</dd></div>", "swFmt(s.gates[1])+(s.id==='americans'?' (to be confirmed)':'')+'</dd></div><div><dt>Flying</dt><dd>'+fly+(s.id==='americans'?' (to be confirmed)':' (approx.)')+'</dd></div>", 'Americans times')
-page = once(page, "tips=[], warn='';", "tips=[], warn=''; if(s.id==='americans') tips.push('The opening times for this one are still to be confirmed for 2027, so please check the official page before you plan around these.');", 'Americans planner')
+if DUX:
+    page = once(page, "swFmt(s.gates[1])+'</dd></div><div><dt>Flying</dt><dd>'+fly+' (approx.)</dd></div>", "swFmt(s.gates[1])+(s.id==='americans'?' (to be confirmed)':'')+'</dd></div><div><dt>Flying</dt><dd>'+fly+(s.id==='americans'?' (to be confirmed)':' (approx.)')+'</dd></div>", 'Americans times')
+if DUX:
+    page = once(page, "tips=[], warn='';", "tips=[], warn=''; if(s.id==='americans') tips.push('The opening times for this one are still to be confirmed for 2027, so please check the official page before you plan around these.');", 'Americans planner')
 
 # the two sections he took off the live page: the page's own script removes them, unless the switch in show.py brings them back
 if S.KEEP_REMOVED:
@@ -578,7 +625,7 @@ if S.KEEP_REMOVED:
 # the live transport look comes from two shared scripts that only start on Jack's GitHub address or the Wix site. The
 # preview has to look right wherever it is opened, so it carries copies of them that always start. On the site, the live
 # page's own script tags do this job.
-flow = '<script>window.__flowHere="/duxfordairshows";window.__siteFlowTag=1;</script>'
+flow = '<script>window.__flowHere="/%s";window.__siteFlowTag=1;</script>' % S.PATH
 for name in ('transport-clean', 'transport-look'):
     page = once(page, '<script src="https://jskedge1.github.io/airshow-pages/%s.js" defer></script>' % name, '', name + ' tag')
     code = read(HERE, 'live-scripts', name + '.js')
@@ -598,8 +645,9 @@ page = once(page, '<main id="evMain">', '<main id="evMain"><div class="nz-notice
 page = once(page, "root.querySelectorAll('.fold-in *, #nzNoticeSlot *')", "root.querySelectorAll('#travel *, #nzNoticeSlot *')", 'phone boxes')
 
 # the photo beside each spot on the map gets its own description (it had none)
-page = once(page, "var im=document.createElement('img');im.src=s;im.alt='';ph.appendChild(im);",
-            "var im=document.createElement('img');im.src=s;im.alt=(document.querySelector('img[data-pic=\"'+PIC[n]+'\"][alt]')||{}).alt||%s;ph.appendChild(im);" % json.dumps(S.PHOTOS['spitfire_pan'][1], ensure_ascii=False), 'spot photo')
+if DUX:
+    page = once(page, "var im=document.createElement('img');im.src=s;im.alt='';ph.appendChild(im);",
+                "var im=document.createElement('img');im.src=s;im.alt=(document.querySelector('img[data-pic=\"'+PIC[n]+'\"][alt]')||{}).alt||%s;ph.appendChild(im);" % json.dumps(S.PHOTOS['spitfire_pan'][1], ensure_ascii=False), 'spot photo')
 
 # the framed parts (quick checker, scores and so on) take the new type and lose their own headings
 page = once(page, '<template id="rfySrc">', '<template id="rfySrc"><!--ev-->', 'framed parts')

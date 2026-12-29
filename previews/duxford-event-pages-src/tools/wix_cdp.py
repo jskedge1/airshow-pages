@@ -37,7 +37,7 @@ class Tab:
         for m in ('Page.enable','Runtime.enable','Log.enable'): s.cmd(m)
         s.cmd('Emulation.setDeviceMetricsOverride',width=w,height=h,deviceScaleFactor=1,mobile=mobile)
         if mobile: s.cmd('Emulation.setUserAgentOverride',userAgent='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'); s.cmd('Emulation.setTouchEmulationEnabled',enabled=True)
-        if new: s.cmd('Fetch.enable',patterns=[{'urlPattern':'*camping-layout/duxford.html*'},{'urlPattern':'*previews/duxford-event-pages-src/*'}])
+        if new: s.cmd('Fetch.enable',patterns=[{'urlPattern':'*camping-layout/%s.html*'%os.environ.get('SHOW','duxford')},{'urlPattern':'*previews/duxford-event-pages-src/*'}])
     def raw(s,m,**k):
         with s.lock: s.i+=1; i=s.i; s.ws.send(json.dumps({'id':i,'method':m,'params':k}))
         return i
@@ -55,7 +55,7 @@ class Tab:
                 m,p=d['method'],d['params']
                 if m=='Fetch.requestPaused':
                     u=p['request']['url'].split('?')[0]
-                    f=s.new if u.endswith('camping-layout/duxford.html') else P+u.split('/previews/')[1]
+                    f=s.new if u.endswith('camping-layout/%s.html'%os.environ.get('SHOW','duxford')) else P+u.split('/previews/')[1]
                     s.raw('Fetch.fulfillRequest',requestId=p['requestId'],responseCode=200,responseHeaders=[{'name':'Access-Control-Allow-Origin','value':'*'},{'name':'Content-Type','value':'text/html; charset=utf-8' if f.endswith('html') else mimetypes.guess_type(f)[0] or 'image/webp'}],body=base64.b64encode(open(f,'rb').read()).decode())
                 elif m=='Runtime.exceptionThrown': s.log.append('EXC '+str(p['exceptionDetails'].get('exception',{}).get('description',''))[:300])
                 elif m=='Runtime.consoleAPICalled' and p['type']=='error': s.log.append('ERR '+' '.join(str(a.get('description',a.get('value','')))[:300] for a in p['args']))

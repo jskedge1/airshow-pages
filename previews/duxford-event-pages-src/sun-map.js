@@ -31,10 +31,10 @@
     var pinEls = [], chosen = P.pins ? P.pins[0].n : null;
     if (P.pins) P.sp = P.pins.filter(function (q) { return !q.out; }).map(function (q) { return { n: q.name, f: q.f, x: q.x, z: q.z, num: q.n }; });
     box.innerHTML = '<div class="sm-pic"></div><p class="sm-sr" role="status"></p><div class="sm-c"><div class="sm-now" aria-live="off"><b></b><span><strong></strong><small></small></span></div>'
-      + '<div class="sm-f"><label>Show<select class="sm-d"></select></label><div class="sm-s" role="group" aria-label="Where you stand"></div></div>'
+      + '<div class="sm-f"><label>' + (P.pick || 'Show') + '<select class="sm-d"></select></label><div class="sm-s" role="group" aria-label="Where you stand"></div></div>'
       + '<div class="sm-tl"><div class="sm-band" aria-hidden="true"></div><input type="range" step="5" aria-label="Time of day"><div class="sm-h" aria-hidden="true"></div></div>'
       + '<div class="sm-go"><button type="button" class="sm-play">Play the day</button><a class="sm-a"></a></div></div>';
-    var cut = P.cut, V = P.view, r = P.dial, bandW = 0, svg = el('svg', { viewBox: V.join(' '), role: 'img', 'aria-label': 'The airfield at ' + P.name + ' in 3D with a sundial on the crowd line.' });
+    var cut = P.cut, V = P.view, r = P.dial, bandW = 0, svg = el('svg', { viewBox: V.join(' '), role: P.pins ? 'group' : 'img', 'aria-label': (P.view3d || 'The airfield at ') + P.name + ' in 3D with a sundial on the crowd line.' });
     $('.sm-pic').appendChild(svg);
     if (P.pins) box.classList.add('sm-pinned');
     var defs = el('defs', {}, svg), cp = el('clipPath', { id: uid }, defs); el('path', { d: path(cut) + 'Z' }, cp);
@@ -54,14 +54,16 @@
     (P.pins || []).forEach(function (q) {
       var a = q.out ? q.p : pr(q.x, 0, q.z), y = a[1] - (q.out ? 0 : 58), g = el('g', { class: 'sm-pin', tabindex: 0, role: 'button', 'aria-label': 'Spot ' + q.n + ', ' + q.name }, pinG);
       if (!q.out) { el('path', { d: path([a, [a[0], y]]), class: 'sm-pl' }, g); el('circle', { cx: a[0].toFixed(1), cy: a[1].toFixed(1), r: 6, class: 'sm-pf' }, g); }
-      el('circle', { cx: a[0].toFixed(1), cy: y.toFixed(1), r: 25, class: 'sm-pc', fill: q.out || '#32B4AF' }, g);
-      el('text', { x: a[0].toFixed(1), y: (y + 9).toFixed(1), class: 'sm-pt' + (q.out ? ' w' : '') }, g, q.n);
+      var b = el('g', { class: 'sm-pb', 'data-c': a[0].toFixed(1) + ' ' + y.toFixed(1) }, g);  /* drawn bigger on a phone, see fit() */
+      el('circle', { cx: a[0].toFixed(1), cy: y.toFixed(1), r: 25, class: 'sm-pc', fill: q.out || '#32B4AF' }, b);
+      el('text', { x: a[0].toFixed(1), y: (y + 9).toFixed(1), class: 'sm-pt' + (q.out ? ' w' : '') }, b, q.n);
       g.addEventListener('click', function () { pick(q.n, true); });
       g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(q.n, true); } });
       pinEls.push(g);
     });
     function pick(n, tell) {
       var q = P.pins.filter(function (x) { return x.n === n; })[0]; if (!q || (chosen === n && !tell)) return;
+      if (q.out) stop();
       chosen = n; if (!q.out) P.sp.forEach(function (s, i) { if (s.num === n) st.s = i; });
       draw(); if (tell) { say(); if (P.onpick) P.onpick(n); }
     }
@@ -90,6 +92,7 @@
     var WAY = ['north', 'north east', 'east', 'south east', 'south', 'south west', 'west', 'north west'];
     function way(a) { return WAY[Math.round(((a % 360) + 360) % 360 / 45) % 8]; }
     function say() {  /* for screen readers, after a choice, never while the day is playing */
+      var aw = P.pins && P.pins.filter(function (z) { return z.n === chosen && z.out; })[0]; if (aw) { $('.sm-sr').textContent = aw.name + ' picked. Its details are below the map.'; return; }
       var q = sun(P.la, P.lo, st.t, day().date), k = kind(q, P.sp[st.s].f);
       $('.sm-sr').textContent = P.sp[st.s].n + ' at ' + hm(st.t) + '. ' + KN[k] + '. ' + (q.alt > 0 ? 'The sun is in the ' + way(q.az) + ', ' + Math.round(q.alt) + ' degrees up, and shadows fall to the ' + way(q.az + 180) + '.' : '');
     }
@@ -105,7 +108,7 @@
       function piece(q) { return '<i class="k' + q.k + '" style="width:' + (q.b - q.a) / w * 100 + '%"><em>' + ((q.b - q.a) / w * px > KN[q.k].length * 8 + 12 ? KN[q.k] : '') + '</em></i>'; }
       $('.sm-band').innerHTML = h;
       h = ''; var gap = [60, 120, 180, 240].filter(function (g) { return g / w * px >= 50; })[0] || 240;
-      for (t = Math.ceil(d.from / 60) * 60; t <= d.to; t += gap) h += '<i class="' + ((t - d.from) / w < .03 ? 'l' : (t - d.from) / w > .97 ? 'r' : '') + '" style="left:' + (t - d.from) / w * 100 + '%">' + hm(t) + '</i>';
+      for (t = Math.ceil(d.from / 60) * 60; t <= d.to; t += gap) if (!((t - d.from) / w > .97 && gap / w * px < 74)) h += '<i class="' + ((t - d.from) / w < .03 ? 'l' : (t - d.from) / w > .97 ? 'r' : '') + '" style="left:' + (t - d.from) / w * 100 + '%">' + hm(t) + '</i>';
       $('.sm-h').innerHTML = h;
     }
     function draw() {
@@ -116,6 +119,8 @@
       var n = 0, gap = 1e9; P.ts.forEach(function (t, j) { if (Math.abs(t - st.t) < gap) { gap = Math.abs(t - st.t); n = j; } });
       pics.forEach(function (im, j) { if (j === n && !im.getAttribute('href')) im.setAttribute('href', P.img + j + '.webp'); im.classList.toggle('on', j === n); });
       size(); ground.textContent = ''; sky.textContent = '';
+      var away = P.pins && P.pins.filter(function (q) { return q.n === chosen && q.out; })[0];
+      box.classList.toggle('sm-away', !!away);
       var ring = []; for (i = 0; i <= 360; i += 5) ring.push(at(i, r));
       el('path', { d: path(ring) + 'Z', class: 'sm-disc' }, ground);
       var fan = [at(0, 0)]; for (i = -24; i <= 24; i += 6) fan.push(at(s.f + i, r * .96)); el('path', { d: path(fan) + 'Z', class: 'sm-fan' }, ground);
@@ -140,17 +145,20 @@
       el('path', { d: path([foot, tip]), class: 'sm-pole' }, sky); el('circle', { cx: tip[0].toFixed(1), cy: tip[1].toFixed(1), r: 8, class: 'sm-tip' }, sky);
       box.setAttribute('data-k', k);
       $('.sm-now b').textContent = hm(st.t); $('.sm-now strong').textContent = KN[k]; $('.sm-now small').textContent = SAY[k];
+      if (away) { $('.sm-now strong').textContent = away.name; $('.sm-now small').textContent = away.say || 'This one is outside the fence, so the dial does not work out its light. Tap a teal number to bring the dial back.'; }
       rng.min = d.from; rng.max = d.to; rng.value = st.t; rng.setAttribute('aria-valuetext', hm(st.t) + ', ' + KN[k]);
       [].forEach.call(S.children, function (b, j) { b.setAttribute('aria-pressed', String(j === st.s)); });
       pinEls.forEach(function (g, i) { var on = P.pins[i].n === chosen; g.classList.toggle('on', on); g.setAttribute('aria-pressed', String(on)); });
       bandDraw(); fit();
     }
+    var fitted = '';
     /* on a phone the airfield is shown larger, moved so your spot stays in view */
     function fit() {
       var W = $('.sm-pic').clientWidth; if (!W) return;
       if ($('.sm-band').clientWidth !== bandW) bandDraw();
       var big = W < 620 ? 1.7 : 1, s = P.sp[st.s], out = P.pins && P.pins.filter(function (q) { return q.n === chosen && q.out; })[0], x = ((out ? out.p[0] : pr(s.x, 0, s.z)[0]) - V[0]) / V[2] * W * big;
-      svg.style.width = big * 100 + '%'; svg.style.transform = big > 1 ? 'translateX(' + Math.round(-Math.max(0, Math.min(W * big - W, x - W / 2))) + 'px)' : '';
+      var z = Math.max(1, Math.min(1.75, 34 / (50 * W * big / V[2]))); [].forEach.call(box.querySelectorAll('.sm-pb'), function (g) { var c = g.getAttribute('data-c').split(' '); g.setAttribute('transform', 'translate(' + c[0] + ' ' + c[1] + ') scale(' + z.toFixed(2) + ') translate(' + -c[0] + ' ' + -c[1] + ')'); });
+      svg.style.width = big * 100 + '%'; if (fitted !== chosen + '|' + st.s + '|' + W) { fitted = chosen + '|' + st.s + '|' + W; $('.sm-pic').scrollLeft = big > 1 ? Math.max(0, x - W / 2) : 0; }  /* people can swipe it too */
     }
     if (window.ResizeObserver) new ResizeObserver(fit).observe($('.sm-pic'));
     function stop() { clearInterval(timer); timer = null; $('.sm-play').textContent = 'Play the day'; }
