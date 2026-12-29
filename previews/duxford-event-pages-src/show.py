@@ -26,6 +26,24 @@ _HUB = 'https://jskedge1.github.io/airshow-pages/photography-hub-img/'
 _FIRST = 'https://jskedge1.github.io/airshow-pages/first-airshow-img/'
 # name: (address, alt text, position on wide screens, position on phones)
 PHOTOS = {
+    # AI pictures Jack made and picked from his Downloads, 29 December 2026. None shows an aircraft
+    'ai_shuttle': ('duxford-event-pages-src/photos/ai-shuttle.webp', 'Visitors with rucksacks boarding a blue shuttle bus with a steward beside the door', '50% 50%', '50% 50%'),
+    'ai_carpark': ('duxford-event-pages-src/photos/ai-carpark.webp', 'A steward waving cars into a grass car park', '50% 50%', '50% 50%'),
+    'ai_findcar': ('duxford-event-pages-src/photos/ai-findcar.webp', 'A woman taking a phone photo of the C7 row sign in a grass car park', '50% 50%', '50% 50%'),
+    'ai_wheelchair': ('duxford-event-pages-src/photos/ai-wheelchair.webp', 'A man using a wheelchair on a flat trackway across a showground, with a friend beside him', '50% 50%', '50% 50%'),
+    'ai_daybag': ('duxford-event-pages-src/photos/ai-daybag.webp', 'Hands packing a day bag with a flask, waterproof, ear defenders, sandwiches and sun cream', '50% 50%', '50% 50%'),
+    'ai_rain': ('duxford-event-pages-src/photos/ai-rain.webp', 'Spectators in waterproofs standing at a barrier in the rain', '50% 50%', '50% 50%'),
+    'ai_rainphoto': ('duxford-event-pages-src/photos/ai-rainphoto.webp', 'A photographer in a waterproof using a rain cover on a long lens', '50% 50%', '50% 50%'),
+    'ai_station': ('duxford-event-pages-src/photos/ai-station.webp', 'Visitors walking along the platform of a seaside railway station', '50% 50%', '50% 50%'),
+    'ai_seafront': ('duxford-event-pages-src/photos/ai-seafront.webp', 'Cars queuing along a seaside road with people walking on the pavement', '50% 50%', '50% 50%'),
+    'ai_hotel': ('duxford-event-pages-src/photos/ai-hotel.webp', 'A hotel room at dusk with a camera bag on the bed', '50% 50%', '50% 50%'),
+    'ai_camp': ('duxford-event-pages-src/photos/ai-camp.webp', 'Tents in a hedged campsite field with a group having breakfast under a shelter', '50% 50%', '50% 50%'),
+    'ai_ears': ('duxford-event-pages-src/photos/ai-ears.webp', 'A father fitting yellow ear defenders on his young daughter', '50% 50%', '50% 50%'),
+    'ai_family': ('duxford-event-pages-src/photos/ai-family.webp', 'A mother and son pulling a trolley through a car park towards the show', '50% 50%', '50% 50%'),
+    'ai_bigbag': ('duxford-event-pages-src/photos/ai-bigbag.webp', 'A long telephoto lens being packed into a camera backpack', '50% 50%', '50% 50%'),
+    'ai_night': ('duxford-event-pages-src/photos/ai-night.webp', 'Hands packing camera batteries and cards by a desk lamp', '50% 50%', '50% 50%'),
+    'ai_burgers': ('duxford-event-pages-src/photos/ai-burgers.webp', 'Families eating at picnic tables beside burger and coffee vans', '50% 50%', '50% 50%'),
+    'ai_viewers': ('duxford-event-pages-src/photos/ai-viewers.webp', 'Two people looking up through a long lens and binoculars', '50% 50%', '50% 50%'),
     'weather_jet': ('https://jskedge1.github.io/airshow-pages/first-airshow-img/weather-cloud-jet.webp', 'A grey fast jet climbing against heavy cloud', '50% 50%', '50% 50%'),
     'day_pack': ('https://jskedge1.github.io/airshow-pages/guide-img/day-pack-flatlay.jpg', 'A day bag laid out on a tartan blanket with chairs, ear defenders, water, food and waterproofs', '50% 50%', '50% 50%'),
     'going_home': ('https://jskedge1.github.io/airshow-pages/guide-img/getting-home.jpg', 'Visitors walking back to a grass car park at sunset', '50% 60%', '50% 60%'),
@@ -77,7 +95,7 @@ VIEWS = [
          tile=('Tickets and dates', 'All seven 2027 events, what a ticket covers, and a few questions to help you pick your show.'),
          related=['quick-checker', 'compare-shows', 'show-scores'], next=['getting-here', 'where-to-stay'],
          callout=('Book your 2027 tickets with IWM', 'Official ticket page', TICKETS_URL)),
-    dict(id='getting-here', nav='Getting here', title='Getting here', panels=['travel'], photo='wildcat_front', intro='=The M11, parking permits, the free shuttle, trains and taxis, all in one place.',
+    dict(id='getting-here', nav='Getting here', title='Getting here', panels=['travel'], photo='ai_shuttle', intro='=The M11, parking permits, the free shuttle, trains and taxis, all in one place.',
          tile=('Getting here', 'The M11, parking permits, the free shuttle, trains and taxis.'), next=['on-the-day', 'where-to-watch']),
     dict(id='line-up', nav='Line-up', title='Aircraft line-up', panels=['lineup'], photo='wildcat_side', intro='lineup',
          tile=('Aircraft line-up', "Who's flying at each of the seven events."),
@@ -93,7 +111,7 @@ VIEWS = [
          callout=('Know your show already?', 'Make my day plan', '#on-the-day', 'dayplan'),
          tile=('On the day', 'Your day planner, the live weather, food, facilities and help if something goes wrong.'),
          related=['how-the-day-runs', 'food-and-facilities', 'help-on-the-day'], next=['where-to-watch', 'getting-here']),
-    dict(id='where-to-stay', nav='Where to stay', title='Where to stay', panels=['stay'], photo='campsite', intro='stay',
+    dict(id='where-to-stay', nav='Where to stay', title='Where to stay', panels=['stay'], photo='ai_camp', intro='stay',
          tile=('Where to stay', 'Hotels and campsites within 25 miles.'), next=['getting-here', 'things-to-do']),
     dict(id='things-to-do', nav='Things to do', title='Things to do', panels=[], photo='tornado', intro="=There's plenty to do at Duxford besides the flying, from the museum hangars to a flight of your own.", lead='museum',
          tile=('Things to do', "The museum, Kids' Corner, experience flights and Duxford's story."),
@@ -103,9 +121,9 @@ VIEWS = [
          tile=('Sun and light', 'Where the sun sits at each 2027 show.'), next=['camera-settings', 'where-to-watch']),
     dict(id='camera-settings', parent='photography', title='Camera settings', panels=[], photo='takeoff', intro='section:phCalc',
          tile=('Camera settings', 'A starting point for the aircraft and the weather.'), next=['kit-and-checklists', 'sun-and-light']),
-    dict(id='kit-and-checklists', parent='photography', title='Kit and checklists', panels=[], photo='harvard', intro='section:phKit',
+    dict(id='kit-and-checklists', parent='photography', title='Kit and checklists', panels=[], photo='ai_bigbag', intro='section:phKit',
          tile=('Kit and checklists', 'A kit planner, two lists to tick off, and a copy to print.'), next=['camera-settings', 'flightline-walk']),
-    dict(id='quick-checker', parent='tickets', title='Quick checker', panels=['matchcheck'], photo='sallyb', intro='part:check',
+    dict(id='quick-checker', parent='tickets', title='Quick checker', panels=['matchcheck'], photo='ai_family', intro='part:check',
          tile=('Quick checker', 'Six quick questions to see if this show suits your group.'), next=['tickets', 'getting-here']),
     dict(id='compare-shows', parent='tickets', title='How it compares', panels=['compare'], photo='dakota', intro='part:cmp',
          tile=('How it compares', 'Duxford next to three shows people often weigh it up against.'), next=['tickets', 'line-up']),
@@ -115,13 +133,13 @@ VIEWS = [
          tile=("What you'll see", 'The kinds of flying and ground displays each event is known for, and how loud they are.'), next=['line-up', 'where-to-watch']),
     dict(id='flightline-walk', parent='where-to-watch', title='Flightline walk', panels=['flightline'], photo='chipmunk', intro='flightline',
          tile=('Flightline walk', 'Get up close to the aircraft before the flying starts.'), next=['where-to-watch', 'photography']),
-    dict(id='how-the-day-runs', parent='on-the-day', title='How the day runs', panels=['dayruns'], photo='beech', intro='part:day',
+    dict(id='how-the-day-runs', parent='on-the-day', title='How the day runs', panels=['dayruns'], photo='ai_carpark', intro='part:day',
          tile=('How the day runs', 'From the car parks opening to the end of the flying at the two big Air Shows.'), next=['on-the-day', 'getting-here']),
     dict(id='help-on-the-day', parent='on-the-day', title='Help on show days', panels=['help'], photo='hangars', intro='help',
          tile=('Help on show days', 'What to do if something goes wrong, and quick answers.'), next=['on-the-day', 'getting-here']),
-    dict(id='food-and-facilities', parent='on-the-day', title='Food and facilities', panels=['facilities'], photo='crowdline', intro='facilities',
+    dict(id='food-and-facilities', parent='on-the-day', title='Food and facilities', panels=['facilities'], photo='ai_burgers', intro='facilities',
          tile=('Food and facilities', 'Food, toilets, accessibility and what you can bring.'), next=['on-the-day', 'where-to-watch']),
-    dict(id='kids-corner', parent='things-to-do', title="Kids' Corner", panels=['kids'], photo='p40_under', hero=False, intro='',
+    dict(id='kids-corner', parent='things-to-do', title="Kids' Corner", panels=['kids'], photo='ai_ears', hero=False, intro='',
          tile=("Kids' Corner", 'A spotting mission for children, and tips for a family day.'), next=['things-to-do', 'on-the-day']),
     dict(id='experience-flights', parent='things-to-do', title='Experience flights', panels=['flights'], photo='biplanes', intro='flights',
          tile=('Experience flights', 'Fly yourself, on show day or another day.'), next=['things-to-do', 'tickets']),
@@ -133,13 +151,13 @@ VIEWS = [
 
 # Pages that used to be buried inside On the day and Getting here (Jack, 29 Dec 2026: easier to use, and every page flows to the next)
 VIEWS += [
-    dict(id='accessibility', parent='on-the-day', title='Accessibility and needs', panels=[], photo='access_view', intro='=Parking, viewing, toilets, hire and who to ask, for anyone who needs a bit more planning.',
+    dict(id='accessibility', parent='on-the-day', title='Accessibility and needs', panels=[], photo='ai_wheelchair', intro='=Parking, viewing, toilets, hire and who to ask, for anyone who needs a bit more planning.',
          tile=('Accessibility and needs', 'Parking, viewing, toilets and who to ask.')),
-    dict(id='weather', parent='on-the-day', title='Weather', panels=[], photo='weather_jet', intro='=The live forecast for the airfield, and what the weather does to the flying.',
+    dict(id='weather', parent='on-the-day', title='Weather', panels=[], photo='ai_rain', intro='=The live forecast for the airfield, and what the weather does to the flying.',
          tile=('Weather', 'The live forecast, and what it does to the flying.')),
-    dict(id='what-to-pack', parent='on-the-day', title='What to pack', panels=[], photo='day_pack', intro='=Ten things I would take for a comfortable day on an open airfield. Tick them off as you pack.',
+    dict(id='what-to-pack', parent='on-the-day', title='What to pack', panels=[], photo='ai_daybag', intro='=Ten things I would take for a comfortable day on an open airfield. Tick them off as you pack.',
          tile=('What to pack', 'Ten things to take, and what to leave at home.')),
-    dict(id='getting-home', parent='getting-here', title='Getting home', panels=[], photo='going_home', intro='=Leaving a Duxford Air Show can take a long time, so it helps to plan it before you go.',
+    dict(id='getting-home', parent='getting-here', title='Getting home', panels=[], photo='ai_findcar', intro='=Leaving a Duxford Air Show can take a long time, so it helps to plan it before you go.',
          tile=('Getting home', 'The last trains and buses, and how to beat the queues.')),
 ]
 # The order the guide reads in. Next and Previous at the foot of every page follow it, and so does the menu
@@ -166,8 +184,7 @@ TICKET_ROWS = [('Season', '8 May to 2 October'), ('Big Air Shows', '19 and 20 Ju
 
 # ---------- hub boxes: (page, icon, short line), or (page, icon, short line, title, part of the page) ----------
 HUBS_X2 = {'getting-here', 'overview', 'tickets', 'line-up', 'where-to-watch', 'things-to-do', 'on-the-day'}   # Jack, 29 Dec 2026: photos on these boxes on every page, and on new feature pages
-HUB_PHOTO = {('on-the-day', 'food-and-facilities'): 'stalls', ('on-the-day', 'how-the-day-runs'): 'takeoff', ('where-to-watch', 'food-and-facilities'): 'stalls',
-             ('overview', 'quick-checker'): 'crowdline', ('overview', 'food-and-facilities'): 'stalls', ('overview', 'kids-corner'): 'hurricane_top'}   # a better match than the page's own photo  # pages whose row uses site part X2 in place of the plain boxes
+HUB_PHOTO = {}   # a better match than the page's own photo  # pages whose row uses site part X2 in place of the plain boxes
 HUBS = {
     'overview': ('Extras', [('quick-checker', 'list', 'Does it suit your group?'), ('how-the-day-runs', 'clock', 'The two Big Air Shows'),
                                      ('food-and-facilities', 'cup', 'Food, toilets and access'), ('kids-corner', 'family', 'A spotting mission'),
@@ -326,7 +343,7 @@ CREATE_GROUPS = [
     ('Light or heavy setup', [
         ('Travelling light', 'light_kit', "One camera, a 100 to 400mm and a small standard zoom or your phone. It suits the train and shuttle, and you can move from the flightline to the centre and then the M11 end as the light changes.", 'Bring two spare batteries, two cards, a cloth and a rain cover, all in one backpack.'),
         ('Heavy setup', 'heavy_kit', "Two cameras, with a 500 or 600mm on one and a 24 to 70mm or 70 to 200mm on the other. It's better by car. Pick one spot and stay put, as moving through a big crowd with it isn't fun.", 'Add a monopod, a double harness and a groundsheet for the bag.'),
-        ('Whatever you bring', 'trolley', "A folding chair, water, sun cream, ear defenders and a waterproof. Stepladders and stools aren't allowed at Duxford, even at the back, and bags are searched on the way in.", 'Back up your old photos, format your cards and charge everything the night before.'),
+        ('Whatever you bring', 'ai_night', "A folding chair, water, sun cream, ear defenders and a waterproof. Stepladders and stools aren't allowed at Duxford, even at the back, and bags are searched on the way in.", 'Back up your old photos, format your cards and charge everything the night before.'),
     ]),
 ]
 

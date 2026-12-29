@@ -18,6 +18,7 @@ OFFICIAL = 'https://www.visiteastbourne.com/airshow'
 _IMG = 'https://jskedge1.github.io/airshow-pages/camping-layout/img/'
 _OWN = 'duxford-event-pages-src/photos-eastbourne/'
 PHOTOS = {k: _D[k] for k in ('campsite', 'light_kit', 'heavy_kit', 'trolley', 'f16_pan', 'spitfire_pan', 'weather_jet', 'day_pack')}
+PHOTOS.update({k: v for k, v in _D.items() if k.startswith('ai_')})
 PHOTOS.update({
     'fish_chips': ('https://jskedge1.github.io/airshow-pages/guide-img/food-fish-and-chips.jpg', 'A trader handing over a tray of fish and chips from a food van', '50% 40%', '50% 40%'),
     'formation': (_IMG + 'p-510143e6da452a.webp', 'Battle of Britain Memorial Flight Dakota flanked by two Spitfires', '50% 50%', '50% 50%'),
@@ -55,7 +56,7 @@ VIEWS = [
          tile=('Your days', 'All four days, which one to pick, and a plan for a short break by the sea.'),
          related=['quick-checker', 'compare-shows', 'show-scores'], next=['getting-here', 'where-to-stay'],
          callout=('Bandstand seats for 2027 are on sale', 'Official seating page', OFFICIAL + '/be-a-vip/seating')),
-    dict(id='getting-here', nav='Getting here', title='Getting here', panels=['travel'], photo='lancaster', intro='=Trains, buses, car parks and the seafront road closures, all in one place.',
+    dict(id='getting-here', nav='Getting here', title='Getting here', panels=['travel'], photo='ai_station', intro='=Trains, buses, car parks and the seafront road closures, all in one place.',
          tile=('Getting here', 'Trains, buses, car parks and the seafront road closures.'), next=['on-the-day', 'where-to-watch']),
     dict(id='line-up', nav='Line-up', title='Aircraft line-up', panels=['lineup'], photo='tracker',
          intro="=The 2027 line-up isn't out yet, so this is the 2026 one to give you an idea.|Displays usually get announced each spring, and I'll add them here as they are. Aircraft can change right up to show day.",
@@ -75,7 +76,7 @@ VIEWS = [
          intro='=Airbourne is a seaside show, and that changes a lot about how you plan your day.|The tide, the shingle, the sea breeze and the mist rolling in off the Channel all play a part. Have a look round the beach in 3D before you pick your pitch.',
          callout=('See the tide come in and out', 'Open the 3D beach', '#seafront', 'beach3d'),
          tile=('The seafront', 'The beach in 3D, the tides on each show day, and a map to pick your pitch.'), next=['photography', 'getting-here']),
-    dict(id='where-to-stay', nav='Where to stay', title='Where to stay', panels=['stay'], photo='beachy', intro='stay',
+    dict(id='where-to-stay', nav='Where to stay', title='Where to stay', panels=['stay'], photo='ai_hotel', intro='stay',
          tile=('Where to stay', 'Hotels near the seafront, budget chains and campsites.'), next=['getting-here', 'things-to-do']),
     dict(id='things-to-do', nav='Things to do', title='Things to do', panels=[], photo='lighthouse',
          intro="=There's plenty to do besides the flying, from the showground on the Western Lawns to the cliffs at Beachy Head.",
@@ -86,9 +87,9 @@ VIEWS = [
          tile=('Sun and light', 'When the sun comes round at each spot.'), next=['camera-settings', 'where-to-watch']),
     dict(id='camera-settings', parent='photography', title='Camera settings', panels=[], photo='typhoon', intro='section:phCalc',
          tile=('Camera settings', 'A starting point for the aircraft and the weather.'), next=['kit-and-checklists', 'sun-and-light']),
-    dict(id='kit-and-checklists', parent='photography', title='Kit and checklists', panels=[], photo='bronco', intro='section:phKit',
+    dict(id='kit-and-checklists', parent='photography', title='Kit and checklists', panels=[], photo='ai_bigbag', intro='section:phKit',
          tile=('Kit and checklists', 'A kit planner, two lists to tick off, and a copy to print.'), next=['camera-settings', 'seafront']),
-    dict(id='quick-checker', parent='your-days', title='Quick checker', panels=['matchcheck'], photo='b17side', intro='part:check',
+    dict(id='quick-checker', parent='your-days', title='Quick checker', panels=['matchcheck'], photo='ai_family', intro='part:check',
          tile=('Quick checker', 'Six quick questions to see if this show suits your group.'), next=['your-days', 'getting-here']),
     dict(id='compare-shows', parent='your-days', title='How it compares', panels=['compare'], photo='dakota', intro='part:cmp',
          tile=('How it compares', 'Eastbourne next to three shows people often weigh it up against.'), next=['your-days', 'line-up']),
@@ -98,22 +99,22 @@ VIEWS = [
          tile=('How the day runs', 'From a quiet seafront in the morning to the end of the flying.'), next=['on-the-day', 'getting-here']),
     dict(id='help-on-the-day', parent='on-the-day', title='Help on show days', panels=['help'], photo='red_single', intro='help',
          tile=('Help on show days', 'What to do if something goes wrong, and quick answers.'), next=['on-the-day', 'getting-here']),
-    dict(id='food-and-facilities', parent='on-the-day', title='Food and facilities', panels=['facilities'], photo='stalls', intro='facilities',
+    dict(id='food-and-facilities', parent='on-the-day', title='Food and facilities', panels=['facilities'], photo='ai_burgers', intro='facilities',
          tile=('Food and facilities', 'Food, toilets, accessibility and what you can bring.'), next=['on-the-day', 'where-to-watch']),
-    dict(id='kids-corner', parent='things-to-do', title="Kids' Corner", panels=['kids'], photo='beech', hero=False, intro='',
+    dict(id='kids-corner', parent='things-to-do', title="Kids' Corner", panels=['kids'], photo='ai_ears', hero=False, intro='',
          tile=("Kids' Corner", 'A spotting mission for children, and tips for a family day.'), next=['things-to-do', 'on-the-day']),
 ]
 # Pages that used to be buried inside On the day, Getting here and The seafront
 VIEWS += [
     dict(id='accessibility', parent='on-the-day', title='Accessibility and needs', panels=[], photo='prom', intro='=Parking, toilets, the flat parts of the seafront and who to ask, for anyone who needs a bit more planning.',
          tile=('Accessibility and needs', 'Parking, toilets, flat routes and who to ask.')),
-    dict(id='weather', parent='on-the-day', title='Weather and tides', panels=[], photo='weather_jet', intro='=The live forecast and tides for the seafront, and what sea mist and wind do to the flying.',
+    dict(id='weather', parent='on-the-day', title='Weather and tides', panels=[], photo='ai_rainphoto', intro='=The live forecast and tides for the seafront, and what sea mist and wind do to the flying.',
          tile=('Weather and tides', 'The live forecast, sea mist and wind.')),
-    dict(id='what-to-pack', parent='on-the-day', title='What to pack', panels=[], photo='day_pack', intro='=A day on the beach needs different kit from a day on an airfield. Tick things off as you pack.',
+    dict(id='what-to-pack', parent='on-the-day', title='What to pack', panels=[], photo='ai_daybag', intro='=A day on the beach needs different kit from a day on an airfield. Tick things off as you pack.',
          tile=('What to pack', 'A list to tick off for a day on the beach.')),
     dict(id='cafes-and-restaurants', parent='on-the-day', title='Cafés and restaurants', panels=[], photo='fish_chips', intro='=Places to eat in town, from the station down to the seafront.',
          tile=('Cafés and restaurants', 'Places to eat in town, near the seafront.')),
-    dict(id='getting-home', parent='getting-here', title='Getting home', panels=[], photo='reds_nine', intro='=The seafront empties all at once, so it helps to know how you are getting home before you go.',
+    dict(id='getting-home', parent='getting-here', title='Getting home', panels=[], photo='ai_seafront', intro='=The seafront empties all at once, so it helps to know how you are getting home before you go.',
          tile=('Getting home', 'The last trains and buses, and how to beat the queues.')),
 ]
 ORDER = ['overview', 'your-days', 'getting-here', 'where-to-stay', 'line-up', 'where-to-watch', 'seafront', 'photography', 'on-the-day', 'things-to-do']
@@ -329,7 +330,7 @@ NEARBY = [
 # ---------- Get creative. The four days have the same light, so the chips are the time of day in place of the show ----------
 CREATE_NOTE = 'Pick your light and the first three change to suit it. After that it is where to stand for each kind of shot, ideas that say you were at the seaside, and what to carry. The settings are starting points, so get a safe, sharp photo first and then have a play.'
 CREATE_LABEL = 'Choose your light'
-CREATE_CARDS = [('The shot to go for', 'reds_five'), ('Where to stand', 'spitfire'), ('Settings to start with', 'formation')]
+CREATE_CARDS = [('The shot to go for', 'reds_five'), ('Where to stand', 'ai_viewers'), ('Settings to start with', 'formation')]
 CREATE_SHOWS = [
     ('early', 'First displays', [
         "The sun is still in front of you, so don't fight it. I would go for smoke, clean shapes and wide photos of the beach, and save the close ups for later.",
@@ -368,7 +369,7 @@ CREATE_GROUPS = [
     ('Light or heavy setup', [
         ('Travelling light', 'light_kit', "One camera, a 100 to 400mm and a small standard zoom or your phone. It suits the train and a walk from the station, and you can move along the prom as the light changes.", 'Two spare batteries, two cards, a cloth and a rain cover, all in one backpack.'),
         ('Heavy setup', 'heavy_kit', "Two cameras, with a 500 or 600mm on one and a 24 to 70mm or 70 to 200mm on the other. Pick one spot and stay put, as carrying it over shingle through a crowd isn't fun.", 'A monopod, a double harness, and a groundsheet to keep the bag off the sand.'),
-        ('Whatever you bring', 'trolley', "A low chair or cushion for the shingle, water, sun cream, ear defenders, and a warm layer for the breeze. There's very little shade on the seafront.", 'Back up your old photos, format your cards and charge everything the night before.'),
+        ('Whatever you bring', 'ai_night', "A low chair or cushion for the shingle, water, sun cream, ear defenders, and a warm layer for the breeze. There's very little shade on the seafront.", 'Back up your old photos, format your cards and charge everything the night before.'),
     ]),
 ]
 
