@@ -58,7 +58,7 @@ PHOTOS = {
 
 PAGES = [  # key, file, name in the menu, one line
     ("home", "index.html", "Home", "Start here"),
-    ("know", "what-we-know.html", "What we know", "Six things confirmed about the move to Boscombe Down."),
+    ("know", "what-we-know.html", "What we know", "Nine things confirmed about the move to Boscombe Down."),
     ("come", "still-to-come.html", "Still to come", "Eight things the organisers have not announced yet."),
     ("booked", "already-booked.html", "Already booked?", "Tickets, refunds, parking, campsites and enclosures."),
     ("camping", "camping/index.html", "Camping", "Campsites near Boscombe Down and around Fairford."),
@@ -76,6 +76,9 @@ KNOW = [
     ("Camping", "tent", "A campsite next to the airfield", "RIAT has secured a campsite beside the airfield, big enough for everyone from the official Fairford site and the campsites around it. Rollover bookings get first pick, then the waitlist, then general sale."),
     ("Where to stay", "sign", "Hotels with event rates", "Hotels from 2 star to 5 star around Boscombe Down have been signed up, with a booking tool for ticket holders due in the coming weeks. Some will run a free shuttle to the showground."),
     ("Getting there", "bus", "Better public transport", "The organisers say the new site has better public transport links, and they plan to run free rail shuttles from Salisbury, Andover and Swindon stations, plus Park & Ride. No routes or times are out yet."),
+    ("Flying", "plane", "No flares in 2027", "Display aircraft won’t be able to use flares at RIAT 2027, though this may be looked at again for future years. If flare shots are what you’re after with the camera, I would plan around that. Everything else about the flying display is still to look forward to."),
+    ("Security", "pin", "Airport style checks", "Boscombe Down is a working military airfield, so expect strict checks on the way in, much like Fairford. Bags are fine, but extra luggage is limited to one bag with two wheels. Leave the camping trolley, bikes, scooters, barbecues and pets behind. The full banned items list will follow closer to the show."),
+    ("Families", "tag", "Bring all the children", "There is no limit on how many under 18s one adult can bring in for free with general admission. I would take ID for anyone who is 17, as they may be asked to prove their age."),
 ]
 
 COME = [
@@ -94,7 +97,7 @@ BOOKED = [
     ("Pre-paid parking", "This will be refunded automatically to your card (£15 a car, £7.50 a motorbike) by the end of December 2026. If it hasn’t reached you by 4 January 2027, call Customer Services on 01285 713456. If parking is offered at Boscombe Down, you’ll get priority booking."),
     ("Booked a campsite near Fairford?", "If it was a non-refundable booking at an unofficial site, you can claim a standard plot at the official campsite, subject to availability. RIAT asks you to email your booking confirmation to officialcamping@rafcte.com, and will explain how to get your plot later."),
     ("Does your ticket still say Fairford?", "Don’t worry, it will still work at Boscombe Down. Rolled over tickets move across by themselves and the wording should be updated in the coming weeks. If yours still says RAF Fairford by May 2027, I would give Customer Services a call."),
-    ("Changing or passing on a ticket", "The free change window has closed, so changes now cost £25. You can still pass your tickets to someone else for free. Want to add more people? Use the same email address as your first booking."),
+    ("Changing or passing on a ticket", "The free change window has closed, so changes now cost £25. You can still pass your tickets to someone else for free. Want to add more people? Use the same email address as your first booking. If you need a different day, date changes are due to be offered in the new year."),
     ("Rolled over camping", "You are guaranteed a like for like plot, with the option to upgrade or switch. Plots haven’t been given out yet, so there is nothing you need to do for now. New plots go on sale shortly after that."),
     ("Your free programme", "Each rolled over booking gets one souvenir programme for free, added nearer the show. If you had already paid for a 2026 programme, you’ll get a £15 credit for the merchandise store at the show instead."),
     ("Enclosure bookings", "You’ll be contacted about the changes and your options to switch or cancel."),
@@ -365,7 +368,7 @@ def build_home():
     </div>
     <div class="hx-row">
       <div class="hx count" style="background-image:url('{img("tents")}')"><b id="countDays">2027</b><span id="countLab">The first Air Tattoo at MOD Boscombe Down</span></div>
-      <a class="hx" href="{href("know")}" target="{LINK_TARGET}"><h3>What we know</h3><p>Six things confirmed about the move so far.</p><span class="go">Read what is confirmed{icon("arrow")}</span></a>
+      <a class="hx" href="{href("know")}" target="{LINK_TARGET}"><h3>What we know</h3><p>Nine things confirmed about the move so far.</p><span class="go">Read what is confirmed{icon("arrow")}</span></a>
       <a class="hx" href="{href("come")}" target="{LINK_TARGET}"><h3>Still to come</h3><p>Parking, shuttles, times and the line-up.</p><span class="go">See what is missing{icon("arrow")}</span></a>
       <a class="hx" href="{href("camping")}" target="{LINK_TARGET}"><h3>Camping</h3><p>Campsites near Boscombe Down and around Fairford.</p><span class="go">Open the camping pages{icon("arrow")}</span></a>
     </div>
@@ -498,7 +501,7 @@ def build_know():
 <main>
 <section class="sec" aria-label="What we know so far">
   <div class="wrap">
-    {camp.sec_head("Confirmed so far", "Six Things We Know", "The move was announced on 4 November 2026. This is what’s been confirmed, and I’ll add to it as the organisers release more.")}
+    {camp.sec_head("Confirmed so far", "Nine Things We Know", "The move was announced on 4 November 2026. This is what’s been confirmed, and I’ll add to it as the organisers release more.")}
     <div class="bgr-grid">{boxes}</div>
   </div>
 </section>
@@ -513,7 +516,7 @@ def build_know():
 </main>
 """
     return page("RIAT 2027 at Boscombe Down: what we know so far | The Big Guide to RIAT",
-                "Six things confirmed about the Royal International Air Tattoo's move to MOD Boscombe Down for July 2027.", body)
+                "Nine things confirmed about the Royal International Air Tattoo's move to MOD Boscombe Down for July 2027.", body)
 
 
 def build_come():
