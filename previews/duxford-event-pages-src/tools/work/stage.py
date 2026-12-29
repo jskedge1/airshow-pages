@@ -22,6 +22,8 @@ t=t.replace(B+'bus-routes/','@@BR@@').replace(B,'').replace('@@BR@@',B+'bus-rout
 t=t.replace('duxford-event-pages-src/sun-map/','sun-map/').replace('duxford-event-pages-src/photos/','photos/'); os.makedirs(O+'photos',exist_ok=True)
 for q in os.listdir(R+'previews/duxford-event-pages-src/photos'): shutil.copy(R+'previews/duxford-event-pages-src/photos/'+q,O+'photos/'); paths.add('photos/'+q)
 os.makedirs(O+'sun-map',exist_ok=True)
+for q in os.listdir(R+'previews/duxford-event-pages-src/photos-duxford'): shutil.copy(R+'previews/duxford-event-pages-src/photos-duxford/'+q,O+'photos/'); paths.add('photos/'+q)
+t=t.replace('duxford-event-pages-src/photos-duxford/','photos/')
 for i in range(6): shutil.copy(R+'previews/duxford-event-pages-src/sun-map/duxford-%d.webp'%i,O+'sun-map/'); paths.add('sun-map/duxford-%d.webp'%i)
 if not t.lstrip().lower().startswith('<!doctype'): t='<!DOCTYPE html>\n'+t
 if 'claude:search' not in t:

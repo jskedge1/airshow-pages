@@ -461,3 +461,20 @@ HOME = [
     ('By car', 'clock', '#F2B233', 'Expect slow traffic out of town and a closed seafront road. The Five Acres Park and Bus field was open until 19:00 in 2026, so allow time to get back to it.'),
 ]
 HOME_LINK = 'https://www.ukairshowguide.co.uk/getting-home-from-an-airshow'
+
+
+# ---------- his own photos in a grid, by page (Jack, 29 Dec 2026: static for Cosford and Duxford, flying for Eastbourne) ----------
+PHOTOS.update({k: ('duxford-event-pages-src/photos-eastbourne/' + k + '.webp', alt, '50% 50%', '50% 50%') for k, alt in [
+    ('g-bbmf', 'A Lancaster with two fighters flying low over the sea'),
+    ('g-vampires', 'Two Vampire jets flying side by side over the sea'),
+    ('g-moon', 'Two aerobatic aircraft passing under a full moon'),
+    ('g-arrows', 'Red Arrows trailing red, white and blue smoke'),
+    ('g-nine', 'Nine Red Arrows trailing white smoke over the bay'),
+    ('g-pair', 'Two Red Arrows Hawks turning low over the sea'),
+    ('g-lancaster', 'A Lancaster bomber flying over the sea'),
+    ('g-over', 'A Lancaster and a Typhoon seen from above, over the water'),
+    ('g-hawk', 'A Red Arrows Hawk flying past side on'),
+]})
+GALLERY = {
+    'line-up': ('My flying photos from Eastbourne', ['g-nine', 'g-bbmf', 'g-moon', 'g-arrows', 'g-lancaster', 'g-pair', 'g-hawk', 'g-vampires', 'g-over']),
+}

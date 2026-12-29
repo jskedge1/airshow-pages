@@ -445,3 +445,25 @@ HOME = [
     ('Have a drink and a snack left', 'cup', '#F2B233', 'You could be sitting in the car for a while. Keep some water back, and make sure everyone goes to the toilet before you set off.'),
 ]
 HOME_LINK = 'https://www.ukairshowguide.co.uk/getting-home-from-an-airshow'
+
+
+# ---------- his own photos in a grid, by page (Jack, 29 Dec 2026: static for Cosford and Duxford, flying for Eastbourne) ----------
+PHOTOS.update({k: ('duxford-event-pages-src/photos-duxford/' + k + '.webp', alt, '50% 50%', '50% 50%') for k, alt in [
+    ('g-trident', 'A Trident airliner on the tarmac with steps at its door'),
+    ('g-york', 'A silver and red Avro York airliner parked by a hangar'),
+    ('g-radial', 'A radial engine with its cover off inside a hangar'),
+    ('g-phantom', 'A Phantom jet half in shadow inside a hangar'),
+    ('g-american', 'A Thunderbolt hanging above other aircraft in front of tall windows'),
+    ('g-nose', 'The nose and canopy of a jet head on in a dark hangar'),
+    ('g-canopy', 'The canopy and roundel of a silver jet in a hangar'),
+    ('g-cockpit', 'The open cockpit of a Spitfire on the grass'),
+    ('g-spinner', 'The red spinner and exhausts of a blue Spitfire'),
+    ('g-trainer', 'A silver trainer with yellow bands parked on the grass'),
+    ('g-prop', 'A propeller and red engine cowling against dark cloud'),
+    ('g-harvard', 'A Harvard in US Navy markings with a yellow and black checked nose'),
+    ('g-spitfire', 'A Spitfire on the grass with its propeller turning'),
+]})
+GALLERY = {
+    'things-to-do': ('My photos from round the museum', ['g-phantom', 'g-trident', 'g-american', 'g-radial', 'g-nose', 'g-york']),
+    'flightline-walk': ('My photos from up close', ['g-spinner', 'g-cockpit', 'g-harvard', 'g-spitfire', 'g-prop', 'g-trainer']),
+}

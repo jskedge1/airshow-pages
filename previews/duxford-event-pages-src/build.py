@@ -612,6 +612,14 @@ def access():
         h2('Accessibility and needs'), esc(S.ACCESS_NOTE), boxes, ybox(S.ACCESS_SMALL_TITLE, body='<p>%s</p>' % esc(S.ACCESS_SMALL)), links)
 
 
+def gallery(vid):
+    """A grid of his own photos. No captions, just alt text."""
+    if vid not in getattr(S, 'GALLERY', {}):
+        return ''
+    title, names = S.GALLERY[vid]
+    return '<div class="ev-body"><section class="ev-sec" id="my-photos">%s<div class="pg">%s</div></section></div>' % (h2(title), ''.join('<span class="ev-ph">%s</span>' % img(n, vid) for n in names))
+
+
 def back(v):
     if not v.get('parent'):
         return ''
@@ -647,7 +655,7 @@ def view_html(v, first):
         rel = '<section class="ev-sec" id="staytips">%s<div class="x1s">%s</div></section>' % (h2('Before you book'), tap_boxes(S.STAY_TIPS))
     nxt = flow_nav(v)
     return '<article class="ev-view%s" id="v-%s" data-view="%s"%s>%s%s%s%s%s</article>' % (
-        ' ev-wait' if vid == 'getting-here' else ' ev-re', vid, vid, '' if first else ' hidden inert' if vid == 'getting-here' else ' hidden', hero, head, inner, '<div class="ev-body">%s</div>' % rel if rel else '', nxt)
+        ' ev-wait' if vid == 'getting-here' else ' ev-re', vid, vid, '' if first else ' hidden inert' if vid == 'getting-here' else ' hidden', hero, head, inner, gallery(vid) + ('<div class="ev-body">%s</div>' % rel if rel else ''), nxt)
 
 
 BODY.update({'accessibility': lambda v: access(), 'weather': body_weather, 'what-to-pack': body_pack, 'getting-home': body_home})

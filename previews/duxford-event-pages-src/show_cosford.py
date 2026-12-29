@@ -408,3 +408,20 @@ STAY_TIPS = [
     ('Sunday night too', 'bed', '#F2B233', "If it's a long way home, a second night means you can take your time leaving, and see the museum or Ironbridge on the Monday."),
     ('Check the distance', 'info', '#00A6E2', 'The miles here are a guide. On show morning the last few can take a long time, so look at the route before you book.'),
 ]
+
+
+# ---------- his own photos in a grid, by page (Jack, 29 Dec 2026: static for Cosford and Duxford, flying for Eastbourne) ----------
+PHOTOS.update({k: ('duxford-event-pages-src/photos-cosford/' + k + '.webp', alt, '50% 50%', '50% 50%') for k, alt in [
+    ('g-hawk', 'A red, white and blue jet parked on the grass, seen from the front'),
+    ('g-tornado', 'A grey Tornado parked on the tarmac under cloud'),
+    ('g-jaguar', 'A Jaguar head on in a dark hangar, lit from above'),
+    ('g-typhoon', 'The nose of a Typhoon seen straight on'),
+    ('g-chinook', 'A sand coloured Chinook parked under a cloudy sky'),
+    ('g-wildcat', 'Crew in camouflage standing beside a navy helicopter on the grass'),
+    ('g-typhoon2', 'A Typhoon parked on the tarmac, side on'),
+    ('g-swordfish', 'A Swordfish biplane on the grass'),
+    ('g-engines', 'The twin engines and tail of a Tornado close up'),
+]})
+GALLERY = {
+    'static-park': ('My photos from the static park', ['g-jaguar', 'g-typhoon', 'g-engines', 'g-hawk', 'g-chinook', 'g-wildcat', 'g-tornado', 'g-swordfish', 'g-typhoon2']),
+}
