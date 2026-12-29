@@ -70,9 +70,10 @@ VIEWS = [
          callout=('Know your day already?', 'Make my day plan', '#on-the-day', 'dayplan'),
          tile=('On the day', 'Your day planner, the live weather and tides, food, facilities and help.'),
          related=['how-the-day-runs', 'food-and-facilities', 'help-on-the-day'], next=['where-to-watch', 'getting-here']),
-    dict(id='seafront', nav='Seafront', title='The seafront', panels=['seafront'], photo='pier',
-         intro='=Airbourne is a seaside show, and that changes a lot about how you plan your day.|The tide, the shingle, the sea breeze and the mist rolling in off the Channel all play a part. This is what I’ve learned about the seafront itself.',
-         tile=('The seafront', 'Sea mist, the wind, the view from the cliffs, and what to pack for the beach.'), next=['photography', 'getting-here']),
+    dict(id='seafront', nav='Seafront', title='The seafront', panels=['seafront'], photo='blue_smoke',
+         intro='=Airbourne is a seaside show, and that changes a lot about how you plan your day.|The tide, the shingle, the sea breeze and the mist rolling in off the Channel all play a part. Have a look round the beach in 3D before you pick your pitch.',
+         callout=('See the tide come in and out', 'Open the 3D beach', '#seafront', 'beach3d'),
+         tile=('The seafront', 'The beach in 3D, the tides on each show day, sea mist, and what to pack.'), next=['photography', 'getting-here']),
     dict(id='where-to-stay', nav='Where to stay', title='Where to stay', panels=['stay'], photo='beachy', intro='stay',
          tile=('Where to stay', 'Hotels near the seafront, budget chains and campsites.'), next=['getting-here', 'things-to-do']),
     dict(id='things-to-do', nav='Things to do', title='Things to do', panels=[], photo='lighthouse',
@@ -117,7 +118,7 @@ GLANCE_BIG = {'overview': ('What to know before you plan your day', [('calendar'
 TICKET_ROWS = []
 
 HUBS_X2 = {'overview', 'your-days', 'line-up', 'where-to-watch', 'things-to-do', 'on-the-day', 'seafront'}
-HUB_PHOTO = {('overview', 'seafront'): 'pier'}
+HUB_PHOTO = {('photography', 'seafront'): 'pier', ('where-to-watch', 'seafront'): 'pier', ('things-to-do', 'seafront'): 'pier'}
 HUBS = {
     'overview': ('Extras', [('quick-checker', 'list', 'Does it suit your group?'), ('how-the-day-runs', 'clock', 'From morning to the last display'),
                             ('food-and-facilities', 'cup', 'Food, toilets and access'), ('kids-corner', 'family', 'A spotting mission'),
@@ -181,6 +182,7 @@ JUMPS = {
     'getting-here': [('Key places', 'Key places'), ('Driving options', 'Compare Driving Options'), ('Car parks', 'Car Parks in'), ('Plan your route', 'How to get to')],
     'where-to-watch': [('Compare the spots', 'Pick your spot'), ('Photo points in 3D', '#photoMap'), ('More for your spot', 'More for your spot')],
     'on-the-day': [('Accessibility', '#accessibility'), ('Important information', '#important'), ('Day planner', '#dayplan'), ('Weather and tides', 'Show-day weather'), ('Food and help', 'Also in this section')],
+    'seafront': [('The beach in 3D', '#beach3d'), ('Tides', '#tides'), ('Pick your pitch', '#pitch'), ('Mist and wind', '#mist'), ('Other views', '#ways'), ('What to pack', '#kit')],
     'where-to-stay': [('Find a place', '#stayFind'), ('Before you book', '#staytips')],
     'sun-and-light': [('Sun direction in 3D', 'Sun direction'), ('Each spot', 'The sun at each'), ('Haze and glare', '#haze')],
     'food-and-facilities': [('What you can bring', '#gtk'), ('Food and drink', 'Food & drink'), ('Toilets', 'Toilets')],
@@ -195,7 +197,7 @@ FEATURE = {
               "Children love to explore it, and you'll often find display teams on the ground, like the Red Arrows pilots and their ground crew. In my experience it's the best way to spend the morning before the flying starts."],
     'button': "See what's on the ground", 'page': 'things-to-do', 'to': 'inside',
 }
-ROLL = ['b17under', 'blue_smoke', 'reds_nine', 'spitfire', 'bronco', 'b17_front', 'dakota']
+ROLL = ['b17under', 'reds_nine', 'spitfire', 'bronco', 'b17_front', 'dakota']
 FAQS = ['Is it really free?', 'What time does it start?', 'How much is the programme?', 'Can I bring my dog?', 'Where can I park?', 'Can I cycle there?']
 
 SUN_MAP = 'eastbourne'
@@ -225,6 +227,38 @@ HAZE = [
     ('Bright sea and sky', 'sun', '#F2B233', "They fool the meter, so aircraft come out too dark. Start at plus two thirds of a stop when you're shooting towards the sun, then check your histogram."),
     ('Salt spray and sand', 'camera', '#6950A1', "Change lenses with your back to the wind, or leave one lens on all day. Wipe your kit down with a slightly damp cloth when you get home."),
 ]
+
+# ---------- The seafront: the beach in 3D and the parts under it. The facts are from his live Seafront tab ----------
+SEA_FLY = [(780, 1020), (780, 1020), (705, 1020), (780, 1020)]   # 2026 flying times, as in the show list
+SEA_TITLE = 'The beach in 3D'
+SEA_LINE = "This is the stretch from the Western Lawns to the Wish Tower. Pick a show day and drag along the tide to see how much beach you'll have. Drag the model to turn it, and tap a number to see what it's like there."
+SEA_ALT = 'A 3D model of Eastbourne seafront, with the beach, the promenade, the Western Lawns and the Wish Tower'
+SEA_NOTE = 'This is a model to help you plan, so take the size of the beach as a guide. The tide times are approximate. I have worked them out for the 2027 show days and they can be out by around half an hour. Wind and air pressure can push the sea higher or lower, so please check the official tide tables nearer the time. The purple band is when the flying was on in 2026.'
+SEA_SPOTS = [
+    ('lawns', 'Western Lawns', "The middle of the show, close to the commentary, the RAF Village and the food. It's grass, so it's the easiest place for chairs and pushchairs. It's also the busiest."),
+    ('beach', 'The beach below the lawns', "Nothing between you and the display line. It's shingle, so bring low chairs or cushions, and look at the tide before you set up."),
+    ('prom', 'The promenade', 'Flat, with railings to lean on and a raised view out to sea. I would pick this if anyone in your group uses a wheelchair or finds shingle hard work.'),
+    ('wish', 'Wish Tower slopes', 'Grass slopes that lift you above the crowd. Free, and one of the busiest places on the seafront, so get here early.'),
+    ('water', "The water's edge", "This moves all afternoon, so look at the tide above before you put a blanket down. Don't swim near the groynes or go in if a red flag is flying, and keep an eye on your bags as the tide comes in."),
+]
+SEA_TIP = ('Set up above the line', "Look for the line of seaweed and wet stones. That's roughly where the last high tide reached, so I would pitch above it if the tide is coming in.")
+SEA_MIST = [('0', 'Clear', 'A clear day. The aircraft will be easy to follow all the way along the display line.'),
+            ('0.45', 'Light mist', 'A light haze over the sea. Aircraft look softer at the far ends of the display line.'),
+            ('1', 'Thick mist', 'Thick mist over the water. Some displays may wait for it to lift, or change what they fly.')]
+SEA_TIDES = 'The beach is steep shingle, and how much of it you get depends on the tide. These are the times that matter on each day.'
+SEA_MIST_LINE = 'A seafront show has its own weather. It can be bright and sunny in town while a bank of mist sits out over the sea, right where the aircraft fly. The display teams and the organisers decide what flies, display by display.'
+SEA_WEATHER = [
+    ('Why mist forms', 'wind', '#32B4AF', 'When warm, damp air drifts over the cooler sea, it cools down and turns into mist or fog. It often sits just off the coast while the town stays sunny.'),
+    ('It can lift quickly', 'sun', '#F2B233', "A misty morning doesn't always mean a misty afternoon. As the day warms up the mist often thins or drifts away, so I would stay put and not give up early."),
+    ('Lower cloud, different show', 'plane', '#6950A1', "Teams like the Red Arrows fly a full looping display when the cloud is high, and a rolling or flat display when it's lower. You'll still see them, just flying a different routine."),
+    ('The wind off the sea', 'wind', '#D74949', 'Strong or gusty wind can stop some displays, especially lighter historic aircraft and parachutists. It also makes the beach feel much colder, so I would bring layers.'),
+]
+SEA_MIST_TIP = "On a misty day, keep an eye on Airbourne's social media for any changes, and look out to sea and not at the sky above you. In my experience the mist is often worse over the water than over the town."
+SEA_WAYS = [
+    ('From the cliffs', 'beachy', '#32B4AF', "Beachy Head gives you a view over the whole bay. The aircraft look small from up there, so it suits a picnic and a wide landscape photo more than close ups. Please stay well back from the cliff edge."),
+    ('From the pier', 'pier', '#6950A1', 'It takes you out over the water, but please check it before you plan around it. In December 2026 the council closed part of the promenade under the pier and ordered repairs at the far end.'),
+]
+SEA_BOAT = "You can anchor off the seafront to watch, but there are strict rules. In 2024 that meant staying south of the safety line, about 800 metres out from the water line, as all the flying stops if a boat comes into the safety zone. The safety boat, call sign Katrina, was on VHF Channel 73, and Sovereign Harbour is on Channel 17. Please check the latest notice to mariners for 2027 before you go out. I haven't found a confirmed public boat trip to watch the show."
 
 THINGS_LEAD = ('The RAF Village',
                "The RAF come in force at Eastbourne. Children love to explore it and learn about the different roles in the RAF, and if anyone in your group is thinking of joining, it's the place to ask.",

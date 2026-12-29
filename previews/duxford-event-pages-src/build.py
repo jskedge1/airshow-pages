@@ -183,7 +183,7 @@ def hubs(vid):
             name, to = more if more else (t if ext else VIEW[t]['tile'][0], None)
             out += ('<button type="button" class="x2 x2c pt" style="--op:%s" aria-expanded="false" data-pt="%s"%s><span class="x2-ph">%s</span><span class="x2-h"><strong>%s</strong></span>'
                     '<span class="x2-f"><span class="x2-p">%s</span><i class="pt-x" aria-hidden="true"></i></span><span class="pt-ic" hidden>%s</span></button>') % (
-                op, esc(t), ' data-pt-to="%s"' % to if to else '', img('f16_pan' if ext else VIEW[t]['photo'], vid), esc(name), esc(x), svg(i))
+                op, esc(t), ' data-pt-to="%s"' % to if to else '', img('f16_pan' if ext else S.HUB_PHOTO.get((vid, t), VIEW[t]['photo']), vid), esc(name), esc(x), svg(i))
         return '<section class="ev-sec" id="phChoose"><div class="s6" style="--mc:#32B4AF"><span aria-hidden="true">%s</span><div><h2>%s</h2><p>%s</p></div></div><div class="pt-grid">%s</div></section>' % (
             svg('camera'), esc(title), esc(S.PHOTO_CHOOSE), out)
     if vid in S.HUBS_X2:  # site part X2: navy title bar, coloured line, grey body
@@ -391,6 +391,60 @@ def body_days(v):
     return '<section class="ev-sec" id="pick">%s<div class="x1s two">%s</div></section><section class="ev-sec" id="plan">%s</section>%s' % (h2('Which day to pick'), boxes, h2('Plan your stay'), slot('panels', 'ev-panels'))
 
 
+def sea_data():
+    """Jack's own tide heights for the show days, out of the live page's seafront map."""
+    i = page.index('var SF={"order"') + len('var SF=')
+    loc = json.JSONDecoder().raw_decode(page[i:])[0]['loc'][NAME]
+    return {'days': [{k: d[k] for k in ('label', 'iso', 'ev', 'curve')} for d in loc['tides']['days']], 'beach': loc['beach'], 'wall': loc['wall'],
+            'spots': [{'id': s[0], 'n': str(n), 'label': s[1]} for n, s in enumerate(S.SEA_SPOTS, 1)], 'base': 'duxford-event-pages-src/seafront-3d/'}
+
+
+def body_seafront(v):
+    """The new Seafront page: the beach in 3D, then the tides, the map, the mist, other places to watch from and the kit list."""
+    sea = sea_data()
+    hm = lambda m: '%02d:%02d' % (m // 60, m % 60)
+    btn = lambda a, val, text, on, say='': '<button type="button" data-%s="%s" aria-pressed="%s"%s>%s</button>' % (a, val, 'true' if on else 'false', ' data-say="%s"' % esc(say) if say else '', esc(text))
+    names = ['Thursday', 'Friday', 'Saturday', 'Sunday']
+    days = ''.join(btn('day', n, names[n], n == 0) for n in range(len(sea['days'])))
+    mist = ''.join(btn('mist', a, b, n == 0, c) for n, (a, b, c) in enumerate(S.SEA_MIST))
+    looks = ''.join(btn('view', a, b, n == 0) for n, (a, b) in enumerate((('whole', 'The whole model'), ('shore', 'Along the beach'), ('above', 'From above'))))
+    spots = ''.join('<li class="x1b sp" style="--op:#32B4AF" data-n="%s"><button type="button" class="xb-h" aria-pressed="false" aria-controls="ssb%d"><span class="xb-i" aria-hidden="true">%d</span><span class="sp-n">%s</span></button>'
+                    '<div class="xb-b" id="ssb%d"><p>%s</p></div></li>' % (i, n, n, esc(t), n, esc(x)) for n, (i, t, x) in enumerate(S.SEA_SPOTS, 1))
+    tip = '<li class="x1b" style="--op:#F2B233"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><p>%s</p></div></li>' % (svg('info'), esc(S.SEA_TIP[0]), esc(S.SEA_TIP[1]))
+    tides = ''
+    for n, d in enumerate(sea['days']):
+        a, b = S.SEA_FLY[n]
+        at = lambda m: d['curve'][m // 10]
+        up0, up1 = at(a + 30) > at(a + 20), at(b - 20) > at(b - 30)
+        say = ('The tide goes out all through the flying, so the beach gets bigger as the day goes on.' if not up0 and not up1 else
+               'The tide comes in all through the flying, so set up further back than you think you need to.' if up0 and up1 else
+               'It turns during the flying, so the beach is at its biggest part way through.' if not up0 else
+               'High tide falls during the flying, so the beach is at its narrowest part way through.')
+        rows = ''.join('<div><dt>%s tide</dt><dd>About %s, %.1f m</dd></div>' % (e['t'], hm(e['m']), e['h']) for e in d['ev'] if 300 <= e['m'] <= 1320)
+        tides += '<div class="x1b sbt" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><dl>%s</dl><p>%s</p><button type="button" class="sbt-b" data-seaday="%d">Show it on the model</button></div></div>' % (
+            ('#32B4AF', '#6950A1', '#D74949', '#F2B233')[n], svg('calendar'), names[n] + ' ' + d['label'].split()[1] + ' August', rows, say, n)
+    box = lambda items: ''.join('<div class="x1b" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><p>%s</p></div></div>' % (c, svg(i), esc(n), esc(x)) for n, i, c, x in items)
+    ways = ''.join('<div class="sb-way" style="--op:%s"><span class="x2-ph">%s</span><h3>%s</h3><p>%s</p></div>' % (c, img(p, v['id']), esc(n), esc(x)) for n, p, c, x in S.SEA_WAYS)
+    hours = ''.join('<i style="left:%.2f%%">%s</i>' % ((h * 60 - 540) / 7.2, hm(h * 60)) for h in range(9, 22, 2))
+    return ('<section class="ev-sec ev-first" id="beach3d">%s<p class="ev-note">%s</p><div class="sbx"><div class="sb-pic"><img class="sb-post" src="duxford-event-pages-src/seafront-3d/poster.webp" alt="%s" width="1600" height="900" loading="lazy" decoding="async"><div class="sb-gl"></div><p class="sb-load" hidden>Loading the 3D beach</p></div>'
+            '<div class="sb-c"><div class="sb-now" aria-live="off"><b class="sb-t">14:30</b><span><strong></strong><small></small></span></div>'
+            '<div class="sb-ch"><svg class="sb-svg" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><span class="sb-fl">Flying</span><span class="sb-ev"></span><span class="sb-line"></span><input class="sb-r" type="range" aria-label="Time of day"></div><div class="sb-h" aria-hidden="true">%s</div>'
+            '<button type="button" class="sb-play">Play the day</button>'
+            '<div class="sb-rows"><div><p>Show day</p><div class="sb-b" role="group" aria-label="Show day">%s</div></div><div><p>Sea mist</p><div class="sb-b" role="group" aria-label="Sea mist">%s</div></div><div><p>Look from</p><div class="sb-b" role="group" aria-label="Look from">%s</div></div></div>'
+            '<p class="sb-mt" aria-live="polite">%s</p>'
+            '</div></div><p class="ev-note sb-note">%s</p>'
+            '<ul class="x1s sps sb-sp">%s%s</ul></section>'
+            '<section class="ev-sec" id="tides">%s<p class="ev-note">%s</p><div class="x1s two">%s</div><div class="ev-gap">%s</div></section>'
+            '<section class="ev-sec" id="pitch">%s<div id="sbMap"></div></section>'
+            '<section class="ev-sec" id="mist">%s<p class="ev-note">%s</p><div class="x1s two">%s</div><div class="ev-gap">%s</div></section>'
+            '<section class="ev-sec" id="ways">%s<div class="sb-ways">%s</div><div class="ev-gap">%s</div></section>'
+            '<section class="ev-sec" id="kit">%s<div class="sf" id="sbKit"></div></section><div class="sb-old">%s</div>') % (
+        h2(S.SEA_TITLE), esc(S.SEA_LINE), esc(S.SEA_ALT), hours, days, mist, looks, esc(S.SEA_MIST[0][2]), esc(S.SEA_NOTE), spots, tip,
+        h2('Tides on the show days'), esc(S.SEA_TIDES), tides, ybox('Does the sea reach the sea wall? ' + sea['wall']['ans'], body='<p>%s</p>' % esc(sea['wall']['text'])),
+        h2('Pick your pitch on the map'), h2('Sea mist and wind'), esc(S.SEA_MIST_LINE), box(S.SEA_WEATHER), ybox("Jack's tip", body='<p>%s</p>' % esc(S.SEA_MIST_TIP)),
+        h2('Other ways to see it'), ways, ybox('From your own boat', body='<p>%s</p>' % esc(S.SEA_BOAT)), h2('Pack for the beach'), slot('panels'))
+
+
 def body_watch(v):
     """Where to watch, then the photo points on the 3D picture. event.js joins the pins to the boxes."""
     cards = ''.join('<li class="x1b sp%s" style="--op:#32B4AF" data-n="%s"><button type="button" class="xb-h" aria-pressed="%s" aria-controls="spb%s"><span class="xb-i" aria-hidden="true">%s</span><span class="sp-n">%s</span></button>'
@@ -434,6 +488,8 @@ if not DUX:
     BODY['sun-and-light'] = body_sun_sea
     BODY['where-to-watch'] = body_watch
     BODY['your-days'] = body_days
+if hasattr(S, 'SEA_SPOTS'):
+    BODY['seafront'] = body_seafront
 
 
 def tap_boxes(items):
@@ -571,6 +627,8 @@ boot, main_js = read(HERE, 'event.js').split('/* ===== SPLIT ===== */')
 sun = json.loads(read(HERE, 'sun-map/%s.json' % S.SUN_MAP))
 sun.update(img='duxford-event-pages-src/sun-map/%s-' % S.SUN_MAP, url=S.SUN_LINK)
 data['sun'] = sun
+if hasattr(S, 'SEA_SPOTS'):
+    data['sea'] = sea_data()
 headjs = '<script id="ev-boot">window.EV_DATA=%s;\n%s</script>' % (json.dumps(data, ensure_ascii=False), boot)
 page = once(page, '<script id="ukag-style-guard">', '@@BOOT@@<script id="ukag-style-guard">', 'first script') if page.count('<script id="ukag-style-guard">') == 1 else \
     page.replace('<script id="ukag-style-guard">', '@@BOOT@@<script id="ukag-style-guard">', 1)
@@ -661,8 +719,8 @@ page = undate(page)
 if re.search(r'[Ll]ast checked</b>|[Ll]ast checked (?:these|them|it|this|on|in)\b[^<]{0,30}20\d\d', page):
     raise SystemExit('A last checked date is still on the page')
 
-css = read(HERE, 'event.css').replace('#evMain ', '#evMain' + ':not(#e)' * 9 + ' ') + '\n' + read(HERE, 'sun-map.css')
-main_js = read(HERE, 'sun-map.js') + '\n' + main_js
+css = (read(HERE, 'event.css') + (read(HERE, 'seafront.css') if hasattr(S, 'SEA_SPOTS') else '')).replace('#evMain ', '#evMain' + ':not(#e)' * 9 + ' ') + '\n' + read(HERE, 'sun-map.css')
+main_js = read(HERE, 'sun-map.js') + '\n' + main_js + ('\n' + read(HERE, 'seafront.js') if hasattr(S, 'SEA_SPOTS') else '')
 page += '\n' + flow + '\n<style id="ev-css">\n%s\n</style>\n<script id="ev-js">\n%s\n</script>\n' % (css, main_js)
 page = re.sub(r'<title>.*?</title>', '<title>%s | UK Airshow Guide</title>' % esc(S.SHOW), page, count=1, flags=re.S)
 
