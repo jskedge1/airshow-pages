@@ -14,7 +14,9 @@
 - Midlands: slug d5bcc7a0-f7b1-4957-9d2f-7f24c88a0e40, https://claude.ai/artifact/TPokbQ8az8JiiB5gkiRH5h
 - Blackpool: slug e47ab744-6432-45b3-8cec-982c5535de92, https://claude.ai/artifact/VDPZxY37KGDxpeRdfBspyP
 - Clacton: slug fbe4c268-fcfb-4b4b-bfa0-d723f8650723, https://claude.ai/artifact/Y75sBoMPuR4iqHZAA6WsZc
-- Southport: see its line under Done
+- Southport: slug 2d7b663b-5d95-4f18-8a17-47165ce9ce6f, https://claude.ai/artifact/6ckHQzibwH8UhHBkqsLgcn
+- Ayr: slug 32526de4-cb4b-44c2-b3b5-6151b3b7dac5, https://claude.ai/artifact/7DQorQhG4kZqcP4LiQRHZv
+- Wales: slug e4d5dbdc-67dc-4f40-aca3-1ec5997cf0c4, https://claude.ai/artifact/VFwTp7FHyGyV1RHDNJFjsh
 **Skills:** no-slop-web. Agents: airshow-researcher for facts, 3d-builder for 3D. Codex second check after a big change.
 
 ## How a show is made
@@ -35,11 +37,12 @@
 - Little Gransden: 25 pages, one day airfield show (show_gransden.py). All his own photos from the 2026 show. The organiser's information pages are down, so rules and parking say 2026. TIDY_CHECKED takes out "when I last checked".
 - Midlands: 29 pages, balloon weekend (show_midlands.py). Prices read from the official shop, which only shows them in a browser. Balloon pictures are cut from his own 3D view (photos-midlands), as he has no balloon photos.
 - Blackpool, Clacton and Southport: 25 pages each. `seaside.py` holds what every free seaside show shares, and each show file gives it its own words. Seafront pictures are cut from his 3D view, aircraft are his photos from other shows. Southport 2027 is the Armed Forces Day National Event on Saturday 26 June, with only parts of the air show confirmed.
+- Ayr and Wales: 26 pages each, also from `seaside.py`. burnsmuseum.org.uk now lands on a payday loan site, so never link to it.
 
 **Quicker tools (30 Dec 2026):** `ship.sh <show> <folder> "<words>" "<finished shows>"` builds, stages, slims and tests the preview copy. `go.sh <show> <folder> "<words>"` builds, stages and runs every test at once. `slim.py <folder>` folds small pictures into the page so the preview has about 70 files, not 140. `codex.sh <show> "<facts>"` runs the second check. `mk.py <show> "<Name>" 2027-8-29` prints the sun times and writes sun-map/<show>.json with the photo points as pins. `ptext.py live-<show>.html <panel>` prints a panel's words. `imp.sh` turns one of his photos into a webp. `sheet.sh` and `mont.sh` picture several pages side by side. `same.sh` checks the finished guides are unchanged. `backup.sh "<message>"` copies, commits and pushes the backup (check its worktree path first).
 
 ## Next steps
-1. Build, in this order (Little Gransden, Midlands, Blackpool, Clacton and Southport are done): Blackpool, Clacton, Southport, Ayr, Wales. RIAT is left out. Finish, preview and back up each one before starting the next, and tell Jack in two or three lines with its link as each is ready.
+1. All twelve guides are built and in private previews (RIAT and Hampshire are left out on purpose). Nothing is live. Next is Jack's yes before any of them go on the site.
 2. When all are done: one short summary with every link, what isn't confirmed, and the live page faults found.
 
 ## Faults on the live pages found while building the last seven (for the final summary)

@@ -124,7 +124,7 @@ def seaside(c):
         JUMPS={
             'your-days': [('Which day', '#pick'), ('Plan your stay', '#plan'), ('Still deciding?', 'Still deciding?')],
             'getting-here': [('Key places', 'Key places')] + c['jump_park'] + [('Plan your route', 'How to get to')],
-            'where-to-watch': [('Compare the spots', 'Where to watch, on the map')] + [('Photo points in 3D', '#' + c['points_id']), ('More for your spot', 'More for your spot')],
+            'where-to-watch': ([('Compare the spots', 'Where to watch, on the map')] if c.get('spots_map', True) else []) + [('Photo points in 3D', '#' + c['points_id']), ('More for your spot', 'More for your spot')],
             'on-the-day': [('Get ready', 'Get ready for the day'), ('Important information', '#important'), ('Day planner', '#dayplan')],
             'where-to-stay': [('Find a place', '#stayFind'), ('Before you book', '#staytips')],
             'sun-and-light': [('Sun direction in 3D', 'Sun direction'), ('Each spot', '#light'), ('Haze and glare', '#haze')],
