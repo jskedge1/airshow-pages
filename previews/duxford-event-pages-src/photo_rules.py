@@ -57,8 +57,16 @@ def show_of(path):
 ASKED = {'ayr': {'overview': ('cosford', 'vapour')}}
 
 
+# drawn artwork, for things nobody has a photo of (Jack's comment on Midlands, 30 December 2026). Made by tools/art/midlands-artwork.py
+DRAWN = {'midlands': {'the-balloons': ('balloons', 'A drawing of hot air balloons over green hills'), 'balloon-flights': ('flights', 'A drawing of a hot air balloon lifting off with its burner lit'),
+                      'ragleys-story': ('ragley', 'A drawing of a grand country house with a balloon behind it'), 'nightfire': ('nightfire', 'A drawing of balloons glowing at night under fireworks')}}
+# a different picture on one box, when the page's own one says too little: (page the box is on, page it opens)
+BOX = {'midlands': {('things-to-do', 'photography'): 'ai_photographers'}}
+
+
 def fine(path, show):
     f = os.path.basename(path).rsplit('.', 1)[0]
+    if f.startswith('draw-') and 'photos-' + show + '/' in path: return True
     if f in {'show-%s-%s' % x for x in ASKED.get(show, {}).values()}: return True
     if f.startswith('ai-'): return f != 'ai-gate' and not (f in ('ai-crowd', 'ai-seafront') and show not in PIER)
     if f in _KIT or f in _LIVE_OK: return True
@@ -119,13 +127,14 @@ def apply(S, show):
     ok = lambda n: n in P and fine(P[n][0], show)
     old = dict(P); P.clear(); P.update(lib); P.update({k: v for k, v in old.items() if fine(v[0], show)})
     for v, (s, k) in ASKED.get(show, {}).items(): P['@asked-' + v] = next(('duxford-event-pages-src/' + q['file'], q['alt'], '50% 50%', '50% 50%') for q in LIB[s] if q['key'] == k)
+    for v, (f, alt) in DRAWN.get(show, {}).items(): P['@drawn-' + v] = ('duxford-event-pages-src/photos-%s/draw-%s.webp' % (show, f), alt, '50% 50%', '50% 50%')
     ais = [k for k in P if k.startswith('ai_')]; used = []; page = PAGE.get(show, {})
     def ai(*want):
         for n in ['ai_' + w for w in want]:
             if n in P and n not in used: return n
         raise SystemExit('No picture that suits: %s, %s' % (show, ', '.join(want)))
     for v in S.VIEWS:
-        n = '@' + page[v['id']] if v['id'] in page else '@asked-' + v['id'] if v['id'] in ASKED.get(show, {}) else None
+        n = '@drawn-' + v['id'] if v['id'] in DRAWN.get(show, {}) else '@' + page[v['id']] if v['id'] in page else '@asked-' + v['id'] if v['id'] in ASKED.get(show, {}) else None
         if n and n not in P: raise SystemExit('Not in the library: %s %s' % (show, n))
         if not n: n = 'ai_greateranglia' if (show, v['id']) == ('clacton', 'getting-here') else ai(*TOPIC.get(v['id'], 'stalls').split())
         v['photo'] = n; used.append(n)
@@ -134,7 +143,7 @@ def apply(S, show):
     if show in FRONT:   # not one that is already in a box on the front page
         front = {v['photo'] for v in S.VIEWS if not v.get('parent') or v['id'] in [x[0] for x in S.HUBS['overview'][1]]} | {S.FEATURE['photo'] if getattr(S, 'FEATURE', None) and 'photo' in S.FEATURE else ''}
         S.ROLL = [n for n in ['@' + k for k in FRONT[show].split() + ' '.join(k for _, k in GALLERY[show]).split()] if n not in front]; S.ROLL = list(dict.fromkeys(S.ROLL))[:6]
-    S.HUB_PHOTO = {}
+    S.HUB_PHOTO = dict(BOX.get(show, {}))
     tip = TIP.get(show, {}); near = {v['photo'] for v in S.VIEWS if v['id'] in {x[0] for x in S.HUBS['photography'][1]} | {'photography', S.ORDER[S.ORDER.index('photography') - 1], S.ORDER[(S.ORDER.index('photography') + 1) % len(S.ORDER)]} or v.get('parent') == 'photography'}
     seen = set(near)
     def beside(title, was):
