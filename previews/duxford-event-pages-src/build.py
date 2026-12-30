@@ -51,6 +51,13 @@ for old, new, times in S.REPLACEMENTS:
     page = page.replace(old, new)
 
 
+if 'id="stayGroups"' not in page and '<div class="stay-group reveal">' in page:  # some live pages list their places without the wrapper the Find a place tool looks for
+    _a = page.index('<div class="stay-group reveal">')
+    _b = page.index('</ul>', page.rindex('<div class="stay-group reveal">'))
+    _b = page.index('</div>', _b) + 6
+    page = page[:_a] + '<div id="stayGroups">' + page[_a:_b] + '</div>' + page[_b:]
+
+
 def once(text, old, new, what):
     if text.count(old) != 1:
         raise SystemExit('%s: found %d times, expected 1' % (what, text.count(old)))

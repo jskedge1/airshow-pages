@@ -12,6 +12,9 @@
 - Headcorn: slug 79b6f76a-e695-4f32-8482-e9b130592aa4, https://claude.ai/artifact/G2jRQtZa3BykUDk9EbEN9R
 - Little Gransden: slug cb851d87-4c57-4574-ac87-14803fe737eb, https://claude.ai/artifact/S8dRA48u8eLg2AWuf9sYm8
 - Midlands: slug d5bcc7a0-f7b1-4957-9d2f-7f24c88a0e40, https://claude.ai/artifact/TPokbQ8az8JiiB5gkiRH5h
+- Blackpool: slug e47ab744-6432-45b3-8cec-982c5535de92, https://claude.ai/artifact/VDPZxY37KGDxpeRdfBspyP
+- Clacton: slug fbe4c268-fcfb-4b4b-bfa0-d723f8650723, https://claude.ai/artifact/Y75sBoMPuR4iqHZAA6WsZc
+- Southport: see its line under Done
 **Skills:** no-slop-web. Agents: airshow-researcher for facts, 3d-builder for 3D. Codex second check after a big change.
 
 ## How a show is made
@@ -31,17 +34,19 @@
 
 - Little Gransden: 25 pages, one day airfield show (show_gransden.py). All his own photos from the 2026 show. The organiser's information pages are down, so rules and parking say 2026. TIDY_CHECKED takes out "when I last checked".
 - Midlands: 29 pages, balloon weekend (show_midlands.py). Prices read from the official shop, which only shows them in a browser. Balloon pictures are cut from his own 3D view (photos-midlands), as he has no balloon photos.
+- Blackpool, Clacton and Southport: 25 pages each. `seaside.py` holds what every free seaside show shares, and each show file gives it its own words. Seafront pictures are cut from his 3D view, aircraft are his photos from other shows. Southport 2027 is the Armed Forces Day National Event on Saturday 26 June, with only parts of the air show confirmed.
 
-**Quicker tools (30 Dec 2026):** `go.sh <show> <folder> "<words>"` builds, stages and runs every test at once. `slim.py <folder>` folds small pictures into the page so the preview has about 70 files, not 140. `codex.sh <show> "<facts>"` runs the second check. `mk.py <show> "<Name>" 2027-8-29` prints the sun times and writes sun-map/<show>.json with the photo points as pins. `ptext.py live-<show>.html <panel>` prints a panel's words. `imp.sh` turns one of his photos into a webp. `sheet.sh` and `mont.sh` picture several pages side by side. `same.sh` checks the finished guides are unchanged. `backup.sh "<message>"` copies, commits and pushes the backup (check its worktree path first).
+**Quicker tools (30 Dec 2026):** `ship.sh <show> <folder> "<words>" "<finished shows>"` builds, stages, slims and tests the preview copy. `go.sh <show> <folder> "<words>"` builds, stages and runs every test at once. `slim.py <folder>` folds small pictures into the page so the preview has about 70 files, not 140. `codex.sh <show> "<facts>"` runs the second check. `mk.py <show> "<Name>" 2027-8-29` prints the sun times and writes sun-map/<show>.json with the photo points as pins. `ptext.py live-<show>.html <panel>` prints a panel's words. `imp.sh` turns one of his photos into a webp. `sheet.sh` and `mont.sh` picture several pages side by side. `same.sh` checks the finished guides are unchanged. `backup.sh "<message>"` copies, commits and pushes the backup (check its worktree path first).
 
 ## Next steps
-1. Build, in this order (Little Gransden and Midlands are done): Blackpool, Clacton, Southport, Ayr, Wales. RIAT is left out. Finish, preview and back up each one before starting the next, and tell Jack in two or three lines with its link as each is ready.
+1. Build, in this order (Little Gransden, Midlands, Blackpool, Clacton and Southport are done): Blackpool, Clacton, Southport, Ayr, Wales. RIAT is left out. Finish, preview and back up each one before starting the next, and tell Jack in two or three lines with its link as each is ready.
 2. When all are done: one short summary with every link, what isn't confirmed, and the live page faults found.
 
 ## Faults on the live pages found while building the last seven (for the final summary)
 - Little Gransden: the ticket table leaves out the £20 motorcycle ticket and the £100 VIP ticket. The early bird date on the booking page (Monday 24 August) doesn't fit 2027.
 - Shuttleworth preview: gransden_corsair is a Spartan Executive (NC17633), not a naval fighter. Its picture description needs changing.
 - Midlands: the live page doesn't have the Slipstream Enclosure price (£50 a day, £150 for three) or the balloon times given to the pilots.
+- Clacton: the live page says the sun is behind you from about 17:00 on the promenade. It is off to the side from about 16:40, and behind you from about 16:15 only on the West Greensward.
 
 ## Recipe for one show (about an hour the first time, much less after)
 1. Copy the live page: `git show origin/main:camping-layout/<show>.html > live-<show>.html`. List its panels, ids (sgWind, calGrid, phShows, photoMap, wwMap, stayGroups, luShows, dayplan), data-topics, quick answers and headings, and read the text of each panel.

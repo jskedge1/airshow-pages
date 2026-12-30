@@ -11,4 +11,4 @@ for z,f in fs:
 open(D+'index.html','w').write(t)
 fl=sorted(os.path.relpath(os.path.join(a,f),D) for a,_,c in os.walk(D) for f in c if not f.startswith('_'))
 json.dump([{'as':f,'path':D+f} for f in fl],open(D+'../'+sys.argv[1]+'-publish.json','w'))
-print(n,'folded in, page %.1f MB,'%(len(t)/1e6),len(fl),'files left'); print(' '.join(fl))
+print(n,"folded in, page %.1f MB,"%(len(t)/1e6),len(fl),"files left"); print("\n".join(x for x in fl if not x.startswith(("home-img/ac/","traders/","sun-map/")) and not x.endswith(".js")))
