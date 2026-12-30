@@ -11,6 +11,6 @@ try:
     EV.go(EV_DATA.cal.page,EV_DATA.cal.to);await w(1500);o.cal=Math.round(q('#'+EV_DATA.cal.to).getBoundingClientRect().top);o.bar=EV.barHeight();o.hash=location.hash;history.back();await w(900);o.back=EV.now;
     EV.go('getting-here');await w(1200);o.gh=[r.querySelectorAll('.gh-x1').length,r.querySelectorAll('#explore .xd-flag').length,r.querySelectorAll('.gh-tr,.gh-bus').length];
     EV.go('line-up');await w(300);o.lu=q('#lineup').className;EV.go('where-to-stay');await w(300);o.stay=r.querySelectorAll('.st-l li').length;return o})()"""))); print('LOG','\n'.join(sorted(set(t.log))[:15]))
-    for i,(v,s) in enumerate(((('photography','#sunDial'),('on-the-day','#important'),('where-to-watch','#photoPoints' if show not in ('duxford','eastbourne','cosford') else '#photoMap'),('getting-here','#travel')))):
+    for i,(v,s) in enumerate(((('photography','#sunDial'),('on-the-day','#important'),('where-to-watch','#photoPoints,#photoMap'),('getting-here','#travel')))):
         t.js(f"EV.go('{v}');new Promise(f=>setTimeout(f,900))"); t.js(f"(()=>{{const r=document.querySelector('airshow-page[src]').shadowRoot,y=r.querySelector('{s}').getBoundingClientRect().top+pageYOffset-130;window.scrollTo({{top:y,behavior:'instant'}})}})()"); time.sleep(1.5); t.shot(W+f'{show}-{sys.argv[1]}-{i}.jpg')
 finally: t.close()
