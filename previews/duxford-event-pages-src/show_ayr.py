@@ -185,6 +185,6 @@ JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j
 # ---------- end of the map
 
 # until there are real photos from this show
-AI_NOTE = ('Have you got photos from Ayr?', [
+AI_NOTE = ('AI images are used in this guide', [
     "I haven't got any photos of my own from this show yet, so the pictures of people and places on these pages are AI images. They're only here to help with the look of the guide.",
     "I don't want to keep using AI. I'd much rather show you what the show really looks like, so if you have any photos you'd like to share on the site, please email them to me."], 'Email your photos')
