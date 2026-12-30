@@ -53,8 +53,8 @@ def show_of(path):
     return PLACE.get(b) or PLACE_EXTRA.get(b)
 
 
-# Jack asked for these himself: Ayr's front picture can be any good aircraft with only sky behind it (his comment, 30 December 2026)
-ASKED = {'ayr': {'overview': ('cosford', 'burner')}}
+# Jack asked for these himself: Ayr's front picture is an RAF or civilian aircraft with only sky behind it (his comments, 30 December 2026)
+ASKED = {'ayr': {'overview': ('cosford', 'vapour')}}
 
 
 def fine(path, show):
