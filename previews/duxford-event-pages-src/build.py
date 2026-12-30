@@ -340,11 +340,33 @@ def feature():
         img('chipmunk', 'overview'), h2("Don't miss the flightline walk"), m.group(1), m.group(2), button('See how it works', 'flightline-walk', red=True))
 
 
+def mosaic(names, vid):
+    """Photos edge to edge in tidy rows: a big one with two beside it, then rows of three or two. No captions and nothing on top of them."""
+    n = len(names); rows = [n] if n < 3 else [0]          # 0 is the big one with two beside it
+    if n >= 3:
+        left = n - 3; two = {0: 0, 1: 2, 2: 1}[left % 3]
+        if left == 1: rows, left, two = [2, 2], 0, 0      # four photos make two rows of two
+        three = (left - 2 * two) // 3
+        while two or three:
+            if three: rows.append(3); three -= 1
+            if two: rows.append(2); two -= 1
+    out, at = '', 0
+    for r in rows:
+        k = r or 3; out += '<div class="shg shg%d">%s</div>' % (r, ''.join('<span class="ev-ph">%s</span>' % img(x, vid) for x in names[at:at + k])); at += k
+    return out
+
+
 def roll():
-    pics = ''.join('<li class="ev-ph">%s</li>' % img(p, 'overview') for p in S.ROLL)
-    arrows = '<div class="ev-roll-b"><button type="button" data-roll="-1" aria-label="Back">%s</button><button type="button" data-roll="1" aria-label="More photos">%s</button></div>' % (svg('left'), svg('arrow'))
-    return ('<section class="ev-sec ev-roll"><div class="ev-roll-h">%s%s</div><ul tabindex="0" aria-label="My air show photos">%s</ul>'
-            '<p><a class="ev-more" %s>How to take photos like these%s</a></p></section>') % (h2('Through my lens'), arrows, pics, link('photography'), svg('arrow'))
+    """The big photos on the front page, all from this show. A show without photos of its own goes without."""
+    if not S.ROLL:
+        return ''
+    n = sum(len(k.split()) for _, k in photo_rules.GALLERY[NAME]); who = photo_rules.WHOSE.get(NAME)
+    return '<section class="ev-sec ev-show" id="photoShow">%s%s%s%s</section>' % (
+        h2('From the show' if NAME in ('midlands', 'blackpool') else 'Through my lens'), '<p class="ev-note">%s</p>' % esc(who) if who else '', mosaic(S.ROLL, 'overview'), button('See all %d photos' % n, 'photos', red=True))
+
+
+def body_photos(v):
+    return ''.join('<section class="ev-sec">%s%s</section>' % (h2(t), mosaic([n for n in ['@' + k for k in ks.split()] if n != v['photo']], 'photos')) for t, ks in photo_rules.GALLERY[NAME])
 
 
 def faqs():
@@ -365,7 +387,7 @@ def body_overview(v):
     tiles = ''.join(page_tile('overview', x) for x in big)
     return ('<section class="ev-sec">%s<div class="ev-tiles n4%s">%s</div></section>%s'
             '<section class="ev-sec">%s' + (day_strip() + '<ol class="ev-dates" id="evDates" hidden></ol>' if hasattr(S, 'DAY_STRIP') else '<ol class="ev-dates" id="evDates"></ol>') + '</section>%s%s%s%s%s') % (
-        h2('Plan your visit'), ' by3' if tiles.count('<a ') % 3 == 0 else '', tiles, '', h2(S.CAL_TITLE), feature(), hubs('overview'), roll(), faqs(), slot('panels', 'ev-panels'))
+        h2('Plan your visit'), ' by3' if tiles.count('<a ') % 3 == 0 else '', tiles, roll(), h2(S.CAL_TITLE), feature(), hubs('overview'), '', faqs(), slot('panels', 'ev-panels'))
 
 
 def body_tickets_one(v):
@@ -442,7 +464,7 @@ def body_photo(v):
     words = lambda x: ideas[x] if isinstance(x, int) else esc(x)
 
     def card(title, photo, inner, h='h4'):
-        return '<div class="ev-idea"><div class="ev-ph">%s</div><%s>%s</%s>%s</div>' % (img(photo, v['id']), h, esc(title), h, inner)
+        return '<div class="ev-idea%s">%s<%s>%s</%s>%s</div>' % ('' if photo else ' no-ph', '<div class="ev-ph">%s</div>' % img(photo, v['id']) if photo else '', h, esc(title), h, inner)
     chips = ''.join('<button type="button" data-cr="%s" aria-pressed="%s">%s</button>' % (k, 'false' if j else 'true', esc(n)) for j, (k, n, _) in enumerate(S.CREATE_SHOWS))
     first = ''.join(card(t, p, ''.join('<p data-crt="%s"%s>%s</p>' % (k, ' hidden' if n else '', words(x[i])) for n, (k, _, x) in enumerate(S.CREATE_SHOWS)), 'h3') for i, (t, p) in enumerate(S.CREATE_CARDS))
     rows = ('<div class="ev-crs" role="group" aria-label="%s">%s</div><div class="ev-ideas" id="crShow" aria-live="polite">%s</div>' % (esc(getattr(S, 'CREATE_LABEL', 'Choose your show')), chips, first)
@@ -768,6 +790,8 @@ def view_html(v, first):
 
 
 BODY.update({'accessibility': lambda v: access(), 'weather': body_weather, 'what-to-pack': body_pack, 'getting-home': body_home})
+if NAME in photo_rules.GALLERY:
+    BODY['photos'] = body_photos
 if hasattr(S, 'EAT'):
     BODY['cafes-and-restaurants'] = lambda v: eat('eat')
 if STAY and re.search(r"name:'[^\n]*,mi:", page):   # the miles on the live list, measured again from the show itself
