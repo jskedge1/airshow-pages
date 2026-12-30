@@ -22181,7 +22181,7 @@ body>div[aria-hidden=true]:has(>[data-i]){display:none!important}
     $('.ev-count-n span', box).textContent = n > 1 ? 'days to\u00a0go' : n === 1 ? 'day to\u00a0go' : '';
     $('.ev-count-s span', box).textContent = n > 0 ? 'Next show' : 'Show day';
     $('.ev-count-s strong', box).textContent = s.event;
-    $('.ev-count-s em', box).textContent = s.day + ' ' + s.iso.slice(0, 4);
+    $('.ev-count-s em', box).textContent = s.day.replace(/ 20\d\d$/, '') + ' ' + s.iso.slice(0, 4);
   };
 
   /* Getting here: the headings, info boxes, tips and two photo tiles use site parts S6, X1, X2 and C1.
@@ -22339,7 +22339,7 @@ body>div[aria-hidden=true]:has(>[data-i]){display:none!important}
   function sunMaps() {
     var P = DATA.sun, list = window.SW_SHOWS; if (!P || !list || !window.SunMap) return;
     P.days = list.map(function (s) {
-      return { name: s.event + ', ' + s.day, date: s.iso.split('-').map(Number), from: s.gates[0], to: s.gates[1], fly: [s.fly[0][0], s.fly[s.fly.length - 1][1]] };
+      return { name: s.event + ', ' + s.day, date: s.iso.split('-').map(Number), from: s.gates[0], to: s.gates[1], fly: [s.fly[0][0], s.fly.filter(function (f) { return f[0] < s.gates[1]; }).pop()[1]] };
     });
     var num = function (s) { var p = s.split('-'); return Date.UTC(+p[0], p[1] - 1, +p[2]) / 864e5; };
     var now = num(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()));

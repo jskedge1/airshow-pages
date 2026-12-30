@@ -43,7 +43,7 @@ PHOTOS.update({k: (_OWN + k + '.webp', alt, '50% 50%', '50% 50%') for k, alt in 
     ('harvard_fly', 'A Harvard flying towards the camera with its yellow wings spread'),
     ('invader_turn', 'An Invader banking to show its two engines'),
     ('gransden_spit', 'A Spitfire flying past with its propeller turning'),
-    ('gransden_corsair', 'A naval fighter turning to show the top of its wings'),
+    ('gransden_corsair', 'A polished silver Spartan Executive banking to show the top of its wings'),
 ]})
 PHOTOS.update({k: (_CF + f + '.webp', alt, '50% 50%', '50% 50%') for k, f, alt in [
     ('swordfish', '26-07', 'A Swordfish biplane flying low past the trees'), ('p47', '26-12', 'A P-47 Thunderbolt flying past with its propeller blurred'),
