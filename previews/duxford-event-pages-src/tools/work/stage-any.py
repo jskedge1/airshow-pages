@@ -31,10 +31,12 @@ for d in [os.path.basename(x) for x in __import__('glob').glob(R+'previews/duxfo
     t=t.replace('duxford-event-pages-src/'+d+'/','photos/')
 for q in sorted(set(re.findall(r'duxford-event-pages-src/photos/([\w-]+\.webp)',t))): shutil.copy(R+'previews/duxford-event-pages-src/photos/'+q,O+'photos/'); paths.add('photos/'+q)
 t=t.replace('duxford-event-pages-src/photos/','photos/')
-t=t.replace('duxford-event-pages-src/seafront-3d/','seafront-3d/'); os.makedirs(O+'seafront-3d',exist_ok=True)
-for q in ('three-lite.js','seafront-3d.js','model.bin','poster.webp','poster-pier.webp','ground0.webp','ground1.webp'):
-    p=R+'previews/duxford-event-pages-src/seafront-3d/'+q
-    if 'seafront-3d/' in t and os.path.exists(p): shutil.copy(p,O+'seafront-3d/'); paths.add('seafront-3d/'+q)
+for sd in ('seafront-3d','seafront-3d-blackpool'):
+    if 'duxford-event-pages-src/'+sd+'/' not in t: continue
+    t=t.replace('duxford-event-pages-src/'+sd+'/',sd+'/'); os.makedirs(O+sd,exist_ok=True)
+    for q in ('three-lite.js','seafront-3d.js','model.bin','poster.webp','poster-pier.webp','poster-tower.webp','ground0.webp','ground1.webp'):
+        p=R+'previews/duxford-event-pages-src/'+sd+'/'+q
+        if os.path.exists(p) and (sd!='seafront-3d' or SHOW=='eastbourne' or q=='three-lite.js'): shutil.copy(p,O+sd+'/'); paths.add(sd+'/'+q)
 for i in range(6): shutil.copy(R+'previews/duxford-event-pages-src/sun-map/'+SHOW+'-%d.webp'%i,O+'sun-map/'); paths.add('sun-map/'+SHOW+'-%d.webp'%i)
 if not t.lstrip().lower().startswith('<!doctype'): t='<!DOCTYPE html>\n'+t
 if 'claude:search' not in t:

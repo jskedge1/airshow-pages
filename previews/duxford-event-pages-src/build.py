@@ -6,7 +6,7 @@
 
 Reads the live page named in show.py (never writes to it), keeps every section and tool in it, and puts them inside
 the new page layout. Content is moved, not retyped. It will only write to previews/duxford-event-pages.html."""
-import base64, datetime, html, json, os, re, subprocess, sys, tempfile
+import base64, datetime, html, json, math, os, re, subprocess, sys, tempfile
 
 sys.dont_write_bytecode = True
 
@@ -488,12 +488,16 @@ def eat(vid):
     return '<section class="ev-sec" id="%s">%s<p class="ev-note">%s</p>%s<div class="ev-gap">%s</div></section>' % (vid, h2(S.EAT_TITLE), esc(S.EAT_LINE), out, ybox('Before you go', body='<p>%s</p>' % esc(S.EAT_NOTE)))
 
 
+# which 3D seafront: its folder, the view it opens with on a phone, that view's picture, and the lowest and highest sea on the tide line
+SEA = dict(base='duxford-event-pages-src/seafront-3d/', phone='pier', poster='poster-pier.webp', y=[1, 8], boat='From your own boat', **{}) | getattr(S, 'SEA_3D', {})
+
+
 def sea_data():
     """Jack's own tide heights for the show days, out of the live page's seafront map."""
     i = page.index('var SF={"order"') + len('var SF=')
     loc = json.JSONDecoder().raw_decode(page[i:])[0]['loc'][NAME]
     return {'days': [{k: d[k] for k in ('label', 'iso', 'ev', 'curve')} for d in loc['tides']['days']], 'beach': loc['beach'], 'wall': loc['wall'],
-            'spots': [{'id': s[0], 'n': str(n), 'label': s[1]} for n, s in enumerate(S.SEA_SPOTS, 1)], 'base': 'duxford-event-pages-src/seafront-3d/'}
+            'spots': [{'id': s[0], 'n': str(n), 'label': s[1]} for n, s in enumerate(S.SEA_SPOTS, 1)], 'base': SEA['base'], 'phone': SEA['phone'], 'y': SEA['y'], 'fly': [list(f) for f in S.SEA_FLY], 'shut': SEA.get('shut', '')}
 
 
 def body_seafront(v):
@@ -501,13 +505,16 @@ def body_seafront(v):
     sea = sea_data()
     hm = lambda m: '%02d:%02d' % (m // 60, m % 60)
     btn = lambda a, val, text, on, say='': '<button type="button" data-%s="%s" aria-pressed="%s"%s>%s</button>' % (a, val, 'true' if on else 'false', ' data-say="%s"' % esc(say) if say else '', esc(text))
-    names = ['Thursday', 'Friday', 'Saturday', 'Sunday']
+    dates = [datetime.date.fromisoformat(d['iso']) for d in sea['days']]
+    names = [d.strftime('%A') for d in dates]
     days = ''.join(btn('day', n, names[n], n == 0) for n in range(len(sea['days'])))
     mist = ''.join(btn('mist', a, b, n == 0, c) for n, (a, b, c) in enumerate(S.SEA_MIST))
     looks = ''.join(btn('view', a, b, n == 0) for n, (a, b) in enumerate(S.SEA_VIEWS))
     spots = ''.join('<li class="x1b sp" style="--op:#32B4AF" data-n="%s"><button type="button" class="xb-h" aria-pressed="false" aria-controls="ssb%d"><span class="xb-i" aria-hidden="true">%d</span><span class="sp-n">%s</span></button>'
                     '<div class="xb-b" id="ssb%d"><p>%s</p></div></li>' % (i, n, n, esc(t), n, esc(x)) for n, (i, t, x) in enumerate(S.SEA_SPOTS, 1))
     tip = '<li class="x1b" style="--op:#F2B233"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><p>%s</p></div></li>' % (svg('info'), esc(S.SEA_TIP[0]), esc(S.SEA_TIP[1]))
+    if hasattr(S, 'SEA_MORE'):   # places past the edge of the model
+        tip += '<li class="x1b" style="--op:#6950A1"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><p>%s</p></div></li>' % (svg('pin'), esc(S.SEA_MORE[0]), esc(S.SEA_MORE[1]))
     tides = ''
     for n, d in enumerate(sea['days']):
         a, b = S.SEA_FLY[n]
@@ -519,11 +526,11 @@ def body_seafront(v):
                'High tide falls during the flying, so the beach is at its narrowest part way through.')
         rows = ''.join('<div><dt>%s tide</dt><dd>About %s, %.1f m</dd></div>' % (e['t'], hm(e['m']), e['h']) for e in d['ev'] if 300 <= e['m'] <= 1320)
         tides += '<div class="x1b sbt" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><dl>%s</dl><p>%s</p><button type="button" class="sbt-b" data-seaday="%d">Show it on the model</button></div></div>' % (
-            ('#32B4AF', '#6950A1', '#D74949', '#F2B233')[n], svg('calendar'), names[n] + ' ' + d['label'].split()[1] + ' August', rows, say, n)
+            ('#32B4AF', '#6950A1', '#D74949', '#F2B233')[n], svg('calendar'), '%s %d %s' % (names[n], dates[n].day, dates[n].strftime('%B')), rows, say, n)
     box = lambda items: ''.join('<div class="x1b" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><p>%s</p></div></div>' % (c, svg(i), esc(n), esc(x)) for n, i, c, x in items)
     ways = ''.join('<div class="sb-way" style="--op:%s"><span class="x2-ph">%s</span><h3>%s</h3><p>%s</p></div>' % (c, img(p, v['id']), esc(n), esc(x)) for n, p, c, x in S.SEA_WAYS)
     hours = ''.join('<i style="left:%.2f%%">%s</i>' % ((h * 60 - 540) / 7.2, hm(h * 60)) for h in range(9, 22, 2))
-    return ('<section class="ev-sec ev-first" id="beach3d">%s<p class="ev-note">%s</p><div class="sbx"><div class="sb-pic"><picture><source media="(max-width:640px)" srcset="duxford-event-pages-src/seafront-3d/poster-pier.webp"><img class="sb-post" src="duxford-event-pages-src/seafront-3d/poster.webp" alt="%s" width="1600" height="900" loading="lazy" decoding="async"></picture><div class="sb-gl"></div><p class="sb-load" hidden>Loading the 3D seafront</p></div>'
+    return ('<section class="ev-sec ev-first" id="beach3d">%s<p class="ev-note">%s</p><div class="sbx"><div class="sb-pic"><picture><source media="(max-width:640px)" srcset="%s"><img class="sb-post" src="%s" alt="%s" width="1600" height="900" loading="lazy" decoding="async"></picture><div class="sb-gl"></div><p class="sb-load" hidden>Loading the 3D seafront</p></div>'
             '<div class="sb-c"><div class="sb-now" aria-live="off"><b class="sb-t">14:30</b><span><strong></strong><small></small></span></div>'
             '<div class="sb-ch"><svg class="sb-svg" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><span class="sb-fl">Flying</span><span class="sb-ev"></span><span class="sb-line"></span><input class="sb-r" type="range" aria-label="Time of day"></div><div class="sb-h" aria-hidden="true">%s</div>'
             '<button type="button" class="sb-play">Play the day</button>'
@@ -535,10 +542,10 @@ def body_seafront(v):
             '<section class="ev-sec" id="pitch">%s<div id="sbMap"></div></section>'
             '<section class="ev-sec" id="ways">%s<div class="sb-ways">%s</div><div class="ev-gap">%s</div></section>'
             '<div class="sb-old">%s</div>') % (
-        h2(S.SEA_TITLE), esc(S.SEA_LINE), esc(S.SEA_ALT), hours, days, mist, looks, esc(S.SEA_MIST[0][2]), esc(S.SEA_NOTE), spots, tip,
+        h2(S.SEA_TITLE), esc(S.SEA_LINE), SEA['base'] + SEA['poster'], SEA['base'] + 'poster.webp', esc(S.SEA_ALT), hours, days, mist, looks, esc(S.SEA_MIST[0][2]), esc(S.SEA_NOTE), spots, tip,
         h2('Tides on the show days'), esc(S.SEA_TIDES), tides, ybox('Does the sea reach the sea wall? ' + sea['wall']['ans'], body='<p>%s</p>' % esc(sea['wall']['text'])),
         h2('Pick your pitch on the map'),
-        h2('Other ways to see it'), ways, ybox('From your own boat', body='<p>%s</p>' % esc(S.SEA_BOAT)), slot('panels'))
+        h2('Other ways to see it'), ways, ybox(SEA['boat'], body='<p>%s</p>' % esc(S.SEA_BOAT)), slot('panels'))
 
 
 def body_seafront_map(v):
@@ -686,6 +693,48 @@ def gallery(vid):
     return '<div class="ev-body"><section class="ev-sec" id="my-photos">%s<div class="pg">%s</div></section></div>' % (h2(title), ''.join('<span class="ev-ph">%s</span>' % img(n, vid) for n in names))
 
 
+def stay_miles(name):
+    """Straight line miles from the airfield, from the place's postcode."""
+    if name not in S.STAY_AT:
+        return 0
+    a, b, (c, d), r = S.STAY_FROM[1], S.STAY_FROM[2], S.STAY_AT[name], math.pi / 180
+    return round(3958.8 * 2 * math.asin(math.sqrt(math.sin((c - a) * r / 2) ** 2 + math.cos(a * r) * math.cos(c * r) * math.sin((d - b) * r / 2) ** 2)), 1)
+
+
+def stay_map():
+    """Where to stay on a map: the airfield in the middle, a ring for the distance and a button for each town. stay-map.js opens the towns."""
+    if not hasattr(S, 'STAY_AT'):
+        return ''
+    roads = json.loads(read(HERE, 'stay-map/%s-roads.json' % NAME))
+    k = math.cos(S.STAY_FROM[1] * math.pi / 180)
+    def spot(names):   # the square root of the distance, so the places close in are not on top of each other
+        P = [S.STAY_AT[n] for n in names if n in S.STAY_AT]
+        if not P:
+            return 0, 0, 0
+        x, y = (sum(p[1] for p in P) / len(P) - S.STAY_FROM[2]) * k * 69.17, -(sum(p[0] for p in P) / len(P) - S.STAY_FROM[1]) * 69.1
+        r = math.hypot(x, y)
+        return x * 64 / math.sqrt(r), y * 64 / math.sqrt(r), r
+    rings = ''.join('<circle r="%.0f"/><text x="%.0f" y="%.0f">%d miles</text>' % (64 * math.sqrt(m), 64 * math.sqrt(m) * .72, 64 * math.sqrt(m) * .72, m) for m in (2, 5, 10, 20))
+    pins, data = '', []
+    for name, good, places in S.STAY_BASES:
+        x, y, r = spot(places)
+        n = len(places)
+        pins += '<button type="button" class="sm-b%s" style="left:%.2f%%;top:%.2f%%" data-b="%d" aria-pressed="false" aria-label="%s, %s"><i>%d</i><span>%s</span></button>' % (
+            ('' if r else ' me') + (' ' + S.STAY_LABEL[name] if name in getattr(S, 'STAY_LABEL', ()) else ''), (x + 330) / 6.6, (y + 330) / 6.6, len(data), esc(name), '%d place%s' % (n, '' if n == 1 else 's'), n, esc(getattr(S, 'STAY_SHORT', {}).get(name, name)))
+        way = '' if not r else ['north', 'north east', 'east', 'south east', 'south', 'south west', 'west', 'north west'][round(math.atan2(x, -y) / math.pi * 4) % 8]
+        data.append({'n': name, 'g': good, 'w': way, 'p': sorted(([p, stay_miles(p)] for p in places), key=lambda q: q[1])})
+    data = {'at': S.STAY_FROM[0], 'bases': data, 'picks': [[a, [b[0] for b in S.STAY_BASES].index(b)] for a, b in S.STAY_PICKS], 'shows': [b for a, b in S.STAY_SHOWS]}
+    return ('<div class="ev-body"><section class="ev-sec ev-first" id="stayMap">%s<p class="ev-note">%s</p><div class="stm-k" role="group" aria-label="What matters most to you">%s</div>'
+            '<div class="stm"><div class="stm-m"><svg viewBox="-330 -330 660 660" aria-hidden="true"><g class="rg">%s</g><path class="rl" d="%s"/><path class="rd" d="%s"/><g class="rn">%s</g></svg>%s</div>'
+            '<div class="stm-p" aria-live="polite"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3></h3></div><div class="stm-c"><p class="stm-g"></p><ul></ul>'
+            '<label for="stmShow">Which show are you going to?</label><select id="stmShow"><option value="">Pick a show</option>%s</select><p class="stm-s"></p></div></div></div>'
+            '<p class="ev-note stm-o">Distances are in a straight line, so the drive will be a bit further. The map is squeezed at the edges to fit everything in. Roads and railway from OpenStreetMap.</p>'
+            '<script type="application/json" id="stmData">%s</script></section></div>') % (
+        h2('Pick a base on the map'), esc(S.STAY_LINE), ''.join('<button type="button" data-k="%d" aria-pressed="false">%s</button>' % (i, esc(a)) for i, (a, b) in enumerate(S.STAY_PICKS)),
+        rings, roads['rail'], roads['A1'] + roads['M1'] + roads['A421'], ''.join('<text x="%d" y="%d">%s</text>' % t for t in getattr(S, 'STAY_ROADS', ())), pins,
+        svg('bed'), ''.join('<option value="%d">%s</option>' % (i, esc(a)) for i, (a, b) in enumerate(S.STAY_SHOWS)), json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
+
+
 def back(v):
     if not v.get('parent'):
         return ''
@@ -716,6 +765,8 @@ def view_html(v, first):
     body = BODY[vid](v) if vid in BODY else slot('panels', 'folds' if vid == 'getting-here' else 'ev-panels')
     # travel, line-up and the framed parts bring their own margins, so only the new pieces get the page margins
     inner = '<div class="ev-body">%s%s%s</div>' % (glance(vid), hubs(vid) + important() + '<section class="ev-sec" id="dayplan">%s</section>' % h2('Make your day plan') if vid == 'on-the-day' else '', body)
+    if vid == 'where-to-stay':
+        inner = stay_map() + inner
     rel = '' if vid in ('overview', 'photography', 'things-to-do', 'on-the-day') else hubs(vid)
     if vid == 'where-to-stay':
         rel += '<section class="ev-sec" id="staytips">%s<div class="x1s">%s</div></section>' % (h2('Before you book'), tap_boxes(S.STAY_TIPS))
@@ -727,6 +778,10 @@ def view_html(v, first):
 BODY.update({'accessibility': lambda v: access(), 'weather': body_weather, 'what-to-pack': body_pack, 'getting-home': body_home})
 if hasattr(S, 'EAT'):
     BODY['cafes-and-restaurants'] = lambda v: eat('eat')
+for _n in getattr(S, 'STAY_AT', {}):   # the miles on the live list, measured again from the airfield
+    page, _c = re.subn(r"(name:'%s',town:'[^']*',mi:)[\d.]+" % re.escape(_n), lambda m: m.group(1) + str(stay_miles(_n)), page)
+    if _c != 1:
+        raise SystemExit('Stay list: %s found %d times' % (_n, _c))
 views = ''.join(view_html(v, i == 0) for i, v in enumerate(S.VIEWS))
 
 # every section of the live page has a home
@@ -902,8 +957,8 @@ if getattr(S, 'TIDY_CHECKED', False):  # and no "when I last checked" either
 if re.search(r'[Ll]ast checked</b>|[Ll]ast checked (?:these|them|it|this|on|in)\b[^<]{0,30}20\d\d', page):
     raise SystemExit('A last checked date is still on the page')
 
-css = (read(HERE, 'event.css') + (read(HERE, 'seafront.css') if hasattr(S, 'SEA_WAYS') else '')).replace('#evMain ', '#evMain' + ':not(#e)' * 9 + ' ') + '\n' + read(HERE, 'sun-map.css')
-main_js = read(HERE, 'sun-map.js') + '\n' + main_js + ('\n' + read(HERE, 'seafront.js') if hasattr(S, 'SEA_SPOTS') else '\n' + read(HERE, 'seafront-map.js') if hasattr(S, 'SEA_WAYS') else '')
+css = (read(HERE, 'event.css') + (read(HERE, 'stay-map/stay-map.css') if hasattr(S, 'STAY_AT') else '') + (read(HERE, 'seafront.css') if hasattr(S, 'SEA_WAYS') else '')).replace('#evMain ', '#evMain' + ':not(#e)' * 9 + ' ') + '\n' + read(HERE, 'sun-map.css')
+main_js = read(HERE, 'sun-map.js') + '\n' + main_js + ('\n' + read(HERE, 'stay-map/stay-map.js') if hasattr(S, 'STAY_AT') else '') + ('\n' + read(HERE, 'seafront.js') if hasattr(S, 'SEA_SPOTS') else '\n' + read(HERE, 'seafront-map.js') if hasattr(S, 'SEA_WAYS') else '')
 page += '\n' + flow + '\n<style id="ev-css">\n%s\n</style>\n<script id="ev-js">\n%s\n</script>\n' % (css, main_js)
 page = re.sub(r'<title>.*?</title>', '<title>%s | UK Airshow Guide</title>' % esc(S.SHOW), page, count=1, flags=re.S)
 

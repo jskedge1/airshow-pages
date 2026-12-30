@@ -19,7 +19,7 @@ _c = dict(
         'getting-here': dict(photo='ai_station', tile='The trains, the M55, the car parks and the split trams.', intro='=Trains, trams, the M55, the car parks and the promenade closure, all in one place.'),
         'line-up': dict(photo='typhoon_top', tile='The 2026 displays to give you an idea, until 2027 is announced.', intro="=The 2027 aircraft haven't been announced yet, so this is the 2026 line-up to give you an idea.|I'll add aircraft here as they are confirmed. Line-ups can change right up to show day."),
         'where-to-watch': dict(photo='tower', tile='Six stretches of the seafront, compared, with a map for photographers.', intro="=The display is centred in front of the Tower, between North Pier and Central Pier, and the whole promenade looks out to the west.|Think about how close you want to be, how much room you need, and which way you're going home."),
-        'seafront': dict(photo='pier', tile='The best spots, the tide times and a map to pick your pitch.', intro="=This is a seaside show through and through, and that changes how you plan your day.|The tide decides how much sand you get, and part of the beach closes for the flying, so have a look before you pick your spot."),
+        'seafront': dict(photo='pier', callout=('See the tide come in and out', 'Open the 3D seafront', '#seafront', 'beach3d'), tile='The seafront in 3D, the best spots and the tide times.', intro="=This is a seaside show through and through, and that changes how you plan your day.|The tide decides how much sand you get, and part of the beach closes for the flying, so have a look before you pick your spot."),
         'photography': dict(photo='blue_smoke', tile='The light, settings for what is flying, and what to bring.', intro="=You look west over the sea, so the light is behind you until lunchtime and in front of you by late afternoon.|I would start by the Tower, then move south towards Central Pier as the sun comes round.",
                             callout=('See where the sun will be before you go', 'Use the sun dial', '#photography', 'sunDial')),
         'on-the-day': dict(photo='chinook', tile='Your day planner, the live weather, food, facilities and help.', intro="=All the important information for show day in one place, from what to bring and access to the weather and what to do if something goes wrong.|Answer a few quick questions and I'll put together a personal plan for you to print or save.",
@@ -154,3 +154,27 @@ _c = dict(
     ],
 )
 globals().update(seaside(_c))
+
+# ---------- the seafront in 3D (seafront-3d-blackpool/, made in Blender)
+SEA_3D = dict(base='duxford-event-pages-src/seafront-3d-blackpool/', phone='tower', poster='poster-tower.webp', y=[.5, 13], boat='From the water', shut='The sand between the piers is closed for the flying.')
+JUMPS['seafront'] = [('The seafront in 3D', '#beach3d'), ('Tides', '#tides'), ('Pick your pitch', '#pitch'), ('Other views', '#ways'), ('More by the sea', 'More about the seafront')]
+SEA_FLY = [(840, 1060), (840, 1060)]   # 14:00 to 17:40, about when it flew in 2026
+SEA_TITLE = 'The seafront in 3D'
+SEA_LINE = "This is the seafront from North Pier to just past Central Pier, with the Tower in the middle. Pick a show day and drag along the tide line to see how much sand there will be. Drag the model to turn it, and tap a number to see what it's like there."
+SEA_ALT = 'A 3D model of Blackpool seafront, with the Tower, the promenade, the beach, North Pier and Central Pier'
+SEA_NOTE = "This is a model to help you plan, so take the size of the beach as a guide. The tide times are approximate. I have worked them out for the 2027 show days and they can be out by about half an hour, so please check the official tide tables nearer the show. The purple band is when the flying was on in 2026."
+SEA_SPOTS = [
+    ('north', 'By North Pier', "Handy for Blackpool North station and the Undercroft toilets, and you're still right on the display line."),
+    ('npier', 'On North Pier', "You're out over the water at the end of the display line. In 2026 it charged £5 on show days, searched bags and didn't allow your own food and drink."),
+    ('centre', 'The Tower and the Festival Headland', "Right at the crowd centre, next to the Air Show Village. It's the busiest part of the prom, so I would get there early."),
+    ('central', 'Between the Tower and Central Pier', 'Close to the display line, with the sun more to your side later on. This is my pick for photos, and Central car park is close by.'),
+    ('cpier', 'On Central Pier', "A view from over the water, looking back along the display line to the Tower. I couldn't find its show day rules, so ring the pier first."),
+    ('beach', 'The sand between the piers', "Lovely for the morning, but it's cleared and closed a bit before the flying starts. Move up to the prom before then."),
+    ('south', 'The sand past Central Pier', 'This part of the beach stays open during the flying. Keep an eye on the tide, as it comes right in on both afternoons.'),
+]
+SEA_VIEWS = [('whole', 'The whole seafront'), ('tower', 'The Tower'), ('north', 'North Pier'), ('central', 'Central Pier'), ('above', 'From above')]
+SEA_TIP = ('The tide comes in fast', 'The beach is so flat that the water can cover a lot of sand quite quickly. I tend to check it every half hour or so.')
+SEA_MORE = ('Further along the front', "North Shore, towards Gynn Square, has much more room and a side on view. South Shore is a good backup if the middle is packed, but it's about two miles from the Tower.")
+SEA_MIST = [('0', 'Clear', 'A clear day. The aircraft will be easy to follow all the way along the display line.'),
+            ('0.45', 'Light mist', 'Some haze over the sea. You may lose sight of the aircraft at the far ends of the display line.'),
+            ('1', 'Thick mist', 'A bank of mist over the water. It can still be bright in town, and it can lift quickly, so have a look before you give up on the day.')]

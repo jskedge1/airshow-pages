@@ -12,7 +12,7 @@
     var box = D.getElementById('beach3d'); if (!box || box.sbReady) return; box.sbReady = true;
     function $(s) { return box.querySelector(s); }
     function $$(s) { return [].slice.call(box.querySelectorAll(s)); }
-    var first = window.matchMedia('(max-width:640px)').matches ? 'pier' : 'whole', st = { d: 0, m: 870, mist: 0, spot: null, view: first }, S = null, pic = $('.sb-pic'), rng = $('.sb-r');
+    var first = window.matchMedia('(max-width:640px)').matches ? P.phone : 'whole', st = { d: 0, m: 870, mist: 0, spot: null, view: first }, S = null, pic = $('.sb-pic'), rng = $('.sb-r');
 
     /* the map and the kit list come from the live page, with their own scripts still running them */
     var sf = D.querySelector('sf-command');
@@ -25,10 +25,10 @@
       }
     }
 
-    function fly(i) { var s = (window.SW_SHOWS || [])[i]; return s ? [s.fly[0][0], s.fly[s.fly.length - 1][1]] : [780, 1020]; }
+    function fly(i) { var s = (window.SW_SHOWS || [])[i]; return P.fly[i] || (s ? [s.fly[0][0], s.fly[s.fly.length - 1][1]] : [780, 1020]); }
     function x(m) { return (m - FROM) / (TO - FROM) * 100; }
     function chart() {
-      var d = P.days[st.d], f = fly(st.d), y = function (h) { return 92 - (h - 1) / 7 * 84; }, p = '';
+      var d = P.days[st.d], f = fly(st.d), y = function (h) { return 92 - (h - P.y[0]) / (P.y[1] - P.y[0]) * 84; }, p = '';
       for (var m = FROM; m <= TO; m += 10) p += (p ? 'L' : 'M') + (x(m) * 10).toFixed(1) + ' ' + y(level(d, m)).toFixed(1);
       $('.sb-svg').innerHTML = '<rect x="' + x(f[0]) * 10 + '" y="0" width="' + (x(f[1]) - x(f[0])) * 10 + '" height="100" fill="#6950A1" opacity=".55"/><path d="' + p + 'L1000 100L0 100Z" fill="#32B4AF" opacity=".38"/><path d="' + p + '" fill="none" stroke="#5FD6D0" stroke-width="3" vector-effect="non-scaling-stroke"/>';
       $('.sb-fl').style.left = x((f[0] + f[1]) / 2) + '%';
@@ -40,7 +40,7 @@
     function draw() {
       var d = P.days[st.d], h = level(d, st.m), at = d.ev.filter(function (e) { return Math.abs(e.m - st.m) <= 7; })[0], next = d.ev.filter(function (e) { return e.m > st.m; })[0], way = at ? at.t + ' tide' : (next ? next.t === 'High' : d.ev[d.ev.length - 1].t === 'Low') ? 'The tide is coming in' : 'The tide is going out';
       $('.sb-t').textContent = hm(st.m); $('.sb-now strong').textContent = way;
-      $('.sb-now small').textContent = 'The sea is at about ' + h.toFixed(1) + ' m, so I would expect ' + beach(h) + '.';
+      $('.sb-now small').textContent = 'The sea is at about ' + h.toFixed(1) + ' m, so I would expect ' + beach(h) + '.' + (P.shut && st.m >= fly(st.d)[0] - 30 && st.m <= fly(st.d)[1] ? ' ' + P.shut : '');
       rng.value = st.m; rng.setAttribute('aria-valuetext', hm(st.m) + '. ' + way + ', ' + beach(h));
       $('.sb-line').style.left = x(st.m) + '%';
       if (S) { S.tide(h); S.time(st.m); }
@@ -73,12 +73,12 @@
     [].forEach.call(D.querySelectorAll('[data-seaday]'), function (b) { b.addEventListener('click', function (e) { st.d = +b.getAttribute('data-seaday'); chart(); draw(); see(e); }); });
 
     /* the 3D files are only fetched once the section is on screen */
-    function script(name, has) { return new Promise(function (ok, no) { if (has()) { ok(); return; } var s = D.createElement('script'); s.src = P.base + name; s.onload = ok; s.onerror = no; (D.head || D.documentElement).appendChild(s); }); }
+    function script(name, has) { return new Promise(function (ok, no) { if (has()) { ok(); return; } var s = D.createElement('script'); s.src = name; s.onload = ok; s.onerror = no; (D.head || D.documentElement).appendChild(s); }); }
     function fail() { S = null; box.classList.add('sb-flat'); $('.sb-load').hidden = false; $('.sb-load').textContent = 'The 3D seafront could not load here, so this is a picture of it. The tide times still work.'; }
     var asked = false;
     function start() {
       if (asked) return; asked = true; $('.sb-load').hidden = false;
-      script('three-lite.js', function () { return !!window.THREE; }).then(function () { return script('seafront-3d.js', function () { return !!window.Seafront3D; }); }).then(function () {
+      script('duxford-event-pages-src/seafront-3d/three-lite.js', function () { return !!window.THREE; }).then(function () { return script(P.base + 'seafront-3d.js', function () { return !!window.Seafront3D; }); }).then(function () {
         S = window.Seafront3D.make($('.sb-gl'), { base: P.base, spots: P.spots, start: first, onpick: function (id) { spot(id, true); }, onfail: fail,
           onready: function () { box.classList.add('sb-on'); $('.sb-load').hidden = true; S.mist(st.mist); if (st.spot) S.spot(st.spot); else if (st.view !== first) S.view(st.view); draw(); } });
         draw();
