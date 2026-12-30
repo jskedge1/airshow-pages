@@ -6,7 +6,7 @@
 
 Reads the live page named in show.py (never writes to it), keeps every section and tool in it, and puts them inside
 the new page layout. Content is moved, not retyped. It will only write to previews/duxford-event-pages.html."""
-import base64, html, json, os, re, subprocess, sys, tempfile
+import base64, datetime, html, json, os, re, subprocess, sys, tempfile
 
 sys.dont_write_bytecode = True
 
@@ -356,7 +356,11 @@ def faqs():
 
 
 def body_overview(v):
-    tiles = ''.join(page_tile('overview', x['id']) for x in S.VIEWS if not x.get('parent') and x['id'] != 'overview')
+    big = [x['id'] for x in S.VIEWS if not x.get('parent') and x['id'] != 'overview']
+    big += ['getting-home'] if len(big) % 3 == 2 else []   # Jack, 30 Dec 2026: the larger boxes, three across, on every guide
+    if len(big) % 3:
+        raise SystemExit('The front page boxes do not fill three across')
+    tiles = ''.join(page_tile('overview', x) for x in big)
     return ('<section class="ev-sec">%s<div class="ev-tiles n4%s">%s</div></section>%s'
             '<section class="ev-sec">%s' + (day_strip() + '<ol class="ev-dates" id="evDates" hidden></ol>' if hasattr(S, 'DAY_STRIP') else '<ol class="ev-dates" id="evDates"></ol>') + '</section>%s%s%s%s%s') % (
         h2('Plan your visit'), ' by3' if tiles.count('<a ') % 3 == 0 else '', tiles, '', h2(S.CAL_TITLE), feature(), hubs('overview'), roll(), faqs(), slot('panels', 'ev-panels'))
@@ -537,6 +541,44 @@ def body_seafront(v):
         h2('Other ways to see it'), ways, ybox('From your own boat', body='<p>%s</p>' % esc(S.SEA_BOAT)), slot('panels'))
 
 
+def body_seafront_map(v):
+    """The Seafront page for a show without a 3D model of the beach: Eastbourne's layout, with the spots, tides and map from the live page."""
+    i = page.index('var SF={"order"') + len('var SF=')
+    loc = json.JSONDecoder().raw_decode(page[i:])[0]['loc'][NAME]
+    tidy = lambda t: html.unescape(t).replace('\u2019', "'")
+    hm = lambda m: '%02d:%02d' % (m // 60, m % 60)
+    card = lambda c, icon, title, body, cls='': '<div class="x1b%s" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b">%s</div></div>' % (cls, c, icon, esc(title), body)
+    tip = card('#F2B233', svg('info'), tidy(loc['tip'][0]), '<p>%s</p>' % esc(tidy(loc['tip'][1])))
+    spots = ''.join(card('#32B4AF', str(n), tidy(s['n']), '<p>%s</p>' % esc(tidy(s['t']))) for n, s in enumerate(loc['spots'], 1))
+    if len(loc['spots']) % 3 == 2:   # the tip fills the last place in the row
+        spots, tip = spots + tip, ''
+    tides = ''
+    for n, d in enumerate(loc['tides']['days']):
+        day = datetime.date.fromisoformat(d['iso'])
+        a, b = d['fly'][0]
+        at = lambda m: d['curve'][m // 10]
+        up0, up1 = at(a + 30) > at(a + 20), at(b - 20) > at(b - 30)
+        say = S.SEA_SAY if getattr(S, 'SEA_SAY', '') else (
+            'The tide goes out all through the afternoon flying, so the beach gets bigger as it goes on.' if not up0 and not up1 else
+            'The tide comes in all through the afternoon flying, so set up further back than you think you need to.' if up0 and up1 else
+            'It turns during the afternoon flying, so the beach is at its biggest part way through.' if not up0 else
+            'High tide falls during the afternoon flying, so the beach is at its narrowest part way through.')
+        rows = ''.join('<div><dt>%s tide</dt><dd>About %s, %.1f m</dd></div>' % (e['t'], hm(e['m']), e['h']) for e in d['ev'] if 300 <= e['m'] <= 1320)
+        tides += card(('#32B4AF', '#6950A1', '#D74949', '#F2B233')[n], svg('calendar'), '%s %d %s' % (day.strftime('%A'), day.day, day.strftime('%B')), '<dl>%s</dl>%s' % (rows, '' if S.SEA_SAY == '-' else '<p>%s</p>' % esc(say)), ' sbt')
+    one = len(loc['tides']['days']) == 1
+    ways = ''.join('<div class="sb-way" style="--op:%s"><span class="x2-ph">%s</span><h3>%s</h3><p>%s</p></div>' % (c, img(p, v['id']), esc(n), esc(x)) for n, p, c, x in S.SEA_WAYS)
+    return ('<section class="ev-sec ev-first" id="spots">%s<p class="ev-note">%s</p><div class="x1s">%s</div></section>'
+            '<section class="ev-sec" id="tides">%s<p class="ev-note">%s</p><div class="x1s two%s">%s</div>%s<div class="ev-gap">%s</div></section>'
+            '<section class="ev-sec" id="pitch">%s<div id="sbMap"></div></section>'
+            '<section class="ev-sec" id="ways">%s<div class="sb-ways">%s</div><div class="ev-gap">%s</div></section>'
+            '<div class="sb-old">%s</div>') % (
+        h2('The seafront, spot by spot'), esc(S.SEA_LINE), spots,
+        h2('Tides on the show day' if one else 'Tides on the show days'), esc(S.SEA_TIDES), ' sb-one' if one else '', tides, '<div class="x1s sb-one ev-gap">%s</div>' % tip if tip else '',
+        ybox('Does the sea reach the sea wall? ' + tidy(loc['wall']['ans']), body='<p>%s</p>' % esc(tidy(loc['wall']['text']))),
+        h2('Pick your pitch on the map'),
+        h2('Other ways to see it'), ways, ybox('From the water', body='<p>%s</p>' % esc(S.SEA_BOAT)), slot('panels'))
+
+
 def body_watch(v):
     """Where to watch, then the photo points on the 3D picture. event.js joins the pins to the boxes."""
     cards = ''.join('<li class="x1b sp%s" style="--op:#32B4AF" data-n="%s"><button type="button" class="xb-h" aria-pressed="%s" aria-controls="spb%s"><span class="xb-i" aria-hidden="true">%s</span><span class="sp-n">%s</span></button>'
@@ -586,6 +628,8 @@ for _p in getattr(S, 'PAGES', {}):
     BODY[_p] = lambda v: body_static(v)
 if hasattr(S, 'SEA_SPOTS'):
     BODY['seafront'] = body_seafront
+elif hasattr(S, 'SEA_WAYS'):
+    BODY['seafront'] = body_seafront_map
 
 
 def tap_boxes(items):
@@ -858,8 +902,8 @@ if getattr(S, 'TIDY_CHECKED', False):  # and no "when I last checked" either
 if re.search(r'[Ll]ast checked</b>|[Ll]ast checked (?:these|them|it|this|on|in)\b[^<]{0,30}20\d\d', page):
     raise SystemExit('A last checked date is still on the page')
 
-css = (read(HERE, 'event.css') + (read(HERE, 'seafront.css') if hasattr(S, 'SEA_SPOTS') else '')).replace('#evMain ', '#evMain' + ':not(#e)' * 9 + ' ') + '\n' + read(HERE, 'sun-map.css')
-main_js = read(HERE, 'sun-map.js') + '\n' + main_js + ('\n' + read(HERE, 'seafront.js') if hasattr(S, 'SEA_SPOTS') else '')
+css = (read(HERE, 'event.css') + (read(HERE, 'seafront.css') if hasattr(S, 'SEA_WAYS') else '')).replace('#evMain ', '#evMain' + ':not(#e)' * 9 + ' ') + '\n' + read(HERE, 'sun-map.css')
+main_js = read(HERE, 'sun-map.js') + '\n' + main_js + ('\n' + read(HERE, 'seafront.js') if hasattr(S, 'SEA_SPOTS') else '\n' + read(HERE, 'seafront-map.js') if hasattr(S, 'SEA_WAYS') else '')
 page += '\n' + flow + '\n<style id="ev-css">\n%s\n</style>\n<script id="ev-js">\n%s\n</script>\n' % (css, main_js)
 page = re.sub(r'<title>.*?</title>', '<title>%s | UK Airshow Guide</title>' % esc(S.SHOW), page, count=1, flags=re.S)
 

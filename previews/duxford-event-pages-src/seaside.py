@@ -56,6 +56,8 @@ SEA_PHOTOS.update({k: (_P + f + '.webp', alt, '50% 50%', '50% 50%') for k, f, al
 TEAL, RED, PURPLE, BLUE, SKY, AMBER = '#32B4AF', '#D74949', '#6950A1', '#1F4FA0', '#00A6E2', '#F2B233'
 
 
+SEA_TIDES = "How much beach you get depends on the tide. I have worked these out for 2027 and gone by the flying times from past shows. They can be out by about half an hour, so please check the official tide tables nearer the show."
+
 def page(c, id, title, panels=(), parent=None, nav=None, intro=None, hero=None):
     p = c['pages'][id]
     v = dict(id=id, title=p.get('title', title), panels=list(panels), photo=p['photo'], intro=p.get('intro', intro or ''), tile=(p.get('name', p.get('title', title)), p['tile']) if id != 'overview' else ('Overview', ''))
@@ -111,9 +113,9 @@ def seaside(c):
             'getting-here': ('More for your journey', [('getting-home', 'swap', 'The last trains and the crowds'), ('accessibility', 'chair', 'Blue Badge parking and getting about'), ('how-the-day-runs', 'clock', 'When to get there')]),
             'line-up': ('More for your day', [x0, ('camera-settings', 'dial', 'A starting point for any aircraft'), ('kids-corner', 'family', 'Aircraft to spot, with Pip')]),
             'where-to-watch': ('More for your spot', [('sun-and-light', 'sun', 'Where the sun will be'), ('food-and-facilities', 'cup', 'Food, toilets and water'), ('accessibility', 'chair', 'Flat routes and toilets')]),
-            'seafront': ('More about the seafront', [('weather', 'sun', 'Mist, wind and the forecast'), ('what-to-pack', 'list', 'What to bring to the beach'), ('sun-and-light', 'dial', 'Where the sun will be')]),
+            'seafront': ('More about the seafront', [('weather', 'sun', 'Sea mist, wind and the forecast'), ('what-to-pack', 'list', 'What to bring to the beach'), ('sun-and-light', 'dial', 'Where the sun will be')]),
             'photography': ('Choose what you need', [('sun-and-light', 'sun', 'Where the sun is from each spot'), ('camera-settings', 'dial', 'A starting point for any aircraft'), ('kit-and-checklists', 'list', 'What to pack, and tick off'),
-                                                     ('where-to-watch', 'pin', 'The spots on a map', 'Where to stand', c['points_id']), ('seafront', 'wind', 'Mist, wind and the piers' if c.get('piers') else 'Mist, wind and the tide'), (HUB_URL, 'camera', 'My guides for any airshow', 'Photography Hub', None)]),
+                                                     ('where-to-watch', 'pin', 'The spots on a map', 'Where to stand', c['points_id']), ('seafront', 'wind', 'The tides, the spots and a map'), (HUB_URL, 'camera', 'My guides for any airshow', 'Photography Hub', None)]),
             'on-the-day': ('Get ready for the day', [('accessibility', 'chair', 'Parking, toilets and who to ask'), ('weather', 'sun', 'The live forecast'), ('what-to-pack', 'list', 'A list to tick off'), ('how-the-day-runs', 'clock', 'A sample day'), ('food-and-facilities', 'cup', 'Food, toilets and access'), ('help-on-the-day', 'question', 'If something goes wrong')]),
             'things-to-do': ('More to do', [x0, ('kids-corner', 'family', 'A spotting mission'), ('photography', 'camera', 'Where to stand, settings and ideas')]),
         },
@@ -124,6 +126,7 @@ def seaside(c):
         JUMPS={
             'your-days': [('Which day', '#pick'), ('Plan your stay', '#plan'), ('Still deciding?', 'Still deciding?')],
             'getting-here': [('Key places', 'Key places')] + c['jump_park'] + [('Plan your route', 'How to get to')],
+            'seafront': [('Spot by spot', '#spots'), ('Tides', '#tides'), ('Pick your pitch', '#pitch'), ('Other views', '#ways'), ('More by the sea', 'More about the seafront')],
             'where-to-watch': ([('Compare the spots', 'Where to watch, on the map')] if c.get('spots_map', True) else []) + [('Photo points in 3D', '#' + c['points_id']), ('More for your spot', 'More for your spot')],
             'on-the-day': [('Get ready', 'Get ready for the day'), ('Important information', '#important'), ('Day planner', '#dayplan')],
             'where-to-stay': [('Find a place', '#stayFind'), ('Before you book', '#staytips')],
@@ -137,6 +140,7 @@ def seaside(c):
         TRAIN=c['train'], FACTS=c.get('facts', [[TEAL, 'pin'], [RED, 'swap', '#fff'], ['#00703C', 'arrow', '#fff'], [BLUE, 'P', '#fff'], [PURPLE, 'clock', '#fff'], [AMBER, 'info']]),
         STAY_KINDS=c.get('stay_kinds', [('Search sites', 'search', SKY, 'Search site'), ('Campsites', 'camp', TEAL, 'Campsite'), ('Chain hotels', 'chain', RED, 'Chain hotel'), ('Hotels nearby', '.', PURPLE, 'Hotel')]),
         SUN_END='<section class="ph-sec" id="phCreative"', IDEAS=c['ideas'], SHOW_SUN=False,
+        SEA_LINE=c['sea_line'], SEA_TIDES=c.get('sea_tides', SEA_TIDES), SEA_SAY=c.get('sea_say', ''), SEA_WAYS=c['sea_ways'], SEA_BOAT=c['sea_boat'],
         SUN_MAP=key, SUN_LINK=SUN_URL + '#shows', SPOTS_TITLE='Photo points on the seafront', SPOTS_LINE='Tap a number to see what you get from that spot, and the dial moves there to show you the light.', SPOTS_FAR=c['spots_far'], SPOTS=c['spots'],
         LIGHT_LEAD='The light at ' + place, LIGHT_TITLE='The sun at each spot', LIGHT_NOTE=c['light_note'], LIGHT=c['light'], HAZE_TITLE='Haze and glare',
         HAZE=[

@@ -125,6 +125,7 @@ REMOVED_PANELS = {'postcard': 'things-to-do', 'whatyousee': 'line-up'}
 
 GLANCE = {
     'overview': ('At a glance', [('Dates', 'Seven shows, 9 May to 25 September 2027'), ('Tickets', 'From £35, under 18s free except the Flying Proms'), ('Parking', 'Free, through Alder Drive'), ('Shuttle bus', '£10 return from Biggleswade station')]),
+    'tickets': ('Tickets at a glance', [('Season', '9 May to 25 September 2027'), ('Adults', 'From £35, depending on the show'), ('Children', 'Under 18s free, except at the Flying Proms')]),
     'where-to-watch': ('At a glance', [('First time here', 'Show centre, by the bend in the fence'), ('With young children', 'By the hangars, close to the toilets and café'), ('More room', 'The south end')]),
     'photography': ('At a glance', [('Best light', 'From about 14:00, right through the flying'), ('Where to stand', 'The bend in the fence at show centre'),
                                     ('Shutter speed for old propellers', '1/125 or slower'), ('Softest light', 'The evening displays')]),
@@ -137,7 +138,7 @@ HUBS_X2 = {'where-to-stay', 'overview', 'tickets', 'getting-here', 'line-up', 'w
 HUB_PHOTO = {}
 HUBS = {
     'overview': ('Extras', [('quick-checker', 'list', 'Does it suit your group?'), ('the-collection', 'plane', 'Hangars and the Swiss Garden'), ('flightline-tours', 'eye', 'Go out on the airfield'),
-                            ('kids-corner', 'family', 'A spotting mission'), ('weather', 'sun', 'The live forecast'), ('getting-home', 'swap', 'After an evening show')]),
+                            ('kids-corner', 'family', 'A spotting mission'), ('weather', 'sun', 'The live forecast'), ('camping', 'tent', 'At all seven shows')]),
     'tickets': ('Still deciding?', [('quick-checker', 'list', 'Six quick questions'), ('compare-shows', 'eye', 'Next to three other shows'), ('show-scores', 'star', 'My rating out of five')]),
     'getting-here': ('More for your journey', [('getting-home', 'swap', 'The shuttle and last trains'), ('accessibility', 'chair', 'Blue Badge parking and getting about'), ('how-the-day-runs', 'clock', 'When to get there')]),
     'where-to-stay': ('Stay on site', [('camping', 'tent', 'At all seven shows'), ('what-to-pack', 'list', 'Ten things to take'), ('getting-home', 'swap', 'If you are not staying')]),

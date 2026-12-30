@@ -78,6 +78,13 @@ He has been told about all of these. Don't ask again unless he brings one up.
 - Live Headcorn page: the west end sun advice is wrong for the afternoon. Headcorn to confirm: price for children aged 6 and over, bringing your own food, chairs, payments, museum on show days.
 - Shuttleworth to confirm: Festival of Flight price (event page says from £36, ticket shop says £49 a day), hangar access on show days, wheelchair hire.
 
+## The design to follow (Jack, 30 December)
+- Duxford is the master design for every guide. Seaside shows also follow Eastbourne for the Seafront page.
+- Front page: nine large boxes, three across, on every guide. The builder adds Getting home as the ninth on airfield shows and stops if the boxes don't fill the rows.
+- Every Tickets page starts with the yellow box (GLANCE 'tickets'), and every Your days page with "What you pay for" (GLANCE 'your-days').
+- Seafront pages without a 3D model use body_seafront_map in build.py: spots, tides, map, other ways to see it. The words are sea_line, sea_ways and sea_boat in each show file. The spots and tides come from the live page. Only Eastbourne has the 3D seafront.
+- Run the Wix tests (wix/t2.py) for different shows on different ports, or they answer for each other.
+
 ## Gotchas
 - Box hover (Jack, 30 December): information boxes on every guide turn faded navy (#CBD5DE) with a small lift, and heading boxes (.s6, .gh-s6) have no coloured side line. Both are in event.css, so every rebuild has them. A new kind of pale card needs adding to the last hover rule there. Dark cards such as .xf-hero stay out, or their white text can't be read.
 - Jack also edits previews from inside the page. Read the live index.html and compare it before replacing it.

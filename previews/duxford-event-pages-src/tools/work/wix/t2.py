@@ -1,7 +1,7 @@
 import sys; sys.path.insert(0,'@WORK@/wix'); import os; os.environ['SHOW']=sys.argv[2] if len(sys.argv)>2 else 'duxford'
 from cdp import *
 W='@WORK@/wix/'; m=sys.argv[1]=='m'; show=sys.argv[2] if len(sys.argv)>2 else 'duxford'
-t=Tab(9333 if m else 9334,390 if m else 1366,844 if m else 820,m,P+f'{show}-event-pages-wix.html')
+t=Tab((9400 if m else 9500)+len(show)*7+ord(show[1]),390 if m else 1366,844 if m else 820,m,P+f'{show}-event-pages-wix.html')
 try:
     t.open('https://www.ukairshowguide.co.uk/'+{'duxford':'duxfordairshows','shuttleworth':'shuttleworthairshows','headcorn':'headcorn-air-show','gransden':'little-gransden-air-and-car-show','midlands':'midlandsairfestival','blackpool':'blackpool-air-show','clacton':'clactonairshow','southport':'southport-air-show','ayr':'international-ayr-show','wales':'walesairshow'}.get(show,show+'airshow')); 
     print(json.dumps(t.js("""(async()=>{const a=document.querySelector('airshow-page[src]'),r=a.shadowRoot,o={},q=s=>r.querySelector(s),w=ms=>new Promise(f=>setTimeout(f,ms));

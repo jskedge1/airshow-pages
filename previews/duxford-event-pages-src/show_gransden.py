@@ -126,6 +126,7 @@ REMOVED_PANELS = {'whatyousee': 'line-up'}
 GLANCE = {
     'line-up': ('What was announced for 2026', [('Warbirds', 'A Spitfire, two Hurricanes and an A-26 Invader'), ('Fast jet', 'The RAF Typhoon'), ('Aerobatics', 'The Global Stars, based at this airfield'), ('Vintage', 'A Spartan Executive and a Beech Staggerwing')]),
     'overview': ('At a glance', [('Date', 'Sunday 29 August 2027'), ('Tickets', '£33 for an adult, £23 for a child'), ('Listed hours', '10:00 to 17:00'), ('Postcode', 'SG19 3BP')]),
+    'tickets': ('Tickets at a glance', [('Show day', 'Sunday 29 August 2027'), ('Adults', '£33, or £27 for 65 and over'), ('Children', '£23, and under 5s go free')]),
     'where-to-watch': ('At a glance', [('First time here', 'Crowd line centre'), ('Take offs', 'The bend at the north corner'), ('More room', 'The south end')]),
     'photography': ('At a glance', [('Best light', 'Until about 14:15 on the crowd line'), ('Do first', 'The parked aircraft and the cars, before 12:00'),
                                     ('Shutter speed for prop blur', '1/125 to 1/250'), ('Watch out for', 'The sun in front of you from about 17:00')]),

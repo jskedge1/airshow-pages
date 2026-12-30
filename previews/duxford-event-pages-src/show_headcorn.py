@@ -120,6 +120,7 @@ REMOVED_PANELS = {'postcard': 'things-to-do', 'whatyousee': 'line-up'}
 
 GLANCE = {
     'overview': ('At a glance', [('Dates', 'Saturday 26 and Sunday 27 June 2027'), ('Tickets', 'From £30, booked in advance'), ('Parking', 'Free, on the grass beside the site'), ('Station', 'Headcorn, about 1.5 miles')]),
+    'tickets': ('Tickets at a glance', [('Show days', 'Saturday 26 and Sunday 27 June 2027'), ('Adults', 'From £30, booked in advance'), ('Children', '5 and under free with a standard adult booking')]),
     'line-up': ('Confirmed for 2027', [('First aircraft', 'P-47 Thunderbolt, Nellie B'), ('Flown by', 'Ultimate Warbird Flights'), ('More to come', 'Through the new year')]),
     'where-to-watch': ('At a glance', [('First time here', 'The centre of the crowd line'), ('With young children', 'The east end, close to the food'), ('More room', 'The west end')]),
     'photography': ('At a glance', [('Best light', 'Behind you for all the flying, from the centre'), ('Where to stand', 'Clear of the parked fighters'),
@@ -133,7 +134,7 @@ HUBS_X2 = {'where-to-stay', 'overview', 'tickets', 'getting-here', 'line-up', 'w
 HUB_PHOTO = {}
 HUBS = {
     'overview': ('Extras', [('arrivals-day', 'plane', 'Watch them fly in on Friday'), ('camping', 'tent', 'Stay on the airfield'), ('ground-show', 'eye', 'What to see before the flying'),
-                            ('kids-corner', 'family', 'A spotting mission'), ('weather', 'sun', 'The live forecast'), ('getting-home', 'swap', 'Beating the queue')]),
+                            ('kids-corner', 'family', 'A spotting mission'), ('weather', 'sun', 'The live forecast'), ('quick-checker', 'list', 'Does it suit your group?')]),
     'tickets': ('Still deciding?', [('arrivals-day', 'plane', 'Friday 25 June, £10'), ('quick-checker', 'list', 'Six quick questions'), ('compare-shows', 'eye', 'Next to three other shows'), ('show-scores', 'star', 'My rating out of five')]),
     'getting-here': ('More for your journey', [('getting-home', 'swap', 'The queue and the last trains'), ('accessibility', 'chair', 'Blue Badge parking and getting about'), ('how-the-day-runs', 'clock', 'When to get there')]),
     'where-to-stay': ('Stay on the airfield', [('camping', 'tent', 'Both show days included'), ('what-to-pack', 'list', 'Ten things to take'), ('arrivals-day', 'plane', 'Come a day early')]),

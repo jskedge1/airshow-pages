@@ -126,6 +126,7 @@ REMOVED_PANELS = {'whatyousee': 'line-up'}
 
 GLANCE = {
     'overview': ('At a glance', [('Date', 'Sunday 13 June 2027'), ('Tickets', '£50 for an adult, advance only'), ('Parking', 'Included in your ticket'), ('Station', 'Cosford, under 300 metres away')]),
+    'tickets': ('Tickets at a glance', [('Show day', 'Sunday 13 June 2027'), ('Adults', '£50, advance tickets only'), ('Children', 'Under 16s free with a paying adult')]),
     'where-to-watch': ('At a glance', [('First time here', 'Crowd line centre'), ('More room', 'Past the Cosford Club'), ('Easy way out', 'The end nearest the station')]),
     'photography': ('At a glance', [('Best light', 'From about 15:40 at the centre, 13:20 at the south west end'), ('Do first', 'The static park, before 10:00'),
                                     ('Shutter speed for prop blur', '1/160 to 1/250'), ('Watch out for', 'Heat haze over the runway')]),
@@ -138,7 +139,7 @@ HUBS_X2 = {'overview', 'tickets', 'getting-here', 'line-up', 'where-to-watch', '
 HUB_PHOTO = {}
 HUBS = {
     'overview': ('Extras', [('quick-checker', 'list', 'Does it suit your group?'), ('static-park', 'plane', 'Aircraft up close'), ('food-and-facilities', 'cup', 'Food, toilets and paying'),
-                            ('kids-corner', 'family', 'A spotting mission'), ('weather', 'sun', 'The live forecast'), ('getting-home', 'swap', 'The exits and last trains')]),
+                            ('kids-corner', 'family', 'A spotting mission'), ('weather', 'sun', 'The live forecast'), ('help-on-the-day', 'question', 'If something goes wrong')]),
     'tickets': ('Still deciding?', [('quick-checker', 'list', 'Six quick questions'), ('compare-shows', 'eye', 'Next to three other shows'), ('show-scores', 'star', 'My rating out of five')]),
     'getting-here': ('More for your journey', [('getting-home', 'swap', 'The exits and last trains'), ('accessibility', 'chair', 'Blue Badge parking and getting about'), ('how-the-day-runs', 'clock', 'When to leave home')]),
     'line-up': ('More for your day', [('static-park', 'plane', 'See aircraft up close'), ('camera-settings', 'dial', 'A starting point for any aircraft'), ('kids-corner', 'family', 'Aircraft to spot, with Pip')]),

@@ -132,6 +132,7 @@ REMOVED_PANELS = {'postcard': 'things-to-do', 'whatyousee': 'line-up'}
 
 GLANCE = {
     'overview': ('At a glance', [('Dates', 'Friday 4 to Sunday 6 June 2027'), ('Tickets', '£35.97 a day, 12 and under free'), ('Parking', 'Free with your ticket'), ('Postcode', 'B49 5NJ, near Alcester')]),
+    'tickets': ('Tickets at a glance', [('Show days', 'Friday 4 to Sunday 6 June 2027'), ('Adults', '£35.97 a day, booked ahead'), ('Children', '12 and under free, but book their ticket too')]),
     'line-up': ('Confirmed for 2027', [('All three days', 'Team Raven'), ('All three days too', 'P-51D Mustang Marinell'), ('Saturday and Sunday', 'Hawker Fury FB.11'), ('Special shape balloons', 'Funny Bunny, Lips, Sonic and Welly Boot')]),
     'where-to-watch': ('At a glance', [('Closest', 'The front of the crowd line'), ('Best overall view', 'Higher up the bank'), ('A seat', 'The Slipstream Enclosure, £50 a day')]),
     'photography': ('At a glance', [('Best for balloons', 'Dawn and the evening'), ('Best for aircraft', 'From about 15:00 at the front'),
@@ -145,7 +146,7 @@ HUBS_X2 = {'where-to-stay', 'overview', 'tickets', 'getting-here', 'line-up', 'w
 HUB_PHOTO = {}
 HUBS = {
     'overview': ('Extras', [('nightfire', 'moon', 'Fire and fireworks on Friday'), ('the-balloons', 'star', 'The four mass ascents'), ('camping', 'tent', 'Stay in front of the hall'),
-                            ('kids-corner', 'family', 'A spotting mission'), ('weather', 'sun', 'The live forecast'), ('getting-home', 'swap', 'The walk back and the last bus')]),
+                            ('kids-corner', 'family', 'A spotting mission'), ('weather', 'sun', 'The live forecast'), ('quick-checker', 'list', 'Does it suit your group?')]),
     'tickets': ('Still deciding?', [('nightfire', 'moon', 'What happens on Friday 4 June'), ('quick-checker', 'list', 'Six quick questions'), ('compare-shows', 'eye', 'Next to three other shows'), ('show-scores', 'star', 'My rating out of five'), ('enclosure', 'chair', 'A seat on the crowd line'), ('camping', 'tent', 'Pitches in front of the hall')]),
     'getting-here': ('More for your journey', [('getting-home', 'swap', 'The walk back and the last bus'), ('accessibility', 'chair', 'Blue Badge parking and getting about'), ('how-the-day-runs', 'clock', 'When to get there')]),
     'where-to-stay': ('Stay at the festival', [('camping', 'tent', 'Pitches in front of the hall'), ('what-to-pack', 'list', 'For a cold dawn and a dark walk'), ('the-balloons', 'star', 'Why an early start is worth it')]),
