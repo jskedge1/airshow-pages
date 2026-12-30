@@ -202,6 +202,16 @@ def button(label, target, to=None, red=False):
     return '<a class="tv-btn%s" %s>%s%s</a>' % (' red' if red else '', link(target, to), esc(label), svg('out' if ext else 'arrow'))
 
 
+def ai_note():
+    """Says the pictures are AI until there are real ones from this show, and asks for them (Jack, 30 December 2026)."""
+    if not getattr(S, 'AI_NOTE', None):
+        return ''
+    title, words, label = S.AI_NOTE
+    from urllib.parse import quote
+    mail = 'mailto:contactus@ukairshowguide.co.uk?subject=' + quote('My photos from ' + S.SHOW)
+    return '<section class="ev-sec ai-note">%s</section>' % ybox(title, body=''.join('<p>%s</p>' % esc(w) for w in words) + '<a class="tv-btn red" href="%s">%s%s</a><p class="ai-m">contactus@ukairshowguide.co.uk</p>' % (mail, esc(label), svg('arrow')))
+
+
 def h2(title):
     return '<h2>%s</h2>' % esc(title)
 
@@ -215,7 +225,7 @@ def glance(vid):
         box = box.replace('class="yb"', 'class="yb yb-big"', 1).replace('</b></h2>', '<small>%s</small></b></h2>' % esc(line), 1)
         for k, c in icons:
             box = box.replace('<div><dt>', '<div class="yb-c" style="--c:%s"><span class="yb-r" aria-hidden="true">%s</span><dt>' % (c, svg(k)), 1)
-    return '<section class="ev-sec ev-first">%s</section>' % box
+    return '<section class="ev-sec ev-first">%s</section>' % box + (ai_note() if vid in ('overview', 'photography') else '')
 
 
 CYCLE = ['teal', 'sky', 'purple', 'red', 'amber', 'teal']
