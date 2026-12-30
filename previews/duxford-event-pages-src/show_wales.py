@@ -9,7 +9,9 @@ from seaside import *
 AIR = 'https://www.walesnationalairshow.com/'
 _c = dict(
     key='wales', show='Wales Airshow', path='walesairshow', place='Swansea', official=AIR, points_id='photoPoints', ideas=4,
-    replacements=[('<span>Llansamlet, near M4 junction 44', '<span>Llandarcy, by the M4', 1), ('I last checked them in October 2026, and they are all within 25 miles of the seafront.', 'They are all within 25 miles of the seafront.', 1)],
+    replacements=[('into the sun around 12:00 to 14:00, side light from your right from about 14:20.', 'into the sun from about 10:15 to 14:15, then side light from your right until about 16:35.', 1), ('from about 17:20 the sun is behind your right shoulder, the best light of the day.', 'side light from about 13:10, and the sun is behind you from about 14:55, the best light of the day.', 1),
+                  ('Yes, Civic Centre</em>', 'In 2026, check first</em>', 1), ('<p>The Civic Centre Changing Places toilet is about 50 metres from the accessible viewing area there.', '<p>The show lists the Civic Centre Changing Places toilet, about 50 metres from the accessible viewing area there, but a council notice suggests it has closed, so please check before you rely on it.', 1),
+                  ('<span>Llansamlet, near M4 junction 44', '<span>Llandarcy, by the M4', 1), ('I last checked them in October 2026, and they are all within 25 miles of the seafront.', 'They are all within 25 miles of the seafront.', 1)],
     views3d=[('bay', 'bay', 'A 3D view of the promenade, the sand and the curve of the bay'), ('evening', 'evening', 'A 3D view of the bay and a far headland in soft evening light'),
              ('beach', 'beach', 'A 3D view of a long sandy beach with the city behind it')],
     extra=[('saturday-evening', 'Saturday evening', 'your-days', []), ('ground-displays', 'The ground displays', 'things-to-do', [])], extra_hub=('ground-displays', 'star', 'What to see along the promenade'),
@@ -131,7 +133,7 @@ _c = dict(
         ('Parking', 'pin', BLUE, "Every event car park had accessible spaces in 2026. You couldn't reserve one, so get there early."),
         ('Changing Places', 'info', SKY, "The official site lists several, including the Quadrant bus station, the LC, the National Waterfront Museum and Swansea station."),
         ('Civic Centre toilets', 'question', AMBER, "The show lists a Changing Places toilet here, but a council notice suggests these toilets have closed. Please check before you rely on them."),
-        ('Hiring a scooter', 'chair', PURPLE, "You can hire mobility equipment at the city bus station. Call 01792 635428 to book."),
+        ('Hiring a scooter', 'chair', PURPLE, "You can hire mobility equipment at the city bus station. Email swanseamobilityhire@swansea.gov.uk to book."),
         ('Getting about', 'chair', TEAL, "The promenade is flat and paved. The beach is sand, and the tide can cover a lot of it."),
         ('Loud aircraft', 'ear', RED, "The Typhoon is very loud. The show doesn't hand out ear defenders, so bring your own."),
         ('Assistance dogs', 'paw', PURPLE, "The organisers advise against bringing dogs because of the noise. Think about how yours copes with jets."),

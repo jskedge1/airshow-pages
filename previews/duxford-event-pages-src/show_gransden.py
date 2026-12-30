@@ -153,6 +153,16 @@ HUBS = {
 }
 CREATIVE = []
 REPLACEMENTS = [
+    ('facing the runway, the sun stays behind you all afternoon, which helps.',
+     'looking along the runway, the sun stays behind you until about 14:45, which helps.', 1),
+    ('By the runway at the north corner, the sun stays behind you.',
+     'Looking along the runway from the north corner, the sun stays behind you until about 14:45.', 1),
+    ('The gates open at 10:00, which gives you time to walk the lines of more than 300 classic, vintage and specialist cars and motorcycles before the flying starts at around 12:30.',
+     'In 2026 the gates opened at 10:00, which gave you time to walk the lines of more than 300 classic, vintage and specialist cars and motorcycles before the flying started at around 12:30.', 1),
+    ('The gates open at 10:00 and the flying starts at about 12:30, so I would suggest',
+     'In 2026 the gates opened at 10:00 and the flying started at about 12:30, so I would suggest', 1),
+    ('The flying starts around 12:30, so I would suggest an early lunch',
+     'The flying started around 12:30 in 2026, so I would suggest an early lunch', 1),
     ('<p>Yes, dogs are welcome on a lead.</p>', '<p>They were welcome on a lead in 2026. The 2027 rules are not out yet, so please check before you travel.</p>', 1),
     ('<p>Yes, re-entry is allowed. I&rsquo;d keep your wristband on, as you&rsquo;ll need it to get back in.</p>', '<p>You could in 2026, as long as you kept your wristband on. The 2027 rules are not out yet.</p>', 1),
     ('<p>Yes, if it&rsquo;s insured and road legal.</p>', '<p>Yes, if it&rsquo;s insured and road legal. I would ask the organisers how to enter for 2027.</p>', 1),

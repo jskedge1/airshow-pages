@@ -11,7 +11,7 @@ _c = dict(
     key='blackpool', show='Blackpool Air Show', path='blackpool-air-show', place='Blackpool', official=AIR, piers=True, points_id='photoMap', ideas=5,
     views3d=[('tower', 'tower', 'A 3D view of the tower, the beach and the pier from above the town'), ('evening', 'evening', 'A 3D view of low sun on the sea beyond the promenade'),
              ('pier', 'pier', 'A 3D view of a pier stretching out from a sandy beach')],
-    replacements=[('<span>Newton with Scales, about 5 miles', '<span>Staining, about 5 miles', 1), ('<span>Weeton, adults only, about 7 miles', '<span>Peel Road, near Lytham St Annes, about 7 miles', 1),
+    replacements=[('role="cell">Same as Central, open 24 hours', 'role="cell">Same prices as Central, open 24 hours', 1), ('<span>Newton with Scales, about 5 miles', '<span>Staining, about 5 miles', 1), ('<span>Weeton, adults only, about 7 miles', '<span>Peel Road, near Lytham St Annes, about 7 miles', 1),
                   ('<span>Elswick, about 10 miles', '<span>Weeton, about 10 miles', 1), ('<span>Great Eccleston, about 12 miles', '<span>Greenhalgh, about 12 miles', 1)],
     extra=[('air-show-village', 'The Air Show Village', 'things-to-do', [])], extra_hub=('air-show-village', 'star', 'Stalls, food and the armed forces'),
     pages={

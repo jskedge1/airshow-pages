@@ -12,7 +12,7 @@ _c = dict(
     views3d=[('pier', 'pier', 'A 3D view of the pier, the beach and the gardens along the seafront'), ('front', 'front', 'A 3D view of show tents on the grass above a sandy beach'),
              ('dusk', 'dusk', 'A 3D view of the pier and the sea at dusk')],
     extra=[('twilight-thursday', 'Thursday twilight', 'your-days', [])], extra_hub=('twilight-thursday', 'moon', 'Lights and pyrotechnics over the sea'),
-    replacements=[('<li><b>Premier Inn Clacton-on-Sea</b><span>Clacton-on-Sea', '<li><b>Premier Inn Clacton-on-Sea</b><span>Weeley', 1), ('From about 17:00 the sun is behind your right shoulder', 'From about 16:40 you get side light from your right', 2)],
+    replacements=[('into the sun around 11:00 to 13:00, side light from your right from about 13:45.', 'into the sun until about 13:45, then side light from your right until about 16:15.', 1), ('from about 17:00 the sun is behind your right shoulder, the best light of the day.', 'from about 16:40 you get side light from your right, the best light of the day here.', 1), ('<li><b>Premier Inn Clacton-on-Sea</b><span>Clacton-on-Sea', '<li><b>Premier Inn Clacton-on-Sea</b><span>Weeley', 1), ('From about 17:00 the sun is behind your right shoulder', 'From about 16:40 you get side light from your right', 2)],
     pages={
         'overview': dict(photo='mustang_spit', tile='', intro="=Two free days of flying along the Essex seafront, on a Thursday and a Friday at the end of August.|It feels calmer than the big weekend shows. The 2027 dates are confirmed, and the times, the aircraft and the evening plans are still to come.",
                          callout=('Thursday 26 and Friday 27 August 2027', 'Pick your day', '#your-days')),

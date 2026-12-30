@@ -155,6 +155,13 @@ CREATIVE = []
 
 # Wording that needs putting right on the way over. The live page still has the old words.
 REPLACEMENTS = [
+    # Eastbourne Borough Council, 22 December 2026: the pier is closed under a prohibition notice until the repairs are done
+    ("{id:'pier',short:'The pier',name:'Eastbourne Pier',tag:'Good for families',ll:[50.7664,0.2942],plan:{focus:'both'},\n        text:'<b>Free to walk on,</b> with food, drinks and arcades for the kids. <b>I would get there early if you want the end of the pier,</b> as the west side has a blocked view.',\n        rows:[['Entry','Free'],['Food and drink','On the pier'],['Best spot','The end of the pier'],['Watch out','West side views are blocked']],\n        more:'The clear view of the display line is from the end, and it fills up quickly on show days, so I would claim your space there first, then have a look around. I wouldn’t suggest the west side for photos at all. There’s food and drink on the pier and arcades for the kids, so this will work well if some of your group want a break from the flying without going far.'},",
+     "{id:'pier',short:'The pier',name:'Eastbourne Pier',tag:'Closed for repairs',ll:[50.7664,0.2942],\n        text:'<b>The pier is closed at the moment,</b> so please don’t plan to watch from it. In December 2026 the council said it can’t open again until safety repairs are finished, and there’s no date for that yet.',\n        rows:[['Entry','Closed for now'],['Try instead','The beach or the Wish Tower slopes'],['Toilets and food','On the seafront']],\n        more:'If it opens again before the show, the clear view is from the far end, as the west side is blocked. I’ll put it back in here once the council says it’s safe.'},", 1),
+    ('like the Bandstand or the pier, and tell a steward',
+     'like the Bandstand or the Wish Tower, and tell a steward', 1),
+    ('first aid points at the Pier, the Bandstand and the RNLI Museum, and lost persons',
+     'first aid points at the Pier, which is closed at the moment, the Bandstand and the RNLI Museum, and lost persons', 1),
     # the forecast covers seven days, not two weeks
     ('Once the 2027 show is within forecast range, about two weeks out,', 'Once the 2027 show is within forecast range, about a week out,', 1),
     # the 2026 fireworks were planned for 21:00 and called off on the night (his own Pick Your Day words)
@@ -177,9 +184,9 @@ REPLACEMENTS = [
     ('When I last checked, rare types like the MiG-17 and the B-17 had appeared recently', 'Rare types like the MiG-17 and the B-17 have appeared recently', 1),
     # Eastbourne Borough Council, statement of 15 December 2026: part of the promenade under the pier closed, repairs ordered at the pier's end
     ('Free to walk on, and it takes you out over the water. I would head straight for the end, as the view from the west side is blocked.',
-     'It takes you out over the water, but please check it before you plan around it. In December 2026 the council closed part of the promenade under the pier and ordered repairs at the far end.', 1),
+     'The pier is closed at the moment, so please don’t plan to watch from it. In December 2026 the council said it can’t open again until safety repairs are finished, and there’s no date for that yet.', 1),
     ('Free to walk on, with food and arcades for the kids. I would head straight for the end, as the view from the west side is blocked.',
-     'It takes you out over the water, with food and arcades for the kids. In December 2026 the council closed part of the promenade under the pier and ordered repairs at the far end, so please check what is open before you plan around it.', 1),
+     'The pier is closed at the moment, so please don’t plan to watch from it. In December 2026 the council said it can’t open again until safety repairs are finished, and there’s no date for that yet.', 1),
     ("'the end of the pier','Grand Parade by the bandstand'", "'the Wish Tower slopes','Grand Parade by the bandstand'", 1),
     # visiteastbourne.com/airshow/be-a-vip/seating: Bandstand seating for 2027 is now on sale
     ('Paid seats near the crowd centre have been sold at past shows. When I last checked, seating for 2027 hadn’t been announced, so I would keep an eye out and book when it goes on sale.',
@@ -233,7 +240,7 @@ SPOTS = [
     ('4', 'Promenade by the Bandstand', 'The centre of the display line from the promenade railings, with passes in both directions.', 'The organiser suggests this end if you would like fewer people around you. I would come here for the last part of the afternoon.'),
     ('5', 'Bandstand reserved seats', 'A raised view over the beach, with nobody standing in front and the pier on your left.', 'You need to book these. I would ask about tripods and long lenses first, as you will have people close on both sides.'),
     ('6', 'Military exhibition, Western Lawns', 'Close ups on the ground. In 2026 there was a full size replica Chinook you could step aboard.', 'Do this in the morning, before the lawn fills up. Where each exhibit stands changes each year.'),
-    ('7', 'Eastbourne Pier', 'Head on photos looking back down the display line.', 'You look towards the sun for most of the afternoon. The council ordered repairs at the far end in December 2026, so check what is open before you plan around it.'),
+    ('7', 'Eastbourne Pier', 'Head on photos looking back down the display line.', 'You look towards the sun for most of the afternoon. It’s closed at the moment. In December 2026 the council said it can’t open again until safety repairs are finished, and there’s no date for that yet.'),
     ('8', 'West end, towards Holywell', 'A view back along the display line towards the pier, with aircraft coming towards you or going away.', 'This is where I would stand for the light, as the sun is behind you for the whole afternoon. The middle of the display is further away.'),
     ('9', 'Beachy Head', 'A high, wide view over the bay and the town. Best for formations, smoke trails and landscape photos.', 'The aircraft are small from here, so I would not come for close ups. Please stay well back from the cliff edge.'),
 ]
@@ -260,7 +267,7 @@ SEA_SPOTS = [
     ('wish', 'Wish Tower slopes', 'Grass slopes that lift you above the crowd. Free, and one of the busiest places on the seafront, so get here early.'),
     ('prom', 'Grand Parade', 'Flat, with railings to lean on, a raised view out to sea and more room than the lawns. I would pick this if anyone in your group uses a wheelchair or finds shingle hard work.'),
     ('stand', 'The Bandstand', 'The centre of the display line. The balcony seats are reserved and paid for, and 2027 seats are on sale now. In 2026 there were toilets, first aid and a water refill point here too.'),
-    ('pier', 'Eastbourne Pier', "It's a lovely background for photos, with the show off to your right. In December 2026 the council ordered repairs at the far end and closed part of the promenade underneath, so check what's open before you plan to watch from it."),
+    ('pier', 'Eastbourne Pier', "It's still a lovely background for photos, but the pier itself is closed at the moment. In December 2026 the council said it can’t open again until safety repairs are finished, and there’s no date for that yet."),
     ('east', 'The beach past the pier', "Further from the middle of the show, and the pier is between you and the display line. I would come this way for a walk, some food and a quieter bit of beach."),
     ('water', "The water's edge", "This moves all afternoon, so look at the tide above before you put a blanket down. Don't swim near the groynes or go in if a red flag is flying, and keep an eye on your bags as the tide comes in."),
 ]
@@ -280,7 +287,7 @@ SEA_WEATHER = [
 SEA_MIST_TIP = "On a misty day, keep an eye on Airbourne's social media for any changes, and look out to sea and not at the sky above you. In my experience the mist is often worse over the water than over the town."
 SEA_WAYS = [
     ('From the cliffs', 'beachy', '#32B4AF', "Beachy Head gives you a view over the whole bay. The aircraft look small from up there, so it suits a picnic and a wide landscape photo more than close ups. Please stay well back from the cliff edge."),
-    ('From the pier', 'pier', '#6950A1', 'It takes you out over the water, but please check it before you plan around it. In December 2026 the council closed part of the promenade under the pier and ordered repairs at the far end.'),
+    ('From the pier', 'pier', '#6950A1', 'The pier is closed at the moment, so please don’t plan to watch from it. In December 2026 the council said it can’t open again until safety repairs are finished, and there’s no date for that yet.'),
 ]
 # ---------- Cafés and restaurants. Each one is on its own website or The Beacon's, read on 29 December 2026 ----------
 EAT_TITLE = 'Cafés and restaurants in town'
@@ -419,7 +426,7 @@ IMPORTANT = [
     ('Stay safe by the sea', 'wind', '#00A6E2', "Listen to the lifeguards, don't go in the water if a red flag is flying, and keep away from the groynes. Check the tide before you set up on the beach."),
     ('If the weather turns', 'sun', '#1F4FA0', "Sea mist, low cloud or strong wind can change or stop some displays. Listen to Radio Airbourne on 87.7FM and check the show's social media on the morning."),
     ('Children', 'family', '#32B4AF', "Get a free Kidzsafe wristband from the Information Stand, the Lifeguard Station or the Seafront Office, and write your number on it. Lost children are looked after at the Lifeguard Station."),
-    ('If something goes wrong', 'question', '#6950A1', "First aid is at the pier, the Bandstand and the RNLI Museum. Find a steward or listen for announcements, and call 999 in an emergency. Agree a meeting point when you arrive."),
+    ('If something goes wrong', 'question', '#6950A1', "In 2026 first aid was at the pier, the Bandstand and the RNLI Museum. The pier is closed at the moment, so check the map on the day. Find a steward or listen for announcements, and call 999 in an emergency. Agree a meeting point when you arrive."),
 ]
 
 STAY_TIPS = [

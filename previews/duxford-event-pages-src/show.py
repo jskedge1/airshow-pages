@@ -210,6 +210,8 @@ CREATIVE = [('beech_pan', 0), ('trio', 2), ('cockpit', 3)]
 # exactly the number of times given. (old, new, times)
 _CHILD = 'with a Standard Adult ticket'
 REPLACEMENTS = [
+    ('Parking isn&rsquo;t included, so I would book a permit if you&rsquo;re driving.',
+     'Parking needs a permit at the two Big Air Shows, so I would book one with your ticket if you&rsquo;re driving. At the smaller events it&rsquo;s on site with no booking.', 1),
     ('The 132 is the only route that stops at the museum', 'The 132 is the only timetabled bus that stops at the museum', 1),
     # Child tickets: free only with a Standard Adult ticket.
     ('<b>Children</b><span>15 and under free at the Big Air Shows</span>', '<b>Children</b><span>15 and under free ' + _CHILD + ' at the Big Air Shows</span>', 1),

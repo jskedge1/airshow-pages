@@ -60,6 +60,11 @@
 - Cosford: Severn Gorge Park is adults only, so that one is right. Travelodge calls its hotel Telford, not Telford Central. Southport: the Premier Inn phone number differs from the official one. Ayr: the Western House Hotel website is fine.
 - Pictures of the wrong place: five Little Gransden ones on Headcorn, one Old Warden one on Midlands, one RIAT campsite on Little Gransden.
 
+## Fact check, 30 December 2026 (council; Codex was out of allowance, so four fresh Claude researchers, every point then checked on the official page)
+- Put right: Eastbourne Pier closed (council prohibition notice, no reopening date: look again before the guide goes live), Shuttleworth shuttle £10 return, Duxford permits only at the two Big Air Shows, Gransden 2026 times labelled, Cosford museum booking recommended and not required, Wales scooter hire by email and the Civic Centre Changing Places warning, sun times on the Wales, Clacton and Gransden maps matched to the 2027 tables, no "last checked" wording on any guide.
+- Checked and right, so leave them: Cosford Gate 4 at about 18:00 and Gate 2 from about 13:00 (rafairshow.co.uk FAQ), Midlands gates (public opening times on midlandsairfestival.com/exhibitors.html), Headcorn P-47 and free Friday for veterans and schools (headcornairshow.com/futures), Ayr beach closed on show days (official FAQ), Clacton's Carnarvon Road car park closing on 18 January 2027 (tendringdc.gov.uk).
+- Ask Jack: Midlands says the guide is working with the festival, and also says it isn't affiliated with it.
+
 ## Recipe for one show (about an hour the first time, much less after)
 1. Copy the live page: `git show origin/main:camping-layout/<show>.html > live-<show>.html`. List its panels, ids (sgWind, calGrid, phShows, photoMap, wwMap, stayGroups, luShows, dayplan), data-topics, quick answers and headings, and read the text of each panel.
 2. Facts: one airshow-researcher agent per show, official sites only, report under 1,100 words. Run the next show's researcher while building this one. Check anything where two official pages disagree yourself.

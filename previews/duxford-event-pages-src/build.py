@@ -973,7 +973,8 @@ page = page[:i] + '<style id="ev-frame">%s</style>' % read(HERE, 'frame.css') + 
 # Jack: no page shows when something was last checked
 from undate import undate
 page = undate(page)
-if getattr(S, 'TIDY_CHECKED', False):  # and no "when I last checked" either
+if True:  # and no "when I last checked" either, on any guide
+    page = re.sub(r" ?I last checked [^<.]{0,120}20\d\d\.", '', page)
     page = re.sub(r'\bWhen I last checked,? (?:the )?(\w)', lambda m: (('The ' if 'the ' in m.group(0) else '') + (m.group(1) if 'the ' in m.group(0) else m.group(1).upper())), page)
     page = re.sub(r',? (?:when|at the time) I last checked,(?= )', ',', page)
     page = re.sub(r',? when I last checked\b,?', '', page)

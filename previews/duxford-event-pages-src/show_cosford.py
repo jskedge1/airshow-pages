@@ -341,7 +341,7 @@ PAGES = {
             ('Changing Places toilet', 'chair', '#6950A1', "There's one inside the museum on show day. Plan your route to it before the flying starts."),
         ]),
         ('visit', 'On any other day', '', [
-            ('Free to get in', 'star', '#32B4AF', "The museum is free, but you need to book your visit ahead. It's normally open from 10:00 to 17:00 between March and October."),
+            ('Free to get in', 'star', '#32B4AF', "The museum is free, and it recommends booking your visit ahead. It's normally open from 10:00 to 17:00 between March and October."),
             ('Parking', 'pin', '#1F4FA0', 'Cars and motorbikes are £7.50 for up to 7 hours. Blue Badge holders pay too.'),
             ('What to see', 'plane', '#F2B233', 'The Cold War exhibition, War in the Air and Test Flight. Hangar 1 is closed until spring 2028, so check first if you are coming for something in particular.'),
         ]),

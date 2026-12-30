@@ -394,7 +394,7 @@ RAINY = 'https://www.ukairshowguide.co.uk/airshow-rainy-day-plan'
 PACK_NOTE = ('What to leave at home', "Gazebos, oversized umbrellas, ladders, barbecues, drones, sharp knives and glass bottles aren't allowed on show days.")
 HOME_TITLE = 'Making it easier'
 HOME = [
-    ('Check your bus', 'swap', '#D74949', 'The shuttle to Biggleswade is £5 each way and has set times. The last one leaves at 18:15 after the Season Premiere, 20:30 after Wings and Wheels and the Season Finale, 22:15 after the Proms, and 21:30 after the others.'),
+    ('Check your bus', 'swap', '#D74949', 'The shuttle to Biggleswade is £10 return, booked with your tickets, and has set times. The last one leaves at 18:15 after the Season Premiere, 20:30 after Wings and Wheels and the Season Finale, 22:15 after the Proms, and 21:30 after the others.'),
     ('Check your train', 'clock', '#32B4AF', "If you're staying for the second display, look at the last train from Biggleswade before you leave home. It's about 10 minutes in a taxi or 45 to 60 minutes on foot, so have a taxi number saved."),
     ('Find your car', 'camera', '#6950A1', 'The car parks look very different in the dark. Drop a pin on your phone when you park, and bring a small torch.'),
     ('Take your time', 'cup', '#F2B233', "Everyone leaves by Alder Drive. I would pack up slowly, have a drink and let the first queue go."),
