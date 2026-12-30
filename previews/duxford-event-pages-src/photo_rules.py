@@ -53,8 +53,13 @@ def show_of(path):
     return PLACE.get(b) or PLACE_EXTRA.get(b)
 
 
+# Jack asked for these himself: Ayr's front picture can be any good aircraft with only sky behind it (his comment, 30 December 2026)
+ASKED = {'ayr': {'overview': ('cosford', 'burner')}}
+
+
 def fine(path, show):
     f = os.path.basename(path).rsplit('.', 1)[0]
+    if f in {'show-%s-%s' % x for x in ASKED.get(show, {}).values()}: return True
     if f.startswith('ai-'): return f != 'ai-gate' and not (f in ('ai-crowd', 'ai-seafront') and show not in PIER)
     if f in _KIT or f in _LIVE_OK: return True
     return show_of(path) == show
@@ -113,13 +118,14 @@ def apply(S, show):
     lib = {'@' + p['key']: ('duxford-event-pages-src/' + p['file'], p['alt'], '50% 50%', '50% 50%') for p in LIB.get(show, [])}
     ok = lambda n: n in P and fine(P[n][0], show)
     old = dict(P); P.clear(); P.update(lib); P.update({k: v for k, v in old.items() if fine(v[0], show)})
+    for v, (s, k) in ASKED.get(show, {}).items(): P['@asked-' + v] = next(('duxford-event-pages-src/' + q['file'], q['alt'], '50% 50%', '50% 50%') for q in LIB[s] if q['key'] == k)
     ais = [k for k in P if k.startswith('ai_')]; used = []; page = PAGE.get(show, {})
     def ai(*want):
         for n in ['ai_' + w for w in want]:
             if n in P and n not in used: return n
         raise SystemExit('No picture that suits: %s, %s' % (show, ', '.join(want)))
     for v in S.VIEWS:
-        n = '@' + page[v['id']] if v['id'] in page else None
+        n = '@' + page[v['id']] if v['id'] in page else '@asked-' + v['id'] if v['id'] in ASKED.get(show, {}) else None
         if n and n not in P: raise SystemExit('Not in the library: %s %s' % (show, n))
         if not n: n = 'ai_greateranglia' if (show, v['id']) == ('clacton', 'getting-here') else ai(*TOPIC.get(v['id'], 'stalls').split())
         v['photo'] = n; used.append(n)
