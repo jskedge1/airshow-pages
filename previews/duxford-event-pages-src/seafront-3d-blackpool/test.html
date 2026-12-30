@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seafront model test</title>
+<style>body{margin:0;background:#13293C;color:#fff;font:17px/1.5 Barlow,"Helvetica Neue",Arial,sans-serif}main{max-width:1140px;margin:0 auto;padding:16px}#box{display:block;height:620px}@media(max-width:600px){#box{height:380px}main{padding:12px 20px}}label{display:block;margin:10px 0}input{width:min(420px,60%);vertical-align:middle}button.t{font:inherit;padding:10px 16px;margin:6px 6px 0 0;border:2px solid #32B4AF;background:none;color:#fff;cursor:pointer}</style></head>
+<body><main><div id="box"></div>
+<p><button class="t" data-v="whole">Whole seafront</button><button class="t" data-v="tower">Tower</button><button class="t" data-v="north">North Pier</button><button class="t" data-v="central">Central Pier</button><button class="t" data-v="above">From above</button></p>
+<label>Sea level <input id="tide" type="range" min="0" max="9.6" step=".05" value="5.2"> <span></span></label>
+<label>Mist <input id="mist" type="range" min="0" max="1" step=".01" value="0"> <span></span></label>
+<label>Time <input id="time" type="range" min="540" max="1260" step="5" value="870"> <span></span></label></main>
+<script src="../seafront-3d/three-lite.js"></script><script src="seafront-3d.js"></script>
+<script>
+var q=new URLSearchParams(location.search),box=document.getElementById('box'),host=box;
+if(q.get('shadow')!==null){host=document.createElement('div');host.style.cssText='height:100%';box.attachShadow({mode:'open'}).appendChild(host)}
+window.log=[];window.onerror=function(m){log.push(m)};['error','warn'].forEach(function(k){var f=console[k];console[k]=function(){log.push(k+': '+[].join.call(arguments,' ').slice(0,1500));f.apply(console,arguments)}});
+if(q.get('full')!==null){document.body.style.overflow='hidden';box.style.cssText='position:fixed;inset:0;height:auto;z-index:9'}
+var s=window.s=Seafront3D.make(host,{base:q.get('base')||'./',start:q.get('start')||undefined,spots:[{id: 'north', n: '1'}, {id: 'npier', n: '2'}, {id: 'centre', n: '3'}, {id: 'central', n: '4'}, {id: 'cpier', n: '5'}, {id: 'beach', n: '6'}, {id: 'south', n: '7'}],onpick:function(id){window.picked=id;s.spot(id)},onready:function(){window.ok=1},onfail:function(e){log.push('fail '+e);window.ok=-1}});
+['tide','mist','time'].forEach(function(k){var i=document.getElementById(k);function f(){s[k](+i.value);i.nextElementSibling.textContent=k==='time'?Math.floor(i.value/60)+':'+('0'+i.value%60).slice(-2):i.value}if(q.get(k)!==null)i.value=q.get(k);i.oninput=f;f()});
+document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){s.view(b.dataset.v)}});
+if(q.get('nopins')!==null){var st=document.createElement('style');st.textContent='#box button{display:none!important}';document.head.appendChild(st)}if(q.get('spot'))s.spot(q.get('spot'));if(q.get('view'))s.view(q.get('view'));
+</script></body></html>

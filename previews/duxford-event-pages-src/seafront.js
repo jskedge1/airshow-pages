@@ -43,7 +43,7 @@
       $('.sb-now small').textContent = 'The sea is at about ' + h.toFixed(1) + ' m, so I would expect ' + beach(h) + '.' + (P.shut && st.m >= fly(st.d)[0] - 30 && st.m <= fly(st.d)[1] ? ' ' + P.shut : '');
       rng.value = st.m; rng.setAttribute('aria-valuetext', hm(st.m) + '. ' + way + ', ' + beach(h));
       $('.sb-line').style.left = x(st.m) + '%';
-      if (S) { S.tide(h); S.time(st.m); }
+      if (S) { S.tide(h); S.time(st.m); if (S.shut) S.shut(!!P.shut && st.m >= fly(st.d)[0] - 30 && st.m <= fly(st.d)[1]); }
     }
     function spot(id, tell) {
       st.spot = id;

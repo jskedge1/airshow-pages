@@ -22451,7 +22451,7 @@ body>div[aria-hidden=true]:has(>[data-i]){display:none!important}
     items.forEach(function (x) {
       var li = D.createElement('li'); li.style.setProperty('--op', x.k[2]); x.li = li;
       li.innerHTML = '<div class="st-h" data-jks="1"><strong></strong></div><div class="st-b"><p class="st-d"><b></b> miles</p><p class="st-w"><b></b><span></span></p><small></small><a target="_blank" rel="noopener">Check availability' + DATA.icons.out + '</a></div>';
-      $('strong', li).textContent = x.n; if (!x.d) { $('.st-d', li).remove(); $('.st-b', li).classList.add('nod'); } else $('.st-d b', li).textContent = x.d; $('.st-w b', li).textContent = x.w; $('.st-w span', li).textContent = x.more; $('small', li).textContent = x.k[3] + ', opens ' + x.s;
+      $('strong', li).textContent = x.n; if (!x.d) { $('.st-d', li).remove(); $('.st-b', li).classList.add('nod'); } else { $('.st-d b', li).textContent = x.d; if (x.d === 1) $('.st-d', li).lastChild.textContent = ' mile'; } $('.st-w b', li).textContent = x.w; $('.st-w span', li).textContent = x.more; $('small', li).textContent = x.k[3] + ', opens ' + x.s;
       $('a', li).href = x.u; $('a', li).setAttribute('aria-label', 'Check availability at ' + x.n + ', opens ' + x.s + ' in a new tab'); $('.st-l', box).appendChild(li);
     });
     function draw() {

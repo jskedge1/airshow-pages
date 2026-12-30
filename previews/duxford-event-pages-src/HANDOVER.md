@@ -82,9 +82,10 @@ He has been told about all of these. Don't ask again unless he brings one up.
 - Duxford is the master design for every guide. Seaside shows also follow Eastbourne for the Seafront page.
 - Front page: nine large boxes, three across, on every guide. The builder adds Getting home as the ninth on airfield shows and stops if the boxes don't fill the rows.
 - Every Tickets page starts with the yellow box (GLANCE 'tickets'), and every Your days page with "What you pay for" (GLANCE 'your-days').
-- Seafront pages without a 3D model use body_seafront_map in build.py: spots, tides, map, other ways to see it. The words are sea_line, sea_ways and sea_boat in each show file. The spots and tides come from the live page. Only Eastbourne has the 3D seafront.
+- Seafront pages without a 3D model use body_seafront_map in build.py: spots, tides, map, other ways to see it. The words are sea_line, sea_ways and sea_boat in each show file. The spots and tides come from the live page. Eastbourne and Blackpool have the 3D seafront.
 - Run the Wix tests (wix/t2.py) for different shows on different ports, or they answer for each other.
 
+- Blackpool in 3D (30 December): seafront-3d-blackpool/ has the model, its own viewer, the Blender script and NOTES.md. It shares three-lite.js with Eastbourne. The settings are at the end of show_blackpool.py (SEA_3D and SEA_SPOTS). shut() clears the sand between the piers while it's closed for the flying. tools: wix/cdp.py based screenshots at every tide, served on a local port.
 - Where to stay on a map (Shuttleworth, 30 December): stay-map/ holds the script, the look and the roads. A show needs STAY_FROM, STAY_AT, STAY_BASES, STAY_PICKS, STAY_SHOWS and a roads file. The links come from the live list. Only Shuttleworth has it until Jack asks for the others.
 - Live fault: Shuttleworth's hotel miles are measured from about 0.9 miles east of the airfield, so they are up to 0.9 miles out. Put right in the preview only.
 
