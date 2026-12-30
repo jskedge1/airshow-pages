@@ -744,8 +744,9 @@ footer = ('<footer class="ev-ft"><div class="ev-wrap"><div><h2>Useful links</h2>
 
 # ---------- put it together ----------
 # the old sun path widget goes: the new sun page takes its place. The table of times under it is drawn elsewhere and stays.
-a, b = between(page, '<div class="sun-embed reveal" id="phSun">', S.SUN_END, 'sun path widget')
-page = page[:a] + page[b:]
+if 'id="phSun"' in page:  # some live pages never had it
+    a, b = between(page, '<div class="sun-embed reveal" id="phSun">', S.SUN_END, 'sun path widget')
+    page = page[:a] + page[b:]
 a, b = between(page, '<section class="ph-sec" id="phCreative"', '<section class="ph-sec" id="phCalc"', 'Get creative')
 page = page[:a] + page[b:]
 
@@ -843,6 +844,10 @@ page = page[:i] + '<style id="ev-frame">%s</style>' % read(HERE, 'frame.css') + 
 # Jack: no page shows when something was last checked
 from undate import undate
 page = undate(page)
+if getattr(S, 'TIDY_CHECKED', False):  # and no "when I last checked" either
+    page = re.sub(r'\bWhen I last checked,? (?:the )?(\w)', lambda m: (('The ' if 'the ' in m.group(0) else '') + (m.group(1) if 'the ' in m.group(0) else m.group(1).upper())), page)
+    page = re.sub(r',? (?:when|at the time) I last checked,(?= )', ',', page)
+    page = re.sub(r',? when I last checked\b,?', '', page)
 if re.search(r'[Ll]ast checked</b>|[Ll]ast checked (?:these|them|it|this|on|in)\b[^<]{0,30}20\d\d', page):
     raise SystemExit('A last checked date is still on the page')
 
