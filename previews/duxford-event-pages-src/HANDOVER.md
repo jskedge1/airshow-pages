@@ -1,6 +1,6 @@
 # Show feature pages
 
-**Status (29 December 2026):** Duxford, Eastbourne, Cosford, Shuttleworth and Headcorn are finished as private previews. Next is Little Gransden, once Jack says so. Nothing is live.
+**Status (29 December 2026):** Duxford, Eastbourne, Cosford, Shuttleworth and Headcorn are finished as private previews. On 30 December 2026 Jack said "make the rest of the pages", so the last seven can be built one after another without asking again. Nothing is live, and nothing goes live without his yes.
 
 **Build folder:** /Users/jackskedge/airshow-pages-repo/previews/duxford-event-pages-src (its README.md explains the builder)
 **Backup:** GitHub branch `duxford-feature-pages` of jskedge1/airshow-pages, last commit made at handover. The main checkout is on `display-team-pages`, where this folder is untracked, so copy into a worktree of the backup branch to commit.
@@ -28,10 +28,24 @@
 - Headcorn: 29 pages, the model for a weekend show (show_headcorn.py: DAY_STRIP, PICK_DAY, SHOW_SUN, GLANCE on the line-up, PAGES for arrivals day, camping, seats and the ground show). tools/work/stage-hc.py stages it and copies pictures from Wix's store, which the preview can't load. Its live Wix address is /headcorn-air-show. Jack has no Headcorn photos, so the aircraft are his from other shows.
 
 ## Next steps
-1. Little Gransden, Midlands, then Blackpool, Clacton, Southport, Ayr, Wales. Copy show_cosford.py for an airfield, show_eastbourne.py for a seafront.
-2. The Mac's disk was nearly full on 29 December 2026 (about 300 MB). Check `df -h /` first and clear up test browser folders as you go.
+1. Build, in this order: Little Gransden, Midlands, Blackpool, Clacton, Southport, Ayr, Wales. RIAT is left out. Finish, preview and back up each one before starting the next, and tell Jack in two or three lines with its link as each is ready.
+2. When all are done: one short summary with every link, what isn't confirmed, and the live page faults found.
+
+## Recipe for one show (about an hour the first time, much less after)
+1. Copy the live page: `git show origin/main:camping-layout/<show>.html > live-<show>.html`. List its panels, ids (sgWind, calGrid, phShows, photoMap, wwMap, stayGroups, luShows, dayplan), data-topics, quick answers and headings, and read the text of each panel.
+2. Facts: one airshow-researcher agent per show, official sites only, report under 1,100 words. Run the next show's researcher while building this one. Check anything where two official pages disagree yourself.
+3. Pick the nearest model: Little Gransden = show_cosford.py (one day, airfield). Midlands = show_headcorn.py (weekend, airfield). Blackpool, Clacton, Southport, Ayr, Wales = show_eastbourne.py (free seafront show), leaving out SEA_SPOTS and the 3D seafront, which is Eastbourne only.
+4. PATH is the show's real Wix address. Look up the slug in links.js at the repo root and check it loads, then add it to the address map in tools/work/wix/t2.py.
+5. 3D map: read_file the six pictures (img/plan/<show>-0.webp to -5.webp) from artifact 021931fa-c781-4d04-9ace-eef7ee96db89, copy to sun-map/, and make sun-map/<show>.json from airfield-cutouts.json plus the ts and photo points (pt) in tools/work/plan/<show>.js, as sun-map/headcorn.json does. Work out sun times with the formula in sun-map.js. <show>-3d.webp is a crop of one of them (towebp.py out width with a crop box).
+6. Photos: Jack's own only, neutral alt text that never claims a place they weren't taken. No repeats on one page (the build stops if there are). Folders by Chris Murgatroyd and Morgan Fannin are not Jack's. Look closely at German fighters: no photo with a swastika showing.
+7. `python3 build.py <show>`, then `WIX=1 python3 build.py <show>`.
+8. Look at every page at 1366 wide and the main ones at 390. Common faults: an odd box left on its own row, a repeated photo, an empty box, a heading missing over the live page's own tool, a "Choose a show" with one show, text that disagrees with the sun dial.
+9. Tests: `sh setup.sh <scratch folder>` once, then `python3 stage-any.py <show> <folder> "<Show name in month year>"`, `sh console.sh <folder>` (must print nothing), ifr.py with fl.js at 390 and im.js at 1200, wix/t2.py d and m. Run them side by side, each with a different width or folder.
+10. Codex read only check with the confirmed facts in the brief. It reads the live page as the source, so ignore points that the official site settles.
+11. Create the private preview with publish_files: the files list is written to <folder>-publish.json (up to 256 files). Then rebuild the finished shows and diff them, copy to the backup worktree, commit, push, and update this file, its copy in Jacks Drive/Uk Airshow Guide/_Site Projects, and the memory.
 
 ## Waiting for Jack (don't do without his yes)
+He has been told about all of these. Don't ask again unless he brings one up.
 - Live Eastbourne page: pier advice, Bandstand seats, fireworks and the Saturday lunchtime plan are wrong there. He has been asked once and did not answer.
 - Live last way home board misses some last services, on every show page. Asked once.
 - Taking "last checked" dates off the whole live site (undate.py, 119 files). Asked once.
@@ -45,6 +59,10 @@
 - Shuttleworth to confirm: Festival of Flight price (event page says from £36, ticket shop says £49 a day), hangar access on show days, wheelchair hire.
 
 ## Gotchas
+- The backup worktree was at /private/tmp/claude-501/s/200433823892/scratchpad/wtd. If it has gone, make a new one with `git worktree add <scratch>/wtd duxford-feature-pages` (never switch branch in the main checkout, other chats share it).
+- An rm with a shell variable in its path gets blocked. Write the full path, or don't delete.
+- Screenshot names ignore capitals, so eA.png and ea.png are the same file.
+- Say "updated the preview", not "published". Don't ask Jack about git.
 - REPLACEMENTS inside the live page's code: use a curly apostrophe, as a straight one can end a JavaScript string and stop the whole page. Always run the phone test after changing wording.
 - Never show a "last checked" date. British spelling, no dashes in text, Jack's first person voice, no photo captions, square corners. Transport look only for transport information.
 - Never write a claim about Jack that he hasn't made (for example that he isn't paid).

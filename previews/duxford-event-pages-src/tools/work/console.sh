@@ -1,0 +1,2 @@
+# console.sh <folder>: prints JavaScript errors from the page. No output means none. Run it after every wording change
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --enable-logging=stderr --v=0 --no-first-run --disable-sync --user-data-dir=@WORK@/cplog --allow-file-access-from-files --virtual-time-budget=6000 --dump-dom "file://@WORK@/$1/index.html" 2>&1 >/dev/null | grep CONSOLE | cut -c1-260

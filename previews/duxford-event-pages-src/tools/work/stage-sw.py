@@ -1,5 +1,5 @@
 import re,os,shutil,json,subprocess
-R='/Users/jackskedge/airshow-pages-repo/'; O='/private/tmp/claude-501/s/563763587329/scratchpad/share-sw/'
+R='/Users/jackskedge/airshow-pages-repo/'; O='@WORK@/share-sw/'
 B='https://jskedge1.github.io/airshow-pages/'
 os.makedirs(O,exist_ok=True)
 t=open(R+'previews/shuttleworth-event-pages.html').read()

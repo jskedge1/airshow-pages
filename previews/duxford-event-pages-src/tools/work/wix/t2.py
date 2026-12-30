@@ -1,6 +1,6 @@
-import sys; sys.path.insert(0,'/private/tmp/claude-501/s/563763587329/scratchpad/wix'); import os; os.environ['SHOW']=sys.argv[2] if len(sys.argv)>2 else 'duxford'
+import sys; sys.path.insert(0,'@WORK@/wix'); import os; os.environ['SHOW']=sys.argv[2] if len(sys.argv)>2 else 'duxford'
 from cdp import *
-W='/private/tmp/claude-501/s/563763587329/scratchpad/wix/'; m=sys.argv[1]=='m'; show=sys.argv[2] if len(sys.argv)>2 else 'duxford'
+W='@WORK@/wix/'; m=sys.argv[1]=='m'; show=sys.argv[2] if len(sys.argv)>2 else 'duxford'
 t=Tab(9333 if m else 9334,390 if m else 1366,844 if m else 820,m,P+f'{show}-event-pages-wix.html')
 try:
     t.open('https://www.ukairshowguide.co.uk/'+{'duxford':'duxfordairshows','shuttleworth':'shuttleworthairshows','headcorn':'headcorn-air-show'}.get(show,show+'airshow')); 

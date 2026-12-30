@@ -1,5 +1,5 @@
 import re,os,shutil,json,subprocess
-R='/Users/jackskedge/airshow-pages-repo/'; O='/private/tmp/claude-501/s/563763587329/scratchpad/share-hc/'
+R='/Users/jackskedge/airshow-pages-repo/'; O='@WORK@/share-hc/'
 B='https://jskedge1.github.io/airshow-pages/'
 os.makedirs(O,exist_ok=True)
 t=open(R+'previews/headcorn-event-pages.html').read()
@@ -42,7 +42,7 @@ print(len(fs),sum(os.path.getsize(f['path']) for f in fs)/1e6,'missing',miss, [p
 
 # pictures from Wix's own store do not load in the private preview, so it carries copies
 import urllib.request
-O2='/private/tmp/claude-501/s/563763587329/scratchpad/share-hc/'; h=open(O2+'index.html').read(); os.makedirs(O2+'wix',exist_ok=True); us=sorted(set(re.findall(r'https://static\.wixstatic\.com/media/[^"\'\s)\\&]+',h)),key=len,reverse=True)
+O2='@WORK@/share-hc/'; h=open(O2+'index.html').read(); os.makedirs(O2+'wix',exist_ok=True); us=sorted(set(re.findall(r'https://static\.wixstatic\.com/media/[^"\'\s)\\&]+',h)),key=len,reverse=True)
 for u in us:
     n='wix/'+re.sub(r'[^\w.]','_',u.split('/media/')[1])[:60].rsplit('.',1)[0]+'_'+str(abs(hash(u))%997 if False else len(u))+'.jpg'
     if not os.path.exists(O2+n): open(O2+n,'wb').write(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read())

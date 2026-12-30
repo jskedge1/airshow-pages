@@ -1,7 +1,7 @@
 import json,re,math
 import sys
 def load(k):
-    t=open('@WORK@/sm/data/plan/%s.js'%k).read()
+    t=open('/Users/jackskedge/airshow-pages-repo/previews/duxford-event-pages-src/tools/work/plan/%s.js'%k).read()
     return json.loads(t[t.index(']=')+2:].rstrip().rstrip(';'))
 def pr(P,x,y,z):
     m=P['m'];w=m[3]*x+m[7]*y+m[11]*z+m[15]
