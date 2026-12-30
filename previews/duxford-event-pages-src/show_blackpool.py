@@ -11,9 +11,11 @@ _c = dict(
     key='blackpool', show='Blackpool Air Show', path='blackpool-air-show', place='Blackpool', official=AIR, piers=True, points_id='photoMap', ideas=5,
     views3d=[('tower', 'tower', 'A 3D view of the tower, the beach and the pier from above the town'), ('evening', 'evening', 'A 3D view of low sun on the sea beyond the promenade'),
              ('pier', 'pier', 'A 3D view of a pier stretching out from a sandy beach')],
+    replacements=[('<span>Newton with Scales, about 5 miles', '<span>Staining, about 5 miles', 1), ('<span>Weeton, adults only, about 7 miles', '<span>Peel Road, near Lytham St Annes, about 7 miles', 1),
+                  ('<span>Elswick, about 10 miles', '<span>Weeton, about 10 miles', 1), ('<span>Great Eccleston, about 12 miles', '<span>Greenhalgh, about 12 miles', 1)],
     extra=[('air-show-village', 'The Air Show Village', 'things-to-do', [])], extra_hub=('air-show-village', 'star', 'Stalls, food and the armed forces'),
     pages={
-        'overview': dict(photo='lanc_typhoon', tile='', intro="=Two free days of flying over the Irish Sea, right in front of the Tower.|There are no tickets and no gates, so you can just turn up and find a spot on the promenade. The 2027 dates are confirmed, and the times and aircraft are still to come.",
+        'overview': dict(photo='lancaster', tile='', intro="=Two free days of flying over the Irish Sea, right in front of the Tower.|There are no tickets and no gates, so you can just turn up and find a spot on the promenade. The 2027 dates are confirmed, and the times and aircraft are still to come.",
                          callout=('Saturday 7 and Sunday 8 August 2027', 'Plan your days', '#your-days')),
         'your-days': dict(photo='reds_five', tile='Both days, which one to pick, and a plan for a weekend away.', intro="=It's free on both days, so you can come for one afternoon or make a weekend of it.|The flying was in the afternoon in 2026. If 2027 is the same, your mornings are free for the Tower, the piers or the Pleasure Beach."),
         'getting-here': dict(photo='ai_station', tile='The trains, the M55, the car parks and the split trams.', intro='=Trains, trams, the M55, the car parks and the promenade closure, all in one place.'),
@@ -178,3 +180,25 @@ SEA_MORE = ('Further along the front', "North Shore, towards Gynn Square, has mu
 SEA_MIST = [('0', 'Clear', 'A clear day. The aircraft will be easy to follow all the way along the display line.'),
             ('0.45', 'Light mist', 'Some haze over the sea. You may lose sight of the aircraft at the far ends of the display line.'),
             ('1', 'Thick mist', 'A bank of mist over the water. It can still be bright in town, and it can lift quickly, so have a look before you give up on the day.')]
+
+# ---------- where to stay on a map (stay-map/). Run python3 stay-map/make_map.py blackpool after changing a town
+STAY_MID = 'The Tower'
+STAY_LINE = 'Every place I could pin down, with the Tower in the middle. Tap a town to see where you can stay there, or start with what matters most to you.'
+STAY_BASES = [   # town, what it is good for, and the places there
+    ('North Pier', 'Right by the display, so you can leave the car where it is.', ['Premier Inn Blackpool (North Pier)', 'Holiday Inn Blackpool']),
+    ('South Shore', 'By the Pleasure Beach and South car park, further along the front.', ['Premier Inn Blackpool (Beach)', 'Travelodge Blackpool South Promenade']),
+    ('Squires Gate', 'By the airport, on the south side of town.', ['Premier Inn Blackpool Airport']),
+    ('Marton', 'Two parks and a hotel on the M55 side of town.', ['Haven Marton Mere', 'Blackpool South Club Campsite', 'Premier Inn Blackpool East']),
+    ('Bispham', 'North Shore, on the tram line.', ['Premier Inn Blackpool (Bispham)']),
+    ('Staining', 'A holiday park just inland.', ['Newton Hall Holiday Park']),
+    ('Peel Road', 'A family park between Blackpool and Lytham St Annes, with a playpark for the children.', ['Pipers Height']),
+    ('Weeton', 'A park out in the country, away from the seafront.', ['Ream Hills']),
+    ('St Annes', "Down the coast, if you'd like a calmer seafront to come back to.", ['Travelodge Lytham St Annes']),
+    ('Greenhalgh', 'A farm campsite inland.', ['Stanley Villa Farm']),
+    ('Preston', 'By the M6, with trains to Blackpool North.', ['Holiday Inn Preston', 'Holiday Inn Express Preston South']),
+    ('Lancaster', "By the M6, if you're coming down from the north.", ['Holiday Inn Lancaster']),
+]
+STAY_PICKS = [('I want to walk to the show', 'North Pier'), ("I'm coming down the M55", 'Marton'), ("I'm bringing a caravan", 'Peel Road'), ("I'd like it calmer", 'St Annes'), ("I'm happy to get the train in", 'Preston'), ("I'm coming from the north", 'Lancaster')]
+STAY_OFF = "Premier Inn Preston North and Preston Central is one entry for two hotels, so it's only in the list below."
+JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
+# ---------- end of the map

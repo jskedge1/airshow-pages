@@ -158,3 +158,23 @@ _c = dict(
     ],
 )
 globals().update(seaside(_c))
+
+# ---------- where to stay on a map (stay-map/). Run python3 stay-map/make_map.py southport after changing a town
+STAY_MID = 'The seafront'
+STAY_LINE = 'Every place I could pin down, with the show in the middle. Tap a town to see where you can stay there, or start with what matters most to you.'
+STAY_BASES = [   # town, what it is good for, and the places there
+    ('Southport seafront', 'You can walk to the show from any of these, and two of them are for motorhomes and caravans.', ['Southport Club Campsite', 'Adventure Coast motorhome parking', 'Waterfront Southport Hotel', 'Premier Inn Southport Central']),
+    ('Lord Street', 'In the middle of town, and still an easy walk to the seafront.', ['Travelodge Southport', 'The Vincent Hotel', 'Lord Street Hotel']),
+    ('Ainsdale', 'A holiday park down the coast.', ['Willowbank Holiday Park']),
+    ('Scarisbrick', "A hotel on the road to Ormskirk, if you're coming from the south or the east.", ['Premier Inn Southport (Ormskirk)']),
+    ('Banks', "A holiday park on the A565, if you're coming from Preston.", ['Riverside Holiday Park']),
+    ('Burscough', 'A small campsite to the east.', ['Moss Lane']),
+    ('Lytham', "It's across the estuary, so the drive is a lot longer than the straight line.", ['Eastham Hall']),
+    ('Blackpool', "Another one across the estuary, so it only makes sense if you're staying up there anyway.", ['Marton Mere']),
+    ('Wrightington', 'A campsite near the M6.', ['Charity Farm']),
+]
+STAY_PICKS = [('I want to walk to the show', 'Southport seafront'), ('I want to be in town', 'Lord Street'), ("I'm bringing a caravan", 'Ainsdale'), ("I'm coming from the M6", 'Wrightington'), ("I'm coming from Preston", 'Banks')]
+STAY_OFF = 'Martin Lane Farm is only in the list below, as I found two addresses for it.'
+STAY_SHORT = {'Southport seafront': 'Seafront'}
+JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
+# ---------- end of the map

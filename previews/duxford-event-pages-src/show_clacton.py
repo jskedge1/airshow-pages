@@ -12,7 +12,7 @@ _c = dict(
     views3d=[('pier', 'pier', 'A 3D view of the pier, the beach and the gardens along the seafront'), ('front', 'front', 'A 3D view of show tents on the grass above a sandy beach'),
              ('dusk', 'dusk', 'A 3D view of the pier and the sea at dusk')],
     extra=[('twilight-thursday', 'Thursday twilight', 'your-days', [])], extra_hub=('twilight-thursday', 'moon', 'Lights and pyrotechnics over the sea'),
-    replacements=[('From about 17:00 the sun is behind your right shoulder', 'From about 16:40 you get side light from your right', 2)],
+    replacements=[('<li><b>Premier Inn Clacton-on-Sea</b><span>Clacton-on-Sea', '<li><b>Premier Inn Clacton-on-Sea</b><span>Weeley', 1), ('From about 17:00 the sun is behind your right shoulder', 'From about 16:40 you get side light from your right', 2)],
     pages={
         'overview': dict(photo='mustang_spit', tile='', intro="=Two free days of flying along the Essex seafront, on a Thursday and a Friday at the end of August.|It feels calmer than the big weekend shows. The 2027 dates are confirmed, and the times, the aircraft and the evening plans are still to come.",
                          callout=('Thursday 26 and Friday 27 August 2027', 'Pick your day', '#your-days')),
@@ -155,3 +155,27 @@ _c = dict(
     ],
 )
 globals().update(seaside(_c))
+
+# ---------- where to stay on a map (stay-map/). Run python3 stay-map/make_map.py clacton after changing a town
+STAY_MID = 'The West Greensward'
+STAY_LINE = 'Every place I could pin down, with the West Greensward in the middle. Tap a town to see where you can stay there, or start with what matters most to you.'
+STAY_BASES = [   # town, what it is good for, and the places there
+    ('Clacton', 'You can walk to the show from any of these.', ['Premier Inn Clacton-on-Sea (Seafront)', 'Travelodge Clacton-on-Sea Central', 'Esplanade Hotel']),
+    ('Valley Farm', 'A holiday park on the east side of town.', ['Valley Farm Holiday Park']),
+    ('Highfield Grange', 'A holiday park on the north side of town.', ['Highfield Grange Holiday Park']),
+    ('Jaywick', 'A holiday park by the beach, west of the show.', ['Martello Beach Holiday Park']),
+    ('St Osyth', 'Two holiday parks by the sea, a bit further west.', ['Seawick Holiday Park', 'St Osyth Beach Holiday Park']),
+    ('Great Holland', 'A campsite near Frinton, to the north east.', ['Great Holland Campsite']),
+    ('Thorpe le Soken', 'A campsite inland, to the north.', ['Grange Farm Campsite']),
+    ('Weeley', 'A hotel by the A133, on the way into Clacton.', ['Premier Inn Clacton-on-Sea']),
+    ('Brightlingsea', 'A touring park along the coast to the west.', ['Brightlingsea Touring Park']),
+    ('West Mersea', 'A holiday park on Mersea Island, so the drive is a lot longer than the straight line.', ['West Mersea Holiday Park']),
+    ('Bradfield', 'A holiday park near Manningtree.', ['Strangers Holiday Park']),
+    ('Harwich', 'A hotel by the port, up the coast.', ['Premier Inn Harwich']),
+    ('Colchester', 'More choice, and you can come in by train or bus.', ['Premier Inn Colchester (Cowdray Avenue)', 'Premier Inn Colchester (A12)', 'Holiday Inn Colchester']),
+]
+STAY_PICKS = [('I want to walk to the show', 'Clacton'), ('I want a holiday park', 'St Osyth'), ("I'm bringing a tent", 'Great Holland'), ("I'm driving in on the A133", 'Weeley'), ("I'm coming by train", 'Colchester')]
+STAY_SHOWS = [('Thursday 26 August', 'In 2026 the evening ran until about 22:00, and the 2027 evening is not confirmed yet'), ('Friday 27 August', 'In 2026 the flying finished at about 17:00')]
+STAY_ASK = ('Which day are you going?', 'Pick a day')
+JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
+# ---------- end of the map

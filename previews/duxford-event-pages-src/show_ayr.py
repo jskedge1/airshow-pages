@@ -163,3 +163,23 @@ _c = dict(
 globals().update(seaside(_c))
 HUBS['things-to-do'] = ('More to do', [('festival-village', 'star', 'The armed forces, the funfair and food'), ('friday-evening', 'moon', 'Flying into the sunset'), ('kids-corner', 'family', 'A spotting mission')])
 HUBS['line-up'] = ('More for your day', [('festival-village', 'star', 'What to see on the ground')] + HUBS['line-up'][1][1:])
+
+# ---------- where to stay on a map (stay-map/). Run python3 stay-map/make_map.py ayr after changing a town
+STAY_MID = 'The Low Green'
+STAY_LINE = 'Every place I could pin down, with the Low Green in the middle. Tap a town to see where you can stay there, or start with what matters most to you.'
+STAY_BASES = [   # town, what it is good for, and the places there
+    ('Ayr seafront', 'About 300 metres from the Low Green, so you can walk back after the Friday night.', ['Fairfield House Hotel']),
+    ('Ayr Racecourse', 'By the park and ride, with a hotel and a Club site.', ['The Western House Hotel', 'Ayr Craigie Gardens Club Campsite']),
+    ('A77 at Ayr', "On the edge of town, so it's easy to get to by car.", ['Travelodge Ayr', 'Premier Inn Ayr A77/Racecourse', 'Crofthead Holiday Park']),
+    ('Heads of Ayr', 'Two holiday parks down the coast.', ['Haven Craig Tara', 'Heads of Ayr Holiday Park']),
+    ('Prestwick', 'A short train ride up the line from Ayr.', ['Prestwick Holiday Park', 'Premier Inn Ayr/Prestwick Airport']),
+    ('Coylton', 'A holiday park inland, to the east.', ['Sundrum Castle Holiday Park']),
+    ('Culzean', 'A Club site by the castle, down the coast.', ['Culzean Castle Camping and Caravanning Club Site']),
+    ('Kilmarnock', "On the A77, if you're coming down from Glasgow.", ['Travelodge Kilmarnock']),
+    ('Turnberry', 'The furthest one on my map, down the coast.', ['Turnberry Holiday Park']),
+]
+STAY_PICKS = [('I want to walk back', 'Ayr seafront'), ('I want the park and ride', 'Ayr Racecourse'), ('I want a holiday park', 'Heads of Ayr'), ("I'm getting the train in", 'Prestwick'), ("I'm coming from Glasgow", 'Kilmarnock')]
+STAY_SHOWS = [('Friday 3 September', 'In 2026 the flying finished at about 20:40'), ('Saturday 4 September', 'In 2026 the flying finished at about 17:30')]
+STAY_ASK = ('Which day are you going?', 'Pick a day')
+JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
+# ---------- end of the map

@@ -478,3 +478,21 @@ PHOTOS.update({k: ('duxford-event-pages-src/photos-eastbourne/' + k + '.webp', a
 GALLERY = {
     'line-up': ('My flying photos from Eastbourne', ['g-nine', 'g-bbmf', 'g-moon', 'g-arrows', 'g-lancaster', 'g-pair', 'g-hawk', 'g-vampires', 'g-over']),
 }
+
+# ---------- where to stay on a map (stay-map/). Run python3 stay-map/make_map.py eastbourne after changing a town
+STAY_MID = 'The Western Lawns'
+STAY_LINE = 'Every place I could pin down, with the Western Lawns in the middle. Tap a town to see where you can stay there, or start with what matters most to you.'
+STAY_BASES = [   # town, what it is good for, and the places there
+    ('Eastbourne seafront', 'You can walk to the show from any of these, with the Western Lawns a few minutes away.', ['The Lansdowne Hotel', 'The Grand Hotel', 'The View Hotel', 'Da Vinci Hotel', 'Devonshire Park Hotel', 'Hotel Cumberland', 'Hydro Hotel']),
+    ('Royal Parade', 'East of the pier, about a mile along the seafront from the Western Lawns.', ['Best Western York House Hotel', 'East Beach Hotel']),
+    ('Out of town', "A chain hotel about 10 minutes' drive from the pier.", ['Premier Inn Eastbourne']),
+    ('Pevensey Bay', 'Caravan and camping parks along the coast to the east.', ['Bay View Park', 'Pevensey Bay Holiday Park', 'Fairfields Farm Caravan and Camping Park']),
+    ('Polegate', 'North of town by the A27, with a hotel and two campsites.', ['Bramley Park Camping', 'Premier Inn Eastbourne (Polegate)', 'Peel House Farm Caravan Park']),
+    ('Hailsham', "Handy for the A22 if you're coming down from the north.", ['Little Downash Farm', 'Travelodge Hellingly Eastbourne']),
+    ('Bexhill', "A caravan and camping park, if you're coming from the east.", ['Cobbs Hill Farm Caravan and Camping Park']),
+    ('Brighton', "The furthest one on my map, if you'd like to make more of a trip of it.", ['Holiday Inn Brighton Seafront']),
+]
+STAY_PICKS = [('I want to walk to the show', 'Eastbourne seafront'), ("I'm bringing a tent", 'Pevensey Bay'), ("I'm coming from the north", 'Hailsham'), ("I'm coming from the west", 'Brighton'), ("I'm coming from the east", 'Bexhill'), ("I'd rather stay out of town", 'Polegate')]
+STAY_SHORT = {'Eastbourne seafront': 'Seafront'}
+JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
+# ---------- end of the map

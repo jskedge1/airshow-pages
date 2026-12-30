@@ -36,7 +36,7 @@
 
 - Little Gransden: 25 pages, one day airfield show (show_gransden.py). All his own photos from the 2026 show. The organiser's information pages are down, so rules and parking say 2026. TIDY_CHECKED takes out "when I last checked".
 - Midlands: 29 pages, balloon weekend (show_midlands.py). Prices read from the official shop, which only shows them in a browser. Balloon pictures are cut from his own 3D view (photos-midlands), as he has no balloon photos.
-- Blackpool, Clacton and Southport: 25 pages each. `seaside.py` holds what every free seaside show shares, and each show file gives it its own words. Seafront pictures are cut from his 3D view, aircraft are his photos from other shows. Southport 2027 is the Armed Forces Day National Event on Saturday 26 June, with only parts of the air show confirmed.
+- Blackpool, Clacton and Southport: 25 pages each. `seaside.py` holds what every free seaside show shares, and each show file gives it its own words. Seafront pictures are his AI pictures, aircraft are his photos with only sky behind them. Southport 2027 is the Armed Forces Day National Event on Saturday 26 June, with only parts of the air show confirmed.
 - Ayr and Wales: 26 pages each, also from `seaside.py`. burnsmuseum.org.uk now lands on a payday loan site, so never link to it.
 
 **Quicker tools (30 Dec 2026):** `ship.sh <show> <folder> "<words>" "<finished shows>"` builds, stages, slims and tests the preview copy. `go.sh <show> <folder> "<words>"` builds, stages and runs every test at once. `slim.py <folder>` folds small pictures into the page so the preview has about 70 files, not 140. `codex.sh <show> "<facts>"` runs the second check. `mk.py <show> "<Name>" 2027-8-29` prints the sun times and writes sun-map/<show>.json with the photo points as pins. `ptext.py live-<show>.html <panel>` prints a panel's words. `imp.sh` turns one of his photos into a webp. `sheet.sh` and `mont.sh` picture several pages side by side. `same.sh` checks the finished guides are unchanged. `backup.sh "<message>"` copies, commits and pushes the backup (check its worktree path first).
@@ -50,6 +50,15 @@
 - Shuttleworth preview: gransden_corsair is a Spartan Executive (NC17633), not a naval fighter. Its picture description needs changing.
 - Midlands: the live page doesn't have the Slipstream Enclosure price (£50 a day, £150 for three) or the balloon times given to the pilots.
 - Clacton: the live page says the sun is behind you from about 17:00 on the promenade. It is off to the side from about 16:40, and behind you from about 16:15 only on the West Greensward.
+
+## Faults on the live pages found while making the maps (30 December, not fixed)
+- Shuttleworth: hotel miles are measured from about 0.9 miles east of the airfield.
+- Duxford: Red Cow Chrishall 5.5 should be 4.3, Travelodge Cambridge Central 8.3 should be 6.8, Premier Inn Saffron Walden 6.7 should be 7.8, Cambridge club site 4.1 should be 5.0.
+- Headcorn: Little Silver 7 should be 4.9, Holiday Inn Maidstone Sevenoaks 20 should be 16.5, School House Farm 1.5 should be 2.8, Go Glamp 1.8 should be 0.8, Westover 2.7 should be 1.5. Little Gransden is out by up to about a mile.
+- Blackpool: Pipers Height is on Peel Road and takes families, not adults only at Weeton (3.7 miles, not 7). Newton Hall is in Staining (2.3, not 5), Ream Hills is at Weeton (4.6, not 10), Stanley Villa Farm is at Greenhalgh (5.8, not 12).
+- Clacton: the second Premier Inn is at Weeley. Wales: Holiday Inn Express Swansea East is at Llandarcy, not Llansamlet. Swansea Marriott and Tudor Park are now Delta Hotels by Marriott.
+- Cosford: Severn Gorge Park's own site does not say adults only. Travelodge calls its hotel Telford, not Telford Central. Southport: the Premier Inn phone number differs from the official one. Ayr: the Western House Hotel web address is for sale.
+- Pictures of the wrong place: the Old Warden car queue is on 11 shows, and Little Gransden photos are on Duxford, Headcorn and Shuttleworth.
 
 ## Recipe for one show (about an hour the first time, much less after)
 1. Copy the live page: `git show origin/main:camping-layout/<show>.html > live-<show>.html`. List its panels, ids (sgWind, calGrid, phShows, photoMap, wwMap, stayGroups, luShows, dayplan), data-topics, quick answers and headings, and read the text of each panel.
@@ -86,7 +95,8 @@ He has been told about all of these. Don't ask again unless he brings one up.
 - Run the Wix tests (wix/t2.py) for different shows on different ports, or they answer for each other.
 
 - Blackpool in 3D (30 December): seafront-3d-blackpool/ has the model, its own viewer, the Blender script and NOTES.md. It shares three-lite.js with Eastbourne. The settings are at the end of show_blackpool.py (SEA_3D and SEA_SPOTS). shut() clears the sand between the piers while it's closed for the flying. tools: wix/cdp.py based screenshots at every tide, served on a local port.
-- Where to stay on a map (Shuttleworth, 30 December): stay-map/ holds the script, the look and the roads. A show needs STAY_FROM, STAY_AT, STAY_BASES, STAY_PICKS, STAY_SHOWS and a roads file. The links come from the live list. Only Shuttleworth has it until Jack asks for the others.
+- Where to stay on a map (30 December): all 12 guides have it. stay-map/places.json holds the positions (from postcodes and official pages; 'on site' marks a place on the showground). Each show file has STAY_BASES, STAY_PICKS, STAY_LINE, STAY_MID or STAY_ON, and where it helps STAY_SHOWS with STAY_ASK, STAY_OFF (what is only in the list and why) and STAY_SHORT. After changing a town run `python3 stay-map/work/get_osm.py <temp folder>` if you have no road files, then `python3 stay-map/make_map.py <show> <temp folder>/<show>.json`; it says LOOK AT if names touch or a pin is in the sea (try another random.seed). The build stops if the towns and the map disagree. Links come from the live list, and the miles in the list are rewritten from the map. Only places on the live list go on it.
+- Pictures (30 December): photo_rules.py. PLACE says where each picture was taken, SWAP what replaces it, and the build stops if a picture with another show's place is on a page. Anything with Eastbourne's sea or coast stays on Eastbourne. Real photos or Jack's AI pictures only, no stills from the 3D views.
 - Live fault: Shuttleworth's hotel miles are measured from about 0.9 miles east of the airfield, so they are up to 0.9 miles out. Put right in the preview only.
 
 ## Gotchas

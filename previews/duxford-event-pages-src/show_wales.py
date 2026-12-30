@@ -9,7 +9,7 @@ from seaside import *
 AIR = 'https://www.walesnationalairshow.com/'
 _c = dict(
     key='wales', show='Wales Airshow', path='walesairshow', place='Swansea', official=AIR, points_id='photoPoints', ideas=4,
-    replacements=[('I last checked them in October 2026, and they are all within 25 miles of the seafront.', 'They are all within 25 miles of the seafront.', 1)],
+    replacements=[('<span>Llansamlet, near M4 junction 44', '<span>Llandarcy, by the M4', 1), ('I last checked them in October 2026, and they are all within 25 miles of the seafront.', 'They are all within 25 miles of the seafront.', 1)],
     views3d=[('bay', 'bay', 'A 3D view of the promenade, the sand and the curve of the bay'), ('evening', 'evening', 'A 3D view of the bay and a far headland in soft evening light'),
              ('beach', 'beach', 'A 3D view of a long sandy beach with the city behind it')],
     extra=[('saturday-evening', 'Saturday evening', 'your-days', []), ('ground-displays', 'The ground displays', 'things-to-do', [])], extra_hub=('ground-displays', 'star', 'What to see along the promenade'),
@@ -173,3 +173,23 @@ HUBS['things-to-do'] = ('More to do', [('ground-displays', 'star', 'What to see 
 HUBS['your-days'] = ('Still deciding?', HUBS['your-days'][1])
 D3_NOTE = "It's a planning guide, not an official plan. The aircraft are examples, not the 2027 line-up. The button opens my list of shows, so pick Wales from there."
 JUMPS['food-and-facilities'] = [('What you can bring', '#gtk'), ('Food and drink', 'Food & drink'), ('What to expect', 'What to expect')]
+
+# ---------- where to stay on a map (stay-map/). Run python3 stay-map/make_map.py wales after changing a town
+STAY_MID = 'The Cenotaph'
+STAY_LINE = 'Every place I could pin down, with the Cenotaph in the middle. Tap a town to see where you can stay there, or start with what matters most to you.'
+STAY_BASES = [   # town, what it is good for, and the places there
+    ('Swansea centre', "You can walk down to the seafront from here, and there's the most choice.", ['Swansea Marriott Hotel', 'Travelodge Swansea Central', 'Premier Inn Swansea City Centre', 'Morgans Hotel']),
+    ('SA1 Waterfront', 'Just east of the city centre, by the docks.', ['Village Hotel Swansea', 'Premier Inn Swansea Waterfront']),
+    ('Morriston', 'A caravan park on the north side of the city.', ['Riverside Caravan Park']),
+    ('Llandarcy', "By the M4, if you're coming from the east.", ['Holiday Inn Express Swansea East']),
+    ('Penmaen', 'Two campsites out on the Gower.', ['Three Cliffs Bay Holiday Park', 'Nicholaston Farm Caravan and Camping']),
+    ('Horton', 'A holiday park on the south Gower coast.', ['Bank Farm Leisure Park']),
+    ('Rhossili', 'A campsite near the end of the Gower.', ['Pitton Cross Caravan and Camping Park']),
+    ('Llangennith', 'The furthest one on my map, out on the west of the Gower.', ['Hillend Camping Park']),
+]
+STAY_PICKS = [('I want to walk to the show', 'Swansea centre'), ("I'm coming down the M4", 'Llandarcy'), ("I'm bringing a tent", 'Penmaen'), ('I want a longer break', 'Rhossili')]
+STAY_SHOWS = [('Saturday 24 July', 'In 2026 the drones and fireworks started at about 21:50, and the 2027 evening is not confirmed yet'), ('Sunday 25 July', 'In 2026 the flying finished at about 15:30')]
+STAY_ASK = ('Which day are you going?', 'Pick a day')
+STAY_SHORT = {'Swansea centre': 'City centre'}
+JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
+# ---------- end of the map

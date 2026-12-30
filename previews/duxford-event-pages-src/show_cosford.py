@@ -426,3 +426,17 @@ PHOTOS.update({k: ('duxford-event-pages-src/photos-cosford/' + k + '.webp', alt,
 GALLERY = {
     'static-park': ('My photos from the static park', ['g-jaguar', 'g-typhoon', 'g-engines', 'g-hawk', 'g-chinook', 'g-wildcat', 'g-tornado', 'g-swordfish', 'g-typhoon2']),
 }
+
+# ---------- where to stay on a map (stay-map/). Run python3 stay-map/make_map.py cosford after changing a town
+STAY_MID = 'The airfield'
+STAY_LINE = 'Every place I could pin down, with the airfield in the middle. Tap a town to see where you can stay there, or start with what matters most to you.'
+STAY_BASES = [   # town, what it is good for, and the places there
+    ('Shifnal', 'The closest on my map, with two hotels in the town and one on the M54 at Telford Services.', ['Park House Hotel', 'Haughton Hall Hotel & Leisure Club', 'Days Inn Telford Ironbridge']),
+    ('Telford', "The most choice, and it's on the same railway line as Cosford.", ['Severn Gorge Park', 'Holiday Inn Telford Ironbridge', 'Premier Inn Telford Central', 'Travelodge Telford Central', 'Premier Inn Telford International Centre']),
+    ('Wolverhampton', "Near the M54 and M6, if you're coming from the north or the east.", ['Premier Inn Wolverhampton North']),
+    ('Bridgnorth', 'A touring park south of the airfield.', ['Stanmore Hall Touring Park']),
+]
+STAY_PICKS = [('I want to be closest', 'Shifnal'), ('I want the most choice', 'Telford'), ("I'm coming by train", 'Telford'), ("I'm coming from the M6", 'Wolverhampton'), ("I'm bringing a caravan", 'Bridgnorth')]
+STAY_OFF = "Travelodge Wolverhampton Central is only in the list below, as I couldn't confirm exactly where it is. Albrighton Trust is show parking and not a place to stay."
+JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
+# ---------- end of the map

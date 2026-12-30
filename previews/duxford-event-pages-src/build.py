@@ -34,6 +34,8 @@ def read(*p):
         return f.read()
 
 
+import photo_rules
+photo_rules.apply(S, NAME)
 src = read(ROOT, S.SOURCE)
 page = src
 
@@ -230,7 +232,7 @@ def hubs(vid):
             name, to = more if more else (t if ext else VIEW[t]['tile'][0], None)
             out += ('<button type="button" class="x2 x2c pt" style="--op:%s" aria-expanded="false" data-pt="%s"%s><span class="x2-ph">%s</span><span class="x2-h"><strong>%s</strong></span>'
                     '<span class="x2-f"><span class="x2-p">%s</span><i class="pt-x" aria-hidden="true"></i></span><span class="pt-ic" hidden>%s</span></button>') % (
-                op, esc(t), ' data-pt-to="%s"' % to if to else '', img('f16_pan' if ext else S.HUB_PHOTO.get((vid, t), VIEW[t]['photo']), vid), esc(name), esc(x), svg(i))
+                op, esc(t), ' data-pt-to="%s"' % to if to else '', img('ai_battery' if ext else S.HUB_PHOTO.get((vid, t), VIEW[t]['photo']), vid), esc(name), esc(x), svg(i))
         return '<section class="ev-sec" id="phChoose"><div class="s6" style="--mc:#32B4AF"><span aria-hidden="true">%s</span><div><h2>%s</h2><p>%s</p></div></div><div class="pt-grid">%s</div></section>' % (
             svg('camera'), esc(title), esc(S.PHOTO_CHOOSE), out)
     if vid in S.HUBS_X2:  # site part X2: navy title bar, coloured line, grey body
@@ -693,46 +695,36 @@ def gallery(vid):
     return '<div class="ev-body"><section class="ev-sec" id="my-photos">%s<div class="pg">%s</div></section></div>' % (h2(title), ''.join('<span class="ev-ph">%s</span>' % img(n, vid) for n in names))
 
 
-def stay_miles(name):
-    """Straight line miles from the airfield, from the place's postcode."""
-    if name not in S.STAY_AT:
-        return 0
-    a, b, (c, d), r = S.STAY_FROM[1], S.STAY_FROM[2], S.STAY_AT[name], math.pi / 180
-    return round(3958.8 * 2 * math.asin(math.sqrt(math.sin((c - a) * r / 2) ** 2 + math.cos(a * r) * math.cos(c * r) * math.sin((d - b) * r / 2) ** 2)), 1)
+STAY = json.loads(read(HERE, 'stay-map/%s.json' % NAME)) if hasattr(S, 'STAY_BASES') else None   # made by stay-map/make_map.py
 
 
 def stay_map():
-    """Where to stay on a map: the airfield in the middle, a ring for the distance and a button for each town. stay-map.js opens the towns."""
-    if not hasattr(S, 'STAY_AT'):
+    """Where to stay on a map: the show in the middle, a ring for the distance and a button for each town. stay-map.js opens the towns."""
+    if not STAY:
         return ''
-    roads = json.loads(read(HERE, 'stay-map/%s-roads.json' % NAME))
-    k = math.cos(S.STAY_FROM[1] * math.pi / 180)
-    def spot(names):   # the square root of the distance, so the places close in are not on top of each other
-        P = [S.STAY_AT[n] for n in names if n in S.STAY_AT]
-        if not P:
-            return 0, 0, 0
-        x, y = (sum(p[1] for p in P) / len(P) - S.STAY_FROM[2]) * k * 69.17, -(sum(p[0] for p in P) / len(P) - S.STAY_FROM[1]) * 69.1
-        r = math.hypot(x, y)
-        return x * 64 / math.sqrt(r), y * 64 / math.sqrt(r), r
-    rings = ''.join('<circle r="%.0f"/><text x="%.0f" y="%.0f">%d miles</text>' % (64 * math.sqrt(m), 64 * math.sqrt(m) * .72, 64 * math.sqrt(m) * .72, m) for m in (2, 5, 10, 20))
-    pins, data = '', []
-    for name, good, places in S.STAY_BASES:
-        x, y, r = spot(places)
-        n = len(places)
-        pins += '<button type="button" class="sm-b%s" style="left:%.2f%%;top:%.2f%%" data-b="%d" aria-pressed="false" aria-label="%s, %s"><i>%d</i><span>%s</span></button>' % (
-            ('' if r else ' me') + (' ' + S.STAY_LABEL[name] if name in getattr(S, 'STAY_LABEL', ()) else ''), (x + 330) / 6.6, (y + 330) / 6.6, len(data), esc(name), '%d place%s' % (n, '' if n == 1 else 's'), n, esc(getattr(S, 'STAY_SHORT', {}).get(name, name)))
-        way = '' if not r else ['north', 'north east', 'east', 'south east', 'south', 'south west', 'west', 'north west'][round(math.atan2(x, -y) / math.pi * 4) % 8]
-        data.append({'n': name, 'g': good, 'w': way, 'p': sorted(([p, stay_miles(p)] for p in places), key=lambda q: q[1])})
-    data = {'at': S.STAY_FROM[0], 'bases': data, 'picks': [[a, [b[0] for b in S.STAY_BASES].index(b)] for a, b in S.STAY_PICKS], 'shows': [b for a, b in S.STAY_SHOWS]}
+    M = STAY; good = {n: g for n, g, p in S.STAY_BASES}
+    if [(n, sorted(p)) for n, g, p in S.STAY_BASES] != [(b['n'], sorted(p[0] for p in b['p'])) for b in M['bases']]:
+        raise SystemExit('The towns have changed. Run: python3 stay-map/make_map.py %s' % NAME)
+    rings = ''.join('<circle r="%d"/>%s' % (r, '<text x="%d" y="%d">%s</text>' % (x, y, n) if n else '') for r, n, x, y in M['rings'])
+    pins = '' if M['centre'] else '<b class="stm-x"><i aria-hidden="true">%s</i><span>%s</span></b>' % (svg('plane'), esc(S.STAY_MID))
+    data = []
+    for i, b in enumerate(M['bases']):
+        n = len(b['p'])
+        pins += '<button type="button" class="sm-b %s%s" style="left:%s%%;top:%s%%" data-b="%d" aria-pressed="false" aria-label="%s, %d place%s"><i>%d</i><span>%s</span></button>' % (
+            b['c'], ' me' if b['on'] else '', b['x'], b['y'], i, esc(b['n']), n, '' if n == 1 else 's', n, esc(getattr(S, 'STAY_SHORT', {}).get(b['n'], b['n'])))
+        data.append({'n': b['n'], 'g': good[b['n']], 'w': b['w'], 'on': b['on'], 'p': b['p']})
+    names = [b['n'] for b in M['bases']]; shows = getattr(S, 'STAY_SHOWS', [])
+    data = {'bases': data, 'on': getattr(S, 'STAY_ON', 'On site'), 'picks': [[a, names.index(b)] for a, b in S.STAY_PICKS], 'shows': [b for a, b in shows]}
+    ask = '<label for="stmShow">%s</label><select id="stmShow"><option value="">%s</option>%s</select><p class="stm-s"></p>' % (
+        esc(S.STAY_ASK[0]), esc(S.STAY_ASK[1]), ''.join('<option value="%d">%s</option>' % (i, esc(a)) for i, (a, b) in enumerate(shows))) if shows else ''
     return ('<div class="ev-body"><section class="ev-sec ev-first" id="stayMap">%s<p class="ev-note">%s</p><div class="stm-k" role="group" aria-label="What matters most to you">%s</div>'
-            '<div class="stm"><div class="stm-m"><svg viewBox="-330 -330 660 660" aria-hidden="true"><g class="rg">%s</g><path class="rl" d="%s"/><path class="rd" d="%s"/><g class="rn">%s</g></svg>%s</div>'
-            '<div class="stm-p" aria-live="polite"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3></h3></div><div class="stm-c"><p class="stm-g"></p><ul></ul>'
-            '<label for="stmShow">Which show are you going to?</label><select id="stmShow"><option value="">Pick a show</option>%s</select><p class="stm-s"></p></div></div></div>'
-            '<p class="ev-note stm-o">Distances are in a straight line, so the drive will be a bit further. The map is squeezed at the edges to fit everything in. Roads and railway from OpenStreetMap.</p>'
+            '<div class="stm"><div class="stm-m"><svg viewBox="-330 -330 660 660" aria-hidden="true"><circle class="ld" r="%d"/><path class="se" d="%s"/><g class="rg">%s</g><path class="rl" d="%s"/><path class="rd" d="%s"/><g class="rn">%s</g></svg>%s</div>'
+            '<div class="stm-p" aria-live="polite"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3></h3></div><div class="stm-c"><p class="stm-g"></p><ul></ul>%s</div></div></div>'
+            '<p class="ev-note stm-o">Distances are in a straight line, so the drive will be a bit further. The map is squeezed at the edges to fit everything in.%s Map data from OpenStreetMap.</p>'
             '<script type="application/json" id="stmData">%s</script></section></div>') % (
         h2('Pick a base on the map'), esc(S.STAY_LINE), ''.join('<button type="button" data-k="%d" aria-pressed="false">%s</button>' % (i, esc(a)) for i, (a, b) in enumerate(S.STAY_PICKS)),
-        rings, roads['rail'], roads['A1'] + roads['M1'] + roads['A421'], ''.join('<text x="%d" y="%d">%s</text>' % t for t in getattr(S, 'STAY_ROADS', ())), pins,
-        svg('bed'), ''.join('<option value="%d">%s</option>' % (i, esc(a)) for i, (a, b) in enumerate(S.STAY_SHOWS)), json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
+        M['disc'], M['sea'], rings, M['rail'], M['roads'], ''.join('<text x="%d" y="%d">%s</text>' % tuple(n) for n in M['names']), pins,
+        svg('bed'), ask, ' ' + esc(S.STAY_OFF) if getattr(S, 'STAY_OFF', '') else '', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
 
 
 def back(v):
@@ -778,11 +770,17 @@ def view_html(v, first):
 BODY.update({'accessibility': lambda v: access(), 'weather': body_weather, 'what-to-pack': body_pack, 'getting-home': body_home})
 if hasattr(S, 'EAT'):
     BODY['cafes-and-restaurants'] = lambda v: eat('eat')
-for _n in getattr(S, 'STAY_AT', {}):   # the miles on the live list, measured again from the airfield
-    page, _c = re.subn(r"(name:'%s',town:'[^']*',mi:)[\d.]+" % re.escape(_n), lambda m: m.group(1) + str(stay_miles(_n)), page)
-    if _c != 1:
-        raise SystemExit('Stay list: %s found %d times' % (_n, _c))
+if STAY and re.search(r"name:'[^\n]*,mi:", page):   # the miles on the live list, measured again from the show itself
+    for _n, _m in [p[:2] for b in STAY['bases'] if not b['on'] for p in b['p']]:
+        page, _c = re.subn(r"(name:'%s',town:'(?:[^'\\\\]|\\\\.)*',mi:)[\d.]+" % re.escape(_n), lambda m: m.group(1) + str(_m), page)
+        if _c != 1:
+            raise SystemExit('Stay list: %s found %d times' % (_n, _c))
+elif STAY:   # the lists that carry their miles in the words
+    for _n, _m in [p[:2] for b in STAY['bases'] if not b['on'] for p in b['p']]:
+        page = re.sub(r"(<b>%s</b>\s*<span>[^<]*?[Aa]bout )[\d.]+ miles?" % re.escape(esc(_n)), lambda m: '%s%g mile%s' % (m.group(1), _m, '' if _m == 1 else 's'), page)
 views = ''.join(view_html(v, i == 0) for i, v in enumerate(S.VIEWS))
+
+photo_rules.check(views, NAME)
 
 # every section of the live page has a home
 live_panels = re.findall(r'<section class="panel[^"]*" id="([a-z]+)" role="tabpanel"', src)
@@ -869,6 +867,7 @@ page = once(page, '<script id="ukag-style-guard">', '@@BOOT@@<script id="ukag-st
 page = page.replace('@@BOOT@@', headjs)
 page = once(page, '<div id="hx" class="hx hx-a">', header + '<div class="ev-old" id="evOld" hidden><div id="hx" class="hx hx-a">', 'old header')
 page = once(page, '<main>', '</div><main id="evMain">' + views, 'main')
+page = photo_rules.panels(page, NAME)
 page = page.replace('</main>', '</main>' + footer, 1)   # the first one: Eastbourne's tide table has a <main> of its own further down
 
 # the calendar's Line-up buttons open the line-up page (they called the old tabs)
@@ -957,8 +956,8 @@ if getattr(S, 'TIDY_CHECKED', False):  # and no "when I last checked" either
 if re.search(r'[Ll]ast checked</b>|[Ll]ast checked (?:these|them|it|this|on|in)\b[^<]{0,30}20\d\d', page):
     raise SystemExit('A last checked date is still on the page')
 
-css = (read(HERE, 'event.css') + (read(HERE, 'stay-map/stay-map.css') if hasattr(S, 'STAY_AT') else '') + (read(HERE, 'seafront.css') if hasattr(S, 'SEA_WAYS') else '')).replace('#evMain ', '#evMain' + ':not(#e)' * 9 + ' ') + '\n' + read(HERE, 'sun-map.css')
-main_js = read(HERE, 'sun-map.js') + '\n' + main_js + ('\n' + read(HERE, 'stay-map/stay-map.js') if hasattr(S, 'STAY_AT') else '') + ('\n' + read(HERE, 'seafront.js') if hasattr(S, 'SEA_SPOTS') else '\n' + read(HERE, 'seafront-map.js') if hasattr(S, 'SEA_WAYS') else '')
+css = (read(HERE, 'event.css') + (read(HERE, 'stay-map/stay-map.css') if STAY else '') + (read(HERE, 'seafront.css') if hasattr(S, 'SEA_WAYS') else '')).replace('#evMain ', '#evMain' + ':not(#e)' * 9 + ' ') + '\n' + read(HERE, 'sun-map.css')
+main_js = read(HERE, 'sun-map.js') + '\n' + main_js + ('\n' + read(HERE, 'stay-map/stay-map.js') if STAY else '') + ('\n' + read(HERE, 'seafront.js') if hasattr(S, 'SEA_SPOTS') else '\n' + read(HERE, 'seafront-map.js') if hasattr(S, 'SEA_WAYS') else '')
 page += '\n' + flow + '\n<style id="ev-css">\n%s\n</style>\n<script id="ev-js">\n%s\n</script>\n' % (css, main_js)
 page = re.sub(r'<title>.*?</title>', '<title>%s | UK Airshow Guide</title>' % esc(S.SHOW), page, count=1, flags=re.S)
 

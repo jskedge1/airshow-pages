@@ -410,40 +410,6 @@ STAY_TIPS = [
 ]
 
 # ---------- where to stay on a map (stay-map/). Places are put on it from their postcodes, and the miles on the page are worked out again from the airfield itself
-STAY_FROM = ('Shuttleworth', 52.0868, -0.3197)
-STAY_AT = {
-    'Turnpike Farm Caravan Site': (52.1032, -0.2425),
-    'Ashridge Farm Club Campsite': (52.0421, -0.1426),
-    'St Neots Camping and Caravanning Club Site': (52.22, -0.2745),
-    'Old Warden Guest House': (52.0819, -0.3408),
-    'Stratton House Hotel': (52.0863, -0.2563),
-    'The Green Man': (52.0555, -0.3113),
-    'Premier Inn Bedford (Priory Marina)': (52.1323, -0.4376),
-    'Premier Inn Letchworth Garden City': (51.9801, -0.2264),
-    'Premier Inn Bedford Town Centre (Riverside)': (52.1347, -0.4691),
-    'Premier Inn St Neots (A1/Wyboston)': (52.2081, -0.2905),
-    'Premier Inn St Neots (Colmworth Park)': (52.2087, -0.2874),
-    'Premier Inn Bedford South (A421)': (52.1051, -0.5086),
-    'Premier Inn Hitchin Town Centre': (51.9487, -0.2755),
-    'Premier Inn Stevenage North': (51.9241, -0.2163),
-    'Premier Inn Huntingdon (A1/A14)': (52.3315, -0.2521),
-    'Travelodge Bedford Goldington Road': (52.143, -0.4266),
-    'Travelodge Letchworth Garden City': (51.9799, -0.2077),
-    'Travelodge Bedford': (52.1508, -0.4747),
-    'Travelodge Bedford Marston Moretaine': (52.0642, -0.5519),
-    'Travelodge Luton': (51.8927, -0.4674),
-    'Travelodge Huntingdon Fenstanton': (52.2936, -0.06),
-    'Travelodge Cambridge Swavesey': (52.2707, -0.0064),
-    'Holiday Inn Express Bedford': (52.1066, -0.4773),
-    'Holiday Inn London Luton North': (51.9124, -0.3878),
-    'Holiday Inn Express Stevenage': (51.9018, -0.2035),
-    'Holiday Inn Stevenage': (51.901, -0.1984),
-    'Holiday Inn Express Cambridge West, Cambourne': (52.22, -0.069),
-    'Holiday Inn Express London, Luton Airport': (51.8766, -0.3803),
-    'Holiday Inn Milton Keynes East M1 J14': (52.0668, -0.7003),
-    'Holiday Inn Express Milton Keynes': (52.0491, -0.7109),
-    'Holiday Inn Cambridge': (52.2422, 0.1136),
-}
 STAY_BASES = [   # town, what it's good for, and the places there
     ('On the estate', "You can walk back after the evening display. Camping is £27.50 a pitch a night, and it's on offer at all seven shows.", ['Camping at Shuttleworth', 'Camping at Shuttleworth on other dates', 'Garden Suite, Shuttleworth']),
     ('Old Warden', 'The closest place to stay off the estate, in the village itself.', ['Old Warden Guest House']),
@@ -461,11 +427,10 @@ STAY_BASES = [   # town, what it's good for, and the places there
     ('Cambridge side', "North and west of the city, if you're coming from the east.", ['Holiday Inn Express Cambridge West, Cambourne', 'Travelodge Cambridge Swavesey', 'Holiday Inn Cambridge']),
     ('Huntingdon', "Where the A1 and the A14 meet, if you're coming from the north or the east.", ['Premier Inn Huntingdon (A1/A14)', 'Travelodge Huntingdon Fenstanton']),
 ]
-STAY_PICKS = [("I don't want to drive after", 'On the estate'), ("I'm coming by train", 'Biggleswade'), ("I'm coming from the north", 'St Neots'), ("I'm coming from the south", 'Letchworth'), ("I'm coming from the west", 'Milton Keynes'), ('I want the most choice', 'Bedford')]
+STAY_PICKS = [("I'm coming by train", 'Biggleswade'), ("I don't want to drive after", 'On the estate'), ("I'm coming from the north", 'St Neots'), ("I'm coming from the south", 'Letchworth'), ("I'm coming from the west", 'Milton Keynes'), ('I want the most choice', 'Bedford')]
 STAY_SHOWS = [('Season Premiere, 9 May', 'The flying finishes at about 17:30'), ('Military Air Show, 29 May', 'The evening display finishes at about 20:30'), ('Festival of Flight, 26 and 27 June', 'The evening display starts at about 20:00 and the gates close at 21:00'),
               ('Summer Air Show, 24 July', 'The evening display finishes at about 20:30'), ('Wings and Wheels, 14 August', 'The evening display finishes at about 20:00'), ('Flying Proms, 28 August', 'The flying finishes at about 20:00 and the gates close at 22:00'), ('Season Finale, 25 September', 'The evening display finishes at about 19:30, with fireworks after it')]
 STAY_LINE = "Every place on my list, with the airfield in the middle. Tap a town to see where you can stay there, or start with what matters most to you."
 JUMPS['where-to-stay'] = [('Pick a base', '#stayMap'), ('Find a place', '#stayFind')] + JUMPS['where-to-stay']
-STAY_LABEL = {'On the estate': 'up', 'Old Warden': 'dl', 'Marston Moretaine': 'ur', 'Milton Keynes': 'dr', 'Cambridge side': 'dn', 'Stanford': 'dn', 'Hitchin': 'up', 'Luton': 'dn'}   # where a name sits when it would cover another
-STAY_ROADS = [(-140, 188, 'M1'), (-228, -98, 'A421'), (140, 40, 'A1')]
 STAY_SHORT = {'On the estate': 'On site', 'Marston Moretaine': 'Marston'}   # shorter names for the map
+STAY_ON, STAY_ASK = 'On the estate', ('Which show are you going to?', 'Pick a show')

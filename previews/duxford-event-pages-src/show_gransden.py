@@ -403,3 +403,21 @@ STAY_TIPS = [
 GALLERY = {
     'car-show': ('My photos from the car show', ['cobra', 'engine', 'coupe', 'cortina_back', 'volvo', 'cars_line']),
 }
+
+# ---------- where to stay on a map (stay-map/). Run python3 stay-map/make_map.py gransden after changing a town
+STAY_MID = 'The airfield'
+STAY_LINE = 'Every place I could pin down, with the airfield in the middle. Tap a town to see where you can stay there, or start with what matters most to you.'
+STAY_BASES = [   # town, what it is good for, and the places there
+    ('Gamlingay', "Cottages and rooms in the villages next to the airfield. There aren't many, so search early.", ['Holiday lets around Gamlingay']),
+    ('Cambourne', 'The closest hotel on my map.', ['Holiday Inn Express Cambridge West, Cambourne']),
+    ('St Neots', 'The nearest town, with hotels, a riverside campsite and a station.', ['St Neots Camping and Caravanning Club Site', 'Premier Inn St Neots (Colmworth Park)', 'Hotels in St Neots', 'Premier Inn St Neots (A1/Wyboston)']),
+    ('Shepreth', 'A campsite near Royston, to the south east.', ['Shepreth Mill']),
+    ('Fenstanton', 'A caravan park near St Ives, to the north.', ['Crystal Lakes Caravan Park']),
+    ('Little Staughton', 'A campsite to the north west.', ['Top End Farm']),
+    ('Cambridge', 'The most hotels, and a Club campsite just south of the city.', ['Cambridge Camping and Caravanning Club Site', 'Hotels in Cambridge']),
+    ('Bedford', "A hotel and a touring park, if you're coming from the west.", ['Holiday Inn Express Bedford', 'Box End Park']),
+]
+STAY_PICKS = [('I want to be closest', 'Gamlingay'), ('I want a hotel nearby', 'Cambourne'), ("I'm coming by train", 'St Neots'), ("I'm bringing a tent", 'Shepreth'), ("I'm coming from the west", 'Bedford'), ("I'd like a city break", 'Cambridge')]
+STAY_OFF = "Travelodge Cambridge Lolworth is only in the list below, as I couldn't confirm exactly where it is."
+JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
+# ---------- end of the map

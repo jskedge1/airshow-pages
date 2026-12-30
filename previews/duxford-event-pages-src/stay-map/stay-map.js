@@ -15,21 +15,21 @@
       b.p.forEach(function (p) {
         var li = D.createElement('li'), u = url[p[0]], a = D.createElement(u ? 'a' : 'span'), s = D.createElement('small');
         if (u) { a.href = u[0]; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', u[1]); li.style.setProperty('--op', u[2]); }
-        var t = D.createElement('b'); t.textContent = p[0]; s.textContent = p[1] ? p[1] + (p[1] === 1 ? ' mile' : ' miles') + (b.w ? ' ' + b.w : '') : 'On the estate';
+        var t = D.createElement('b'); t.textContent = p[0]; s.textContent = b.on ? P.on : p[1] + (p[1] === 1 ? ' mile' : ' miles') + ' ' + p[2];
         a.appendChild(t); a.appendChild(s); if (u) a.insertAdjacentHTML('beforeend', EV_DATA.icons.out);
         li.appendChild(a); ul.appendChild(li);
       });
       late();
     }
     function late() {
-      var b = P.bases[now], m = b.p[0][1], s = $('.stm-s');
+      var b = P.bases[now], m = b.p[0][1], s = $('.stm-s'); if (!s) return;
       s.hidden = show === ''; if (show === '') return;
-      s.textContent = P.shows[+show] + '. ' + (m ? 'After that it\u2019s about ' + (m < 1.5 ? 'a mile' : Math.round(m) + ' miles') + ' to ' + (b.p.length > 1 ? 'the nearest of these.' : 'your bed.') : 'After that you only have to walk back.');
+      s.textContent = P.shows[+show] + '. ' + (b.on ? 'After that you only have to walk back.' : 'After that it\u2019s ' + (m < .4 ? 'less than half a mile' : m < .75 ? 'about half a mile' : m < 1.5 ? 'about a mile' : 'about ' + Math.round(m) + ' miles') + ' to ' + (b.p.length > 1 ? 'the nearest of these.' : 'your bed.'));
     }
     $$('.sm-b').forEach(function (x, i) { x.addEventListener('click', function () { pick(i); }); });
     $$('.stm-k button').forEach(function (x, i) { x.addEventListener('click', function () { pick(P.picks[i][1], i); }); });
-    $('#stmShow').addEventListener('change', function () { show = this.value; late(); });
-    pick(P.picks[1][1], 1);
+    if ($('#stmShow')) $('#stmShow').addEventListener('change', function () { show = this.value; late(); });
+    pick(P.picks[0][1], 0);
   }
   function go() { if (window.EV && EV.ready) init(); else setTimeout(go, 40); }
   go();

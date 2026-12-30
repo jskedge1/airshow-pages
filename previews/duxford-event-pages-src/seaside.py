@@ -5,7 +5,7 @@ A show file calls seaside(c) with its own words and gets back the settings build
     from seaside import *
     globals().update(seaside(dict(...)))
 
-Aircraft photos are all Jack's own from other shows, so their descriptions never name a place. Pictures of the seafront are cut from his 3D view."""
+Aircraft photos are all Jack's own from other shows, so their descriptions never name a place. Pictures that show a place follow photo_rules.py."""
 from show import PHOTOS as _D, SUN_URL, HUB_URL
 
 IMG = 'https://jskedge1.github.io/airshow-pages/camping-layout/img/'

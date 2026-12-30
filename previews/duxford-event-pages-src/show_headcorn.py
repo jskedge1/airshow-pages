@@ -455,3 +455,31 @@ STAY_TIPS = [
     ('Staying for both days', 'star', '#F2B233', 'You need a ticket for each day unless you camp on the airfield.'),
     ('Check the distance', 'info', '#00A6E2', 'Distances on booking sites are often in a straight line. Look at the route to TN27 9HX before you book.'),
 ]
+
+# ---------- where to stay on a map (stay-map/). Run python3 stay-map/make_map.py headcorn after changing a town
+STAY_MID = 'The airfield'
+STAY_LINE = 'Every place I could pin down, with the airfield in the middle. Tap a town to see where you can stay there, or start with what matters most to you.'
+STAY_BASES = [   # town, what it is good for, and the places there
+    ('On the airfield', 'One price covers your pitch and entry to both show days. You need to book it in advance.', ['Headcorn Airshow campsite']),
+    ('Headcorn', 'The village next to the airfield, with a B&B and two campsites.', ['Wilderness B&B', 'Go Glamp', 'Far and Away Camping']),
+    ('Smarden', 'A village inn and a campsite, east of the airfield.', ['Westover Smarden', 'The Chequers Inn']),
+    ('Biddenden', 'A small place to stay south of the airfield.', ['Bloomsburys']),
+    ('Frittenden', 'A campsite south west of the airfield.', ['Frittenden Orchard']),
+    ('Staplehurst', 'A farm campsite and an inn, to the west and north west.', ['School House Farm', 'The Hawkenbury']),
+    ('Sutton Valence', 'Two campsites on the way up towards Maidstone. The Finches is next door in East Sutton.', ['Roundoak Farm', 'The Finches']),
+    ('Tenterden', 'Two country hotels south east of the airfield.', ['Little Silver Country Hotel', 'London Beach Country Hotel']),
+    ('Lenham', 'A country house hotel to the north east.', ['Chilston Park Hotel']),
+    ('Leeds Castle', 'Hotels and a B&B near junction 8 of the M20.', ['Leeds Castle Stable Courtyard B&B', 'Mercure Maidstone Great Danes', 'Days Inn Maidstone', 'Tudor Park Marriott']),
+    ('Marden', 'A Club site to the west.', ['Tanner Farm Park']),
+    ('Charing', 'An inn in the village, and a chain hotel further along the A20 at Hothfield.', ['Holiday Inn Ashford North A20', 'The Bowl Inn']),
+    ('Maidstone', 'The biggest town close by, with four chain hotels.', ['Travelodge Maidstone Central', 'Premier Inn Maidstone Town Centre', 'Village Hotel Maidstone', 'Premier Inn Maidstone (Sandling)']),
+    ('Ashford', "The one to pick if you're coming by train, as it has trains to Headcorn.", ['Travelodge Ashford Town Centre', 'Holiday Inn Ashford Central', 'Broadhembury Holiday Park']),
+    ('Paddock Wood', 'A big holiday park to the west.', ['Hop Farm']),
+    ('Wrotham Heath', "By the M26 and M20, if you're coming from the M25.", ['Holiday Inn Maidstone Sevenoaks']),
+]
+STAY_PICKS = [("I'm coming by train", 'Ashford'), ("I don't want to drive after", 'On the airfield'), ('I want a B&B close by', 'Headcorn'), ('I want the most choice', 'Maidstone'), ("I'm coming from the M25", 'Wrotham Heath'), ("I'd like a country hotel", 'Tenterden')]
+STAY_ON = 'On the airfield'
+STAY_OFF = 'Premier Inn Ashford is only in the list below, as there are three of them in the town.'
+STAY_SHORT = {'On the airfield': 'On site'}
+JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
+# ---------- end of the map

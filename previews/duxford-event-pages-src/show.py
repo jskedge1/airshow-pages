@@ -467,3 +467,27 @@ GALLERY = {
     'things-to-do': ('My photos from round the museum', ['g-phantom', 'g-trident', 'g-american', 'g-radial', 'g-nose', 'g-york']),
     'flightline-walk': ('My photos from up close', ['g-spinner', 'g-cockpit', 'g-harvard', 'g-spitfire', 'g-prop', 'g-trainer']),
 }
+
+# ---------- where to stay on a map (stay-map/). Run python3 stay-map/make_map.py duxford after changing a town
+STAY_MID = 'The airfield'
+STAY_LINE = 'Every place I could pin down, with the airfield in the middle. Tap a town to see where you can stay there, or start with what matters most to you.'
+STAY_BASES = [   # town, what it is good for, and the places there
+    ('Whittlesford', "The closest one on my map. It's by junction 10 of the M11 and Whittlesford Parkway station.", ['B&B Hotel Cambridge South']),
+    ('Cambridge', 'The most choice, and a free shuttle bus runs from Cambridge station for the Summer and Battle of Britain Air Shows.', ['Travelodge Cambridge Central', 'Clayton Hotel Cambridge', 'ibis Cambridge Central Station', 'Holiday Inn Express Cambridge', 'Premier Inn Cambridge City Centre']),
+    ('Little Abington', "On the A11, so it works well if you're coming from the east.", ['Travelodge Cambridge Fourwentways']),
+    ('Saffron Walden', "Handy if you're coming up from the south and you'd like a town to come back to.", ['Premier Inn Saffron Walden']),
+    ('Great Shelford', 'A Camping and Caravanning Club site between Duxford and Cambridge.', ['Cambridge Camping and Caravanning Club Site']),
+    ('Shepreth', 'The closest campsite on my map.', ['Shepreth Mill Camping and Caravan Site']),
+    ('Chrishall', 'A village inn south of the airfield.', ['The Red Cow, Chrishall']),
+    ('Fulbourn', 'A small campsite on the Cambridge side.', ['Bounds Certificated Site']),
+    ('Comberton', 'A touring park west of Cambridge.', ['Highfield Farm Touring Park']),
+    ('North Cambridge', "By the A14, so it's handy if you're coming down from the north. Gayton Farm is just outside, in Horningsea.", ['Travelodge Cambridge Orchard Park', 'Premier Inn Cambridge (A14 J32)', 'Holiday Inn Cambridge', 'Gayton Farm']),
+    ('Cambourne', "On the A428, if you're coming from the west.", ['Holiday Inn Express Cambridge West, Cambourne']),
+    ('Cottenham', 'The furthest one on my map, north of Cambridge.', ['The Orchard at Fen End Farm']),
+]
+STAY_PICKS = [('I want the free shuttle', 'Cambridge'), ('I want to be closest', 'Whittlesford'), ("I'm bringing a tent", 'Shepreth'), ("I'm coming from the north", 'North Cambridge'), ("I'm coming from the south", 'Saffron Walden'), ("I'm coming from the east", 'Little Abington')]
+STAY_SHOWS = [('Flying Days, 8 May, 5 June and 30 July', 'The flying finishes at about 16:00'), ('Summer Air Show, 19 and 20 June', 'The flying finishes at about 17:30'), ('Flying Evening, 14 August', 'The flying finishes at about 21:00'), ('Battle of Britain Air Show, 11 and 12 September', 'The flying finishes at about 17:30'), ('Flying Finale, 2 October', 'The flying finishes at about 17:00')]
+STAY_ASK = ('Which event are you going to?', 'Pick an event')
+STAY_OFF = "The two Red Lions, The British Queen and The Secret Garden are only in the list below, as I couldn't confirm exactly where they are."
+JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
+# ---------- end of the map

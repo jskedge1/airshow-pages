@@ -434,3 +434,21 @@ STAY_TIPS = [
     ('Stratford upon Avon', 'pin', '#6950A1', "More choice, more to do in the evening, and a short drive away on a normal day."),
     ('Ask about breakfast', 'cup', '#00A6E2', "You'll be out before it starts on a balloon morning, so see if they do a packed one."),
 ]
+
+# ---------- where to stay on a map (stay-map/). Run python3 stay-map/make_map.py midlands after changing a town
+STAY_MID = 'Ragley Hall'
+STAY_LINE = 'Every place I could pin down, with Ragley Hall in the middle. Tap a town to see where you can stay there, or start with what matters most to you.'
+STAY_BASES = [   # town, what it is good for, and the places there
+    ('On the estate', "The festival's own campsite, in front of Ragley Hall. You need a three day ticket to use it.", ['Camping at Ragley']),
+    ('Alcester', 'The nearest town to Ragley, so it saves you a long drive after the late finishes.', ['Travelodge Stratford Alcester', 'Alcester']),
+    ('Stratford upon Avon', "Plenty of hotels and B&Bs, and lots to do if you're making a break of it.", ['Stratford upon Avon']),
+    ('Redditch', 'Handy for the M42 and the station.', ['Redditch']),
+]
+STAY_PICKS = [("I don't want to drive after", 'On the estate'), ('I want to be closest', 'Alcester'), ('I want the most choice', 'Stratford upon Avon'), ("I'm coming down the M42", 'Redditch')]
+STAY_SHOWS = [('Friday 4 June, Nightfire', 'The festival closes at about 23:00'), ('Saturday 5 June', 'The festival closes at about 21:30'), ('Sunday 6 June', 'The air display finishes at about 18:00')]
+STAY_ASK = ('Which day are you going?', 'Pick a day')
+STAY_ON = 'On the estate'
+STAY_OFF = 'Premier Inn and Holiday Inn are only in the list below, as those links search the whole area.'
+STAY_SHORT = {'Stratford upon Avon': 'Stratford', 'On the estate': 'On site'}
+JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
+# ---------- end of the map
