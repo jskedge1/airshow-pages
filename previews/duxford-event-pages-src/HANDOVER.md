@@ -79,6 +79,8 @@ He has been told about all of these. Don't ask again unless he brings one up.
 - Shuttleworth to confirm: Festival of Flight price (event page says from £36, ticket shop says £49 a day), hangar access on show days, wheelchair hire.
 
 ## Gotchas
+- Box hover (Jack, 30 December): information boxes on every guide turn faded navy (#CBD5DE) with a small lift, and heading boxes (.s6, .gh-s6) have no coloured side line. Both are in event.css, so every rebuild has them. A new kind of pale card needs adding to the last hover rule there. Dark cards such as .xf-hero stay out, or their white text can't be read.
+- Jack also edits previews from inside the page. Read the live index.html and compare it before replacing it.
 - The backup worktree was at /private/tmp/claude-501/s/200433823892/scratchpad/wtd. If it has gone, make a new one with `git worktree add <scratch>/wtd duxford-feature-pages` (never switch branch in the main checkout, other chats share it).
 - An rm with a shell variable in its path gets blocked. Write the full path, or don't delete.
 - Screenshot names ignore capitals, so eA.png and ea.png are the same file.
