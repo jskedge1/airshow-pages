@@ -381,7 +381,7 @@ WEATHER_TITLE = 'What the weather does to the flying'
 WEATHER = [
     ('Low cloud', 'eye', '#6950A1', "Teams like the Red Arrows fly a full looping display when the cloud is high, and a rolling or flat one when it's lower. If it's very low they may not be able to fly."),
     ('Wind', 'wind', '#D74949', 'Strong wind can stop parachute drops and the lighter historic aircraft first.'),
-    ('Rain', 'ear', '#00A6E2', 'If the flying is cut back, aircraft may be taxied instead. The museum hangars are the best place to shelter.'),
+    ('Rain', 'rain', '#00A6E2', 'If the flying is cut back, aircraft may be taxied instead. The museum hangars are the best place to shelter.'),
     ('Sun', 'sun', '#F2B233', "There's almost no shade on the crowd line. Sun cream, a hat and water matter as much as a coat, even on a cloudy day."),
 ]
 WEATHER_NOTE = "It's a one day show with no spare day, and there are no refunds if the flying is cut back."

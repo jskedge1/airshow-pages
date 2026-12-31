@@ -380,7 +380,7 @@ WEATHER_TITLE = 'What the weather does to the flying'
 WEATHER = [
     ('Low cloud', 'eye', '#6950A1', "Aerobatic teams need height, so they may fly a flatter display or wait for a gap."),
     ('Wind', 'wind', '#D74949', "The oldest and lightest aircraft are the first to stay on the ground. Parachute drops can be called off too."),
-    ('Rain', 'ear', '#00A6E2', "There isn't much shelter and the grass gets soft, so bring a waterproof and sensible shoes."),
+    ('Rain', 'rain', '#00A6E2', "There isn't much shelter and the grass gets soft, so bring a waterproof and sensible shoes."),
     ('Sun', 'sun', '#F2B233', "There's very little shade. Sun cream, a hat and water matter as much as a coat."),
 ]
 WEATHER_NOTE = "In 2026 the show said displays could be changed for safety, but that it would carry on in the rain. I would look at its Facebook page on the morning."

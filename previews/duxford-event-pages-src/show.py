@@ -433,7 +433,7 @@ WEATHER_TITLE = 'What the weather does to the flying'
 WEATHER = [
     ('Low cloud', 'eye', '#6950A1', "Displays need room above them, so low cloud can mean a flatter routine or a gap in the programme. It can clear, so I wouldn't leave at the first grey spell."),
     ('Wind', 'wind', '#D74949', 'Historic aircraft are sensitive to wind, especially across the runway. If the wind is strong, the older and lighter types are the first to stay on the ground.'),
-    ('Rain', 'ear', '#00A6E2', 'A shower may only delay things. The hangars are the best shelter on site, and there is plenty to see in them while you wait.'),
+    ('Rain', 'rain', '#00A6E2', 'A shower may only delay things. The hangars are the best shelter on site, and there is plenty to see in them while you wait.'),
     ('Sun', 'sun', '#F2B233', "It's an open airfield with very little shade. Sun cream, a hat and water matter as much as a coat, even on a cloudy day."),
 ]
 WEATHER_NOTE = "The pilots and organisers decide what flies on the day. There are no refunds if a show is called off because of the weather."

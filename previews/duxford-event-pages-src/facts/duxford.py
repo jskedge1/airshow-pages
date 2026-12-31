@@ -23,4 +23,7 @@ FACTS = [
  ('For a photographer this is something really special.</p> <dl><div><dt>Age</dt><dd>16 and over</dd></div>', 'For a photographer this is something really special.</p> <dl><div><dt>Age</dt><dd>18 or over with Aerial Collective</dd></div>', 'RAW https://www.aerialcollective.co.uk/faqs'),
  ('<dt>Age</dt><dd>16 and over</dd>', '<dt>Age</dt><dd>Ask Classic Wings</dd>', 'RAW age limit not confirmed'),
  ('"At 24 and 54 minutes past the hour"', '"About every half hour"', 'RAW the guide gave two sets of minutes'),
+ ('The site closes at 21:30, so a room', "The site closes at 21:30, or 21:00 going by another part of IWM's page, so a room", 'IWM gives both'),
+ ("swFmt(s.gates[1])+'</dd></div><div><dt>Flying", "swFmt(s.gates[1])+(s.id==='evening'?' (IWM also says 21:00)':'')+'</dd></div><div><dt>Flying", 'RAW IWM gives both'),
+ ("The site closes at '+swFmt(s.gates[1])+'.'", "The site closes at '+swFmt(s.gates[1])+(s.id==='evening'?' (IWM also says 21:00)':'')+'.'", 'RAW IWM gives both'),
 ]

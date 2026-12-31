@@ -385,7 +385,7 @@ IMPORTANT = [
 WEATHER_TITLE = 'What the weather does to the flying'
 WEATHER = [
     ('Wind', 'wind', '#D74949', "This is the big one. The Edwardian aircraft need almost no wind at all, and the older biplanes don't like much. It often drops in the evening."),
-    ('Rain', 'ear', '#00A6E2', 'Vintage aircraft and wet weather do not mix, so the line-up can change on the day. The hangars are the best place to wait.'),
+    ('Rain', 'rain', '#00A6E2', 'Vintage aircraft and wet weather do not mix, so the line-up can change on the day. The hangars are the best place to wait.'),
     ('Low cloud', 'eye', '#6950A1', "Displays here are fairly low, so some can carry on. Aerobatics are the first to be cut back."),
     ('Sun', 'sun', '#F2B233', "There's very little shade along the fence. Sun cream, a hat and water matter as much as a coat."),
 ]

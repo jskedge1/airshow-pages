@@ -53,4 +53,5 @@ FACTS = [
  ('picnics welcome, but no refill points', 'but no refill points', 'planners and quick checkers, same source as above'),
  ('you can always pop back for anything you forgot.', 'you’ll find it easier to get about. Take what you need for the day.', 'planners and quick checkers, same source as above'),
  ('I would advise bringing ear defenders, chairs and a picnic,', 'I would advise bringing ear defenders and a blanket,', 'planners and quick checkers, same source as above'),
+ ("allow for traffic leaving the airfield.',\n      meta:[['Operator','Thameslink'],", "allow for traffic leaving the airfield.',\n      meta:[['Station run by','Great Northern'],['Trains by','Thameslink'],", 'RAW National Rail'),
 ]

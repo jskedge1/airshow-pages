@@ -103,7 +103,7 @@ ICON = {
     'bed': '<path d="M3 19V6M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5M7 12.500v.100"/>',
     'family': '<circle cx="8" cy="7" r="3"/><circle cx="17" cy="10" r="2.200"/><path d="M2.500 20c0-4 2.200-6.500 5.500-6.500s5.500 2.500 5.500 6.500M14.500 15.500c.7-.600 1.500-.900 2.500-.900 2.600 0 4.200 2 4.200 5.400"/>',
     'swap': '<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>',
-    'wind': '<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>',
+    'rain': '<path d="M3 12a9 9 0 0 1 18 0zM12 3V1.500M12 12v7.500a2.500 2.500 0 0 1-5 0"/>',    'wind': '<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>',
 }
 
 
@@ -388,7 +388,7 @@ def faqs():
         if not m:
             raise SystemExit('Quick answer not found: ' + q)
         out += '<details><summary>%s</summary><p>%s</p></details>' % (esc(q), m.group(1).strip())
-    return '<section class="ev-sec ev-faq">%s<div>%s</div><p><a class="ev-more" %s>All quick answers%s</a></p></section>' % (h2('Quick answers'), out, link('help-on-the-day'), svg('arrow'))
+    return '<section class="ev-sec ev-faq">%s<div>%s</div><p class="ac-l"><a class="ev-more" %s>All quick answers%s</a></p></section>' % (h2('Quick answers'), out, link('help-on-the-day'), svg('arrow'))
 
 
 def body_overview(v):
@@ -481,7 +481,7 @@ def body_photo(v):
     first = ''.join(card(t, p, ''.join('<p data-crt="%s"%s>%s</p>' % (k, ' hidden' if n else '', words(x[i])) for n, (k, _, x) in enumerate(S.CREATE_SHOWS)), 'h3') for i, (t, p) in enumerate(S.CREATE_CARDS))
     rows = ('<div class="ev-crs" role="group" aria-label="%s">%s</div><div class="ev-ideas" id="crShow" aria-live="polite">%s</div>' % (esc(getattr(S, 'CREATE_LABEL', 'Choose your show')), chips, first)
             + ''.join('<h3>%s</h3><div class="ev-ideas">%s</div>' % (esc(g), ''.join(card(t, p, '<p>%s</p><p class="ev-set"><b>%s</b> %s</p>' % (words(x), 'Pack' if g.startswith('Light') else 'Settings', esc(s))) for t, p, x, s in cards)) for g, cards in S.CREATE_GROUPS)
-            + '<p><a class="ev-more" %s>Work out your own settings%s</a> &nbsp; <a class="ev-more" %s>Tick off your kit list%s</a></p>' % (link('camera-settings'), svg('arrow'), link('kit-and-checklists'), svg('arrow')))
+            + '<p class="ac-l"><a class="ev-more" %s>Work out your own settings%s</a><a class="ev-more" %s>Tick off your kit list%s</a></p>' % (link('camera-settings'), svg('arrow'), link('kit-and-checklists'), svg('arrow')))
     dial = ('<section class="ev-sec" id="sunDial">%s<p class="ev-note">Pick %swhere you want to stand and the time. The dial shows where the sun will be and which way the shadows fall.</p>%s</section>') % (
         h2('Where the sun will be'), 'your show, ' if DUX else '' if hasattr(S, 'DAY_STRIP') else 'your day, ', sun_map())
     return dial + box_3d() + '%s<section class="ev-sec" id="creative">%s<p class="ev-note">%s</p>%s</section>%s' % (
@@ -712,8 +712,8 @@ def x1s(items, two=False):
 
 
 def body_weather(v):
-    return '<section class="ev-sec ev-first mv">%s</section><section class="ev-sec">%s%s<div class="ev-gap">%s</div><a class="rain-go" %s><span><b>My rainy day plan</b><i>What to wear, refunds, keeping kids busy and muddy car parks.</i></span><em>Open the plan%s</em></a></section>' % (
-        slot('weather', 'ev-panels'), h2(S.WEATHER_TITLE), x1s(S.WEATHER, True), ybox('Good to know', body='<p>%s</p>' % esc(S.WEATHER_NOTE)), link(S.RAINY), svg('arrow'))
+    return '<section class="ev-sec ev-first mv">%s</section><section class="ev-sec">%s%s<div class="ev-gap">%s</div><a class="rain-go" %s><u aria-hidden="true">%s</u><span><b>My rainy day plan</b><i>What to wear, refunds, keeping kids busy and muddy car parks.</i></span><em>Open the plan%s</em></a></section>' % (
+        slot('weather', 'ev-panels'), h2(S.WEATHER_TITLE), x1s(S.WEATHER, True), ybox('Good to know', body='<p>%s</p>' % esc(S.WEATHER_NOTE)), link(S.RAINY), svg('rain'), svg('arrow'))
 
 
 def pack_list():

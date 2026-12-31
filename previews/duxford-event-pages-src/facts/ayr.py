@@ -57,4 +57,5 @@ FACTS = [
  ('The beach is closed on both show days.', 'The beach was closed on both show days in 2026.', 'planners and quick checkers, same source as above'),
  ('A strong programme with the Red Arrows on both days, the Typhoon, a Chinook and international visitors.', 'In 2026 there was a strong programme with the Red Arrows on both days, the Typhoon, a Chinook and international visitors.', 'planners and quick checkers, same source as above'),
  ('The flying runs into the sunset, so I would bring', 'In 2026 the flying ran into the sunset, so I would bring', 'planners and quick checkers, same source as above'),
+ ('<b>Your parking booking</b><small>The official car parks must be booked</small>', '<b>Your parking booking</b><small>If you’ve booked. In 2026 the show strongly advised it</small>', 'RAW same source as the parking rows'),
 ]

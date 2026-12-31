@@ -406,7 +406,7 @@ WEATHER_TITLE = 'What the weather does'
 WEATHER = [
     ('Wind and the balloons', 'wind', '#D74949', "They need calm air, which is why they only fly early and late. The pilots decide on the day."),
     ('Low cloud', 'eye', '#6950A1', "Aerobatic teams may fly a flatter display, or wait for a gap."),
-    ('Rain', 'ear', '#00A6E2', "The festival carries on, but there isn't much shelter and the slope gets slippery."),
+    ('Rain', 'rain', '#00A6E2', "The festival carries on, but there isn't much shelter and the slope gets slippery."),
     ('Sun', 'sun', '#F2B233', "There's little shade in the parkland. Bring sun cream, a hat and plenty to drink."),
 ]
 WEATHER_NOTE = "If the balloons can't fly free, the team try a tethered or burner display instead. Look at the festival's social pages before a 05:30 start."

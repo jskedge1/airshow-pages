@@ -432,7 +432,7 @@ IMPORTANT = [
 WEATHER_TITLE = 'What the weather does to the flying'
 WEATHER = [
     ('Wind', 'wind', '#D74949', "Older fighters don't like a strong wind across the runway. The wind also decides which end they take off from, so it can change where you want to stand."),
-    ('Rain', 'ear', '#00A6E2', "The show carries on, but some aircraft may stay on the ground. The car parks are grass, so wear boots."),
+    ('Rain', 'rain', '#00A6E2', "The show carries on, but some aircraft may stay on the ground. The car parks are grass, so wear boots."),
     ('Low cloud', 'eye', '#6950A1', "Aerobatics and mock dogfights are the first to be cut back. You may get flat, level passes in their place."),
     ('Sun', 'sun', '#F2B233', "It's late June on an open airfield. Sun cream, a hat and water matter as much as a coat."),
 ]

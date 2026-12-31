@@ -57,4 +57,8 @@ FACTS = [
  ('<b>A DAB radio</b><small>For the show commentary</small>', '<b>A small radio</b><small>In case there is show commentary</small>', 'RAW nothing official on a show radio'),
  ('between North Pier and Central Pier is closed a bit before the flying starts. South of Central Pier stays open, so I would watch the tide times closely if you plan to sit on the sand there.', 'between North Pier and Central Pier has been closed a bit before the flying starts in past years. I would try south of Central Pier, follow the stewards, and watch the tide times closely if you plan to sit on the sand there.', 'planners and quick checkers, same source as above'),
  ('and the beach south of Central Pier stays open during the flying.', 'and the beach south of Central Pier has stayed open during the flying in past years.', 'planners and quick checkers, same source as above'),
+ ('title:"Cancelled",kind:"cxl"', 'title:"Didn\\u2019t fly in 2026",kind:"cxl"', 'RAW the 2026 show has finished'),
+ ('data-lf="cancelled" aria-pressed="false">Cancelled<', 'data-lf="cancelled" aria-pressed="false">Didn’t fly<', 'RAW same'),
+ ('function displayText(i){return ', 'function displayText(i){return isCx(i)?"Didn\\u2019t fly":', 'RAW same'),
+ ('function code(i){return ', 'function code(i){return isCx(i)?"\\u2013":', 'RAW same'),
 ]
