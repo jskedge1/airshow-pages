@@ -232,7 +232,7 @@ body>div[aria-hidden=true]:has(>[data-i]){display:none!important}
 #evMain .ev-re .nz-qc-ph,#evMain .ev-re .nz-lu-bg{display:none!important}
 #evMain .ev-re .pl-result>h3,#evMain .ev-re .pl-result h3{--nz-plimg:none!important;background:var(--ev-navy)!important}
 /* smallest text on the page is 15px */
-#evMain .ev-re .ev-slot :is(.lu-split div,.lu-small,.lu-new,.lu-upd,.pmap-fig figcaption,.nz-spot-k,.pmap-key span,.sun-card small,.calc-limits,.other-wx h5,.pl-foot,.pl-sum span,.wx p,.wx span,.wx small,.tl-body p,.stay-note,.fl-small,.g-q em,figcaption,.busbar .tag,.nf-date i,.tag,.titem small,.tgroup small,.kit-card .lbl,.kit-count span,#sunTable span){font-size:15px!important;line-height:1.4!important}
+#evMain .ev-re .ev-slot :is(.lu-split div,.lu-small,.lu-new,.lu-upd,.pmap-fig figcaption,.nz-spot-k,.pmap-key span,.sun-card small,.calc-limits,.other-wx h5,.pl-foot,.pl-sum span,.wx p,.wx span,.wx small,.tl-body p,.stay-note,.fl-small,.g-q em,figcaption,.busbar .tag,.nf-date i,.tag,.kit-card .lbl,.kit-count span,#sunTable span){font-size:15px!important;line-height:1.4!important}
 /* weather */
 #evMain .ev-re .wx :is(p,small,span):not(.tag):not(.wx-days *){color:#D5E0E7!important}
 #evMain .ev-re .wx .tag.amber{color:var(--ev-deep)!important}
@@ -520,20 +520,41 @@ body>div[aria-hidden=true]:has(>[data-i]){display:none!important}
 #evMain #kitOut .kit-count span{color:var(--ev-text)!important;font-size:16px!important}
 
 /* tick lists */
-#evMain .ticks-bar{display:flex!important;align-items:center;gap:20px;background:var(--ev-navy)!important;color:#fff!important;padding:10px 16px!important;margin:0 0 28px!important;border:0!important;position:static!important}
+#evMain .ticks-bar{display:flex!important;align-items:center;gap:20px;background:var(--ev-navy)!important;color:#fff!important;padding:10px 16px!important;margin:0 0 16px!important;border:0!important;position:static!important}
 #evMain .ticks-bar b{color:#fff!important;font-size:17px!important;white-space:nowrap}
 #evMain .ticks-bar .prog{flex:1;height:8px;background:#35506A!important;border-radius:0!important}
 #evMain .ticks-bar .prog i{display:block;height:100%;background:var(--ev-teal)!important;border-radius:0!important}
 #evMain .ticks-bar button{background:#fff!important;color:var(--ev-navy)!important;border:0!important;border-radius:0!important;min-height:44px;padding:0 16px!important;font:700 16px/1 Barlow,sans-serif!important;cursor:pointer}
-#evMain .ticks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:36px 52px!important;background:none!important;padding:0!important;border:0!important}
-#evMain .ticks .tgroup{background:none!important;border:0!important;padding:0!important;margin:0!important}
-#evMain .ticks .tgroup h4{display:flex!important;justify-content:space-between;align-items:center;font:700 21px/1.25 Barlow,sans-serif!important;color:var(--ev-navy)!important;margin:0!important;padding:0 0 10px!important;border:0!important;border-bottom:4px solid var(--ev-teal)!important;background:none!important}
-#evMain .ticks .tgroup h4 small{font-size:16px!important;color:var(--ev-mute)!important;font-weight:600}
-#evMain .ticks .titem{display:flex!important;gap:14px;align-items:flex-start;padding:12px 0!important;min-height:44px;box-sizing:border-box;border:0!important;border-bottom:1px solid #D9E0E4!important;background:none!important;margin:0!important;cursor:pointer}
-#evMain .ticks .titem input{appearance:auto;width:24px!important;height:24px!important;margin:1px 0 0!important;accent-color:var(--ev-ink);flex:none}
-#evMain .ticks .titem b{font-weight:600!important;font-size:17px!important;color:var(--ev-text)!important;display:block}
-#evMain .ticks .titem small{font-size:16px!important;color:var(--ev-mute)!important;display:block}
-#evMain .ticks .titem.done b{text-decoration:line-through;color:var(--ev-mute)!important}
+/* packing list and settings checklist: standard info boxes with one line per thing to tick */
+#evMain .ticks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;margin:0!important;background:none!important;padding:0!important;border:0!important}
+#evMain .ticks.two{grid-template-columns:minmax(0,1fr)!important}
+#evMain .ticks .tgroup{display:flex!important;flex-direction:column;background:#F2F4F5!important;border:0!important;padding:0!important;margin:0!important}
+#evMain .ticks .tgroup h4{display:flex!important;align-items:center;gap:14px;min-height:56px;margin:0!important;padding:0 18px 0 0!important;border:0!important;border-bottom:4px solid var(--op)!important;background:var(--ev-navy)!important;color:#fff!important;font:700 20px/1.2 Barlow,sans-serif!important;text-transform:none!important}
+#evMain .ticks .tgroup h4 i{flex:none;width:56px;align-self:stretch;display:grid;place-items:center;background:var(--op);color:var(--oi)}
+#evMain .ticks .tgroup h4 i svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#evMain .ticks .tgroup h4 span{flex:1;color:#fff!important}
+#evMain .ticks .tgroup h4 small{flex:none;font-size:16px!important;font-weight:600!important;color:#fff!important}
+#evMain .ticks .tgroup.all h4 small{color:#7FE0DB!important}
+#evMain .ticks .tlist{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;padding:4px 0}
+#evMain .ticks.two .tlist{grid-template-columns:repeat(2,minmax(0,1fr))}
+#evMain .ticks .titem{display:flex!important;gap:14px;align-items:flex-start;padding:13px 18px!important;min-height:56px;box-sizing:border-box;border:0!important;box-shadow:0 1px 0 #D5DBDF;background:none!important;margin:0!important;cursor:pointer;transition:background-color .2s}
+#evMain .ticks .titem:hover{background:#E6EBEE!important}
+#evMain .ticks .titem input{appearance:none;-webkit-appearance:none;flex:none;width:28px!important;height:28px!important;margin:0!important;border:2px solid var(--ev-navy)!important;border-radius:0!important;background:#fff center/20px no-repeat!important;cursor:pointer}
+#evMain .ticks .titem input:checked{border-color:#0E5F5B!important;background-color:#0E5F5B!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4'%3E%3Cpath d='M4 12.500l5.500 5.500L20 7'/%3E%3C/svg%3E")!important}
+#evMain .ticks .titem input:focus-visible{outline:3px solid var(--ev-red)!important;outline-offset:2px}
+#evMain .ticks .titem>span{flex:1;min-width:0}
+#evMain .ticks .titem b{display:block;font:700 18px/1.3 Barlow,sans-serif!important;color:var(--ev-navy)!important}
+#evMain .ticks .titem small{display:block;margin-top:2px;font-size:16px!important;line-height:1.4!important;color:#4A5963!important}
+#evMain .ticks .titem.done b{color:#4A5963!important;text-decoration:none!important}
+#evMain .ev-foldb>.ph-sec{margin-top:14px!important}
+@media print{
+  html body.print-kit #kitPrint#kitPrint :is(h1,h3,p,span){color:#000!important}
+  html body.print-kit #kitPrint#kitPrint .cols{display:block!important;columns:2!important;column-gap:22pt!important;padding:0!important}
+  html body.print-kit #kitPrint#kitPrint .grp{padding:0!important;margin:0 0 12pt!important;background:none!important;border:0!important}
+  html body.print-kit #kitPrint#kitPrint p{padding-left:16pt!important;text-indent:-16pt!important}
+  html body.print-kit #kitPrint#kitPrint p span{width:16pt!important;text-indent:0!important}
+}
+@media (forced-colors:active){#evMain .ticks .titem input{appearance:auto}}
 #evMain #phDl .dl{display:block!important;background:none!important;padding:0!important;border:0!important;color:var(--ev-text)!important}
 #evMain #phDl .dl *{color:inherit!important;background:none!important}
 #evMain #phDl .dl-opt{border:0!important;padding:0!important}
@@ -557,10 +578,11 @@ body>div[aria-hidden=true]:has(>[data-i]){display:none!important}
   #evMain #phCalc [data-c=ap],#evMain #phCalc [data-c=fl]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   #evMain #phCalc [data-c] button{padding:8px 10px!important}
   #evMain #phCalc :is([data-c=ap],[data-c=fl]) button::after{display:none!important}
-  #evMain #phKit .pl-chips,#evMain #kitOut,#evMain .ticks{grid-template-columns:1fr!important}
+  #evMain #phKit .pl-chips,#evMain #kitOut,#evMain .ticks,#evMain .ticks.two,#evMain .ticks.two .tlist{grid-template-columns:minmax(0,1fr)!important}
   #evMain #calcOut{padding:20px 16px!important;margin-left:-16px!important;margin-right:-16px!important}
   #evMain #sunTable{grid-template-columns:1fr!important;gap:20px!important}
-  #evMain .ticks{gap:32px!important}
+  #evMain .ticks{gap:12px!important}
+  #evMain .ticks .titem{padding:13px 14px!important}
   #evMain .ticks-bar{flex-wrap:wrap;gap:10px 16px}
   #evMain .ticks-bar .prog{order:3;flex:1 0 100%}
   #evMain .ticks-bar b{flex:1}

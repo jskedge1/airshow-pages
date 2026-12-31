@@ -103,6 +103,8 @@ ICON = {
     'bed': '<path d="M3 19V6M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5M7 12.500v.100"/>',
     'family': '<circle cx="8" cy="7" r="3"/><circle cx="17" cy="10" r="2.200"/><path d="M2.500 20c0-4 2.200-6.500 5.500-6.500s5.500 2.500 5.500 6.500M14.500 15.500c.7-.600 1.500-.900 2.500-.900 2.600 0 4.200 2 4.200 5.400"/>',
     'swap': '<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>',
+    'battery': '<path d="M3 8h15v8H3zM21 11v2M10.500 9.500l-2 2.500h3l-2 2.500"/>',
+    'bag': '<path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16M12 12v2.500"/>',
     'rain': '<path d="M3 12a9 9 0 0 1 18 0zM12 3V1.500M12 12v7.500a2.500 2.500 0 0 1-5 0"/>',    'wind': '<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>',
 }
 
@@ -1043,6 +1045,33 @@ if 'function isLink' in page or 'isLink(' in page:
 # one line on the last way home board, saying which timetables the times are from
 page = once(page, '<small>Leave the showground in time for these</small>', '<small>From the winter timetables that started in December 2026, or the 2026 show for Park and Ride. The summer 2027 ones aren’t out yet, so check yours again before you travel</small>', 'timetable note')
 page = re.sub(r"You(?:’|&rsquo;|')ll still see them, just (?:flying )?a different (?:routine|display)\.", 'If it’s very low, they may not be able to fly at all.', page)
+
+# packing list and settings checklist: each group is a standard info box, and the keyboard stays on the line you ticked
+_tg = {'Camera & lenses': ('camera', '#32B4AF'), 'Power & storage': ('battery', '#F2B233'), 'Protection & cleaning': ('rain', '#00A6E2'),
+       'Carrying': ('bag', '#6950A1'), 'Comfort': ('sun', '#D74949'), 'Planning & extras': ('list', '#32B4AF'),
+       'The night before': ('moon', '#6950A1'), 'Camera settings': ('dial', '#32B4AF'), 'Before the flying starts': ('plane', '#D74949')}
+_tg = json.dumps({k: [svg(i), c, '#fff' if c in ('#6950A1', '#D74949') else '#0E2131'] for k, (i, c) in _tg.items()}).replace('</', '<\\/')
+page = once(page, 'function tickList(boxId,', 'var TG=' + _tg + ';\n    function tickList(boxId,', 'tick list icons')
+page = once(page, """return '<div class="tgroup"><h4>'+E(g.g)+'<small>'+gd+'/'+items.length+'</small></h4>'+items.map(""",
+            """var tg=TG[g.g]||TG['Planning & extras'];return '<div class="tgroup'+(gd===items.length?' all':'')+'" style="--op:'+tg[1]+';--oi:'+tg[2]+'"><h4><i aria-hidden="true">'+tg[0]+'</i><span>'+E(g.g)+'</span><small>'+gd+' of '+items.length+'</small></h4><div class="tlist">'+items.map(""", 'tick list boxes')
+page = once(page, """'</span></label>';
+        }).join('')+'</div>';
+      }).join('');
+      var bar=document.getElementById(barId);""", """'</span></label>';
+        }).join('')+'</div></div>';
+      }).join('');
+      var bar=document.getElementById(barId);""", 'tick list end')
+page = once(page, "delete ticks[c.dataset.id];save(key,ticks);renderKit();};", "delete ticks[c.dataset.id];save(key,ticks);renderKit();var again=box.querySelector('[data-id=\"'+c.dataset.id+'\"]');if(again)again.focus({preventScroll:true});};", 'tick list focus')
+# the lists print from a clean sheet of their own, so the site's menu and footer can't sit on top. If the browser blocks it, the page prints as before
+_pc = '@page{size:A4;margin:12mm}*{box-sizing:border-box}body{margin:0;font:10pt/1.35 Barlow,Arial,sans-serif;color:#000}h1{font-size:22pt;line-height:1.1;margin:0 0 3pt}.meta{margin:0 0 10pt;font-size:9pt;color:#333}h2{font-size:15pt;margin:0 0 8pt;padding-bottom:3pt;border-bottom:1.5pt solid #13293C;color:#13293C}h2.pb{break-before:page}.cols{columns:2;column-gap:22pt}.grp{break-inside:avoid;margin:0 0 12pt}h3{font-size:11pt;margin:0 0 4pt}.grp p{margin:0 0 5pt;padding-left:16pt;text-indent:-16pt}.grp p span{display:inline-block;width:16pt;text-indent:0;font-size:12pt}'
+page = once(page, "document.body.classList.add('print-kit');\n      window.print();", """var w=null; try{w=window.open('','_blank');}catch(e){}
+      if(w&&w.document){
+        w.document.open(); w.document.write('<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My airshow photography lists</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700;800&display=swap"><style>%s</style></head><body>'+p.innerHTML+'</body></html>'); w.document.close();
+        p.innerHTML=''; setTimeout(function(){try{w.focus();w.print();}catch(e){}},700); return;
+      }
+      document.body.classList.add('print-kit');
+      window.print();""" % _pc, 'print my lists')
+page = once(page, "for(var k in ticks)delete ticks[k];save(key,ticks);renderKit();};", "for(var k in ticks)delete ticks[k];save(key,ticks);renderKit();bar.querySelector('button').focus({preventScroll:true});};", 'tick list clear focus')
 
 # corrections from the fact check. Each one is (words on the page, what they become, why and where it was read)
 _f = os.path.join(HERE, 'facts', NAME + '.py')

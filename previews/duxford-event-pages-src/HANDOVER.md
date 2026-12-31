@@ -133,3 +133,4 @@ He has been told about all of these. Don't ask again unless he brings one up.
 
 ## Links that stand out (31 December 2026)
 - The rainy day plan on the Weather page is a full width panel (`.rain-go` in `build.py` and `event.css`). The other links that close a section (`.ac-l`) are navy buttons.
+- The packing list and settings checklist are standard info boxes (`_tg` in `build.py` sets the icons, `.ticks` in `event.css` the look). Print my lists opens a clean A4 sheet in a new tab, because the site menu and footer covered it on Wix. If the tab is blocked, the page prints as before.
