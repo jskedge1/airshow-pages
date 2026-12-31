@@ -34,4 +34,5 @@ FACTS = [
  ('two Changing Places toilets near the accessible viewing areas.', 'a Changing Places toilet at the Secret Bar and Café.', 'planners and quick checkers, same source as above'),
  ('extras like the Flight Deck.', "extras like the Flight Deck, if it's back.", 'planners and quick checkers, same source as above'),
  ('Free to watch, with paid Flight Deck seating if you want it.', 'Free to watch. In 2026 there was paid Flight Deck seating too.', 'planners and quick checkers, same source as above'),
+ ('<span>Saturday</span><b>Until 23:30</b>', '<span>In 2026</span><b>Until 23:30 Saturday, 20:00 Sunday</b>', 'RAW https://www.walesnationalairshow.com/information/parking/'),
 ]

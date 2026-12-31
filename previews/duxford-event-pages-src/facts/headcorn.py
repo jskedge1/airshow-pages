@@ -28,4 +28,6 @@ FACTS = [
  ('a short taxi or a 30 minute walk,', 'a short taxi or a walk of a mile and a half,', 'planners and quick checkers, same source as above'),
  ("Water and a picnic','You can bring your own food and drink", "Water','Ask the show about picnics, as its rules don’t mention them", 'RAW nothing official on the airshow pages'),
  ('I would advise bringing ear defenders, chairs and a picnic,', 'I would advise bringing ear defenders and a blanket,', 'planners and quick checkers, same source as above'),
+ ("<dd>'+fly+' (approx.)</dd>", '<dd>From about 12:00. No finish time is out, and the show closes at 18:00</dd>', 'RAW https://headcornairshow.com/faq gives no finish time'),
+ ('squadron:"Ultimate Warbird Flights",flying:true,staticDisplay:false,status:"Confirmed",isNew:true', 'squadron:"Ultimate Warbird Flights",flying:true,staticDisplay:false,status:"Confirmed",notes:"The official page doesn’t say which day, or if it will fly or be on the ground",isNew:true', 'RAW https://headcornairshow.com/confirmed-aircraft'),
 ]

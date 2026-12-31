@@ -22,4 +22,5 @@ FACTS = [
  ("They come in from the east, on your left, so you see them head on and then side on.", "Which way they come in depends on the display and the wind, so be ready to look both ways.", 'not published'),
  ("How many can you find?", "Not everything here has been announced for 2027, so see how many you can find!", M + 'air-displays.html'),
  ("<b>Guide dogs</b> are welcome. Other dogs", "<b>Assistance dogs</b> are allowed. Other dogs", 'RAW the ticket shop'),
+ ("[1320,'The walk back'", "[1380,'The walk back'", 'RAW the gates close at 23:00 and the fireworks come first'),
 ]

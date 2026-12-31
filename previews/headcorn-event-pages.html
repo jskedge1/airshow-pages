@@ -12415,7 +12415,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
   document.getElementById('calGrid').innerHTML=SW_SHOWS.map(function(s){
     var fly=s.fly.map(function(f){return swFmt(f[0])+' to '+swFmt(f[1]);}).join(', then ');
     return '<article class="cal-card"><header><small>'+esc(s.date)+'</small><h4>'+esc(s.event)+'</h4></header>'
-      +'<dl><div><dt>Gates</dt><dd>'+swFmt(s.gates[0])+' to '+swFmt(s.gates[1])+'</dd></div><div><dt>Flying</dt><dd>'+fly+' (approx.)</dd></div><div><dt>Tickets</dt><dd>'+esc(s.price)+'</dd></div></dl>'
+      +'<dl><div><dt>Gates</dt><dd>'+swFmt(s.gates[0])+' to '+swFmt(s.gates[1])+'</dd></div><div><dt>Flying</dt><dd>From about 12:00. No finish time is out, and the show closes at 18:00</dd></div><div><dt>Tickets</dt><dd>'+esc(s.price)+'</dd></div></dl>'
       +'<p class="cal-extra">'+esc(s.extra)+'</p>'
       +'<div class="cal-go"><button type="button" class="btn small" data-lineup="'+s.id+'">Line-up</button><a class="btn small ghost" style="border-color:#fff" href="'+s.url+'" target="_blank" rel="noopener">Official page ↗</a></div></article>';
   }).join('');
@@ -12453,7 +12453,7 @@ function swNext(){var t=new Date();t.setHours(0,0,0,0);for(var i=0;i<SW_SHOWS.le
   /* aircraft line-up: one list per show, chosen with the show picker (rows matched on eventName) */
   (function(){
     var FALLBACK={type:"aircraftLineup",showName:"Headcorn International Airshow",year:2027,officialUrl:"https://headcornairshow.com/confirmed-aircraft",lastChecked:"2026-12-29T11:00:00.000Z",
-      items:[{eventName:"Headcorn International Airshow",aircraftName:"P-47 Thunderbolt",variant:"'Nellie B'",category:"Civilian",operator:"Ultimate Warbird Flights",squadron:"Ultimate Warbird Flights",flying:true,staticDisplay:false,status:"Confirmed",isNew:true,newSince:"2026-11-27T17:40:00.000Z"}]};
+      items:[{eventName:"Headcorn International Airshow",aircraftName:"P-47 Thunderbolt",variant:"'Nellie B'",category:"Civilian",operator:"Ultimate Warbird Flights",squadron:"Ultimate Warbird Flights",flying:true,staticDisplay:false,status:"Confirmed",notes:"The official page doesn’t say which day, or if it will fly or be on the ground",isNew:true,newSince:"2026-11-27T17:40:00.000Z"}]};
     var ORDER={"~civilian":1,"~tbc":2,"~cancelled":3};
     function E(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
     function cat(i){var c=String(i.category||"").toLowerCase();return c.indexOf("mil")===0?"military":c.indexOf("civ")===0?"civilian":"";}

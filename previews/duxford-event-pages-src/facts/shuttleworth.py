@@ -34,4 +34,5 @@ FACTS = [
  ('you can always pop back for anything you forgot.', "you'll find it easier to get about. Take what you need for the day, as I haven't found a rule on going back out.", 'planners and quick checkers, same source as above'),
  ('plus the hangars and the Swiss Garden.', "plus the Swiss Garden. Check your show's page for the hangars.", 'planners and quick checkers, same source as above'),
  ("The Collection's hangars, the Swiss Garden, the fun fair, Discovery Zones and vintage bus rides, all included.", "The Swiss Garden, the fun fair, Discovery Zones and vintage bus rides. Check your show's page for the hangars.", 'planners and quick checkers, same source as above'),
+ ('<dd>About 20:00 to 21:00</dd>', '<dd>About 20:00 to 21:00, still to be confirmed</dd>', 'RAW https://www.shuttleworth.org/events/festival-of-flight-air-show-2027 marks it TBC'),
 ]

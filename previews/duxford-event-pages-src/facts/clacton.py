@@ -33,4 +33,6 @@ FACTS = [
  ('and children love the lit up aircraft at the Thursday twilight display.', 'and in 2026 there were lit up aircraft at the Thursday twilight display.', 'planners and quick checkers, same source as above'),
  ('On the Thursday the flying runs into the evening, so', 'In 2026 the Thursday flying ran into the evening, so', 'planners and quick checkers, same source as above'),
  ('Display teams, warbirds and aerobatics in the afternoon, then the twilight display on the Thursday.', 'Display teams, warbirds and aerobatics in the afternoon. In 2026 there was a twilight display on the Thursday too.', 'planners and quick checkers, same source as above'),
+ ('£6 adult, £16 group, bus included', '£6 adult, £16 group in 2026, bus included', '2026 prices'),
+ ('£10 a car, £20 vans and motorhomes', '£10 a car, £20 vans and motorhomes in 2026', '2026 prices'),
 ]
