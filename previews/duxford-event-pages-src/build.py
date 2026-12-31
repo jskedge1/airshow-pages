@@ -712,7 +712,7 @@ def x1s(items, two=False):
 
 
 def body_weather(v):
-    return '<section class="ev-sec ev-first mv">%s</section><section class="ev-sec">%s%s<div class="ev-gap">%s</div><p class="ac-l"><a class="ev-more" %s>My rainy day plan%s</a></p></section>' % (
+    return '<section class="ev-sec ev-first mv">%s</section><section class="ev-sec">%s%s<div class="ev-gap">%s</div><a class="rain-go" %s><span><b>My rainy day plan</b><i>What to wear, refunds, keeping kids busy and muddy car parks.</i></span><em>Open the plan%s</em></a></section>' % (
         slot('weather', 'ev-panels'), h2(S.WEATHER_TITLE), x1s(S.WEATHER, True), ybox('Good to know', body='<p>%s</p>' % esc(S.WEATHER_NOTE)), link(S.RAINY), svg('arrow'))
 
 

@@ -130,3 +130,6 @@ He has been told about all of these. Don't ask again unless he brings one up.
 - The WIX=1 copy leaves out the 3D box and its buttons, because they open a private page. Put them back when that page has a public address.
 - Not changed, because newer official timetables back the guide: Blackpool last Sunday 61 at 19:34 and 68 at 20:20 (Stagecoach, from 18 December 2026).
 - Eastbourne 99E: two official timetables give 23:33 and 23:36, so the arrival is left out.
+
+## Links that stand out (31 December 2026)
+- The rainy day plan on the Weather page is a full width panel (`.rain-go` in `build.py` and `event.css`). The other links that close a section (`.ac-l`) are navy buttons.
