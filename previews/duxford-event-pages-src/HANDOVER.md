@@ -134,3 +134,11 @@ He has been told about all of these. Don't ask again unless he brings one up.
 ## Links that stand out (31 December 2026)
 - The rainy day plan on the Weather page is a full width panel (`.rain-go` in `build.py` and `event.css`). The other links that close a section (`.ac-l`) are navy buttons.
 - The packing list and settings checklist are standard info boxes (`_tg` in `build.py` sets the icons, `.ticks` in `event.css` the look). Print my lists opens a clean A4 sheet in a new tab, because the site menu and footer covered it on Wix. If the tab is blocked, the page prints as before.
+
+## Last fact check: Southport, Ayr and Wales (31 December 2026)
+Rows are at the end of `facts/<show>.py`. Kept on purpose:
+- Ayr Seafire left out. The council's schedule (article 83703) says the Bulldog flies "in a change to the line-up" alongside the Harvard and Wasp. The show's line-up page and Navy Wings still list the Seafire. The Harvard was missing from the list, so it is in now.
+- Ayr last bus to Glasgow stays at 00:55: Stagecoach data valid from 22 October 2026. The PDF saying 00:53 is valid from 16 November 2025.
+- The last way home board already has the winter timetable note above and below the list.
+- "Everything you can and can't bring" opens our own list on Food and facilities, not the official page.
+- Places with "not a campsite", "no tents or touring" or "expect caravans and lodges" in their note are labelled Holiday park (`event.js`).

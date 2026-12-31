@@ -61,4 +61,5 @@ FACTS = [
  ('data-lf="cancelled" aria-pressed="false">Cancelled<', 'data-lf="cancelled" aria-pressed="false">Didn’t fly<', 'RAW same'),
  ('function displayText(i){return ', 'function displayText(i){return isCx(i)?"Didn\\u2019t fly":', 'RAW same'),
  ('function code(i){return ', 'function code(i){return isCx(i)?"\\u2013":', 'RAW same'),
+ ("<small>There's little shelter on the front</small>", "<small>Ask the show first, as I couldn't find a rule on them</small>", 'matches the rules answer'),
 ]

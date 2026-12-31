@@ -57,7 +57,7 @@ _c = dict(
     roll=['reds_five', 'lanc_typhoon', 'mustang_spit', 'typhoon_burn', 'vampires', 'invader', 'hurricane'],
     faqs=['Is it really free?', 'What time does it start?', 'Do I need to book parking?', 'Can I meet the Red Arrows?', 'Can I fly my drone?', 'Is there accessible viewing?'],
     cal_title='How the weekend runs',
-    strip=[('Friday', 'Village opens', 'At 16:00 in 2026'), ('Evening', 'Friday flying', 'From about 18:10 in 2026'), ('Saturday', 'Village opens', 'At 12:00 in 2026'), ('13:30', 'Saturday flying', 'The 2026 start time'), ('17:30', 'Flying ends', 'The 2026 finish on the Saturday')],
+    strip=[('Friday', 'Village opens', 'At 16:00 in 2026'), ('Evening', 'Friday flying', 'From about 18:10 in 2026'), ('Saturday', 'Village opens', 'At 12:00 in 2026'), ('13:30', 'Saturday flying', 'The 2026 start time'), ('17:32', 'Last display', 'The Typhoon on the Saturday, as listed in 2026')],
     days=[('Friday 3 September', 'moon', PURPLE, "An evening by the sea, with the flying running into the sunset. It can get cold, and you may be leaving in the dark, so it suits adults and older children best."),
           ('Saturday 4 September', 'sun', AMBER, "An afternoon of flying. In 2026 the village was open from 12:00 to 18:00 as well. This is the one for younger children, and you can be home for bedtime.")],
     train=['Trains to Ayr, with live times', 'Any changes on the way', 'The walk from the station to the Low Green'],
@@ -179,7 +179,7 @@ STAY_BASES = [   # town, what it is good for, and the places there
     ('Turnberry', 'The furthest one on my map, down the coast.', ['Turnberry Holiday Park']),
 ]
 STAY_PICKS = [('I want to walk back', 'Ayr seafront'), ('I want the park and ride', 'Ayr Racecourse'), ('I want a holiday park', 'Heads of Ayr'), ("I'm getting the train in", 'Prestwick'), ("I'm coming from Glasgow", 'Kilmarnock')]
-STAY_SHOWS = [('Friday 3 September', 'In 2026 the flying finished at about 20:40'), ('Saturday 4 September', 'In 2026 the flying finished at about 17:30')]
+STAY_SHOWS = [('Friday 3 September', 'In 2026 the flying finished at about 20:40'), ('Saturday 4 September', 'In 2026 the last display was listed for 17:32')]
 STAY_ASK = ('Which day are you going?', 'Pick a day')
 JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
 # ---------- end of the map

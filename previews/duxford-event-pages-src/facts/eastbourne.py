@@ -39,4 +39,5 @@ FACTS = [
  ('outside the countryside centre, next to', 'outside the Beachy Head Experience, next to', 'planners and quick checkers, same source as above'),
  ('but called off because of the weather.', 'but were cancelled after a severe UK government alert.', 'planners and quick checkers, same source as above'),
  ('Children love the RAF Village, the funfair rides and the beach, which keep them busy between displays.', 'In past years the RAF Village, the funfair rides and the beach have kept children busy between displays.', 'planners and quick checkers, same source as above'),
+ ('<small>The sea breeze can be chilly</small>', "<small>Ask the show first, as I couldn't find a rule on them</small>", 'matches the rules answer'),
 ]

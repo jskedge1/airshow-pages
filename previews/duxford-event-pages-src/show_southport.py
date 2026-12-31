@@ -40,7 +40,7 @@ _c = dict(
         'how-the-day-runs': dict(photo='wildcats', tile='A sample day, based on the 2026 timings.', intro='=This is a sample day based on the 2026 timings, as the 2027 ones are not out yet.'),
         'food-and-facilities': dict(photo='ai_burgers', tile='Food, toilets, access and what you can bring.'),
         'help-on-the-day': dict(photo='red_single', tile='What to do if something goes wrong, and quick answers.'),
-        'armed-forces-day': dict(photo='apache', tile='What is confirmed, and what is still to come.', intro="=Southport is hosting the Armed Forces Day National Event on Saturday 26 June 2027.|It's in June and not at the end of August, so please don't go by the usual air show weekend."),
+        'armed-forces-day': dict(photo='apache', tile='What is confirmed, and what is still to come.', intro="=Southport is hosting the Armed Forces Day National Event on Saturday 26 June 2027.|Visit Southport says it will feature elements of the air show. Nothing has been announced about the usual weekend at the end of August."),
         'kids-corner': dict(photo='ai_ears', tile='A spotting mission for children, and tips for a family day.'),
     },
     glance={
@@ -53,7 +53,7 @@ _c = dict(
     },
     rail_line='Southport station, about 10 minutes on foot', car_line='PR8 1RY and the event signs, in 2026', jump_park=[('Parking', 'Car Parks in Southport')],
     feature={'photo': 'smoke_line', 'title': "It's in June this time", 'words': ['The date to save is Saturday 26 June, when parts of the air show join Armed Forces Day.',
-             "The air show is usually at the end of August, so it's easy to get caught out. If you've already pencilled in the bank holiday, change it now."], 'button': "See what's confirmed", 'page': 'armed-forces-day'},
+             "The air show is usually at the end of August, but nothing has been announced about that weekend for 2027. I wouldn't book anything for the bank holiday yet."], 'button': "See what's confirmed", 'page': 'armed-forces-day'},
     roll=['reds_nine', 'mustang_spit', 'invader', 'lanc_typhoon', 'beech', 'bronco', 'hurricane'],
     faqs=['When is it in 2027?', 'Do I need a ticket?', 'Is Armed Forces Day the same event?', 'Can I bring my dog?', 'Can I have a BBQ?', 'Is there anything for the kids?'],
     cal_title='How the day ran in 2026',
