@@ -72,7 +72,7 @@
     P.days.forEach(function (d, i) { var o = D.createElement('option'); o.value = i; o.textContent = d.name; sel.appendChild(o); }); sel.value = st.d;
     sel.parentNode.hidden = P.days.length < 2;
     P.sp.forEach(function (s, i) { var b = D.createElement('button'); b.type = 'button'; b.textContent = s.n; b.addEventListener('click', function () { st.s = i; draw(); say(); }); S.appendChild(b); });
-    var a = $('.sm-a'); a.href = P.url; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = 'Stand here in 3D <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+    var a = $('.sm-a'); if (!P.url) a.hidden = true; a.href = P.url; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = 'Stand here in 3D <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
     a.setAttribute('aria-label', 'Stand here in 3D. Opens Airshows in 3D in a new tab');
 
     function day() { return P.days[st.d]; }

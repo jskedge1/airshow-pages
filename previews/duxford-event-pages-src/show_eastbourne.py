@@ -503,3 +503,5 @@ STAY_PICKS = [('I want to walk to the show', 'Eastbourne seafront'), ("I'm bring
 STAY_SHORT = {'Eastbourne seafront': 'Seafront'}
 JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
 # ---------- end of the map
+
+LIGHT_DAY = (8, 14)      # the day the sun times are for

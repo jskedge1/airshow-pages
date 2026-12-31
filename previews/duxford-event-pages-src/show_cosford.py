@@ -440,3 +440,5 @@ STAY_PICKS = [('I want to be closest', 'Shifnal'), ('I want the most choice', 'T
 STAY_OFF = "Travelodge Wolverhampton Central is only in the list below, as I couldn't confirm exactly where it is. Albrighton Trust is show parking and not a place to stay."
 JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
 # ---------- end of the map
+
+LIGHT_DAY = (6, 13)      # the day the sun times are for

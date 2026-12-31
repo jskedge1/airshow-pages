@@ -431,3 +431,5 @@ STAY_PICKS = [('I want to be closest', 'Gamlingay'), ('I want a hotel nearby', '
 STAY_OFF = "Travelodge Cambridge Lolworth is only in the list below, as I couldn't confirm exactly where it is."
 JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
 # ---------- end of the map
+
+LIGHT_DAY = (8, 29)      # the day the sun times are for

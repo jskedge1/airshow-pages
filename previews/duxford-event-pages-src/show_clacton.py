@@ -70,7 +70,7 @@ _c = dict(
         ('5', 'West end, by Martello Bay', 'The display line from the other end, looking back east towards the pier.', "This is where I would stand for the light. The sun is behind you from about 13:05, so you get it for the whole afternoon."),
         ('6', 'East promenade, for the evening', 'The pier in the foreground, with any fireworks beyond it.', "Get there in daylight and focus on the pier while you can see it. Sunset is at about 19:55."),
     ],
-    light_note='I worked these out for Thursday 26 August 2027, looking straight out from each spot. The Friday is almost the same.',
+    light_note='I worked these out for Thursday 26 August 2027, looking the way it says for each spot. The Friday is almost the same.',
     light=[('West Greensward', RED, '08:55 to 13:45', '13:45 to 16:15', 'From about 16:15'), ('The beach', TEAL, '10:30 to 14:55', '14:55 to 18:05', 'From about 18:05'),
            ('The promenade', PURPLE, '11:55 to 16:40', 'From about 16:40', 'Until about 09:20'), ('Clacton Pier', SKY, '12:30 to 17:30', 'From about 17:30', 'Until about 10:05')],
     d3_alt='The seafront at Clacton in the 3D view, with the beach and the show tents on the grass', d3_places=('Four places to stand', 'The West Greensward, the beach, the promenade and the pier'), d3_real='The pier, the beach and the gardens are laid out from the map',
@@ -179,3 +179,5 @@ STAY_SHOWS = [('Thursday 26 August', 'In 2026 the evening ran until about 22:00,
 STAY_ASK = ('Which day are you going?', 'Pick a day')
 JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
 # ---------- end of the map
+
+LIGHT_DAY = (8, 26)      # the day the sun times are for

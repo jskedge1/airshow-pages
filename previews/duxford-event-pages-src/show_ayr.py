@@ -70,7 +70,7 @@ _c = dict(
         ('4', 'North end by the playpark', 'The closest spot to the town and the station, with toilets nearby.', "You're looking closer to the sun here, so come early on the Saturday if you want photos."),
         ('5', 'Friday Flightline', 'A paid area with raised seats for the Friday evening, if they run it again.', "It was for over 18s in 2026. Ask if you can use a long lens before you book."),
     ],
-    light_note='I worked these out for Saturday 4 September 2027, looking straight out from each spot. The Friday is almost the same, and sunset is just before 20:10.',
+    light_note='I worked these out for Saturday 4 September 2027, looking the way it says for each spot. The Friday is almost the same, and sunset is just before 20:10.',
     light=[('Middle of the Esplanade', RED, 'From about 16:40', '14:05 to 16:40', 'Until about 14:05'), ('South end, looking up the coast', TEAL, 'Not before sunset', 'From about 16:55', 'Until about 16:55'),
            ('North end, looking down the coast', PURPLE, 'From about 14:00', '11:40 to 14:00', 'Until about 11:40'), ('South end of the Esplanade, side on', SKY, 'From about 17:30', '14:35 to 17:30', 'Until about 14:35')],
     d3_alt='The seafront at Ayr in the 3D view, with the Low Green, the Esplanade and the sea', d3_places=('Three places to stand', 'The Esplanade, the north end and the south end'), d3_real='The Low Green, the Esplanade and the town are laid out from the map',
@@ -188,3 +188,5 @@ JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j
 AI_NOTE = ('AI images are used in this guide', [
     "I haven't got any photos of my own from this show yet, so the pictures of people and places on these pages are AI images. They're only here to help with the look of the guide.",
     "I don't want to keep using AI. I'd much rather show you what the show really looks like, so if you have any photos you'd like to share on the site, please email them to me."], 'Email your photos')
+
+LIGHT_DAY = (9, 4)      # the day the sun times are for

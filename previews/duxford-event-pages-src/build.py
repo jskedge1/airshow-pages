@@ -329,6 +329,8 @@ def sun_map():
 
 def box_3d():
     """Duxford in 3D on Photography: the picture box, then an info box on what it is, who it's for and what it does."""
+    if WIX:      # it opens Jack's private page. Put it back once that page has a public address
+        return ''
     pic = base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), NAME + '-3d.webp'), 'rb').read()).decode()
     feats = ''.join('<li>%s<span><b>%s</b>%s</span></li>' % (svg(i), esc(t), esc(x)) for i, t, x in S.D3_FEATURES)
     return ('<section class="ev-sec" id="%s">%s<a class="ev-3d" %s><span class="ev-3d-p"><img src="data:image/webp;base64,%s" width="1280" height="840" '
@@ -486,10 +488,31 @@ def body_photo(v):
         hubs('photography'), h2('Get creative'), esc(S.CREATE_NOTE), rows, slot('panels', 'ev-photo-rest'))
 
 
+def looking(times):
+    """The way a spot looks, worked back from its sun times: the sun counts as in front of you within 45 degrees."""
+    import math, datetime as D
+    M = json.loads(read(HERE, 'sun-map/%s.json' % S.SUN_MAP)); la, lo = M['la'], M['lo']; day = D.datetime(2027, *S.LIGHT_DAY)
+    def az(m):
+        n = (day + D.timedelta(minutes=m - 60) - D.datetime(2000, 1, 1, 12)).total_seconds() / 86400
+        g = math.radians((357.528 + .9856003 * n) % 360); L = (280.46 + .9856474 * n) % 360
+        lam = math.radians(L + 1.915 * math.sin(g) + .02 * math.sin(2 * g)); e = math.radians(23.439)
+        ra = math.atan2(math.cos(e) * math.sin(lam), math.cos(lam)); dec = math.asin(math.sin(e) * math.sin(lam))
+        h = math.radians(((18.697374558 + 24.06570982441908 * n) % 24) * 15 + lo) - ra; p = math.radians(la)
+        return math.degrees(math.atan2(-math.sin(h), math.tan(dec) * math.cos(p) - math.sin(p) * math.cos(h))) % 360
+    T = lambda x: [int(a) * 60 + int(b) for a, b in re.findall(r'(\d\d):(\d\d)', x)]
+    into, behind = T(times[0]), T(times[2]); f = []
+    if len(into) == 2: f += [az(into[0]) + 45, az(into[1]) - 45]
+    elif into: f += [az(into[0]) - 45 if times[0].startswith('Until') else az(into[0]) + 45]
+    if behind: f += [az(behind[0]) - 90 if times[2].startswith('From') else az(behind[0]) + 90]
+    if not f or max(f) - min(f) > 5:
+        raise SystemExit('The sun times do not agree on which way this spot looks: %s %s' % (times, f))
+    return ('north,north north east,north east,east north east,east,east south east,south east,south south east,south,south south west,south west,west south west,west,west north west,north west,north north west').split(',')[round(sum(f) / len(f) / 22.5) % 16]
+
+
 def body_sun_sea(v):
     """Sun and light at a seafront show: the dial, when the sun comes round at each spot, and what the sea does to the light."""
     spots = ''.join('<div class="x1b lt" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><dl><div><dt>Into the sun</dt><dd>%s</dd></div>'
-                    '<div><dt>Side light</dt><dd>%s</dd></div><div><dt>Sun behind you</dt><dd>%s</dd></div></dl></div></div>' % (c, svg('sun'), esc(n), esc(a), esc(b), esc(d)) for n, c, a, b, d in S.LIGHT)
+                    '<div><dt>Side light</dt><dd>%s</dd></div><div><dt>Sun behind you</dt><dd>%s</dd></div></dl>%s</div></div>' % (c, svg('sun'), esc(n), esc(a), esc(b), esc(d), '<p class="lt-w">Looking %s</p>' % looking((a, b, d)) if hasattr(S, 'LIGHT_DAY') else '') for n, c, a, b, d in S.LIGHT)
     for old, new in zip(('Into the sun', 'Side light', 'Sun behind you'), getattr(S, 'LIGHT_ROWS', ())):
         spots = spots.replace('<dt>%s</dt>' % old, '<dt>%s</dt>' % esc(new))
     haze = ''.join('<div class="x1b" style="--op:%s"><div class="xb-h"><span class="xb-i" aria-hidden="true">%s</span><h3>%s</h3></div><div class="xb-b"><p>%s</p></div></div>' % (c, svg(i), esc(n), esc(x)) for n, i, c, x in S.HAZE)
@@ -785,7 +808,7 @@ def view_html(v, first):
     head = ''
     if vid in S.JUMPS:
         head = '<nav class="ev-jump" aria-label="On this page"><div class="ev-wrap"><b>On this page</b><ul>%s</ul></div></nav>' % ''.join(
-            '<li><button type="button" data-jump="%s">%s</button></li>' % (esc(to), esc(name)) for name, to in S.JUMPS[vid])
+            '<li><button type="button" data-jump="%s">%s</button></li>' % (esc(to), esc(name)) for name, to in S.JUMPS[vid] if not (WIX and to in ('#show3d', '#duxford3d')))
     body = BODY[vid](v) if vid in BODY else slot('panels', 'folds' if vid == 'getting-here' else 'ev-panels')
     # travel, line-up and the framed parts bring their own margins, so only the new pieces get the page margins
     inner = '<div class="ev-body">%s%s%s</div>' % (glance(vid), hubs(vid) + important() + '<section class="ev-sec" id="dayplan">%s</section>' % h2('Make your day plan') if vid == 'on-the-day' else '', body)
@@ -891,7 +914,7 @@ page = page[:a] + page[b:]
 data = {'show': S.SHOW, 'cal': S.CAL, 'place': S.PLACE, 'train': S.TRAIN, 'facts': S.FACTS, 'stay': S.STAY_KINDS, 'gh': S.GETTING_HERE, 'gone': {} if S.KEEP_REMOVED else S.REMOVED_PANELS, 'icons': {k: svg(k) for k in ICON}, 'views': [{k: v.get(k) for k in ('id', 'title', 'parent', 'panels', 'nav')} for v in S.VIEWS]}
 boot, main_js = read(HERE, 'event.js').split('/* ===== SPLIT ===== */')
 sun = json.loads(read(HERE, 'sun-map/%s.json' % S.SUN_MAP))
-sun.update(img='duxford-event-pages-src/sun-map/%s-' % S.SUN_MAP, url=S.SUN_LINK)
+sun.update(img='duxford-event-pages-src/sun-map/%s-' % S.SUN_MAP, url='' if WIX else S.SUN_LINK)
 data['sun'] = sun
 if hasattr(S, 'SEA_SPOTS'):
     data['sea'] = sea_data()
@@ -1000,6 +1023,40 @@ page = re.sub(r'<title>.*?</title>', '<title>%s | UK Airshow Guide</title>' % es
 left = [m.start() for m in re.finditer(r'15 and under (?:go |get in |went )?free(?! with a [Ss]tandard [Aa]dult ticket)', page)]
 if left and DUX:
     raise SystemExit('Child ticket wording without the condition: ' + '; '.join(page[x - 60:x + 80].replace('\n', ' ') for x in left))
+
+# the tide words in the weather panel only talk about the show on the show's own days
+_DAYS = {'eastbourne': '2027-08-12 2027-08-13 2027-08-14 2027-08-15', 'blackpool': '2027-08-07 2027-08-08', 'clacton': '2027-08-26 2027-08-27', 'southport': '2027-06-26', 'ayr': '2027-09-03 2027-09-04', 'wales': '2027-07-24 2027-07-25'}.get(NAME)
+if _DAYS:
+    page = once(page, 'var tTxt=hiShow.length?', "var onShow=%s.indexOf(day)>-1, hiAll=tide.ext.filter(function(e){return e[0]==='High';}).map(function(e){return hm(e[1][2]);});\n        var tTxt=!onShow?'This isn’t a show day, so it’s only here to give you an idea of the tides. '+(hiAll.length?'High tide is at about '+hiAll.join(' and ')+'.':'')+' I would look again nearer the show, as the times move on by about 50 minutes a day.':hiShow.length?" % json.dumps(_DAYS.split()), 'tide words')
+    page = once(page, 'font-weight="500">Show hours</text>\'', 'font-weight="500">\'+(%s.indexOf(day)>-1?\'Show hours\':\'10:00 to 19:00\')+\'</text>\'' % json.dumps(_DAYS.split()).replace('"', "\\'").replace("\\'", '"'), 'tide show hours')
+# a Tube ride between two trains is a change of its own, and so is getting off it
+if 'function isLink' in page or 'isLink(' in page:
+    page = once(page, 'var ch = p.rail.legs.filter(function (l) { return !isLink(l.li); }).length - 1;', 'var ch = changesOn(p.rail.legs);', 'changes 1')
+    page = once(page, 'var ch = Math.max(0, trains.length - 1), sn', 'var ch = changesOn(p.rail.legs), sn', 'changes 2')
+    if 'ch = Math.max(0, tr.length - 1), chg = [];' in page:
+        page = once(page, 'ch = Math.max(0, tr.length - 1), chg = [];', 'ch = changesOn(legs), chg = [];', 'changes 3')
+    if 'function hubRow(H)' in page:
+        page = once(page, "        for (var i = 0; i < legs.length; i++) {\n          var l = legs[i], L = LINES[l.li];\n          if (isLink(l.li)) {\n", "        for (var i = 0; i < legs.length; i++) {\n          var l = legs[i], L = LINES[l.li], tubeOn = i > 0 && isLink(l.li) && L[0] !== 'Walk';\n          if (isLink(l.li)) {\n", 'changes 4')
+    if 'function hubRow(H)' in page:
+        page = once(page, "            html += '<span class=\"jq-leg jq-x\"><i>' + (L[0] === 'Walk'", "            if (tubeOn && i < legs.length - 1) chg.push(STA[to][0]);\n            html += '<span class=\"jq-leg jq-x\"><i>' + (L[0] === 'Walk'", 'changes 5')
+    page = once(page, '    function card(p, S, o) {\n', "    /* how many times you change: from one train to the next, plus one more for a Tube ride across London in between */\n    function changesOn(legs) {\n      var n = -1, tube = 0, seen = 0;\n      legs.forEach(function (l, i) {\n        if (!isLink(l.li)) { n++; seen = 1; return; }\n        if (seen && LINES[l.li][0] !== 'Walk' && legs.slice(i + 1).some(function (x) { return !isLink(x.li); }) && !(i && isLink(legs[i - 1].li) && LINES[legs[i - 1].li][0] !== 'Walk')) tube++;\n      });\n      return Math.max(0, n) + tube;\n    }\n    function card(p, S, o) {\n", 'changes 6')
+# one line on the last way home board, saying which timetables the times are from
+page = once(page, '<small>Leave the showground in time for these</small>', '<small>From the winter timetables that started in December 2026, or the 2026 show for Park and Ride. The summer 2027 ones aren’t out yet, so check yours again before you travel</small>', 'timetable note')
+page = re.sub(r"You(?:’|&rsquo;|')ll still see them, just (?:flying )?a different (?:routine|display)\.", 'If it’s very low, they may not be able to fly at all.', page)
+
+# corrections from the fact check. Each one is (words on the page, what they become, why and where it was read)
+_f = os.path.join(HERE, 'facts', NAME + '.py')
+if os.path.exists(_f):
+    _g = {}; exec(compile(read(HERE, 'facts/' + NAME + '.py'), _f, 'exec'), _g)
+    _miss = []
+    for _old, _new, _why in _g['FACTS']:
+        _pat = re.escape(_old)      # plain words match however the page writes its apostrophes, pound signs and spaces
+        for _a, _b in (("'", "(?:’|'|&rsquo;|&#x27;|&#39;|\\\\u2019)"), ('&', '&(?:amp;)?'), ('£', '(?:£|&pound;)'), ('\\ ', '(?:\\s|&nbsp;)+')):
+            _pat = _pat.replace(re.escape(_a) if _a == '&' else _a, _b) if _a != '&' else re.sub(r'\\?&(?!(?:rsquo|#x27|#39|pound|nbsp);)', lambda m: _b, _pat)
+        page, _k = re.subn(_pat, lambda m: _new if _why.startswith('RAW') else _new.replace("'", '’'), page)      # RAW is code, so its quotes stay as they are
+        if not _k: _miss.append(_old[:110])
+    if _miss:
+        raise SystemExit('%d corrections not found:\n  %s' % (len(_miss), '\n  '.join(_miss)))
 
 if WIX:
     page = page.replace('duxford-event-pages-src/', 'https://jskedge1.github.io/airshow-pages/previews/duxford-event-pages-src/')

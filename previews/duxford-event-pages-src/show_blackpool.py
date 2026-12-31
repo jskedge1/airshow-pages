@@ -71,7 +71,7 @@ _c = dict(
         ('5', 'Middle Walk, north of North Pier', 'Higher ground with more room, looking down the coast at the whole formation.', "It's over 800 metres from the display, so this one is for wide photos and a quieter afternoon."),
         ('6', 'South of Central Pier', 'Aircraft running in and turning at the south end, with the pier in the same photo.', 'Bring your longest lens, as you are further from the middle. The sun is behind you until about 15:30.'),
     ],
-    light_note='I worked these out for Saturday 7 August 2027, looking straight out from each spot. The Sunday is almost the same.',
+    light_note='I worked these out for Saturday 7 August 2027, looking the way it says for each spot. The Sunday is almost the same.',
     light=[('The Tower and headland', RED, 'From about 15:15', '13:15 to 15:15', 'Until about 13:15'), ('By North Pier', TEAL, '13:25 to 18:40', '11:20 to 13:25', 'Until about 11:20'),
            ('Towards Central Pier', PURPLE, 'From about 18:10', '15:10 to 18:10', 'Until about 15:10'), ('On Central Pier', SKY, 'From about 19:55', '16:25 to 19:55', 'Until about 16:25')],
     d3_alt='The seafront at Blackpool in the 3D view, with the Tower, the beach and Central Pier', d3_places=('Four places to stand', 'The Tower, both piers and the promenade between them'), d3_real='The piers, the Tower and the promenade are laid out from the map',
@@ -202,3 +202,5 @@ STAY_PICKS = [('I want to walk to the show', 'North Pier'), ("I'm coming down th
 STAY_OFF = "Premier Inn Preston North and Preston Central is one entry for two hotels, so it's only in the list below."
 JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
 # ---------- end of the map
+
+LIGHT_DAY = (8, 7)      # the day the sun times are for

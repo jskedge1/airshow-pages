@@ -74,7 +74,7 @@ _c = dict(
         ('5', 'The sand by the Civic Centre', 'Lots of room and nothing in front of you, with a view across to Mumbles.', "You face the sun from about 13:05 to 17:35, so it's better for watching than for close ups. Check the tide first."),
         ('6', 'Civic Centre promenade, for the evening', 'Looking west along the bay for any evening show, with the last of the light behind the aircraft.', "Sunset is at about 21:15. Check the evening show is on before you wait for it."),
     ],
-    light_note='I worked these out for Saturday 24 July 2027, looking straight out from each spot. The Sunday is almost the same.',
+    light_note='I worked these out for Saturday 24 July 2027, looking the way it says for each spot. The Sunday is almost the same.',
     light=[('The Cenotaph', RED, '10:15 to 14:15', '14:15 to 16:35', 'From about 16:35'), ('The Flight Deck', TEAL, '09:30 to 13:50', '13:50 to 15:55', 'From about 15:55'),
            ('West end, by Brynmill Lane', PURPLE, 'Until about 13:10', '13:10 to 14:55', 'From about 14:55'), ('The sand by the Civic Centre', SKY, '13:05 to 17:35', 'From about 17:35', 'Until about 11:05')],
     d3_alt='Swansea Bay in the 3D view, with the promenade, the sand and the ground displays', d3_places=('Four places to stand', 'The Cenotaph, the Flight Deck, the café and the beach'), d3_real='The bay, the promenade and the roads are laid out from the map',
@@ -195,3 +195,5 @@ STAY_ASK = ('Which day are you going?', 'Pick a day')
 STAY_SHORT = {'Swansea centre': 'City centre'}
 JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
 # ---------- end of the map
+
+LIGHT_DAY = (7, 24)      # the day the sun times are for

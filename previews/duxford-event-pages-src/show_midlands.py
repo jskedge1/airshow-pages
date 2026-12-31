@@ -232,7 +232,7 @@ SPOTS = [
 ]
 LIGHT_LEAD, HAZE_TITLE = 'The light at Ragley', 'Haze, grey skies and glare'
 LIGHT_TITLE = 'The sun at each spot'
-LIGHT_NOTE = 'I worked these out for Saturday 5 June 2027, looking straight out from each spot. The other two days are almost the same.'
+LIGHT_NOTE = 'I worked these out for Saturday 5 June 2027, looking the way it says for each spot. The other two days are almost the same.'
 LIGHT = [('Front of the crowd line', '#D74949', '11:20 to 14:55', '14:55 to 17:50', 'From about 17:50'), ('Right end, by the road', '#32B4AF', '08:45 to 13:15', '13:15 to 15:10', 'From about 15:10'),
          ('Left end, by the arena', '#6950A1', '11:55 to 15:35', '15:35 to 19:00', 'From about 19:00'), ('Higher up the bank', '#00A6E2', '10:00 to 13:55', '13:55 to 16:05', 'From about 16:05')]
 HAZE = [
@@ -452,3 +452,5 @@ STAY_OFF = 'Premier Inn and Holiday Inn are only in the list below, as those lin
 STAY_SHORT = {'Stratford upon Avon': 'Stratford', 'On the estate': 'On site'}
 JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
 # ---------- end of the map
+
+LIGHT_DAY = (6, 5)      # the day the sun times are for

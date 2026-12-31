@@ -1,0 +1,37 @@
+TT = 'https://www.walesnationalairshow.com/wales-airshow-timetable/'
+LIB = 'https://www.swansea.gov.uk/centrallibrary'
+WC = 'https://www.swansea.gov.uk/article/48068/'
+TR = 'https://www.walesnationalairshow.com/information/travel/'
+FACTS = [
+ ("Library nearby", "Not confirmed yet", LIB),
+ ("The Civic Centre viewing area is close to Swansea Library inside the building, which is somewhere quieter if the noise gets too much.", "I haven't found a quiet area near the seafront. The Civic Centre is closed to the public now, and its library has moved to Y Storfa on Oxford Street in the city centre.", LIB),
+ ("The show lists a Changing Places toilet here, but a council notice suggests these toilets have closed. Please check before you rely on them.", "The Civic Centre is closed to the public, and the council says the temporary toilets outside it don't have a Changing Places toilet. It lists the LC, the Guildhall, the bus station, the National Waterfront Museum and the Secret Beach Bar instead.", WC),
+ ("There were Changing Places toilets at the Civic Centre, about 50 metres from that viewing area, and at the Secret Bar and Cafe, about 250 metres from the Cenotaph.", "There's a Changing Places toilet at the Secret Bar and Cafe, about 250 metres from the Cenotaph. The one at the Civic Centre has gone, as the building is closed to the public now.", WC),
+ ("The official site is offering it for 2027 but hasn't put a price up.", "The official site only has the 2026 tickets up, so there's nothing for 2027 to book yet.", 'https://www.walesnationalairshow.com/wales-airshow-flight-deck/'),
+ ("The Flight Deck is a paid extra with seats, and its 2027 price isn't out yet.", "The Flight Deck was a paid extra with seats in 2026. It isn't on sale for 2027 yet.", 'same'),
+ ("Swansea Marriott Hotel", "Delta Hotels by Marriott Swansea", 'https://www.visitswanseabay.com/listing/delta-hotels-by-marriott-swansea/48672101/'),
+ ("About 25 minutes from the station", "About 2 miles to the middle, so allow an hour", TR),
+ ("About 25 minutes from Swansea station, on a level path.", "It's about 2 miles from Swansea station to the middle of the show, on a level path. The organisers say to allow at least an hour to get back to your train.", TR),
+ ("The ground displays open at 10:00 and the flying fills the afternoon on both days.", "In 2026 the ground displays opened at 10:00 and the flying filled the afternoon on both days.", TT),
+ ("10:00 to 18:00 on both days", "10:00 to 18:00 on both days in 2026", TT),
+ ("Sat 13:45 to 17:30, Sun 12:30 to 15:30 (2026)", "Sat 13:45 to 17:30, Sun 12:26 to about 15:30 (2026)", TT),
+ ("The ground displays run 10:00 to 18:00 each day, and the roads close from noon on the Friday. You'll also find free weekend buses, with late services for the Saturday night show, and free lost child wristbands at the information points.", "In 2026 the ground displays ran 10:00 to 18:00 each day, and the seafront road closed westbound from noon on the Friday and both ways from 08:00 on the Saturday. There were free weekend buses, with late services for the Saturday night show, and free lost child wristbands at the information points.", 'https://www.walesnationalairshow.com/information/roadclosures/'),
+ ("The official one is £1.99, or a free update if you've bought it before.", "The official one was £1.99 in 2026, or a free update if you'd bought it before.", 'https://www.walesnationalairshow.com/information/faqs/'),
+ ("There are refill points along the front, so bring a bottle.", "In 2026 there were refill points along the front, so bring a bottle.", 'same'),
+ ("First aid and lost children points are by the Cenotaph and the Civic Centre.", "In 2026 the first aid and lost children points were by the Cenotaph and the Civic Centre.", 'same'),
+ ("The Typhoon is very loud. The show", "Fast jets are very loud. The show", 'no 2027 aircraft announced'),
+ ("The Typhoon is very loud. I would", "Fast jets are very loud. I would", 'no 2027 aircraft announced'),
+ ("especially for the Typhoon.", "especially for fast jets.", 'no 2027 aircraft announced'),
+ ("The RAF Typhoon, warbirds and display teams fly out over the water with the city right behind you, and in 2026", "In 2026 the RAF Typhoon, warbirds and display teams flew out over the water with the city right behind you, and", 'no 2027 aircraft announced'),
+ ("The pier gives you a lovely view back across the bay.", "Parts of the pier have been closed for restoration, so check what is open before you plan on it.", 'https://www.mumbles-pier.co.uk/things-to-do/the-pier'),
+ ("and about 1,000 metres from the crowd centre by the Cenotaph, so that's", "a walk along the front from the crowd centre by the Cenotaph, so that's", 'no official distance'),
+ ("the official site has them open from 10:00 to 18:00 on both days", "in 2026 they were open from 10:00 to 18:00 on both days", TT),
+ ("The show lists the Civic Centre Changing Places toilet, about 50 metres from the accessible viewing area there, but a council notice suggests it has closed, so please check before you rely on it. There's another at the Secret Bar and Caf&eacute;, about 250 metres from the Cenotaph viewing area.", "The Civic Centre one has gone, as the building is closed. There's one at the Secret Bar and Café, about 250 metres from the Cenotaph viewing area, and the council also lists the LC, the Guildhall, the bus station and the National Waterfront Museum. Please check the hours before you travel.", WC),
+ ('{aircraftName:"Drone display and fireworks",category:"Civilian",count:200,flying:true,status:"Confirmed",days:"Sat evening",notes:"200 drones, with fireworks to finish"}', '', 'RAW a drone display is not an aircraft'),
+ ('The Civic Centre viewing area is close to Swansea Library, which is somewhere quieter if the noise gets too much.', "I haven't found a quiet area near the seafront, so bring ear defenders and plan a break in town.", 'planners and quick checkers, same source as above'),
+ ('the Typhoon is loud', 'fast jets are loud', 'planners and quick checkers, same source as above'),
+ ('The Typhoon is very loud over the bay.', 'Fast jets are very loud over the bay.', 'planners and quick checkers, same source as above'),
+ ('two Changing Places toilets near the accessible viewing areas.', 'a Changing Places toilet at the Secret Bar and Café.', 'planners and quick checkers, same source as above'),
+ ('extras like the Flight Deck.', "extras like the Flight Deck, if it's back.", 'planners and quick checkers, same source as above'),
+ ('Free to watch, with paid Flight Deck seating if you want it.', 'Free to watch. In 2026 there was paid Flight Deck seating too.', 'planners and quick checkers, same source as above'),
+]

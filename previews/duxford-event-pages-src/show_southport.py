@@ -69,7 +69,7 @@ _c = dict(
         ('4', 'Slipway end of the seawall', 'You look up the coast, so aircraft come towards you with the sun off to your left.', "This is my pick from about 15:00 to the end. The sun doesn't move off to the side until about 16:40."),
         ('5', 'Viewing areas by the pier', 'Two fenced areas on firm ground in 2026, with accessible toilets and stewards.', "They're for disabled visitors and were first come, first served. You face the sun from about 14:50, so bring a hat."),
     ],
-    light_note='I worked these out for Saturday 26 June 2027, looking straight out from each spot.',
+    light_note='I worked these out for Saturday 26 June 2027, looking the way it says for each spot.',
     light=[('Middle of the seawall', RED, 'From about 16:30', '14:10 to 16:30', 'Until about 14:10'), ('On the sand', TEAL, 'From about 17:40', '14:55 to 17:40', 'Until about 14:55'),
            ('Slipway end', PURPLE, 'From about 20:20', '16:40 to 20:20', 'Until about 16:40'), ('Viewing areas by the pier', SKY, 'From about 14:50', '13:05 to 14:50', 'Until about 13:05')],
     d3_alt='The seafront at Southport in the 3D view, with the pier crossing the sand', d3_places=('Four places to stand', 'The seawall, the sand, the slipway end and the viewing area'), d3_real='The pier, the beach and Marine Drive are laid out from the map',
@@ -178,3 +178,5 @@ STAY_OFF = 'Martin Lane Farm is only in the list below, as I found two addresses
 STAY_SHORT = {'Southport seafront': 'Seafront'}
 JUMPS = dict(JUMPS, **{'where-to-stay': [('Pick a base', '#stayMap')] + [j for j in JUMPS['where-to-stay'] if j[1] != '#stayMap']})
 # ---------- end of the map
+
+LIGHT_DAY = (6, 26)      # the day the sun times are for

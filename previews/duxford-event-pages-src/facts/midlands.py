@@ -1,0 +1,25 @@
+M = 'https://www.midlandsairfestival.com/'
+SKY = 'https://skyhighballooning.co.uk/faqs/'
+FACTS = [
+ ("I couldn't find age, height or weight limits listed, so I would advise asking before you book, especially for children.", "Sky High Ballooning says you have to be 7 or over, and under 16s need an adult with them. Its questions page asks for about 4ft 4in so you can see over the basket, with a limit of 114kg, but its terms say over 1.4 metres. You can't fly if you're pregnant. Ask before you book for a child.", SKY + ' and its terms'),
+ ("A National Trust house just north of Alcester", "A family run house just north of Alcester. National Trust cards don't cover entry now", 'https://www.nationaltrust.org.uk/visit/warwickshire/coughton-court'),
+ ("https://www.nationaltrust.org.uk/visit/warwickshire/coughton-court", "https://www.coughtoncourt.co.uk/", 'RAW the family site'),
+ ("(n?n+' aircraft':'None yet')", "(n?n+(n===1?' display':' displays'):'None yet')", 'RAW Team Raven is a six ship team'),
+ ("+g.items.length+' aircraft</small>", "+g.items.length+(g.items.length===1?' display':' displays')+'</small>", 'RAW same'),
+ ("Last bus, time at Arrow, Worcester Road. Arrives 18:54", "Last bus. 18:04 is the time at Arrow, Worcester Road, so be at the Ragley stop by about 17:55. Arrives 18:54", 'https://www.diamondbuses.com/bus-services/ww/ww247-redditch/'),
+ ("The Diamond 247 between Redditch and Evesham stops right by the Ragley Hall main entrance.", "The Diamond 247 between Redditch and Evesham stops right by the Ragley Hall main entrance. The festival closes the road between Arrow Mill and Wixford until 19:00 on show days, and I couldn't find out if the bus is diverted, so ring Diamond before you rely on it.", M + 'information-for-residents.html'),
+ ("Guide dogs are welcome, so please see the rules before you go.", "Assistance dogs are allowed, so please see the rules before you go.", 'https://ticketflex.io/tickets/midlands-air-festival-2027'),
+ ("Not allowed, guide dogs welcome", "Not allowed, apart from assistance dogs", 'same'),
+ ("Guide dogs are welcome. If you have another kind of assistance dog, I would check with the festival before you travel.", "Assistance dogs are the only exception.", 'same'),
+ ("The balloon times are the ones given to the 2027 pilots, and they can change on the day.", "The festival hasn't published its 2027 times yet, so treat the ones here as a rough guide.", M + 'whats-on.html'),
+ ("These are the times given to the 2027 balloon pilots. They're flexible and always depend on the wind.", "The festival hasn't published its 2027 balloon times yet, so these are a rough guide. They always depend on the wind.", M + 'whats-on.html'),
+ ("Fireglow, about 21:50", "Fireglow, once it's dark", M + 'nightfire.html'),
+ ("Then the six hour air display, with", "Then the air display, with", 'no 2027 flying times'),
+ ("A dawn mass ascent, six hours of flying and another", "A dawn mass ascent, an afternoon of flying and another", 'no 2027 flying times'),
+ ("From there it is a 1.5 mile walk up a gentle hill to the event field.", "From there it's a walk up a gentle hill to the event field. The festival says it's about 1.5 miles from the main entrance to the house.", M + 'directions.html'),
+ ("You pick your own pitch when you book, so the good ones go first.", "You choose the type of pitch when you book, so book early.", M + 'camping.html'),
+ ("An evening flight on the Friday means you land in time to get back for the Nightfire, while a dawn flight", "On the Friday evening I would ask if you'll be back in time for the Nightfire, as the company only says a flight lasts about an hour. A dawn flight", 'https://skyhighballooning.co.uk/product/midlandsairfestival/'),
+ ("They come in from the east, on your left, so you see them head on and then side on.", "Which way they come in depends on the display and the wind, so be ready to look both ways.", 'not published'),
+ ("How many can you find?", "Not everything here has been announced for 2027, so see how many you can find!", M + 'air-displays.html'),
+ ("<b>Guide dogs</b> are welcome. Other dogs", "<b>Assistance dogs</b> are allowed. Other dogs", 'RAW the ticket shop'),
+]

@@ -1,0 +1,26 @@
+IWM = 'https://www.iwm.org.uk/airshows/'
+AC = 'https://www.aerialcollective.co.uk/faqs'
+FACTS = [
+ ("19 Squadron formed here the same month.", "19 Squadron reformed here that year.", 'https://www.raf.mod.uk/our-organisation/squadrons/xix-squadron/'),
+ ("with Spitfires, Hurricanes and the Big Wing. Parking permit needed.", "and IWM says the Big Wing is coming back. Parking permit needed.", IWM + 'duxford-battle-of-britain-airshow'),
+ ("The summer of 1940 on the airfield where it happened, with Spitfires, Hurricanes and the Big Wing.", "The summer of 1940 on the airfield where it happened. IWM says the Big Wing of Spitfires and Hurricanes is coming back.", IWM + 'duxford-battle-of-britain-airshow'),
+ ("swFmt(s.gates[1])+(s.id==='americans'?' (to be confirmed)':'')", "swFmt(s.gates[1])", 'RAW ' + IWM + 'july-flying-day-one'),
+ ("The 2027 opening times are still to be confirmed.", "The flying times are still to be confirmed.", IWM + 'july-flying-day-one'),
+ ("17:00 to 21:30", "17:00 to 21:30 (IWM also says 21:00)", IWM + 'duxford-flying-evening gives both'),
+ ("It runs 17:00 to 21:30 (IWM also says 21:00), with formation", "It starts at 17:00, and IWM's page gives the finish as both 21:00 and 21:30, with formation", IWM + 'duxford-flying-evening gives both'),
+ ("You needed a normal entrance ticket to look round before 17:00", "You need a normal entrance ticket to look round before 17:00", IWM + 'duxford-flying-evening'),
+ ("The sun is behind you until it sets at about 20:20", "The sun is behind you until it sets at about 20:26", 'worked out for 14 August 2027'),
+ ("fly+(s.id==='americans'?' (to be confirmed)':' (approx.)')", "fly+(s.price.indexOf('launch in 2027')>-1?' (not confirmed yet)':' (approx.)')", 'RAW IWM has not published the Flying Day flying times'),
+ ("Greater Anglia runs from London Liverpool Street at 24 and 54 minutes past the hour, and it takes about an hour.", "Greater Anglia runs from London Liverpool Street about every half hour, and it takes about an hour.", 'the guide gave two sets of minutes'),
+ ("I would keep spare kit, the charger and food in the car, out of sight, and carry just what you need. I would plan on staying in once you're through the gate, so take what you need for the day.", "Take everything you need for the day in with you, including the charger and your food. A used ticket is refused at the gate, so you may not be able to go back to the car for it.", 'the ticket rules'),
+ ("Anything on the banned list goes back to the car, so I would check it before you leave home.", "Banned items can be taken off you, and you may not get back in if you go to the car, so I would check the list before you leave home.", IWM + 'advice-for-on-the-day'),
+ ("then cross the railway line to the grass bank by the fence.", "to the grass bank by the fence. Follow the signs and the stewards on the day.", 'the crossing is not on the official maps'),
+ ("Aerial Collective also flies a Hurricane, a Mustang and a Lysander, plus the Blenheim, the only airworthy one in the world.", "Aerial Collective also flies a Hurricane, a Mustang and a Lysander, plus the Blenheim, the only airworthy one in the world. You have to be 18 or over for all its flights, and walk ins are only sometimes possible, so book ahead.", AC),
+ ("name:'Bounds Certificated Site',town:'Fulbourn',mi:7.1,kind:'Certificated site',rows:[['Village','Fulbourn']],text:'A small certificated site east of Cambridge.',url:'https://campsites.co.uk/search/campsites-near-duxford-air-museum',btn:'Campsite listing'", "name:'Bounds Certificated Site',town:'Fulbourn',mi:7.1,kind:'Certificated site',rows:[['Village','Fulbourn'],['Good to know','Adults only']],text:'A small certificated site east of Cambridge. It is adults only, so it won’t suit families.',url:'https://www.boundscampsite.co.uk/',btn:'Bounds campsite'", 'RAW https://www.boundscampsite.co.uk/'),
+ ("kind:'Campsite',rows:[['Route','A505 west']],text:'A quiet site west of Duxford, near Royston.',url:'https://campsites.co.uk/search/campsites-near-duxford-air-museum',btn:'Campsite listing'", "kind:'Glamping cabin',rows:[['Route','A505 west']],text:'One glamping cabin with a king size bed, west of Duxford near Royston. There are no tent or caravan pitches.',url:'https://guildengate.co.uk/glamping/the-secret-garden/',btn:'The Secret Garden'", 'RAW https://guildengate.co.uk/glamping/the-secret-garden/'),
+ ("if(p.alt<=0){ if(set===null&&m>720) set=m; continue; }", "if(p.alt<=-0.833){ if(set===null&&m>720) set=m; continue; }", 'RAW sunset is when the top of the sun goes, not the middle'),
+ ("if(sunAt(s.iso,q).alt<=0) set=q;", "if(sunAt(s.iso,q).alt<=-0.833) set=q;", 'RAW same'),
+ ('For a photographer this is something really special.</p> <dl><div><dt>Age</dt><dd>16 and over</dd></div>', 'For a photographer this is something really special.</p> <dl><div><dt>Age</dt><dd>18 or over with Aerial Collective</dd></div>', 'RAW https://www.aerialcollective.co.uk/faqs'),
+ ('<dt>Age</dt><dd>16 and over</dd>', '<dt>Age</dt><dd>Ask Classic Wings</dd>', 'RAW age limit not confirmed'),
+ ('"At 24 and 54 minutes past the hour"', '"About every half hour"', 'RAW the guide gave two sets of minutes'),
+]

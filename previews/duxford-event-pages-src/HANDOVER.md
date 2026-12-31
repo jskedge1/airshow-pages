@@ -122,3 +122,11 @@ He has been told about all of these. Don't ask again unless he brings one up.
 - zip() colour lists, missing live page parts and a show with no `luShows` have each stopped a build or a page before: check the console, and open a page by its address, not only through the menu.
 - 3D files are fetched, so test them through a local web server, not file://.
 - git push: `git -c credential.helper= -c credential.helper='!gh auth git-credential' push`.
+
+## Fact check corrections (31 December 2026)
+- The list is `previews/guide-fact-check.md`. Every correction lives in `facts/<show>.py` as (words on the page, what they become, source). `build.py` applies them last, and stops if one no longer matches. Rows whose source starts with RAW are code, so their quotes stay as typed.
+- Shared fixes are in `build.py`: tide words only talk about the show on show days (`_DAYS`), a Tube ride across London counts as a change (`changesOn`), the last way home board says which timetables it uses, and low cloud says they may not fly.
+- `LIGHT_DAY` in a show file prints which way each spot looks, worked back from its sun times. The build stops if the times disagree.
+- The WIX=1 copy leaves out the 3D box and its buttons, because they open a private page. Put them back when that page has a public address.
+- Not changed, because newer official timetables back the guide: Blackpool last Sunday 61 at 19:34 and 68 at 20:20 (Stagecoach, from 18 December 2026).
+- Eastbourne 99E: two official timetables give 23:33 and 23:36, so the arrival is left out.
