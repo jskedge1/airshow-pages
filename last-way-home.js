@@ -105,7 +105,7 @@
           + (c.open ? '<span class="lwhb-go">See this way in</span>' : '')
           + '</button>';
       }).join('') + '</div>'
-      + '<p class="lwhb-note">Phone signal can be poor in big crowds, so I would take a screenshot of these before you leave home. Times last checked ' + esc(ukDate(D.checked)) + '. These are this winter’s times, so please check with the operator before you travel.</p>'
+      + '<p class="lwhb-note">Phone signal can be poor in big crowds, so I would take a screenshot of these before you leave home. These are this winter’s times, so please check with the operator before you travel.</p>'
       + '</section>';
     host.parentNode.insertBefore(box, host);
     box.addEventListener('click', function (e) {

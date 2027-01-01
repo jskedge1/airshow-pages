@@ -479,7 +479,7 @@ var DATA = {
       "Last bus, time at Arrow, Worcester Road. Arrives 18:54"
      ]
     ],
-    "note": "Diamond Bus, current timetable checked October 2026. Three buses each way on Saturdays, and no service on Sundays or bank holidays. The Ragley Hall stop is not timed, so times shown are for Arrow, Worcester Road, the stop on the Alcester side of Ragley. Buses from Redditch reach Ragley a few minutes after that time, and buses back to Redditch call there a few minutes before it, so I would be at the stop early.",
+    "note": "Diamond Bus, current timetable. Three buses each way on Saturdays, and no service on Sundays or bank holidays. The Ragley Hall stop is not timed, so times shown are for Arrow, Worcester Road, the stop on the Alcester side of Ragley. Buses from Redditch reach Ragley a few minutes after that time, and buses back to Redditch call there a few minutes before it, so I would be at the stop early.",
     "source": [
      "Diamond Bus 247 timetable",
      "https://www.diamondbuses.com/bus-services/ww/ww247-redditch/"
@@ -2552,7 +2552,7 @@ var DATA = {
       "Arrives Queen Square 22:05"
      ]
     ],
-    "note": "From the current Lancashire County Council timetable, checked 29 October 2026, and Arriva’s 47 times on the Bus Open Data Service. Summer 2027 times may change. Some evening X2 journeys run only as far as Formby. For how often the X2 runs and where it stops in Southport, we are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Stagecoach website before you travel.",
+    "note": "From the current Lancashire County Council timetable, and Arriva’s 47 times on the Bus Open Data Service. Summer 2027 times may change. Some evening X2 journeys run only as far as Formby. For how often the X2 runs and where it stops in Southport, we are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Stagecoach website before you travel.",
     "source": [
      "Lancashire County Council bus timetable, X2",
      "https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/bus-timetable-service/?service=LAEX002"
@@ -2617,7 +2617,7 @@ var DATA = {
       "Arrives Queen Square 22:05"
      ]
     ],
-    "note": "From the current Lancashire County Council timetable, checked 29 October 2026, and Arriva’s 47 times on the Bus Open Data Service. Summer 2027 times may change. For how often the X2 runs and where it stops in Southport, we are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Stagecoach website before you travel.",
+    "note": "From the current Lancashire County Council timetable, and Arriva’s 47 times on the Bus Open Data Service. Summer 2027 times may change. For how often the X2 runs and where it stops in Southport, we are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Stagecoach website before you travel.",
     "source": [
      "Lancashire County Council bus timetable, 300",
      "https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/bus-timetable-service/?service=LAAO300"
@@ -2674,7 +2674,7 @@ var DATA = {
       "Arrives 19:21"
      ]
     ],
-    "note": "From the current Lancashire County Council timetable, checked 29 October 2026. Summer 2027 times may change. The 347 is run by Vision Bus on Mondays to Saturdays. For how often the X2 runs and where it stops in Southport, we are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Stagecoach website before you travel.",
+    "note": "From the current Lancashire County Council timetable. Summer 2027 times may change. The 347 is run by Vision Bus on Mondays to Saturdays. For how often the X2 runs and where it stops in Southport, we are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Stagecoach website before you travel.",
     "source": [
      "Lancashire County Council bus timetable, X2",
      "https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/bus-timetable-service/?service=LAEX002"
@@ -2719,7 +2719,7 @@ var DATA = {
       "Does not reach Southport on Sundays"
      ]
     ],
-    "note": "From the current Lancashire County Council timetable, checked 29 October 2026. Summer 2027 times may change. For how often the X2 runs and where it stops in Southport, we are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Stagecoach website before you travel.",
+    "note": "From the current Lancashire County Council timetable. Summer 2027 times may change. For how often the X2 runs and where it stops in Southport, we are awaiting official confirmation. As soon as it is available, this will be updated. I would check the Stagecoach website before you travel.",
     "source": [
      "Lancashire County Council bus timetable, service 2",
      "https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/bus-timetable-service/?service=LACO002"
@@ -2771,7 +2771,7 @@ var DATA = {
       "Via Ormskirk, arrives 18:49, the last 37A on Saturdays"
      ]
     ],
-    "note": "The 375 and 385 times are from Arriva’s timetable that started on 8 November 2026, checked 16 December 2026. The X37 and 37A were last checked on 29 October 2026. Summer 2027 times may change.",
+    "note": "The 375 and 385 times are from Arriva’s timetable that started on 8 November 2026. Summer 2027 times may change.",
     "source": [
      "Lancashire County Council bus timetable, 375",
      "https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/bus-timetable-service/?service=LACO375"
@@ -2806,7 +2806,7 @@ var DATA = {
       "Do not run to Southport on Sundays"
      ]
     ],
-    "note": "From Arriva’s 375 timetable that started on 8 November 2026, checked 16 December 2026. Summer 2027 times may change.",
+    "note": "From Arriva’s 375 timetable that started on 8 November 2026. Summer 2027 times may change.",
     "source": [
      "Lancashire County Council bus timetable, 375",
      "https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/bus-timetable-service/?service=LACO375"
@@ -3105,7 +3105,7 @@ var DATA = {
       "Arrives 00:21"
      ]
     ],
-    "note": "From the current Lancashire County Council timetable, checked 29 October 2026. Summer 2027 times may change. Buses were diverted away from the promenade on the 2026 show days.",
+    "note": "From the current Lancashire County Council timetable. Summer 2027 times may change. Buses were diverted away from the promenade on the 2026 show days.",
     "source": [
      "Lancashire County Council bus timetable, 61",
      "https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/bus-timetable-service/?service=LAAO061"
@@ -3155,7 +3155,7 @@ var DATA = {
       "Sundays, about 50 minutes to Market Street"
      ]
     ],
-    "note": "The 61 and 68 times are from the Stagecoach timetables that started in November 2026, checked 16 December 2026. The 42 is from the Lancashire County Council timetable, checked 29 October 2026. Summer 2027 times may change.",
+    "note": "The 61 and 68 times are from the Stagecoach timetables that started in November 2026. The 42 is from the Lancashire County Council timetable. Summer 2027 times may change.",
     "source": [
      "Lancashire County Council bus timetable, 68",
      "https://www.lancashire.gov.uk/roads-parking-and-travel/public-transport/bus-timetables/bus-timetable-service/?service=LADO068"
@@ -4156,7 +4156,7 @@ function render(show, id){
     }
     h+='</div></details>';
   });
-  h+='<p class="ttx-foot">Times checked '+esc(fmtDate(s.checked))+'. Timetables change, and the summer 2027 times are usually published in the spring, so I would check with the operator or National Rail before you travel, especially for the journey home.</p></div>';
+  h+='<p class="ttx-foot">Timetables change, and the summer 2027 times are usually published in the spring, so I would check with the operator or National Rail before you travel, especially for the journey home.</p></div>';
   return h;
 }
 window.UKAG_TT={data:DATA,render:render};
