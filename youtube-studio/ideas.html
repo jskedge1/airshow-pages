@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#071420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="YT Studio">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Idea Lab | YouTube Studio</title>
+<!-- Idea Lab: the idea bank (from data/ideas-*.js plus your own), brainstorm tools, each episode's script, shot list
+     and teleprompter, the pipeline board and the optional AI writer. Links: ideas.html#<idea id>, ideas.html#tab=brainstorm -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studio.css">
+<style>
+.filters{display:grid;grid-template-columns:2fr repeat(5,1fr);gap:8px;margin-bottom:16px}
+@media(max-width:1000px){.filters{grid-template-columns:1fr 1fr}}
+.idea h3{font-size:23px}
+.idea .hook{color:var(--soft);font-size:15px;margin:4px 0 10px}
+.idea .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;color:var(--dim);margin-top:8px}
+.idea .cams{display:flex;gap:3px}.idea .cams .cam{width:22px;height:22px;font-size:13px;border-radius:6px}
+.count{color:var(--soft);margin-bottom:10px}
+
+/* Episode */
+.ep-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:26px 0 8px}
+.ep h1{font-size:clamp(34px,5vw,54px);margin:6px 0 10px}
+.ep .hook{font-size:21px;color:#fff;border-left:4px solid var(--teal);padding-left:14px;margin:14px 0}
+.statusbar{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+.statusbar button{min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line2);background:transparent;color:var(--soft);font-weight:600;cursor:pointer;font-size:14px}
+.statusbar button.on{background:var(--teal);color:var(--ink);border-color:var(--teal)}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+@media(max-width:980px){.cols{grid-template-columns:1fr}}
+.part{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.part:last-child{border-bottom:0}
+.part .pn{font:800 19px/1.1 var(--hfont);color:var(--teal2);text-transform:uppercase;letter-spacing:.04em}
+.part .say{font-size:17.5px;line-height:1.6;white-space:pre-wrap}
+.part .cut{font-size:14px;color:var(--soft);margin-top:4px}.part .cut b{color:var(--amber)}
+.part .cam{grid-row:span 3}
+.edit-part{border:1px solid var(--line2);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--ink)}
+.edit-part .row{display:grid;grid-template-columns:90px 1fr auto;gap:8px}
+.camgroup{margin-bottom:14px}
+.camgroup h4{display:flex;align-items:center;gap:10px;margin:0 0 4px;font:700 16px/1.2 Barlow}
+.camgroup h4 small{color:var(--dim);font-weight:500}
+.must{font:700 11px/1 Barlow;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--amber);padding:3px 6px;border-radius:5px;margin-left:6px;vertical-align:2px}
+.shot .how{display:block;font-size:13.5px;color:var(--dim)}
+.prog{height:8px;background:var(--ink);border-radius:8px;overflow:hidden;margin:8px 0 16px}.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.tlist li{margin:4px 0}
+
+/* Brainstorm */
+.spinner{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:700px){.spinner{grid-template-columns:1fr}}
+.reel{background:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:12px;min-height:110px;display:flex;flex-direction:column;gap:8px}
+.reel .lab{font:700 12px/1 Barlow;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;align-items:center}
+.reel .val{font:800 26px/1.05 var(--hfont);color:#fff}
+.reel.spin .val{animation:flick .08s 6}
+@keyframes flick{50%{opacity:.2;transform:translateY(-4px)}}
+.reel button{background:none;border:1px solid var(--line2);color:var(--soft);border-radius:8px;padding:3px 8px;cursor:pointer;font-size:12px}
+.reel button.on{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.concept{font:800 30px/1.15 var(--hfont);margin:16px 0 10px}
+.deck{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 24px/1.3 Barlow;padding:24px;background:linear-gradient(160deg,#2a2150,var(--navy));border:1px solid #8a72c966;border-radius:var(--r)}
+
+/* Pipeline */
+.board{display:grid;grid-template-columns:repeat(6,minmax(200px,1fr));gap:10px;overflow-x:auto;padding-bottom:10px}
+.lane{background:var(--navy);border:1px solid var(--line2);border-radius:12px;padding:10px;min-height:200px}
+.lane h4{margin:2px 4px 10px;font:800 20px/1 var(--hfont);display:flex;justify-content:space-between}
+.lane a{display:block;background:var(--panel);border:1px solid var(--line2);border-radius:9px;padding:8px 10px;margin-bottom:6px;color:var(--text);text-decoration:none;font-size:14px;line-height:1.3}
+.lane a:hover{border-color:var(--teal)}
+.working{display:flex;align-items:center;gap:10px;color:var(--teal2);font-weight:600}
+.working:before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid var(--teal);border-top-color:transparent;animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="listView">
+    <div class="head">
+      <div class="kicker">Idea Lab</div>
+      <h1>What shall we film?</h1>
+      <p class="lead">Every idea comes with a hook, a script you can read on the teleprompter and a shot list for each camera. Pick one, change the words so they sound like you, and go.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button data-tab="bank" class="on">Idea bank</button>
+      <button data-tab="brainstorm">Brainstorm</button>
+      <button data-tab="pipeline">Pipeline</button>
+      <button data-tab="ai">AI writer</button>
+    </div>
+
+    <div data-pane="bank">
+      <div class="filters">
+        <input type="search" id="q" placeholder="Search ideas, e.g. camping, Cosford, prop blur" aria-label="Search ideas">
+        <select id="fSeries" aria-label="Series"></select>
+        <select id="fShow" aria-label="Show"></select>
+        <select id="fFormat" aria-label="Format"><option value="">Long and Shorts</option><option value="long">Long videos</option><option value="short">Shorts</option></select>
+        <select id="fWhere" aria-label="Where it is filmed"><option value="">Filmed anywhere</option><option>At the show</option><option>At home</option><option>Both</option></select>
+        <select id="fStatus" aria-label="Status"></select>
+      </div>
+      <div class="count" id="count"></div>
+      <div class="grid g3" id="bank"></div>
+    </div>
+
+    <div data-pane="brainstorm" hidden>
+      <div class="grid g2">
+        <div class="panel">
+          <div class="kicker">Idea spinner</div><h2>Show + angle + format</h2>
+          <p class="muted">Spin for a starting point. Lock any reel you like and spin the others. Most good videos are just a familiar show seen from a new angle.</p>
+          <div class="spinner" id="reels"></div>
+          <div class="concept" id="concept"></div>
+          <div class="btns"><button class="btn go" id="spin">Spin</button><button class="btn" id="keepSpin">Save as my idea</button><button class="btn" id="aiSpin">Write it with AI</button></div>
+        </div>
+        <div class="panel">
+          <div class="kicker">Prompt cards</div><h2>Questions that find ideas</h2>
+          <p class="muted">Draw a card and answer it out loud. Whatever you say first is usually the video.</p>
+          <div class="deck" id="deck"></div>
+          <div class="btns" style="margin-top:12px"><button class="btn go" id="draw">Draw a card</button></div>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="panel" id="addForm">
+          <div class="kicker">Add your own</div><h2>New idea</h2>
+          <label class="f" for="nTitle">Working title</label><input type="text" id="nTitle" placeholder="e.g. What happens at an airshow before the gates open">
+          <label class="f" for="nHook">The hook, or a few notes</label><textarea id="nHook" placeholder="The first line, or what you want to say"></textarea>
+          <div class="grid g3" style="gap:8px">
+            <div><label class="f" for="nShow">Show</label><select id="nShow"></select></div>
+            <div><label class="f" for="nFormat">Format</label><select id="nFormat"><option value="long">Long video</option><option value="short">Short</option></select></div>
+            <div><label class="f" for="nWhere">Filmed</label><select id="nWhere"><option>At the show</option><option>At home</option><option>Both</option></select></div>
+          </div>
+          <div class="btns" style="margin-top:14px"><button class="btn go" id="nSave">Save idea with a script template</button><button class="btn" id="nAi">Save and write it with AI</button></div>
+        </div>
+        <div class="panel">
+          <div class="kicker">AI brainstorm</div><h2>Ten minutes of ideas in one go</h2>
+          <p class="muted">Give a theme, a show or a question from the comments. Needs signal and your API key (see AI writer).</p>
+          <label class="f" for="aTheme">Theme</label><input type="text" id="aTheme" placeholder="e.g. first time at RIAT at Boscombe Down">
+          <div class="btns" style="margin-top:12px"><button class="btn go" id="aGo">Suggest ideas</button></div>
+          <div id="aOut" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div data-pane="pipeline" hidden>
+      <p class="muted">Every idea, by how far along it is. Change the status inside an episode.</p>
+      <div class="board" id="board"></div>
+    </div>
+
+    <div data-pane="ai" hidden>
+      <div class="grid g2">
+        <div class="panel">
+          <div class="kicker">Optional</div><h2>AI writer</h2>
+          <p>The Studio works without it. With it, you can turn any idea into a full script and shot list in about a minute, or brainstorm a batch of new ideas. It writes in the channel's voice and knows your cameras.</p>
+          <ul class="muted">
+            <li>It uses Claude, Anthropic's AI, with your own API key. Get one at console.anthropic.com and set a monthly spending limit there.</li>
+            <li>A full episode script costs a few pence.</li>
+            <li>Your key is saved in this browser only, never in the website or the backup file.</li>
+            <li>It needs signal, so write scripts at home and read them offline at the show.</li>
+          </ul>
+          <label class="f" for="key">Anthropic API key</label>
+          <input type="password" id="key" placeholder="sk-ant-..." autocomplete="off">
+          <div class="btns" style="margin-top:12px"><button class="btn go" id="keySave">Save key on this device</button><button class="btn" id="keyDel">Remove key</button></div>
+          <p class="small dim" id="keyState"></p>
+        </div>
+        <div class="panel">
+          <div class="kicker">Good to know</div><h3>Always read it through</h3>
+          <p class="muted">The AI is told never to invent prices, times or line-ups and to send viewers to the show's website instead. Still check every fact against your own guide pages before you film, and change any line that doesn't sound like you.</p>
+          <div class="note t">If a request is ever declined, a backup model takes over automatically, so you still get a script.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="epView" hidden></div>
+</main>
+
+<script src="data/ideas-explainers.js"></script>
+<script src="data/ideas-more.js"></script>
+<script src="data/ideas-shows.js"></script>
+<script src="studio.js"></script>
+<script>
+(function(){
+  YS.header('ideas');
+  var $=YS.$,$$=YS.$$,esc=YS.esc;
+
+  /* ---------- Filters ---------- */
+  $('#fSeries').innerHTML='<option value="">Every series</option>'+Object.keys(YS.SERIES).map(function(k){return '<option value="'+k+'">'+YS.SERIES[k].name+'</option>'}).join('');
+  var showOpts=Object.keys(YS.SHOWS).map(function(k){return '<option value="'+k+'">'+YS.SHOWS[k]+'</option>'}).join('');
+  $('#fShow').innerHTML='<option value="">Every show</option>'+showOpts;$('#nShow').innerHTML=showOpts;
+  $('#fStatus').innerHTML='<option value="">Any status</option>'+YS.STATUSES.map(function(s){return '<option value="'+s.id+'">'+s.name+'</option>'}).join('');
+  var F=YS.store.get('filters',{});['q','fSeries','fShow','fFormat','fWhere','fStatus'].forEach(function(id){if(F[id])$('#'+id).value=F[id];$('#'+id).addEventListener('input',function(){F[id]=this.value;YS.store.set('filters',F);renderBank()})});
+
+  function statusName(id){return (YS.STATUSES.filter(function(s){return s.id===id})[0]||{}).name}
+  function cams(idea){var u={};(idea.shots||[]).forEach(function(s){u[s.cam]=1});(idea.script||[]).forEach(function(s){u[s.cam]=1});return Object.keys(u).sort()}
+
+  function renderBank(){
+    var q=$('#q').value.trim().toLowerCase(),s=$('#fSeries').value,sh=$('#fShow').value,fo=$('#fFormat').value,wh=$('#fWhere').value,st=$('#fStatus').value;
+    var list=YS.ideas().filter(function(x){
+      if(s&&x.series!==s)return false;if(sh&&x.show!==sh)return false;if(fo&&x.format!==fo)return false;if(wh&&x.where!==wh)return false;if(st&&YS.status(x.id)!==st)return false;
+      if(q){var hay=[x.title,x.hook,x.why,x.series,YS.SHOWS[x.show],x.topic].join(' ').toLowerCase();return q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0})}
+      return true});
+    $('#count').textContent=list.length+' of '+YS.ideas().length+' ideas';
+    $('#bank').innerHTML=list.length?list.map(function(x){var stt=YS.status(x.id);
+      return '<a class="card idea" href="#'+encodeURIComponent(x.id)+'"><div class="chips">'+YS.seriesChip(x.series)+(x.format==='short'?'<span class="chip p">Short</span>':'<span class="chip">'+(x.minutes||'?')+' min</span>')+
+        (stt!=='idea'?'<span class="chip t">'+statusName(stt)+'</span>':'')+'</div><h3>'+esc(x.title)+'</h3><div class="hook">'+esc(x.hook||'')+'</div>'+
+        '<div class="meta"><span>'+esc(YS.SHOWS[x.show]||x.show)+' · '+esc(x.where||'')+'</span><span class="cams">'+cams(x).map(YS.camChip).join('')+'</span></div></a>'}).join('')
+      :'<div class="empty">No ideas match. Clear a filter, or add one of your own under Brainstorm.</div>';
+  }
+
+  /* ---------- Tabs and routing ---------- */
+  function showTab(t){$$('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});$$('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t});
+    if(t==='pipeline')renderBoard();if(t==='ai')keyState();}
+  $$('.tabs button').forEach(function(b){b.onclick=function(){history.replaceState(null,'','#tab='+b.dataset.tab);showTab(b.dataset.tab)}});
+  function route(){
+    var h=decodeURIComponent(location.hash.slice(1));
+    if(h&&h.indexOf('tab=')!==0&&YS.idea(h)){$('#listView').hidden=true;$('#epView').hidden=false;renderEpisode(h);window.scrollTo(0,0);return}
+    $('#listView').hidden=false;$('#epView').hidden=true;renderBank();showTab(h.indexOf('tab=')===0?h.slice(4):'bank');
+  }
+  window.addEventListener('hashchange',route);
+
+  /* ---------- Episode ---------- */
+  var editing=false;
+  function renderEpisode(id){
+    var x=YS.idea(id),ep=$('#epView'),stt=YS.status(id),ticks=YS.store.get('shots:'+id,[]);
+    var shots=(x.shots||[]),groups={};shots.forEach(function(s,i){(groups[s.cam]=groups[s.cam]||[]).push([s,i])});
+    var done=shots.filter(function(s,i){return ticks.indexOf(i)>=0}).length;
+    var page=x.page&&x.page.url?'<a href="'+esc(x.page.url)+'" target="_blank" rel="noopener">'+esc(x.page.label||x.page.url)+'</a>':'';
+    ep.className='ep';
+    ep.innerHTML='<div class="ep-top"><a class="btn sm" href="#tab=bank">&larr; All ideas</a>'+YS.seriesChip(x.series)+(x.format==='short'?'<span class="chip p">Short, vertical</span>':'<span class="chip">About '+(x.minutes||'?')+' minutes</span>')+
+      '<span class="chip">'+esc(YS.SHOWS[x.show]||x.show)+'</span><span class="chip a">'+esc(x.where||'')+'</span></div>'+
+      '<h1>'+esc(x.title)+'</h1>'+
+      '<div class="statusbar" id="stBar">'+YS.STATUSES.map(function(s){return '<button data-s="'+s.id+'"'+(s.id===stt?' class="on"':'')+'>'+s.name+'</button>'}).join('')+'</div>'+
+      (x.hook?'<div class="hook">'+esc(x.hook)+'</div>':'')+
+      (x.why?'<p class="muted"><b>Why viewers want it:</b> '+esc(x.why)+'</p>':'')+
+      '<p class="muted">'+(x.filmWhen?'<b>When to film:</b> '+esc(x.filmWhen)+'. ':'')+(page?'<b>Links to:</b> '+page:'')+'</p>'+
+      '<div class="btns no-print" style="margin:16px 0 22px"><button class="btn go" id="tp">Send to Teleprompter</button><button class="btn" id="read">Quick read</button><button class="btn" id="copy">Copy script</button><button class="btn" id="txt">Download script</button>'+
+      '<button class="btn" id="edit">'+(editing?'Done editing':'Edit script')+'</button><button class="btn" id="ai">'+(x.script&&x.script.length&&!x.mine?'Rewrite with AI':'Write with AI')+'</button><button class="btn" onclick="print()">Print</button>'+
+      (x.mine?'<button class="btn red" id="del">Delete idea</button>':(YS.store.get('edit:'+id,null)?'<button class="btn" id="reset">Undo my edits</button>':''))+'</div>'+
+      '<div id="aiState"></div>'+
+      '<div class="cols"><div class="panel"><div class="kicker">Script</div><h2>What to say</h2><div id="script"></div></div>'+
+      '<div><div class="panel"><div class="kicker">Shot list</div><h2>What to film</h2><div class="small muted">'+done+' of '+shots.length+' shots done. <span class="must">Must</span> = do not leave without it.</div><div class="prog"><i style="width:'+(shots.length?done/shots.length*100:0)+'%"></i></div>'+
+        (shots.length?Object.keys(groups).sort().map(function(c){var cam=YS.CAMS[c]||{name:c,job:''};return '<div class="camgroup"><h4>'+YS.camChip(c)+cam.name+' <small>'+esc(cam.job)+'</small></h4>'+
+          groups[c].map(function(p){var s=p[0],i=p[1],on=ticks.indexOf(i)>=0;return '<label class="tick shot'+(on?' done':'')+'"><input type="checkbox" data-i="'+i+'"'+(on?' checked':'')+'><span class="tx">'+esc(s.what)+(s.must?'<span class="must">Must</span>':'')+(s.how?'<span class="how">'+esc(s.how)+'</span>':'')+'</span></label>'}).join('')+'</div>'}).join(''):'<div class="empty">No shots yet. Use Write with AI, or add them in the Studio files.</div>')+
+        '</div>'+
+        '<div class="panel" style="margin-top:16px"><div class="kicker">Packaging</div><h3>Title options</h3><ul class="tlist">'+(x.titleIdeas||[]).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'+
+        (x.thumbnail?'<h3 style="margin-top:14px">Thumbnail</h3><p class="muted">'+esc(x.thumbnail)+'</p>':'')+
+        (x.notes?'<h3 style="margin-top:14px">Watch out for</h3><div class="note">'+esc(x.notes)+'</div>':'')+
+        '<h3 style="margin-top:14px">My notes</h3><textarea id="myNotes" placeholder="Anything to remember for this one">'+esc(YS.store.get('notes:'+id,''))+'</textarea></div></div></div>';
+
+    renderScript(x);
+    $('#stBar').onclick=function(e){var s=e.target.dataset.s;if(!s)return;YS.setStatus(id,s);$$('#stBar button').forEach(function(b){b.classList.toggle('on',b.dataset.s===s)});YS.toast('Marked '+statusName(s))};
+    $$('.shot input',ep).forEach(function(c){c.onchange=function(){var t=YS.store.get('shots:'+id,[]),i=+c.dataset.i;t=t.filter(function(v){return v!==i});if(c.checked)t.push(i);YS.store.set('shots:'+id,t);renderEpisode(id)}});
+    $('#myNotes').oninput=function(){YS.store.set('notes:'+id,this.value)};
+    $('#read').onclick=function(){var cur=YS.idea(id);if(!cur.script||!cur.script.length)return YS.toast('No script yet');YS.prompter(cur.title,cur.script)};
+    $('#tp').onclick=function(){var cur=YS.idea(id);if(!cur.script||!cur.script.length)return YS.toast('No script yet');YS.toTeleprompter(cur)};
+    $('#copy').onclick=function(){YS.copy(YS.scriptText(YS.idea(id),false))};
+    $('#txt').onclick=function(){var cur=YS.idea(id);YS.download(id+'-script.txt',cur.title.toUpperCase()+'\n\n'+YS.scriptText(cur,true)+'\n','text/plain')};
+    $('#edit').onclick=function(){if(editing)saveEdits(id);editing=!editing;renderEpisode(id)};
+    $('#ai').onclick=function(){aiEpisode(id)};
+    if($('#del'))$('#del').onclick=function(){if(confirm('Delete this idea from this device?')){YS.deleteOwn(id);location.hash='#tab=bank'}};
+    if($('#reset'))$('#reset').onclick=function(){if(confirm('Go back to the original script and shot list?')){YS.store.del('edit:'+id);renderEpisode(id)}};
+  }
+  function renderScript(x){
+    var el=$('#script');
+    if(!editing){
+      el.innerHTML=(x.script||[]).length?x.script.map(function(p){return '<div class="part">'+YS.camChip(p.cam||'A')+'<div class="pn">'+esc(p.part)+'</div><div class="say">'+esc(p.say)+'</div>'+(p.onScreen?'<div class="cut"><b>On screen:</b> '+esc(p.onScreen)+'</div>':'')+(p.cutaways?'<div class="cut"><b>Over this:</b> '+esc(p.cutaways)+'</div>':'<div></div>')+'</div>'}).join('')
+        :'<div class="empty">No script yet. Tap Edit script to write one, or Write with AI.</div>';
+      return;
+    }
+    el.innerHTML=(x.script||[]).map(function(p,i){return '<div class="edit-part" data-i="'+i+'"><div class="row"><select data-k="cam">'+Object.keys(YS.CAMS).map(function(c){return '<option'+(c===(p.cam||'A')?' selected':'')+'>'+c+'</option>'}).join('')+'</select><input type="text" data-k="part" value="'+esc(p.part)+'"><button class="btn sm" data-del="'+i+'" title="Remove part">Remove</button></div>'+
+      '<label class="f">Words to say</label><textarea data-k="say">'+esc(p.say)+'</textarea><label class="f">B-roll over this part</label><input type="text" data-k="cutaways" value="'+esc(p.cutaways||'')+'">'+(x.format==='short'||p.onScreen?'<label class="f">On-screen text</label><input type="text" data-k="onScreen" value="'+esc(p.onScreen||'')+'">':'')+'</div>'}).join('')+
+      '<div class="btns"><button class="btn" id="addPart">Add a part</button><button class="btn go" id="saveEdits">Save changes</button></div>';
+    $$('[data-del]',el).forEach(function(b){b.onclick=function(){var cur=collect();cur.script.splice(+b.dataset.del,1);YS.saveIdea(cur);renderScript(cur)}});
+    $('#addPart').onclick=function(){var cur=collect();cur.script.push({part:'New part',cam:'A',say:'',cutaways:''});YS.saveIdea(cur);renderScript(cur)};
+    $('#saveEdits').onclick=function(){saveEdits(x.id);editing=false;renderEpisode(x.id)};
+    function collect(){var cur=YS.idea(x.id);cur.script=$$('.edit-part',el).map(function(d){var o={};$$('[data-k]',d).forEach(function(f){o[f.dataset.k]=f.value});return o});return cur}
+    el._collect=collect;
+  }
+  function saveEdits(id){var el=$('#script');if(el._collect){YS.saveIdea(el._collect());YS.toast('Script saved on this device')}}
+
+  /* ---------- AI ---------- */
+  function briefFor(x){
+    return 'Working title: '+x.title+'\nShow: '+(YS.SHOWS[x.show]||x.show)+'\nFormat: '+(x.format==='short'?'YouTube Short, vertical, under 60 seconds':'long video of about '+(x.minutes||8)+' minutes')+
+      '\nFilmed: '+(x.where||'At the show')+(x.hook?'\nHook or notes from the creator: '+x.hook:'')+(x.why?'\nWhy viewers want it: '+x.why:'')+
+      (x.script&&x.script.length&&!x.mine?'\nCurrent script, to improve rather than copy:\n'+YS.scriptText(x,true):'');
+  }
+  function aiEpisode(id){
+    var x=YS.idea(id),st=$('#aiState');
+    if(!YS.ai.key()){YS.toast('Add your API key first');location.hash='#tab=ai';return}
+    if(!x.mine&&!confirm('Rewrite this script and shot list with AI? Your current version is kept until you save the new one.'))return;
+    st.innerHTML='<div class="panel" style="margin-bottom:16px"><div class="working">Writing the episode. This takes about a minute.</div></div>';
+    YS.ai.episode(briefFor(x),function(n){var w=st.querySelector('.working');if(w)w.textContent='Writing the episode ('+Math.round(n/5)+' words so far)'}).then(function(r){
+      var next=Object.assign({},x,{title:x.mine?r.title:x.title,hook:r.hook,why:r.why,titleIdeas:r.titleIdeas,thumbnail:r.thumbnail,script:r.script,shots:r.shots,notes:r.notes});
+      if(x.mine){YS.saveIdea(next);YS.setStatus(id,'scripted');YS.toast('Script written and saved');renderEpisode(id);return}
+      st.innerHTML='<div class="panel" style="margin-bottom:16px"><div class="kicker">New version from the AI</div><h3>'+esc(r.hook)+'</h3><p class="muted">'+r.script.length+' script parts, '+r.shots.length+' shots.</p><div class="btns"><button class="btn go" id="useAi">Use the new version</button><button class="btn" id="dropAi">Keep mine</button></div></div>';
+      $('#useAi').onclick=function(){YS.saveIdea(next);YS.store.set('shots:'+id,[]);renderEpisode(id);YS.toast('New version saved')};
+      $('#dropAi').onclick=function(){st.innerHTML=''};
+    }).catch(function(e){st.innerHTML='<div class="note" style="margin-bottom:16px">'+esc(e.message)+'</div>'});
+  }
+
+  /* ---------- Brainstorm ---------- */
+  var ANGLES=['First-timer’s guide','Myth-busting','Behind the scenes','On a budget','With children','Photography tips','Best places to stand','What’s new this year','A day in the life','Top five','Mistakes to avoid','Two shows compared','Arrivals and departures','The static display','Without a car','Camping','The rain plan','A calmer visit','Your questions answered','Kit and settings','How it actually works','Food and drink'];
+  var FORMATS=['10 minute walk-through','60 second Short','Show-day vlog','Explainer with maps and graphics','Piece to camera on the crowd line','Q and A at home'];
+  var SHOWLIST=Object.keys(YS.SHOWS).map(function(k){return YS.SHOWS[k]});
+  var reels=[{lab:'Show',list:SHOWLIST},{lab:'Angle',list:ANGLES},{lab:'Format',list:FORMATS}],cur=YS.store.get('spin',[0,0,0]),lock=[false,false,false];
+  function pick(a){return Math.floor(Math.random()*a.length)}
+  function drawReels(anim){
+    $('#reels').innerHTML=reels.map(function(r,i){return '<div class="reel'+(anim&&!lock[i]?' spin':'')+'"><div class="lab">'+r.lab+'<button data-l="'+i+'" class="'+(lock[i]?'on':'')+'">'+(lock[i]?'Locked':'Lock')+'</button></div><div class="val">'+esc(r.list[cur[i]]||r.list[0])+'</div></div>'}).join('');
+    $$('[data-l]').forEach(function(b){b.onclick=function(){lock[+b.dataset.l]=!lock[+b.dataset.l];drawReels()}});
+    $('#concept').textContent=concept();
+  }
+  function concept(){var s=reels[0].list[cur[0]],a=reels[1].list[cur[1]],f=reels[2].list[cur[2]];return f+': '+a+(s===YS.SHOWS.all?'':' at '+s)}
+  $('#spin').onclick=function(){reels.forEach(function(r,i){if(!lock[i])cur[i]=pick(r.list)});YS.store.set('spin',cur);drawReels(true)};
+  function showKey(name){return Object.keys(YS.SHOWS).filter(function(k){return YS.SHOWS[k]===name})[0]||'all'}
+  function spinIdea(){var f=reels[2].list[cur[2]];return newIdea({title:concept(),hook:'',show:showKey(reels[0].list[cur[0]]),format:/Short/.test(f)?'short':'long',where:/home/.test(f)||/graphics/.test(f)?'At home':'At the show'})}
+  $('#keepSpin').onclick=function(){var x=spinIdea();YS.toast('Saved to your ideas');location.hash='#'+encodeURIComponent(x.id)};
+  $('#aiSpin').onclick=function(){var x=spinIdea();location.hash='#'+encodeURIComponent(x.id);setTimeout(function(){aiEpisode(x.id)},50)};
+
+  var CARDS=['What question do people ask you most about airshows?','What went wrong at your last show that others could avoid?','What would you tell yourself before your very first airshow?','Which show do people underrate, and why?','What does a show look like at 7am before anyone arrives?','Which aircraft do people get mixed up, and how do you tell them apart?','What costs more than people expect on the day?','What is the one shot you always want and never get?','Which guide page on your website gets the most visits? Make the video version.','What would a family with young children need to know?','What changed at this show since last year?','What happens at an airshow that the crowd never sees?','What do you pack that nobody else does?','How would you spend the day with no car?','Where is the best spot that nobody uses?','What would you do differently if it rained all day?','What is the quietest corner of the showground?','What is the best five minutes of the whole day?','What do people get wrong about photographing aircraft?','Which comment on your last video deserves a whole video?','What is a myth about airshows you can bust in 60 seconds?','Which two shows would you compare for a first-timer?','What does the commentator know that we don’t?','What would a calm, quiet airshow day look like?'];
+  $('#draw').onclick=function(){$('#deck').textContent=CARDS[pick(CARDS)]};
+
+  var TEMPLATE=function(fmt){return fmt==='short'?[{part:'Hook',cam:'P',say:'',cutaways:'On-screen text: the hook in five words'},{part:'The point',cam:'P',say:'',cutaways:''},{part:'Payoff',cam:'P',say:'',cutaways:'On-screen text: the takeaway'}]
+    :[{part:'Hook',cam:'A',say:'',cutaways:''},{part:'Intro',cam:'A',say:'',cutaways:''},{part:'1. First point',cam:'A',say:'',cutaways:''},{part:'2. Second point',cam:'A',say:'',cutaways:''},{part:'3. Third point',cam:'A',say:'',cutaways:''},{part:'Call to action',cam:'A',say:'If this helped, the full guide is on ukairshowguide.co.uk, and subscribe so you don’t miss the next one.',cutaways:'End screen'}]};
+  var SHOTS=function(fmt){return fmt==='short'?[{cam:'P',what:'Vertical opening shot that shows the point straight away',how:'Hold steady for 3 seconds',must:true},{cam:'P',what:'Close detail that proves the point',how:'',must:false},{cam:'A',what:'You saying the payoff line to camera',how:'Vertical framing',must:true}]
+    :[{cam:'C',what:'Establishing wide of the showground',how:'Tripod, 20 seconds, no movement',must:true},{cam:'A',what:'Pieces to camera for each script part',how:'Say each line twice',must:true},{cam:'P',what:'Walk-through B-roll for the main points',how:'Slow and steady on the iSteady',must:false},{cam:'B',what:'Detail shots that match the script',how:'',must:false},{cam:'G',what:'Title card and any maps',how:'Made on the Mac',must:false}]};
+  function newIdea(o){var x={id:'my-'+Date.now().toString(36),title:o.title||'Untitled idea',hook:o.hook||'',why:o.why||'',show:o.show||'all',format:o.format||'long',minutes:o.format==='short'?1:8,where:o.where||'At the show',topic:'planning',series:'mine',script:TEMPLATE(o.format),shots:SHOTS(o.format),titleIdeas:[],thumbnail:'',notes:'',mine:true};YS.saveIdea(x);return x}
+  $('#nSave').onclick=function(){if(!$('#nTitle').value.trim())return YS.toast('Give it a working title');var x=newIdea({title:$('#nTitle').value.trim(),hook:$('#nHook').value.trim(),show:$('#nShow').value,format:$('#nFormat').value,where:$('#nWhere').value});location.hash='#'+encodeURIComponent(x.id)};
+  $('#nAi').onclick=function(){if(!$('#nTitle').value.trim())return YS.toast('Give it a working title');var x=newIdea({title:$('#nTitle').value.trim(),hook:$('#nHook').value.trim(),show:$('#nShow').value,format:$('#nFormat').value,where:$('#nWhere').value});location.hash='#'+encodeURIComponent(x.id);setTimeout(function(){aiEpisode(x.id)},50)};
+  $('#aGo').onclick=function(){var t=$('#aTheme').value.trim();if(!t)return YS.toast('Type a theme first');var out=$('#aOut');out.innerHTML='<div class="working">Thinking of ideas</div>';
+    YS.ai.brainstorm(t).then(function(r){out.innerHTML=r.ideas.map(function(x,i){return '<div class="card" style="margin-bottom:8px"><div class="chips"><span class="chip '+(x.format==='short'?'p':'')+'">'+(x.format==='short'?'Short':'Long video')+'</span><span class="chip a">'+esc(x.where)+'</span></div><h3>'+esc(x.title)+'</h3><p class="muted">'+esc(x.hook)+'</p><p class="small dim">'+esc(x.why)+'</p><button class="btn sm" data-k="'+i+'">Save to my ideas</button></div>'}).join('');
+      $$('[data-k]',out).forEach(function(b){b.onclick=function(){var x=r.ideas[+b.dataset.k];newIdea({title:x.title,hook:x.hook,why:x.why,format:x.format,where:x.where});b.textContent='Saved';b.disabled=true}})})
+    .catch(function(e){out.innerHTML='<div class="note">'+esc(e.message)+'</div>'})};
+
+  /* ---------- Pipeline ---------- */
+  function renderBoard(){var all=YS.ideas();$('#board').innerHTML=YS.STATUSES.map(function(s){var l=all.filter(function(x){return YS.status(x.id)===s.id});
+    return '<div class="lane"><h4>'+s.name+' <span class="dim">'+l.length+'</span></h4>'+(s.id==='idea'&&l.length>12?l.slice(0,12):l).map(function(x){return '<a href="#'+encodeURIComponent(x.id)+'">'+esc(x.title)+'</a>'}).join('')+(s.id==='idea'&&l.length>12?'<p class="small dim">and '+(l.length-12)+' more in the idea bank</p>':'')+'</div>'}).join('')}
+
+  /* ---------- AI key ---------- */
+  function keyState(){$('#keyState').textContent=YS.ai.key()?'A key is saved on this device (ends '+YS.ai.key().slice(-4)+').':'No key saved on this device.'}
+  $('#keySave').onclick=function(){var k=$('#key').value.trim();if(!/^sk-ant-/.test(k))return YS.toast('That does not look like an Anthropic key');YS.ai.setKey(k);$('#key').value='';keyState();YS.toast('Key saved on this device')};
+  $('#keyDel').onclick=function(){YS.ai.setKey('');keyState();YS.toast('Key removed')};
+
+  drawReels();$('#draw').click();route();
+})();
+</script>
+</body>
+</html>
