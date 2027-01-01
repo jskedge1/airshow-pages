@@ -4,6 +4,7 @@ The live HTML pages for The Big Guide to UK Airshows (ukairshowguide.co.uk).
 Each Wix HTML embed is set to "Website address" and points at one of these pages,
 so a change saved here shows on the Wix site within a minute or two.
 Since 30 Oct 2026 no page holds pasted code any more (only the old Template Page and the removed Hampshire page do).
+The 2027 "Pip in LOOK UP!" marketing campaign (posters, flyer, film, brand board) lives in marketing/, which is not part of the site; see marketing/README.md.
 
 | Page | Address for Wix |
 |---|---|
