@@ -38,7 +38,8 @@
     {key:'spotter-cards', name:'Aircraft Spotter Cards', where:'Printable cards for young spotters', slug:'aircraft-spotter-cards', live:true},
     {key:'aircraft-a-to-z', name:'Airshow Aircraft A To Z', where:'Every aircraft you might see', slug:'airshow-aircraft-a-to-z', live:true},
     {key:'airshows-on-a-budget', name:'Airshows On A Budget', where:'Free shows, cheaper tickets and a day cost planner', slug:'airshows-on-a-budget', live:true},
-    {key:'overseas-visitors', name:'Overseas Visitors Hub', where:'Entry rules, the big shows, airports, Eurostar and ferries, and getting home', slug:'overseas-visitors', live:false}
+    {key:'overseas-visitors', name:'Overseas Visitors Hub', where:'Entry rules, the big shows, airports, Eurostar and ferries, and getting home', slug:'overseas-visitors', live:false},
+    {key:'lock-screen-maker', name:'Airshow Lock Screen Maker', where:'Your show day details on your phone', slug:'airshow-lock-screen', live:false}
   ];
   window.AIRSHOW_LINKS={site:SITE,find:SITE+FIND,pages:PAGES,guides:GUIDES};
 
