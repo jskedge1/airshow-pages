@@ -616,6 +616,14 @@ Partner £249, Main Website Partner by agreement (from £699, not shown on the p
 businesses get half price for their first year; Jack ticks "Founding partner" when he accepts, and the booking saves
 `foundingPartner`. Every advert is labelled as an advert.
 
+## Pip's tips on the first timer and family guides (28 Dec 2026)
+
+One small, still Pip with a one line tip, once a page, on eight pages: your first airshow, which airshow suits you, on the day, what to pack, the night before, rainy day plan, the family quiz and the spotter cards. No box and no movement, and hidden when printing.
+
+- Words, poses and links are in `TIPS` in `previews/pip-tips/pip_tips.py`. Change them there, then run `python3 previews/version-b-src/build.py` (guides, `{{PIP:key}}` in the template) and `python3 previews/pip-tips/pip_tips.py` (family quiz and spotter cards).
+- Pip stays off news, remembrance, security, safety, medical and accessibility pages (calm visit included), as the Meet Pip page promises.
+- On 28 Dec 2026 the live airshows-on-a-budget, camping-hub, public-transport and questions-and-answers pages had small edits that are not in their templates, so a full rebuild undoes them. Check `git diff` after building.
+
 ## Planning guides reading order (27 Nov 2026)
 
 **23 Dec 2026:** the guides were rebuilt in the version B design on main (`previews/version-b-src`). Those pages no longer carry the `np-path` bar or the 15-step labels below; they use main's own order ("step 4 of 13" tags, "Keep reading" tiles, and the 18-step "Your next step" box from site-flow.js). The word step, not stop, is kept in the version B pages and their templates. The bar is still on the calendar, the aircraft A to Z and the spotter cards. Which order to keep is waiting on Jack.
