@@ -95,6 +95,10 @@
       var el = k[i];
       if (isFooterish(el)) { handle(el); continue; }
       if (blank(el)) continue;
+      /* a small floating control at the very end (the show pages' "Sections" button) */
+      if (el.getBoundingClientRect().height <= 80 && (el.innerText || '').trim().length < 25 && !el.querySelector('p,h1,h2,h3,h4')) continue;
+      /* site-flow's next links stay, but the small print before them is still the end of the page */
+      if (el.matches && el.matches('section.fl-next, section.fl-board')) continue;
       /* a wrapper (main or div) whose own last block is a footer: main ... footer */
       if (depth < 2 && /^(MAIN|DIV)$/.test(el.tagName)) {
         var inner = kids(el).filter(function (x) { return !blank(x) || isFooterish(x); });
