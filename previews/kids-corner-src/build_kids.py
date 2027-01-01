@@ -208,7 +208,9 @@ def main():
         lost = [k for k in w['old_keys'] if k not in keys]; assert not lost, (show, 'lost', lost)
         for p in cards: assert p.get('draw') or os.path.exists(os.path.join(ROOT, p['photo'])), p
         for f in (f'camping-layout/{show}.html', f'previews/{show}-new-design-src/live-source.html'):
-            path = os.path.join(ROOT, f); old = open(path, encoding='utf8', newline='').read(); new = swap(old, show)
+            path = os.path.join(ROOT, f)
+            if not os.path.exists(path): continue   # englishriviera has no live-source.html, its page is edited directly
+            old = open(path, encoding='utf8', newline='').read(); new = swap(old, show)
             if new != old and not check: open(path, 'w', encoding='utf8', newline='').write(new)
             print(('would change ' if check else 'changed ') if new != old else 'same    ', f, f'{len(cards)} photo cards, {len(w["finds"])} finds, {len(w["old_keys"])} old keys all kept')
 

@@ -967,6 +967,16 @@ using the Duxford page as the template (brief: `previews/NEW-DESIGN-ROLLOUT.md`)
   live site, not only on its own, before saying it matches (for example with the site loading the new file in
   place of the GitHub copy). Round 2 (every page built in the Duxford template) is in `previews/NEW-DESIGN-ROLLOUT-2.md`.
 
+## English Riviera Airshow page (27 Dec 2026, not on Wix yet)
+
+`camping-layout/englishriviera.html` is the feature page for the English Riviera Airshow, Paignton, 4 to 6 June 2027. It was made from the live Eastbourne page, so it has the same sections, design and scripts. There is no build step: edit the page directly. Pip's Kids' Corner is the one exception, run `python3 previews/kids-corner-src/build_kids.py englishriviera`.
+
+- Facts were checked on 27 Dec 2026 against englishrivieraairshow.co.uk, the Torbay Council 2026 to 2027 parking charges, the English Riviera tourist board and the winter Stagecoach timetable. The 2027 dates and event hours are official. Flying times, line-up, road closures and show parking are from 2026 and say so on the page. The line-up is due in March 2027.
+- The line-up (`var FALLBACK`) lists what flew in 2026, from the air-shows.org.uk review. When the 2027 list is out, take `reference` out and set `year` to 2027, and the headings change back to "Confirmed aircraft".
+- Tides in Seafront Information are worked out from Open-Meteo sea levels and set against published Paignton times, so they are approximate (about half an hour). The map is `camping-layout/img/sf-map-englishriviera.webp`, imagery (c) Esri, Maxar, Earthstar Geographics, with the credit kept on the map.
+- To go live: make a Wix page at `/english-riviera-airshow` showing this file (the page's own address tags already use it), then add the show to the shared lists that hold the other shows: `journey-planner.js`, `back-tab.js`, `links.js`, `site-flow.js`, `search/index.js`, `tools-seo.py`, `menu/five-doors.js`, `pip/pip-loader.js`, the `landing.html` tile and Find your Air Show. They were left alone so that nothing links to a page that isn't there.
+- Not on this page yet: a train route page, bus route maps and train times.
+
 ## Cosford 2027 date and tickets (27 Nov 2026)
 The official site confirmed Sunday 13 June 2027, tickets on sale from Friday 27 November 2026, adult £50, under 16s free. Changed in `previews/cosford-new-design-src/old-page.html` and `make_source.py` (the content sources; `live-source.html` is rewritten by every build), then rebuilt. The `dates-tbc` block was removed so the header countdown shows. Gate times, flying times, parking prices and the line-up are still the 2026 ones. The tickets, getting here, accessibility and FAQ pages of the official site were not read in this update, so check them at the next visitor facts check.
 
