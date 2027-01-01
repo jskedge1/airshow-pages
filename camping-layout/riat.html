@@ -1028,8 +1028,37 @@ setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();
    Opened on its own from GitHub it does nothing, so the links work as before. */
 (function () {
   var GH = "https://jskedge1.github.io/airshow-pages/big-guide-to-riat/";
+  // Pages that have their own Wix page (19 Dec 2026): their links go straight to that page on the site
+  var SITE = "https://www.ukairshowguide.co.uk";
+  var OWN = { "index": "/riat", "what-we-know": "/riat-what-we-know", "still-to-come": "/riat-still-to-come",
+    "already-booked": "/riat-already-booked", "camping/index": "/riat-camping", "camping/aircraft": "/riat-aircraft",
+    "camping/stockbridge-view": "/riat-stockbridge-view", "camping/stonehenge-campsite": "/riat-stonehenge-campsite" };
+  function ownHref(href) {
+    var u;
+    try { u = new URL(href, GH); } catch (e) { return null; }
+    if (u.href.indexOf(GH) !== 0) return null;
+    var p = u.pathname.slice(new URL(GH).pathname.length).replace(/\.html$/, "") || "index";
+    return OWN[p] ? SITE + OWN[p] + u.hash : null;
+  }
+  function relinkOwn(scope) {
+    Array.prototype.forEach.call(scope.querySelectorAll("a[href]"), function (a) {
+      if (a.target === "_blank" || a.hasAttribute("data-own")) return;
+      var w = ownHref(a.getAttribute("data-gh") || a.href);
+      if (!w) return;
+      a.setAttribute("data-own", "1");
+      a.setAttribute("href", w);
+      a.setAttribute("target", "_top");
+    });
+  }
   var b = document.body, root = b && b.getRootNode && b.getRootNode(), host = root && root.host;
-  if (!host || !/^airshow-page$/i.test(host.tagName) || host.hasAttribute("auto")) return;
+  if (!host || !/^airshow-page$/i.test(host.tagName) || host.hasAttribute("auto")) {
+    // shown in an HTML embed on its own Wix page: every guide link opens the guide's Wix page
+    var framed = false;
+    try { framed = window.top !== window; } catch (e) { framed = true; }
+    if (framed && b) relinkOwn(document);
+    return;
+  }
+  relinkOwn(root);
   var OK = /^(?:camping\/)?[a-z0-9-]+$/;
 
   function pageOf(href) {
@@ -1088,7 +1117,7 @@ setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();
   root.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target && e.target.closest && e.target.closest("a[href]");
-    if (!a || a.target === "_blank") return;
+    if (!a || a.target === "_blank" || a.hasAttribute("data-own")) return;
     var t = pageOf(a.getAttribute("data-gh") || a.href);
     if (!t) return;
     e.preventDefault();
