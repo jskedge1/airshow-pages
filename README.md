@@ -155,6 +155,11 @@ Since 23 Dec 2026 `public-transport.html` is built in the version B design from 
 
 ## Train and bus times (29 Oct 2026)
 
+`tools-topic-photos.py` sets the photo on each section box of the 12 feature show pages. Jack's rule (23 Dec 2026): it must suit the section and be from that
+show. where there is none, use what suits. PHOTOS holds photos that are from the show; FILL holds photos that
+suit the section, for the gaps. Only the calendar on Pick your day is AI. Add new photos to PHOTOS and run it again, also after a rebuild. The seafront photos from above carry the Esri, Maxar, Earthstar
+Geographics credit.
+
 `transport-look.js` (live 23 Dec 2026) sits on top of `transport-clean.js` on the 12 feature show pages: navy heading bars with an icon square, the
 navy Fares table from the Overseas Visitors Hub, round topped buttons and tabs, and load and scroll animations (off for reduced motion). It sets
 `window.__hubNavy`, the list of navy bars that `transport-clean.js` must not repaint, and marks boxes with `data-jks` so the phone script leaves them
