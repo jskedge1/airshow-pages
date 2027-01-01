@@ -725,7 +725,7 @@
       var h = X ? X.own : '';
       if (P.direct < 8) h += '<p class="jq-note">You are only about ' + Math.max(1, Math.round(P.direct)) + ' miles from the showground, so the local buses, Park and Ride or a taxi on the show page may well be easier than the train. I have still put the train option below.</p>';
       if (P.plans.length > 1) h += '<div class="jq-tabs" role="tablist">' + P.plans.map(function (p, i) {
-        var ch = p.rail.legs.filter(function (l) { return !isLink(l.li); }).length - 1;
+        var ch = changesOn(p.rail.legs);
         return '<button type="button" role="tab" data-i="' + i + '" aria-selected="' + (i === st.sel) + '">Option ' + (i + 1) + '<small>About ' + hm(p.total) + ', ' + (ch < 1 ? 'no changes' : ch + (ch === 1 ? ' change' : ' changes')) + '</small></button>';
       }).join('') + '</div>';
       h += card(P.plans[st.sel] || P.plans[0], S, o);
@@ -778,10 +778,19 @@
         + '</div>';
       return X;
     }
+    /* how many times you change: from one train to the next, plus one more for a Tube ride across London in between */
+    function changesOn(legs) {
+      var n = -1, tube = 0, seen = 0;
+      legs.forEach(function (l, i) {
+        if (!isLink(l.li)) { n++; seen = 1; return; }
+        if (seen && LINES[l.li][0] !== 'Walk' && legs.slice(i + 1).some(function (x) { return !isLink(x.li); }) && !(i && isLink(legs[i - 1].li) && LINES[legs[i - 1].li][0] !== 'Walk')) tube++;
+      });
+      return Math.max(0, n) + tube;
+    }
     function card(p, S, o) {
       var trains = p.rail.legs.filter(function (l) { return !isLink(l.li); });
       var ops = []; trains.forEach(function (l) { if (ops.indexOf(LINES[l.li][0]) < 0) ops.push(LINES[l.li][0]); });
-      var ch = Math.max(0, trains.length - 1), sn = STA[p.start][0], an = STA[p.arr.c][0];
+      var ch = changesOn(p.rail.legs), sn = STA[p.start][0], an = STA[p.arr.c][0];
       var tt = fT.value ? fT.value.split(':') : null, early = tt && ((+tt[0]) * 60 + (+tt[1]) - p.total - 15) < 330;
       var dep = fD.value && fT.value && !early ? minus(fT.value, p.total + 15) : '';
       var h = '<div class="jq-sum"><b>About ' + hm(p.total) + '</b><span>door to show, ' + (ch ? '<i>' + ch + (ch === 1 ? ' change' : ' changes') + '</i>' : '<i>no changes</i>') + ' on the train</span><span>' + esc(ops.join(', ')) + '</span>' + (dep ? '<span>Leave home by about <i>' + dep + '</i></span>' : '') + '</div><ol>';
@@ -833,12 +842,13 @@
       function hubRow(H) {
         var b = hubRoute(H[1], st.show);
         if (!b) return '';
-        var legs = b.r.legs, html = '', tr = legs.filter(function (l) { return !isLink(l.li); }), ch = Math.max(0, tr.length - 1), chg = [];
+        var legs = b.r.legs, html = '', tr = legs.filter(function (l) { return !isLink(l.li); }), ch = changesOn(legs), chg = [];
         if (!legs.length) html = '<span class="jq-there">You are already there, this is the station for the show</span>';
         for (var i = 0; i < legs.length; i++) {
-          var l = legs[i], L = LINES[l.li];
+          var l = legs[i], L = LINES[l.li], tubeOn = i > 0 && isLink(l.li) && L[0] !== 'Walk';
           if (isLink(l.li)) {
             var to = l.to; while (legs[i + 1] && isLink(legs[i + 1].li)) { i++; to = legs[i].to; }
+            if (tubeOn && i < legs.length - 1) chg.push(STA[to][0]);
             html += '<span class="jq-leg jq-x"><i>' + (L[0] === 'Walk' ? 'Walk' : 'Tube') + '</i>to ' + esc(STA[to][0]) + '</span>';
             continue;
           }
