@@ -2203,7 +2203,7 @@ var DATA = {
       "Arrives 14:55 Monday to Thursday, 15:00 on Friday"
      ]
     ],
-    "note": "A coach that stops in Clacton itself no longer runs, so the coach takes you to Colchester, High Street, at Greyfriars, and a bus or train finishes the journey. The 717 runs between Ipswich and Stansted Airport, and booking in advance is needed. Times are from the National Express timetable valid from 20 December 2026. For the 2027 show times, we are awaiting official confirmation. As soon as it is available, this will be updated. Flying starts at about 13:45 on Thursday and 13:00 on Friday.",
+    "note": "A coach that stops in Clacton itself no longer runs, so the coach takes you to Colchester, High Street, at Greyfriars, and a bus or train finishes the journey. The 717 runs between Ipswich and Stansted Airport, and booking in advance is needed. Times are from the National Express timetable valid from 20 December 2026. For the 2027 show times, we are awaiting official confirmation. As soon as it is available, this will be updated. In 2025 the flying started at about 13:45 on Thursday and 13:00 on Friday.",
     "source": [
      "National Express 717 timetable, Stansted Airport to Ipswich",
      "https://timetables.nationalexpress.com/routes/NX/717/Stansted-Airport-Ipswich/I"
@@ -2230,15 +2230,20 @@ var DATA = {
      [
       "16:55",
       "717 Colchester to Ipswich",
-      "National Express, arrives Ipswich 17:35 (17:05 and 17:45 on Friday)"
+      "National Express, arrives Ipswich 17:35. On Friday it leaves at 17:05 and arrives at 17:45"
      ],
      [
       "19:50",
       "717 Colchester to Ipswich",
       "National Express, arrives Ipswich 20:30"
-     ]
+     ],
+      [
+       "22:50",
+       "717 Colchester to Ipswich",
+       "National Express, arrives Ipswich 23:25"
+      ]
     ],
-    "note": "Leave time to get back from Clacton to the coach stop on Colchester High Street, opposite Greyfriars, first. The buses and trains are in the other tabs, and the last Park and Ride and train times are worth checking before you plan the coach.",
+    "note": "Leave time to get back from Clacton to Colchester High Street first. Coaches to Ipswich stop at Greyfriars, and coaches to Stansted stop opposite it. The buses and trains are in the other tabs, and the last Park and Ride and train times are worth checking before you plan the coach.",
     "source": [
      "National Express 717 timetable, Ipswich to Stansted Airport",
      "https://timetables.nationalexpress.com/routes/NX/717/Ipswich-Stansted-Airport/O"
