@@ -986,3 +986,6 @@ The official site confirmed Sunday 13 June 2027, tickets on sale from Friday 27 
 - The same text changes were copied into `previews/midlands-new-design-src/live-source.html`, but that file is older than the live page (it has no header option A, Kids' Corner and so on), so a rebuild from it would still lose later work. Edit `camping-layout/midlands.html` directly.
 
 GitHub Pages must stay on (Settings, Pages, Deploy from a branch, main, / root) and the repository must stay public: on 20 to 21 Dec 2026 the repository was made private, Pages switched off and every page on ukairshowguide.co.uk showed "Site not found" until both were turned back on.
+
+## Command Center live sync (4 Dec 2026)
+Jack's private Command Center app reads this site live. After each change to main, `.github/workflows/command-center-sync.yml` runs `tools/command-center/sync.mjs`, which saves the pages, links, 2027 dates, recent changes and latest videos to the admin-only Wix collection CommandCenterLive. The workflow needs the repository secret WIX_API_KEY. See tools/command-center/README.md.
